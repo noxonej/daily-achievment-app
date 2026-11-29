@@ -77,8 +77,26 @@ export function untwisted(q: Quest): Quest {
     title: twist.baseTitle,
     description: twist.baseDescription,
     measure: rest.measure && twist.baseTarget !== undefined ? { ...rest.measure, target: twist.baseTarget } : rest.measure,
-    noteList: twist.baseNoteList !== undefined ? twist.baseNoteList : rest.noteList,
+    // 0 means "the quest had no list size of its own" (saves drop `undefined`, so we store 0).
+    noteList: twist.baseNoteList !== undefined ? twist.baseNoteList || undefined : listSizeFix(twist.baseTitle, rest.noteList),
   };
+}
+
+/**
+ * Older saves could keep a twist's list size after the twist ended ("Gratitude x3" asking for 5
+ * things), because the base quest had no list size saved. The title says how many it wants.
+ */
+function listSizeFix(title: string, noteList: number | undefined): number | undefined {
+  if (!noteList) return noteList;
+  const m = title.match(/\bx\s?(\d+)\b/i);
+  return m && TWISTS[title] ? Number(m[1]) : noteList;
+}
+
+/** Fixes a quest left with the wrong list size by an earlier twist (see listSizeFix). */
+function repaired(q: Quest): Quest {
+  if (q.twist) return q;
+  const n = listSizeFix(q.title, q.noteList);
+  return n === q.noteList ? q : { ...q, noteList: n };
 }
 
 /** Puts today's twist on every built-in daily quest that has one, and takes yesterday's off. */
@@ -86,7 +104,7 @@ export function applyDailyTwists(quests: Quest[], date: string): Quest[] {
   let changed = false;
   const next = quests.map((q) => {
     if (q.twist?.date === date) return q;
-    const base = untwisted(q);
+    const base = repaired(untwisted(q));
     if (base.custom || base.frequency !== 'daily' || base.wildcardDate) {
       if (base !== q) changed = true;
       return base;
@@ -108,7 +126,7 @@ export function applyDailyTwists(quests: Quest[], date: string): Quest[] {
         baseTitle: base.title,
         baseDescription: base.description,
         baseTarget: base.measure && t.target !== undefined ? base.measure.target : undefined,
-        baseNoteList: t.noteList !== undefined ? base.noteList : undefined,
+        baseNoteList: t.noteList !== undefined ? base.noteList ?? 0 : undefined,
       },
     };
   });

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import type { Character } from '../../lib/types';
-import { canBlink, petPixels, riggedPixels, type Pose } from '../../components/PixelAvatar';
+import { RIG_PAD, canBlink, petPixels, riggedPixels, type Pose } from '../../components/PixelAvatar';
 import { useTodayMood } from '../../store/AppContext';
 import { Animator, FRAMES, petStepFor, type Base, type ClipName, type FrameId } from './anim';
 import { isReduced } from '../room/life';
@@ -68,6 +68,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
   const todayMood = useTodayMood();
   const mood = moodProp ?? todayMood;
   const canvas = useRef<HTMLCanvasElement>(null);
+  const scaleRef = useRef(1);
   const anim = useRef<Animator | null>(null);
   if (!anim.current) anim.current = new Animator(performance.now(), isReduced());
   // Everything the loop needs, read through a ref so the loop itself never restarts.
@@ -117,7 +118,9 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
         const fkey = `${lookKey}|${L.mood}|${pose}|${L.blanket ?? ''}|${s.frame}|${showFace ?? ''}|${blink}`;
         const rig = { ...FRAMES[s.frame as FrameId], ...(blink ? { eyes: 'closed' } : {}) };
         const img = frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket }, rig));
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        const S = scaleRef.current;
+        ctx.imageSmoothingEnabled = false;
+        ctx.setTransform(S, 0, 0, S, 0, 0);
         ctx.clearRect(0, 0, SPRITE_W, SPRITE_H);
         const onFloor = L.ground && pose === 'stand';
         if (onFloor) {
@@ -127,9 +130,9 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
           ctx.fillRect(16 - w / 2, HEADROOM + 30, w, 1);
           ctx.fillRect(16 - w / 2 + 1, HEADROOM + 31, w - 2, 1);
         }
-        if (s.flip) ctx.setTransform(-1, 0, 0, 1, SPRITE_W, 0);
-        ctx.drawImage(img, 0, HEADROOM - s.lift);
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (s.flip) ctx.setTransform(-S, 0, 0, S, SPRITE_W * S, 0);
+        ctx.drawImage(img, 0, HEADROOM - RIG_PAD - s.lift);
+        ctx.setTransform(S, 0, 0, S, 0, 0);
         const petId = L.look?.pet;
         if (onFloor && petId && petId !== 'pet-none') {
           const step = petStepFor(s.frame as FrameId);
@@ -142,6 +145,23 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
     const start = () => {
       if (!raf && onScreen && !document.hidden) raf = requestAnimationFrame(tick);
     };
+    // Draw at a whole-number multiple of the sprite that is at least as sharp as the screen, then
+    // let the browser shrink it a hair. A 32-pixel canvas stretched by an uneven amount (3.7×
+    // on many Android phones) gave some sprite pixels one more screen pixel than others, and
+    // those rows jumped about while walking (2026-11-29).
+    const fit = () => {
+      const w = el.getBoundingClientRect().width;
+      const S = Math.max(1, Math.min(12, Math.ceil((w * (window.devicePixelRatio || 1)) / SPRITE_W - 0.05)));
+      if (S === scaleRef.current) return;
+      scaleRef.current = S;
+      el.width = SPRITE_W * S;
+      el.height = SPRITE_H * S;
+      live.current.dirty = true;
+      start();
+    };
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
+    ro?.observe(el);
+    fit();
     const io = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(([e]) => ((onScreen = e.isIntersecting), start())) : null;
     io?.observe(el);
     document.addEventListener('visibilitychange', start);
@@ -149,6 +169,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
     return () => {
       cancelAnimationFrame(raf);
       io?.disconnect();
+      ro?.disconnect();
       document.removeEventListener('visibilitychange', start);
     };
   }, []);
@@ -158,7 +179,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       ref={canvas}
       width={SPRITE_W}
       height={SPRITE_H}
-      className={`px-art block w-full h-auto ${className}`}
+      className={`block w-full h-auto select-none ${className}`}
       style={{ aspectRatio: `${SPRITE_W} / ${SPRITE_H}` }}
       role="img"
       aria-label={title ?? 'Your character'}
