@@ -1,0 +1,204 @@
+import { useEffect, useMemo, useRef } from 'react';
+import { AVATAR_ITEMS, CHEST_ODDS, RARITY, normalizeLook, type AvatarItem } from '../data/avatar';
+import type { Rarity } from '../data/avatar';
+import type { Character } from '../lib/types';
+import { DECOR_SLOTS, type WorldDrop } from '../world/catalog';
+import { characterUrl } from '../world/px/garage';
+import { avatarPixels } from './PixelAvatar';
+import { Icon } from './Icon';
+
+/**
+ * The chest reel (2026-11-29): a strip of possible prizes slides past a marker, slows down and
+ * stops on what you won. The prize is already rolled and saved before the reel starts; the strip
+ * around it is just for show. Drawn in Squzo's own pixel style.
+ */
+
+export type ReelPrize = { kind: 'item'; item: AvatarItem } | { kind: 'world'; drop: WorldDrop } | { kind: 'skip' } | { kind: 'coins' };
+
+interface Tile {
+  key: string;
+  rarity: Rarity | 'skip';
+  /** A pixel picture (data URL) of your character wearing it, for clothes. */
+  img?: string;
+  /** Zoom the picture in on the head (hats, hair, glasses, faces). */
+  head?: boolean;
+  icon?: string;
+  color?: string;
+  name: string;
+}
+
+const TILE = 92; // tile width + gap, px
+const COUNT = 46;
+const WIN_AT = 40;
+
+function rarityHex(r: Rarity | 'skip'): string {
+  return r === 'skip' ? '#14b8a6' : RARITY[r].hex;
+}
+
+function weightedRarity(rand: () => number): Rarity {
+  const total = CHEST_ODDS.reduce((a, [, w]) => a + w, 0);
+  let x = rand() * total;
+  for (const [k, w] of CHEST_ODDS) {
+    x -= w;
+    if (x <= 0) return k;
+  }
+  return 'common';
+}
+
+function itemTile(item: AvatarItem, look: Character, key: string): Tile {
+  // Pictures are made once per item and kept (a few dozen tiny canvases).
+  let img = THUMBS.get(`${item.id}|${look.skin}|${look.hair}`);
+  if (!img) {
+    img = characterUrl(avatarPixels({ ...look, [item.slot]: item.id }));
+    if (THUMBS.size > 300) THUMBS.clear();
+    THUMBS.set(`${item.id}|${look.skin}|${look.hair}`, img);
+  }
+  return { key, rarity: item.rarity, img, name: item.name, head: HEAD_SLOTS.has(item.slot) };
+}
+const THUMBS = new Map<string, string>();
+const HEAD_SLOTS = new Set(['hair', 'hairColor', 'headwear', 'face', 'expression', 'skin']);
+
+function prizeTile(p: ReelPrize, look: Character): Tile {
+  if (p.kind === 'item') return itemTile(p.item, look, 'win');
+  if (p.kind === 'world')
+    return {
+      key: 'win',
+      rarity: p.drop.rarity,
+      icon: p.drop.kind === 'vehicle' ? '🚗' : p.drop.kind === 'paint' ? '🎨' : DECOR_SLOTS.find((x) => x.id === p.drop.slot)?.icon ?? '🏠',
+      color: p.drop.color,
+      name: p.drop.name,
+    };
+  if (p.kind === 'skip') return { key: 'win', rarity: 'skip', icon: '⏭', name: 'Skip Pass' };
+  return { key: 'win', rarity: 'legendary', icon: 'coin', name: 'Coins' };
+}
+
+/** The strip: random fillers by chest odds, now and then a near miss right next to the prize. */
+export function buildStrip(prize: ReelPrize, lookIn: Partial<Character> | undefined, rand: () => number = Math.random): Tile[] {
+  const look = normalizeLook(lookIn);
+  const byRarity = new Map<Rarity, AvatarItem[]>();
+  for (const it of AVATAR_ITEMS) {
+    if (it.unlock.kind !== 'chest' && it.unlock.kind !== 'shop') continue;
+    const list = byRarity.get(it.rarity) ?? [];
+    list.push(it);
+    byRarity.set(it.rarity, list);
+  }
+  const pick = (r: Rarity): AvatarItem | undefined => {
+    const list = byRarity.get(r) ?? byRarity.get('common') ?? [];
+    return list[Math.floor(rand() * list.length)];
+  };
+  const out: Tile[] = [];
+  for (let i = 0; i < COUNT; i++) {
+    if (i === WIN_AT) {
+      out.push(prizeTile(prize, look));
+      continue;
+    }
+    // A near miss: a legendary just past the prize, so it feels close.
+    const r = (i === WIN_AT + 1 || i === WIN_AT - 1) && rand() < 0.35 ? 'legendary' : weightedRarity(rand);
+    const it = pick(r);
+    if (it) out.push(itemTile(it, look, `f${i}`));
+  }
+  return out;
+}
+
+export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; look: Partial<Character> | undefined; onDone: () => void; skip: number }) {
+  const strip = useMemo(() => buildStrip(prize, look), [prize, look]);
+  const winAt = strip.findIndex((t) => t.key === 'win');
+  const rowRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const done = useRef(false);
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
+  // Where in the prize tile the marker stops (not always dead centre).
+  const jitter = useMemo(() => (Math.random() - 0.5) * TILE * 0.6, []);
+  const rare = prize.kind === 'item' ? prize.item.rarity : prize.kind === 'world' ? prize.drop.rarity : 'rare';
+  const ms = rare === 'legendary' || rare === 'mythic' ? 6200 : rare === 'epic' ? 5600 : 5000;
+  const finish = useRef<() => void>(() => {});
+
+  useEffect(() => {
+    const row = rowRef.current;
+    const box = boxRef.current;
+    if (!row || !box) return;
+    const reduced = document.documentElement.dataset.motion === 'reduce' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const half = box.clientWidth / 2;
+    const end = -(winAt * TILE + TILE / 2 - half + jitter);
+    const start = -(TILE * 2 - half);
+    let raf = 0;
+    let lastTile = -1;
+    const t0 = performance.now();
+    const place = (x: number) => {
+      row.style.transform = `translate3d(${Math.round(x * 2) / 2}px,0,0)`;
+    };
+    const land = () => {
+      if (done.current) return;
+      done.current = true;
+      cancelAnimationFrame(raf);
+      place(end);
+      row.children[winAt]?.classList.add('is-win');
+      try {
+        navigator.vibrate?.(60);
+      } catch {
+        // optional
+      }
+      setTimeout(() => doneRef.current(), reduced ? 200 : 900);
+    };
+    finish.current = land;
+    if (reduced) {
+      land();
+      return;
+    }
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / ms);
+      // Fast start, long slow finish (quintic ease-out).
+      const e = 1 - Math.pow(1 - t, 5);
+      const x = start + (end - start) * e;
+      place(x);
+      // A tiny tick as each tile passes the marker.
+      const under = Math.floor((half - x) / TILE);
+      if (under !== lastTile) {
+        lastTile = under;
+        box.classList.remove('tick');
+        void box.offsetWidth;
+        box.classList.add('tick');
+        if (t > 0.55) {
+          try {
+            navigator.vibrate?.(6);
+          } catch {
+            // optional
+          }
+        }
+      }
+      if (t < 1) raf = requestAnimationFrame(step);
+      else land();
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // A tap on the stage jumps to the end.
+  useEffect(() => {
+    if (skip > 0) finish.current();
+  }, [skip]);
+
+  return (
+    <div className="chest-reel" ref={boxRef} role="img" aria-label="Prize reel">
+      <div className="chest-reel-row" ref={rowRef}>
+        {strip.map((t) => (
+          <div key={t.key} className="chest-reel-tile" style={{ ['--r' as string]: rarityHex(t.rarity) }}>
+            {t.img ? (
+              <span className="chest-reel-pic">
+                <img src={t.img} alt="" className={`px-art ${t.head ? 'is-head' : ''}`} draggable={false} />
+              </span>
+            ) : (
+              <span className="chest-reel-icon">
+                <Icon name={t.icon} size={34} strokeWidth={1.8} />
+                {t.color && <span className="chest-reel-swatch" style={{ background: t.color }} />}
+              </span>
+            )}
+          </div>
+        ))}
+      </div>
+      <span className="chest-reel-marker" aria-hidden="true" />
+    </div>
+  );
+}
