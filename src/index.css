@@ -1581,3 +1581,8 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 @keyframes buy-toast-in { from { opacity: 0; transform: translateY(-120%); } to { opacity: 1; transform: none; } }
 @keyframes buy-toast-out { to { opacity: 0; transform: translateY(-120%); } }
 :root[data-motion='reduce'] .buy-toast, :root[data-motion='reduce'] .buy-toast.is-leaving { animation: none; }
+
+/* ---- Lite mode for slower Android phones (set in main.tsx, 2026-11-29) ----
+   Frosted glass (backdrop-filter) is redrawn every scroll frame; there it becomes a near-solid fill. */
+:root[data-lite] *, :root[data-lite] *::before, :root[data-lite] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-lite] header.sticky { background-color: color-mix(in srgb, var(--color-canvas, #0b0c10) 94%, transparent); }

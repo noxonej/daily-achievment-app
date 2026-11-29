@@ -16,6 +16,16 @@ import { AuthGate } from './components/AuthGate.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import { AppCrash } from './components/AppCrash.tsx'
 
+// Slower Android phones (few cores or little memory): drop the frosted-glass blurs, which have to be
+// redrawn on every scroll frame there and were the main cause of scroll lag (2026-11-29).
+try {
+  const nav = navigator as Navigator & { deviceMemory?: number }
+  const android = /Android/i.test(navigator.userAgent)
+  if (android && ((nav.deviceMemory ?? 8) <= 4 || (navigator.hardwareConcurrency ?? 8) <= 4)) document.documentElement.dataset.lite = '1'
+} catch {
+  // optional
+}
+
 // Errors nobody caught: written to the console (nothing is sent anywhere).
 window.addEventListener('error', (e) => console.error('[Squzo] Uncaught error:', e.error ?? e.message))
 window.addEventListener('unhandledrejection', (e) => console.error('[Squzo] Unhandled promise rejection:', e.reason))
