@@ -3,7 +3,7 @@ import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../compon
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
 import type { Base, ClipName } from '../char/anim';
 import type { Character } from '../../lib/types';
-import { isReduced, remember, restSpots, spotAt, useLife, type RestSpot } from './life';
+import { isReduced, remember, restSpots, useLife, type RestSpot } from './life';
 import { todayKey } from '../../lib/date';
 import { L } from '../../lib/lang';
 import './life.css';
@@ -552,14 +552,13 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const [running, setRunning] = useState(false);
   const runRef = useRef(false);
   const [jump, setJump] = useState<{ name: ClipName; key: number } | null>(null);
-  const held = useRef<{ dx: number; dy: number; run?: boolean } | null>(null);
+  const held = useRef<{ dx: number; dy: number; run?: boolean; to?: number; arrive?: () => void; stuck?: number } | null>(null);
   const walkRaf = useRef(0);
   /* daily life (2026-11-24): sit, sleep, small idle moments and reactions (see life.ts) */
   const spots = useMemo(() => restSpots((sl) => decorFor(world, sl)), [world]);
   const [rest, setRest] = useState<RestSpot | null>(() =>
     walkable && night && !remember('session', 'squzo-room-awake') ? spots.find((sp) => sp.kind === 'bed') ?? null : null,
   );
-  const [near, setNear] = useState<RestSpot | null>(null);
   // The keyboard handler is set up once, so it reads these through refs (never a stale value).
   const restRef = useRef(rest);
   restRef.current = rest;
@@ -634,17 +633,33 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     posRef.current = { x: r.kind === 'bed' ? r.x + 60 : r.x, y: 522 };
     setPos(posRef.current);
     setRest(null);
-    setNear(null);
     clear();
     poke();
   }
   function sitDown(sp: RestSpot) {
     setRest(sp);
-    setNear(null);
     setFacing(1);
     clear();
     poke();
   }
+  /** Tap a bed, couch or chair: walk over and lie down or sit. Tap it again (or yourself) to get up. */
+  function goRest(sp: RestSpot) {
+    if (restRef.current) {
+      const same = restRef.current.kind === sp.kind;
+      standUp();
+      if (same) return;
+    }
+    const target = sp.kind === 'bed' ? sp.x + 60 : sp.x;
+    const x = posRef.current.x;
+    if (Math.abs(target - x) < 4) {
+      sitDown(sp);
+      return;
+    }
+    walk(Math.sign(target - x) * 0.8, 0);
+    if (held.current) Object.assign(held.current, { to: target, arrive: () => sitDown(sp) });
+  }
+  const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const longPressed = useRef(false);
   // While walking, position and camera are moved straight on the page every frame (no React render,
   // no camera easing), so it stays smooth on a phone (2026-11-18 fix for "walking is very glitchy").
   const posRef = useRef(pos);
@@ -702,7 +717,6 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   }
   function walk(dx: number, dy: number) {
     if (restRef.current) standUp();
-    setNear(null);
     held.current = { dx, dy };
     if (dx) setFacing(dx > 0 ? 1 : -1);
     setMoving(true);
@@ -716,6 +730,18 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
       const p = posRef.current;
+      // Walking by itself to a couch or bed you tapped (2026-11-29).
+      if (h.to != null) {
+        const gap = h.to - p.x;
+        if (Math.abs(gap) < 4 || (h.stuck ?? 0) > 6) {
+          const arrive = h.arrive;
+          stopWalk();
+          arrive?.();
+          return;
+        }
+        h.dx = Math.sign(gap) * 0.8;
+        h.dy = Math.sign(522 - p.y) * (Math.abs(522 - p.y) > 3 ? 0.8 : 0);
+      }
       // Push the stick all the way (or hold Shift) to run.
       const run = !!h.run || Math.hypot(h.dx, h.dy) > 0.86;
       if (run !== runRef.current) {
@@ -729,6 +755,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       const loX = padSide === 'left' ? Math.max(90, padEdge / k) : 90;
       const x = Math.min(hiX, Math.max(loX, p.x + h.dx * v * dt));
       const y = Math.min(552, Math.max(500, p.y + h.dy * v * 0.32 * dt));
+      if (h.to != null) h.stuck = Math.abs(x - p.x) < 0.01 ? (h.stuck ?? 0) + 1 : 0;
       posRef.current = { x, y };
       placeChar();
       const target = clampX(size.w * frameAt - x * k);
@@ -752,7 +779,6 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     stickFade(overPad(posRef.current.x * k + (panRef.current ?? tx0)));
     runRef.current = false;
     setRunning(false);
-    setNear(spotAt(spotsRef.current, posRef.current.x));
     poke();
   }
   useEffect(() => () => cancelAnimationFrame(walkRaf.current), []);
@@ -834,6 +860,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     const dx = e.clientX - d.x;
     if (!d.moved && Math.abs(dx) > 6) {
       d.moved = true;
+      if (pressTimer.current) clearTimeout(pressTimer.current);
       (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     }
     if (d.moved) {
@@ -944,26 +971,49 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
             {walkable && !moving && !focus && (
               <button
                 type="button"
-                onClick={tap}
-                aria-label={lifeState === 'sleep' ? 'Your character is sleeping' : 'Say hi to your character'}
+                onClick={() => (restRef.current ? standUp() : tap())}
+                aria-label={lifeState === 'sleep' ? L('Wake up', 'Keltis') : rest ? L('Get up', 'Atsistoti') : 'Say hi to your character'}
                 className={`room-char-tap absolute pointer-events-auto ${character ? 'room-char-tap-big' : ''}`}
               />
             )}
           </div>
         )}
 
-        {/* sit / sleep / get up */}
-        {walkable && !moving && !focus && !placing && (near || rest) && (
-          <button
-            type="button"
-            onClick={() => (rest ? standUp() : near && sitDown(near))}
-            className="room-rest-chip absolute pointer-events-auto"
-            style={chipStyle(rest ?? near!, !!rest, posRef.current)}
-          >
-            <Icon name={rest ? (rest.kind === 'bed' ? '☀️' : '⬆') : near!.kind === 'bed' ? '🛏' : '🛋'} size={13} />
-            <span className="px-label">{rest ? (rest.kind === 'bed' ? L('Wake up', 'Keltis') : L('Get up', 'Atsistoti')) : near!.kind === 'bed' ? L('Sleep', 'Miegoti') : L('Sit', 'Sėstis')}</span>
-          </button>
-        )}
+        {/* sit / sleep: tap the bed, couch or chair itself (2026-11-29, was a button above the character).
+            Hold it to change that piece instead. */}
+        {walkable &&
+          !focus &&
+          !placing &&
+          spots.map((sp) => {
+            const [x, y, w, h] = rectOf(sp.kind);
+            const label = rest?.kind === sp.kind ? (sp.kind === 'bed' ? L('Wake up', 'Keltis') : L('Get up', 'Atsistoti')) : sp.kind === 'bed' ? L('Sleep', 'Miegoti') : L('Sit', 'Sėstis');
+            return (
+              <button
+                key={`rest-${sp.kind}`}
+                type="button"
+                aria-label={label}
+                className="room-rest-spot absolute"
+                style={{ left: `${(x / ROOM_W) * 100}%`, top: `${(y / ROOM_H) * 100}%`, width: `${(w / ROOM_W) * 100}%`, height: `${(h / ROOM_H) * 100}%`, zIndex: 3 }}
+                onPointerDown={() => {
+                  longPressed.current = false;
+                  if (pressTimer.current) clearTimeout(pressTimer.current);
+                  if (onTapSlot)
+                    pressTimer.current = setTimeout(() => {
+                      longPressed.current = true;
+                      onTapSlot(sp.kind);
+                    }, 550);
+                }}
+                onPointerUp={() => pressTimer.current && clearTimeout(pressTimer.current)}
+                onPointerLeave={() => pressTimer.current && clearTimeout(pressTimer.current)}
+                onPointerCancel={() => pressTimer.current && clearTimeout(pressTimer.current)}
+                onContextMenu={(e) => e.preventDefault()}
+                onClick={() => {
+                  if (longPressed.current) return;
+                  goRest(sp);
+                }}
+              />
+            );
+          })}
 
         {/* pets that live here: they wander about, tap one to take it along */}
         {!focus &&
@@ -1266,13 +1316,6 @@ function restStyle(r: RestSpot, big = false) {
     transform: 'translateX(-50%)',
     zIndex: '600',
   };
-}
-
-/** The Sit / Sleep / Get up button floats above the character. */
-function chipStyle(r: RestSpot, resting: boolean, p: { x: number; y: number }) {
-  const x = resting ? r.x : p.x;
-  const top = resting ? (r.kind === 'bed' ? r.y - 130 : r.y - 225) : p.y - 250;
-  return { left: `${(x / ROOM_W) * 100}%`, top: `${(Math.max(20, top) / ROOM_H) * 100}%`, transform: 'translate(-50%, -100%)', zIndex: 700 };
 }
 
 function charStyle(p: { x: number; y: number }, big = false) {
