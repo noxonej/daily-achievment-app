@@ -452,8 +452,8 @@ export interface RoomProps {
   character?: { look: Partial<Character>; mood?: number };
 }
 
-/** The character's width in room units (2026-11-27: 7 units per sprite pixel, was ~4.8). */
-export const CHAR_W = 224;
+/** The character's width in room units (overhaul 2026-11-30: 5.6 units per sprite pixel, was 7: more room around it). */
+export const CHAR_W = 180;
 /** Walking and running speed, room units per second (matched to the stride of each loop). */
 const WALK_SPEED = 250;
 const RUN_SPEED = 440;
