@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { needsProof, verifyRuleFor } from '../lib/verify';
+import type { QuestVerify } from '../lib/types';
 import { STAT_IDS, STATS, questStats, type StatId } from '../lib/irlStats';
 import { L, isLt } from '../lib/lang';
 import { Modal } from './Modal';
@@ -25,6 +27,7 @@ interface QuestFormModalProps {
     details?: string;
     measure?: QuestMeasure;
     stats?: StatId[];
+    verify?: QuestVerify;
   }) => void;
   initial?: Quest;
   defaultFrequency?: Frequency;
@@ -40,6 +43,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
   const [category, setCategory] = useState('Custom');
   const [statPick, setStatPick] = useState<StatId[]>([]);
   const [kind, setKind] = useState<'check' | 'note' | 'number'>('check');
+  const [proof, setProof] = useState<QuestVerify | 'auto'>('auto');
   const [unit, setUnit] = useState<MeasureUnit>('reps');
   const [target, setTarget] = useState('');
   const targetNum = Number(target.replace(',', '.'));
@@ -60,6 +64,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
       setIcon(q?.icon ?? '🎯');
       setCategory(q?.category ?? 'Custom');
       setStatPick(q?.stats ?? []);
+      setProof(q?.verify ?? 'auto');
       setKind(q?.measure ? 'number' : q?.promptForNote ? 'note' : 'check');
       setUnit(q?.measure?.unit ?? 'reps');
       setTarget(q?.measure ? String(q.measure.target) : '');
@@ -81,6 +86,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
       promptForNote: kind === 'note',
       details: details.trim() || undefined,
       stats: statPick.length ? statPick : undefined,
+      verify: kind === 'check' && proof !== 'auto' ? proof : undefined,
       // Keep the glass size and quick buttons you set on the quest when the unit stays the same.
       measure: kind === 'number' ? { ...(initial?.measure?.unit === unit ? initial.measure : {}), unit, target: targetNum } : undefined,
     });
@@ -168,6 +174,30 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
             </p>
           )}
         </div>
+
+        {kind === 'check' && (
+          <div>
+            <label className="block text-xs font-semibold text-slate-400 mb-1.5">How it’s proven</label>
+            <div className="grid grid-cols-4 gap-1.5">
+              {(['auto', 'timer', 'photo', 'check'] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  aria-pressed={proof === p}
+                  disabled={p === 'check' && needsProof({ title, description })}
+                  onClick={() => setProof(p)}
+                  className={`rounded-lg border py-2 text-xs font-bold transition ${proof === p ? 'border-amber-400/60 bg-amber-500/15 text-amber-200' : 'border-white/10 bg-white/5 text-slate-400'} disabled:opacity-35`}
+                >
+                  {{ auto: 'Auto', timer: 'Timer', photo: 'Photo', check: 'Check-in' }[p]}
+                </button>
+              ))}
+            </div>
+            <p className="mt-1 text-[11px] text-slate-500">
+              {verifyRuleFor({ title, description, verify: proof === 'auto' ? undefined : proof }).how}
+              {needsProof({ title, description, verify: proof === 'auto' ? undefined : proof }) ? ' XP needs this proof.' : ''}
+            </p>
+          </div>
+        )}
 
         <div>
           <label className="block text-xs font-semibold text-slate-400 mb-1.5">Frequency</label>

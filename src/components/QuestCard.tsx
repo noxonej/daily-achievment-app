@@ -1,6 +1,7 @@
 import type { Quest } from '../lib/types';
 import { TwistTag } from './TwistTag';
 import { QuestBadges } from './QuestBadges';
+import { ProofChip } from './verify/VerifySheet';
 import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import { InfoDisclosure } from './InfoDisclosure';
 import { FloatingReward } from './FloatingReward';
@@ -23,6 +24,8 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
   const { justCompleted } = useCompletionFx(completed);
   const { xp, crit } = questReward(periodKey, quest.id, quest.xp);
   const { state } = useApp();
+  // Ticked without the proof it needs: no XP, so no "+XP" pop either (overhaul stage 1).
+  const noXp = !!(quest.frequency === 'daily' ? state.dayLogs[periodKey] : state.weekLogs[periodKey])?.unproven?.includes(quest.id);
   // Each daily quest keeps its own streak, like a habit tracker; and how often it was done lately.
   const daily = quest.frequency === 'daily' && !quest.wildcardDate;
   const streak = daily ? questStreak(state, quest.id) : 0;
@@ -57,6 +60,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
           )}
           <TwistTag quest={quest} />
           <QuestBadges quest={quest} />
+          <span className="mt-1 flex"><ProofChip quest={quest} /></span>
           {(streak >= 2 || rate.of >= 7) && (
             <p className="mt-1 flex items-center gap-2 text-[11px] font-semibold">
               {streak >= 2 && (
@@ -79,7 +83,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
           >
             {DIFFICULTY_LABEL[quest.difficulty]}
           </span>
-          <span className="text-[11px] font-display font-bold text-amber-300">+{quest.xp} XP</span>
+          <span className={`text-[11px] font-display font-bold ${noXp ? 'text-slate-500 line-through' : 'text-amber-300'}`}>+{quest.xp} XP</span>
         </div>
       </button>
       {quest.details && (
@@ -93,7 +97,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
         </span>
       )}
       {justCompleted && <Burst x="34px" y="50%" color={crit ? 'var(--color-amber-300)' : 'var(--color-emerald-400)'} size={crit ? 1.5 : 1.1} sparks={crit ? 14 : 10} />}
-      {justCompleted && <FloatingReward xp={xp} crit={crit} />}
+      {justCompleted && !noXp && <FloatingReward xp={xp} crit={crit} />}
     </div>
   );
 }

@@ -8,7 +8,18 @@ import { buildWildcardQuestForDate, buildWeeklyWildcardQuestForWeek } from '../.
 import {  DIFFICULTY_XP } from '../../lib/xp';
 import { checkNote, noteDone } from '../../lib/questRules';
 import type { Action } from '../actions';
-import {  recomputeDailyLog, recomputeWeeklyLog, mondayKey, currentProgress, withProgress } from '../state';
+import {  recomputeDailyLog, recomputeWeeklyLog, mondayKey, currentProgress, withProgress, withQuestDone, periodKeyOf } from '../state';
+import { effectiveQuest, needsProof, photoUsedBefore, timerFinished, verifyRuleFor, PHOTO_HISTORY, PHOTO_MAX_AGE_MS, EVENING_HOUR } from '../../lib/verify';
+import { now, nowDate } from '../../lib/clock';
+import { creditGoal, goalCreditsLeft, plausibleSteps, linkedGoalKinds } from '../../lib/fairRewards';
+import type { Proven } from '../../lib/types';
+
+/** Highest believable total for typed-in amounts (a day / a week). */
+function plausibleMax(unit: string, freq: 'daily' | 'weekly'): number {
+  const day: Record<string, number> = { glasses: 30, km: 100, minutes: 1000, pages: 1000, reps: 5000 };
+  const max = day[unit] ?? 100000;
+  return freq === 'weekly' ? max * 7 : max;
+}
 
 export function questsSlice(state: AppState, action: Action): AppState | undefined {
   switch (action.type) {
@@ -17,7 +28,8 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const log = state.dayLogs[key];
       const text = action.text.trim().slice(0, 500);
       if (!log || !text) return state;
-      const first = !log.proofs?.[action.questId];
+      // The coin bonus is for proving a quest you finished today (not for any quest, done or not).
+      const first = !log.proofs?.[action.questId] && log.completedQuestIds.includes(action.questId) && !log.unproven?.includes(action.questId);
       return {
         ...state,
         bonusShards: (state.bonusShards ?? 0) + (first ? PROOF_BONUS : 0),
@@ -29,26 +41,73 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
     case 'TOGGLE_QUEST': {
       const quest = state.quests.find((q) => q.id === action.questId);
       if (!quest) return state;
+      const key = periodKeyOf(quest);
+      const log = quest.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
+      const isDone = !!log?.completedQuestIds.includes(quest.id);
+      const eff = effectiveQuest(state, quest, key);
+      // "No junk food"-type quests can only be known at the end of the day.
+      if (!isDone && quest.frequency === 'daily' && verifyRuleFor(eff).kind === 'evening' && nowDate().getHours() < EVENING_HOUR) return state;
+      // Ticking a quest that needs proof (timer, photo, real steps) without it: done, but no XP.
+      let next = withQuestDone(state, quest, !isDone, undefined, needsProof(eff));
+      // Unticking stops its timer too.
+      if (isDone && next.questTimer?.questId === quest.id) next = { ...next, questTimer: undefined };
+      return next;
+    }
 
-      if (quest.frequency === 'daily') {
-        const key = todayKey();
-        const existing = state.dayLogs[key];
-        const completed = existing ? [...existing.completedQuestIds] : [];
-        const idx = completed.indexOf(quest.id);
-        if (idx >= 0) completed.splice(idx, 1);
-        else completed.push(quest.id);
-        const newLog = recomputeDailyLog(state.quests, completed, existing);
-        return { ...state, dayLogs: { ...state.dayLogs, [key]: newLog } };
+
+    case 'VERIFY_QUEST': {
+      const quest = state.quests.find((q) => q.id === action.questId);
+      if (!quest || quest.archived) return state;
+      const key = periodKeyOf(quest);
+      const log = quest.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
+      // One proven completion per quest per day (or week): repeats change nothing.
+      if (log?.verified?.[quest.id]) return state;
+      const rule = verifyRuleFor(effectiveQuest(state, quest, key));
+      const at = now();
+      let proof: Proven;
+      let next: AppState = state;
+      if (action.proof.kind === 'timer') {
+        const t = state.questTimer;
+        if (rule.kind !== 'timer' || !t || t.questId !== quest.id || t.periodKey !== key || !timerFinished(t, at)) return state;
+        proof = { kind: 'timer', at, minutes: t.minutes };
+        next = { ...next, questTimer: undefined };
       } else {
-        const key = weekKey();
-        const existing = state.weekLogs[key];
-        const completed = existing ? [...existing.completedQuestIds] : [];
-        const idx = completed.indexOf(quest.id);
-        if (idx >= 0) completed.splice(idx, 1);
-        else completed.push(quest.id);
-        const newLog = recomputeWeeklyLog(state.quests, completed, existing);
-        return { ...state, weekLogs: { ...state.weekLogs, [key]: newLog } };
+        const { hash, takenAt } = action.proof;
+        if (rule.kind !== 'photo' || !/^[0-9a-f]{16}$/.test(hash) || at - takenAt > PHOTO_MAX_AGE_MS || takenAt - at > 5 * 60_000) return state;
+        if (photoUsedBefore(hash, state.proofHashes)) return state;
+        proof = { kind: 'photo', at, hash };
+        next = { ...next, proofHashes: [...(state.proofHashes ?? []), hash].slice(-PHOTO_HISTORY) };
       }
+      next = withQuestDone(next, quest, true, proof);
+      // A proven meditation / workout / study session also counts once today toward the matching
+      // year goal ("Meditate 100 days", "Do sport 150 times"...).
+      for (const g of next.goals) {
+        if (g.completedAt || !linkedGoalKinds(quest).includes(g.kind ?? '')) continue;
+        if (goalCreditsLeft(g, todayKey()) < 1) continue;
+        next = { ...next, goals: next.goals.map((x) => (x.id === g.id ? creditGoal(x, 1, todayKey()) : x)) };
+      }
+      return next;
+    }
+
+
+    case 'QUEST_TIMER': {
+      const t = state.questTimer;
+      const at = now();
+      if (action.op === 'start') {
+        const quest = state.quests.find((q) => q.id === action.questId);
+        if (!quest || quest.archived) return state;
+        const key = periodKeyOf(quest);
+        const rule = verifyRuleFor(effectiveQuest(state, quest, key));
+        const log = quest.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
+        if (rule.kind !== 'timer' || log?.verified?.[quest.id]) return state;
+        // Restarting the same quest keeps its progress; starting another one replaces the timer.
+        if (t && t.questId === quest.id && t.periodKey === key) return t.runningSince ? state : { ...state, questTimer: { ...t, runningSince: at } };
+        return { ...state, questTimer: { questId: quest.id, periodKey: key, minutes: rule.minutes ?? 10, doneMs: 0, runningSince: at } };
+      }
+      if (!t) return state;
+      if (action.op === 'pause') return t.runningSince ? { ...state, questTimer: { ...t, doneMs: t.doneMs + Math.max(0, at - t.runningSince), runningSince: null } } : state;
+      if (action.op === 'resume') return t.runningSince ? state : { ...state, questTimer: { ...t, runningSince: at } };
+      return { ...state, questTimer: undefined };
     }
 
 
@@ -142,6 +201,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
         noteMinWords: action.quest.noteMinWords,
         measure: action.quest.measure,
         ...(action.quest.stats?.length ? { stats: action.quest.stats } : {}),
+        ...(action.quest.verify ? { verify: action.quest.verify } : {}),
       };
       return { ...state, quests: [...state.quests, q] };
     }
@@ -155,6 +215,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
           // Editing a quest makes what you typed its real version, so drop today's twist.
           const updated = { ...q, ...action.updates };
           delete updated.twist;
+          if (!action.updates.verify && 'verify' in action.updates) delete updated.verify;
           if (action.updates.difficulty) updated.xp = DIFFICULTY_XP[action.updates.difficulty];
           return updated;
         }),
@@ -199,8 +260,10 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
           if (g.id !== action.goalId) return g;
           const next = { ...g, ...action.updates };
           next.target = Math.max(1, next.target);
-          next.progress = Math.max(0, Math.min(next.target, next.progress));
-          // Editing the target or progress can finish a goal or reopen a finished one.
+          // Editing can lower progress (fix a mistake) but never raise it: progress is earned day by day
+          // with + / the journal / proven quests (overhaul stage 1).
+          next.progress = Math.max(0, Math.min(next.target, next.progress, g.progress));
+          // Editing the target can finish a goal or reopen a finished one.
           next.completedAt = next.progress >= next.target ? g.completedAt ?? new Date().toISOString() : undefined;
           return next;
         }),
@@ -209,22 +272,19 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
 
 
     case 'ADJUST_GOAL_PROGRESS': {
+      const day = todayKey();
       return {
         ...state,
         goals: state.goals.map((g) => {
           if (g.id !== action.goalId) return g;
-          const nextProgress = Math.max(0, Math.min(g.target, g.progress + action.delta));
-          const wasComplete = !!g.completedAt;
-          const isComplete = nextProgress >= g.target;
-          return {
-            ...g,
-            progress: nextProgress,
-            completedAt: isComplete ? g.completedAt ?? new Date().toISOString() : wasComplete ? g.completedAt : undefined,
-          };
+          // Adding is limited per day ("Meditate 100 days" = 1 a day), so a month or year goal
+          // can't be finished in one evening by tapping +.
+          const delta = action.delta > 0 ? Math.min(action.delta, goalCreditsLeft(g, day)) : Math.max(action.delta, -g.progress);
+          if (delta === 0) return g;
+          return creditGoal(g, delta, day);
         }),
       };
     }
-
 
     case 'DELETE_GOAL': {
       return { ...state, goals: state.goals.filter((g) => g.id !== action.goalId) };
@@ -241,16 +301,17 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
           let delta: number;
           let nextLog: GoalLogEntry[];
           if (action.type === 'ADD_GOAL_LOG') {
-            delta = action.entry.amount;
-            nextLog = [...log, action.entry].slice(-500);
+            // Journal entries count toward the same daily limit as +.
+            delta = Math.min(action.entry.amount, goalCreditsLeft(g, todayKey()));
+            if (!(delta > 0)) return g;
+            nextLog = [...log, { ...action.entry, date: todayKey(), amount: delta }].slice(-500);
           } else {
             const e = log.find((x) => x.id === action.entryId);
             if (!e) return g;
             delta = -e.amount;
             nextLog = log.filter((x) => x.id !== action.entryId);
           }
-          const progress = Math.max(0, Math.min(g.target, Math.round((g.progress + delta) * 10) / 10));
-          return { ...g, log: nextLog, progress, completedAt: progress >= g.target ? g.completedAt ?? new Date().toISOString() : undefined };
+          return { ...creditGoal(g, delta, todayKey()), log: nextLog };
         }),
       };
     }
@@ -331,7 +392,9 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
     case 'SET_PROGRESS': {
       const quest = state.quests.find((q) => q.id === action.questId);
       if (!quest?.measure) return state;
-      return withProgress(state, quest, Math.max(0, action.value));
+      // Steps come from the phone only (sensor or Health sync). By hand you can only lower them.
+      if (quest.measure.unit === 'steps' && action.value > currentProgress(state, quest)) return state;
+      return withProgress(state, quest, Math.max(0, Math.min(action.value, plausibleMax(quest.measure.unit, quest.frequency))));
     }
 
 
@@ -340,7 +403,9 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       if (!(action.steps > 0)) return state;
       let next = state;
       for (const q of state.quests.filter((x) => x.measure?.unit === 'steps' && !x.archived)) {
-        next = withProgress(next, q, currentProgress(next, q) + Math.round(action.steps));
+        const total = currentProgress(next, q) + Math.round(action.steps);
+        // A day's steps can't be more than a person can walk since midnight.
+        next = withProgress(next, q, q.frequency === 'daily' ? Math.min(total, plausibleSteps(nowDate())) : total);
       }
       return next;
     }
@@ -350,7 +415,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       // Today's total from the phone's own step counter (Apple Health via a Shortcut, or a ?steps= link).
       // It already includes steps the app counted itself, so daily quests take the bigger number, and
       // weekly quests only get what's new, so nothing is counted twice.
-      const total = Math.round(action.steps);
+      const total = Math.min(Math.round(action.steps), plausibleSteps(nowDate()));
       if (!(total > 0)) return state;
       const today = todayKey();
       const before = state.stepSync?.date === today ? state.stepSync.steps : 0;
@@ -373,6 +438,8 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
 
     case 'ADD_RUN': {
       if (!(action.km > 0)) return state;
+      // Runs typed in by hand: at most 60 km a day (GPS runs are measured).
+      if (action.source === 'manual' && (state.runs ?? []).filter((r) => r.date === todayKey() && r.source === 'manual').reduce((a, r) => a + r.km, 0) + action.km > 60) return state;
       const km = Math.round(action.km * 100) / 100;
       const run: RunRecord = { id: `run-${Date.now()}`, date: todayKey(), km, seconds: Math.max(0, Math.round(action.seconds)), source: action.source };
       let next: AppState = { ...state, runs: [...(state.runs ?? []), run] };

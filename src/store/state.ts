@@ -4,8 +4,9 @@
  */
 import { cappedXp } from '../lib/xpCap';
 import { safeLink } from '../lib/url';
-import type { AppState, DayLog, Difficulty, Frequency, GoalTimeframe, LongTermGoal, PlanItem, Quest, WeekLog, WeekPlan, WeekdayId, MoneyAccount, QuestMeasure, MoneyState, SavingsGoal } from '../lib/types';
+import type { Proven, AppState, DayLog, Difficulty, Frequency, GoalTimeframe, LongTermGoal, PlanItem, Quest, WeekLog, WeekPlan, WeekdayId, MoneyAccount, QuestMeasure, MoneyState, SavingsGoal } from '../lib/types';
 import {  todayKey, weekKey } from '../lib/date';
+import { nowDate } from '../lib/clock';
 import { buildDefaultQuests } from '../data/defaultQuests';
 import { buildDefaultGoals } from '../data/defaultGoals';
 import { questReward } from '../lib/rewards';
@@ -134,6 +135,8 @@ export interface NewQuestInput {
   measure?: QuestMeasure;
   /** IRL stats it grows (round 2). */
   stats?: Quest['stats'];
+  /** How it's proven (overhaul stage 1); missing = automatic. */
+  verify?: Quest['verify'];
 }
 
 /** True when this goal's account holds only this goal's money (no other goal shares it). */
@@ -170,6 +173,20 @@ export function setBonusPct(pct: number) {
   currentBonusPct = pct;
 }
 
+/**
+ * Locks each newly ticked quest's XP for the period (overhaul stage 1): editing a quest's difficulty
+ * after ticking it can't raise what it already earned. A lock stays for the whole day/week.
+ */
+function lockXp(quests: Quest[], ids: string[], existing?: Record<string, number>): Record<string, number> | undefined {
+  let locked = existing;
+  for (const id of ids) {
+    if (locked?.[id] !== undefined) continue;
+    const q = quests.find((x) => x.id === id);
+    if (q) locked = { ...(locked ?? {}), [id]: q.xp };
+  }
+  return locked;
+}
+
 export function recomputeDailyLog(quests: Quest[], completedIds: string[], existing?: Partial<DayLog>): DayLog {
   // The wildcard quest is a bonus and doesn't count toward the "perfect day" requirement.
   const activeDaily = quests.filter((q) => q.frequency === 'daily' && !q.archived && !q.wildcardDate);
@@ -177,9 +194,12 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
   // Skipped quests (Skip Pass) always stay done for today, but earn nothing.
   const skipped = existing?.skipped ?? [];
   const completedQuestIds = skipped.length ? [...new Set([...completedIds, ...skipped])] : completedIds;
+  // Ticked without the proof they need (timer, photo, real steps): done for the day, but no XP.
+  const unproven = (existing?.unproven ?? []).filter((id) => completedQuestIds.includes(id));
+  const lockedXp = lockXp(quests, completedQuestIds, existing?.lockedXp);
   const earned = completedQuestIds.flatMap((id) => {
-    const q = skipped.includes(id) ? undefined : quests.find((x) => x.id === id);
-    return q ? [{ quest: q, xp: questReward(dateKey, id, q.xp).xp }] : [];
+    const q = skipped.includes(id) || unproven.includes(id) ? undefined : quests.find((x) => x.id === id);
+    return q ? [{ quest: q, xp: questReward(dateKey, id, lockedXp?.[id] ?? q.xp).xp }] : [];
   });
   // B8: at most DAILY_TYPE_CAP XP a day per quest type (Body, Mind, ...).
   const { xp: xpEarned, lost } = cappedXp(earned);
@@ -190,6 +210,8 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
     completedQuestIds,
     xpEarned: Math.round(xpEarned * (existing?.xpBoost ?? 1) * (1 + currentBonusPct / 100)),
     ...(currentBonusPct > 0 ? { bonusPct: currentBonusPct } : {}),
+    ...(lockedXp ? { lockedXp } : {}),
+    unproven: unproven.length ? unproven : undefined,
     xpCapped: lost > 0 ? lost : undefined,
     perfectDay,
     dailyQuestCount: activeDaily.length,
@@ -200,9 +222,11 @@ export function recomputeWeeklyLog(quests: Quest[], completedQuestIds: string[],
   // The weekly wildcard quest is a bonus and doesn't count toward "perfect week".
   const activeWeekly = quests.filter((q) => q.frequency === 'weekly' && !q.archived && !q.wildcardWeekKey);
   const wKey = weekKey();
+  const unproven = (existing?.unproven ?? []).filter((id) => completedQuestIds.includes(id));
+  const lockedXp = lockXp(quests, completedQuestIds, existing?.lockedXp);
   const xpEarned = completedQuestIds.reduce((sum, id) => {
-    const q = quests.find((x) => x.id === id);
-    return sum + (q ? questReward(wKey, id, q.xp).xp : 0);
+    const q = unproven.includes(id) ? undefined : quests.find((x) => x.id === id);
+    return sum + (q ? questReward(wKey, id, lockedXp?.[id] ?? q.xp).xp : 0);
   }, 0);
   const perfectWeek = activeWeekly.length > 0 && activeWeekly.every((q) => completedQuestIds.includes(q.id));
   return {
@@ -210,9 +234,37 @@ export function recomputeWeeklyLog(quests: Quest[], completedQuestIds: string[],
     weekKey: wKey,
     completedQuestIds,
     xpEarned,
+    ...(lockedXp ? { lockedXp } : {}),
+    unproven: unproven.length ? unproven : undefined,
     perfectWeek,
     weeklyQuestCount: activeWeekly.length,
   };
+}
+
+/** The current day's (daily) or week's (weekly) log key for a quest. */
+export function periodKeyOf(quest: Pick<Quest, 'frequency'>): string {
+  return quest.frequency === 'daily' ? todayKey() : weekKey();
+}
+
+/**
+ * Ticks or unticks a quest for today / this week (overhaul stage 1). With `proof`, it's recorded as
+ * proven; a quest that needs proof and has none is marked unproven (done, but no XP).
+ */
+export function withQuestDone(state: AppState, quest: Quest, done: boolean, proof?: Proven, needsProofNow = false): AppState {
+  const daily = quest.frequency === 'daily';
+  const key = periodKeyOf(quest);
+  const existing: Partial<DayLog & WeekLog> | undefined = daily ? state.dayLogs[key] : state.weekLogs[key];
+  const completed = (existing?.completedQuestIds ?? []).filter((id) => id !== quest.id);
+  const verified = { ...(existing?.verified ?? {}) };
+  if (proof) verified[quest.id] = proof;
+  let unproven = (existing?.unproven ?? []).filter((id) => id !== quest.id);
+  if (done) {
+    completed.push(quest.id);
+    if (needsProofNow && !verified[quest.id]) unproven = [...unproven, quest.id];
+  }
+  const patch = { ...existing, verified: Object.keys(verified).length ? verified : undefined, unproven };
+  if (daily) return { ...state, dayLogs: { ...state.dayLogs, [key]: recomputeDailyLog(state.quests, completed, patch) } };
+  return { ...state, weekLogs: { ...state.weekLogs, [key]: recomputeWeeklyLog(state.quests, completed, patch) } };
 }
 
 export const STARTER_BY_AREA: Record<string, string[]> = {
@@ -235,17 +287,20 @@ export function starterQuestTitles(areas: string[]): string[] {
   return picked;
 }
 
-/** Quests finished for real today (Skip Pass skips don't count, e.g. for unlocking the daily box). */
+/**
+ * Quests finished for real today (Skip Pass skips and quests ticked without the proof they need
+ * don't count, e.g. for unlocking the daily box).
+ */
 export function doneByHand(log: DayLog | undefined): number {
   if (!log) return 0;
-  const skipped = new Set(log.skipped ?? []);
+  const skipped = new Set([...(log.skipped ?? []), ...(log.unproven ?? [])]);
   return log.completedQuestIds.filter((id) => !skipped.has(id)).length;
 }
 
 export const CONTENT_VERSION = 7;
 
 export function mondayKey(): string {
-  const d = new Date();
+  const d = nowDate();
   d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   return todayKey(d);
 }

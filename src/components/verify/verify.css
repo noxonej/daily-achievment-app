@@ -1,0 +1,104 @@
+/* Quest proof sheet, proof chips and the floating quest timer (overhaul stage 1, 2026-11-30). */
+
+.proof-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 999px; padding: 1px 7px; font-size: 10.5px; font-weight: 700;
+  border: 1px solid color-mix(in oklab, var(--color-slate-400) 30%, transparent);
+  background: color-mix(in oklab, var(--color-slate-400) 9%, transparent);
+  color: var(--color-slate-300);
+  white-space: nowrap;
+}
+.proof-chip--ok { color: var(--color-emerald-300); border-color: color-mix(in oklab, var(--color-emerald-400) 35%, transparent); background: color-mix(in oklab, var(--color-emerald-500) 12%, transparent); }
+.proof-chip--warn { color: var(--color-amber-200); border-color: color-mix(in oklab, var(--color-orange-400) 35%, transparent); background: color-mix(in oklab, var(--color-orange-500) 10%, transparent); }
+.proof-chip--live { color: var(--color-amber-200); border-color: color-mix(in oklab, var(--color-amber-400) 45%, transparent); background: color-mix(in oklab, var(--color-amber-500) 14%, transparent); }
+.proof-chip--live svg { animation: proof-tick 1s steps(2, jump-none) infinite; }
+@keyframes proof-tick { from { opacity: 1; } to { opacity: 0.35; } }
+
+.verify-how {
+  display: flex; gap: 10px; align-items: flex-start;
+  border-radius: 14px; padding: 10px 12px;
+  background: color-mix(in oklab, var(--color-amber-500) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-amber-400) 22%, transparent);
+}
+.verify-how__icon {
+  flex: none; width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center;
+  background: color-mix(in oklab, var(--color-amber-500) 18%, transparent); color: var(--color-amber-300);
+}
+
+.verify-primary, .verify-secondary {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 16px; padding: 13px 16px; font-weight: 800; font-size: 15px;
+  transition: transform 160ms cubic-bezier(.2,.8,.2,1), background-color 160ms, opacity 160ms;
+}
+.verify-primary { background: var(--color-amber-500); color: #fff; box-shadow: 0 8px 22px -10px var(--color-amber-500); }
+.verify-primary:hover { background: var(--color-amber-400); }
+.verify-primary:disabled { opacity: 0.55; }
+.verify-primary:active, .verify-secondary:active { transform: scale(0.97); }
+.verify-secondary { background: color-mix(in oklab, var(--color-slate-400) 10%, transparent); border: 1px solid color-mix(in oklab, var(--color-slate-400) 22%, transparent); color: var(--color-slate-100); font-weight: 700; }
+.verify-primary--claim { background: var(--color-emerald-500); color: #03140c; box-shadow: 0 8px 22px -10px var(--color-emerald-500); animation: claim-ready 1.6s ease-in-out infinite; }
+.verify-primary--claim:hover { background: var(--color-emerald-400); }
+.verify-primary--claim.is-claimed { animation: claim-pop 420ms cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes claim-ready { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@keyframes claim-pop { 0% { transform: scale(0.94); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+/* Timer ring: the fill moves with a 1 s linear transition, so it glides between the once-a-second updates. */
+.verify-timer { position: relative; width: 188px; height: 188px; margin: 4px auto 0; }
+.verify-timer__ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.verify-timer__track { fill: none; stroke: color-mix(in oklab, var(--color-slate-400) 16%, transparent); stroke-width: 10; }
+.verify-timer__fill { fill: none; stroke: var(--color-amber-400); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1s linear, stroke 300ms; }
+.verify-timer.is-finished .verify-timer__fill { stroke: var(--color-emerald-400); }
+.verify-timer__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.verify-timer.is-running::after {
+  content: ''; position: absolute; inset: 14px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-amber-400) 14%, transparent), transparent 70%);
+  animation: timer-breathe 4s ease-in-out infinite; pointer-events: none;
+}
+@keyframes timer-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1); } }
+.verify-timer.is-finished .verify-timer__center { animation: claim-pop 520ms cubic-bezier(.34,1.56,.64,1) both; }
+
+.verify-photo {
+  position: relative; overflow: hidden; height: 176px; border-radius: 18px;
+  display: grid; place-items: center;
+  border: 2px dashed color-mix(in oklab, var(--color-slate-400) 28%, transparent);
+  background: color-mix(in oklab, var(--color-slate-400) 6%, transparent);
+}
+.verify-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: photo-in 360ms ease-out both; }
+.verify-photo.is-ok { border-style: solid; border-color: var(--color-emerald-400); }
+.verify-photo__scan {
+  position: absolute; left: 0; right: 0; height: 40%; top: -40%;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-amber-400) 30%, transparent), transparent);
+  animation: photo-scan 900ms ease-in-out infinite;
+}
+.verify-photo__ok {
+  position: absolute; bottom: 10px; left: 50%; translate: -50% 0;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+  background: var(--color-emerald-500); color: #03140c; font-weight: 800; font-size: 14px;
+  animation: claim-pop 480ms 120ms cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes photo-scan { to { top: 100%; } }
+@keyframes photo-in { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+
+.verify-proven { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0 4px; text-align: center; }
+.verify-proven__badge { width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center; background: color-mix(in oklab, var(--color-emerald-500) 18%, transparent); color: var(--color-emerald-300); animation: claim-pop 480ms cubic-bezier(.34,1.56,.64,1) both; }
+
+/* Floating pill while a quest timer runs (sits above the tab bar). */
+.timer-pill {
+  position: fixed; z-index: 45; left: 50%; translate: -50% 0;
+  bottom: calc(62px + max(0.75rem, env(safe-area-inset-bottom)) + 14px);
+  display: inline-flex; align-items: center; gap: 8px; max-width: calc(100vw - 32px);
+  padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+  background: var(--raised); color: var(--fg);
+  border: 1px solid color-mix(in oklab, var(--color-amber-400) 45%, transparent);
+  box-shadow: 0 10px 30px -12px rgba(0,0,0,0.6);
+  animation: pill-in 320ms cubic-bezier(.2,.9,.25,1.2) both;
+}
+.timer-pill > svg { color: var(--color-amber-300); }
+.timer-pill .num-px { color: var(--color-amber-300); font-size: 16px; }
+.timer-pill.is-finished { border-color: var(--color-emerald-400); }
+.timer-pill.is-finished > svg, .timer-pill.is-finished .num-px { color: var(--color-emerald-300); }
+.timer-pill:active { transform: scale(0.96); }
+@keyframes pill-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .verify-timer.is-running::after, .verify-primary--claim, .proof-chip--live svg, .verify-photo__scan { animation: none; }
+}

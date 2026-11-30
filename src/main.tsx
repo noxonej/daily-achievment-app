@@ -10,6 +10,7 @@ import '@fontsource/silkscreen/latin-400.css'
 import './index.css'
 import './lib/startupCleanup'
 import './lib/install'
+import { startClockGuard } from './lib/clock'
 import { requestPersistentStorage } from './lib/persist'
 import App from './App.tsx'
 import { AuthGate } from './components/AuthGate.tsx'
@@ -30,6 +31,8 @@ try {
 window.addEventListener('error', (e) => console.error('[Squzo] Uncaught error:', e.error ?? e.message))
 window.addEventListener('unhandledrejection', (e) => console.error('[Squzo] Unhandled promise rejection:', e.reason))
 
+// Rewards use server-checked time, so moving the phone's clock can't replay days (overhaul stage 1).
+startClockGuard()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary name="App" fallback={() => <AppCrash />}>

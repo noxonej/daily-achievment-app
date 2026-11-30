@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { VerifyHost } from './components/verify/VerifySheet';
 import { SleepOverlay, sleepTool } from './components/SleepTool';
 import { Header } from './components/Header';
 import { NavTabs, type ViewId } from './components/NavTabs';
@@ -177,6 +178,7 @@ export default function App() {
       <AutoSteps />
       <PlanReminderToast />
       <FocusTimer />
+      <VerifyHost />
       <RunTracker />
       <BreatheOverlay />
       <SleepOverlay />

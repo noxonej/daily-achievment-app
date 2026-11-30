@@ -1,6 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useBackToClose } from '../lib/backstack';
 import { useApp } from '../store/AppContext';
+import { verifyRuleFor } from '../lib/verify';
 import { todayKey } from '../lib/date';
 import { Icon } from './Icon';
 
@@ -48,6 +49,16 @@ function Session() {
   const [now, setNow] = useState(() => Date.now());
   const [finished, setFinished] = useState(false);
   useBackToClose(true, () => breathe.close());
+  /** Today's open breathing/meditation quest whose timer fits in the chosen length. */
+  function breathQuest() {
+    const log = state.dayLogs[todayKey()];
+    return state.quests.find((x) => {
+      if (x.archived || x.frequency !== 'daily' || x.measure || x.promptForNote || !/breath|meditat|mindful|calm/i.test(x.title)) return false;
+      if (log?.completedQuestIds.includes(x.id) && !log.unproven?.includes(x.id)) return false;
+      const rule = verifyRuleFor(x);
+      return rule.kind === 'timer' && (rule.minutes ?? 99) <= minutes;
+    });
+  }
 
   useEffect(() => {
     if (start === null || finished) return;
@@ -74,11 +85,10 @@ function Session() {
     if (start === null || finished || elapsed < total) return;
     setFinished(true);
     dispatch({ type: 'ADD_FOCUS_MINUTES', date: todayKey(), minutes });
-    // A breathing or meditation quest counts as done.
-    const today = todayKey();
-    const done = state.dayLogs[today]?.completedQuestIds ?? [];
-    const q = state.quests.find((x) => !x.archived && x.frequency === 'daily' && !x.measure && !x.promptForNote && /breath|meditat|mindful|calm/i.test(x.title) && !done.includes(x.id));
-    if (q) dispatch({ type: 'TOGGLE_QUEST', questId: q.id });
+    // A breathing / meditation quest that fits in this session is proven by its timer (started with
+    // the session, so the app checks the minutes really passed). Too short a session ticks nothing.
+    const q = breathQuest();
+    if (q && state.questTimer?.questId === q.id) dispatch({ type: 'VERIFY_QUEST', questId: q.id, proof: { kind: 'timer' } });
     try {
       navigator.vibrate?.([40, 60, 40]);
     } catch {
@@ -142,6 +152,8 @@ function Session() {
             onClick={() => {
               setStart(Date.now());
               setNow(Date.now());
+              const q = breathQuest();
+              if (q && !state.questTimer) dispatch({ type: 'QUEST_TIMER', op: 'start', questId: q.id });
             }}
             className="relative mt-6 w-full max-w-xs rounded-2xl bg-gradient-to-b from-teal-400 to-teal-600 text-white font-display text-lg font-bold py-4"
           >

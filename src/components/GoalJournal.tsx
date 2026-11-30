@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { goalCreditsLeft } from '../lib/fairRewards';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
 import { useApp } from '../store/AppContext';
@@ -88,7 +89,9 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
   const mins = Math.max(0, Math.round(Number(minutes) || 0));
   const kmNum = Math.max(0, Number(km.replace(',', '.')) || 0);
   const amount = unit === 'km' ? Math.round(kmNum * 10) / 10 : unit === 'hours' ? Math.round((mins / 60) * 10) / 10 : 1;
-  const valid = amount > 0 && (kind !== 'books' || !!text.trim());
+  // Same daily limit as the + button (overhaul stage 1).
+  const left = goalCreditsLeft(goal, todayKey());
+  const valid = amount > 0 && left > 0 && (kind !== 'books' || !!text.trim());
 
   function save() {
     if (!valid) return;
@@ -117,6 +120,11 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
   return (
     <Modal open={open} onClose={onClose} title={`Log a ${setup.noun}`}>
       <div className="space-y-4">
+        {left <= 0 && goal.progress < goal.target && (
+          <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-[13px] text-amber-100">
+            You’ve logged today’s amount for this goal. Come back tomorrow: steady days beat one big push.
+          </p>
+        )}
         {setup.textLabel && (
           <div>
             <label className="block text-xs font-semibold text-slate-400 mb-1.5">{setup.textLabel}</label>

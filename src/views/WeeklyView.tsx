@@ -1,4 +1,6 @@
 import { EditQuestsRow } from '../components/EditQuestsRow';
+import { verifyUi } from '../lib/verifyUi';
+import { opensProofSheet } from '../lib/verify';
 import { settings } from '../lib/settingsNav';
 import { t } from '../lib/prefs';
 import { useEffect, useRef, useState } from 'react';
@@ -95,7 +97,10 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
         <WildcardQuestCard
           quest={wildcard}
           completed={completed.includes(wildcard.id)}
-          onToggle={() => dispatch({ type: 'TOGGLE_QUEST', questId: wildcard.id })}
+          onToggle={() => {
+            if (opensProofSheet(state, wildcard, completed.includes(wildcard.id))) verifyUi.open(wildcard.id);
+            else dispatch({ type: 'TOGGLE_QUEST', questId: wildcard.id });
+          }}
           periodKey={key}
         />
       )}
@@ -144,7 +149,11 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
                 key={quest.id}
                 quest={quest}
                 completed={completed.includes(quest.id)}
-                onToggle={() => dispatch({ type: 'TOGGLE_QUEST', questId: quest.id })}
+                onToggle={() => {
+                  const done = completed.includes(quest.id);
+                  if (opensProofSheet(state, quest, done)) verifyUi.open(quest.id);
+                  else dispatch({ type: 'TOGGLE_QUEST', questId: quest.id });
+                }}
                 periodKey={key}
               />
             ),
