@@ -171,13 +171,14 @@ export function MeasureQuestCard({
               Start run
             </button>
           )}
-          {m.unit !== 'km' &&
+          {/* Steps only come from the phone (motion sensor or Health sync), never typed in (overhaul stage 1). */}
+          {m.unit !== 'km' && !isSteps &&
             quick.map((q) => (
               <button key={q} onClick={() => onSet(value + q)} className="rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-sm font-semibold text-slate-200 px-3 py-2 tabular-nums">
                 +{fmt(q)}
               </button>
             ))}
-          <form
+          {!isSteps && <form
             className="flex flex-1 min-w-[9rem] gap-1.5"
             onSubmit={(e) => {
               e.preventDefault();
@@ -197,7 +198,7 @@ export function MeasureQuestCard({
             <button type="submit" disabled={!entry || !(entryNum >= 0)} className="shrink-0 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white text-sm font-bold px-3">
               {m.unit === 'steps' ? 'Set' : 'Add'}
             </button>
-          </form>
+          </form>}
           {value > 0 && (
             <button onClick={() => onSet(0)} aria-label="Reset" className="rounded-lg text-xs text-slate-500 hover:text-slate-300 px-2">
               Reset
@@ -218,7 +219,7 @@ export function MeasureQuestCard({
                     : stepStatus === 'denied'
                       ? 'Motion access is off. Allow "Motion & Orientation" for this site in Settings → Safari.'
                       : stepStatus === 'no-sensor'
-                        ? 'No motion sensor here. Type your total, or sync from Apple Health.'
+                        ? 'No motion sensor here. Sync your steps from Apple Health to count them.'
                         : 'Paused. Tap Count steps to count while the app is open.')}
           </p>
           <button onClick={() => setHealthOpen(true)} className="shrink-0 rounded-full bg-white/[0.06] hover:bg-white/10 text-[11px] font-bold text-amber-300 px-2.5 py-1">

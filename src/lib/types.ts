@@ -43,6 +43,33 @@ export interface Quest {
   twist?: { date: string; baseTitle: string; baseDescription?: string; baseTarget?: number; baseNoteList?: number };
   /** IRL stats this quest grows (custom quests; built-in ones use their category). Added round 2, optional. */
   stats?: Array<'body' | 'mind' | 'wealth' | 'discipline' | 'social'>;
+  /** How this quest is proven (overhaul stage 1). Missing = worked out from the title (lib/verify.ts). */
+  verify?: QuestVerify;
+}
+
+export type QuestVerify = 'timer' | 'photo' | 'check';
+
+/** Proof that a quest was really done (overhaul stage 1). */
+export interface Proven {
+  kind: 'timer' | 'photo' | 'steps';
+  /** When it was proven (ms, trusted clock). */
+  at: number;
+  /** Timer: minutes that ran. */
+  minutes?: number;
+  /** Photo: fingerprint (also kept in AppState.proofHashes). */
+  hash?: string;
+}
+
+/** A running quest timer. Only one at a time: you can't meditate and read at once. */
+export interface QuestTimer {
+  questId: string;
+  /** Day key (daily quests) or week key (weekly) it was started for. */
+  periodKey: string;
+  minutes: number;
+  /** Time already done before the current run (pauses). */
+  doneMs: number;
+  /** When the current run started; null while paused. */
+  runningSince: number | null;
 }
 
 export type GoalTimeframe = 'weekly' | 'monthly' | 'yearly' | 'custom';
@@ -62,6 +89,8 @@ export interface LongTermGoal {
   kind?: 'books' | 'sport' | 'meditation' | 'skill' | 'art';
   /** Journal: each book read, each session done. Newest last. */
   log?: GoalLogEntry[];
+  /** Overhaul stage 1: progress added per day (YYYY-MM-DD → amount), for the daily limit. Last ~400 days. */
+  credits?: Record<string, number>;
 }
 
 /** One line in a goal's journal: a book, a sport session, a meditation... */
@@ -131,6 +160,12 @@ export interface DayLog {
   skipped?: string[];
   /** Proof answers ("what did you read?"), keyed by quest id. */
   proofs?: Record<string, string>;
+  /** Overhaul stage 1: quests proven today (timer, photo, real steps), keyed by quest id. */
+  verified?: Record<string, Proven>;
+  /** Quests ticked without the proof they need: they count for the day and streak, but give no XP. */
+  unproven?: string[];
+  /** Each quest's XP, fixed when it was ticked (so changing difficulty afterwards can't add XP). */
+  lockedXp?: Record<string, number>;
 }
 
 export interface WeekLog {
@@ -141,6 +176,9 @@ export interface WeekLog {
   weeklyQuestCount: number;
   notes?: Record<string, string>;
   progress?: Record<string, number>;
+  verified?: Record<string, Proven>;
+  unproven?: string[];
+  lockedXp?: Record<string, number>;
 }
 
 export interface UnlockedAchievement {
@@ -487,6 +525,10 @@ export interface AppState {
   chestsOpened: number;
   /** Shards granted by chests once every item is already owned. */
   bonusShards: number;
+  /** Overhaul stage 1: the one quest timer that's running or paused. */
+  questTimer?: QuestTimer;
+  /** Fingerprints of photos used as proof (newest last, capped), so a photo can't be used twice. */
+  proofHashes?: string[];
   /** XP earned outside quests, e.g. 10% of what you spend in the shop (2026-11-17). */
   bonusXp?: number;
   /** One-off coin gifts already paid out, by gift id, so a gift can never land twice. */

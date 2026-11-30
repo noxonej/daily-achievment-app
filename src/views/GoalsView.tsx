@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { goalCreditsLeft, goalDailyCap } from '../lib/fairRewards';
+import { todayKey } from '../lib/date';
 import { useApp } from '../store/AppContext';
 import { ProgressBar } from '../components/ProgressBar';
 import { GoalFormModal } from '../components/GoalFormModal';
@@ -154,6 +156,8 @@ function GoalCard({
   onEdit: () => void;
   onDelete: () => void;
 }) {
+  const cap = goalDailyCap(goal);
+  const left = goalCreditsLeft(goal, todayKey());
   return (
     <div id={`goal-${goal.id}`} className={`scroll-mt-24 rounded-2xl border p-4 ${goal.timeframe === 'yearly' ? 'goal-yearly border-amber-400/30' : 'border-white/10 bg-white/[0.03]'}`}>
       <div className="flex items-start gap-3">
@@ -194,6 +198,10 @@ function GoalCard({
       <GoalJournal goal={goal} />
 
       <div className="mt-3 flex items-center justify-end gap-2">
+        {/* Daily limit (overhaul stage 1): "Meditate 100 days" grows once a day. */}
+        <span className="mr-auto text-[11px] text-slate-500">
+          {goal.progress >= goal.target ? '' : left <= 0 ? 'Done for today · more tomorrow' : `Up to ${fmtCap(cap)} a day`}
+        </span>
         <button
           onClick={() => onAdjust(-1)}
           disabled={goal.progress <= 0}
@@ -204,12 +212,17 @@ function GoalCard({
         </button>
         <button
           onClick={() => onAdjust(1)}
+          disabled={left <= 0}
           aria-label={t('goals.more', { x: goal.title })}
-          className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 hover:bg-amber-500/30 text-amber-200 font-bold transition"
+          className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 hover:bg-amber-500/30 disabled:opacity-30 text-amber-200 font-bold transition active:scale-90"
         >
           +
         </button>
       </div>
     </div>
   );
+}
+
+function fmtCap(n: number): string {
+  return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }

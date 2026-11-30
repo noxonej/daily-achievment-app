@@ -170,13 +170,14 @@ export function GoalFormModal({ open, onClose, onSubmit, initial }: GoalFormModa
               <input
                 type="number"
                 min={0}
-                max={target}
+                max={Math.min(target, initial.progress ?? 0)}
                 value={progress}
-                onChange={(e) => setProgress(Math.max(0, Number(e.target.value) || 0))}
+                onChange={(e) => setProgress(Math.max(0, Math.min(initial.progress ?? 0, Number(e.target.value) || 0)))}
                 className="flex-1 min-w-0 rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white tabular-nums focus:outline-none focus:border-amber-400"
               />
               <span className="shrink-0 text-sm text-slate-400">of {target} {unit}</span>
             </div>
+            <p className="mt-1 text-[11px] text-slate-500">You can lower this to fix a mistake. Progress goes up day by day with + or your journal.</p>
           </div>
         )}
 

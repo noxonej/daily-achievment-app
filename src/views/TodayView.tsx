@@ -47,6 +47,8 @@ import { BackupNudge } from '../components/today/BackupNudge';
 import { ProofSheet } from '../components/ProofSheet';
 import { WellnessRow } from '../components/today/WellnessRow';
 import { proofFor } from '../lib/proof';
+import { verifyUi } from '../lib/verifyUi';
+import { opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
 
 function greeting(d: Date = new Date()): string {
@@ -79,7 +81,9 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   const [proof, setProof] = useState<{ quest: Quest; after: boolean } | null>(null);
   function tick(quest: Quest, isDone: boolean) {
     const swapped = !!state.dayLogs[todayKey()]?.swaps?.[quest.id];
-    if (!isDone && !swapped && proofFor(quest) && !state.dayLogs[todayKey()]?.proofs?.[quest.id]) setProof({ quest, after: false });
+    // Quests with real proof (timer, photo, evening check) open their proof sheet (overhaul stage 1).
+    if (opensProofSheet(state, quest, isDone)) verifyUi.open(quest.id);
+    else if (!isDone && !swapped && proofFor(quest) && !state.dayLogs[todayKey()]?.proofs?.[quest.id]) setProof({ quest, after: false });
     else dispatch({ type: 'TOGGLE_QUEST', questId: quest.id });
   }
   // Every Monday, last week's recap sits at the top of Today until dismissed.
