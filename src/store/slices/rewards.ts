@@ -6,6 +6,9 @@ import { addDaysToKey, todayKey } from '../../lib/date';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
+import { activeEvent, calendarDay, eventKey } from '../../lib/events';
+import { owns, worldOf } from '../../world/catalog';
+import { MAX_PLACED, freeSpot, layoutOf } from '../../world/room/layout';
 import {  ownership, recomputeDailyLog, doneByHand } from '../state';
 
 export function rewardsSlice(state: AppState, action: Action): AppState | undefined {
@@ -16,6 +19,34 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       const newOnes = action.ids.filter((id) => !existingIds.has(id)).map((id) => ({ id, unlockedAt: now }));
       if (newOnes.length === 0) return state;
       return { ...state, unlockedAchievements: [...state.unlockedAchievements, ...newOnes] };
+    }
+
+
+    case 'CLAIM_EVENT_DAY': {
+      // One door a day, only today's, only while the event runs, and only after a quest that really
+      // counted today (so it's a reward for showing up, not a free button). Changing the date can't
+      // open other doors: the day comes from the trusted clock.
+      const ev = activeEvent();
+      const day = ev ? calendarDay(ev) : 0;
+      if (!ev || !day || doneByHand(state.dayLogs[todayKey()]) === 0) return state;
+      const key = eventKey(ev);
+      const opened = state.events?.[key] ?? [];
+      if (opened.includes(day)) return state;
+      const r = ev.calendar![day - 1];
+      let next: AppState = { ...state, events: { ...(state.events ?? {}), [key]: [...opened, day] } };
+      if (r.coins) next = { ...next, bonusShards: (next.bonusShards ?? 0) + r.coins };
+      if (r.chest) next = { ...next, bonusChests: (next.bonusChests ?? 0) + 1 };
+      if (r.item) {
+        const world = worldOf(next);
+        if (owns(world, r.item)) next = { ...next, bonusShards: (next.bonusShards ?? 0) + 100 };
+        else {
+          // It's yours for good, and it goes straight into the room (you can move it or put it away).
+          const layout = layoutOf(world);
+          const placed = layout.length < MAX_PLACED ? [...layout, { uid: `ev-${key}-${day}`, id: r.item, ...freeSpot(world, layout, r.item) }] : layout;
+          next = { ...next, world: { ...world, paid: { ...world.paid, [r.item]: 0 }, layout: placed } };
+        }
+      }
+      return next;
     }
 
 

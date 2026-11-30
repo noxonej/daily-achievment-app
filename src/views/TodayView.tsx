@@ -48,6 +48,7 @@ import { ProofSheet } from '../components/ProofSheet';
 import { WellnessRow } from '../components/today/WellnessRow';
 import { proofFor } from '../lib/proof';
 import { verifyUi } from '../lib/verifyUi';
+import { EventCard } from '../components/event/EventCard';
 import { opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
 
@@ -344,6 +345,9 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           })}
         </div>
       )}
+
+      {/* Seasonal event (Christmas calendar), only while one runs (overhaul stage 4). */}
+      <EventCard onNavigate={onNavigate} />
 
       {/* Weekly quests sit right under the daily ones so they're never forgotten (2026-11-24). */}
       <WeeklyStrip onNavigate={onNavigate} />

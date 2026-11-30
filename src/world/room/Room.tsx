@@ -1,4 +1,6 @@
 import { HomeShell } from './shells';
+import { EventLayer } from './EventLayer';
+import { activeEvent } from '../../lib/events';
 import { useDaylight } from '../../lib/daylight';
 import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
@@ -541,6 +543,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const placing = decorating;
   // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
   const light = useDaylight(forced);
+  const season = activeEvent();
   const time = light.art;
   const night = time === 'night';
 
@@ -928,6 +931,8 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         }}
       >
         <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} />
+        {/* Seasonal ambience (Christmas snow and lights), drawn over the room, never saved into it. */}
+        {season && <EventLayer ev={season} win={windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)} dark={light.dark} />}
         {/* Daylight layer over the room and the character, so both share the same light. It glides
             between values (60 s), so the light changes like real evening light. */}
         <span className="room-daylight" style={{ backgroundColor: light.tint, opacity: light.tintAlpha, transitionDuration: forced ? '0.9s' : undefined }} aria-hidden="true" />

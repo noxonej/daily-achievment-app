@@ -5,6 +5,8 @@ import type { NewGoalInput, NewQuestInput } from './state';
 
 export type Action =
   | { type: 'TOGGLE_QUEST'; questId: string }
+  /** Open today's door of the running event's calendar (overhaul stage 4). */
+  | { type: 'CLAIM_EVENT_DAY' }
   /** Overhaul stage 1: complete a quest with proof. The reducer re-checks the proof. */
   | { type: 'VERIFY_QUEST'; questId: string; proof: { kind: 'timer' } | { kind: 'photo'; hash: string; takenAt: number } }
   /** The one quest timer: start (minutes come from the quest's rule), pause, resume, cancel. */

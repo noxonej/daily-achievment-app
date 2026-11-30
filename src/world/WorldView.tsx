@@ -1,4 +1,5 @@
 import './world.css';
+import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PurchaseSheet, PurchaseToast } from './Purchase';
@@ -172,7 +173,9 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
   const trophies = state.unlockedAchievements.length;
   const movable = !!slot && isMovable(slot);
   // Decorations: "leave empty" isn't needed any more (put things away instead).
-  const items = slot ? DECOR.filter((d) => d.slot === slot && !(isMovable(slot) && d.model === 'none')) : [];
+  // Seasonal items only show while their event runs, or once you own them (overhaul stage 4).
+  const season = activeEvent()?.id;
+  const items = slot ? DECOR.filter((d) => d.slot === slot && !(isMovable(slot) && d.model === 'none') && (!d.unlock.event || d.unlock.event === season || owns(world, d.id))) : [];
   const current = slot ? decorFor(world, slot) : null;
   const slotInfo = slot ? DECOR_SLOTS.find((s) => s.id === slot) : null;
   // A fresh purchase drops into the room the same way placing does.
