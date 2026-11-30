@@ -344,7 +344,7 @@ function AccountPicker({
             <span className="mt-2 text-sm font-bold text-white truncate max-w-full">{a.name}</span>
             <span className="text-[11px] text-slate-500 truncate max-w-full">{a.google ? a.google.email : a.level ? `Level ${a.level}` : 'New'}</span>
             {a.pinHash && (
-              <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-black/50 flex items-center justify-center text-slate-200">
+              <span className="theme-dark absolute top-2 right-2 w-6 h-6 rounded-full bg-black/50 flex items-center justify-center text-slate-200">
                 <Icon name="🔒" size={12} />
               </span>
             )}

@@ -263,14 +263,14 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           className={silhouette ? 'garage-silhouette' : ''}
         />
         <div className="absolute left-3 top-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
-          <div className="min-w-0 rounded-xl bg-black/55 backdrop-blur-sm px-2.5 py-1.5">
+          <div className="theme-dark min-w-0 rounded-xl bg-black/55 backdrop-blur-sm px-2.5 py-1.5">
             <p className="px-label text-[8px] leading-none" style={{ color: RARITY_COLOR[stage.rarity] }}>
               {RARITY_LABEL[stage.rarity]}
             </p>
             <p className="mt-1 font-display text-[16px] font-semibold text-[#fff] leading-tight truncate">{stage.name}</p>
             <p className="text-[11px] text-white/60 leading-tight truncate">{stage.maker}</p>
           </div>
-          <span className="shrink-0 rounded-full bg-black/55 backdrop-blur-sm px-2.5 py-1 num-px text-[17px] text-[#fff]">
+          <span className="theme-dark shrink-0 rounded-full bg-black/55 backdrop-blur-sm px-2.5 py-1 num-px text-[17px] text-[#fff]">
             {garageUsed(world)}/{spots === Infinity ? '∞' : Math.max(spots, garageUsed(world))}
             <span className="ml-1 font-sans text-[10px] font-semibold text-white/60">spots</span>
           </span>
