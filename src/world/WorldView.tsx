@@ -17,6 +17,7 @@ import {
   DECOR_SLOTS,
   PROPERTIES,
   canUnlock,
+  collectionCounts,
   decorFor,
   owns,
   ownsDecor,
@@ -111,6 +112,8 @@ export function WorldView() {
         ]}
       />
 
+      <CollectionStrip onOpen={setSection} />
+
       <div key={section} className="animate-view-right space-y-4">
         {section === 'room' && <RoomSection stats={stats} onBuy={buy} bought={bought} />}
         {section === 'garage' && <GarageSection stats={stats} onBuy={buy} bought={bought} />}
@@ -128,6 +131,42 @@ export function WorldView() {
         }}
       />
       <PurchaseToast item={toast} onDone={() => setToast(null)} />
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- collection */
+
+/** Owned out of total for homes, vehicles, decor, collectibles and the running event (overhaul stage 5). */
+function CollectionStrip({ onOpen }: { onOpen: (s: 'room' | 'garage' | 'homes') => void }) {
+  const { state } = useApp();
+  const world = worldOf(state);
+  const counts = useMemo(() => collectionCounts(world), [world]);
+  const go = { homes: 'homes', vehicles: 'garage', decor: 'room', collectibles: 'room', event: 'room' } as const;
+  return (
+    <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Your collection">
+      {counts.map((c) => {
+        const pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
+        const full = c.total > 0 && c.owned >= c.total;
+        return (
+          <button
+            key={c.id}
+            onClick={() => onOpen(go[c.id])}
+            className={`collect-chip shrink-0 min-w-[92px] rounded-2xl px-3 py-2 text-left ${c.id === 'event' ? 'collect-chip-event' : 'bg-white/[0.045]'}`}
+            aria-label={`${c.label}: ${c.owned} of ${c.total} owned`}
+          >
+            <span className="block text-[11px] font-semibold text-slate-400 leading-none">{c.label}</span>
+            <span className="mt-1 flex items-baseline gap-0.5">
+              <span className="num-px text-[17px] text-white leading-none">{c.owned}</span>
+              <span className="text-[11px] font-semibold text-slate-500">/{c.total}</span>
+              {full && <Icon name="✓" size={11} className="ml-1 text-emerald-400 self-center" />}
+            </span>
+            <span className="mt-1.5 block h-1 rounded-full bg-white/[0.08] overflow-hidden">
+              <span className="collect-bar block h-full rounded-full" style={{ width: `${Math.max(pct, c.owned ? 4 : 0)}%` }} />
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -525,7 +564,7 @@ function Thumb({ item, tier, trophies, books, locked }: { item: DecorItem; tier:
         </>
       )}
       {locked && (
-        <span className="absolute right-1.5 top-1.5 w-6 h-6 rounded-full bg-black/55 flex items-center justify-center text-white/80">
+        <span className="theme-dark absolute right-1.5 top-1.5 w-6 h-6 rounded-full bg-black/55 flex items-center justify-center text-white/80">
           <Icon name="🔒" size={12} />
         </span>
       )}
@@ -542,7 +581,11 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
   const shown = preview ? PROPERTIES.find((p) => p.id === preview) ?? null : null;
   return (
     <div>
-      <p className="text-[13px] text-slate-400">Every home is a different place: its own walls, view and style. Tap one to look inside before you move.</p>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="eyebrow">Homes</p>
+        <p className="text-[13px] font-semibold text-slate-400"><span className="text-white">{PROPERTIES.filter((p) => owns(world, p.id)).length}</span>/{PROPERTIES.length} owned</p>
+      </div>
+      <p className="mt-1 text-[13px] text-slate-400">Every home is a different place: its own walls, view and style. Tap one to look inside before you move.</p>
       <div className="mt-3 grid grid-cols-2 gap-2.5 rows-stagger">
         {PROPERTIES.map((p) => {
           const owned = owns(world, p.id);
@@ -553,7 +596,7 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
               <button onClick={() => setPreview(p.id)} className="block w-full text-left" aria-label={`Look inside ${p.name}`}>
                 <div className="relative">
                   <HomeThumb id={p.id} className={`aspect-[16/10] w-full ${!owned && !gate.ok ? 'car-card-lock' : ''}`} />
-                  <span className="absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[10px] font-bold text-white">
+                  <span className="theme-dark absolute left-2 top-2 flex items-center gap-1 rounded-full bg-black/55 px-2 py-1 text-[10px] font-bold text-white">
                     <Icon name={here ? '🏠' : owned ? '✓' : gate.ok ? '🔑' : '🔒'} size={11} />
                     {here ? 'Home' : owned ? 'Yours' : gate.ok ? 'Ready' : `LV ${p.unlock.level}`}
                   </span>
@@ -571,7 +614,15 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
                     Live here
                   </button>
                 ) : (
-                  <BuyButton gate={gate} coins={p.unlock.coins} small onClick={() => onBuy({ id: p.id, name: p.name, coins: p.unlock.coins })} verb="Move in" />
+                  <>
+                    {!gate.ok ? (
+                      <p className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 leading-snug">
+                        <Icon name="🔒" size={11} className="shrink-0" />
+                        <span className="min-w-0 truncate">{gate.text}</span>
+                      </p>
+                    ) : null}
+                    <BuyButton gate={gate} coins={p.unlock.coins} small onClick={() => onBuy({ id: p.id, name: p.name, coins: p.unlock.coins })} verb="Move in" />
+                  </>
                 )}
               </div>
             </div>

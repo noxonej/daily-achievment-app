@@ -806,3 +806,35 @@ export function tunedStats(v: Vehicle, parts: Partial<CarMods>): { hp: number; z
   const top = Math.round(v.stats.top * (1 + kit * 0.3 + stance + aero - wing * 0.2));
   return { hp, zeroTo100, top };
 }
+
+/* ---------------------------------------------------------------- collection counts (overhaul stage 5) */
+
+export interface CollectionCount {
+  id: 'homes' | 'vehicles' | 'decor' | 'collectibles' | 'event';
+  label: string;
+  owned: number;
+  total: number;
+}
+
+/**
+ * What you own out of everything there is, for the World summary.
+ * Decor counts real objects only (paints and floors come with homes, "nothing" options aren't items).
+ * Limited event items are counted on their own line, and only while the event runs or once you own one.
+ */
+export function collectionCounts(world: WorldState, d?: Date): CollectionCount[] {
+  const ev = activeEvent(d);
+  const objects = DECOR.filter((i) => i.model !== 'none' && i.slot !== 'wall' && i.slot !== 'floor');
+  const regular = objects.filter((i) => !i.unlock.event && i.slot !== 'collectible');
+  const collectibles = objects.filter((i) => !i.unlock.event && i.slot === 'collectible');
+  const limited = objects.filter((i) => i.unlock.event);
+  const out: CollectionCount[] = [
+    { id: 'homes', label: 'Homes', owned: PROPERTIES.filter((p) => owns(world, p.id)).length, total: PROPERTIES.length },
+    { id: 'vehicles', label: 'Vehicles', owned: ownedVehicles(world).length, total: VEHICLES.length },
+    { id: 'decor', label: 'Decor', owned: regular.filter((i) => ownsDecor(world, i)).length, total: regular.length },
+    { id: 'collectibles', label: 'Collectibles', owned: collectibles.filter((i) => ownsDecor(world, i)).length, total: collectibles.length },
+  ];
+  const evItems = ev ? limited.filter((i) => i.unlock.event === ev.id) : limited;
+  const evOwned = evItems.filter((i) => owns(world, i.id)).length;
+  if (ev || evOwned > 0) out.push({ id: 'event', label: ev ? ev.name : 'Limited', owned: evOwned, total: evItems.length });
+  return out;
+}
