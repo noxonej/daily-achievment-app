@@ -109,3 +109,12 @@
   transition: background-color 60s linear, opacity 60s linear; }
 .room-art-fade { animation: room-art-fade 2.4s ease-in-out forwards; }
 @keyframes room-art-fade { from { opacity: 1; } to { opacity: 0; } }
+
+/* ------------------------------------------- Seasonal ambience (overhaul stage 4, 2026-11-30) */
+.event-layer { z-index: 1; }
+.ev-flake { animation-name: ev-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes ev-fall { from { transform: translate(0, 0); } 50% { transform: translate(var(--drift, 6px), calc(var(--fall, 300px) * 0.5)); } to { transform: translate(0, var(--fall, 300px)); } }
+.ev-glow { animation: ev-twinkle 3.5s ease-in-out infinite; }
+@keyframes ev-twinkle { 0%, 100% { opacity: var(--o, 0.6); } 50% { opacity: 0.12; } }
+:root[data-motion='reduce'] :is(.ev-flake, .ev-glow) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ev-flake, .ev-glow { animation: none; } }

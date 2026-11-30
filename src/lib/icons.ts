@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  TreePine, Snowflake,
   Camera, Sofa, Frame, LampFloor, Grid3x3, RectangleHorizontal, Users, Building2, Mic, Ear, Video, Flag, Puzzle, Send, PersonStanding, Cat,
   Activity, Archive, Award, Backpack, Banknote, Bath, Bed, BedDouble, Bell, BookOpen, Brush, Bus, Cake, Calculator,
   Calendar, CalendarDays, Car, ChartColumn, Check, ChefHat, CircleCheck, CircleDashed, Clapperboard, ClipboardList,
@@ -31,7 +32,7 @@ const EMOJI_ICONS: Record<string, LucideIcon> = {
   '📱': Smartphone, '🎓': GraduationCap, '🎮': Gamepad2, '🛍': ShoppingBag, '⭐': Star, '⚔': Swords, '🧭': Compass,
   '📓': Notebook, '🌅': Sunrise, '🎲': Dices, '💧': Droplet, '🙏': HandHeart, '🥗': Salad, '☎': Phone, '🚀': Rocket,
   '🎵': Music, '📊': ChartColumn, '✍': PenLine, '🔄': RefreshCw, '🏔': Mountain, '⏳': Hourglass, '🛟': LifeBuoy,
-  '✈': Plane, '🎸': Guitar, '🍔': Utensils, '🚌': Bus, '🎁': Gift, '🏋': Dumbbell, '🗺': Map, '📦': Archive,
+  '✈': Plane, '🎸': Guitar, '🍔': Utensils, '🚌': Bus, '🎁': Gift, '🎄': TreePine, '❄': Snowflake, '🏋': Dumbbell, '🗺': Map, '📦': Archive,
   '👑': Crown, '🌙': Moon, '📰': Newspaper, '🤸': Activity, '😴': BedDouble, '🗣': Speech, '🍱': UtensilsCrossed,
   '💬': MessageCircle, '🌟': Sparkle, '🍳': CookingPot, '🪄': WandSparkles, '☁': Cloud, '📋': ClipboardList,
   '☀': Sun, '🎖': Medal, '⚙': Settings, '🌍': Globe, '🔒': Lock, '⚠': TriangleAlert, '🏍': Motorbike, '🏠': House,

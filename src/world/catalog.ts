@@ -1,4 +1,5 @@
 import type { AppState, CarMods, DecorSlot, DerivedStats, NumericStat, WorldState } from '../lib/types';
+import { activeEvent } from '../lib/events';
 import { SHAPES } from './px/cars';
 import { tl } from '../lib/i18n';
 
@@ -24,6 +25,8 @@ export interface Unlock {
   chest?: boolean;
   /** Legendary: only from a 0.3% chest drop or a legendary milestone pick. */
   legendary?: boolean;
+  /** Limited: only while this seasonal event runs (lib/events.ts). Kept forever once owned. */
+  event?: string;
 }
 
 export type View = 'city' | 'park' | 'skyline' | 'garden' | 'hills' | 'sea' | 'cliffs' | 'forest' | 'snow' | 'beach' | 'space' | 'jungle';
@@ -92,6 +95,8 @@ const free: Unlock = { level: 1, coins: 0 };
 /** Chest-only: a rare drop from reward chests, never in the shop. */
 const chest: Unlock = { level: 1, coins: 0, chest: true };
 const at = (level: number, coins: number, milestone?: Milestone): Unlock => ({ level, coins, milestone });
+/** Christmas-only item (seasonal event). */
+const xmas = (coins: number): Unlock => ({ level: 1, coins, event: 'xmas' });
 const streak = (days: number): Milestone => ({ stat: 'longestStreak', target: days, label: `Reach a ${days}-day streak` });
 const quests = (n: number): Milestone => ({ stat: 'totalQuestsCompleted', target: n, label: `Finish ${n} quests` });
 const goals = (n: number): Milestone => ({ stat: 'goalsCompleted', target: n, label: n === 1 ? 'Finish a long-term goal' : `Finish ${n} long-term goals` });
@@ -285,6 +290,13 @@ export const DECOR: DecorItem[] = [
   d('plant-bonsai', 'plant', 'Bonsai on a stand', 'bonsai', undefined, at(12, 900)),
   d('plant-fiddle', 'plant', 'Fiddle-leaf fig', 'fiddle', undefined, at(15, 1200)),
   d('plant-olive', 'plant', 'Olive tree', 'olive', undefined, at(20, 1600, perfect(14))),
+  // Christmas (seasonal event, overhaul 2026-11-30): buy them while Christmas runs, or open them
+  // in the Christmas calendar. Kept forever.
+  d('plant-xmastree', 'plant', 'Christmas tree', 'xmastree', undefined, xmas(450), undefined, 'Lights up at night. Christmas only.'),
+  d('art-wreath', 'art', 'Christmas wreath', 'wreath', undefined, xmas(300), undefined, 'Christmas only.'),
+  d('lamp-xmascandles', 'lamp', 'Candle arch', 'candles', undefined, xmas(350), undefined, 'Warm candlelight. Christmas only.'),
+  d('col-snowglobe', 'collectible', 'Snow globe', 'snowglobe', undefined, xmas(400), undefined, 'Christmas only.'),
+  d('rug-xmas', 'rug', 'Knitted Christmas rug', 'xmas', '#9b2c2c', xmas(500), undefined, 'Christmas only.'),
   // rugs
   d('rug-none', 'rug', 'No rug', 'none', undefined, free),
   d('rug-round', 'rug', 'Round rug', 'round', '#b98a6a', free),
@@ -600,6 +612,7 @@ export type Gate = { ok: true } | { ok: false; reason: 'level' | 'milestone' | '
 
 /** Can this be bought right now? Level and milestone first, then coins. */
 export function canUnlock(unlock: Unlock, stats: DerivedStats): Gate {
+  if (unlock.event && activeEvent()?.id !== unlock.event) return { ok: false, reason: 'chest', text: 'Limited: comes back next season' };
   if (unlock.legendary) return { ok: false, reason: 'chest', text: 'Legendary: 0.3% chest drop or a legendary pick' };
   if (unlock.chest) return { ok: false, reason: 'chest', text: 'Only from chests' };
   if (stats.level < unlock.level) return { ok: false, reason: 'level', text: `Reach level ${unlock.level}` };

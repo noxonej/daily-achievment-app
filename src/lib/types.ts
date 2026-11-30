@@ -525,6 +525,8 @@ export interface AppState {
   chestsOpened: number;
   /** Shards granted by chests once every item is already owned. */
   bonusShards: number;
+  /** Seasonal events (overhaul stage 4): calendar doors opened, by event key ("xmas-2026": [1, 2]). */
+  events?: Record<string, number[]>;
   /** Overhaul stage 1: the one quest timer that's running or paused. */
   questTimer?: QuestTimer;
   /** Fingerprints of photos used as proof (newest last, capped), so a photo can't be used twice. */

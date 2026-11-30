@@ -133,6 +133,23 @@ export const POSTERS: Record<string, (p: DrawProps) => React.ReactNode> = {
 
 export const ART: Record<string, (p: DrawProps & { night: boolean }) => React.ReactNode> = {
   none: () => null,
+  /** Christmas wreath with a red bow (Christmas event). */
+  wreath: ({ night }) => (
+    <g>
+      <circle cx={792} cy={172} r={44} fill="none" stroke="#1f6b3a" strokeWidth={22} />
+      {Array.from({ length: 16 }, (_, i) => {
+        const a = (i / 16) * Math.PI * 2;
+        return <circle key={i} cx={792 + Math.cos(a) * 44} cy={172 + Math.sin(a) * 44} r={7} fill={i % 2 ? '#2a7d45' : '#17572f'} />;
+      })}
+      {[0.3, 1.4, 2.6, 3.7, 4.9, 5.8].map((a, i) => (
+        <circle key={`b${i}`} cx={792 + Math.cos(a) * 46} cy={172 + Math.sin(a) * 46} r={4.5} fill={i % 2 ? '#dc2626' : '#fbbf24'} />
+      ))}
+      {night && [0.3, 2.6, 4.9].map((a, i) => <circle key={`g${i}`} cx={792 + Math.cos(a) * 46} cy={172 + Math.sin(a) * 46} r={10} fill="#fde68a" opacity={0.3} />)}
+      <path d="M792 216 l-20 -12 v22 Z M792 216 l20 -12 v22 Z" fill="#dc2626" />
+      <rect x={786} y={210} width={12} height={12} rx={2} fill="#b91c1c" />
+      <path d="M788 222 l-8 22 M796 222 l8 22" stroke="#dc2626" strokeWidth={5} />
+    </g>
+  ),
   poster: ({ c }) => (
     <Frame x={748} y={110} w={90} h={120}>
       <rect width={100} height={130} fill={tint(c, 0.7)} />
@@ -462,6 +479,23 @@ export const LIGHTS: Record<string, (p: DrawProps) => React.ReactNode> = {
 
 export const LAMPS: Record<string, (p: DrawProps) => React.ReactNode> = {
   none: () => null,
+  /** Christmas candle arch on a little table (Christmas event). */
+  candles: ({ night }) => (
+    <g>
+      <Shadow cx={376} cy={448} rx={30} ry={5} />
+      <rect x={350} y={402} width={52} height={6} rx={2} fill="#6b4a2f" />
+      <path d="M356 408 L354 446 M396 408 L398 446" stroke="#4a3220" strokeWidth={4} />
+      <path d="M352 402 Q376 352 400 402" fill="#7c4a26" />
+      <path d="M358 402 Q376 362 394 402" fill="#3b2414" />
+      {[[358, 392], [366, 378], [376, 372], [386, 378], [394, 392]].map(([x, y], i) => (
+        <g key={i}>
+          <rect x={x - 2} y={y - 10} width={4} height={10} fill="#f8f5ec" />
+          <ellipse cx={x} cy={y - 14} rx={2.5} ry={4} fill={night ? '#fde68a' : '#fbbf24'} />
+          {night && <circle cx={x} cy={y - 14} r={9} fill="#fde68a" opacity={0.3} />}
+        </g>
+      ))}
+    </g>
+  ),
   /** Classic floor lamp with a drum shade. */
   floor: ({ c, night }) => (
     <g>
@@ -532,6 +566,31 @@ const Pot = ({ x = 742, w = 40, h = 34, c = '#d9cfc2' }) => (
 
 export const PLANTS: Record<string, (p: DrawProps) => React.ReactNode> = {
   none: () => null,
+  /** Christmas tree (Christmas event, overhaul 2026-11-30): baubles, a star, lights that glow at night. */
+  xmastree: ({ night }) => {
+    const tiers: Array<[number, number, number]> = [[452 - 40, 46, 56], [452 - 86, 38, 52], [452 - 128, 30, 46], [452 - 164, 20, 38]];
+    const bulbs: Array<[number, number, string]> = [[748, 404, '#f87171'], [780, 398, '#fbbf24'], [758, 370, '#60a5fa'], [774, 352, '#f87171'], [752, 330, '#fbbf24'], [770, 318, '#a3e635'], [762, 300, '#f472b6'], [744, 384, '#a3e635'], [784, 372, '#60a5fa']];
+    return (
+      <g>
+        <Shadow cx={763} cy={454} rx={44} ry={6} />
+        <rect x={744} y={430} width={38} height={22} rx={3} fill="#9b2c2c" />
+        <rect x={744} y={430} width={38} height={5} fill="#c53030" />
+        <rect x={758} y={414} width={10} height={18} fill="#5a3d26" />
+        {tiers.map(([y, hw, h], i) => (
+          <path key={i} d={`M${763 - hw} ${y} L${763} ${y - h} L${763 + hw} ${y} Q${763} ${y + 8} ${763 - hw} ${y} Z`} fill={i % 2 ? '#1f6b3a' : '#2a7d45'} />
+        ))}
+        {tiers.map(([y, hw], i) => (
+          <path key={`s${i}`} d={`M${763 - hw + 4} ${y - 2} Q${763} ${y + 4} ${763 + hw - 4} ${y - 2}`} stroke="#e8f5e9" strokeWidth={2} fill="none" opacity={0.55} />
+        ))}
+        {bulbs.map(([x, y, c], i) => (
+          <circle key={i} cx={x} cy={y} r={night ? 4.5 : 4} fill={c} />
+        ))}
+        {night && bulbs.map(([x, y, c], i) => <circle key={`g${i}`} cx={x} cy={y} r={10} fill={c} opacity={0.28} />)}
+        <path d="M763 254 l4 9 l10 1 l-8 6 l3 10 l-9 -5 l-9 5 l3 -10 l-8 -6 l10 -1 Z" fill={night ? '#fde68a' : '#fbbf24'} />
+        {night && <circle cx={763} cy={268} r={16} fill="#fde68a" opacity={0.3} />}
+      </g>
+    );
+  },
   small: () => (
     <g>
       <Pot x={750} w={26} h={20} c="#c9785a" />
@@ -622,6 +681,16 @@ export const PLANTS: Record<string, (p: DrawProps) => React.ReactNode> = {
 /* ================================================================ RUGS (centre x 600, floor y 455–545) */
 
 export const RUGS: Record<string, (p: DrawProps) => React.ReactNode> = {
+  /** Knitted Christmas rug (Christmas event). */
+  xmas: () => (
+    <g>
+      <path d="M440 466 H760 L800 536 H400 Z" fill="#9b2c2c" />
+      <path d="M452 474 H748 L782 528 H418 Z" fill="none" stroke="#f8f5ec" strokeWidth={4} strokeDasharray="10 8" />
+      {[480, 540, 600, 660, 720].map((x, i) => (
+        <path key={x} d={`M${x} 488 l8 12 l-8 12 l-8 -12 Z`} fill={i % 2 ? '#f8f5ec' : '#2a7d45'} />
+      ))}
+    </g>
+  ),
   none: () => null,
   round: ({ c }) => (
     <g>
@@ -695,6 +764,23 @@ export const RUGS: Record<string, (p: DrawProps) => React.ReactNode> = {
 
 export const COLLECTIBLES: Record<string, (p: DrawProps) => React.ReactNode> = {
   none: () => null,
+  /** Snow globe with a tiny house on a stand (Christmas event). */
+  snowglobe: ({ night }) => (
+    <g>
+      <Shadow cx={1152} cy={454} rx={36} ry={6} />
+      <rect x={1126} y={420} width={52} height={32} rx={4} fill="#7a4a2a" />
+      <rect x={1122} y={414} width={60} height={10} rx={3} fill="#9a5d36" />
+      <circle cx={1152} cy={376} r={40} fill={night ? '#1e3a5f' : '#bfe3ff'} opacity={0.9} />
+      <path d="M1116 392 Q1152 380 1188 392 L1186 404 Q1152 416 1118 404 Z" fill="#f8fafc" />
+      <rect x={1140} y={372} width={24} height={20} fill="#b45309" />
+      <path d="M1136 374 L1152 358 L1168 374 Z" fill="#7f1d1d" />
+      <rect x={1149} y={381} width={6} height={11} fill={night ? '#fde68a' : '#451a03'} />
+      {[[1132, 350], [1166, 344], [1146, 336], [1176, 366], [1128, 372], [1158, 356]].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={2} fill="#fff" />
+      ))}
+      <ellipse cx={1138} cy={352} rx={9} ry={14} fill="#fff" opacity={0.25} transform="rotate(30 1138 352)" />
+    </g>
+  ),
   /** Acoustic guitar on a stand. */
   guitar: ({ c }) => (
     <g>
