@@ -103,3 +103,9 @@
 .room-stick-knob { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; border-radius: 9999px; pointer-events: none;
   background: radial-gradient(circle at 40% 35%, #fff, #d7dce5 60%, #aab2c0); box-shadow: 0 3px 0 rgba(0,0,0,.35), inset 0 -2px 0 rgba(0,0,0,.15); transition: transform .08s linear; }
 .room-stick:not(.room-stick-on) .room-stick-knob { transition: transform .18s cubic-bezier(.3,1.5,.5,1); }
+
+/* ------------------------------------------- Day and night (overhaul stage 3, 2026-11-30) */
+.room-daylight { position: absolute; inset: 0; z-index: 700; pointer-events: none; mix-blend-mode: multiply;
+  transition: background-color 60s linear, opacity 60s linear; }
+.room-art-fade { animation: room-art-fade 2.4s ease-in-out forwards; }
+@keyframes room-art-fade { from { opacity: 1; } to { opacity: 0; } }

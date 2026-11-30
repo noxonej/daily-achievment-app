@@ -1,4 +1,5 @@
 import { HomeShell } from './shells';
+import { useDaylight } from '../../lib/daylight';
 import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
 import type { Base, ClipName } from '../char/anim';
@@ -538,7 +539,9 @@ export function HomeThumb({ id, className = '' }: { id: string; className?: stri
 
 export function Room({ walkable = false, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character }: RoomProps) {
   const placing = decorating;
-  const time = forced ?? timeOfDay();
+  // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
+  const light = useDaylight(forced);
+  const time = light.art;
   const night = time === 'night';
 
   /* camera */
@@ -925,6 +928,9 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         }}
       >
         <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} />
+        {/* Daylight layer over the room and the character, so both share the same light. It glides
+            between values (60 s), so the light changes like real evening light. */}
+        <span className="room-daylight" style={{ backgroundColor: light.tint, opacity: light.tintAlpha, transitionDuration: forced ? '0.9s' : undefined }} aria-hidden="true" />
         {mat && matItem && <Materialise itemId={matItem.id} box={matItem.box} tier={(PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier} phase={mat.phase} />}
         {mat?.whole && (
           <span key={mat.key} className={`absolute inset-0 pointer-events-none mat-room-wrap is-${mat.phase}`} aria-hidden="true">
@@ -1134,6 +1140,19 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
   const lights = night || time === 'dusk' ? lightsFor(get, win, layout) : [];
   const svgRef = useRef<SVGSVGElement>(null);
   const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', world.decor, world.tints, layout, time, focus, trophies, books, hide]), PX_W, PX_H);
+  // Cross-fade when only the time of day changed (overhaul stage 3).
+  const [fadeFrom, setFadeFrom] = useState<string | null>(null);
+  const lastArt = useRef<{ time: TimeOfDay; pixels: string | null }>({ time, pixels: null });
+  useEffect(() => {
+    const was = lastArt.current;
+    if (pixels && was.pixels && was.pixels !== pixels && was.time !== time && !isReduced()) {
+      setFadeFrom(was.pixels);
+      const id = setTimeout(() => setFadeFrom(null), 2600);
+      lastArt.current = { time, pixels };
+      return () => clearTimeout(id);
+    }
+    if (pixels) lastArt.current = { time, pixels };
+  }, [pixels, time]);
   const placed = layout.flatMap((p) => {
     const item = itemOf(p);
     return item && p.uid !== hide ? [{ p, item, bottom: boxOf(p)[1] + boxOf(p)[3] }] : [];
@@ -1191,7 +1210,7 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
 
           {/* lighting: darken the room, then add the light of what you own */}
           {time === 'dusk' && <rect width={ROOM_W} height={ROOM_H} fill="#ff9a5a" opacity={0.1} style={{ mixBlendMode: 'multiply' }} />}
-          {night && <rect width={ROOM_W} height={ROOM_H} fill="#0c1230" opacity={0.55} style={{ mixBlendMode: 'multiply' }} />}
+          {night && <rect width={ROOM_W} height={ROOM_H} fill="#0c1230" opacity={0.46} style={{ mixBlendMode: 'multiply' }} />}
           {/* each light is a soft pool in its own colour that fades out smoothly (no visible disc edge) */}
           <defs>
             {lights.map((l, i) => (
@@ -1209,6 +1228,8 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
         </svg>
         {/* the same scene as pixel art (see px/pixelate.ts) */}
         {pixels && <img src={pixels} alt="" aria-hidden="true" className="px-art absolute inset-0 w-full h-full object-contain pointer-events-none" draggable={false} />}
+        {/* When the painted look changes with the time of day, the old picture fades out over the new one. */}
+        {fadeFrom && <img key={fadeFrom} src={fadeFrom} alt="" aria-hidden="true" className="px-art room-art-fade absolute inset-0 w-full h-full object-contain pointer-events-none" draggable={false} />}
     </>
   );
 });
