@@ -941,12 +941,27 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
   // 7b. asleep: tucked in under a duvet (the room turns the whole sprite on its side)
   if (pose.pose === 'sleep') {
     const b = pose.blanket ?? '#8fa3c0';
-    // Breathing under the duvet: its top edge rises a pixel.
+    // Overhaul stage 2 (2026-11-30): the room lays this sprite on its side, so x becomes "up".
+    // The old duvet was a 14-pixel box as tall as the shoulders are wide, so it stood up out of
+    // the bed like a crate. Now the body under it is cleared and the duvet is a low mound that
+    // follows a body lying down: highest over the shoulders and hips, lower at the knees, a little
+    // bump for the feet, and a turned-down band under the chin.
     const up = R.body && R.body < 0 ? 1 : 0;
-    rect(g, 9, 17 - up, 14, 13 + up, b);
-    rect(g, 9, 17 - up, 14, 2, shade(b, 0.3));
-    rect(g, 9, 19 - up, 14, 1, shade(b, -0.12));
-    rect(g, 21, 20, 2, 10, shade(b, -0.18));
+    for (let y = 16; y < N; y++) for (let x = 0; x < N; x++) g[y][x] = null;
+    const crest = (y: number) => (y < 26 ? 18 + up : 17);
+    for (let y = 16; y < 31; y++) {
+      const t = crest(y);
+      for (let x = 9; x <= t; x++) g[y][x] = b;
+      g[y][t] = shade(b, 0.22);
+      g[y][9] = shade(b, -0.2);
+    }
+    // Turned-down band (the duvet's lighter inside) right under the head.
+    for (let x = 9; x <= crest(16); x++) {
+      g[16][x] = shade(b, 0.38);
+      g[17][x] = shade(b, 0.3);
+    }
+    // A soft fold line along the body.
+    for (let y = 19; y < 29; y += 3) g[y][12] = shade(b, -0.1);
     return pad ? [...top, ...g] : g;
   }
   // 8. pet

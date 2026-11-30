@@ -224,7 +224,8 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
 
   return (
     <>
-      <div className="room-card relative world-scene-in h-[min(92vw,420px)]">
+      {/* Overhaul 2026-11-30: a little wider view of the room (was a square), so more of it fits around the character. */}
+      <div className="room-card relative world-scene-in h-[min(84vw,400px)]">
         <Room
           walkable={!placing}
           world={sceneWorld}

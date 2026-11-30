@@ -46,7 +46,8 @@ export function restSpots(get: (slot: 'bed' | 'seat' | 'chair') => DecorItem | u
   const bed = get('bed');
   if (bed && bed.model !== 'none') {
     const g = BED_GEOM[bed.model] ?? BED_GEOM.mattress;
-    out.push({ kind: 'bed', from: 90, to: 330, x: g.pillow + 82, y: g.top - 4, scale: 0.92, blanket: bed.color });
+    // Overhaul 2026-11-30: a little lower and further onto the pillow, so the duvet sits in the bed.
+    out.push({ kind: 'bed', from: 90, to: 330, x: g.pillow + 92, y: g.top + 4, scale: 0.98, blanket: bed.color });
   }
   const seat = get('seat');
   if (seat && seat.model !== 'none') {
