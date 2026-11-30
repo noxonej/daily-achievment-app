@@ -811,15 +811,16 @@ button:hover > .gear-spin, button:active > .gear-spin { transform: rotate(90deg)
 
 /* ---- Animation polish pass ---- */
 /* The tick inside a completed quest draws itself after the circle pops in. */
-.animate-check path { stroke-dasharray: 12; stroke-dashoffset: 0; animation: check-draw 0.32s ease-out 0.14s backwards; }
-@keyframes check-draw { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+/* A left-to-right wipe works for any icon. The old stroke-dasharray: 12 cut longer ticks in half. */
+.animate-check { animation: check-pop 0.38s var(--ease-spring) backwards, check-draw 0.32s ease-out 0.14s backwards; }
+@keyframes check-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 /* Pop-up content fades in just after its sheet arrives (opacity only, so nothing inside shifts). */
 .sheet-body-in { animation: sheet-body-in 0.32s ease-out 0.08s backwards; }
 @keyframes sheet-body-in { from { opacity: 0; } to { opacity: 1; } }
 /* A bright glint runs along a progress bar when it grows. */
 .bar-glint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent); width: 40%; transform: translateX(-110%); animation: bar-glint 0.8s var(--ease-out) 0.25s forwards; }
 @keyframes bar-glint { to { transform: translateX(260%); } }
-@media (prefers-reduced-motion: reduce) { .bar-glint { display: none; } .animate-check path { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bar-glint { display: none; } .animate-check { animation: none; } }
 :root[data-motion='reduce'] .bar-glint { display: none; }
 
 /* ===================== Squzo look: background, brand light, type =====================
@@ -1580,3 +1581,8 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 @keyframes buy-toast-in { from { opacity: 0; transform: translateY(-120%); } to { opacity: 1; transform: none; } }
 @keyframes buy-toast-out { to { opacity: 0; transform: translateY(-120%); } }
 :root[data-motion='reduce'] .buy-toast, :root[data-motion='reduce'] .buy-toast.is-leaving { animation: none; }
+
+/* ---- Lite mode for slower Android phones (set in main.tsx, 2026-11-29) ----
+   Frosted glass (backdrop-filter) is redrawn every scroll frame; there it becomes a near-solid fill. */
+:root[data-lite] *, :root[data-lite] *::before, :root[data-lite] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root[data-lite] header.sticky { background-color: color-mix(in srgb, var(--color-canvas, #0b0c10) 94%, transparent); }

@@ -167,7 +167,7 @@ function AvatarRing({
       </span>
       {dot && (
         <span className="absolute top-0 right-0 w-3 h-3">
-          <span className="absolute inset-0 rounded-full bg-rose-500 animate-ping opacity-60" />
+          <span className="absolute inset-0 rounded-full bg-rose-500 animate-ping opacity-60" style={{ animationIterationCount: 4 }} />
           <span className="absolute inset-0 rounded-full bg-rose-500 border-2 border-canvas" />
         </span>
       )}

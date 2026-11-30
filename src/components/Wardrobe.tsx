@@ -21,6 +21,7 @@ import {
 import { useWardrobeOpen, wardrobe } from '../lib/wardrobe';
 import { Avatar } from './Avatar';
 import { ChestArt } from './Chest';
+import { ChestReel, type ReelPrize } from './ChestReel';
 import { OpenBurst, PrizeHalo, StageLight } from './fx/RewardFx';
 import { Icon } from './Icon';
 import { Confetti } from './Confetti';
@@ -392,7 +393,8 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
   // light pours out in the prize colour) → reveal (the prize rises out of the chest).
   // Reworked 2026-11-24: smoother, rarity-aware anticipation, no hard cut between chest and prize,
   // and a tap during the build-up skips straight to the opening.
-  const [phase, setPhase] = useState<'closed' | 'charge' | 'opening' | 'reveal'>('closed');
+  const [phase, setPhase] = useState<'closed' | 'charge' | 'opening' | 'reel' | 'reveal'>('closed');
+  const [skipReel, setSkipReel] = useState(0);
   const [beat, setBeat] = useState(0);
   const [beats, setBeats] = useState(2);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -417,7 +419,8 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
     timers.current = [];
     setPhase('opening');
     buzz(70);
-    later(reduced() ? 150 : 620, () => setPhase('reveal'));
+    // The lid pops, then the prize reel slides out and lands on what you won (2026-11-29).
+    later(reduced() ? 150 : 480, () => setPhase(reduced() ? 'reveal' : 'reel'));
   }
 
   function openIt() {
@@ -443,17 +446,25 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
     setBeat(0);
     if (reduced()) return burst();
     setPhase('charge');
-    for (let i = 0; i < n; i++)
-      later(i * 330, () => {
+    // The reel does the build-up now, so the chest just gives a couple of quick knocks.
+    const k = Math.min(n, 2);
+    setBeats(k);
+    for (let i = 0; i < k; i++)
+      later(i * 260, () => {
         setBeat(i + 1);
         buzz(18 + i * 10);
       });
-    later(n * 330 + 120, burst);
+    later(k * 260 + 80, burst);
   }
   const drop = prize && typeof prize === 'object' && 'world' in prize ? prize.world : null;
   const item = prize && prize !== 'skip' && !drop ? (prize as AvatarItem) : null;
   const r = drop ? RARITY[drop.rarity] : item ? RARITY[item.rarity] : prize === 'skip' ? { ...RARITY.epic, hex: '#14b8a6', text: 'text-teal-300', label: 'Rare drop' } : RARITY.legendary;
   const remaining = stats.chestsAvailable;
+  const reelPrize = useMemo<ReelPrize | null>(
+    () => (prize === undefined ? null : drop ? { kind: 'world', drop } : prize === 'skip' ? { kind: 'skip' } : item ? { kind: 'item', item } : { kind: 'coins' }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [prize],
+  );
   const legendDrop = drop?.rarity === 'legendary' ? VEHICLES.find((v) => v.id === drop.id) : undefined;
 
   return (
@@ -464,7 +475,16 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
         <Icon name="✕" size={20} />
       </button>
 
-      {phase !== 'reveal' ? (
+      {phase === 'reel' && reelPrize ? (
+        <button type="button" onClick={() => setSkipReel((n) => n + 1)} className="w-full flex flex-col items-center" aria-label="Skip">
+          <ChestArt size={120} open glow={r.hex} />
+          <div className="w-full flex justify-center mt-5">
+            <ChestReel prize={reelPrize} look={state.character} skip={skipReel} onDone={() => setPhase('reveal')} />
+          </div>
+          <p className="mt-6 font-display text-xl font-extrabold text-white">Rolling…</p>
+          <p className="text-sm text-slate-400 mt-1">Tap to skip</p>
+        </button>
+      ) : phase !== 'reveal' ? (
         <button onClick={openIt} className="flex flex-col items-center" aria-label={phase === 'closed' ? 'Open chest' : 'Skip'}>
           <div className="relative" style={{ ['--charge' as string]: String(beats ? beat / beats : 0) }}>
             {phase === 'charge' && <span className="chest-leak is-charging" style={{ ['--ray' as string]: r.hex }} aria-hidden="true" />}
@@ -487,10 +507,6 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
       ) : (
         <div className="flex flex-col items-center text-center">
           <div className="relative">
-            {/* the open chest sinks away under the prize, so there's no hard cut */}
-            <span className="chest-sink" aria-hidden="true">
-              <ChestArt size={200} open glow={r.hex} />
-            </span>
             <PrizeHalo color={r.hex} big={drop?.rarity === 'legendary' || item?.rarity === 'legendary'} />
             {drop ? (
               <div className="prize-card relative w-[180px] h-[180px] rounded-[28%] flex items-center justify-center chest-prize-rise bg-gradient-to-b from-[#26324a] to-[#141a28] ring-1 ring-white/15" style={{ boxShadow: `0 24px 50px -20px #000, inset 0 0 0 2px ${r.hex}66` }}>
@@ -560,6 +576,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                 onClick={() => {
                   setPrize(undefined);
                   setBeat(0);
+                  setSkipReel(0);
                   setPhase('closed');
                 }}
                 className="rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-bold px-5 py-3"

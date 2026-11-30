@@ -13,6 +13,17 @@ export function useFlip(container: RefObject<HTMLElement | null>, key: unknown) 
   useLayoutEffect(() => {
     const root = container.current;
     if (!root) return;
+    // First time: nothing to slide from yet. Measure after the first paint, so opening the tab
+    // doesn't force an extra full layout before anything shows (2026-11-29 lag pass).
+    if (last.current.size === 0) {
+      const id = requestAnimationFrame(() => {
+        const top0 = root.getBoundingClientRect().top;
+        const first = new Map<string, number>();
+        root.querySelectorAll<HTMLElement>(':scope > [data-flip]').forEach((el) => first.set(el.dataset.flip!, el.getBoundingClientRect().top - top0));
+        if (last.current.size === 0) last.current = first;
+      });
+      return () => cancelAnimationFrame(id);
+    }
     const top = root.getBoundingClientRect().top;
     const next = new Map<string, number>();
     const skip = reducedMotion();

@@ -43,7 +43,7 @@ export function NowNextCard({ onOpenPlan }: { onOpenPlan: () => void }) {
       <div className="flex items-center justify-between mb-3">
         <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
           <span className="relative flex w-2 h-2">
-            <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-60" />
+            <span className="absolute inset-0 rounded-full bg-amber-400 animate-ping opacity-60" style={{ animationIterationCount: 4 }} />
             <span className="relative w-2 h-2 rounded-full bg-amber-400" />
           </span>
           {dayOver ? t('now.dayComplete') : t('now.rightNow')}

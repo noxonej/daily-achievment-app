@@ -775,7 +775,12 @@ function placeArm(lo: Grid, hi: Grid, cells: Array<{ c: number; r: number; col: 
   if ((pose === 'up' || pose === 'wave') && sleeve) put(hi, X(1), 16 + dy, sleeve);
 }
 
-function compose(look: Character, mood: number | undefined, step = 0, pose: Pose = { pose: 'stand' }, rig?: Rig): Grid {
+/**
+ * `pad` adds that many rows above the 32: the head and hats can bob above the top edge in a walk
+ * or run frame, and without room for them their top row and outline were cut off (the head looked
+ * like it glitched while walking, 2026-11-29). The result is then pad + 32 rows tall.
+ */
+function compose(look: Character, mood: number | undefined, step = 0, pose: Pose = { pose: 'stand' }, rig?: Rig, pad = 0): Grid {
   const R = rig ?? stepRig(step);
   const body = pose.pose === 'sleep' ? 0 : R.body ?? 0;
   const headY = pose.pose === 'sleep' ? 0 : body + (R.head ?? 0);
@@ -916,6 +921,23 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
   blit(g, armsLo, 0, body);
   blit(g, head, headX, headY);
   blit(g, raised, 0, body);
+  // What went above row 0 (head, hat, raised hands) lands in the extra rows on top.
+  const top: Grid = Array.from({ length: pad }, () => Array<string | null>(N).fill(null));
+  if (pad) {
+    const spill = (src: Grid, dx: number, dy: number) => {
+      for (let y = 0; y < -dy && y < N; y++)
+        for (let x = 0; x < N; x++) {
+          const c = src[y][x];
+          const ty = pad + y + dy;
+          const tx = x + dx;
+          if (c && ty >= 0 && tx >= 0 && tx < N) top[ty][tx] = c;
+        }
+    };
+    spill(back, headX, headY);
+    spill(torso, 0, body);
+    spill(head, headX, headY);
+    spill(raised, 0, body);
+  }
   // 7b. asleep: tucked in under a duvet (the room turns the whole sprite on its side)
   if (pose.pose === 'sleep') {
     const b = pose.blanket ?? '#8fa3c0';
@@ -925,14 +947,14 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
     rect(g, 9, 17 - up, 14, 2, shade(b, 0.3));
     rect(g, 9, 19 - up, 14, 1, shade(b, -0.12));
     rect(g, 21, 20, 2, 10, shade(b, -0.18));
-    return g;
+    return pad ? [...top, ...g] : g;
   }
   // 8. pet
   if (pet && PETS[pet.style] && !R.noPet) {
     const c = pet.c1 ?? (pet.style === 'robot' ? '#cbd5e1' : '#f1f5f9');
     sprite(g, 23, 22, step ? petStep(PETS[pet.style], step) : PETS[pet.style], { C: c, c: shade(c, 0.3), d: shade(c, -0.25), K: '#1b1512', W: WHITE, P: '#f9a8d4', Y: '#facc15', R: '#ef4444', O: '#f97316', B: '#38bdf8', S: '#cbd5e1', G: '#bef264' });
   }
-  return g;
+  return pad ? [...top, ...g] : g;
 }
 
 /** Which eyes can close for a blink (stars, hearts, visors and so on stay as they are). */
@@ -949,13 +971,18 @@ export function canBlink(look: Partial<Character> | undefined, mood?: number, fa
  * One animation frame as outlined pixels (rows = y). Used by the animated character
  * (src/world/char/CharacterSprite.tsx), which draws each frame once and then just shows it.
  */
+/**
+ * Two extra rows on top (see compose's `pad`), so a head that bobs up keeps its top row and
+ * outline. The returned grid is RIG_PAD + 32 rows tall; draw it RIG_PAD pixels higher.
+ */
+export const RIG_PAD = 2;
 export function riggedPixels(look: Partial<Character> | undefined, mood: number | undefined, pose: Pose, rig: Rig): (string | null)[][] {
-  return outlined(compose(normalizeLook(look), mood, 0, pose, { ...rig, noPet: true }));
+  return outlined(compose(normalizeLook(look), mood, 0, pose, { ...rig, noPet: true }, RIG_PAD));
 }
 
 function outlined(g: Grid): (string | null)[][] {
   const out: (string | null)[][] = g.map((row) => row.slice());
-  for (let y = 0; y < N; y++)
+  for (let y = 0; y < g.length; y++)
     for (let x = 0; x < N; x++) {
       if (g[y][x]) continue;
       const near = (dx: number, dy: number) => !!g[y + dy]?.[x + dx];
