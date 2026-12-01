@@ -103,6 +103,10 @@ const goals = (n: number): Milestone => ({ stat: 'goalsCompleted', target: n, la
 const perfect = (n: number): Milestone => ({ stat: 'totalPerfectDays', target: n, label: `Have ${n} perfect days` });
 const km = (n: number): Milestone => ({ stat: 'kmRun', target: n, label: `Run ${n} km in total` });
 const saved = (n: number): Milestone => ({ stat: 'savingsReached', target: n, label: n === 1 ? 'Reach a savings goal' : `Reach ${n} savings goals` });
+/** Free-content milestones (2026-12-01): things you find and learn, not buy. */
+const curios = (n: number): Milestone => ({ stat: 'curiosFound', target: n, label: `Find ${n} curios in your home` });
+const cards = (n: number): Milestone => ({ stat: 'cardsRead', target: n, label: `Read ${n} knowledge cards` });
+const lessons = (n: number): Milestone => ({ stat: 'lessonsLearned', target: n, label: `Pass ${n} Discover lessons` });
 const focus = (min: number): Milestone => ({ stat: 'focusTotal', target: min, label: `Focus for ${Math.round(min / 60)} hours in total` });
 
 export const PROPERTIES: Property[] = [
@@ -185,6 +189,7 @@ export const DECOR: DecorItem[] = [
   d('poster-potato', 'poster', 'Gym potato', 'funny-potato', undefined, at(4, 200), undefined, 'Not a couch potato any more.'),
   d('poster-ufo', 'poster', 'Cow abduction', 'funny-ufo', undefined, at(8, 450), undefined, 'They only wanted milk.'),
   d('poster-toast', 'poster', 'Toast of the town', 'funny-toast', undefined, at(6, 300)),
+  d('poster-periodic', 'poster', 'Periodic table print', 'periodic', undefined, at(1, 0, cards(10)), undefined, 'Free for curious minds.'),
   // wall art (between window and desk)
   d('art-none', 'art', 'Nothing', 'none', undefined, free),
   d('art-poster', 'art', 'Mountain poster', 'poster', '#f08a4b', free),
@@ -203,6 +208,7 @@ export const DECOR: DecorItem[] = [
   d('art-banana', 'art', 'Taped banana', 'banana', undefined, at(9, 999), undefined, 'Very serious, very expensive art.'),
   d('art-ufo', 'art', 'Cow abduction mini', 'funny-ufo', undefined, chest),
   d('art-gold', 'art', 'Gold-frame portrait', 'gold', '#d4a63a', at(30, 3500, goals(2))),
+  d('art-starchart', 'art', 'Star chart', 'starchart', undefined, at(1, 0, curios(30)), undefined, 'Rare. Only for patient explorers.'),
   // shelf above the desk
   d('shelf-none', 'shelf', 'No shelf', 'none', undefined, free),
   d('shelf-trophy', 'shelf', 'Trophy shelf', 'trophy', '#7a5236', free),
@@ -212,6 +218,7 @@ export const DECOR: DecorItem[] = [
   d('shelf-sneakers', 'shelf', 'Sneaker wall', 'sneakers', '#e5e7eb', at(17, 1500)),
   d('shelf-glass', 'shelf', 'Lit glass cabinet', 'glass', '#d9e7ee', at(26, 2600, streak(30))),
   d('shelf-glass-gold', 'shelf', 'Golden glass cabinet', 'glass', '#d4a63a', chest),
+  d('shelf-curio', 'shelf', 'Curio cabinet', 'curio', '#6b4a32', at(1, 0, curios(7)), undefined, 'Shows off what you found.'),
   // bed
   d('bed-mattress', 'bed', 'Floor mattress', 'mattress', '#8fa3c0', free, undefined, 'Everyone starts somewhere.'),
   d('bed-single', 'bed', 'Metal single bed', 'single', '#5b7fa8', at(3, 250)),
@@ -319,6 +326,7 @@ export const DECOR: DecorItem[] = [
   d('col-arcade', 'collectible', 'Arcade cabinet', 'arcade', '#1e3a8a', at(26, 3400, quests(300))),
   d('col-plinth', 'collectible', 'Champion trophy', 'plinth', '#d4a63a', at(40, 6000, goals(5))),
   d('col-cat-black', 'collectible', 'Cat tree (black cat)', 'cat', '#2b2b30', chest),
+  d('col-globe', 'collectible', 'Explorer\'s globe', 'globe', '#7a5236', at(1, 0, lessons(10)), undefined, 'Free for passing 10 lessons.'),
 ];
 
 /** Spots in the room: label, icon and where it is (room coordinates, for tap targets and the camera). */

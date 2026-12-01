@@ -15,6 +15,7 @@ import { QuestCard } from '../components/QuestCard';
 import { NoteQuestCard } from '../components/NoteQuestCard';
 import { MeasureQuestCard } from '../components/MeasureQuestCard';
 import { WildcardQuestCard } from '../components/WildcardQuestCard';
+import { KnowledgeTodayCard } from '../components/Discoveries';
 import { QuickTaskList } from '../components/QuickTaskList';
 import { DailyNoteBox } from '../components/DailyNoteBox';
 import { DailyInsight } from '../components/DailyInsight';
@@ -355,6 +356,9 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       {!rewardsOnTop && <CheckInCard />}
 
       <DailyBoxCard />
+
+      {/* One short, true thing a day (2026-12-01). */}
+      <KnowledgeTodayCard />
 
       {/* How you feel and the wellness tools come first: they set up the rest of the day. */}
       <MoodCheckIn />

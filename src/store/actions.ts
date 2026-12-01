@@ -117,6 +117,8 @@ export type Action =
   | { type: 'GIFT_COINS'; id: string; amount: number; chests?: number }
   | { type: 'ANSWER_DISCOVER'; questId: string; choice: number }
   | { type: 'SWAP_DISCOVER' }
+  | { type: 'FIND_CURIO' }
+  | { type: 'READ_KNOWLEDGE' }
   | { type: 'USE_SKIP_PASS'; questId: string }
   | { type: 'PRUNE_PLAN_EVENTS'; today: string }
   | { type: 'GUIDE_MARK'; key: string }

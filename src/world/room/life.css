@@ -72,3 +72,46 @@
 .room-hot { background: transparent; border-radius: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
 .room-hot:active, .room-rest-spot:active { background: rgba(255, 255, 255, .08); }
 .room-hot:focus-visible, .room-rest-spot:focus-visible { outline: 2px solid rgba(255, 255, 255, .7); outline-offset: 2px; }
+
+/* Today's curio on the floor (2026-12-01): a small pixel find that glints now and then. */
+.room-curio {
+  width: 3.4%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -85%);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+}
+.room-curio svg {
+  width: 100%;
+  height: 100%;
+}
+.room-curio::after {
+  content: '';
+  position: absolute;
+  right: -18%;
+  top: -18%;
+  width: 36%;
+  height: 36%;
+  background:
+    linear-gradient(#fff8d6, #fff8d6) center / 100% 22% no-repeat,
+    linear-gradient(#fff8d6, #fff8d6) center / 22% 100% no-repeat;
+  opacity: 0;
+  animation: curio-glint 3.2s steps(4) infinite;
+}
+@keyframes curio-glint {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.4); }
+  80% { opacity: 1; transform: scale(1); }
+  90% { opacity: 0.5; transform: scale(0.7); }
+}
+.room-curio:focus-visible {
+  outline: 2px solid var(--mood, #f59e0b);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-curio::after { animation: none; opacity: 0.8; transform: none; }
+}

@@ -121,5 +121,8 @@ export function computeDerivedStats(state: AppState): DerivedStats {
     moodDays: Object.keys(state.moods ?? {}).length,
     savingsReached: (state.money?.goals ?? []).filter((g) => (state.money.accounts.find((a) => a.id === g.accountId)?.amount ?? 0) >= g.target).length,
     perfectWeeks,
+    curiosFound: Object.keys(state.curios?.found ?? {}).length,
+    cardsRead: Object.keys(state.knowledge?.read ?? {}).length,
+    lessonsLearned: dayLogsArr.reduce((n, l) => n + Object.values(l.verified ?? {}).filter((v) => v?.kind === 'quiz').length, 0),
   };
 }

@@ -6,6 +6,7 @@ import { addDaysToKey, todayKey } from '../../lib/date';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
+import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
 import { activeEvent, calendarDay, eventKey } from '../../lib/events';
 import { owns, worldOf } from '../../world/catalog';
 import { MAX_PLACED, freeSpot, layoutOf } from '../../world/room/layout';
@@ -52,7 +53,28 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
 
     case 'GIFT_COINS': {
       if ((state.gifts ?? []).includes(action.id)) return state;
-      return { ...state, bonusShards: (state.bonusShards ?? 0) + action.amount, gifts: [...(state.gifts ?? []), action.id] };
+      const chests = Math.max(0, Math.min(10, Math.floor(action.chests ?? 0)));
+      return {
+        ...state,
+        bonusShards: (state.bonusShards ?? 0) + action.amount,
+        ...(chests ? { bonusChests: (state.bonusChests ?? 0) + chests } : {}),
+        gifts: [...(state.gifts ?? []), action.id],
+      };
+    }
+
+    case 'FIND_CURIO': {
+      // One a day, today's only (trusted day key), so it can't be farmed.
+      const day = todayKey();
+      if (state.curios?.found?.[day]) return state;
+      const found = trimDays({ ...(state.curios?.found ?? {}), [day]: curioFor(day).curio.id });
+      return { ...state, curios: { found }, bonusShards: (state.bonusShards ?? 0) + CURIO_COINS };
+    }
+
+    case 'READ_KNOWLEDGE': {
+      const day = todayKey();
+      if (state.knowledge?.read?.[day]) return state;
+      const read = trimDays({ ...(state.knowledge?.read ?? {}), [day]: cardFor(day).id });
+      return { ...state, knowledge: { read }, bonusShards: (state.bonusShards ?? 0) + CARD_COINS };
     }
 
     case 'OPEN_DAILY_BOX': {

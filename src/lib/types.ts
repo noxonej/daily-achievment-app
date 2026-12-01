@@ -607,6 +607,10 @@ export interface AppState {
   invite?: { by?: string; claimed?: string[] };
   /** Discover quests (2026-12-01): ids already given (oldest first) and the day you last asked for another. */
   discover?: { seen: string[]; swapDay?: string };
+  /** Curios found in your home: day → curio id (lib/curios.ts, 2026-12-01). */
+  curios?: { found: Record<string, string> };
+  /** Knowledge cards read: day → card id (data/knowledge.ts, 2026-12-01). */
+  knowledge?: { read: Record<string, string> };
 }
 
 /** A challenge quest: what to do each day. */
@@ -674,6 +678,10 @@ export interface DerivedStats {
   moodDays: number;
   savingsReached: number;
   perfectWeeks: number;
+  /** Free-content milestones (2026-12-01): curios found, knowledge cards read, lessons passed. */
+  curiosFound: number;
+  cardsRead: number;
+  lessonsLearned: number;
 }
 
 /** The stats that are plain numbers (what achievements can count). */
