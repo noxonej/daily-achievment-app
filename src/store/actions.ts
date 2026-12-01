@@ -10,6 +10,7 @@ export type Action =
   /** Overhaul stage 1: complete a quest with proof. The reducer re-checks the proof. */
   | { type: 'VERIFY_QUEST'; questId: string; proof: { kind: 'timer' } | { kind: 'photo'; hash: string; takenAt: number } }
   /** The one quest timer: start (minutes come from the quest's rule), pause, resume, cancel. */
+  | { type: 'CHECK_IN_QUEST'; questId: string; feel: 'easy' | 'good' | 'tough' }
   | { type: 'QUEST_TIMER'; op: 'start'; questId: string }
   | { type: 'QUEST_TIMER'; op: 'pause' | 'resume' | 'cancel' }
   | { type: 'SQUAD_ADD'; code: string }

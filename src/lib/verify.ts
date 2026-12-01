@@ -3,7 +3,9 @@
  *
  * Every quest gets a proof rule that fits what it asks for:
  * - steps:  real steps only (phone motion sensor or Apple Health sync). No typing a number in.
- * - timer:  meditation, reading, workouts, study... a timer has to actually run for the time.
+ * - session: meditation, reading, workouts, study... An app can't see you train, so these end with a
+ *           quick "how did it go?" check-in (easy / good / tough). A timer is there if you want one,
+ *           but it's never required. (2026-12-01: was a required timer, which felt wrong for training.)
  * - photo:  tidying, cleaning, organising, cooking: a fresh photo of the result.
  * - note:   written quests (journal, gratitude): the writing is the proof (questRules.ts).
  * - count:  other number quests (water, km): you log the amount, with sensible daily limits.
@@ -11,18 +13,18 @@
  *           so they can be checked from 18:00.
  * - check:  everything else that can't be measured (call a friend...). An honest check-in.
  *
- * Quests that need proof (steps, timer, photo) earn no XP when ticked without it. They still count
+ * Quests that need proof (steps, photo) earn no XP when ticked without it. They still count
  * for your streak and the day, so nobody is forced, but XP is only for proven work.
  */
 import type { AppState, Quest, QuestVerify } from './types';
 import { now } from './clock';
 import { todayKey, weekKey } from './date';
 
-export type VerifyKind = 'steps' | 'timer' | 'photo' | 'note' | 'count' | 'evening' | 'check';
+export type VerifyKind = 'steps' | 'session' | 'photo' | 'note' | 'count' | 'evening' | 'check';
 
 export interface VerifyRule {
   kind: VerifyKind;
-  /** Timer: minutes that must pass. */
+  /** Session: a sensible length, used for the optional timer. */
   minutes?: number;
   /** Short label for the chip on the card. */
   chip: string;
@@ -31,7 +33,15 @@ export interface VerifyRule {
 }
 
 /** Kinds where XP needs proof. */
-export const PROOF_KINDS: ReadonlySet<VerifyKind> = new Set(['steps', 'timer', 'photo']);
+export const PROOF_KINDS: ReadonlySet<VerifyKind> = new Set(['steps', 'photo']);
+
+/** How a session went (the check-in for training, reading, study, meditation). */
+export type SessionFeel = 'easy' | 'good' | 'tough';
+export const SESSION_FEELS: Array<{ id: SessionFeel; label: string; icon: string }> = [
+  { id: 'easy', label: 'Easy', icon: '😌' },
+  { id: 'good', label: 'Good', icon: '💪' },
+  { id: 'tough', label: 'Tough', icon: '🔥' },
+];
 
 /** Hour from which "evening" quests can be checked. */
 export const EVENING_HOUR = 18;
@@ -72,9 +82,10 @@ export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptFo
   const text = `${q.title} ${q.description ?? ''}`.toLowerCase();
   const own = q.verify;
   if (own === 'photo') return photoRule();
+  // 'timer' is the old name of a session quest (kept so saved quests still work).
   if (own === 'timer') {
     const k = RE.meditate.test(text) ? 'meditate' : RE.read.test(text) ? 'read' : RE.workout.test(text) ? 'workout' : 'study';
-    return timerRule(timerMinutes(text, k), k);
+    return sessionRule(timerMinutes(text, k), k);
   }
   if (own === 'check') {
     // A quest that needs proof can't be switched to a plain check-in (that would skip the proof).
@@ -84,10 +95,10 @@ export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptFo
   }
   if (RE.evening.test(q.title.toLowerCase())) return { kind: 'evening', chip: `From ${EVENING_HOUR}:00`, how: `You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.` };
   if (RE.photo.test(text)) return photoRule();
-  if (RE.meditate.test(text)) return timerRule(timerMinutes(text, 'meditate'), 'meditate');
-  if (RE.read.test(text)) return timerRule(timerMinutes(text, 'read'), 'read');
-  if (RE.workout.test(text)) return timerRule(timerMinutes(text, 'workout'), 'workout');
-  if (RE.study.test(text)) return timerRule(timerMinutes(text, 'study'), 'study');
+  if (RE.meditate.test(text)) return sessionRule(timerMinutes(text, 'meditate'), 'meditate');
+  if (RE.read.test(text)) return sessionRule(timerMinutes(text, 'read'), 'read');
+  if (RE.workout.test(text)) return sessionRule(timerMinutes(text, 'workout'), 'workout');
+  if (RE.study.test(text)) return sessionRule(timerMinutes(text, 'study'), 'study');
   return { kind: 'check', chip: 'Check-in', how: 'Tap when you’ve done it. Be honest with yourself.' };
 }
 
@@ -95,9 +106,9 @@ function photoRule(): VerifyRule {
   return { kind: 'photo', chip: 'Photo proof', how: 'Take a photo of the result. It stays on your phone.' };
 }
 
-function timerRule(minutes: number, k: 'meditate' | 'read' | 'workout' | 'study'): VerifyRule {
-  const what = { meditate: 'Start the timer and meditate', read: 'Start the timer and read', workout: 'Start the timer when you start training', study: 'Start the timer and focus' }[k];
-  return { kind: 'timer', minutes, chip: `${minutes} min timer`, how: `${what}. It counts when ${minutes} minutes have passed.` };
+function sessionRule(minutes: number, k: 'meditate' | 'read' | 'workout' | 'study'): VerifyRule {
+  const what = { meditate: 'Meditate', read: 'Read', workout: 'Train', study: 'Focus' }[k];
+  return { kind: 'session', minutes, chip: 'How did it go?', how: `${what} your way, about ${minutes} minutes. When you're done, tap how it went. Want a timer? It's there, but not needed.` };
 }
 
 /** True when ticking this quest without proof should earn no XP. */
@@ -151,7 +162,7 @@ export function photoUsedBefore(hash: string, history: string[] | undefined): bo
 }
 
 /**
- * Tapping a quest card: quests with real proof (timer, photo) or an evening check open the proof
+ * Tapping a quest card: session quests (for the check-in), photo quests and early evening checks open the
  * sheet instead of ticking at once. A ticked quest with proof also opens it (to show it's proven);
  * ticked without proof, a tap unticks as before.
  */
@@ -160,7 +171,7 @@ export function opensProofSheet(state: AppState, q: Quest, isDone: boolean): boo
   const rule = verifyRuleFor(effectiveQuest(state, q, key));
   const log = q.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
   if (isDone) return !!log?.verified?.[q.id];
-  return rule.kind === 'timer' || rule.kind === 'photo' || (rule.kind === 'evening' && new Date(now()).getHours() < EVENING_HOUR);
+  return rule.kind === 'session' || rule.kind === 'photo' || (rule.kind === 'evening' && new Date(now()).getHours() < EVENING_HOUR);
 }
 
 export type { QuestVerify };

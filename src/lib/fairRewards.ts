@@ -39,10 +39,10 @@ export function creditGoal(g: LongTermGoal, delta: number, day: string): LongTer
   return { ...g, progress, credits, completedAt: progress >= g.target ? g.completedAt ?? new Date().toISOString() : undefined };
 }
 
-/** Year-goal kinds a proven quest counts toward (a proven meditation → "Meditate 100 days"). */
+/** Year-goal kinds a finished session counts toward (a meditation check-in → "Meditate 100 days"). */
 export function linkedGoalKinds(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'>): string[] {
   const rule = verifyRuleFor(q);
-  if (rule.kind !== 'timer') return [];
+  if (rule.kind !== 'session') return [];
   const text = `${q.title} ${q.description ?? ''}`.toLowerCase();
   if (/meditat|breath|mindful/.test(text)) return ['meditation'];
   if (/work ?out|exercise|gym|train|yoga|sport|run|swim|move your body|cardio/.test(text)) return ['sport'];

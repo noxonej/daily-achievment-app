@@ -56,7 +56,7 @@ function Session() {
       if (x.archived || x.frequency !== 'daily' || x.measure || x.promptForNote || !/breath|meditat|mindful|calm/i.test(x.title)) return false;
       if (log?.completedQuestIds.includes(x.id) && !log.unproven?.includes(x.id)) return false;
       const rule = verifyRuleFor(x);
-      return rule.kind === 'timer' && (rule.minutes ?? 99) <= minutes;
+      return rule.kind === 'session' && (rule.minutes ?? 99) <= minutes;
     });
   }
 

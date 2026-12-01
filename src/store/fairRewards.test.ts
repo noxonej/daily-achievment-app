@@ -3,7 +3,7 @@ import { reducer } from './reducer';
 import { createInitialState } from './state';
 import { todayKey, weekKey } from '../lib/date';
 import { computeDerivedStats } from '../lib/stats';
-import { verifyRuleFor, hammingHex, minutesIn } from '../lib/verify';
+import { needsProof, verifyRuleFor, hammingHex, minutesIn } from '../lib/verify';
 import { goalDailyCap, plausibleSteps } from '../lib/fairRewards';
 import { dHash, detail } from '../lib/photoCheck';
 import { _resetClock, now, offsetFrom } from '../lib/clock';
@@ -31,9 +31,9 @@ afterEach(() => vi.useRealTimers());
 
 describe('proof rules', () => {
   it('picks a fitting rule from the quest', () => {
-    expect(verifyRuleFor(q({ title: 'Meditate 10 minutes' }))).toMatchObject({ kind: 'timer', minutes: 10 });
-    expect(verifyRuleFor(q({ title: 'Read 15 pages' }))).toMatchObject({ kind: 'timer', minutes: 15 });
-    expect(verifyRuleFor(q({ title: 'Move your body', description: 'Workout, walk, stretch — 20 minutes of movement.' }))).toMatchObject({ kind: 'timer', minutes: 20 });
+    expect(verifyRuleFor(q({ title: 'Meditate 10 minutes' }))).toMatchObject({ kind: 'session', minutes: 10 });
+    expect(verifyRuleFor(q({ title: 'Read 15 pages' }))).toMatchObject({ kind: 'session', minutes: 15 });
+    expect(verifyRuleFor(q({ title: 'Move your body', description: 'Workout, walk, stretch — 20 minutes of movement.' }))).toMatchObject({ kind: 'session', minutes: 20 });
     expect(verifyRuleFor(q({ title: 'Tidy your space' })).kind).toBe('photo');
     expect(verifyRuleFor(q({ title: 'Clean your desk' })).kind).toBe('photo');
     expect(verifyRuleFor(q({ title: 'No junk food' })).kind).toBe('evening');
@@ -42,8 +42,10 @@ describe('proof rules', () => {
     expect(verifyRuleFor(q({ title: 'Call a friend' })).kind).toBe('check');
     // A quest's own setting wins.
     expect(verifyRuleFor(q({ title: 'Call a friend', verify: 'photo' })).kind).toBe('photo');
-    // ...but a quest that needs proof can't be made a plain check-in.
-    expect(verifyRuleFor(q({ title: 'Meditate 10 minutes', verify: 'check' })).kind).toBe('timer');
+    // ...but a quest that needs proof (a photo) can't be made a plain tick.
+    expect(verifyRuleFor(q({ title: 'Tidy your desk', verify: 'check' })).kind).toBe('photo');
+    // Training can't be proven by an app: it's a session with a check-in, never XP-locked.
+    expect(needsProof(q({ title: 'Workout 20 minutes' }))).toBe(false);
   });
 
   it('reads minutes and hours from titles', () => {
@@ -54,8 +56,8 @@ describe('proof rules', () => {
 });
 
 describe('ticking without proof', () => {
-  it('a timer quest ticked by tap is done for the day but earns no XP', () => {
-    const m = q({ id: 'med', title: 'Meditate 10 minutes' });
+  it('a photo quest ticked by tap is done for the day but earns no XP', () => {
+    const m = q({ id: 'med', title: 'Tidy your desk' });
     let s = reducer(stateWith([m]), { type: 'TOGGLE_QUEST', questId: 'med' });
     expect(doneToday(s)).toContain('med');
     expect(xpToday(s)).toBe(0);
@@ -229,7 +231,7 @@ describe('goals', () => {
 
 describe('daily box and coins', () => {
   it('an unproven tick does not unlock the daily box', () => {
-    const m = q({ id: 'med', title: 'Meditate 10 minutes' });
+    const m = q({ id: 'med', title: 'Tidy your desk' });
     let s = reducer(stateWith([m]), { type: 'TOGGLE_QUEST', questId: 'med' });
     s = reducer(s, { type: 'OPEN_DAILY_BOX', reward: { kind: 'shards', amount: 100 } as never });
     expect(s.dailyBox.lastOpened).toBeNull();
@@ -279,5 +281,35 @@ describe('clock guard', () => {
     _resetClock({ active: true, offset: 0, max: Date.now() + 3 * 3600_000 });
     expect(now()).toBeGreaterThan(Date.now() + 2 * 3600_000);
     _resetClock();
+  });
+});
+
+describe('session check-in (2026-12-01)', () => {
+  it('training ends with "how did it go?" and gives full XP once', () => {
+    const w = q({ id: 'gym', title: 'Workout 20 minutes' });
+    let s = reducer(stateWith([w]), { type: 'CHECK_IN_QUEST', questId: 'gym', feel: 'tough' });
+    expect(doneToday(s)).toContain('gym');
+    const xp = xpToday(s);
+    expect(xp).toBeGreaterThan(0);
+    expect(s.dayLogs[todayKey()].verified?.gym).toMatchObject({ kind: 'checkin', feel: 'tough' });
+    // Checking in again the same day changes nothing.
+    s = reducer(s, { type: 'CHECK_IN_QUEST', questId: 'gym', feel: 'easy' });
+    expect(xpToday(s)).toBe(xp);
+    expect(s.dayLogs[todayKey()].verified?.gym?.feel).toBe('tough');
+  });
+
+  it('a check-in counts once a day toward the matching year goal', () => {
+    const w = q({ id: 'gym', title: 'Workout 20 minutes' });
+    const g = { id: 'g1', title: 'Sport 150 times', kind: 'sport', target: 150, progress: 0, unit: 'sessions', timeframe: 'yearly', createdAt: '2026-01-01' } as unknown as LongTermGoal;
+    const s = reducer(stateWith([w], [g]), { type: 'CHECK_IN_QUEST', questId: 'gym', feel: 'good' });
+    expect(s.goals[0].progress).toBe(1);
+  });
+
+  it('only session quests take a check-in, and only with a real answer', () => {
+    const t = q({ id: 'desk', title: 'Tidy your desk' });
+    const w = q({ id: 'gym', title: 'Workout 20 minutes' });
+    const base = stateWith([t, w]);
+    expect(reducer(base, { type: 'CHECK_IN_QUEST', questId: 'desk', feel: 'good' })).toBe(base);
+    expect(reducer(base, { type: 'CHECK_IN_QUEST', questId: 'gym', feel: 'great' as never })).toBe(base);
   });
 });

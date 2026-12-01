@@ -3,7 +3,7 @@ import { Modal } from '../Modal';
 import { Icon } from '../Icon';
 import { useApp } from '../../store/AppContext';
 import { periodKeyOf } from '../../store/state';
-import { effectiveQuest, timerElapsedMs, timerFinished, verifyRuleFor, EVENING_HOUR, type VerifyRule } from '../../lib/verify';
+import { effectiveQuest, timerElapsedMs, timerFinished, verifyRuleFor, EVENING_HOUR, PROOF_KINDS, SESSION_FEELS, type SessionFeel, type VerifyRule } from '../../lib/verify';
 import { checkPhoto, saveThumb, PHOTO_PROBLEM_TEXT, type PhotoProblem } from '../../lib/photoCheck';
 import { now, nowDate } from '../../lib/clock';
 import { questReward } from '../../lib/rewards';
@@ -27,7 +27,7 @@ function mmss(ms: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-const KIND_ICON: Record<VerifyRule['kind'], string> = { timer: '⏱', photo: '📷', steps: '👟', note: '✎', count: '📊', evening: '🌙', check: '✓' };
+const KIND_ICON: Record<VerifyRule['kind'], string> = { session: '💬', photo: '📷', steps: '👟', note: '✎', count: '📊', evening: '🌙', check: '✓' };
 
 /** The small "how to prove it" chip on quest cards. */
 export function ProofChip({ quest }: { quest: Quest }) {
@@ -42,7 +42,7 @@ export function ProofChip({ quest }: { quest: Quest }) {
   if (proven)
     return (
       <span className="proof-chip proof-chip--ok">
-        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? 'Photo proven' : proven.kind === 'timer' ? `${proven.minutes} min done` : 'Proven'}
+        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? 'Photo proven' : proven.kind === 'timer' ? `${proven.minutes} min done` : proven.kind === 'checkin' ? feelText(proven.feel) : 'Proven'}
       </span>
     );
   if (noXp)
@@ -56,6 +56,11 @@ export function ProofChip({ quest }: { quest: Quest }) {
       <Icon name={KIND_ICON[rule.kind]} size={10} /> {running ? 'Timer running' : rule.chip}
     </span>
   );
+}
+
+function feelText(feel?: SessionFeel): string {
+  const f = SESSION_FEELS.find((x) => x.id === feel);
+  return f ? `${f.icon} ${f.label}` : 'Done';
 }
 
 /** One place for every quest's proof sheet + the floating timer pill. Rendered once in App. */
@@ -99,22 +104,22 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
       <div className="verify-how">
         <span className="verify-how__icon"><Icon name={KIND_ICON[rule.kind]} size={16} /></span>
         <div className="min-w-0">
-          <p className="text-[13px] font-bold text-white">{rule.kind === 'check' || rule.kind === 'evening' ? 'Check-in' : 'Proof needed'}: {rule.chip}</p>
+          <p className="text-[13px] font-bold text-white">{PROOF_KINDS.has(rule.kind) ? `Proof needed: ${rule.chip}` : rule.kind === 'session' ? 'Quick check-in' : `Check-in: ${rule.chip}`}</p>
           <p className="text-xs text-slate-400 mt-0.5">{rule.how}</p>
         </div>
       </div>
 
       {proven ? (
-        <ProvenState kind={proven.kind} minutes={proven.minutes} />
-      ) : rule.kind === 'timer' ? (
-        <TimerPanel quest={original} rule={rule} xp={xp} />
+        <ProvenState kind={proven.kind} minutes={proven.minutes} feel={proven.feel} />
+      ) : rule.kind === 'session' ? (
+        <SessionPanel quest={original} rule={rule} xp={xp} />
       ) : rule.kind === 'photo' ? (
         <PhotoPanel quest={original} xp={xp} />
       ) : rule.kind === 'steps' ? (
         <p className="text-sm text-slate-300">Your steps fill this quest on their own. Turn on <b>Count steps</b> on the quest card, or connect Apple Health.</p>
       ) : null}
 
-      {!proven && (rule.kind === 'timer' || rule.kind === 'photo') && (
+      {(rule.kind === 'photo' ? !proven : rule.kind === 'session' && done) && (
         <button
           onClick={() => {
             dispatch({ type: 'TOGGLE_QUEST', questId: original.id });
@@ -132,12 +137,50 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
   );
 }
 
-function ProvenState({ kind, minutes }: { kind: string; minutes?: number }) {
+function ProvenState({ kind, minutes, feel }: { kind: string; minutes?: number; feel?: SessionFeel }) {
+  const checkin = kind === 'checkin';
   return (
     <div className="verify-proven">
       <span className="verify-proven__badge"><Icon name="✓" size={22} /></span>
-      <p className="font-display font-bold text-white">Proven</p>
-      <p className="text-xs text-slate-400">{kind === 'timer' ? `${minutes} minutes done.` : kind === 'photo' ? 'Photo checked.' : 'Done.'} XP is yours, once.</p>
+      <p className="font-display font-bold text-white">{checkin ? `Done · ${feelText(feel)}` : kind === 'timer' ? 'Done' : 'Proven'}</p>
+      <p className="text-xs text-slate-400">{kind === 'timer' ? `${minutes} minutes done.` : kind === 'photo' ? 'Photo checked.' : checkin ? (feel === 'tough' ? 'Tough ones count double in spirit. Well done.' : 'Nice work.') : 'Done.'} XP is yours, once today.</p>
+    </div>
+  );
+}
+
+// ---------- Session check-in ----------
+
+/** Training, reading, study, meditation: say how it went. The timer is optional. */
+function SessionPanel({ quest, rule, xp }: { quest: Quest; rule: VerifyRule; xp: number }) {
+  const { state, dispatch } = useApp();
+  const timerOn = state.questTimer?.questId === quest.id && state.questTimer.periodKey === periodKeyOf(quest);
+  const [showTimer, setShowTimer] = useState(timerOn);
+  const [picked, setPicked] = useState<SessionFeel | null>(null);
+  function pick(feel: SessionFeel) {
+    if (picked) return;
+    setPicked(feel);
+    dispatch({ type: 'CHECK_IN_QUEST', questId: quest.id, feel });
+    setTimeout(verifyUi.close, 650);
+  }
+  return (
+    <div className="space-y-3">
+      <p className="text-center text-[15px] font-semibold text-white">Done? How did it go?</p>
+      <div className="grid grid-cols-3 gap-2" role="group" aria-label="How did it go?">
+        {SESSION_FEELS.map((f) => (
+          <button key={f.id} onClick={() => pick(f.id)} disabled={!!picked} className={`verify-feel ${picked === f.id ? 'is-picked' : ''}`}>
+            <span className="text-2xl leading-none" aria-hidden="true">{f.icon}</span>
+            <span className="text-[13px] font-bold">{f.label}</span>
+          </button>
+        ))}
+      </div>
+      <p className="text-center text-[12px] text-slate-500">{picked ? `+${xp} XP` : `Tap one to finish · +${xp} XP`}</p>
+      {!picked && (showTimer ? (
+        <TimerPanel quest={quest} rule={rule} xp={xp} />
+      ) : (
+        <button onClick={() => setShowTimer(true)} className="w-full text-center text-[13px] font-semibold text-slate-400 hover:text-slate-200 py-1 flex items-center justify-center gap-1.5">
+          <Icon name="⏱" size={14} /> Want a {rule.minutes} min timer?
+        </button>
+      ))}
     </div>
   );
 }
@@ -221,7 +264,7 @@ function ClaimButton({ xp, onClaim }: { xp: number; onClaim: () => void }) {
       }}
       className={`verify-primary verify-primary--claim ${busy ? 'is-claimed' : ''}`}
     >
-      <Icon name="✓" size={18} /> {busy ? 'Proven!' : `Complete · +${xp} XP`}
+      <Icon name="✓" size={18} /> {busy ? 'Done!' : `Complete · +${xp} XP`}
     </button>
   );
 }
