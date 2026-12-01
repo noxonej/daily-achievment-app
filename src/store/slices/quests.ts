@@ -47,7 +47,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const eff = effectiveQuest(state, quest, key);
       // "No junk food"-type quests can only be known at the end of the day.
       if (!isDone && quest.frequency === 'daily' && verifyRuleFor(eff).kind === 'evening' && nowDate().getHours() < EVENING_HOUR) return state;
-      // Ticking a quest that needs proof (timer, photo, real steps) without it: done, but no XP.
+      // Ticking a quest that needs proof (photo, real steps) without it: done, but no XP.
       let next = withQuestDone(state, quest, !isDone, undefined, needsProof(eff));
       // Unticking stops its timer too.
       if (isDone && next.questTimer?.questId === quest.id) next = { ...next, questTimer: undefined };
@@ -68,7 +68,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       let next: AppState = state;
       if (action.proof.kind === 'timer') {
         const t = state.questTimer;
-        if (rule.kind !== 'timer' || !t || t.questId !== quest.id || t.periodKey !== key || !timerFinished(t, at)) return state;
+        if (rule.kind !== 'session' || !t || t.questId !== quest.id || t.periodKey !== key || !timerFinished(t, at)) return state;
         proof = { kind: 'timer', at, minutes: t.minutes };
         next = { ...next, questTimer: undefined };
       } else {
@@ -78,15 +78,22 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
         proof = { kind: 'photo', at, hash };
         next = { ...next, proofHashes: [...(state.proofHashes ?? []), hash].slice(-PHOTO_HISTORY) };
       }
-      next = withQuestDone(next, quest, true, proof);
-      // A proven meditation / workout / study session also counts once today toward the matching
-      // year goal ("Meditate 100 days", "Do sport 150 times"...).
-      for (const g of next.goals) {
-        if (g.completedAt || !linkedGoalKinds(quest).includes(g.kind ?? '')) continue;
-        if (goalCreditsLeft(g, todayKey()) < 1) continue;
-        next = { ...next, goals: next.goals.map((x) => (x.id === g.id ? creditGoal(x, 1, todayKey()) : x)) };
-      }
-      return next;
+      return creditLinkedGoals(withQuestDone(next, quest, true, proof), quest);
+    }
+
+
+    case 'CHECK_IN_QUEST': {
+      // Training, reading, study, meditation: you finish with a quick "how did it go?". Full XP,
+      // once per quest per day (or week); repeats change nothing.
+      const quest = state.quests.find((q) => q.id === action.questId);
+      if (!quest || quest.archived || !['easy', 'good', 'tough'].includes(action.feel)) return state;
+      const key = periodKeyOf(quest);
+      const log = quest.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
+      if (log?.verified?.[quest.id]) return state;
+      if (verifyRuleFor(effectiveQuest(state, quest, key)).kind !== 'session') return state;
+      let next = withQuestDone(state, quest, true, { kind: 'checkin', at: now(), feel: action.feel });
+      if (next.questTimer?.questId === quest.id) next = { ...next, questTimer: undefined };
+      return creditLinkedGoals(next, quest);
     }
 
 
@@ -99,7 +106,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
         const key = periodKeyOf(quest);
         const rule = verifyRuleFor(effectiveQuest(state, quest, key));
         const log = quest.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
-        if (rule.kind !== 'timer' || log?.verified?.[quest.id]) return state;
+        if (rule.kind !== 'session' || log?.verified?.[quest.id]) return state;
         // Restarting the same quest keeps its progress; starting another one replaces the timer.
         if (t && t.questId === quest.id && t.periodKey === key) return t.runningSince ? state : { ...state, questTimer: { ...t, runningSince: at } };
         return { ...state, questTimer: { questId: quest.id, periodKey: key, minutes: rule.minutes ?? 10, doneMs: 0, runningSince: at } };
@@ -512,4 +519,17 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
     default:
       return undefined;
   }
+}
+
+/** A finished meditation / workout / study session also counts once today toward the matching
+ * year goal ("Meditate 100 days", "Do sport 150 times"...), within the goal's daily limit. */
+function creditLinkedGoals(state: AppState, quest: Quest): AppState {
+  let next = state;
+  const kinds = linkedGoalKinds(quest);
+  for (const g of next.goals) {
+    if (g.completedAt || !kinds.includes(g.kind ?? '')) continue;
+    if (goalCreditsLeft(g, todayKey()) < 1) continue;
+    next = { ...next, goals: next.goals.map((x) => (x.id === g.id ? creditGoal(x, 1, todayKey()) : x)) };
+  }
+  return next;
 }

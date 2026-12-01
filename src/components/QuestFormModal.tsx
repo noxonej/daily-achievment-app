@@ -177,7 +177,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
 
         {kind === 'check' && (
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1.5">How it’s proven</label>
+            <label className="block text-xs font-semibold text-slate-400 mb-1.5">How you finish it</label>
             <div className="grid grid-cols-4 gap-1.5">
               {(['auto', 'timer', 'photo', 'check'] as const).map((p) => (
                 <button
@@ -188,7 +188,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
                   onClick={() => setProof(p)}
                   className={`rounded-lg border py-2 text-xs font-bold transition ${proof === p ? 'border-amber-400/60 bg-amber-500/15 text-amber-200' : 'border-white/10 bg-white/5 text-slate-400'} disabled:opacity-35`}
                 >
-                  {{ auto: 'Auto', timer: 'Timer', photo: 'Photo', check: 'Check-in' }[p]}
+                  {{ auto: 'Auto', timer: 'Rate it', photo: 'Photo', check: 'Tick' }[p]}
                 </button>
               ))}
             </div>

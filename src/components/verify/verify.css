@@ -102,3 +102,17 @@
 @media (prefers-reduced-motion: reduce) {
   .verify-timer.is-running::after, .verify-primary--claim, .proof-chip--live svg, .verify-photo__scan { animation: none; }
 }
+
+/* Session check-in (2026-12-01): three big "how did it go?" buttons. */
+.verify-feel {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 6px; border-radius: 18px;
+  background: color-mix(in oklab, var(--color-slate-400) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-slate-400) 22%, transparent);
+  color: var(--color-slate-100);
+  transition: transform 160ms cubic-bezier(.2,.8,.2,1), background-color 160ms, opacity 200ms, border-color 160ms;
+}
+.verify-feel:hover { background: color-mix(in oklab, var(--color-slate-400) 16%, transparent); }
+.verify-feel:active { transform: scale(0.95); }
+.verify-feel:disabled:not(.is-picked) { opacity: 0.35; }
+.verify-feel.is-picked { background: color-mix(in oklab, var(--color-emerald-500) 22%, transparent); border-color: var(--color-emerald-500); color: var(--color-emerald-300); animation: claim-pop 420ms cubic-bezier(.34,1.56,.64,1) both; }
+@media (prefers-reduced-motion: reduce) { .verify-feel, .verify-feel.is-picked { transition: none; animation: none; } }

@@ -47,11 +47,14 @@ export interface Quest {
   verify?: QuestVerify;
 }
 
+/** 'timer' = a session quest (training, reading...) that ends with a "how did it go?" check-in. */
 export type QuestVerify = 'timer' | 'photo' | 'check';
 
 /** Proof that a quest was really done (overhaul stage 1). */
 export interface Proven {
-  kind: 'timer' | 'photo' | 'steps';
+  kind: 'timer' | 'photo' | 'steps' | 'checkin';
+  /** Check-in: how the session went. */
+  feel?: 'easy' | 'good' | 'tough';
   /** When it was proven (ms, trusted clock). */
   at: number;
   /** Timer: minutes that ran. */
