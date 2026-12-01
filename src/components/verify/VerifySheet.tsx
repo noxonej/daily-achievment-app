@@ -10,6 +10,7 @@ import { questReward } from '../../lib/rewards';
 import { playChime } from '../../lib/focusTimer';
 import { verifyUi, useVerifyOpen } from '../../lib/verifyUi';
 import type { Quest } from '../../lib/types';
+import { discoverById } from '../../data/discover';
 import './verify.css';
 
 /** Ticks once a second while a timer runs (and stops when nothing needs it). */
@@ -27,7 +28,7 @@ function mmss(ms: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-const KIND_ICON: Record<VerifyRule['kind'], string> = { session: '💬', photo: '📷', steps: '👟', note: '✎', count: '📊', evening: '🌙', check: '✓' };
+const KIND_ICON: Record<VerifyRule['kind'], string> = { session: '💬', photo: '📷', steps: '👟', note: '✎', count: '📊', evening: '🌙', check: '✓', quiz: '💡' };
 
 /** The small "how to prove it" chip on quest cards. */
 export function ProofChip({ quest }: { quest: Quest }) {
@@ -39,10 +40,16 @@ export function ProofChip({ quest }: { quest: Quest }) {
   const noXp = log?.unproven?.includes(quest.id);
   const running = state.questTimer?.questId === quest.id && state.questTimer.periodKey === key;
   if (rule.kind === 'note' || rule.kind === 'count') return null;
+  if (log && 'dupes' in log && log.dupes?.includes(quest.id))
+    return (
+      <span className="proof-chip proof-chip--warn" title="You already did this activity today in another quest: it counts once.">
+        Done already today · 0 XP
+      </span>
+    );
   if (proven)
     return (
       <span className="proof-chip proof-chip--ok">
-        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? 'Photo proven' : proven.kind === 'timer' ? `${proven.minutes} min done` : proven.kind === 'checkin' ? feelText(proven.feel) : 'Proven'}
+        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? 'Photo proven' : proven.kind === 'timer' ? `${proven.minutes} min done` : proven.kind === 'checkin' ? feelText(proven.feel) : proven.kind === 'quiz' ? 'Learned' : 'Proven'}
       </span>
     );
   if (noXp)
@@ -113,13 +120,15 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
         <ProvenState kind={proven.kind} minutes={proven.minutes} feel={proven.feel} />
       ) : rule.kind === 'session' ? (
         <SessionPanel quest={original} rule={rule} xp={xp} />
+      ) : rule.kind === 'quiz' ? (
+        <QuizPanel quest={original} xp={xp} />
       ) : rule.kind === 'photo' ? (
         <PhotoPanel quest={original} xp={xp} />
       ) : rule.kind === 'steps' ? (
         <p className="text-sm text-slate-300">Your steps fill this quest on their own. Turn on <b>Count steps</b> on the quest card, or connect Apple Health.</p>
       ) : null}
 
-      {(rule.kind === 'photo' ? !proven : rule.kind === 'session' && done) && (
+      {(rule.kind === 'photo' || rule.kind === 'quiz' ? !proven : rule.kind === 'session' && done) && (
         <button
           onClick={() => {
             dispatch({ type: 'TOGGLE_QUEST', questId: original.id });
@@ -139,6 +148,14 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
 
 function ProvenState({ kind, minutes, feel }: { kind: string; minutes?: number; feel?: SessionFeel }) {
   const checkin = kind === 'checkin';
+  if (kind === 'quiz')
+    return (
+      <div className="verify-proven">
+        <span className="verify-proven__badge"><Icon name="💡" size={22} /></span>
+        <p className="font-display font-bold text-white">Learned something new</p>
+        <p className="text-xs text-slate-400">XP is yours, once today. Tomorrow brings another one.</p>
+      </div>
+    );
   return (
     <div className="verify-proven">
       <span className="verify-proven__badge"><Icon name="✓" size={22} /></span>
@@ -266,6 +283,90 @@ function ClaimButton({ xp, onClaim }: { xp: number; onClaim: () => void }) {
     >
       <Icon name="✓" size={18} /> {busy ? 'Done!' : `Complete · +${xp} XP`}
     </button>
+  );
+}
+
+
+// ---------- Knowledge check (Discover learning quests) ----------
+
+/** Seconds the short lesson stays on screen before you can answer (it's three sentences). */
+const READ_SECONDS = 8;
+
+/** Answer order is shuffled per question (stable for the day), so the right one isn't always in the same place. */
+function order(seed: string): number[] {
+  const h = seed.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  return [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [1, 0, 2], [2, 1, 0]][h % 6];
+}
+
+function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
+  const { state, dispatch } = useApp();
+  const d = discoverById(quest.discoverId);
+  const key = periodKeyOf(quest);
+  const wrong = state.dayLogs[key]?.quizWrong?.[quest.id] ?? 0;
+  const [left, setLeft] = useState(READ_SECONDS);
+  const [picked, setPicked] = useState<number | null>(null);
+  useEffect(() => {
+    if (left <= 0) return;
+    const id = setTimeout(() => setLeft((n) => n - 1), 1000);
+    return () => clearTimeout(id);
+  }, [left]);
+  if (!d?.learn) return null;
+  const lesson = d.learn;
+  const right = picked === lesson.answer;
+  const seq = order(`${quest.id}:${wrong}`);
+  const reward = wrong > 0 ? Math.max(1, Math.round(xp / 2)) : xp;
+  function answer(i: number) {
+    if (picked !== null || left > 0) return;
+    setPicked(i);
+    dispatch({ type: 'ANSWER_DISCOVER', questId: quest.id, choice: i });
+    if (i === lesson.answer) setTimeout(verifyUi.close, 2600);
+  }
+  return (
+    <div className="space-y-3">
+      <ol className="quiz-lesson">
+        {lesson.points.map((p, i) => (
+          <li key={i}>
+            <span className="quiz-lesson__n" aria-hidden="true">{i + 1}</span>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="pt-1 text-[15px] font-semibold text-white leading-snug">{lesson.q}</p>
+      <div className="grid gap-2" role="group" aria-label="Answers">
+        {seq.map((i) => {
+          // After a wrong pick the right answer isn't shown (you get another go); after a right one it lights up.
+          const state = picked === null ? '' : picked === i ? (right ? 'is-right' : 'is-wrong') : 'is-dim';
+          return (
+            <button key={`${wrong}-${i}`} onClick={() => answer(i)} disabled={picked !== null || left > 0} className={`quiz-option ${state}`}>
+              {lesson.options[i]}
+            </button>
+          );
+        })}
+      </div>
+      {picked === null ? (
+        <p className="text-center text-[12px] text-slate-500" aria-live="polite">
+          {left > 0 ? `Read first… ${left}` : `Pick one · +${reward} XP`}
+        </p>
+      ) : right ? (
+        <div className="quiz-why is-right" role="status">
+          <b>Right! +{reward} XP</b> {lesson.why}
+        </div>
+      ) : (
+        <div className="space-y-2">
+          <div className="quiz-why" role="status">
+            <b>Not quite.</b> Read the points again and try once more (half XP).
+          </div>
+          <button onClick={() => setPicked(null)} className="verify-secondary">
+            <Icon name="↺" size={16} /> Try again
+          </button>
+        </div>
+      )}
+      {lesson.deeper && (picked === null || right) && (
+        <p className="text-center text-[11px] text-slate-500">
+          Want more? Search “{lesson.deeper}”
+        </p>
+      )}
+    </div>
   );
 }
 

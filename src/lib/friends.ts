@@ -1,3 +1,4 @@
+import { boardWeekXp } from './claims';
 import { APP_URL } from './config';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { plausibleWeekXp } from './fairPlay';
@@ -413,7 +414,9 @@ async function syncGlobal(ctx: Ctx, me: FriendProfile) {
   const path = `boards/${weekKey()}/players/${me.uid}`;
   if (share.global) {
     const first = ctx.name.trim().split(/\s+/)[0]?.slice(0, 16) || 'Player';
-    await api.set(path, { name: first, level: clamp(ctx.level, 200), weekXp: clamp(weekXp(ctx.state), 50000), look: JSON.stringify(ctx.state.character), at: Date.now() });
+    // Only XP the server verified counts on the public board, once that check is switched on (claims.ts).
+    const wxp = await boardWeekXp(ctx.accountId, weekXp(ctx.state));
+    await api.set(path, { name: first, level: clamp(ctx.level, 200), weekXp: clamp(wxp, 50000), look: JSON.stringify(ctx.state.character), at: Date.now() });
     onBoard = true;
   } else if (onBoard !== false) {
     await api.remove(path).catch(() => undefined);

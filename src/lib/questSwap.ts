@@ -177,3 +177,11 @@ export function swapOptions(state: Pick<AppState, 'dayLogs' | 'quests'>, quest: 
   for (const l of FALLBACK) if (!avoid.some((a) => sameObjective(a, l))) add(l, 'easier');
   return out;
 }
+
+/**
+ * The activity a quest asks for, ignoring numbers and wording filler ("Meditate 10 minutes" and
+ * "Meditate for 15 min" → "meditate"). Used so one activity earns XP once a day (state.ts).
+ */
+export function activityKey(title: string): string {
+  return [...objectiveWords(title)].sort().join(' ');
+}

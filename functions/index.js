@@ -16,3 +16,19 @@ exports.sendReminders = onSchedule({ schedule: 'every 15 minutes', timeZone: 'UT
   const stats = await runOnce(getFirestore(), webpush);
   console.log('push round', stats);
 });
+
+/**
+ * Server check for quest rewards (2026-12-01, see claims.js). Signed-in users only. The app calls it
+ * after each quest it completes; a duplicate or an impossible claim changes nothing.
+ */
+const { onCall, HttpsError } = require('firebase-functions/v2/https');
+const { FieldValue } = require('firebase-admin/firestore');
+const { validateClaim, applyClaim } = require('./claims');
+
+exports.claimQuest = onCall({ memory: '256MiB', maxInstances: 10, timeoutSeconds: 20 }, async (req) => {
+  const uid = req.auth && req.auth.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
+  const v = validateClaim(req.data, Date.now());
+  if (!v.ok) return { ok: false, reason: v.reason };
+  return applyClaim(getFirestore(), uid, v.claim, FieldValue.serverTimestamp());
+});

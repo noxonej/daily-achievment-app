@@ -12,6 +12,7 @@
  * - evening: "No junk food"-type quests: you can only know you did it at the end of the day,
  *           so they can be checked from 18:00.
  * - check:  everything else that can't be measured (call a friend...). An honest check-in.
+ * - quiz:   learning Discover quests (2026-12-01): a short lesson, then one question about it.
  *
  * Quests that need proof (steps, photo) earn no XP when ticked without it. They still count
  * for your streak and the day, so nobody is forced, but XP is only for proven work.
@@ -19,8 +20,9 @@
 import type { AppState, Quest, QuestVerify } from './types';
 import { now } from './clock';
 import { todayKey, weekKey } from './date';
+import { discoverById } from '../data/discover';
 
-export type VerifyKind = 'steps' | 'session' | 'photo' | 'note' | 'count' | 'evening' | 'check';
+export type VerifyKind = 'steps' | 'session' | 'photo' | 'note' | 'count' | 'evening' | 'check' | 'quiz';
 
 export interface VerifyRule {
   kind: VerifyKind;
@@ -33,7 +35,7 @@ export interface VerifyRule {
 }
 
 /** Kinds where XP needs proof. */
-export const PROOF_KINDS: ReadonlySet<VerifyKind> = new Set(['steps', 'photo']);
+export const PROOF_KINDS: ReadonlySet<VerifyKind> = new Set(['steps', 'photo', 'quiz']);
 
 /** How a session went (the check-in for training, reading, study, meditation). */
 export type SessionFeel = 'easy' | 'good' | 'tough';
@@ -75,7 +77,8 @@ function timerMinutes(text: string, kind: 'meditate' | 'read' | 'workout' | 'stu
 }
 
 /** The proof rule for a quest (its own setting first, else worked out from what it asks). */
-export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'>): VerifyRule {
+export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'> & { discoverId?: string }): VerifyRule {
+  if (discoverById(q.discoverId)?.learn) return { kind: 'quiz', chip: 'Quick question', how: 'Read three short points, then answer one question. Right first time = full XP.' };
   if (q.measure?.unit === 'steps') return { kind: 'steps', chip: 'Real steps', how: 'Counted by your phone. Steps can’t be typed in.' };
   if (q.promptForNote || q.noteList) return { kind: 'note', chip: 'Write', how: 'Write it in the card, then tap Mark done.' };
   if (q.measure) return { kind: 'count', chip: 'Log it', how: 'Log the amount as you go. It completes at the goal.' };
@@ -119,7 +122,7 @@ export function needsProof(q: Parameters<typeof verifyRuleFor>[0]): boolean {
 /** The quest as it is today: a Quest Swap shows (and is proven as) the replacement. */
 export function effectiveQuest(state: AppState, q: Quest, dayKey: string): Quest {
   const swap = q.frequency === 'daily' ? state.dayLogs[dayKey]?.swaps?.[q.id] : undefined;
-  return swap ? { ...q, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined, verify: undefined } : q;
+  return swap ? { ...q, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined, verify: undefined, discoverId: undefined } : q;
 }
 
 // ---------- Timers ----------
@@ -171,7 +174,7 @@ export function opensProofSheet(state: AppState, q: Quest, isDone: boolean): boo
   const rule = verifyRuleFor(effectiveQuest(state, q, key));
   const log = q.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
   if (isDone) return !!log?.verified?.[q.id];
-  return rule.kind === 'session' || rule.kind === 'photo' || (rule.kind === 'evening' && new Date(now()).getHours() < EVENING_HOUR);
+  return rule.kind === 'session' || rule.kind === 'photo' || rule.kind === 'quiz' || (rule.kind === 'evening' && new Date(now()).getHours() < EVENING_HOUR);
 }
 
 export type { QuestVerify };
