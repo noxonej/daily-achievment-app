@@ -9,6 +9,7 @@ import { IrlStatsCard } from '../components/stats/IrlStatsCard';
 import { InviteCard } from '../components/InviteCard';
 import { Avatar } from '../components/Avatar';
 import { Coin } from '../components/Coin';
+import { CoinSheet } from '../components/CoinSheet';
 import { RankBadge } from '../components/RankBadge';
 import { rankForLevel, rarityLabel } from '../lib/ranks';
 import { Icon } from '../components/Icon';
@@ -41,6 +42,7 @@ export function YouView() {
   const wantDiary = useIntent('you-diary');
   const wantSquads = useIntent('you-squads');
   const [section, setSection] = useState<Section>(wantFriends ? 'friends' : wantSquads ? 'squads' : wantDiary ? 'diary' : 'stats');
+  const [coinInfo, setCoinInfo] = useState(false);
   const { xpIntoLevel, xpForNextLevel } = levelFromTotalXp(stats.totalXp);
   const friendRequests = useFriends().requests.length;
   const name = state.profile?.name;
@@ -80,7 +82,7 @@ export function YouView() {
             </button>
             <div className="flex-1 min-w-0 grid grid-cols-2 gap-x-2.5 gap-y-3">
               <BigStat value={stats.currentStreak} label={t('you.streak')} icon={<Fire size={16} lit={stats.currentStreak > 0} intensity={stats.currentStreak >= 30 ? 3 : stats.currentStreak >= 7 ? 2 : 1} />} />
-              <BigStat value={stats.availableShards} label={t('you.shards')} icon={<Coin size={13} />} />
+              <BigStat value={stats.availableShards} label={t('you.shards')} icon={<Coin size={13} />} onTap={() => setCoinInfo(true)} />
               <BigStat value={stats.chestsAvailable} label={t('you.chests')} icon={<Icon name="df:chest" size={14} />} pulse={stats.chestsAvailable > 0} />
               <BigStat value={stats.totalQuestsCompleted} label={t('you.quests')} icon={<Icon name="✓" size={14} />} />
             </div>
@@ -192,19 +194,21 @@ export function YouView() {
           </div>
         )}
       </div>
+      <CoinSheet open={coinInfo} onClose={() => setCoinInfo(false)} />
     </div>
   );
 }
 
-function BigStat({ value, label, icon, pulse }: { value: number; label: string; icon: React.ReactNode; pulse?: boolean }) {
+function BigStat({ value, label, icon, pulse, onTap }: { value: number; label: string; icon: React.ReactNode; pulse?: boolean; onTap?: () => void }) {
+  const Tag = onTap ? 'button' : 'div';
   return (
-    <div className="relative min-w-0">
+    <Tag onClick={onTap} className={`relative min-w-0 text-left ${onTap ? 'active:scale-95 transition-transform' : ''}`}>
       {pulse && <span className="absolute top-0.5 right-0 w-2 h-2 rounded-full bg-rose-500 animate-pulse" />}
       <p className="pc-ink num-px text-[38px] truncate" title={value.toLocaleString(locale())}>{compactNum(value)}</p>
       <p className="pc-sub mt-1 flex items-center gap-1 text-[11px] font-semibold truncate">
         <span className="shrink-0 opacity-80 hidden min-[360px]:inline">{icon}</span>
         {label}
       </p>
-    </div>
+    </Tag>
   );
 }

@@ -25,6 +25,7 @@ import {
   type DecorItem,
 } from './catalog';
 import { GarageSection } from './Garage';
+import { CoinSheet } from '../components/CoinSheet';
 import { BuyButton, Requirements } from './ui';
 import { HomeThumb, Room, RoomDefs, SlotArt, windowRect, type Dropped, type TimeOfDay } from './room/Room';
 import { DecorateOverlay, draftBlocked, type Draft } from './room/Decorate';
@@ -62,6 +63,7 @@ export function WorldView() {
   const [toast, setToast] = useState<(Pending & { key: number }) | null>(null);
   const [bought, setBought] = useState<{ id: string; key: number; uid?: string } | null>(null);
   const coins = useCountUp(stats.availableShards, 700);
+  const [coinInfo, setCoinInfo] = useState(false);
 
   function confirm(p: Pending) {
     // Every new decoration gets its id here, so the room knows which one to build up in place.
@@ -96,10 +98,15 @@ export function WorldView() {
             <InfoTip title={t('world.infoTitle')} text={t('world.infoText')} />
           </h1>
         </div>
-        <span className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5" aria-label={t('world.coins', { n: stats.availableShards })}>
+        <button
+          onClick={() => setCoinInfo(true)}
+          className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] active:scale-95 transition px-3 py-1.5"
+          aria-label={t('world.coins', { n: stats.availableShards })}
+        >
           <Coin size={16} />
           <span className="num-px text-[22px] text-white">{coins.toLocaleString()}</span>
-        </span>
+          <Icon name="ℹ" size={13} className="text-slate-400" />
+        </button>
       </div>
 
       <Segmented
@@ -131,6 +138,7 @@ export function WorldView() {
         }}
       />
       <PurchaseToast item={toast} onDone={() => setToast(null)} />
+      <CoinSheet open={coinInfo} onClose={() => setCoinInfo(false)} />
     </div>
   );
 }
