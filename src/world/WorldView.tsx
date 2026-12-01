@@ -190,6 +190,16 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
   // Free decorating (2026-11-27): moving things around, with a preview before saving.
   const [decorating, setDecorating] = useState(false);
   const [draft, setDraft] = useState<Draft | null>(null);
+  // Live vs Edit home (2026-12-01): living in the room (sit, sleep, lamps…) never changes or buys
+  // anything; changing, moving and buying things is its own clear mode.
+  const [editMode, setEditMode] = useState(false);
+  function leaveEdit() {
+    setEditMode(false);
+    setSlot(null);
+    setPreviewId(null);
+    setDraft(null);
+    setDecorating(false);
+  }
   const placing = decorating;
   const [note, setNote] = useState<{ text: string; key: number } | null>(null);
   const time = TIMES[timeIx];
@@ -269,20 +279,21 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
       {/* Overhaul 2026-11-30: a little wider view of the room (was a square), so more of it fits around the character. */}
       <div className="room-card relative world-scene-in h-[min(84vw,400px)]">
         <Room
-          walkable={!placing}
+          walkable={!editMode}
+          live={!editMode}
           world={sceneWorld}
           trophies={trophies}
           books={books}
           focus={slot}
-          onTapSlot={placing ? undefined : (s) => pick(slot === s ? null : s)}
-          editing={!slot && !placing}
+          onTapSlot={!editMode || placing ? undefined : (s) => pick(slot === s ? null : s)}
+          editing={editMode && !slot && !placing}
           dropped={dropped}
           time={time.id}
           decorating={decorating}
           lookAt={draft && draftItem ? draft.x + 60 : null}
           hide={draft && !draft.isNew ? draft.uid : undefined}
           overlay={<DecorateOverlay world={world} draft={draft} onSelect={(p) => setDraft({ uid: p.uid, itemId: p.id, x: p.x, y: p.y, s: p.s, isNew: false })} onDraft={setDraft} />}
-          onTapPlaced={(uid) => {
+          onTapPlaced={!editMode ? undefined : (uid) => {
             const p = layout.find((x) => x.uid === uid);
             const it = p && itemOf(p);
             if (!p || !it) return;
@@ -310,6 +321,11 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
               <Icon name="↩" size={14} />
               Whole room
             </button>
+          ) : editMode ? (
+            <span className="flex items-center gap-2 rounded-full bg-amber-500 pl-3 pr-3.5 py-1.5">
+              <Icon name="🎨" size={13} className="text-white" />
+              <span className="text-[13px] font-semibold text-white">{t('world.editing')}</span>
+            </span>
           ) : (
             <span className="flex items-center gap-2 rounded-full bg-black/60 pl-3 pr-3.5 py-1.5">
               <Icon name="🏠" size={13} className="text-white/70" />
@@ -386,36 +402,51 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
             </div>
           )}
         </div>
+      ) : !editMode ? (
+        <div className="flex items-center justify-between gap-3 -mt-1">
+          <p className="text-[13px] text-slate-400 leading-snug">
+            {t('world.liveHint')}
+            {pets.length > 0 ? t('world.petHint') : ''}
+          </p>
+          <button onClick={() => setEditMode(true)} className="deco-open shrink-0 flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-semibold text-white">
+            <Icon name="🎨" size={14} />
+            {t('world.editHome')}
+          </button>
+        </div>
       ) : (
-        !slot && (
-          <div className="flex items-center justify-between gap-3 -mt-1">
-            <p className="text-[13px] text-slate-400">
-              {t('world.walkHint')}
-              {pets.length > 0 ? t('world.petHint') : ''}
-            </p>
-            <button onClick={() => setDecorating(true)} className="deco-open shrink-0 flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-semibold text-white">
-              <Icon name="✋" size={14} />
-              Decorate
-            </button>
+        <>
+          <div className="rounded-[20px] bg-white/[0.045] p-3 flex items-center justify-between gap-3 -mt-1">
+            <p className="text-[13px] text-slate-300 leading-snug min-w-0">{slot ? t('world.editSlotHint') : t('world.editHint')}</p>
+            <div className="flex gap-2 shrink-0">
+              {!slot && (
+                <button onClick={() => setDecorating(true)} className="flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3.5 py-2 text-[13px] font-semibold text-white">
+                  <Icon name="✋" size={14} />
+                  {t('world.move')}
+                </button>
+              )}
+              <button onClick={leaveEdit} className="rounded-full bg-amber-500 px-4 py-2 text-[13px] font-bold text-[#fff]">
+                {t('world.done')}
+              </button>
+            </div>
           </div>
-        )
+
+          <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar" aria-label={t('world.shopFor')}>
+            {[...DECOR_SLOTS].sort((a, b) => +(b.id === 'wall' || b.id === 'floor') - +(a.id === 'wall' || a.id === 'floor')).map((s) => (
+              <button
+                key={s.id}
+                onClick={() => pick(slot === s.id ? null : s.id)}
+                aria-pressed={slot === s.id}
+                className={`shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${slot === s.id ? 'seg-pill seg-on' : 'bg-white/[0.05] text-slate-300 hover:bg-white/10'}`}
+              >
+                <Icon name={s.icon} size={15} />
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </>
       )}
 
-      <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar">
-        {[...DECOR_SLOTS].sort((a, b) => +(b.id === 'wall' || b.id === 'floor') - +(a.id === 'wall' || a.id === 'floor')).map((s) => (
-          <button
-            key={s.id}
-            onClick={() => pick(slot === s.id ? null : s.id)}
-            aria-pressed={slot === s.id}
-            className={`shrink-0 flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition ${slot === s.id ? 'seg-pill seg-on' : 'bg-white/[0.05] text-slate-300 hover:bg-white/10'}`}
-          >
-            <Icon name={s.icon} size={15} />
-            {s.label}
-          </button>
-        ))}
-      </div>
-
-      {slot && slotInfo && (
+      {editMode && slot && slotInfo && (
         <div key={slot} className="sheet-up">
           <div className="flex items-baseline justify-between">
             <p className="eyebrow">{slotInfo.label} · {items.filter((i) => ownsDecor(world, i)).length}/{items.length} owned</p>

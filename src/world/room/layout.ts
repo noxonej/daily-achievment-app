@@ -76,7 +76,8 @@ export function clampSpot(slot: DecorSlot, x: number, y: number, w: number, h: n
   if (onWall(slot)) return { x: cx, y: Math.round(Math.min(388 - h, Math.max(34, y))) };
   if (slot === 'rug') return { x: cx, y: Math.round(Math.min(556 - h, Math.max(410, y))) };
   // Standing things: their feet between the back of the floor and the front edge.
-  const feet = Math.min(552, Math.max(430, y + h));
+  // (2026-12-01: no further forward than 526, so the front of the room stays free to walk past.)
+  const feet = Math.min(526, Math.max(430, y + h));
   return { x: cx, y: Math.round(feet - h) };
 }
 
