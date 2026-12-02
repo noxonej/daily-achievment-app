@@ -126,9 +126,10 @@
   background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
 .room-emote-play:active { transform: translateY(1px); background: rgba(255,255,255,.14); }
 .room-emote.is-mine .room-emote-play { box-shadow: inset 0 0 0 2px #fde047; }
-.room-emote-star { position: absolute; top: -4px; right: -3px; width: 20px; height: 20px; border-radius: 9999px; font-size: 11px; line-height: 20px;
+.room-emote-star { display: grid; place-items: center; position: absolute; top: -4px; right: -3px; width: 20px; height: 20px; border-radius: 9999px; font-size: 11px; line-height: 20px;
   color: rgba(255,255,255,.45); background: rgba(10,12,18,.9); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); }
 .room-emote.is-mine .room-emote-star { color: #fde047; }
+.room-emote-icon { image-rendering: pixelated; filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
 .room-emotes-hint { margin-top: 6px; font-size: 10px; color: rgba(255,255,255,.6); text-align: center; }
 @media (prefers-reduced-motion: reduce) { .room-emotes { animation: none; } }
 /* No scroll container at all where supported (see the onScroll guard in Room.tsx). */

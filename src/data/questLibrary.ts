@@ -48,6 +48,21 @@ export const QUEST_LIBRARY: LibraryQuest[] = [
   { title: 'Message someone you care about', description: 'Just check in.', frequency: 'daily', difficulty: 'easy', icon: '💌', category: 'Social' },
   { title: 'Have one real conversation', description: 'Phone away, actually present.', frequency: 'daily', difficulty: 'easy', icon: '🗨️', category: 'Social' },
 
+  // Daily — more ideas (2026-12-02): learning, money and life skills
+  { title: 'Learn one money fact', description: 'Compound interest, index funds, taxes: one idea a day adds up.', frequency: 'daily', difficulty: 'easy', icon: '💰', category: 'Finance' },
+  { title: 'Save something today', description: 'Even €1 into savings. The habit matters more than the amount.', frequency: 'daily', difficulty: 'easy', icon: '🐷', category: 'Finance' },
+  { title: 'Write one business idea', description: 'A problem you noticed and how someone could fix it.', frequency: 'daily', difficulty: 'easy', icon: '💡', category: 'Finance', promptForNote: true },
+  { title: 'Watch one explainer video', description: 'Science, history or a skill. Then say the main idea out loud.', frequency: 'daily', difficulty: 'easy', icon: '🎓', category: 'Learning' },
+  { title: 'Read 10 pages of non-fiction', description: 'A book that teaches something real.', frequency: 'daily', difficulty: 'medium', icon: '📕', category: 'Learning' },
+  { title: 'Learn 5 new words', description: 'In English, Lithuanian or a language you’re learning.', frequency: 'daily', difficulty: 'easy', icon: '🔤', category: 'Learning', promptForNote: true },
+  { title: '15 minutes of coding', description: 'A free course, a tiny project, or a bug you’re stuck on.', frequency: 'daily', difficulty: 'medium', icon: '👨‍💻', category: 'Learning' },
+  { title: 'Practise typing 10 minutes', description: 'Touch typing, no looking. Faster typing helps in every job.', frequency: 'daily', difficulty: 'easy', icon: '⌨️', category: 'Learning' },
+  { title: 'Cook or help cook a meal', description: 'Learn one step: chop, season, fry, bake.', frequency: 'daily', difficulty: 'medium', icon: '🍳', category: 'Life' },
+  { title: 'Tidy for 10 minutes', description: 'Set a timer and reset one area.', frequency: 'daily', difficulty: 'easy', icon: '🧹', category: 'Life' },
+  { title: 'Go outside for 20 minutes', description: 'Daylight, fresh air, no screen.', frequency: 'daily', difficulty: 'easy', icon: '🌤️', category: 'Body' },
+  { title: 'Stretch before bed', description: 'Five minutes, slow and easy.', frequency: 'daily', difficulty: 'easy', icon: '🌙', category: 'Body' },
+  { title: 'Say thanks to someone', description: 'Out loud or by message, and say what for.', frequency: 'daily', difficulty: 'easy', icon: '🙏', category: 'Social' },
+
   // Weekly — Finance
   { title: 'Review your budget', description: 'Where did the money actually go this week?', frequency: 'weekly', difficulty: 'medium', icon: '📊', category: 'Finance' },
   { title: 'Move money to savings', description: 'Even a small amount, every week.', frequency: 'weekly', difficulty: 'medium', icon: '🏦', category: 'Finance' },

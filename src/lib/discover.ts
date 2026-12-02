@@ -14,10 +14,11 @@ import { daysBetween } from './date';
  * - Once a day you can ask for something else (the next category in the cycle).
  */
 
-export const ROTATION: DiscoverCat[] = ['finance', 'body', 'science', 'social', 'psychology', 'creative', 'world', 'business', 'focus', 'history', 'home', 'tech'];
+// Skills (2026-12-02) sits after Focus, so there are still never more than two learning days in a row.
+export const ROTATION: DiscoverCat[] = ['finance', 'body', 'science', 'social', 'psychology', 'creative', 'world', 'business', 'focus', 'skills', 'history', 'home', 'tech'];
 
 /** How many quest ids we remember (enough for the whole pool). */
-export const SEEN_MAX = 200;
+export const SEEN_MAX = 400;
 
 const EPOCH = '2026-01-05';
 
