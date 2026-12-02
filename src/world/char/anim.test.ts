@@ -46,7 +46,7 @@ describe('character animator', () => {
     const a = new Animator(0);
     a.play('jump', 0);
     const lifts = Array.from({ length: 80 }, (_, i) => a.sample(i * 10).lift);
-    expect(Math.max(...lifts)).toBe(8);
+    expect(Math.max(...lifts)).toBe(6);
     expect(lifts[0]).toBe(0);
     expect(a.sample(2000).lift).toBe(0);
     expect(a.playing).toBe(null);
@@ -83,4 +83,17 @@ describe('character animator', () => {
     const steps = [...Object.values(LOOPS).flat(), ...Object.values(CLIPS).flatMap((c) => c.steps)];
     for (const s of steps) expect(FRAMES[s.f]).toBeDefined();
   });
+
+  it('every emote you can pick plays from standing and ends back at rest (2026-12-02)', async () => {
+    const { EMOTES, CLIPS } = await import('./anim');
+    for (const e of EMOTES) {
+      const a = new Animator(0);
+      expect(a.play(e.id, 0)).toBe(true);
+      const len = CLIPS[e.id].steps.reduce((n, s) => n + s.ms, 0);
+      expect(len).toBeLessThan(2600);
+      expect(['stand', 'settle']).toContain(CLIPS[e.id].steps[CLIPS[e.id].steps.length - 1].f);
+      expect(a.sample(len + 10).clip).toBeNull();
+    }
+  });
 });
+

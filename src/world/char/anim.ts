@@ -14,7 +14,7 @@ import type { ArmPose, Rig } from '../../components/PixelAvatar';
  */
 
 export type Base = 'idle' | 'walk' | 'run' | 'sit' | 'sleep';
-export type ClipName = 'jump' | 'celebrate' | 'cheer' | 'wave' | 'look' | 'stretch' | 'yawn' | 'nod' | 'hop' | 'reach' | 'none';
+export type ClipName = 'jump' | 'celebrate' | 'cheer' | 'wave' | 'look' | 'stretch' | 'yawn' | 'nod' | 'hop' | 'reach' | 'dance' | 'flex' | 'bow' | 'clap' | 'think' | 'shrug' | 'salute' | 'none';
 
 const D: [ArmPose, ArmPose] = ['down', 'down'];
 
@@ -55,6 +55,20 @@ export const FRAMES = {
   yawn: { body: -1, arms: ['down', 'up'] },
   nod: { head: 1 },
   reach: { headX: 1, arms: ['down', 'out'] },
+  // Emotes you can pick (2026-12-02)
+  dance1: { headX: -1, legs: [{ dx: -1 }, { dx: 1, lift: 1 }], arms: ['out', 'up'] },
+  dance2: { body: 1, arms: ['bentF', 'bentF'] },
+  dance3: { headX: 1, legs: [{ dx: -1, lift: 1 }, { dx: 1 }], arms: ['up', 'out'] },
+  dance4: { body: 1, arms: ['bentB', 'bentB'] },
+  flex1: { body: 1, arms: ['bentF', 'bentF'] },
+  flex2: { body: -1, legs: [{ dx: -1 }, { dx: 1 }], arms: ['up', 'up'] },
+  bow1: { body: 1, head: 1, arms: ['fwd', 'fwd'] },
+  bow2: { body: 2, head: 2, arms: ['fwd', 'fwd'] },
+  clap1: { arms: ['fwd', 'fwd'] },
+  clap2: { arms: ['bentF', 'bentF'] },
+  think: { headX: 1, eyes: 'side', arms: ['down', 'bentF'] },
+  shrug: { body: -1, arms: ['out', 'out'] },
+  salute: { body: -1, arms: ['down', 'wave'] },
 } satisfies Record<string, Rig>;
 
 export type FrameId = keyof typeof FRAMES;
@@ -123,46 +137,41 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'land', ms: 80 },
       { f: 'land1', ms: 90 },
     ],
-    air: [[130, 420, 8]],
+    // 2026-12-02: a bit lower (was 8): a quick hop, not a cartoon bounce.
+    air: [[130, 420, 6]],
   },
-  // Finished something big (level up, a reward): a big jump with both arms up, then fist pumps.
+  // Finished something big (level up, a reward): one jump with both arms up, a fist pump, done.
+  // 2026-12-02: calmer than before (no waving loop, lower jump), so it feels proud rather than silly.
   celebrate: {
     priority: 5,
-    face: 'starstruck',
+    face: 'grin',
     steps: [
-      { f: 'crouch', ms: 80 },
+      { f: 'crouch', ms: 90 },
       { f: 'crouch2', ms: 70 },
       { f: 'launch', ms: 90 },
-      { f: 'armsUp', ms: 200 },
-      { f: 'armsWave', ms: 120 },
+      { f: 'armsUp', ms: 260 },
       { f: 'airOut', ms: 90 },
-      { f: 'land', ms: 80 },
-      { f: 'land1', ms: 80 },
-      ...rep(2, [
-        { f: 'pumpLow', ms: 110, face: 'grin' },
-        { f: 'pump', ms: 210, face: 'grin' },
-      ]),
-      { f: 'armsWave', ms: 150, face: 'laugh' },
-      { f: 'armsWave2', ms: 150, face: 'laugh' },
-      { f: 'armsWave', ms: 150, face: 'laugh' },
-      { f: 'settle', ms: 100, face: 'grin' },
+      { f: 'land', ms: 90 },
+      { f: 'land1', ms: 100 },
+      { f: 'pumpLow', ms: 130 },
+      { f: 'pump', ms: 420, face: 'starstruck' },
+      { f: 'settle', ms: 140 },
     ],
-    air: [[150, 500, 9]],
+    air: [[160, 450, 6]],
   },
-  // A quest done: two happy hops with both arms up.
+  // A quest done: one small hop with both arms up.
   cheer: {
     priority: 4,
-    face: 'starstruck',
-    steps: rep(2, [
-      { f: 'crouch', ms: 80 },
-      { f: 'armsUp', ms: 300 },
-      { f: 'land', ms: 70 },
-      { f: 'land1', ms: 70 },
-    ]),
-    air: [
-      [80, 300, 5],
-      [600, 300, 5],
+    face: 'grin',
+    steps: [
+      { f: 'crouch', ms: 90 },
+      { f: 'armsUp', ms: 340 },
+      { f: 'land1', ms: 90 },
+      { f: 'pumpLow', ms: 110 },
+      { f: 'pump', ms: 360 },
+      { f: 'settle', ms: 120 },
     ],
+    air: [[90, 340, 3]],
   },
   hop: {
     priority: 2,
@@ -172,7 +181,7 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'land', ms: 70 },
       { f: 'land1', ms: 70 },
     ],
-    air: [[70, 260, 4]],
+    air: [[70, 260, 2]],
   },
   wave: {
     priority: 1,
@@ -227,8 +236,94 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'stand', ms: 150 },
     ],
   },
+  // Emotes you can pick in the room (2026-12-02). Slower holds and a settle frame at the end, so
+  // each one reads as a gesture instead of a twitch.
+  dance: {
+    priority: 2,
+    face: 'grin',
+    steps: [...rep(2, [
+      { f: 'dance1', ms: 190 },
+      { f: 'dance2', ms: 170 },
+      { f: 'dance3', ms: 190 },
+      { f: 'dance4', ms: 170 },
+    ]), { f: 'settle', ms: 140 }],
+  },
+  flex: {
+    priority: 2,
+    face: 'grin',
+    steps: [
+      { f: 'settle', ms: 100 },
+      { f: 'flex1', ms: 240 },
+      { f: 'flex2', ms: 700 },
+      { f: 'settle', ms: 150 },
+      { f: 'stand', ms: 120 },
+    ],
+  },
+  bow: {
+    priority: 1,
+    face: 'calm',
+    steps: [
+      { f: 'bow1', ms: 170 },
+      { f: 'bow2', ms: 600 },
+      { f: 'bow1', ms: 170 },
+      { f: 'stand', ms: 160 },
+    ],
+  },
+  clap: {
+    priority: 1,
+    seated: true,
+    face: 'grin',
+    steps: [...rep(4, [
+      { f: 'clap1', ms: 130 },
+      { f: 'clap2', ms: 130 },
+    ]), { f: 'stand', ms: 140 }],
+  },
+  think: {
+    priority: 1,
+    seated: true,
+    steps: [
+      { f: 'think', ms: 1500 },
+      { f: 'stand', ms: 160 },
+    ],
+  },
+  shrug: {
+    priority: 1,
+    seated: true,
+    face: 'calm',
+    steps: [
+      { f: 'inhale', ms: 100 },
+      { f: 'shrug', ms: 750 },
+      { f: 'settle', ms: 140 },
+      { f: 'stand', ms: 120 },
+    ],
+  },
+  salute: {
+    priority: 1,
+    seated: true,
+    face: 'calm',
+    steps: [
+      { f: 'salute', ms: 1000 },
+      { f: 'stand', ms: 160 },
+    ],
+  },
   none: { priority: 0, seated: true, steps: [{ f: 'stand', ms: 1200 }] },
 };
+
+/** The emotes you can pick in the room, in the order the picker shows them. */
+export const EMOTES: Array<{ id: ClipName; name: string; lt: string; icon: string }> = [
+  { id: 'wave', name: 'Wave', lt: 'Mojuoti', icon: '👋' },
+  { id: 'nod', name: 'Nod', lt: 'Linktelėti', icon: '🙂' },
+  { id: 'clap', name: 'Clap', lt: 'Ploti', icon: '👏' },
+  { id: 'bow', name: 'Bow', lt: 'Nusilenkti', icon: '🙇' },
+  { id: 'flex', name: 'Flex', lt: 'Raumenys', icon: '💪' },
+  { id: 'dance', name: 'Dance', lt: 'Šokis', icon: '🕺' },
+  { id: 'think', name: 'Think', lt: 'Galvoti', icon: '🤔' },
+  { id: 'shrug', name: 'Shrug', lt: 'Gūžtelėti', icon: '🤷' },
+  { id: 'salute', name: 'Salute', lt: 'Saliutas', icon: '🫡' },
+  { id: 'stretch', name: 'Stretch', lt: 'Pasitempti', icon: '🙆' },
+];
+
+export const isEmote = (id: unknown): id is ClipName => EMOTES.some((e) => e.id === id);
 
 export interface Sample {
   frame: FrameId;

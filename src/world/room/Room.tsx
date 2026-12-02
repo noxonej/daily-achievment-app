@@ -4,7 +4,7 @@ import { activeEvent } from '../../lib/events';
 import { useDaylight } from '../../lib/daylight';
 import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
-import type { Base, ClipName } from '../char/anim';
+import { CLIPS, EMOTES, isEmote, type Base, type ClipName } from '../char/anim';
 import type { Character } from '../../lib/types';
 import { isReduced, remember, restSpots, useLife, type RestSpot } from './life';
 import { todayKey } from '../../lib/date';
@@ -765,7 +765,20 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const clampX = (x: number) => Math.min(0, Math.max(minX, x));
   // The walk pad has one fixed side (Settings → Display), and the camera keeps the character a
   // little towards the other side so the pad never covers it (2026-11-27).
-  const padSide = fullPrefs(useApp().state.prefs).walkPad ?? 'right';
+  const app = useApp();
+  const padSide = fullPrefs(app.state.prefs).walkPad ?? 'right';
+  // Your own move (2026-12-02): picked in the emote menu, played when you tap your character.
+  const myEmote = isEmote(app.state.prefs?.emote) ? (app.state.prefs!.emote as ClipName) : undefined;
+  const [emoteOpen, setEmoteOpen] = useState(false);
+  function doEmote(id: ClipName) {
+    setEmoteOpen(false);
+    const go = () => play({ kind: id, ms: CLIPS[id].steps.reduce((n, st) => n + st.ms, 0) });
+    if (restRef.current && !CLIPS[id].seated) {
+      standUp();
+      setTimeout(go, 80);
+    } else go();
+    poke();
+  }
   const frameAt = walkable ? (padSide === 'right' ? 0.42 : 0.58) : 0.5;
   const centreX = clampX(size.w * frameAt - 600 * k);
   const stickFaded = useRef(false);
@@ -1001,6 +1014,13 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       ref={viewport}
       className="room-viewport relative w-full h-full overflow-hidden rounded-[28px] select-none"
       style={{ touchAction: focus ? 'auto' : 'pan-y', background: '#0b0d12' }}
+      // The camera moves the room itself; this box must never scroll. Browsers still scrolled it
+      // (overflow: hidden boxes can scroll) when a button inside got focus, and then the whole room,
+      // walk pad and buttons slid sideways while walking (the World "glitch", fixed 2026-12-02).
+      onScroll={(e) => {
+        const el = e.currentTarget;
+        if (el.scrollLeft || el.scrollTop) el.scrollTo(0, 0);
+      }}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -1068,7 +1088,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
             {walkable && !moving && !focus && (
               <button
                 type="button"
-                onClick={() => (restRef.current ? standUp() : tap())}
+                onClick={() => (restRef.current ? standUp() : tap(myEmote))}
                 aria-label={lifeState === 'sleep' ? L('Wake up', 'Keltis') : rest ? L('Get up', 'Atsistoti') : 'Say hi to your character'}
                 className={`room-char-tap absolute pointer-events-auto ${character ? 'room-char-tap-big' : ''}`}
               />
@@ -1216,6 +1236,45 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           })}
       </div>
 
+      {walkable && character && !focus && !placing && (
+        <button
+          type="button"
+          className={`room-jump room-emote-btn absolute ${rest ? 'bottom-[112px]' : 'bottom-[164px]'} z-[5] ${padSide === 'left' ? 'left-[31px]' : 'right-[31px]'}`}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => {
+            e.stopPropagation();
+            setEmoteOpen((o) => !o);
+          }}
+          aria-expanded={emoteOpen}
+          aria-label={L('Emotes', 'Emocijos')}
+        >
+          <span className="px-label">{L('Emote', 'Emoc.')}</span>
+        </button>
+      )}
+      {emoteOpen && walkable && character && (
+        <div className="room-emotes absolute left-2 right-2 top-14 z-[7]" onPointerDown={(e) => e.stopPropagation()} role="menu" aria-label={L('Emotes', 'Emocijos')}>
+          <div className="grid grid-cols-5 gap-1.5">
+            {EMOTES.map((e) => (
+              <div key={e.id} className={`room-emote ${myEmote === e.id ? 'is-mine' : ''}`}>
+                <button type="button" role="menuitem" className="room-emote-play" onClick={() => doEmote(e.id)}>
+                  <span className="text-xl leading-none" aria-hidden="true">{e.icon}</span>
+                  <span className="px-label">{L(e.name, e.lt)}</span>
+                </button>
+                <button
+                  type="button"
+                  className="room-emote-star"
+                  aria-pressed={myEmote === e.id}
+                  aria-label={L(`Make ${e.name} my move`, `${e.lt}: mano judesys`)}
+                  onClick={() => app.dispatch({ type: 'SET_PREFS', prefs: { emote: myEmote === e.id ? undefined : e.id } })}
+                >
+                  ★
+                </button>
+              </div>
+            ))}
+          </div>
+          <p className="room-emotes-hint">{L('Tap to play. ★ = your own move when you tap your character.', 'Paspausk, kad pamatytum. ★ = tavo judesys, kai tave paliečia.')}</p>
+        </div>
+      )}
       {walkable && character && !focus && !placing && !rest && (
         <button
           type="button"
