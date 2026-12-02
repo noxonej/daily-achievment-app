@@ -1,6 +1,6 @@
+import { PageHeader } from '../components/PageHeader';
 import { Switch } from '../components/Switch';
 import { useEffect, useRef, useState } from 'react';
-import { InfoTip } from '../components/Guide';
 import { t, useSimple } from '../lib/prefs';
 import { useApp } from '../store/AppContext';
 import type { PlanCategory, PlanItem, WeekdayId } from '../lib/types';
@@ -60,17 +60,12 @@ export function PlanView({ onBack }: { onBack?: () => void } = {}) {
     <div className={`mx-auto px-4 py-4 space-y-4 stagger ${mode === 'week' ? 'max-w-6xl' : 'max-w-2xl'}`}>
       <div className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          {onBack && (
-            <button onClick={onBack} className="-ml-1 mb-2 flex items-center gap-1 rounded-full bg-white/[0.06] hover:bg-white/10 pl-1.5 pr-3 py-1 text-[13px] font-semibold text-slate-300">
-              <Icon name="⬅" size={14} />
-              Today
-            </button>
-          )}
-          <p className="eyebrow">Your routine</p>
-          <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1 flex items-center gap-1">
-            {t('plan.title')}
-            <InfoTip title="Your week, Monday to Sunday" text="Add what you do each day, like 7:00 Wake up. It repeats every week, and you tick things off as you do them. For a one-time thing, like the dentist, choose Only once: it disappears after that day." />
-          </h1>
+          <PageHeader
+            back={onBack ? { label: t('nav.today'), onClick: onBack } : undefined}
+            eyebrow="Your routine"
+            title={t('plan.title')}
+            info={{ title: 'Your week, Monday to Sunday', text: 'Add what you do each day, like 7:00 Wake up. It repeats every week, and you tick things off as you do them. For a one-time thing, like the dentist, choose Only once: it disappears after that day.' }}
+          />
         </div>
         <div className="seg shrink-0 grid grid-cols-2 rounded-full bg-white/[0.05] p-1 text-sm font-semibold">
           {(['day', 'week'] as const).map((m) => (

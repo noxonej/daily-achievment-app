@@ -94,7 +94,7 @@ function Pitch({ soon, error }: { soon?: boolean; error?: string }) {
         <Icon name="🔒" size="1.1em" className="icon-inline" />
         Your money, plans, diary and notes are never shared.
       </p>
-      <div className="mt-5">
+      <div className="mt-5" data-friends-connect>
         {soon ? (
           <p className="rounded-xl bg-white/5 border border-white/10 py-3 text-sm font-semibold text-slate-300">Coming soon</p>
         ) : (

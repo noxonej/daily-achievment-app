@@ -1,3 +1,4 @@
+import { PageHeader } from '../components/PageHeader';
 import './world.css';
 import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
@@ -6,7 +7,6 @@ import { PurchaseSheet, PurchaseToast } from './Purchase';
 import { usePixelated } from './px/pixelate';
 import { useApp } from '../store/AppContext';
 import { Segmented } from '../components/Segmented';
-import { InfoTip } from '../components/Guide';
 import { Coin } from '../components/Coin';
 import { Icon } from '../components/Icon';
 import { useCountUp } from '../lib/useCountUp';
@@ -94,13 +94,7 @@ export function WorldView() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-4 stagger">
       <div className="flex items-end justify-between gap-3">
-        <div className="min-w-0">
-          <p className="eyebrow">{t('world.eyebrow')}</p>
-          <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1 flex items-center gap-1">
-            {t('nav.world')}
-            <InfoTip title={t('world.infoTitle')} text={t('world.infoText')} />
-          </h1>
-        </div>
+        <PageHeader eyebrow={t('world.eyebrow')} title={t('nav.world')} info={{ title: t('world.infoTitle'), text: t('world.infoText') }} />
         <button
           onClick={() => setCoinInfo(true)}
           className="shrink-0 flex items-center gap-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] active:scale-95 transition px-3 py-1.5"

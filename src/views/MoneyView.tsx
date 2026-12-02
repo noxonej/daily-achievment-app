@@ -1,7 +1,7 @@
+import { PageHeader } from '../components/PageHeader';
 import { useEffect, useState } from 'react';
 import { WealthPackCard } from '../components/money/WealthPackCard';
 import { SavePanel } from '../components/money/SavePanel';
-import { InfoTip } from '../components/Guide';
 import type { MoneyAccount, MoneyKind, SavingsGoal, SpendCategory } from '../lib/types';
 import { todayKey, parseKey } from '../lib/date';
 import {
@@ -72,13 +72,7 @@ export function MoneyView() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-4 stagger">
       <div className="flex items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow">{t('money.eyebrow')}</p>
-          <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1 flex items-center gap-1">
-            {t('nav.money')}
-            <InfoTip title={t('money.infoTitle')} text={t('money.infoText')} />
-          </h1>
-        </div>
+        <PageHeader eyebrow={t('money.eyebrow')} title={t('nav.money')} info={{ title: t('money.infoTitle'), text: t('money.infoText') }} />
         {money.setupDone && (
           <select
             value={money.currency}

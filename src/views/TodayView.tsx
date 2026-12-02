@@ -12,6 +12,7 @@ import { useApp } from '../store/AppContext';
 import { todayKey, formatDisplayDate } from '../lib/date';
 import { L } from '../lib/lang';
 import { QuestCard } from '../components/QuestCard';
+import { SectionLabel } from '../components/PageHeader';
 import { NoteQuestCard } from '../components/NoteQuestCard';
 import { MeasureQuestCard } from '../components/MeasureQuestCard';
 import { WildcardQuestCard } from '../components/WildcardQuestCard';
@@ -65,12 +66,13 @@ function QuickAction({ icon, label, onClick }: { icon: string; label: string; on
   return (
     <button
       onClick={onClick}
-      className="group min-w-0 flex flex-col items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] py-3 transition active:scale-[0.94]"
+      className="group w-full flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] px-4 py-3 text-left transition active:scale-[0.98]"
     >
-      <span className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] group-hover:-translate-y-0.5 group-active:scale-110 group-active:rotate-[-8deg]">
+      <span className="shrink-0 w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
         <Icon name={icon} size={19} />
       </span>
-      <span className="max-w-full truncate px-0.5 text-[11px] min-[380px]:text-xs font-semibold text-slate-200">{label}</span>
+      <span className="flex-1 min-w-0 truncate text-[14px] font-semibold text-slate-200">{label}</span>
+      <Icon name="›" size={18} className="text-slate-500" />
     </button>
   );
 }
@@ -347,6 +349,9 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         </div>
       )}
 
+      {/* Below the quests the screen comes in two labelled parts, so it reads like a list, not a wall (2026-12-02). */}
+      <SectionLabel>{t('today.rewards')}</SectionLabel>
+
       {/* Seasonal event (Christmas calendar), only while one runs (overhaul stage 4). */}
       <EventCard onNavigate={onNavigate} />
 
@@ -356,6 +361,8 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       {!rewardsOnTop && <CheckInCard />}
 
       <DailyBoxCard />
+
+      <SectionLabel>{t('today.forYou')}</SectionLabel>
 
       {/* One short, true thing a day (2026-12-01). */}
       <KnowledgeTodayCard />
@@ -395,17 +402,15 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       <DailyBoost />
 
-      <div className="grid grid-cols-2 gap-1.5">
-        <QuickAction
-          icon="df:spend"
-          label={t('qa.spent')}
-          onClick={() => {
-            setIntent('add-expense');
-            onNavigate('money');
-          }}
-        />
-        <QuickAction icon="df:plan" label={t('nav.plan')} onClick={() => onNavigate('plan')} />
-      </div>
+      {/* Plan already has its own button at the top of Today, so only "I spent" stays here. */}
+      <QuickAction
+        icon="df:spend"
+        label={t('qa.spent')}
+        onClick={() => {
+          setIntent('add-expense');
+          onNavigate('money');
+        }}
+      />
 
 
           <YourWorldCard onOpen={() => onNavigate('world')} />
