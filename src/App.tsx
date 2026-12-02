@@ -31,6 +31,7 @@ import { todayKey } from './lib/date';
 import { FriendToasts } from './components/FriendToasts';
 import { setIntent } from './lib/intents';
 import { useSettingsPage } from './lib/settingsNav';
+import { useBackToClose } from './lib/backstack';
 
 // Loaded only when needed, so the app opens faster (Today is in the first download; the rest
 // is fetched quietly right after, so switching tabs is still instant).
@@ -135,6 +136,9 @@ export default function App() {
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, []);
+  // The phone's Back button on any other tab goes to Today first, like most apps, instead of
+  // closing Squzo (2026-12-02). Pop-ups opened on top still close first: they sit higher in the stack.
+  useBackToClose(view !== 'today', () => setView('today'));
   const directionRef = useRef<'left' | 'right'>('right');
   // Each tab has its own glow colour (its "mood"); CSS reads it from <html data-view>.
   useEffect(() => {

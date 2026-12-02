@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Fire } from '../components/fx/Fire';
 import { compactNum } from '../lib/num';
 import { locale } from '../lib/locale';
 import { InfoTip } from '../components/Guide';
 import { useApp } from '../store/AppContext';
 import { Segmented } from '../components/Segmented';
+import { HeaderIconButton, PageHeader } from '../components/PageHeader';
 import { IrlStatsCard } from '../components/stats/IrlStatsCard';
 import { InviteCard } from '../components/InviteCard';
 import { Avatar } from '../components/Avatar';
@@ -47,10 +48,21 @@ export function YouView() {
   const friendRequests = useFriends().requests.length;
   const name = state.profile?.name;
   const [showcase, setShowcase] = useState(false);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  function pickSection(next: Section) {
+    setSection(next);
+    const el = tabsRef.current;
+    if (!el) return;
+    // Bring the tabs up to their pinned spot, so the new section starts right under them.
+    const pinnedTop = parseFloat(getComputedStyle(el).top) || 0;
+    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - pinnedTop, behavior: 'smooth' });
+  }
 
   return (
     <div>
       <div className="max-w-2xl mx-auto px-4 pt-4 space-y-4">
+        {/* Same header as every other tab; Settings lives here, in one place (2026-12-02). */}
+        <PageHeader eyebrow={t('you.eyebrow')} title={t('nav.you')} right={<HeaderIconButton icon="⚙" label={t('settings.title')} onClick={() => settings.open()} />} />
         {/* Pearl profile card: the one light panel in the app, so You feels like your own page. */}
         <div className="profile-card relative overflow-hidden rounded-[32px] p-5 pb-4">
           <span className="mood-orb -top-24 -left-20 w-72 h-72 opacity-60" aria-hidden="true" />
@@ -70,9 +82,6 @@ export function YouView() {
                 text={t('you.infoText')}
               />
             </span>
-            <button onClick={() => settings.open()} aria-label={t('settings.title')} className="pc-btn w-10 h-10 shrink-0 rounded-full flex items-center justify-center">
-              <Icon name="⚙" size={19} />
-            </button>
           </div>
 
           <div className="relative mt-3 flex items-center gap-4">
@@ -162,19 +171,24 @@ export function YouView() {
         </div>
 
         <IrlStatsCard />
-        <InviteCard onConnect={() => setSection('friends')} />
+      </div>
 
-        <Segmented
-          value={section}
-          onChange={setSection}
-          options={[
-            { id: 'stats', label: t('you.stats'), icon: '📊' },
-            { id: 'badges', label: t('you.badges'), icon: '🎖' },
-            { id: 'friends', label: t('you.friends'), icon: '🤝', badge: friendRequests },
-            { id: 'squads', label: L('Squads', 'Komandos'), icon: '⚔' },
-            { id: 'diary', label: t('you.diary'), icon: '📕' },
-          ]}
-        />
+      {/* The section tabs stay pinned under the top bar while you scroll, and tapping one brings
+          its content into view, so it never opens somewhere below the fold (2026-12-02). */}
+      <div ref={tabsRef} className="sticky z-20 top-[calc(60px+env(safe-area-inset-top))] mt-4 bg-canvas/80 backdrop-blur-xl">
+        <div className="max-w-2xl mx-auto px-4 py-2">
+          <Segmented
+            value={section}
+            onChange={pickSection}
+            options={[
+              { id: 'stats', label: t('you.stats'), icon: '📊' },
+              { id: 'badges', label: t('you.badges'), icon: '🎖' },
+              { id: 'friends', label: t('you.friends'), icon: '🤝', badge: friendRequests },
+              { id: 'squads', label: L('Squads', 'Komandos'), icon: '⚔' },
+              { id: 'diary', label: t('you.diary'), icon: '📕' },
+            ]}
+          />
+        </div>
       </div>
       {showcase && <ShowcaseEditor onClose={() => setShowcase(false)} />}
       <div key={section} className="animate-view-right">
@@ -187,7 +201,9 @@ export function YouView() {
           </ErrorBoundary>
         )}
         {section === 'friends' && (
-          <div className="max-w-2xl mx-auto px-4 py-4">
+          <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
+            {/* Invites belong with friends, not on top of the whole profile page. */}
+            <InviteCard onConnect={() => document.querySelector('[data-friends-connect]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />
             <ErrorBoundary name="Friends">
               <FriendsView />
             </ErrorBoundary>

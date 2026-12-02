@@ -6,13 +6,11 @@ import { useCountUp } from '../lib/useCountUp';
 import { Avatar } from './Avatar';
 import { wardrobe } from '../lib/wardrobe';
 import { Logo, Wordmark } from './Logo';
-import { Icon } from './Icon';
 import { RankBadge } from './RankBadge';
 import { RANK_COUNT, rankAt, rankForLevel, rarityLabel } from '../lib/ranks';
-import { settings } from '../lib/settingsNav';
 import { t, tn } from '../lib/prefs';
 
-/** Glassy top bar: logo and level on the left, streak, settings and your character (with an XP ring) on the right. */
+/** Glassy top bar: logo and level on the left, your streak and your character (with an XP ring) on the right. */
 export function Header() {
   const { state, stats } = useApp();
   const { xpIntoLevel, xpForNextLevel } = levelFromTotalXp(stats.totalXp);
@@ -90,14 +88,6 @@ export function Header() {
             {streak}
           </span>
         </div>
-
-        <button
-          onClick={() => settings.open()}
-          aria-label={t('settings.title')}
-          className="w-9 h-9 flex items-center justify-center rounded-full bg-white/[0.06] backdrop-blur-md text-slate-300 hover:text-white hover:bg-white/10"
-        >
-          <Icon name="⚙" size={18} className="gear-spin" />
-        </button>
 
         <AvatarRing
           onClick={() => wardrobe.open()}

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useApp } from '../store/AppContext';
-import { InfoTip } from '../components/Guide';
+import { PageHeader } from '../components/PageHeader';
 import { t } from '../lib/prefs';
 import { Segmented } from '../components/Segmented';
 import { WeeklyView } from './WeeklyView';
@@ -23,10 +23,9 @@ export function QuestsView({ onNavigate }: { onNavigate: (v: ViewId) => void }) 
   return (
     <div>
       <div className="max-w-2xl mx-auto px-4 pt-4">
-        <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mb-4 flex items-center gap-1">
-          {t('nav.quests')}
-          <InfoTip title={t('goals.infoTitle')} text={t('goals.infoText')} />
-        </h1>
+        <div className="mb-4">
+          <PageHeader eyebrow={t('goals.eyebrow')} title={t('nav.quests')} info={{ title: t('goals.infoTitle'), text: t('goals.infoText') }} />
+        </div>
         <GoalsHero onOpen={setSection} />
         <div className="h-4" />
         <Segmented
