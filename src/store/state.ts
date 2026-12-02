@@ -3,6 +3,7 @@
  * initial state, content migrations, and small helpers several slices need.
  */
 import { cappedXp } from '../lib/xpCap';
+import { activityKey } from '../lib/questSwap';
 import { safeLink } from '../lib/url';
 import type { Proven, AppState, DayLog, Difficulty, Frequency, GoalTimeframe, LongTermGoal, PlanItem, Quest, WeekLog, WeekPlan, WeekdayId, MoneyAccount, QuestMeasure, MoneyState, SavingsGoal } from '../lib/types';
 import {  todayKey, weekKey } from '../lib/date';
@@ -197,9 +198,20 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
   // Ticked without the proof they need (timer, photo, real steps): done for the day, but no XP.
   const unproven = (existing?.unproven ?? []).filter((id) => completedQuestIds.includes(id));
   const lockedXp = lockXp(quests, completedQuestIds, existing?.lockedXp);
+  // One activity, one reward a day (2026-12-01): a second quest that asks for the same thing as one
+  // already done today ("Meditate 10 min" twice, with another number) is done, but earns no XP.
+  const doneActs = new Set<string>();
+  const dupes: string[] = [];
   const earned = completedQuestIds.flatMap((id) => {
     const q = skipped.includes(id) || unproven.includes(id) ? undefined : quests.find((x) => x.id === id);
-    return q ? [{ quest: q, xp: questReward(dateKey, id, lockedXp?.[id] ?? q.xp).xp }] : [];
+    if (!q) return [];
+    const act = activityKey(q.title);
+    if (act && doneActs.has(act)) {
+      dupes.push(id);
+      return [];
+    }
+    if (act) doneActs.add(act);
+    return [{ quest: q, xp: questReward(dateKey, id, lockedXp?.[id] ?? q.xp).xp }];
   });
   // B8: at most DAILY_TYPE_CAP XP a day per quest type (Body, Mind, ...).
   const { xp: xpEarned, lost } = cappedXp(earned);
@@ -212,6 +224,7 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
     ...(currentBonusPct > 0 ? { bonusPct: currentBonusPct } : {}),
     ...(lockedXp ? { lockedXp } : {}),
     unproven: unproven.length ? unproven : undefined,
+    dupes: dupes.length ? dupes : undefined,
     xpCapped: lost > 0 ? lost : undefined,
     perfectDay,
     dailyQuestCount: activeDaily.length,

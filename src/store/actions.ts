@@ -114,7 +114,9 @@ export type Action =
   | { type: 'SET_STEPS_TOKEN'; token: string }
   | { type: 'ADD_RUN'; km: number; seconds: number; source: 'gps' | 'manual' }
   | { type: 'OPEN_DAILY_BOX'; reward: BoxReward }
-  | { type: 'GIFT_COINS'; id: string; amount: number }
+  | { type: 'GIFT_COINS'; id: string; amount: number; chests?: number }
+  | { type: 'ANSWER_DISCOVER'; questId: string; choice: number }
+  | { type: 'SWAP_DISCOVER' }
   | { type: 'USE_SKIP_PASS'; questId: string }
   | { type: 'PRUNE_PLAN_EVENTS'; today: string }
   | { type: 'GUIDE_MARK'; key: string }

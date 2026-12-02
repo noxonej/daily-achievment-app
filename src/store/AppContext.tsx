@@ -6,6 +6,8 @@ import { computeDerivedStats } from '../lib/stats';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { todayKey } from '../lib/date';
 import { giftFor } from '../lib/gifts';
+import { flushClaims, queueClaims } from '../lib/claims';
+import { listAccounts } from '../lib/accounts';
 import { rescueUnreadable, snapshotDaily, writeSave } from '../lib/safeStorage';
 
 /** Where an account's data lives; the original (pre-accounts) key is kept for the first account so nothing moves. */
@@ -85,6 +87,26 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       live = false;
     };
   }, [storageKey]);
+
+  // Server check for quest rewards (2026-12-01, lib/claims.ts): finished quests are sent once each,
+  // a little after the last change, and again when the phone is back online.
+  const todayLog = state.dayLogs[todayKey()];
+  const claimState = useRef(state);
+  claimState.current = state;
+  useEffect(() => {
+    const accountId = listAccounts().find((a) => a.storageKey === storageKey)?.id;
+    if (!accountId) return;
+    const run = () => {
+      queueClaims(accountId, claimState.current);
+      void flushClaims(accountId);
+    };
+    const id = setTimeout(run, 1500);
+    window.addEventListener('online', run);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener('online', run);
+    };
+  }, [storageKey, todayLog]);
 
   const [saveFailed, setSaveFailed] = useState(false);
   // Saving (2026-11-25): turning the whole save into text and writing it to the phone's storage

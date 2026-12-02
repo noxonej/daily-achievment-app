@@ -45,6 +45,8 @@ export interface Quest {
   stats?: Array<'body' | 'mind' | 'wealth' | 'discipline' | 'social'>;
   /** How this quest is proven (overhaul stage 1). Missing = worked out from the title (lib/verify.ts). */
   verify?: QuestVerify;
+  /** Today's Discover quest (2026-12-01): its id in data/discover.ts (learning ones end with a question). */
+  discoverId?: string;
 }
 
 /** 'timer' = a session quest (training, reading...) that ends with a "how did it go?" check-in. */
@@ -52,7 +54,9 @@ export type QuestVerify = 'timer' | 'photo' | 'check';
 
 /** Proof that a quest was really done (overhaul stage 1). */
 export interface Proven {
-  kind: 'timer' | 'photo' | 'steps' | 'checkin';
+  kind: 'timer' | 'photo' | 'steps' | 'checkin' | 'quiz';
+  /** Quiz: wrong answers before the right one. */
+  wrong?: number;
   /** Check-in: how the session went. */
   feel?: 'easy' | 'good' | 'tough';
   /** When it was proven (ms, trusted clock). */
@@ -169,6 +173,10 @@ export interface DayLog {
   unproven?: string[];
   /** Each quest's XP, fixed when it was ticked (so changing difficulty afterwards can't add XP). */
   lockedXp?: Record<string, number>;
+  /** Knowledge checks: wrong answers so far today, by quest. */
+  quizWrong?: Record<string, number>;
+  /** Quests that repeat an activity already rewarded today (e.g. a second "Meditate"): done, but 0 XP. */
+  dupes?: string[];
 }
 
 export interface WeekLog {
@@ -597,6 +605,8 @@ export interface AppState {
   challenges?: JoinedChallenge[];
   /** Invite rewards: who invited you, and rewards already paid (round 2, optional). */
   invite?: { by?: string; claimed?: string[] };
+  /** Discover quests (2026-12-01): ids already given (oldest first) and the day you last asked for another. */
+  discover?: { seen: string[]; swapDay?: string };
 }
 
 /** A challenge quest: what to do each day. */

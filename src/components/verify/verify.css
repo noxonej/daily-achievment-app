@@ -116,3 +116,28 @@
 .verify-feel:disabled:not(.is-picked) { opacity: 0.35; }
 .verify-feel.is-picked { background: color-mix(in oklab, var(--color-emerald-500) 22%, transparent); border-color: var(--color-emerald-500); color: var(--color-emerald-300); animation: claim-pop 420ms cubic-bezier(.34,1.56,.64,1) both; }
 @media (prefers-reduced-motion: reduce) { .verify-feel, .verify-feel.is-picked { transition: none; animation: none; } }
+
+/* Knowledge check (Discover learning quests, 2026-12-01). */
+.quiz-lesson { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.quiz-lesson li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: var(--color-slate-200); }
+.quiz-lesson__n {
+  flex: none; width: 22px; height: 22px; border-radius: 7px; display: grid; place-items: center; margin-top: 1px;
+  font-size: 12px; font-weight: 800; color: var(--color-amber-300);
+  background: color-mix(in oklab, var(--color-amber-500) 16%, transparent);
+}
+.quiz-option {
+  width: 100%; text-align: left; border-radius: 14px; padding: 11px 14px; font-size: 14px; font-weight: 600;
+  color: var(--color-slate-100);
+  background: color-mix(in oklab, var(--color-slate-400) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-slate-400) 22%, transparent);
+  transition: transform 140ms, background-color 160ms, border-color 160ms, opacity 160ms;
+}
+.quiz-option:not(:disabled):active { transform: scale(0.98); }
+.quiz-option:disabled { cursor: default; }
+.quiz-option.is-right { color: var(--color-emerald-200); border-color: color-mix(in oklab, var(--color-emerald-400) 55%, transparent); background: color-mix(in oklab, var(--color-emerald-500) 16%, transparent); }
+.quiz-option.is-wrong { color: var(--color-rose-200); border-color: color-mix(in oklab, var(--color-rose-400) 50%, transparent); background: color-mix(in oklab, var(--color-rose-500) 12%, transparent); }
+.quiz-option.is-dim { opacity: 0.5; }
+.quiz-why { border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.45; color: var(--color-slate-300); background: color-mix(in oklab, var(--color-slate-400) 8%, transparent); }
+.quiz-why b { color: var(--color-white); }
+.quiz-why.is-right { background: color-mix(in oklab, var(--color-emerald-500) 12%, transparent); }
+.quiz-why.is-right b { color: var(--color-emerald-300); }

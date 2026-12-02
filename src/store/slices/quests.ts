@@ -4,7 +4,9 @@ import type { AppState, GoalLogEntry, LongTermGoal, Quest, RunRecord } from '../
 import { PROOF_BONUS } from '../../lib/proof';
 import {  todayKey, weekKey } from '../../lib/date';
 import { applyDailyTwists, untwisted } from '../../lib/dailyTwist';
-import { buildWildcardQuestForDate, buildWeeklyWildcardQuestForWeek } from '../../lib/wildcard';
+import { buildWeeklyWildcardQuestForWeek } from '../../lib/wildcard';
+import { canSwapDiscover, discoverQuest, pickDiscover, quizXp, rememberSeen } from '../../lib/discover';
+import { discoverById } from '../../data/discover';
 import {  DIFFICULTY_XP } from '../../lib/xp';
 import { checkNote, noteDone } from '../../lib/questRules';
 import type { Action } from '../actions';
@@ -349,15 +351,58 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
 
       let quests = withoutStale;
       let changed = removedStale;
+      let discover = state.discover;
       if (!quests.some((q) => q.wildcardDate === today)) {
-        quests = [...quests, buildWildcardQuestForDate(today)];
+        // Today's Discover quest (2026-12-01): categories take turns and quests rarely repeat.
+        const pick = pickDiscover(today, discover?.seen);
+        quests = [...quests, discoverQuest(today, pick)];
+        discover = { ...(discover ?? { seen: [] }), seen: rememberSeen(discover?.seen, pick.id) };
         changed = true;
       }
       if (!quests.some((q) => q.wildcardWeekKey === thisWeek)) {
         quests = [...quests, buildWeeklyWildcardQuestForWeek(thisWeek)];
         changed = true;
       }
-      return changed ? { ...state, quests } : state;
+      return changed ? { ...state, quests, discover } : state;
+    }
+
+
+    case 'SWAP_DISCOVER': {
+      // Something else today: the next category's quest, once a day, only before it's done.
+      const today = todayKey();
+      if (!canSwapDiscover(state, today)) return state;
+      const seen = state.discover?.seen ?? [];
+      const current = state.quests.find((q) => q.wildcardDate === today);
+      const pick = pickDiscover(today, seen, 1);
+      if (!current || pick.id === current.discoverId) return state;
+      const next = discoverQuest(today, pick);
+      return {
+        ...state,
+        quests: state.quests.map((q) => (q.id === current.id ? { ...next, createdAt: q.createdAt } : q)),
+        discover: { seen: rememberSeen(seen, pick.id), swapDay: today },
+      };
+    }
+
+
+    case 'ANSWER_DISCOVER': {
+      // A learning Discover quest: one question about the short lesson. Right = done (full XP the
+      // first time, half after a wrong answer). Wrong = try again. Once proven, nothing changes.
+      const quest = state.quests.find((q) => q.id === action.questId);
+      const key = todayKey();
+      if (!quest || quest.archived || quest.wildcardDate !== key) return state;
+      const lesson = discoverById(quest.discoverId)?.learn;
+      const log = state.dayLogs[key];
+      if (!lesson || log?.verified?.[quest.id] || !Number.isInteger(action.choice) || action.choice < 0 || action.choice > 2) return state;
+      const wrong = log?.quizWrong?.[quest.id] ?? 0;
+      if (action.choice !== lesson.answer) {
+        const base = log ?? recomputeDailyLog(state.quests, []);
+        return { ...state, dayLogs: { ...state.dayLogs, [key]: { ...base, quizWrong: { ...(base.quizWrong ?? {}), [quest.id]: wrong + 1 } } } };
+      }
+      // Lock the XP before ticking, so a retry after a wrong answer earns half.
+      const base = log ?? recomputeDailyLog(state.quests, []);
+      const lockedXp = { ...(base.lockedXp ?? {}), [quest.id]: quizXp(quest.xp, wrong) };
+      const ready = { ...state, dayLogs: { ...state.dayLogs, [key]: { ...base, lockedXp } } };
+      return withQuestDone(ready, quest, true, { kind: 'quiz', at: now(), wrong });
     }
 
 

@@ -133,6 +133,26 @@ await t('showcase set to everyone ok', () => assertSucceeds(setDoc(doc(me, 'show
 await t('showcase stranger read when everyone ok', () => assertSucceeds(getDoc(doc(dave, 'showcase', 'me'))));
 await t('showcase still hidden from blocked', () => assertFails(getDoc(doc(bob, 'showcase', 'me'))));
 await t('showcase delete own ok', () => assertSucceeds(deleteDoc(doc(me, 'showcase', 'me'))));
+
+// ---- server check for quest rewards (2026-12-01)
+const WK = '2026-W49';
+const player = (weekXp) => ({ name: 'Jonas', level: 10, weekXp, at: now });
+await t('board without enforcement ok (as before)', () => assertSucceeds(setDoc(doc(me, `boards/${WK}/players/me`), player(900))));
+await t('ledger: app write refused', () => assertFails(setDoc(doc(me, 'ledger/me'), { week: WK, weekXp: 99999 })));
+await t('claims: app write refused', () => assertFails(setDoc(doc(me, 'claims/me/days/2026-12-02'), { xp: 1 })));
+await env.withSecurityRulesDisabled(async (c) => {
+  const db = c.firestore();
+  await setDoc(doc(db, 'config/claims'), { enforce: true });
+  await setDoc(doc(db, 'ledger/me'), { week: WK, weekXp: 300, totalXp: 5000 });
+});
+await t('ledger: read own ok', () => assertSucceeds(getDoc(doc(me, 'ledger/me'))));
+await t('ledger: read other refused', () => assertFails(getDoc(doc(bob, 'ledger/me'))));
+await t('board: verified XP ok', () => assertSucceeds(setDoc(doc(me, `boards/${WK}/players/me`), player(300))));
+await t('board: more than verified refused', () => assertFails(setDoc(doc(me, `boards/${WK}/players/me`), player(301))));
+await t('board: no ledger means 0 allowed', () => assertSucceeds(setDoc(doc(bob, `boards/${WK}/players/bob`), player(0))));
+await t('board: no ledger, XP refused', () => assertFails(setDoc(doc(bob, `boards/${WK}/players/bob`), player(10))));
+await t('board: ledger for another week counts 0', () => assertFails(setDoc(doc(me, `boards/2026-W50/players/me`), player(5))));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

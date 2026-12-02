@@ -263,6 +263,34 @@ export function db(accountId: string) {
   };
 }
 
+/* ---------------------------------------------------------------- cloud functions */
+
+/** Where Squzo's Cloud Functions live (default region). */
+export const FUNCTIONS_BASE = `https://us-central1-${PROJECT_ID}.cloudfunctions.net`;
+
+/**
+ * Calls a callable Cloud Function as the signed-in user. Throws 'offline' when it can't be reached
+ * (try again later) and 'refused' for anything the server turned down.
+ */
+export async function callFunction<T>(accountId: string, name: string, data: unknown): Promise<T> {
+  const s = await idToken(accountId);
+  let res: Response;
+  try {
+    res = await fetch(`${FUNCTIONS_BASE}/${name}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.idToken}`, ...(await appCheckHeaders()) },
+      body: JSON.stringify({ data }),
+    });
+  } catch {
+    throw new Error('offline');
+  }
+  // Not deployed yet (404) or the server is having a moment (5xx): try again later.
+  if (res.status === 404 || res.status >= 500) throw new Error('offline');
+  const body = (await res.json().catch(() => null)) as { result?: T; error?: unknown } | null;
+  if (!res.ok || !body || body.error || body.result === undefined) throw new Error('refused');
+  return body.result;
+}
+
 /* ---------------------------------------------------------------- public reads (no sign-in) */
 
 /** Reads one document without signing in (only works where the rules allow it). null when missing. */

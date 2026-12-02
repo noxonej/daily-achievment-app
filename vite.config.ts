@@ -45,6 +45,8 @@ export const CSP_SOURCES = {
     'https://identitytoolkit.googleapis.com',
     'https://securetoken.googleapis.com',
     'https://firebaseappcheck.googleapis.com',
+    // Cloud Functions (server check for quest rewards, 2026-12-01).
+    'https://us-central1-squzo-861ad.cloudfunctions.net',
     'https://www.googleapis.com',
     'https://accounts.google.com/gsi/',
     'https://api.coingecko.com',
