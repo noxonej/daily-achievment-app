@@ -65,8 +65,8 @@ export function Header() {
             <span className="relative shrink-0">
               <Logo size={36} className={`relative transition-transform duration-300 ${scrolled ? 'scale-90' : ''}`} />
             </span>
-            <span className="min-w-0 text-left leading-none">
-              <Wordmark className="block text-[18px]" />
+            <span className="min-w-0 overflow-hidden text-left leading-none">
+              <Wordmark className="block truncate text-[18px]" />
               <span className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 truncate">
                 <RankBadge rank={rank} size={15} className="shrink-0 -my-1" />
                 <span className="truncate text-slate-300">{title}</span>

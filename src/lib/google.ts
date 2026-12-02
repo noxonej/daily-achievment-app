@@ -71,6 +71,16 @@ function loadGis(): Promise<Gis> {
   return gisPromise;
 }
 
+/**
+ * Starts loading Google's sign-in script early (when a Google button appears). Phones only allow a
+ * sign-in window that opens straight from a tap: if the script were still downloading when you tap,
+ * iPhone Safari and Samsung Internet would block the window.
+ */
+export function preloadGoogle() {
+  if (!googleConfigured()) return;
+  loadGis().catch(() => undefined);
+}
+
 let token: { value: string; expiresAt: number } | null = null;
 
 export function hasValidToken(): boolean {
@@ -94,7 +104,16 @@ export async function googleSignIn(hint?: string): Promise<string> {
         token = { value: r.access_token, expiresAt: Date.now() + (r.expires_in ?? 3600) * 1000 };
         resolve(r.access_token);
       },
-      error_callback: (e) => reject(new Error(e?.type === 'popup_closed' ? 'Google sign-in was cancelled.' : 'Google sign-in failed.')),
+      error_callback: (e) =>
+        reject(
+          new Error(
+            e?.type === 'popup_closed'
+              ? 'Google sign-in was cancelled.'
+              : e?.type === 'popup_failed_to_open'
+                ? 'Your browser blocked the Google window. Tap the button again (and allow pop-ups for this site if it asks).'
+                : 'Google sign-in failed.',
+          ),
+        ),
     });
     client.requestAccessToken(hint ? { login_hint: hint } : {});
   });
