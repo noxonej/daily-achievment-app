@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { dismissInstall, installDismissed, isStandalone, platform, useInstall } from '../lib/install';
+import { useState, type ReactNode } from 'react';
+import { browserKind, dismissInstall, inAppBrowser, installDismissed, isStandalone, platform, useInstall, type BrowserKind } from '../lib/install';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
 import { APP_NAME } from '../lib/brand';
@@ -12,6 +12,8 @@ export function InstallCard({ always = false }: { always?: boolean }) {
   const [open, setOpen] = useState(always);
   if (hidden || isStandalone()) return null;
   const os = platform();
+  const browser = browserKind();
+  const inApp = inAppBrowser();
 
   return (
     <div className={`relative rounded-2xl border border-white/10 bg-white/[0.03] ${always ? "p-4" : "px-4 py-3"}`}>
@@ -44,27 +46,14 @@ export function InstallCard({ always = false }: { always?: boolean }) {
         >
           Install app
         </button>
-      ) : os === 'ios' ? (
-        <ol className="mt-3.5 space-y-2 text-sm text-slate-200">
-          <li className="flex items-center gap-2.5">
-            <Step n={1} />
-            Tap <Icon name="📤" size={16} className="text-amber-300" /> <b>Share</b> at the bottom of Safari
-          </li>
-          <li className="flex items-center gap-2.5">
-            <Step n={2} />
-            Choose <Icon name="➕" size={16} className="text-amber-300" /> <b>Add to Home Screen</b>
-          </li>
-        </ol>
       ) : (
         <ol className="mt-3.5 space-y-2 text-sm text-slate-200">
-          <li className="flex items-center gap-2.5">
-            <Step n={1} />
-            Open the browser menu <Icon name="⋮" size={16} className="text-amber-300" />
-          </li>
-          <li className="flex items-center gap-2.5">
-            <Step n={2} />
-            Tap <b>Install app</b> or <b>Add to Home screen</b>
-          </li>
+          {installSteps(os, browser, inApp).map((line, i) => (
+            <li key={i} className="flex items-start gap-2.5">
+              <Step n={i + 1} />
+              <span className="min-w-0">{line}</span>
+            </li>
+          ))}
         </ol>
       )}
       </div>
@@ -77,4 +66,44 @@ function Step({ n }: { n: number }) {
   return (
     <span className="shrink-0 w-5 h-5 rounded-full bg-white/10 text-[11px] font-bold text-white flex items-center justify-center">{n}</span>
   );
+}
+
+const B = ({ children }: { children: ReactNode }) => <b className="text-white">{children}</b>;
+const I = ({ name }: { name: string }) => <Icon name={name} size={16} className="inline -mt-0.5 text-amber-300" />;
+
+/** Step-by-step "add to home screen" for this phone and browser. */
+function installSteps(os: 'ios' | 'android' | 'other', browser: BrowserKind, inApp: string | null): ReactNode[] {
+  if (inApp) {
+    return os === 'ios'
+      ? [<>You're inside {inApp}. Tap <B>•••</B> and choose <B>Open in Safari</B>.</>, <>Then follow the steps shown there.</>]
+      : [<>You're inside {inApp}. Tap <B>⋮</B> and choose <B>Open in browser</B> (Chrome).</>, <>Then follow the steps shown there.</>];
+  }
+  if (os === 'ios') {
+    if (browser === 'safari')
+      return [
+        <>Tap <I name="📤" /> <B>Share</B> (at the bottom, or under <B>•••</B> on newer iPhones)</>,
+        <>Scroll down and choose <I name="➕" /> <B>Add to Home Screen</B>, then <B>Add</B></>,
+        <>Open Squzo from your home screen</>,
+      ];
+    if (browser === 'chrome' || browser === 'edge')
+      return [
+        <>Tap <I name="📤" /> <B>Share</B> next to the address bar</>,
+        <>Choose <I name="➕" /> <B>Add to Home Screen</B></>,
+        <>Open Squzo from your home screen</>,
+      ];
+    return [<>Open this page in <B>Safari</B></>, <>Tap <I name="📤" /> <B>Share</B> → <B>Add to Home Screen</B></>];
+  }
+  if (browser === 'samsung')
+    return [
+      <>Tap the menu <B>≡</B> at the bottom right</>,
+      <>Choose <B>Add page to</B> → <B>Home screen</B> (or <B>Install</B> if you see it)</>,
+      <>Open Squzo from your home screen</>,
+    ];
+  if (browser === 'firefox')
+    return [<>Tap the menu <I name="⋮" /></>, <>Choose <B>Install</B> or <B>Add to Home screen</B></>];
+  return [
+    <>Open the browser menu <I name="⋮" /> at the top right</>,
+    <>Tap <B>Install app</B> or <B>Add to Home screen</B></>,
+    <>Open Squzo from your home screen</>,
+  ];
 }

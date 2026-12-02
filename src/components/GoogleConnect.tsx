@@ -12,8 +12,11 @@ import {
   googleSignOut,
   hasValidToken,
   isBackup,
+  preloadGoogle,
   uploadBackup,
 } from '../lib/google';
+import { InAppBrowserNotice } from './InAppBrowserNotice';
+import { inAppBrowser } from '../lib/install';
 import { locale } from '../lib/locale';
 import { cloudBackup, cloudRestore, friendsConfigured, friendsSignIn, mergePrivateText } from '../lib/firebase';
 import { ensureBackupKey, localBackupKey } from '../lib/backupCrypto';
@@ -34,7 +37,12 @@ export function GoogleG({ size = 18 }: { size?: number }) {
 /** White "Continue with Google" button (Google's sign-in button style). */
 export function GoogleButton({ onClick, busy, label = 'Continue with Google' }: { onClick: () => void; busy?: boolean; label?: string }) {
   const ready = googleConfigured();
+  // Load Google's script now, so the tap can open its window right away (phones block late windows).
+  useEffect(() => preloadGoogle(), []);
+  const inApp = inAppBrowser();
   return (
+    <>
+    {inApp && <InAppBrowserNotice app={inApp} />}
     <button
       onClick={onClick}
       disabled={!ready || busy}
@@ -43,6 +51,7 @@ export function GoogleButton({ onClick, busy, label = 'Continue with Google' }: 
       {busy ? <span className="w-5 h-5 rounded-full border-2 border-[#dadce0] border-t-[#4285F4] animate-spin" /> : <GoogleG />}
       {ready ? label : `${label} · coming soon`}
     </button>
+    </>
   );
 }
 

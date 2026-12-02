@@ -37,6 +37,13 @@
       html[data-theme='light'] #boot .word { color: #10161f; }
       html[data-theme='light'] #boot .word span { color: #0b6fb0; }
       #boot .word span { color: var(--bw); }
+      #boot .help { position: relative; display: none; max-width: 300px; margin: 22px 24px 0; font: 500 14px/1.45 ui-sans-serif, system-ui, sans-serif;
+        color: #cbd5e1; text-align: center; }
+      #boot .help b { color: #fff; }
+      #boot .help button { margin-top: 14px; padding: 10px 22px; border: 0; border-radius: 999px; background: #22d3ee; color: #04232b; font: 700 14px/1 ui-sans-serif, system-ui, sans-serif; }
+      html[data-theme='light'] #boot .help { color: #334155; }
+      html[data-theme='light'] #boot .help b { color: #0f172a; }
+      #boot.stuck .help { display: block; }
       @keyframes boot-in { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
       @keyframes boot-draw { to { stroke-dashoffset: 0; } }
       @keyframes boot-check { from { transform: scale(0.3); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -90,7 +97,43 @@
       </svg>
       <div class="word">Squ<span>zo</span></div>
       <div class="tag">Level up your day</div>
+      <div class="help" role="alert"></div>
     </div>
+    <script>
+      // Phone checks before the app loads (2026-12-02). Squzo needs iOS 16.4+ / Chrome or Samsung Internet 111+.
+      // Too old: say how to update instead of showing the logo forever. Very slow load: offer a reload.
+      (function () {
+        var boot = document.getElementById('boot');
+        var help = boot && boot.querySelector('.help');
+        if (!help) return;
+        var lt = document.documentElement.lang === 'lt';
+        var ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+        function show(html, reload) {
+          help.innerHTML = html + (reload ? '<br><button type="button">' + (lt ? 'Bandyti dar kartą' : 'Try again') + '</button>' : '');
+          var b = help.querySelector('button');
+          if (b) b.addEventListener('click', function () { location.reload(); });
+          boot.className += ' stuck';
+        }
+        var ok = false;
+        try {
+          ok = !!(window.CSS && CSS.supports && CSS.supports('color', 'color-mix(in srgb, red, blue)')) && new RegExp('(?<=a)b').test('ab');
+        } catch (e) {}
+        if (!ok) {
+          show(
+            lt
+              ? '<b>Šis naršyklės variantas per senas Squzo.</b><br>' + (ios ? 'Atnaujink iPhone: Nustatymai → Bendra → Programinės įrangos naujinimas (reikia iOS 16.4 ar naujesnės).' : 'Atnaujink Chrome arba Samsung Internet per Play parduotuvę ir atidaryk Squzo iš naujo.')
+              : '<b>This browser is too old for Squzo.</b><br>' + (ios ? 'Update your iPhone: Settings → General → Software Update (Squzo needs iOS 16.4 or newer).' : 'Update Chrome or Samsung Internet in the Play Store, then open Squzo again.'),
+            false,
+          );
+          return;
+        }
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (document.getElementById('boot') && root && !root.firstChild)
+            show(lt ? '<b>Kraunasi ilgiau nei įprastai.</b><br>Patikrink internetą ir bandyk dar kartą.' : '<b>This is taking longer than usual.</b><br>Check your internet and try again.', true);
+        }, 20000);
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
