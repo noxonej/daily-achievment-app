@@ -157,6 +157,34 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'out-galaxy', slot: 'outfit', name: 'Galaxy hoodie', rarity: 'legendary', unlock: chest, style: 'galaxyhoodie', c1: '#312e81', c2: '#a855f7' },
   { id: 'out-dragon', slot: 'outfit', name: 'Dragon scale armor', rarity: 'legendary', unlock: streak(60), style: 'dragonarmor', c1: '#7f1d1d', c2: '#facc15' },
 
+  // 2026-12-02 style drop: more outfits for every budget. Common = cheap basics, rare = saving up,
+  // epic = a real goal, legendary = the long grind (only a few, and they look it).
+  { id: 'out-tank-white', slot: 'outfit', name: 'White tank top', rarity: 'common', unlock: shop(60), style: 'tank', c1: '#f1f5f9', c2: '#cbd5e1' },
+  { id: 'out-tank-black', slot: 'outfit', name: 'Gym tank', rarity: 'common', unlock: shop(70), style: 'tank', c1: '#1f2937', c2: '#ef4444' },
+  { id: 'out-polo-navy', slot: 'outfit', name: 'Navy polo', rarity: 'common', unlock: shop(80), style: 'polo', c1: '#1e3a8a', c2: '#f8fafc' },
+  { id: 'out-polo-mint', slot: 'outfit', name: 'Mint polo', rarity: 'common', unlock: shop(80), style: 'polo', c1: '#6ee7b7', c2: '#065f46' },
+  { id: 'out-hoodie-black', slot: 'outfit', name: 'Black hoodie', rarity: 'common', unlock: shop(90), style: 'hoodie', c1: '#27272a', c2: '#18181b' },
+  { id: 'out-hoodie-red', slot: 'outfit', name: 'Red hoodie', rarity: 'common', unlock: shop(90), style: 'hoodie', c1: '#dc2626', c2: '#991b1b' },
+  { id: 'out-hoodie-sky', slot: 'outfit', name: 'Sky hoodie', rarity: 'common', unlock: shop(90), style: 'hoodie', c1: '#38bdf8', c2: '#0369a1' },
+  { id: 'out-tee-black', slot: 'outfit', name: 'Black tee', rarity: 'common', unlock: shop(50), style: 'tee', c1: '#1f2937', c2: '#111827' },
+  { id: 'out-tee-orange', slot: 'outfit', name: 'Orange tee', rarity: 'common', unlock: shop(50), style: 'tee', c1: '#f97316', c2: '#c2410c' },
+  { id: 'out-raincoat', slot: 'outfit', name: 'Raincoat', rarity: 'common', unlock: shop(110), style: 'raincoat', c1: '#facc15', c2: '#a16207' },
+  { id: 'out-cardigan', slot: 'outfit', name: 'Cozy cardigan', rarity: 'common', unlock: shop(100), style: 'cardigan', c1: '#a16207', c2: '#fde68a' },
+  { id: 'out-bball', slot: 'outfit', name: 'Hoops jersey', rarity: 'rare', unlock: shop(300), style: 'bball', c1: '#7c3aed', c2: '#facc15' },
+  { id: 'out-kit', slot: 'outfit', name: 'Football kit', rarity: 'rare', unlock: shop(320), style: 'kit', c1: '#16a34a', c2: '#f8fafc' },
+  { id: 'out-camo', slot: 'outfit', name: 'Camo jacket', rarity: 'rare', unlock: shop(360), style: 'camo', c1: '#4d5d3a', c2: '#2f3a22' },
+  { id: 'out-ski', slot: 'outfit', name: 'Ski jacket', rarity: 'rare', unlock: shop(420), style: 'ski', c1: '#e11d48', c2: '#1e293b' },
+  { id: 'out-tux', slot: 'outfit', name: 'Tuxedo', rarity: 'rare', unlock: shop(480), style: 'tux', c1: '#111827', c2: '#dc2626' },
+  { id: 'out-puffer-pink', slot: 'outfit', name: 'Candy puffer', rarity: 'rare', unlock: shop(400), style: 'puffer', c1: '#f472b6', c2: '#be185d' },
+  { id: 'out-varsity-blue', slot: 'outfit', name: 'Blue varsity', rarity: 'rare', unlock: shop(380), style: 'varsity', c1: '#1d4ed8', c2: '#facc15' },
+  { id: 'out-racer', slot: 'outfit', name: 'Racing suit', rarity: 'epic', unlock: shop(1100), style: 'racer', c1: '#0ea5e9', c2: '#f8fafc' },
+  { id: 'out-samurai', slot: 'outfit', name: 'Samurai armor', rarity: 'epic', unlock: shop(1300), style: 'samurai', c1: '#991b1b', c2: '#1f2937' },
+  { id: 'out-wizard', slot: 'outfit', name: 'Star wizard robe', rarity: 'epic', unlock: shop(1250), style: 'wizardrobe', c1: '#4c1d95', c2: '#facc15' },
+  { id: 'out-neonjacket', slot: 'outfit', name: 'Neon night jacket', rarity: 'epic', unlock: chest, style: 'neonjacket', c1: '#0f172a', c2: '#22d3ee' },
+  { id: 'out-mecha', slot: 'outfit', name: 'Mecha suit', rarity: 'legendary', unlock: shop(5000), style: 'mecha', c1: '#cbd5e1', c2: '#22d3ee' },
+  { id: 'out-goldtux', slot: 'outfit', name: 'Golden tux', rarity: 'legendary', unlock: shop(4000), style: 'goldtux', c1: '#eab308', c2: '#111827' },
+  { id: 'out-comet', slot: 'outfit', name: 'Comet cape', rarity: 'legendary', unlock: chest, style: 'comet', c1: '#4338ca', c2: '#38bdf8' },
+
   // Headwear
   { id: 'hw-none', slot: 'headwear', name: 'None', rarity: 'common', unlock: free, style: 'none' },
   { id: 'hw-trucker', slot: 'headwear', name: 'Trucker cap', rarity: 'common', unlock: shop(50, 100), style: 'trucker', c1: '#ec4899', c2: '#f9a8d4' },
@@ -186,6 +214,17 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'hw-bunny', slot: 'headwear', name: 'Bunny ears', rarity: 'rare', unlock: chest, style: 'bunny', c1: '#f8fafc' },
   { id: 'hw-pirate', slot: 'headwear', name: 'Pirate hat', rarity: 'epic', unlock: chest, style: 'piratehat' },
   { id: 'hw-devil', slot: 'headwear', name: 'Devil horns', rarity: 'epic', unlock: chest, style: 'devil' },
+
+  { id: 'hw-snapback', slot: 'headwear', name: 'Backwards cap', rarity: 'common', unlock: shop(50), style: 'snapback', c1: '#111827', c2: '#ef4444' },
+  { id: 'hw-hardhat', slot: 'headwear', name: 'Hard hat', rarity: 'common', unlock: shop(60), style: 'hardhat', c1: '#facc15', c2: '#ca8a04' },
+  { id: 'hw-beanie-pink', slot: 'headwear', name: 'Pink beanie', rarity: 'common', unlock: shop(50), style: 'beanie', c1: '#f472b6', c2: '#be185d' },
+  { id: 'hw-beanie-navy', slot: 'headwear', name: 'Navy beanie', rarity: 'common', unlock: shop(50), style: 'beanie', c1: '#1e3a8a', c2: '#172554' },
+  { id: 'hw-cap-red', slot: 'headwear', name: 'Red cap', rarity: 'common', unlock: shop(40), style: 'cap', c1: '#dc2626', c2: '#991b1b' },
+  { id: 'hw-earmuffs', slot: 'headwear', name: 'Earmuffs', rarity: 'common', unlock: shop(70), style: 'earmuffs', c1: '#f8fafc', c2: '#94a3b8' },
+  { id: 'hw-gradcap', slot: 'headwear', name: 'Graduation cap', rarity: 'rare', unlock: shop(350), style: 'gradcap' },
+  { id: 'hw-antennae', slot: 'headwear', name: 'Alien antennae', rarity: 'rare', unlock: shop(300), style: 'antennae' },
+  { id: 'hw-kabuto', slot: 'headwear', name: 'Samurai helmet', rarity: 'epic', unlock: shop(1200), style: 'kabuto', c1: '#991b1b', c2: '#1f2937' },
+  { id: 'hw-suncrown', slot: 'headwear', name: 'Sun crown', rarity: 'legendary', unlock: shop(4500), style: 'suncrown' },
 
   // Eyewear
   // Hands: gloves, watches and wristbands
@@ -230,6 +269,11 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'face-hearts', slot: 'face', name: 'Heart glasses', rarity: 'rare', unlock: chest, style: 'hearts' },
   { id: 'face-patch', slot: 'face', name: 'Eye patch', rarity: 'rare', unlock: chest, style: 'patch' },
 
+  { id: 'face-cateye', slot: 'face', name: 'Cat-eye glasses', rarity: 'common', unlock: shop(60), style: 'cateye', c1: '#f472b6' },
+  { id: 'face-sport', slot: 'face', name: 'Sport shades', rarity: 'rare', unlock: shop(300), style: 'sport', c1: '#f97316' },
+  { id: 'face-laser', slot: 'face', name: 'Laser visor', rarity: 'epic', unlock: shop(1000), style: 'laser' },
+  { id: 'face-diamond', slot: 'face', name: 'Diamond shades', rarity: 'legendary', unlock: shop(3500), style: 'diamond' },
+
   // Backdrops
   { id: 'bg-midnight', slot: 'backdrop', name: 'Midnight', rarity: 'common', unlock: free, style: 'gradient', c1: '#334155', c2: '#0f172a' },
   { id: 'bg-y2k', slot: 'backdrop', name: 'Y2K dream', rarity: 'common', unlock: free, style: 'y2k' },
@@ -249,6 +293,18 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'bg-city', slot: 'backdrop', name: 'City lights', rarity: 'rare', unlock: shop(350, 220), style: 'city' },
   { id: 'bg-lava', slot: 'backdrop', name: 'Lava', rarity: 'epic', unlock: level(18), style: 'lava' },
   { id: 'bg-aurora', slot: 'backdrop', name: 'Aurora', rarity: 'legendary', unlock: chest, style: 'aurora' },
+
+  { id: 'bg-park', slot: 'backdrop', name: 'Park', rarity: 'common', unlock: shop(60), style: 'park' },
+  { id: 'bg-gym', slot: 'backdrop', name: 'Gym', rarity: 'common', unlock: shop(70), style: 'gym' },
+  { id: 'bg-desert', slot: 'backdrop', name: 'Desert', rarity: 'common', unlock: shop(60), style: 'desert' },
+  { id: 'bg-snow', slot: 'backdrop', name: 'Snow day', rarity: 'rare', unlock: shop(300), style: 'snow' },
+  { id: 'bg-underwater', slot: 'backdrop', name: 'Under the sea', rarity: 'rare', unlock: shop(350), style: 'underwater' },
+  { id: 'bg-arcade', slot: 'backdrop', name: 'Arcade', rarity: 'rare', unlock: shop(380), style: 'arcade' },
+  { id: 'bg-rooftop', slot: 'backdrop', name: 'Rooftop sunset', rarity: 'epic', unlock: shop(1000), style: 'rooftop' },
+  { id: 'bg-moon', slot: 'backdrop', name: 'On the Moon', rarity: 'epic', unlock: shop(1200), style: 'moon' },
+  { id: 'bg-castle', slot: 'backdrop', name: 'Castle hall', rarity: 'epic', unlock: chest, style: 'castle' },
+  { id: 'bg-clouds', slot: 'backdrop', name: 'Cloud kingdom', rarity: 'legendary', unlock: shop(4000), style: 'clouds' },
+  { id: 'bg-crystal', slot: 'backdrop', name: 'Crystal cave', rarity: 'legendary', unlock: chest, style: 'crystal' },
 
   // Pets (sit on your shoulder)
   { id: 'pet-none', slot: 'pet', name: 'None', rarity: 'common', unlock: free, style: 'none' },

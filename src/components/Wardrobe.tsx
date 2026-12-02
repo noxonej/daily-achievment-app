@@ -17,6 +17,7 @@ import {
   normalizeLook,
   rollChest,
   type AvatarItem,
+  type Rarity,
 } from '../data/avatar';
 import { useWardrobeOpen, wardrobe } from '../lib/wardrobe';
 import { Avatar } from './Avatar';
@@ -49,6 +50,12 @@ function unlockLabel(item: AvatarItem): string {
 
 /** Full-screen avatar customisation: try anything on, buy with coins, win from chests. */
 
+const RARITY_ORDER: Rarity[] = ['common', 'rare', 'epic', 'legendary', 'mythic'];
+/** Free things first, then by price; won-only items sort after the ones you can buy. */
+function itemSortCost(i: AvatarItem): number {
+  return i.unlock.kind === 'free' ? 0 : i.unlock.kind === 'shop' ? i.unlock.cost : 100000;
+}
+
 /** Item tiles for these zoom in on the head, so faces, hair and hats are easy to compare. */
 const HEAD_SLOTS = new Set<string>(['expression', 'hair', 'hairColor', 'face', 'headwear']);
 export function Wardrobe() {
@@ -56,6 +63,7 @@ export function Wardrobe() {
   useBackToClose(open, () => wardrobe.close());
   const { state, stats, dispatch } = useApp();
   const [slot, setSlot] = useState<AvatarSlot>('outfit');
+  const [rarity, setRarity] = useState<Rarity | 'all'>('all');
   // Try-on: one item per category, so you can see a whole outfit together before buying any of it.
   const [tryOn, setTryOn] = useState<Partial<Record<AvatarSlot, AvatarItem>>>({});
   const [newLook, setNewLook] = useState<{ items: AvatarItem[]; coins: number } | null>(null);
@@ -87,7 +95,15 @@ export function Wardrobe() {
     return c;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.unlockedCosmeticIds, state.wonCosmeticIds, stats.level, stats.longestStreak]);
-  const items = AVATAR_ITEMS.filter((i) => i.slot === slot);
+  // Grouped by rarity (common first, legendary and mythic last) and then by price, so the grid reads
+  // like a shop shelf going from everyday basics up to the rarest gear.
+  const inSlot = AVATAR_ITEMS.filter((i) => i.slot === slot);
+  const raritiesHere = RARITY_ORDER.filter((r) => inSlot.some((i) => i.rarity === r));
+  const items = inSlot
+    .filter((i) => rarity === 'all' || i.rarity === rarity)
+    .map((item, n) => ({ item, n }))
+    .sort((a, b) => RARITY_ORDER.indexOf(a.item.rarity) - RARITY_ORDER.indexOf(b.item.rarity) || itemSortCost(a.item) - itemSortCost(b.item) || a.n - b.n)
+    .map((x) => x.item);
   const trying = Object.values(tryOn).filter(Boolean) as AvatarItem[];
   const tried: Partial<Character> = Object.fromEntries(trying.map((i) => [i.slot, i.id]));
   const shown: Character = comparing ? look : { ...look, ...tried };
@@ -147,7 +163,7 @@ export function Wardrobe() {
         </button>
         <div className="flex-1 min-w-0">
           <h2 className="font-display text-[19px] font-semibold text-white leading-tight">Style</h2>
-          <p className="text-[11px] text-slate-400 leading-tight">Swap your look, collect rare gear</p>
+          <p className="text-[11px] text-slate-400 leading-tight truncate">Swap your look, collect rare gear</p>
         </div>
         <span className="flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-white" aria-label={`${stats.availableShards} coins`}>
           <Icon name="💎" size={15} />
@@ -205,7 +221,10 @@ export function Wardrobe() {
                 key={s.id}
                 role="tab"
                 aria-selected={on}
-                onClick={() => setSlot(s.id)}
+                onClick={() => {
+                  setSlot(s.id);
+                  setRarity('all');
+                }}
                 className={`style-cat shrink-0 flex flex-col items-center justify-center gap-1 rounded-2xl w-[68px] h-[64px] transition-colors ${on ? 'is-on' : ''}`}
               >
                 <Icon name={s.icon} size={18} />
@@ -230,6 +249,23 @@ export function Wardrobe() {
           <span className="px-bar flex-1" style={{ ['--p' as string]: `${(here.have / Math.max(1, here.total)) * 100}%` }} />
           {here.have === here.total && <span className="text-[11px] font-bold text-emerald-300">Complete</span>}
         </div>
+        {raritiesHere.length > 1 && (
+          <div className="-mx-4 px-4 mb-2 flex gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Rarity">
+            {(['all', ...raritiesHere] as const).map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => setRarity(r)}
+                aria-pressed={rarity === r}
+                className={`rar-chip shrink-0 rounded-full px-3 py-1 text-[11px] font-bold ${rarity === r ? 'is-on' : ''}`}
+                style={r === 'all' ? undefined : { ['--rar' as string]: RARITY[r].hex }}
+              >
+                {r !== 'all' && <span className="inline-block w-1.5 h-1.5 rounded-[1px] mr-1.5 align-middle" style={{ background: RARITY[r].hex }} aria-hidden="true" />}
+                {r === 'all' ? 'All' : RARITY[r].label}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="flex-1 overflow-y-auto overscroll-contain" onScroll={(e) => setCompact(e.currentTarget.scrollTop > 24)}>
@@ -246,11 +282,21 @@ export function Wardrobe() {
                   key={item.id}
                   onClick={() => tap(item)}
                   aria-pressed={equipped || isTrying}
-                  className={`wardrobe-tile style-tile relative flex flex-col items-stretch rounded-[18px] p-1.5 pb-2 text-left ${equipped ? 'is-on' : isTrying ? 'is-trying' : ''}`}
+                  className={`wardrobe-tile style-tile relative flex flex-col items-stretch rounded-[18px] p-1.5 pb-2 text-left rar-${item.rarity} ${equipped ? 'is-on' : isTrying ? 'is-trying' : ''}`}
                   style={{ ['--rar' as string]: r.hex }}
                 >
-                  <div className="style-plinth relative flex items-center justify-center rounded-[13px] overflow-hidden">
-                    <Avatar look={{ ...look, [item.slot]: item.id }} size={84} bare={item.slot !== 'backdrop'} framing={HEAD_SLOTS.has(item.slot) ? 'head' : 'full'} className={isOwnedItem || isTrying ? '' : 'saturate-[.6] opacity-80'} />
+                  <div
+                    className="style-plinth relative flex items-center justify-center rounded-[13px] overflow-hidden"
+                    // The floor line sits right under the feet, so the character stands on it.
+                    style={{ ['--floor' as string]: HEAD_SLOTS.has(item.slot) ? '101%' : '95%' }}
+                  >
+                    <Avatar
+                      look={{ ...look, [item.slot]: item.id }}
+                      size={84}
+                      bare={item.slot !== 'backdrop'}
+                      framing={HEAD_SLOTS.has(item.slot) ? 'head' : item.slot === 'backdrop' ? 'full' : 'body'}
+                      className={isOwnedItem || isTrying ? '' : 'saturate-[.75] opacity-90'}
+                    />
                     {!isOwnedItem && (
                       <span className="absolute bottom-1 right-1 w-6 h-6 rounded-lg bg-black/45 flex items-center justify-center text-[#fff]">
                         <Icon name={item.unlock.kind === 'chest' ? 'df:chest' : item.unlock.kind === 'box' ? '📦' : item.unlock.kind === 'invite' ? '🤝' : '🔒'} size={12} />
@@ -262,16 +308,22 @@ export function Wardrobe() {
                       </span>
                     )}
                   </div>
-                  <span className="mt-1.5 px-0.5 text-[12px] font-semibold text-white leading-tight line-clamp-1">{item.name}</span>
-                  <span className={`px-0.5 mt-0.5 flex items-center gap-1 text-[10px] font-semibold ${equipped ? 'text-amber-300' : isTrying ? 'text-white' : isOwnedItem ? 'text-emerald-300' : 'text-slate-400'}`}>
-                    {equipped ? 'Wearing' : isTrying ? 'Trying on' : isOwnedItem ? 'Owned' : item.unlock.kind === 'shop' ? (
-                      <>
-                        <Icon name="💎" size={10} />
-                        <span className="num-px text-[14px] text-slate-200">{item.unlock.cost}</span>
-                      </>
-                    ) : unlockLabel(item)}
+                  {/* Rarity gets its own line under the picture (never on top of the item); common items
+                      leave it empty so every tile's name and price line up. */}
+                  <span className={`px-label px-0.5 mt-1.5 h-[9px] text-[8px] leading-none ${r.text}`} aria-hidden={item.rarity === 'common'}>
+                    {item.rarity === 'common' ? '' : r.label}
                   </span>
-                  {item.rarity !== 'common' && <span className={`style-rar px-label absolute top-2.5 left-2.5 text-[7px] ${r.text}`}>{r.label}</span>}
+                  <span className="mt-0.5 px-0.5 text-[12px] font-semibold text-white leading-tight line-clamp-1">{item.name}</span>
+                  <span className="flex items-center gap-1 min-w-0">
+                    <span className={`px-0.5 mt-0.5 flex items-center gap-1 min-w-0 overflow-hidden whitespace-nowrap text-[10px] font-semibold ${equipped ? 'text-amber-300' : isTrying ? 'text-white' : isOwnedItem ? 'text-emerald-300' : 'text-slate-400'}`}>
+                      {equipped ? 'Wearing' : isTrying ? 'Trying on' : isOwnedItem ? 'Owned' : item.unlock.kind === 'shop' ? (
+                        <>
+                          <Icon name="💎" size={10} />
+                          <span className="num-px text-[14px] text-slate-200">{item.unlock.cost}</span>
+                        </>
+                      ) : unlockLabel(item)}
+                    </span>
+                  </span>
                 </button>
               );
             })}

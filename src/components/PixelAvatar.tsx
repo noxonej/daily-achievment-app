@@ -133,7 +133,25 @@ const HATS: Record<string, string[]> = {
   tam: ['', '....GGGGGGGG', '...GGGGGGGGGG', '..YYYYYYYYYYYY', '..RRRRRRRRRRRR', '...KKKKKKKKKK'],
   duck: ['', '........YYY', '.......YYKYOO', '.......YYYYYO', '....YYYYYYY', '...YYYYYYYYY', '....YYYYYYY'],
   crystalcrown: ['', '', '....B..V..B', '....BB.VV.BB', '....BBVVVVBB', '....SSSSSSSS'],
+  // 2026-12-02 style drop
+  snapback: ['', '', '.....CCCCCC', '....CCCCCCCC', '...CCCWCCCCCC', '...CCCCCCCCCC', 'cc.cccccccccc'],
+  hardhat: ['', '', '.....CCCCCC', '....CCCcCCCC', '...CCCCcCCCCC', '...CCCCcCCCCC', '.cccccccccccccc'],
+  gradcap: ['', '', '..KKKKKKKKKKKK', 'KKKKKKKYKKKKKKKK', '..KKKKKKKKKKKK.Y', '....KKKKKKKK...Y', '....KKKKKKKK..YY'],
+  earmuffs: ['', '', '', '.....cccccc', '....c......c', '...c........c', '..CC........CC', '..CC........CC', '..CC........CC'],
+  antennae: ['...G........G', '....K......K', '.....K....K', '......K..K'],
+  kabuto: ['...Y........Y', '....Y......Y', '.....YCCCCY', '....CCCYYCCC', '...CCCCCCCCCC', '..cCCCCCCCCCCc', '.cc.cccccccc.cc'],
+  suncrown: ['.......Y', '...Y...Y...Y', '....Y.YYY.Y', '.Y...YYOYY...Y', '..YYYYYYYYYYY', '....YRYBYRYY', '....YYYYYYYY'],
 };
+/**
+ * Hats that sit over the hair (2026-12-02). Hair under them is pressed down: any hair above the
+ * hat's lowest row, inside the hat's width, is cleared first, so spiky hair, buns and mohawks no
+ * longer poke through caps and crowns. Hats not listed (halo, cat ears, flower crowns, headphones,
+ * earmuffs...) sit on top of the hair and leave it alone.
+ */
+const HAT_PRESSES_HAIR = new Set([
+  'cap', 'trucker', 'bandana', 'beanie', 'viking', 'wizard', 'crown', 'bucket', 'beret', 'chefhat', 'cowboy', 'tophat', 'propeller',
+  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown',
+]);
 const HAT_PAL = (c1: string, c2: string): Record<string, string> => ({
   C: c1,
   c: c2,
@@ -148,6 +166,25 @@ const HAT_PAL = (c1: string, c2: string): Record<string, string> => ({
   S: '#cbd5e1',
   O: '#f97316',
 });
+
+/** Clears hair that would show above or through a hat (see HAT_PRESSES_HAIR). */
+function pressHair(hairG: Grid, rows: string[]) {
+  let bottom = -1;
+  let left = N;
+  let right = -1;
+  rows.forEach((row, j) => {
+    for (let i = 0; i < row.length; i++)
+      if (row[i] !== '.') {
+        bottom = Math.max(bottom, j);
+        left = Math.min(left, 8 + i);
+        right = Math.max(right, 8 + i);
+      }
+  });
+  // Everything above the brim goes (full width, so wide hair can't stick out beside a crown);
+  // hair below the brim, at the sides of the face, stays.
+  if (right < left) return;
+  for (let y = 0; y < bottom; y++) for (let x = 0; x < N; x++) hairG[y][x] = null;
+}
 
 /* ------------------------------------------------------------------ eyewear */
 // 12 columns wide from x=10, rows from y=8 (eyes are at x13–14 and x17–18, rows 9–10).
@@ -165,6 +202,11 @@ const GLASSES: Record<string, string[]> = {
   hearts: ['', '..R.R..R.R', '..RRR..RRR', '...R....R'],
   patch: ['KKKKKKKKKKKK', '.......KK', '.......KK'],
   wrap: ['', '.SBVVVVVVBS', '..BVVVVVVB'],
+  // 2026-12-02 style drop
+  cateye: ['.K........K', '..KCCKKCCK', '...CC..CC'],
+  sport: ['', '.KCCCCCCCCK', '..CC....CC'],
+  laser: ['', '.RRRRRRRRRR', '.RWWRRRRWWR'],
+  diamond: ['.W........W', '..BWBBBBWB', '...BB..BB'],
 };
 
 /* ------------------------------------------------------------------ pets */
@@ -405,12 +447,15 @@ function shadeOf(c: string) {
 
 /* ------------------------------------------------------------------ outfits */
 interface OutfitLook {
-  sleeves: 'short' | 'long';
+  /** 'none' = a tank top: bare arms from the shoulder. */
+  sleeves: 'short' | 'long' | 'none';
   pants: string;
   boots: string;
   /** Coat tails over the legs (robes, lab coats…). */
   coat?: number;
   cape?: string;
+  /** A wide, flowing cape that shows on both sides of the body (with stars on it). */
+  capeWide?: boolean;
 }
 
 function outfitLook(item: AvatarItem): OutfitLook {
@@ -427,6 +472,20 @@ function outfitLook(item: AvatarItem): OutfitLook {
   if (s === 'hero') Object.assign(base, { pants: c1, boots: c2, cape: c2 });
   if (['robe', 'lab', 'chef', 'pirate'].includes(s)) base.coat = s === 'robe' ? 5 : 3;
   if (s === 'robe') base.cape = shade(c1, -0.25);
+  // 2026-12-02 style drop
+  if (s === 'tank' || s === 'bball') base.sleeves = 'none';
+  if (s === 'polo' || s === 'kit') base.sleeves = 'short';
+  if (s === 'kit') Object.assign(base, { pants: c2, boots: '#111827' });
+  if (s === 'bball') Object.assign(base, { pants: c1, boots: '#f8fafc' });
+  if (s === 'tux' || s === 'goldtux') Object.assign(base, { pants: c1 === '#eab308' ? '#a16207' : c1, boots: '#111827' });
+  if (s === 'raincoat') Object.assign(base, { coat: 3, boots: '#1e40af' });
+  if (s === 'wizardrobe') Object.assign(base, { coat: 5, boots: '#312e81' });
+  if (s === 'racer') Object.assign(base, { pants: c1, boots: '#111827' });
+  if (s === 'ski') Object.assign(base, { pants: c2, boots: '#f8fafc' });
+  if (s === 'samurai') Object.assign(base, { pants: '#292524', boots: '#1c1917' });
+  if (s === 'mecha') Object.assign(base, { pants: '#94a3b8', boots: '#334155' });
+  if (s === 'neonjacket') Object.assign(base, { pants: '#111827', boots: '#0f172a' });
+  if (s === 'comet') Object.assign(base, { pants: '#0f172a', boots: '#38bdf8', cape: c1, capeWide: true });
   return base;
 }
 
@@ -449,13 +508,13 @@ function drawOutfit(g: Grid, item: AvatarItem, skin: string) {
   // torso (x13–18) with the right column shaded; arms at x11–12 and x19–20
   rect(g, 13, 15, 6, 8, c1);
   rect(g, 18, 15, 1, 8, dark);
-  const sleeveRows = look.sleeves === 'long' ? 6 : 2;
+  const sleeveRows = look.sleeves === 'long' ? 6 : look.sleeves === 'short' ? 2 : 0;
   const sleeve = s === 'varsity' ? c2 : c1;
-  rect(g, 11, 15, 2, sleeveRows, sleeve);
-  rect(g, 19, 15, 2, sleeveRows, shade(sleeve, -0.15));
-  if (look.sleeves === 'short') {
-    rect(g, 11, 17, 2, 4, skin);
-    rect(g, 19, 17, 2, 4, shade(skin, -0.12));
+  rect(g, 11, 15, 2, 6, skin);
+  rect(g, 19, 15, 2, 6, shade(skin, -0.12));
+  if (sleeveRows) {
+    rect(g, 11, 15, 2, sleeveRows, sleeve);
+    rect(g, 19, 15, 2, sleeveRows, shade(sleeve, -0.15));
   }
   rect(g, 11, 21, 2, 2, skin);
   rect(g, 19, 21, 2, 2, shade(skin, -0.12));
@@ -603,6 +662,131 @@ function drawOutfit(g: Grid, item: AvatarItem, skin: string) {
       break;
     case 'hero':
       p([[15, 17], [16, 17], [14, 18], [17, 18], [15, 19], [16, 19]], c2);
+      rect(g, 13, 21, 6, 1, '#facc15');
+      break;
+    // ---------------------------------------------------------- 2026-12-02 style drop
+    case 'tank':
+    case 'bball':
+      // Scoop neck and thin straps, so it clearly reads as a tank top.
+      p([[14, 15], [15, 15], [16, 15], [17, 15], [15, 16], [16, 16]], skin);
+      if (s === 'tank') p([[13, 16], [18, 16]], c2);
+      else {
+        // Trim round the neck and arm holes, and a big number 1.
+        p([[13, 15], [18, 15], [14, 16], [17, 16]], c2);
+        p([[15, 17], [16, 17], [16, 18], [16, 19], [16, 20], [15, 21], [16, 21], [17, 21]], c2);
+        rect(g, 13, 22, 6, 1, c2);
+      }
+      break;
+    case 'polo':
+      // Collar points, a button placket and a tiny chest logo.
+      p([[14, 15], [17, 15]], c2);
+      p([[15, 15], [16, 15]], skin);
+      p([[15, 16], [15, 17]], shade(c1, -0.3));
+      put(g, 16, 16, c2);
+      put(g, 17, 18, c2);
+      rect(g, 11, 16, 2, 1, shade(c1, -0.2));
+      rect(g, 19, 16, 2, 1, shade(c1, -0.3));
+      break;
+    case 'kit':
+      p([[15, 15], [16, 15]], skin);
+      rect(g, 15, 16, 2, 7, c2);
+      rect(g, 11, 16, 2, 1, c2);
+      rect(g, 19, 16, 2, 1, c2);
+      put(g, 14, 18, c2);
+      break;
+    case 'raincoat':
+      // Big buttons and a darker hood rim at the collar.
+      rect(g, 13, 15, 6, 1, c2);
+      rect(g, 15, 16, 1, 7, c2);
+      p([[16, 17], [16, 19], [16, 21]], '#1f2937');
+      p([[13, 20], [14, 20]], shade(c1, -0.15));
+      break;
+    case 'cardigan':
+      // Open front showing a tee underneath, with buttons down one side.
+      rect(g, 15, 15, 2, 8, '#f1f5f9');
+      p([[14, 17], [14, 19], [14, 21]], c2);
+      rect(g, 13, 22, 2, 1, shade(c1, -0.2));
+      rect(g, 17, 22, 2, 1, shade(c1, -0.3));
+      break;
+    case 'camo': {
+      const c3 = '#8a8a5c';
+      const blots: Array<[number, number, string]> = [
+        [13, 16, c2], [14, 16, c2], [17, 15, c3], [16, 18, c2], [17, 18, c2], [13, 19, c3], [14, 20, c3], [17, 21, c2], [18, 21, c2], [15, 22, c3],
+        [11, 16, c3], [12, 18, c2], [19, 17, c2], [20, 19, c3],
+      ];
+      blots.forEach(([x, y, c]) => put(g, x, y, c));
+      rect(g, 15, 15, 2, 1, '#1f2937');
+      break;
+    }
+    case 'ski':
+      // Colour-blocked: bright top, dark bottom, a white stripe between and a high collar.
+      rect(g, 13, 19, 6, 4, c2);
+      rect(g, 13, 18, 6, 1, WHITE);
+      rect(g, 11, 18, 2, 1, WHITE);
+      rect(g, 19, 18, 2, 1, WHITE);
+      rect(g, 11, 19, 2, 2, c2);
+      rect(g, 19, 19, 2, 2, shade(c2, -0.15));
+      rect(g, 14, 15, 4, 1, shade(c1, -0.25));
+      rect(g, 15, 16, 1, 7, '#e2e8f0');
+      break;
+    case 'tux':
+    case 'goldtux':
+      // White shirt, a bow tie and satin lapels.
+      rect(g, 15, 15, 2, 6, s === 'goldtux' ? '#111827' : WHITE);
+      p([[14, 16], [17, 16], [15, 16], [16, 16]], s === 'goldtux' ? '#dc2626' : c2);
+      p([[14, 15], [17, 15], [14, 17], [17, 17]], shade(c1, s === 'goldtux' ? 0.35 : 0.25));
+      if (s === 'goldtux') p([[13, 19], [18, 18], [11, 17], [20, 20]], '#fff7d6');
+      else p([[15, 18], [15, 20]], '#1f2937');
+      break;
+    case 'racer':
+      // Racing overalls: white side stripes, a collar and a patch on the chest.
+      rect(g, 13, 15, 1, 8, c2);
+      rect(g, 11, 15, 1, 6, c2);
+      rect(g, 20, 15, 1, 6, shade(c2, -0.2));
+      rect(g, 14, 15, 4, 1, '#111827');
+      p([[16, 17], [17, 17]], '#facc15');
+      put(g, 17, 18, '#ef4444');
+      rect(g, 13, 22, 6, 1, '#111827');
+      break;
+    case 'samurai':
+      // Laced plates in rows, big shoulder guards and a gold crest.
+      for (const y of [16, 18, 20, 22]) rect(g, 13, y, 6, 1, c2);
+      rect(g, 10, 15, 3, 3, c2);
+      rect(g, 19, 15, 3, 3, shade(c2, -0.15));
+      p([[10, 16], [12, 16], [19, 16], [21, 16]], c1);
+      p([[15, 17], [16, 17]], '#facc15');
+      break;
+    case 'wizardrobe':
+      rect(g, 15, 15, 2, 8, c2);
+      p([[13, 17], [18, 19], [14, 21], [17, 16], [11, 19], [20, 17]], '#fde68a');
+      rect(g, 13, 20, 6, 1, shade(c1, -0.35));
+      break;
+    case 'neonjacket':
+      // Dark jacket with glowing piping that pops at night.
+      rect(g, 15, 15, 1, 8, c2);
+      rect(g, 11, 20, 2, 1, c2);
+      rect(g, 19, 20, 2, 1, c2);
+      p([[13, 15], [18, 15]], '#f0abfc');
+      p([[13, 18], [14, 18]], '#f0abfc');
+      break;
+    case 'mecha':
+      // Metal plates, dark joints and a glowing core in the chest.
+      rect(g, 13, 19, 6, 1, '#64748b');
+      rect(g, 10, 15, 3, 2, '#94a3b8');
+      rect(g, 19, 15, 3, 2, '#64748b');
+      rect(g, 11, 18, 2, 1, '#475569');
+      rect(g, 19, 18, 2, 1, '#334155');
+      rect(g, 15, 16, 2, 2, c2);
+      put(g, 15, 16, '#e0f2fe');
+      p([[14, 16], [17, 16], [15, 15], [16, 15], [14, 17], [17, 17], [15, 18], [16, 18]], '#475569');
+      rect(g, 13, 21, 6, 1, '#475569');
+      put(g, 14, 21, c2);
+      put(g, 17, 21, c2);
+      break;
+    case 'comet':
+      p([[15, 15], [16, 15]], skin);
+      p([[14, 17], [15, 18], [16, 18], [17, 17], [15, 19], [16, 19]], c2);
+      put(g, 15, 17, WHITE);
       rect(g, 13, 21, 6, 1, '#facc15');
       break;
     default:
@@ -804,7 +988,14 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
 
   // 1. behind: long hair, capes
   if (hairItem && HAIR_BACK[hairItem.style]) drawHair(back, HAIR_BACK[hairItem.style], hairColor);
-  if (ostyle.cape) rect(cape, 12, 15, 8, 13, ostyle.cape);
+  if (ostyle.cape && ostyle.capeWide) {
+    // Flares out towards the bottom so it shows on both sides, with a few stars on it.
+    for (let y = 15; y < 28; y++) {
+      const hw = y < 17 ? 5 : 6;
+      for (let x = 16 - hw; x < 16 + hw; x++) put(cape, x, y, x >= 16 ? shade(ostyle.cape, -0.18) : ostyle.cape);
+    }
+    [[10, 19], [21, 22], [10, 25], [21, 26], [11, 27], [20, 24]].forEach(([x, y], i) => put(cape, x, y, i % 2 ? '#38bdf8' : '#fde68a'));
+  } else if (ostyle.cape) rect(cape, 12, 15, 8, 13, ostyle.cape);
   // 2. legs and boots
   if (pose.pose === 'sit') {
     // Sitting, seen from the front: the lap (thighs coming towards you) and short shins.
@@ -884,7 +1075,12 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
     put(head, 22, 12, OUTLINE);
   }
   // 6. hair, glasses, hat
-  if (hairItem) drawHair(head, HAIR[hairItem.style], hairColor);
+  if (hairItem) {
+    const hairG = blank();
+    drawHair(hairG, HAIR[hairItem.style], hairColor);
+    if (hat && HATS[hat.style] && HAT_PRESSES_HAIR.has(hat.style)) pressHair(hairG, HATS[hat.style]);
+    blit(head, hairG);
+  }
   if (face && GLASSES[face.style]) {
     sprite(head, 10, 8, GLASSES[face.style], { ...HAT_PAL(face.c1 ?? '#1f2937', face.c2 ?? '#94a3b8'), C: face.c1 ?? '#f472b6' });
   }
@@ -1055,8 +1251,11 @@ export function PixelAvatar({
   /** No backdrop: just the character (standing in a World scene). */
   bare?: boolean;
   mood?: number;
-  /** "head" zooms in on the face (small pictures do this automatically), "full" shows the whole body. */
-  framing?: 'head' | 'bust' | 'full';
+  /**
+   * "head" zooms in on the face (small pictures do this automatically), "full" shows the whole body
+   * with room around it, "body" fills the picture with the whole body (Style tiles for clothes).
+   */
+  framing?: 'head' | 'bust' | 'full' | 'body';
   size?: number;
   shape?: 'rounded' | 'circle' | 'square';
   className?: string;
@@ -1079,9 +1278,10 @@ export function PixelAvatar({
   // Full body: pixel rows 0–30 fill the middle 84% of the picture, centred on the body.
   // Head view: pixel area x7.5–24.5, y-0.5–16.5 (room for tall hats).
   // Bust view: pixel area x2.5–29.5, y-2–25 (head, shoulders, a bit of the chest and any hat).
-  const s = mode === 'head' ? 100 / 17 : mode === 'bust' ? 100 / 27 : 2.8;
-  const tx = mode === 'head' ? -7.5 * s : mode === 'bust' ? -2.5 * s : 50 - 16 * s;
-  const ty = mode === 'head' ? 0.5 * s : mode === 'bust' ? 2 * s : 7;
+  // Body view: pixel area x1–31, y1–31, feet standing at 96.5.
+  const s = mode === 'head' ? 100 / 17 : mode === 'bust' ? 100 / 27 : mode === 'body' ? 100 / 30 : 2.8;
+  const tx = mode === 'head' ? -7.5 * s : mode === 'bust' ? -2.5 * s : mode === 'body' ? -1 * s : 50 - 16 * s;
+  const ty = mode === 'head' ? 0.5 * s : mode === 'bust' ? 2 * s : mode === 'body' ? -3.5 : 7;
   const clip = `${id}c`;
   // Blinking: only for wide-open eyes with nothing covering them (glasses, masks).
   const faceKey = findItem(l.expression)?.style ?? 'happy';
@@ -1096,7 +1296,7 @@ export function PixelAvatar({
         <clipPath id={clip}>{shape === 'circle' ? <circle cx="50" cy="50" r="50" /> : <rect width="100" height="100" rx={shape === 'rounded' ? 24 : 0} />}</clipPath>
       </defs>
       <g clipPath={`url(#${clip})`}>
-        {!bare && <Backdrop item={findItem(l.backdrop)!} x={{ id }} />}
+        {!bare && <Backdrop item={findItem(l.backdrop)!} x={{ id }} ground={!crop} />}
         {!crop && <ellipse cx="50" cy="91.5" rx="19" ry="3" fill="#000" opacity=".3" />}
         <g transform={`translate(${tx} ${ty}) scale(${s})`} shapeRendering="crispEdges">
           {rects.map(([x, y, w, c], i) => (
