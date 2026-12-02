@@ -388,6 +388,8 @@ export interface ShowcasePrefs {
 }
 
 export interface Prefs {
+  /** Your own emote (char/anim.ts EMOTES), played when you tap your character (2026-12-02). */
+  emote?: string;
   /** Some days a quest asks for a bit more, less, or a different version (on unless turned off). */
   dailyTwists?: boolean;
   /** Scroll lock: how many quests to finish before social apps count as unlocked (off when unset or 0). */
@@ -507,6 +509,8 @@ export interface WorldState {
   extras?: Array<{ id: string; x: number; y: number }>;
   /** Free decorating (2026-11-27): every movable decoration and where it is. Unset = built from the old spots. */
   layout?: PlacedDecor[];
+  /** Last room tidy-up that ran on this save (see tidyLayout, 2026-12-02). */
+  tidy?: number;
 }
 
 /** One decoration placed in the room; x/y = top-left in room units, s = size (wall art). */

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DecorItem } from '../catalog';
+import type { ClipName } from '../char/anim';
 
 /**
  * Your character's little daily life in the room (2026-11-24).
@@ -64,8 +65,8 @@ export function spotAt(spots: RestSpot[], x: number): RestSpot | null {
 }
 
 export interface Moment {
-  /** CSS animation name suffix (room-life-*). */
-  kind: 'wave' | 'look' | 'stretch' | 'hop' | 'yawn' | 'nod' | 'cheer' | 'none';
+  /** The animation clip to play (char/anim.ts). */
+  kind: ClipName;
   face?: string;
   say?: string;
   key: number;
@@ -75,11 +76,12 @@ export interface Moment {
 type Life = 'stand' | 'sit' | 'sleep';
 
 const IDLE: Record<Life, Array<Omit<Moment, 'key'>>> = {
+  // 2026-12-02: calmer. No random hops or music notes; small, natural things people do.
   stand: [
-    { kind: 'wave', face: 'grin', say: '👋', ms: 1500 },
     { kind: 'look', face: 'sideeye', ms: 2200 },
     { kind: 'stretch', face: 'calm', ms: 1600 },
-    { kind: 'hop', face: 'laugh', say: '🎵', ms: 1400 },
+    { kind: 'think', ms: 1700 },
+    { kind: 'nod', face: 'calm', ms: 1200 },
   ],
   sit: [
     { kind: 'look', face: 'sideeye', ms: 2200 },
@@ -91,10 +93,9 @@ const IDLE: Record<Life, Array<Omit<Moment, 'key'>>> = {
 
 const TAP: Record<Life, Array<Omit<Moment, 'key'>>> = {
   stand: [
-    { kind: 'hop', face: 'laugh', say: 'Hehe', ms: 1200 },
-    { kind: 'wave', face: 'wink', say: 'Hi!', ms: 1300 },
-    { kind: 'hop', face: 'surprised', say: '!', ms: 1000 },
-    { kind: 'look', face: 'sideeye', say: '?', ms: 1400 },
+    { kind: 'wave', face: 'grin', say: 'Hi!', ms: 1300 },
+    { kind: 'nod', face: 'grin', ms: 1100 },
+    { kind: 'look', face: 'sideeye', ms: 1400 },
   ],
   sit: [
     { kind: 'wave', face: 'wink', say: 'Hi!', ms: 1300 },
@@ -102,6 +103,9 @@ const TAP: Record<Life, Array<Omit<Moment, 'key'>>> = {
   ],
   sleep: [{ kind: 'none', face: 'sleepy', say: '5 more min…', ms: 1600 }],
 };
+
+/** Emotes that work sitting down (arms and head only). */
+const SEATED_EMOTES = new Set<ClipName>(['wave', 'nod', 'clap', 'think', 'shrug', 'salute']);
 
 export const isReduced = () =>
   typeof document !== 'undefined' && (document.documentElement.dataset.motion === 'reduce' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
@@ -161,11 +165,19 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean) {
   }, [schedule]);
   useEffect(() => () => void (endTimer.current && clearTimeout(endTimer.current)), []);
 
-  const tap = useCallback(() => {
-    const pool = TAP[lifeRef.current].filter((m) => m.kind + (m.face ?? '') !== last.current);
-    play(pool[Math.floor(Math.random() * pool.length)] ?? TAP[lifeRef.current][0]);
-    poke();
-  }, [play, poke]);
+  /** Tap the character: your own emote if you picked one (and it fits how you're resting), else a small reaction. */
+  const tap = useCallback(
+    (own?: ClipName) => {
+      const seatedOk = own && (lifeRef.current === 'stand' || (lifeRef.current === 'sit' && SEATED_EMOTES.has(own)));
+      if (own && seatedOk) play({ kind: own, ms: 1800 });
+      else {
+        const pool = TAP[lifeRef.current].filter((m) => m.kind + (m.face ?? '') !== last.current);
+        play(pool[Math.floor(Math.random() * pool.length)] ?? TAP[lifeRef.current][0]);
+      }
+      poke();
+    },
+    [play, poke],
+  );
 
   const clear = useCallback(() => {
     if (endTimer.current) clearTimeout(endTimer.current);

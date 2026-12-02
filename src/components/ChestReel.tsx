@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AVATAR_ITEMS, CHEST_ODDS, RARITY, normalizeLook, type AvatarItem } from '../data/avatar';
 import type { Rarity } from '../data/avatar';
 import type { Character } from '../lib/types';
@@ -20,8 +20,10 @@ interface Tile {
   rarity: Rarity | 'skip';
   /** A pixel picture (data URL) of your character wearing it, for clothes. */
   img?: string;
-  /** Zoom the picture in on the head (hats, hair, glasses, faces). */
-  head?: boolean;
+  /** Zoom the picture in on the head (hats, hair, glasses, faces) or the hands (gloves, watches). */
+  zoom?: 'head' | 'hands';
+  /** A backdrop: drawn as a little window of its colours behind the character. */
+  bg?: string;
   icon?: string;
   color?: string;
   name: string;
@@ -53,7 +55,8 @@ function itemTile(item: AvatarItem, look: Character, key: string): Tile {
     if (THUMBS.size > 300) THUMBS.clear();
     THUMBS.set(`${item.id}|${look.skin}|${look.hair}`, img);
   }
-  return { key, rarity: item.rarity, img, name: item.name, head: HEAD_SLOTS.has(item.slot) };
+  const bg = item.slot === 'backdrop' ? `linear-gradient(160deg, ${item.c1 ?? RARITY[item.rarity].hex}, ${item.c2 ?? '#0f172a'})` : undefined;
+  return { key, rarity: item.rarity, img, name: item.name, zoom: HEAD_SLOTS.has(item.slot) ? 'head' : item.slot === 'hands' ? 'hands' : undefined, bg };
 }
 const THUMBS = new Map<string, string>();
 const HEAD_SLOTS = new Set(['hair', 'hairColor', 'headwear', 'face', 'expression', 'skin']);
@@ -101,7 +104,9 @@ export function buildStrip(prize: ReelPrize, lookIn: Partial<Character> | undefi
 }
 
 export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; look: Partial<Character> | undefined; onDone: () => void; skip: number }) {
-  const strip = useMemo(() => buildStrip(prize, look), [prize, look]);
+  // Built once: if your saved character changed mid-spin (a sync, a reload of the save), the strip
+  // used to be rebuilt and every tile swapped under the marker (2026-12-02).
+  const [strip] = useState(() => buildStrip(prize, look));
   const winAt = strip.findIndex((t) => t.key === 'win');
   const rowRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -109,7 +114,7 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
   // Where in the prize tile the marker stops (not always dead centre).
-  const jitter = useMemo(() => (Math.random() - 0.5) * TILE * 0.6, []);
+  const jitter = useMemo(() => (Math.random() - 0.5) * TILE * 0.4, []);
   const rare = prize.kind === 'item' ? prize.item.rarity : prize.kind === 'world' ? prize.drop.rarity : 'rare';
   const ms = rare === 'legendary' || rare === 'mythic' ? 6200 : rare === 'epic' ? 5600 : 5000;
   const finish = useRef<() => void>(() => {});
@@ -124,7 +129,9 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
     const start = -(TILE * 2 - half);
     let raf = 0;
     let lastTile = -1;
-    const t0 = performance.now();
+    let t0 = 0;
+    let cancelled = false;
+    const marker = box.querySelector<HTMLElement>('.chest-reel-marker');
     const place = (x: number) => {
       row.style.transform = `translate3d(${Math.round(x * 2) / 2}px,0,0)`;
     };
@@ -147,7 +154,7 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
       return;
     }
     const step = (now: number) => {
-      const t = Math.min(1, (now - t0) / ms);
+      const t = Math.min(1, Math.max(0, (now - t0) / ms));
       // Fast start, long slow finish (quintic ease-out).
       const e = 1 - Math.pow(1 - t, 5);
       const x = start + (end - start) * e;
@@ -156,9 +163,9 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
       const under = Math.floor((half - x) / TILE);
       if (under !== lastTile) {
         lastTile = under;
-        box.classList.remove('tick');
-        void box.offsetWidth;
-        box.classList.add('tick');
+        // A little nudge of the marker. Web Animations, not a class toggle: re-adding a class needed
+        // a forced layout on every tile, which made the fast start stutter on phones.
+        if (t > 0.25) marker?.animate?.([{ transform: 'scaleY(1.06)' }, { transform: 'none' }], { duration: 120, easing: 'ease-out' });
         if (t > 0.55) {
           try {
             navigator.vibrate?.(6);
@@ -170,8 +177,20 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
       if (t < 1) raf = requestAnimationFrame(step);
       else land();
     };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    // Every picture is decoded before the strip moves, so no tile flashes empty while it flies past.
+    const pics = Array.from(row.querySelectorAll('img')).map((im) => im.decode?.().catch(() => undefined));
+    const go = () => {
+      if (cancelled || done.current) return;
+      place(start);
+      t0 = performance.now();
+      raf = requestAnimationFrame(step);
+    };
+    place(start);
+    Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, 350))]).then(go);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -186,8 +205,8 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
         {strip.map((t) => (
           <div key={t.key} className="chest-reel-tile" style={{ ['--r' as string]: rarityHex(t.rarity) }}>
             {t.img ? (
-              <span className="chest-reel-pic">
-                <img src={t.img} alt="" className={`px-art ${t.head ? 'is-head' : ''}`} draggable={false} />
+              <span className="chest-reel-pic" style={t.bg ? { background: t.bg } : undefined}>
+                <img src={t.img} alt="" className={`px-art ${t.zoom ? `is-${t.zoom}` : ''}`} draggable={false} decoding="async" />
               </span>
             ) : (
               <span className="chest-reel-icon">

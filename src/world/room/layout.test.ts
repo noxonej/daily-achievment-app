@@ -3,7 +3,8 @@ import { reducer } from '../../store/reducer';
 import { createInitialState } from '../../store/state';
 import type { AppState } from '../../lib/types';
 import { DECOR } from '../catalog';
-import { MAX_PLACED, blockedBy, boxOf, freeSpot, layoutOf } from './layout';
+import { MAX_PLACED, artBoxOf, blockedBy, boxOf, freeSpot, layoutOf, shellHit, tidyLayout } from './layout';
+import type { WorldState } from '../../lib/types';
 
 const plant = DECOR.find((d) => d.slot === 'plant' && d.model !== 'none')!;
 const poster = DECOR.find((d) => d.slot === 'poster' && d.model !== 'none')!;
@@ -68,5 +69,43 @@ describe('free decorating', () => {
     const s = reducer(s0, { type: 'WORLD_BUY', id: buy.id, at: { x: 640, y: 60 }, uid: 'bought' });
     const p = s.world!.layout!.find((x) => x.uid === 'bought');
     expect(p).toMatchObject({ id: buy.id, x: 640 });
+  });
+
+  it('never hangs things on the attic ceiling or over the window, and tidies old rooms (2026-12-02)', () => {
+    const base: WorldState = { property: 'attic', decor: { seat: 'seat-sofa', bed: 'bed-single' }, paid: {} };
+    const layout = [
+      { uid: 'a', id: 'poster-space', x: 100, y: 100 },
+      { uid: 'b', id: 'poster-game', x: 120, y: 110 },
+      { uid: 'c', id: 'lamp-floor', x: 340, y: 240 },
+      { uid: 'd', id: 'lamp-floor', x: 345, y: 270 },
+    ];
+    const w = tidyLayout({ ...base, layout });
+    for (const p of w.layout!) {
+      const wall = p.id.startsWith('poster');
+      expect(shellHit('attic', artBoxOf(p), wall)).toBeNull();
+      expect(blockedBy(w, w.layout!, p)).toBeNull();
+    }
+    // Lamp "c" was fine and stays exactly where it was put.
+    expect(w.layout!.find((p) => p.uid === 'c')).toMatchObject({ x: 340, y: 240 });
+    // A new poster never lands on the window, even in a full room.
+    let full: WorldState = { ...base, layout: [] };
+    for (let i = 0; i < 12; i++) {
+      const at = freeSpot(full, full.layout!, 'poster-cat');
+      full = { ...full, layout: [...full.layout!, { uid: `p${i}`, id: 'poster-cat', ...at }] };
+      expect(blockedBy(full, [], { id: 'poster-cat', ...at })).toBeNull();
+    }
+  });
+
+  it('moving home tidies the room, and a chest prize put in the home really appears', () => {
+    let s = rich();
+    s = { ...s, world: { ...s.world!, property: 'attic', paid: { ...s.world!.paid, attic: 0 }, layout: [{ uid: 'p', id: poster.id, x: 60, y: 60 }] } };
+    s = reducer(s, { type: 'WORLD_MOVE', property: 'room' });
+    s = reducer(s, { type: 'WORLD_MOVE', property: 'attic' });
+    const p = s.world!.layout!.find((x) => x.uid === 'p')!;
+    expect(shellHit('attic', artBoxOf(p), true)).toBeNull();
+    const art = DECOR.find((d) => d.slot === 'art' && d.model !== 'none')!;
+    s = { ...s, world: { ...s.world!, paid: { ...s.world!.paid, [art.id]: 0 } } };
+    s = reducer(s, { type: 'WORLD_PLACE', slot: 'art', itemId: art.id });
+    expect(s.world!.layout!.some((x) => x.id === art.id)).toBe(true);
   });
 });
