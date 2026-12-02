@@ -1226,10 +1226,13 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 .tryon-tag { background: var(--color-amber-500); color: #fff; animation: pop-in 0.25s var(--ease-spring) both; }
 .wardrobe-tile { transition: transform 0.18s var(--ease-out), border-color 0.2s ease, background-color 0.2s ease; }
 .wardrobe-tile:active { transform: scale(0.96); }
-.wardrobe-tile.is-trying { animation: tile-try 0.32s var(--ease-spring); }
+/* The pop goes on the picture, not the tile: changing the tile's own animation restarted its
+   grid entrance (row-in, which starts invisible), so a tile vanished for a moment when you tapped it
+   again to take the try-on off (2026-12-02). */
+.wardrobe-tile.is-trying .style-plinth { animation: tile-try 0.32s var(--ease-spring); }
 @keyframes tile-try { 0% { transform: scale(0.94); } 100% { transform: none; } }
 .tryon-chip { animation: pop-in 0.22s var(--ease-out) both; }
-:root[data-motion='reduce'] :is(.tryon-tag, .wardrobe-tile.is-trying, .tryon-chip) { animation: none; }
+:root[data-motion='reduce'] :is(.tryon-tag, .wardrobe-tile.is-trying .style-plinth, .tryon-chip) { animation: none; }
 
 /* Toasts leave the way they came: the top one lifts and shrinks back toward the header (next to the
    streak), the bottom one sinks. Ease-in on the way out, so it speeds up as it goes (feels natural). */
