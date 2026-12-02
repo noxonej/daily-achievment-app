@@ -26,6 +26,9 @@ import {
 } from './catalog';
 import { GarageSection } from './Garage';
 import { CoinSheet } from '../components/CoinSheet';
+import { CurioSheet, CurioSprite, KnowledgeSheet } from '../components/Discoveries';
+import { curioCounts, curioFor, foundToday } from '../lib/curios';
+import { BAND_BOTTOM, BAND_TOP, nearestFree, solidsOf } from './room/collision';
 import { BuyButton, Requirements } from './ui';
 import { HomeThumb, Room, RoomDefs, SlotArt, windowRect, type Dropped, type TimeOfDay } from './room/Room';
 import { DecorateOverlay, draftBlocked, type Draft } from './room/Decorate';
@@ -209,6 +212,17 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
     setDecorating(false);
   }
   const placing = decorating;
+  // Free things to find (2026-12-01): today's curio on the floor, and today's card at the desk.
+  const [deskOpen, setDeskOpen] = useState(false);
+  const [curiosOpen, setCuriosOpen] = useState(false);
+  const today = todayKey();
+  const curioToday = useMemo(() => {
+    if (foundToday(state, today)) return null;
+    const { curio, x, y } = curioFor(today);
+    const spot = nearestFree({ x, y }, solidsOf(world), { loX: 110, hiX: 1090, loY: BAND_TOP + 8, hiY: BAND_BOTTOM - 8 });
+    return { x: Math.round(spot.x), y: Math.round(spot.y), name: curio.name, node: <CurioSprite curio={curio} size={24} /> };
+  }, [state, today, world]);
+  const curioKinds = Object.keys(curioCounts(state)).length;
   const [note, setNote] = useState<{ text: string; key: number } | null>(null);
   const time = TIMES[timeIx];
   const layout = layoutOf(world);
@@ -317,6 +331,9 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
             say(`${name} is walking with you now`);
           }}
           character={{ look: state.character }}
+          onUseDesk={() => setDeskOpen(true)}
+          curio={curioToday}
+          onFindCurio={() => dispatch({ type: 'FIND_CURIO' })}
         />
         {note && (
           <div key={note.key} className="theme-dark pointer-events-none absolute left-1/2 bottom-3 z-[10] -translate-x-1/2 rounded-full bg-black/75 px-3.5 py-1.5 text-[13px] font-semibold text-white whitespace-nowrap toast-in-up">
@@ -416,10 +433,16 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
             {t('world.liveHint')}
             {pets.length > 0 ? t('world.petHint') : ''}
           </p>
-          <button onClick={() => setEditMode(true)} className="deco-open shrink-0 flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-semibold text-white">
-            <Icon name="🎨" size={14} />
-            {t('world.editHome')}
-          </button>
+          <div className="flex gap-2 shrink-0">
+            <button onClick={() => setCuriosOpen(true)} aria-label="Curios" className="flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-2 text-[13px] font-semibold text-white">
+              <Icon name="🔍" size={14} />
+              <span className="tabular-nums">{curioKinds}/12</span>
+            </button>
+            <button onClick={() => setEditMode(true)} className="deco-open flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-semibold text-white">
+              <Icon name="🎨" size={14} />
+              {t('world.editHome')}
+            </button>
+          </div>
         </div>
       ) : (
         <>
@@ -520,6 +543,8 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
           </div>
         </div>
       )}
+      <KnowledgeSheet open={deskOpen} onClose={() => setDeskOpen(false)} />
+      <CurioSheet open={curiosOpen} onClose={() => setCuriosOpen(false)} />
     </>
   );
 

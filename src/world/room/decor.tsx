@@ -24,6 +24,23 @@ const Frame = ({ x, y, w, h, frame = '#f4f1ec', mat = true, children }: { x: num
 
 export const POSTERS: Record<string, (p: DrawProps) => React.ReactNode> = {
   none: () => null,
+  /** Periodic table print (free: read 10 knowledge cards). */
+  periodic: () => (
+    <Frame x={120} y={110} w={130} h={150} frame="#2b2f38">
+      <rect width={100} height={130} fill="#f6f3ec" />
+      <rect x={8} y={10} width={84} height={8} fill="#2b2f38" />
+      {Array.from({ length: 7 }, (_, r) =>
+        Array.from({ length: 9 }, (_, col) => {
+          // The table's shape: tall ends, a gap in the middle of the top rows.
+          if (r === 0 && col > 0 && col < 8) return null;
+          if ((r === 1 || r === 2) && col > 1 && col < 6) return null;
+          const fills = ['#e98a6b', '#f2c46b', '#9fd18b', '#7fb7dd', '#b79be0', '#e8a3c0'];
+          return <rect key={`${r}-${col}`} x={8 + col * 9.4} y={26 + r * 10} width={8} height={8.5} fill={fills[(col + r * 2) % fills.length]} />;
+        }),
+      )}
+      {Array.from({ length: 2 }, (_, r) => Array.from({ length: 7 }, (_, col) => <rect key={`f${r}-${col}`} x={18 + col * 9.4} y={104 + r * 10} width={8} height={8.5} fill={r ? '#c7a0d8' : '#9fc4e8'} />))}
+    </Frame>
+  ),
   mountain: ({ c }) => (
     <Frame x={120} y={110} w={130} h={150}>
       <rect width={100} height={130} fill={tint(c, 0.75)} />
@@ -133,6 +150,20 @@ export const POSTERS: Record<string, (p: DrawProps) => React.ReactNode> = {
 
 export const ART: Record<string, (p: DrawProps & { night: boolean }) => React.ReactNode> = {
   none: () => null,
+  /** Star chart (free, rare: find 30 curios). Constellations glow a little at night. */
+  starchart: ({ night }) => (
+    <g>
+      <rect x={743} y={104} width={104} height={136} fill="#000" opacity={0.16} />
+      <rect x={738} y={98} width={104} height={136} fill="#c9a46a" />
+      <rect x={744} y={104} width={92} height={124} fill="#18203d" />
+      <circle cx={790} cy={166} r={40} fill="none" stroke="#c9a46a" strokeWidth={1.5} opacity={0.6} />
+      <path d="M760 136 L774 150 L790 142 L806 158 L820 150 M770 188 L786 180 L800 196 L816 186" stroke="#9fb7ff" strokeWidth={1.4} fill="none" opacity={night ? 0.9 : 0.55} />
+      {[[760, 136], [774, 150], [790, 142], [806, 158], [820, 150], [770, 188], [786, 180], [800, 196], [816, 186], [752, 210], [828, 120], [796, 120]].map(([x, y], i) => (
+        <rect key={i} x={x - 1.5} y={y - 1.5} width={3} height={3} fill={i % 4 ? '#fff6d8' : '#ffd27a'} />
+      ))}
+      {night && <circle cx={790} cy={166} r={46} fill="#9fb7ff" opacity={0.08} />}
+    </g>
+  ),
   /** Christmas wreath with a red bow (Christmas event). */
   wreath: ({ night }) => (
     <g>
@@ -265,6 +296,31 @@ function Books({ n, x0, y, max = 7 }: { n: number; x0: number; y: number; max?: 
 
 export const SHELVES: Record<string, (p: DrawProps & { trophies: number; books: number }) => React.ReactNode> = {
   none: () => null,
+  /** Curio cabinet (free: find 7 curios). Little finds from your home on two glass shelves. */
+  curio: ({ c }) => (
+    <g>
+      <rect x={934} y={98} width={124} height={108} rx={3} fill="#000" opacity={0.16} />
+      <rect x={930} y={92} width={124} height={108} rx={3} fill={c} />
+      <rect x={938} y={100} width={108} height={92} fill="#e9eef2" opacity={0.35} />
+      <rect x={938} y={138} width={108} height={4} fill={shade(c, 0.3)} />
+      <rect x={938} y={176} width={108} height={4} fill={shade(c, 0.3)} />
+      {/* top shelf: shell, key, marble */}
+      <path d="M948 138 Q952 124 962 126 Q970 130 966 138 Z" fill="#e7b9a4" />
+      <rect x={978} y={128} width={16} height={4} fill="#c8902e" />
+      <rect x={990} y={124} width={6} height={10} fill="#c8902e" />
+      <circle cx={1016} cy={133} r={5} fill="#3aa38c" />
+      <circle cx={1014} cy={131} r={1.6} fill="#e8fff8" />
+      <rect x={1028} y={124} width={10} height={14} fill="#8457c4" />
+      {/* bottom shelf: fossil, compass, bottle */}
+      <circle cx={958} cy={169} r={7} fill="#a39784" />
+      <path d="M958 169 m-5 0 a5 5 0 1 1 5 5" stroke="#e0d6c3" strokeWidth={1.4} fill="none" />
+      <circle cx={988} cy={170} r={6} fill="#8b6446" />
+      <circle cx={988} cy={170} r={4} fill="#e8dcc8" />
+      <rect x={987} y={166} width={1.6} height={5} fill="#c2463e" />
+      <rect x={1012} y={158} width={18} height={10} rx={4} fill="#4f9a5c" opacity={0.85} />
+      <rect x={1028} y={161} width={6} height={4} fill="#8b6446" />
+    </g>
+  ),
   /** One plank with your real badges as trophies, plus your logged books. */
   trophy: ({ c, trophies, books }) => (
     <g>
@@ -764,6 +820,18 @@ export const RUGS: Record<string, (p: DrawProps) => React.ReactNode> = {
 
 export const COLLECTIBLES: Record<string, (p: DrawProps) => React.ReactNode> = {
   none: () => null,
+  /** Explorer's globe on a wooden stand (free: pass 10 lessons). */
+  globe: ({ c }) => (
+    <g>
+      <Shadow cx={1154} cy={455} rx={34} ry={6} />
+      <rect x={1132} y={440} width={44} height={12} rx={3} fill={shade(c, 0.25)} />
+      <rect x={1150} y={404} width={8} height={38} fill={c} />
+      <path d="M1112 360 A42 42 0 0 0 1196 360" stroke="#b8892f" strokeWidth={4} fill="none" transform="rotate(-20 1154 360)" />
+      <circle cx={1154} cy={360} r={36} fill="#4f86c6" />
+      <path d="M1130 340 Q1140 330 1152 338 L1150 352 Q1140 358 1134 352 Z M1160 344 Q1174 340 1180 352 L1172 370 Q1162 366 1160 356 Z M1138 372 Q1148 368 1152 380 L1146 390 Q1136 384 1138 372 Z" fill="#7cb46a" />
+      <ellipse cx={1142} cy={344} rx={8} ry={12} fill="#fff" opacity={0.18} transform="rotate(30 1142 344)" />
+    </g>
+  ),
   /** Snow globe with a tiny house on a stand (Christmas event). */
   snowglobe: ({ night }) => (
     <g>

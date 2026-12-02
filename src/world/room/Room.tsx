@@ -464,6 +464,9 @@ export interface RoomProps {
   live?: boolean;
   /** The desk was used: show today's discovery. */
   onUseDesk?: () => void;
+  /** Today's hidden curio on the floor (live mode): walk up to it to pick it up. */
+  curio?: { x: number; y: number; name: string; node: ReactNode } | null;
+  onFindCurio?: () => void;
   /** The animated character (2026-11-27). Without it, `children` is shown as a still picture. */
   character?: { look: Partial<Character>; mood?: number };
 }
@@ -552,7 +555,7 @@ export function HomeThumb({ id, className = '' }: { id: string; className?: stri
   );
 }
 
-export function Room({ walkable = false, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk }: RoomProps) {
+export function Room({ walkable = false, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
   const placing = decorating;
   // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
   const light = useDaylight(forced);
@@ -587,6 +590,12 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const solids = useMemo(() => solidsOf(world), [world]);
   const solidsRef = useRef(solids);
   solidsRef.current = solids;
+  // Today's curio: picked up by walking close (checked every walking frame, once per spot).
+  const curioRef = useRef(curio);
+  curioRef.current = live ? curio : null;
+  const onFindRef = useRef(onFindCurio);
+  onFindRef.current = onFindCurio;
+  const takenRef = useRef<string | null>(null);
   // Lamps you switch (on or off) stay that way for the rest of the day; otherwise they come on at dusk.
   const [switches, setSwitches] = useState(() => loadSwitches(todayKey()));
   const litKeys = useMemo(() => lightKeys(world).filter((k) => isLit(k, switches, time !== 'day')).join(','), [world, switches, time]);
@@ -837,6 +846,13 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       if (h.to != null) h.stuck = Math.abs(x - p.x) < 0.01 && Math.abs(y - p.y) < 0.01 ? (h.stuck ?? 0) + 1 : 0;
       posRef.current = { x, y };
       placeChar();
+      const cu = curioRef.current;
+      if (cu && takenRef.current !== `${cu.x}:${cu.y}` && Math.abs(x - cu.x) < 34 && Math.abs(y - cu.y) < 22) {
+        takenRef.current = `${cu.x}:${cu.y}`;
+        onFindRef.current?.();
+        setJump({ name: 'reach', key: Date.now() });
+        play({ kind: 'cheer', face: 'starstruck', say: `Found: ${cu.name}!`, ms: 2000 });
+      }
       const target = clampX(size.w * frameAt - x * k);
       // Never let the walk pad sit on top of the character: fade it while they overlap.
       stickFade(overPad(x * k + camX));
@@ -1118,6 +1134,22 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
               />
             );
           })}
+
+        {/* today's curio, lying on the floor until you walk up to it */}
+        {live && walkable && !focus && !placing && curio && takenRef.current !== `${curio.x}:${curio.y}` && (
+          <button
+            type="button"
+            aria-label={`Something on the floor: ${curio.name}`}
+            className="room-curio absolute"
+            style={{ left: `${(curio.x / ROOM_W) * 100}%`, top: `${(curio.y / ROOM_H) * 100}%`, zIndex: Math.round(curio.y) - 1 }}
+            onClick={() => {
+              if (restRef.current) standUp();
+              goTo(curio.x, curio.y, () => {});
+            }}
+          >
+            {curio.node}
+          </button>
+        )}
 
         {/* pets that live here: they wander about, tap one to take it along */}
         {!focus &&
