@@ -507,6 +507,8 @@ export interface WorldState {
   extras?: Array<{ id: string; x: number; y: number }>;
   /** Free decorating (2026-11-27): every movable decoration and where it is. Unset = built from the old spots. */
   layout?: PlacedDecor[];
+  /** Last room tidy-up that ran on this save (see tidyLayout, 2026-12-02). */
+  tidy?: number;
 }
 
 /** One decoration placed in the room; x/y = top-left in room units, s = size (wall art). */

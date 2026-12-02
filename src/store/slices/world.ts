@@ -1,7 +1,7 @@
 /** Reducer slice: Wardrobe and World: cosmetics, chests, home, decor, garage and cars. Returns undefined for actions it doesn't handle. */
 import type { AppState } from '../../lib/types';
 import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, MAX_EXTRAS, garageSpots, garageUsed, isCar, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
-import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf } from '../../world/room/layout';
+import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, tidyLayout } from '../../world/room/layout';
 import { BUY_XP_SHARE } from '../../lib/xp';
 import { CHEST_DUPLICATE_SHARDS, chestPool, findItem, isOwned, normalizeLook } from '../../data/avatar';
 import {  computeDerivedStats } from '../../lib/stats';
@@ -50,6 +50,9 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
         }
       }
       if (vehicle) next.vehicle = vehicle.id;
+      // A new home has a different window and walls: move anything that no longer fits (2026-12-02).
+      const tidied = PROPERTIES.some((p) => p.id === action.id) ? tidyLayout(next) : next;
+      if (tidied !== next) next.layout = tidied.layout;
       if (GARAGE_ENVS.some((g) => g.id === action.id)) next.garage = action.id;
       if (PAINTS.some((p) => p.id === action.id) && action.vehicleId && owns(world, action.vehicleId)) {
         next.paints = { ...(world.paints ?? {}), [action.vehicleId]: action.id };
@@ -65,7 +68,8 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
     case 'WORLD_MOVE': {
       const world = worldOf(state);
       if (!PROPERTIES.some((p) => p.id === action.property) || !owns(world, action.property)) return state;
-      return { ...state, world: { ...world, property: action.property, decor: { ...world.decor, wall: undefined, floor: undefined }, tints: undefined } };
+      // Things that would hang over the new window or sit on its beams move to a free spot (2026-12-02).
+      return { ...state, world: tidyLayout({ ...world, property: action.property, decor: { ...world.decor, wall: undefined, floor: undefined }, tints: undefined }) };
     }
 
 
@@ -73,7 +77,16 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       const world = worldOf(state);
       const item = DECOR.find((d) => d.id === action.itemId && d.slot === action.slot);
       if (!item || !ownsDecor(world, item)) return state;
-      return { ...state, world: { ...world, decor: { ...world.decor, [action.slot]: item.id } } };
+      const decor = { ...world.decor, [action.slot]: item.id };
+      // Decorations live in the layout now: "Put it in my home" (chest prizes) adds it at a free spot.
+      // Before 2026-12-02 this only changed `decor`, so in a decorated room nothing appeared.
+      if (isMovable(item.slot) && item.model !== 'none') {
+        const layout = layoutOf(world);
+        if (layout.some((p) => p.id === item.id) || layout.length >= MAX_PLACED) return { ...state, world: { ...world, decor } };
+        const uid = `p${Date.now().toString(36)}`;
+        return { ...state, world: { ...world, decor, layout: [...layout, { uid, id: item.id, ...freeSpot(world, layout, item.id) }] } };
+      }
+      return { ...state, world: { ...world, decor } };
     }
 
 

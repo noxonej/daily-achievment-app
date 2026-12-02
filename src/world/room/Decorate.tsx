@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { PlacedDecor, WorldState } from '../../lib/types';
 import { ItemArt, ROOM_H, ROOM_W } from './Room';
 import { PROPERTIES } from '../catalog';
-import { blockedBy, boxOf, clampSpot, itemOf, layoutOf } from './layout';
+import { artBoxOf, blockedBy, boxOf, clampSpot, itemOf, layoutOf } from './layout';
 
 /**
  * Decorating mode (2026-11-27): tap a decoration to pick it up, drag it where you want it and see
@@ -38,7 +38,8 @@ export function DecorateOverlay({ world, draft, onSelect, onDraft }: { world: Wo
     <div className="absolute inset-0 z-[800]" aria-label="Decorating">
       {layout.map((p) => {
         if (p.uid === draft?.uid) return null;
-        const [x, y, w, h] = boxOf(p);
+        // Tap targets follow the drawing, not its (often much bigger) slot box (2026-12-02).
+        const [x, y, w, h] = artBoxOf(p);
         return (
           <button
             key={p.uid}

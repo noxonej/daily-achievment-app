@@ -18,7 +18,7 @@ import { DECOR, DECOR_SLOTS, PROPERTIES, decorFor, type DecorItem } from '../cat
 import { BEDS, CHAIRS, DESKS, SEATS, TABLES, TECH, type DrawProps } from './furniture';
 import { ART, COLLECTIBLES, LAMPS, LIGHTS, PLANTS, POSTERS, RUGS, SHELVES, WINDOWS, type Win } from './decor';
 import { mix, shade, tint } from './paint';
-import { boxOf, isMovable, itemOf, layoutOf, onWall, placeTransform, rectOf } from './layout';
+import { boxOf, isMovable, itemOf, layoutOf, onWall, placeTransform, rectOf, windowRect as layoutWindowRect } from './layout';
 import { fullPrefs, t } from '../../lib/prefs';
 import { BAND_BOTTOM, BAND_TOP, moveWithCollision, nearestFree, solidsOf, steer } from './collision';
 import { CHAIR_SEAT_BOX, hotspots, isLit, lightKeys, loadSwitches, saveSwitches, water, windowLine, type Hotspot } from './interact';
@@ -46,10 +46,7 @@ export function timeOfDay(d = new Date()): TimeOfDay {
 }
 
 export function windowRect(tier: number): Win {
-  if (tier >= 6) return { x: 420, y: 46, w: 300, h: 262 };
-  const w = 176 + tier * 16;
-  const h = 150 + tier * 12;
-  return { x: 570 - w / 2, y: 70 - tier * 4, w, h };
+  return layoutWindowRect(tier);
 }
 
 /** Draw one item of a slot (also used for shop thumbnails). */

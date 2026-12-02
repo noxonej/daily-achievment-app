@@ -14,6 +14,7 @@ import { questReward } from '../lib/rewards';
 import {  DEFAULT_LOOK, type OwnershipContext } from '../data/avatar';
 import { DEFAULT_PREFS, guessLanguage } from '../lib/i18n';
 import { createEmptyMoney } from '../lib/money';
+import { tidyLayout } from '../world/room/layout';
 
 export function createInitialState(): AppState {
   return {
@@ -311,6 +312,8 @@ export function doneByHand(log: DayLog | undefined): number {
 }
 
 export const CONTENT_VERSION = 7;
+/** Bump to tidy everyone's room again after a placement fix. */
+export const LAYOUT_TIDY = 1;
 
 export function mondayKey(): string {
   const d = nowDate();
@@ -351,7 +354,10 @@ export const ONBOARDING_LOOKS: Array<[string, string]> = [
   ['emerald', 'aurora'], ['violet', 'candy'], ['ocean', 'deepsea'], ['amber', 'graphite'], ['sunset', 'ember'], ['indigo', 'midnight'], ['cyber', 'nebula'],
 ];
 
-export function migrateContent(state: AppState): AppState {
+export function migrateContent(stateIn: AppState): AppState {
+  // 2026-12-02: one tidy-up of decorations that ended up overlapping, over the window or on the
+  // home's beams. Its own marker (world.tidy), so it doesn't depend on the content version.
+  const state = stateIn.world && (stateIn.world.tidy ?? 0) < LAYOUT_TIDY ? { ...stateIn, world: { ...tidyLayout(stateIn.world), tidy: LAYOUT_TIDY } } : stateIn;
   const version = state.contentVersion ?? 1;
   if (version >= CONTENT_VERSION) return state;
   let quests = version >= 2 ? state.quests : state.quests.map((q) =>
