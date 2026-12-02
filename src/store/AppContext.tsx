@@ -5,7 +5,7 @@ import { normalizeLook } from '../data/avatar';
 import { computeDerivedStats } from '../lib/stats';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { todayKey } from '../lib/date';
-import { giftFor } from '../lib/gifts';
+import { giftsFor } from '../lib/gifts';
 import { flushClaims, queueClaims } from '../lib/claims';
 import { listAccounts } from '../lib/accounts';
 import { rescueUnreadable, snapshotDaily, writeSave } from '../lib/safeStorage';
@@ -77,16 +77,17 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
 
   const [isNewDay, setIsNewDay] = useState(() => state.lastOpenedDate !== todayKey());
 
-  // One-off coin gifts for a linked Google account (each pays out once).
+  // One-off gifts for a linked Google account (each pays out once; some need a character name too).
+  const profileName = state.profile?.name;
   useEffect(() => {
     let live = true;
-    giftFor(storageKey).then((g) => {
-      if (live && g) dispatch({ type: 'GIFT_COINS', id: g.id, amount: g.amount });
+    giftsFor(storageKey, profileName).then((gs) => {
+      if (live) for (const g of gs) dispatch({ type: 'GIFT_COINS', id: g.id, amount: g.amount, chests: g.chests });
     });
     return () => {
       live = false;
     };
-  }, [storageKey]);
+  }, [storageKey, profileName]);
 
   // Server check for quest rewards (2026-12-01, lib/claims.ts): finished quests are sent once each,
   // a little after the last change, and again when the phone is back online.
