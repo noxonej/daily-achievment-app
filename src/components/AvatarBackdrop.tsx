@@ -16,7 +16,84 @@ export function star(cx: number, cy: number, outer: number, inner: number, point
 /** Only the id is needed here (for unique gradient ids). */
 type Ctx = { id: string };
 
-export function Backdrop({ item, x }: { item: AvatarItem; x: Ctx }) {
+/** Where the character's feet are in the 100×100 picture (full-body view). */
+export const GROUND_Y = 89.5;
+
+type GroundSpec = ['band', string, string] | ['platform', string, string] | ['cloud'] | null;
+
+/**
+ * What the character stands on in each scene (2026-12-02): before this, many scenes had nothing
+ * under the feet, so the character looked like it was floating. Bands are a floor or ground strip,
+ * platforms a rock or stage in open space, clouds a puffy cloud in the sky.
+ */
+const GROUND: Record<string, GroundSpec> = {
+  gradient: ['band', '#64748b', '#1e293b'],
+  y2k: ['band', '#f5d0fe', '#c4b5fd'],
+  comic: ['band', '#1b1512', '#f59e0b'],
+  bubbles: ['band', '#fae8ff', '#d8b4fe'],
+  desktop: null,
+  sunset: ['band', '#be185d', '#831843'],
+  ocean: ['band', '#fde68a', '#f59e0b'],
+  forest: ['band', '#4ade80', '#166534'],
+  sakura: ['band', '#fbcfe8', '#9d174d'],
+  galaxy: ['platform', '#a5b4fc', '#4338ca'],
+  neon: ['band', '#e879f9', '#2e1065'],
+  gold: ['platform', '#fde68a', '#b45309'],
+  sky: ['cloud'],
+  beach: ['band', '#fde68a', '#fbbf24'],
+  mountains: ['band', '#a5b4fc', '#3730a3'],
+  city: ['band', '#64748b', '#1e293b'],
+  lava: ['platform', '#78716c', '#292524'],
+  aurora: ['band', '#f1f5f9', '#94a3b8'],
+  blackhole: ['platform', '#c4b5fd', '#4c1d95'],
+  park: ['band', '#4ade80', '#15803d'],
+  gym: ['band', '#d97706', '#92400e'],
+  desert: ['band', '#fcd34d', '#d97706'],
+  snow: ['band', '#ffffff', '#cbd5e1'],
+  underwater: ['band', '#fde68a', '#d97706'],
+  arcade: ['band', '#f0abfc', '#3b0764'],
+  rooftop: ['band', '#a78bfa', '#2e1065'],
+  moon: ['band', '#e2e8f0', '#94a3b8'],
+  castle: ['band', '#a8a29e', '#57534e'],
+  clouds: ['cloud'],
+  crystal: ['platform', '#e9d5ff', '#6d28d9'],
+};
+
+function Ground({ spec }: { spec: GroundSpec }) {
+  if (!spec) return null;
+  const y = GROUND_Y;
+  if (spec[0] === 'cloud')
+    return (
+      <g fill="#fff">
+        <ellipse cx="50" cy={y + 3.5} rx="30" ry="5" />
+        <circle cx="36" cy={y + 1.5} r="6" />
+        <circle cx="50" cy={y} r="7" />
+        <circle cx="64" cy={y + 1.5} r="6" />
+        <ellipse cx="50" cy={y + 6} rx="28" ry="2.6" fill="#e0e7ff" />
+      </g>
+    );
+  const [kind, top, fill] = spec;
+  if (kind === 'platform')
+    return (
+      <g>
+        <path d={`M24 ${y + 1} L76 ${y + 1} L68 ${y + 9} L32 ${y + 9}Z`} fill={fill} />
+        <ellipse cx="50" cy={y + 1} rx="26" ry="3" fill={top} />
+        <ellipse cx="50" cy={y + 1} rx="26" ry="3" fill="none" stroke="#000" strokeOpacity=".25" strokeWidth=".6" />
+      </g>
+    );
+  return (
+    <g>
+      <rect x="0" y={y} width="100" height={100 - y} fill={fill} />
+      <rect x="0" y={y} width="100" height="1.3" fill={top} />
+      {[6, 22, 41, 63, 80, 94].map((x, i) => (
+        <rect key={x} x={x} y={y + 3 + (i % 3) * 2} width="3" height="1" fill="#000" opacity=".14" />
+      ))}
+    </g>
+  );
+}
+
+/** `ground`: draw what the character stands on (only for the full-body view, where the feet show). */
+export function Backdrop({ item, x, ground = false }: { item: AvatarItem; x: Ctx; ground?: boolean }) {
   const g = `${x.id}bg`;
   const grad = (a: string, b: string, angle: 'v' | 'd' = 'd') => (
     <linearGradient id={g} x1="0" y1="0" x2={angle === 'd' ? 1 : 0} y2="1">
@@ -83,8 +160,9 @@ export function Backdrop({ item, x }: { item: AvatarItem; x: Ctx }) {
           <rect x="34" y="9.2" width="2.6" height="2.6" fill="#f87171" />
           <path d="M10 18 H34 M10 22 H28 M10 26 H31" stroke="#94a3b8" strokeWidth="1.2" />
           <path d="M80 12 l0 9 l2.4 -2.2 l1.6 3.4 l1.4 -.7 l-1.6 -3.3 l3.2 -.1Z" fill="#fff" stroke="#1b1512" strokeWidth=".6" strokeLinejoin="round" />
-          <rect x="0" y="92" width="100" height="8" fill="#cbd5e1" />
-          <rect x="2" y="93.5" width="12" height="5" rx="1" fill="#4ade80" stroke="#1b1512" strokeWidth=".5" />
+          <rect x="0" y="89.5" width="100" height="10.5" fill="#cbd5e1" />
+          <rect x="0" y="89.5" width="100" height="1.2" fill="#f8fafc" />
+          <rect x="2" y="92" width="12" height="5" rx="1" fill="#4ade80" stroke="#1b1512" strokeWidth=".5" />
         </g>
       );
       break;
@@ -334,6 +412,227 @@ export function Backdrop({ item, x }: { item: AvatarItem; x: Ctx }) {
         </>
       );
       break;
+    // ---------------------------------------------------------- 2026-12-02 style drop
+    case 'park':
+      defs = grad('#bae6fd', '#e0f2fe', 'v');
+      extra = (
+        <>
+          <circle cx="82" cy="16" r="7" fill="#fde047" />
+          <ellipse cx="22" cy="18" rx="9" ry="3.6" fill="#fff" opacity=".9" />
+          <rect x="11" y="52" width="3" height="38" fill="#7c4a2a" />
+          <circle cx="12.5" cy="46" r="13" fill="#22c55e" />
+          <circle cx="6" cy="54" r="8" fill="#16a34a" />
+          <circle cx="20" cy="54" r="8" fill="#16a34a" />
+          <rect x="70" y="76" width="22" height="2.4" fill="#92400e" />
+          <rect x="70" y="80" width="22" height="2.4" fill="#92400e" />
+          <rect x="72" y="82" width="1.8" height="8" fill="#451a03" />
+          <rect x="88" y="82" width="1.8" height="8" fill="#451a03" />
+          <path d="M0 84 Q30 76 60 82 T100 80 V92 H0Z" fill="#86efac" />
+        </>
+      );
+      break;
+    case 'gym':
+      defs = grad('#334155', '#1e293b', 'v');
+      extra = (
+        <>
+          <rect x="0" y="0" width="100" height="10" fill="#0f172a" />
+          {[14, 50, 86].map((x) => (
+            <rect key={x} x={x - 6} y="10" width="12" height="2" fill="#fef9c3" opacity=".9" />
+          ))}
+          <rect x="6" y="28" width="30" height="38" fill="#475569" stroke="#0f172a" strokeWidth=".8" />
+          <rect x="8" y="30" width="26" height="34" fill="#94a3b8" opacity=".35" />
+          <rect x="70" y="58" width="24" height="2" fill="#94a3b8" />
+          {[70, 76, 88, 94].map((x) => (
+            <rect key={x} x={x - 1.5} y="52" width="3" height="14" rx="1" fill="#111827" />
+          ))}
+          <rect x="74" y="66" width="16" height="2" fill="#64748b" />
+          <rect x="76" y="68" width="2" height="22" fill="#64748b" />
+          <rect x="86" y="68" width="2" height="22" fill="#64748b" />
+          <text x="21" y="50" textAnchor="middle" fontSize="7" fontWeight="900" fill="#facc15" fontFamily="sans-serif">
+            GO!
+          </text>
+        </>
+      );
+      break;
+    case 'desert':
+      defs = grad('#fdba74', '#fef3c7', 'v');
+      extra = (
+        <>
+          <circle cx="76" cy="26" r="11" fill="#fff7ed" opacity=".9" />
+          <path d="M-5 80 Q20 66 45 78 T100 72 V92 H-5Z" fill="#f59e0b" opacity=".55" />
+          <path d="M14 88 V66 M14 74 h-5 v-6 M14 70 h5 v-8" stroke="#15803d" strokeWidth="3.4" strokeLinecap="round" fill="none" />
+          <path d="M86 88 V72 M86 78 h4 v-5" stroke="#15803d" strokeWidth="2.8" strokeLinecap="round" fill="none" />
+        </>
+      );
+      break;
+    case 'snow':
+      defs = grad('#c7d2fe', '#f1f5f9', 'v');
+      extra = (
+        <>
+          <path d="M-10 84 L20 50 L44 80 L66 56 L110 86 V92 H-10Z" fill="#e2e8f0" />
+          <path d="M20 50 L14 58 L26 58 Z M66 56 L61 62 L71 62 Z" fill="#fff" />
+          <path d="M84 88 L84 82 M78 82 L84 66 L90 82Z" fill="#166534" stroke="#166534" strokeWidth="1.4" />
+          <path d="M80 76 L84 70 L88 76" stroke="#fff" strokeWidth="1.2" fill="none" />
+          {[[10, 12], [28, 24], [44, 8], [62, 18], [78, 10], [90, 30], [16, 38], [54, 34], [36, 44], [70, 40]].map(([cx, cy]) => (
+            <circle key={`${cx}${cy}`} cx={cx} cy={cy} r=".9" fill="#fff" />
+          ))}
+        </>
+      );
+      break;
+    case 'underwater':
+      defs = grad('#22d3ee', '#1e3a8a', 'v');
+      extra = (
+        <>
+          <path d="M0 0 L18 0 L34 70 Z M40 0 L54 0 L60 64 Z M70 0 L84 0 L76 60 Z" fill="#fff" opacity=".08" />
+          <path d="M12 90 Q8 78 13 70 Q18 62 12 54 M16 90 Q20 80 16 72" stroke="#22c55e" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+          <path d="M84 90 Q88 80 83 72 Q79 64 85 56" stroke="#16a34a" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+          <g>
+            <ellipse cx="78" cy="26" rx="5" ry="3" fill="#fb923c" />
+            <path d="M82.5 26 l4 -3 v6Z" fill="#fb923c" />
+            <circle cx="76" cy="25" r=".8" fill="#111827" />
+            <ellipse cx="22" cy="40" rx="3.6" ry="2.2" fill="#facc15" />
+            <path d="M18.6 40 l-3 -2.2 v4.4Z" fill="#facc15" />
+          </g>
+          {[[30, 20, 1.6], [34, 12, 1.1], [64, 44, 1.3], [66, 36, 0.9]].map(([cx, cy, r]) => (
+            <circle key={`${cx}${cy}`} cx={cx} cy={cy} r={r} fill="none" stroke="#fff" strokeOpacity=".7" strokeWidth=".6" />
+          ))}
+        </>
+      );
+      break;
+    case 'arcade':
+      defs = grad('#1e1b4b', '#0f0a1f', 'v');
+      extra = (
+        <>
+          {[8, 74].map((x, i) => (
+            <g key={x}>
+              <rect x={x} y="36" width="18" height="54" rx="1.5" fill={i ? '#7c3aed' : '#db2777'} />
+              <rect x={x + 3} y="42" width="12" height="12" fill="#0f172a" />
+              <rect x={x + 4.5} y="44" width="9" height="8" fill={i ? '#22d3ee' : '#a3e635'} opacity=".85" />
+              <rect x={x + 3} y="60" width="12" height="4" fill="#111827" />
+              <circle cx={x + 6} cy="62" r="1.2" fill="#ef4444" />
+              <circle cx={x + 11} cy="62" r="1" fill="#facc15" />
+              <rect x={x} y="32" width="18" height="5" rx="1" fill="#facc15" />
+            </g>
+          ))}
+          {[6, 12, 18].map((y, i) => (
+            <rect key={y} x="0" y={y} width="100" height=".8" fill={['#f0abfc', '#22d3ee', '#facc15'][i]} opacity=".5" />
+          ))}
+        </>
+      );
+      break;
+    case 'rooftop':
+      defs = grad('#f97316', '#7c3aed', 'v');
+      extra = (
+        <>
+          <circle cx="70" cy="44" r="14" fill="#fde68a" opacity=".9" />
+          <g fill="#3b0764" opacity=".85">
+            {[[0, 56, 12], [12, 46, 10], [22, 60, 12], [36, 52, 9], [58, 58, 10], [68, 48, 12], [82, 54, 18]].map(([bx, by, bw]) => (
+              <rect key={bx} x={bx} y={by} width={bw} height={100 - by} />
+            ))}
+          </g>
+          <g fill="#fde68a" opacity=".7">
+            {[[3, 60], [15, 52], [26, 66], [70, 54], [86, 60], [92, 66]].map(([wx, wy]) => (
+              <rect key={`${wx}${wy}`} x={wx} y={wy} width="2" height="2.6" />
+            ))}
+          </g>
+          <rect x="0" y="80" width="100" height="10" fill="#1e1b4b" />
+          {[4, 18, 32, 46, 60, 74, 88].map((x) => (
+            <rect key={x} x={x} y="80" width="1.6" height="10" fill="#4c1d95" />
+          ))}
+          <rect x="0" y="79" width="100" height="1.6" fill="#6d28d9" />
+        </>
+      );
+      break;
+    case 'moon':
+      defs = grad('#020617', '#1e1b4b', 'v');
+      extra = (
+        <>
+          <circle cx="78" cy="22" r="11" fill="#38bdf8" />
+          <path d="M71 18 q4 -3 8 0 q3 4 8 2 M70 26 q5 2 9 -1" stroke="#22c55e" strokeWidth="2.2" fill="none" />
+          {[[10, 10], [26, 22], [44, 8], [58, 30], [12, 46], [90, 50], [36, 40]].map(([cx, cy]) => (
+            <circle key={`${cx}${cy}`} cx={cx} cy={cy} r=".8" fill="#fff" />
+          ))}
+          <path d="M14 90 V70 M14 70 h10 v6 h-10" stroke="#e2e8f0" strokeWidth="1" fill="none" />
+          <rect x="15" y="70.5" width="9" height="5" fill="#ef4444" />
+          <rect x="15" y="70.5" width="4" height="2.5" fill="#1d4ed8" />
+        </>
+      );
+      break;
+    case 'castle':
+      defs = grad('#57534e', '#292524', 'v');
+      extra = (
+        <>
+          {[10, 50, 90].map((x) => (
+            <path key={x} d={`M${x - 9} 90 V34 Q${x} 20 ${x + 9} 34 V90Z`} fill="#1c1917" />
+          ))}
+          {[10, 90].map((x) => (
+            <g key={x}>
+              <rect x={x - 1} y="46" width="2" height="8" fill="#78350f" />
+              <path d={`M${x} 46 q-3 -4 0 -8 q3 4 0 8Z`} fill="#f97316" />
+              <path d={`M${x} 45 q-1.4 -2 0 -4 q1.4 2 0 4Z`} fill="#fde047" />
+            </g>
+          ))}
+          <rect x="34" y="14" width="32" height="5" fill="#b91c1c" />
+          <path d="M38 19 V50 L44 44 L50 50 L56 44 L62 50 V19Z" fill="#b91c1c" />
+          <path d="M50 26 l3 6 h-6Z" fill="#facc15" />
+          <rect x="30" y="80" width="40" height="10" fill="#991b1b" />
+          <rect x="30" y="80" width="40" height="1.4" fill="#facc15" />
+        </>
+      );
+      break;
+    case 'clouds':
+      defs = (
+        <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fde68a" />
+          <stop offset=".45" stopColor="#fbcfe8" />
+          <stop offset="1" stopColor="#c4b5fd" />
+        </linearGradient>
+      );
+      extra = (
+        <>
+          <circle cx="50" cy="40" r="26" fill="#fff" opacity=".22" />
+          {[0, 30, 60, 90, 120, 150].map((a) => (
+            <rect key={a} x="49" y="0" width="2" height="80" fill="#fff" opacity=".14" transform={`rotate(${a} 50 40)`} />
+          ))}
+          <g fill="#fff">
+            <path d="M70 34 h16 v-10 l-3 -4 h-10 l-3 4Z" opacity=".85" />
+            <rect x="72" y="14" width="3" height="10" />
+            <rect x="81" y="14" width="3" height="10" />
+            <path d="M72 14 l1.5 -3 l1.5 3Z M81 14 l1.5 -3 l1.5 3Z" fill="#facc15" />
+            <ellipse cx="78" cy="36" rx="14" ry="4" />
+            <ellipse cx="16" cy="24" rx="12" ry="4" opacity=".9" />
+            <ellipse cx="22" cy="21" rx="7" ry="4" opacity=".9" />
+            <ellipse cx="10" cy="62" rx="10" ry="3.4" opacity=".8" />
+            <ellipse cx="92" cy="66" rx="10" ry="3.4" opacity=".8" />
+          </g>
+          {[[34, 12], [62, 8], [8, 44], [90, 48]].map(([cx, cy]) => (
+            <path key={`${cx}${cy}`} d={star(cx, cy, 2.2, 0.6, 4)} fill="#fff" />
+          ))}
+        </>
+      );
+      break;
+    case 'crystal':
+      defs = (
+        <radialGradient id={g} cx=".5" cy=".45" r=".8">
+          <stop offset="0" stopColor="#4c1d95" />
+          <stop offset="1" stopColor="#0b0420" />
+        </radialGradient>
+      );
+      extra = (
+        <>
+          <path d="M0 0 H100 V10 L92 22 L84 12 L74 26 L64 10 L54 18 L44 8 L34 24 L24 10 L14 20 L6 8 L0 16Z" fill="#1e1b4b" />
+          {([[8, 90, 8, 30, '#22d3ee'], [20, 90, 6, 20, '#a78bfa'], [80, 90, 7, 34, '#f0abfc'], [92, 90, 6, 22, '#22d3ee'], [70, 90, 4, 14, '#a78bfa']] as const).map(([x, y, w, h, c]) => (
+            <g key={x}>
+              <path d={`M${x - w / 2} ${y} L${x - w / 2} ${y - h * 0.7} L${x} ${y - h} L${x + w / 2} ${y - h * 0.7} L${x + w / 2} ${y}Z`} fill={c} opacity=".85" />
+              <path d={`M${x} ${y} L${x} ${y - h}`} stroke="#fff" strokeOpacity=".5" strokeWidth=".7" />
+            </g>
+          ))}
+          {[[30, 40], [64, 34], [50, 18], [40, 60], [60, 62]].map(([cx, cy]) => (
+            <path key={`${cx}${cy}`} d={star(cx, cy, 1.8, 0.5, 4)} fill="#e9d5ff" />
+          ))}
+        </>
+      );
+      break;
     default:
       defs = grad(item.c1 ?? '#334155', item.c2 ?? '#0f172a');
       extra = <circle cx="50" cy="30" r="40" fill="#fff" opacity=".05" />;
@@ -343,6 +642,7 @@ export function Backdrop({ item, x }: { item: AvatarItem; x: Ctx }) {
       <defs>{defs}</defs>
       <rect width="100" height="100" fill={`url(#${g})`} />
       {extra}
+      {ground && <Ground spec={item.style in GROUND ? GROUND[item.style] : GROUND.gradient} />}
     </>
   );
 }
