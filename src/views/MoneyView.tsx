@@ -167,6 +167,7 @@ export function MoneyView() {
                 onAddMoney={(g) => setTransferOpen({ fromKind: 'spending', toId: g.accountId })}
                 onTakeOut={(g) => setTransferOpen({ fromId: g.accountId, toKind: 'spending' })}
               />
+              <MonthSummary onSetIncome={() => goTo('money-plan')} />
               <WealthPackCard />
               <TopTip onMore={() => setTab('learn')} />
               <button
@@ -303,7 +304,7 @@ function SetupCard() {
 /* ---------------- This month at a glance ---------------- */
 
 /** Income, what's gone out (spending + fixed costs) and what's left, for the current month. */
-function MonthSummary() {
+function MonthSummary({ onSetIncome }: { onSetIncome?: () => void } = {}) {
   const { money, fmt } = useMoney();
   const today = todayKey();
   const from = `${today.slice(0, 8)}01`;
@@ -330,6 +331,11 @@ function MonthSummary() {
           </div>
         ))}
       </div>
+      {!income && onSetIncome && (
+        <button onClick={onSetIncome} className="mt-2.5 text-xs font-semibold text-emerald-300 hover:text-emerald-200">
+          + Add your monthly income (salary or pocket money)
+        </button>
+      )}
     </section>
   );
 }

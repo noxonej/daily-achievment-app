@@ -1,8 +1,7 @@
-import { worldSpent } from '../world/catalog';
+import { coinBreakdown } from './coins';
 import type { AppState, DayLog, DerivedStats } from './types';
 import { addDaysToKey, daysBetween, todayKey } from './date';
 import { levelFromTotalXp } from './xp';
-import { findItem, paidFor } from '../data/avatar';
 
 /** Coins for one streak shield, and how many you can hold at once. */
 export const SHIELD_PRICE = 250;
@@ -96,10 +95,7 @@ export function computeDerivedStats(state: AppState): DerivedStats {
   const dow = (new Date().getDay() + 6) % 7;
   let activeThisWeek = 0;
   for (let i = 0; i <= dow; i++) if (dayCountsForStreak(state.dayLogs[addDaysToKey(today, -i)]) || shielded.has(addDaysToKey(today, -i))) activeThisWeek += 1;
-  // Items that no longer exist cost nothing, so coins spent on retired items are refunded automatically.
-  const shardsSpent = (state.unlockedCosmeticIds ?? []).reduce((sum, id) => sum + paidFor(findItem(id), state.purchases?.[id]), 0);
-  const rewardsSpent = (state.redemptions ?? []).reduce((n, r) => n + r.cost, 0);
-  const availableShards = Math.max(0, totalXp + (state.bonusShards ?? 0) - shardsSpent - rewardsSpent - worldSpent(state) - (state.shieldCoinsSpent ?? 0));
+  const availableShards = coinBreakdown(state, totalXp).balance;
   const perfectWeeks = weekLogsArr.filter((l) => l.perfectWeek && l.weeklyQuestCount > 0).length;
   const chestsEarned = totalPerfectDays + perfectWeeks + (level - 1) + (state.bonusChests ?? 0);
   const chestsAvailable = Math.max(0, chestsEarned - (state.chestsOpened ?? 0));

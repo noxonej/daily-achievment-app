@@ -27,12 +27,15 @@ export function WealthPackCard() {
           </p>
         </div>
       </div>
+      <p className="mt-2 text-[11px] text-slate-400">
+        {L('Real habits, game rewards: XP and coins are game points, separate from your real money above.', 'Tikri įpročiai, žaidimo prizai: XP ir monetos yra žaidimo taškai, atskirti nuo tavo tikrų pinigų.')}
+      </p>
       <ul className="mt-3 space-y-1.5">
         {pack.map((q) => (
           <li key={q.title} className="flex items-center gap-2 text-[13px] text-slate-200">
             <Icon name={have.has(q.title) ? '✅' : q.icon} size={15} className={have.has(q.title) ? 'text-emerald-300' : 'text-slate-400'} />
             <span className="flex-1 min-w-0 truncate">{q.title}</span>
-            <span className="text-[11px] font-bold text-emerald-300 tabular-nums">+{DIFFICULTY_XP[q.difficulty]}</span>
+            <span className="text-[11px] font-bold text-emerald-300 tabular-nums">+{DIFFICULTY_XP[q.difficulty]} XP</span>
           </li>
         ))}
       </ul>
