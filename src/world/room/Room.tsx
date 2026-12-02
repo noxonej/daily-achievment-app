@@ -20,6 +20,8 @@ import { ART, COLLECTIBLES, LAMPS, LIGHTS, PLANTS, POSTERS, RUGS, SHELVES, WINDO
 import { mix, shade, tint } from './paint';
 import { boxOf, isMovable, itemOf, layoutOf, onWall, placeTransform, rectOf } from './layout';
 import { fullPrefs, t } from '../../lib/prefs';
+import { BAND_BOTTOM, BAND_TOP, moveWithCollision, nearestFree, solidsOf, steer } from './collision';
+import { CHAIR_SEAT_BOX, hotspots, isLit, lightKeys, loadSwitches, saveSwitches, water, windowLine, type Hotspot } from './interact';
 import { useApp } from '../../store/AppContext';
 
 /**
@@ -124,31 +126,35 @@ export function RoomDefs() {
 }
 
 /** Which slots light the room at night, and where the light comes from. */
-function lightsFor(get: (s: DecorSlot) => DecorItem, win: Win, layout: PlacedDecor[]): Array<{ x: number; y: number; r: number; color: string; o: number }> {
+function lightsFor(get: (s: DecorSlot) => DecorItem, win: Win, layout: PlacedDecor[], lit: Set<string>, dark: boolean): Array<{ x: number; y: number; r: number; color: string; o: number }> {
   const out: Array<{ x: number; y: number; r: number; color: string; o: number }> = [];
+  // Lamps and the ceiling light shine when they are switched on (2026-12-01); everything else
+  // that glows (screens, neon, the aquarium, moonlight) only shows in the evening and at night.
   // Decorations that glow light up wherever you put them (offset from their old spot).
   for (const p of layout) {
     const item = itemOf(p);
     if (!item) continue;
     const [rx, ry] = rectOf(item.slot);
     const at = (x: number, y: number, r: number, color: string, o: number) => out.push({ x: x - rx + p.x, y: y - ry + p.y, r, color, o });
-    if (item.slot === 'lamp') {
+    if (item.slot === 'lamp' && lit.has(p.uid)) {
       if (item.model === 'arc') at(490, 240, 210, '#ffcf8a', 0.75);
       else if (item.model === 'tube') at(376, 340, 170, item.color ?? '#7cc7ff', 0.6);
       else if (item.model !== 'none') at(376, 300, 190, '#ffcf8a', 0.75);
     }
+    if (!dark) continue;
     if (item.slot === 'art' && item.model === 'neon') at(790, 168, 120, item.color ?? '#7cc7ff', 0.6);
     if (item.slot === 'collectible' && item.model === 'aquarium') at(1154, 356, 120, '#67e8f9', 0.5);
     if (item.slot === 'collectible' && item.model === 'arcade') at(1152, 330, 120, '#93c5fd', 0.5);
     if (item.slot === 'shelf' && item.model === 'glass') at(990, 150, 130, '#fff1cf', 0.45);
   }
-  const light = get('light');
+  const light = lit.has('light') ? get('light') : { model: 'none', color: undefined };
   if (light.model === 'bulb') out.push({ x: 600, y: 110, r: 300, color: '#ffe2a8', o: 0.45 });
   if (light.model === 'pendant') out.push({ x: 600, y: 160, r: 320, color: '#ffe2a8', o: 0.55 });
   if (light.model === 'chandelier') out.push({ x: 600, y: 140, r: 420, color: '#fff1cf', o: 0.7 });
   if (light.model === 'track') [360, 520, 680, 840].forEach((x) => out.push({ x, y: 160, r: 150, color: '#fff1cf', o: 0.45 }));
   if (light.model === 'fairy') [150, 330, 510, 690].forEach((x) => out.push({ x, y: 70, r: 140, color: '#ffd27a', o: 0.4 }));
   if (light.model === 'led') out.push({ x: 600, y: 30, r: 520, color: light.color ?? '#ffb36b', o: 0.35 });
+  if (!dark) return out.sort((a, b) => b.o - a.o).slice(0, 14);
   const tech = get('tech');
   if (tech.model !== 'none' && tech.model !== 'laptop') out.push({ x: 990, y: 295, r: 170, color: '#8fb8ff', o: 0.55 });
   if (tech.model === 'laptop') out.push({ x: 990, y: 315, r: 110, color: '#8fb8ff', o: 0.45 });
@@ -451,6 +457,13 @@ export interface RoomProps {
   onTapPet?: (id: string) => void;
   /** Quests finished today: the character cheers once when this went up since your last visit. */
   cheer?: number;
+  /**
+   * Living in your home (2026-12-01): taps do everyday things (sleep, sit, switch lamps, water plants,
+   * use the desk, look outside) and never change or buy anything. Changing things is Edit home mode.
+   */
+  live?: boolean;
+  /** The desk was used: show today's discovery. */
+  onUseDesk?: () => void;
   /** The animated character (2026-11-27). Without it, `children` is shown as a still picture. */
   character?: { look: Partial<Character>; mood?: number };
 }
@@ -539,7 +552,7 @@ export function HomeThumb({ id, className = '' }: { id: string; className?: stri
   );
 }
 
-export function Room({ walkable = false, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character }: RoomProps) {
+export function Room({ walkable = false, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk }: RoomProps) {
   const placing = decorating;
   // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
   const light = useDaylight(forced);
@@ -558,7 +571,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const [running, setRunning] = useState(false);
   const runRef = useRef(false);
   const [jump, setJump] = useState<{ name: ClipName; key: number } | null>(null);
-  const held = useRef<{ dx: number; dy: number; run?: boolean; to?: number; arrive?: () => void; stuck?: number } | null>(null);
+  const held = useRef<{ dx: number; dy: number; run?: boolean; to?: number; toY?: number; arrive?: () => void; stuck?: number } | null>(null);
   const walkRaf = useRef(0);
   /* daily life (2026-11-24): sit, sleep, small idle moments and reactions (see life.ts) */
   const spots = useMemo(() => restSpots((sl) => decorFor(world, sl)), [world]);
@@ -570,6 +583,14 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   restRef.current = rest;
   const spotsRef = useRef(spots);
   spotsRef.current = spots;
+  // Solid furniture on the floor strip; recomputed whenever the room (or its layout) changes.
+  const solids = useMemo(() => solidsOf(world), [world]);
+  const solidsRef = useRef(solids);
+  solidsRef.current = solids;
+  // Lamps you switch (on or off) stay that way for the rest of the day; otherwise they come on at dusk.
+  const [switches, setSwitches] = useState(() => loadSwitches(todayKey()));
+  const litKeys = useMemo(() => lightKeys(world).filter((k) => isLit(k, switches, time !== 'day')).join(','), [world, switches, time]);
+  const hots = useMemo(() => (live ? hotspots(world, windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)) : []), [live, world]);
   const lifeState = rest ? (rest.kind === 'bed' ? 'sleep' : 'sit') : 'stand';
   const { moment, play, poke, tap, clear } = useLife(lifeState, walkable && !focus && !moving, time !== 'day');
   const pose = useMemo<Pose>(() => ({ pose: lifeState, face: moment?.face, blanket: rest?.blanket }), [lifeState, moment?.face, rest?.blanket]);
@@ -636,7 +657,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     if (!r) return;
     if (r.kind === 'bed') remember('session', 'squzo-room-awake', '1');
     restRef.current = null;
-    posRef.current = { x: r.kind === 'bed' ? r.x + 60 : r.x, y: 522 };
+    posRef.current = nearestFree({ x: r.kind === 'bed' ? r.x + 60 : r.x, y: r.kind === 'chair' ? 530 : 514 }, solidsRef.current, { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM });
     setPos(posRef.current);
     setRest(null);
     clear();
@@ -656,13 +677,62 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       if (same) return;
     }
     const target = sp.kind === 'bed' ? sp.x + 60 : sp.x;
-    const x = posRef.current.x;
-    if (Math.abs(target - x) < 4) {
-      sitDown(sp);
+    goTo(target, sp.kind === 'chair' ? 530 : 512, () => sitDown(sp));
+  }
+  /** Walk by yourself to a spot on the floor (round any furniture), then do something there. */
+  function goTo(x: number, y: number, arrive: () => void) {
+    const p = posRef.current;
+    if (Math.abs(x - p.x) < 4 && Math.abs(y - p.y) < 4) {
+      arrive();
       return;
     }
-    walk(Math.sign(target - x) * 0.8, 0);
-    if (held.current) Object.assign(held.current, { to: target, arrive: () => sitDown(sp) });
+    walk(Math.sign(x - p.x) * 0.8 || 0.01, 0);
+    if (held.current) Object.assign(held.current, { to: x, toY: y, arrive });
+  }
+  /** Everyday things in your home (live mode): walk over if needed, then do it. */
+  function doThing(h: Hotspot) {
+    const day = todayKey();
+    const dark = time !== 'day';
+    const act = () => {
+      if (h.kind === 'lamp' || h.kind === 'light') {
+        const on = !isLit(h.key, switches, dark);
+        const next = { ...switches, [h.key]: on };
+        setSwitches(next);
+        saveSwitches(day, next);
+        setJump({ name: 'reach', key: Date.now() });
+        play({ kind: 'nod', face: on ? 'grin' : 'calm', say: on ? 'Light on' : 'Light off', ms: 1300 });
+      } else if (h.kind === 'plant') {
+        setJump({ name: 'reach', key: Date.now() });
+        const first = water(day, h.key);
+        play(first ? { kind: 'nod', face: 'grin', say: '💧 Watered!', ms: 1600 } : { kind: 'look', face: 'calm', say: 'Watered today already', ms: 1600 });
+      } else if (h.kind === 'window') {
+        setFacing(1);
+        play({ kind: 'look', face: 'calm', say: windowLine((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).view, dark), ms: 2200 });
+      }
+      poke();
+    };
+    if (h.kind === 'desk') {
+      // Sit at the desk (on its chair), then open today's discovery.
+      const chair = spotsRef.current.find((sp) => sp.kind === 'chair');
+      const open = () => setTimeout(() => onUseDesk?.(), 450);
+      if (!chair) {
+        goTo(1000, 530, open);
+        return;
+      }
+      if (restRef.current?.kind === 'chair') {
+        open();
+        return;
+      }
+      if (restRef.current) standUp();
+      goTo(chair.x, 530, () => {
+        sitDown(chair);
+        open();
+      });
+      return;
+    }
+    if (restRef.current) standUp();
+    if (h.walkTo) goTo(h.walkTo.x, h.walkTo.y, act);
+    else act();
   }
   const pressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressed = useRef(false);
@@ -736,17 +806,19 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
       const p = posRef.current;
-      // Walking by itself to a couch or bed you tapped (2026-11-29).
+      // Walking by itself to something you tapped (2026-11-29; round furniture since 2026-12-01).
       if (h.to != null) {
-        const gap = h.to - p.x;
-        if (Math.abs(gap) < 4 || (h.stuck ?? 0) > 6) {
+        const ty = h.toY ?? 522;
+        if ((Math.abs(h.to - p.x) < 4 && Math.abs(ty - p.y) < 4) || (h.stuck ?? 0) > 8) {
           const arrive = h.arrive;
           stopWalk();
           arrive?.();
           return;
         }
-        h.dx = Math.sign(gap) * 0.8;
-        h.dy = Math.sign(522 - p.y) * (Math.abs(522 - p.y) > 3 ? 0.8 : 0);
+        const s = steer(p, { x: h.to, y: ty }, solidsRef.current);
+        h.dx = s.dx;
+        h.dy = s.dy;
+        if (s.dx) setFacing(s.dx > 0 ? 1 : -1);
       }
       // Push the stick all the way (or hold Shift) to run.
       const run = !!h.run || Math.hypot(h.dx, h.dy) > 0.86;
@@ -759,9 +831,10 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       const padEdge = 118;
       const hiX = padSide === 'right' ? Math.min(1110, (size.w - padEdge - minX) / k) : 1110;
       const loX = padSide === 'left' ? Math.max(90, padEdge / k) : 90;
-      const x = Math.min(hiX, Math.max(loX, p.x + h.dx * v * dt));
-      const y = Math.min(552, Math.max(500, p.y + h.dy * v * 0.32 * dt));
-      if (h.to != null) h.stuck = Math.abs(x - p.x) < 0.01 ? (h.stuck ?? 0) + 1 : 0;
+      // Furniture is solid (collision.ts): slide along it, slip round corners, never through it.
+      const m = moveWithCollision(p, h.dx * v * dt, h.dy * v * 0.32 * dt, solidsRef.current, { loX, hiX, loY: BAND_TOP, hiY: BAND_BOTTOM });
+      const { x, y } = m;
+      if (h.to != null) h.stuck = Math.abs(x - p.x) < 0.01 && Math.abs(y - p.y) < 0.01 ? (h.stuck ?? 0) + 1 : 0;
       posRef.current = { x, y };
       placeChar();
       const target = clampX(size.w * frameAt - x * k);
@@ -930,7 +1003,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           transition: moving || drag.current?.moved || inertia.current ? 'none' : CAMERA_EASE,
         }}
       >
-        <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} />
+        <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} />
         {/* Seasonal ambience (Christmas snow and lights), drawn over the room, never saved into it. */}
         {season && <EventLayer ev={season} win={windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)} dark={light.dark} />}
         {/* Daylight layer over the room and the character, so both share the same light. It glides
@@ -948,7 +1021,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         {(character || children) && (
           <div
             ref={charRef}
-            className={`absolute pointer-events-none ${rest ? 'room-rest' : ''} ${decorating ? 'opacity-40' : ''}`}
+            className={`absolute pointer-events-none ${rest ? 'room-rest' : ''} ${decorating || editing ? 'opacity-40' : ''}`}
             style={rest ? restStyle(rest, !!character) : charStyle(posRef.current, !!character)}
           >
             {moment?.say && !moving && (
@@ -996,7 +1069,8 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           !focus &&
           !placing &&
           spots.map((sp) => {
-            const [x, y, w, h] = rectOf(sp.kind);
+            // In live mode the desk above the chair is a tap of its own, so the chair is just its seat.
+            const [x, y, w, h] = live && sp.kind === 'chair' && hots.some((hh) => hh.kind === 'desk') ? CHAIR_SEAT_BOX : rectOf(sp.kind);
             const label = rest?.kind === sp.kind ? (sp.kind === 'bed' ? L('Wake up', 'Keltis') : L('Get up', 'Atsistoti')) : sp.kind === 'bed' ? L('Sleep', 'Miegoti') : L('Sit', 'Sėstis');
             return (
               <button
@@ -1022,6 +1096,25 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
                   if (longPressed.current) return;
                   goRest(sp);
                 }}
+              />
+            );
+          })}
+
+        {/* everyday things (live mode): lamps, plants, the desk and the window */}
+        {live &&
+          walkable &&
+          !focus &&
+          !placing &&
+          hots.map((h) => {
+            const [x, y, w, hh] = h.box;
+            return (
+              <button
+                key={`hot-${h.key}`}
+                type="button"
+                aria-label={h.label}
+                className={`room-hot room-hot-${h.kind} absolute`}
+                style={{ left: `${(x / ROOM_W) * 100}%`, top: `${(y / ROOM_H) * 100}%`, width: `${(w / ROOM_W) * 100}%`, height: `${(hh / ROOM_H) * 100}%`, zIndex: h.kind === 'window' ? 2 : 3 }}
+                onClick={() => doThing(h)}
               />
             );
           })}
@@ -1135,16 +1228,17 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
  * memoised component (2026-11-27) so walking, the walk pad, looking around and the character's
  * animations never re-render the thousands of shapes in it: it only redraws when the room changes.
  */
-const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books, dropped, hide }: { world: WorldState; time: TimeOfDay; focus: DecorSlot | null; trophies: number; books: number; dropped: Dropped | null; hide?: string }) {
+const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books, dropped, hide, lit: litKeys }: { world: WorldState; time: TimeOfDay; focus: DecorSlot | null; trophies: number; books: number; dropped: Dropped | null; hide?: string; lit: string }) {
   const property = PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0];
   const night = time === 'night';
   const win = windowRect(property.tier);
   const get = (s: DecorSlot) => decorFor(world, s);
   // Free decorating: decorations come from the layout, not from their old fixed spots.
   const layout = layoutOf(world);
-  const lights = night || time === 'dusk' ? lightsFor(get, win, layout) : [];
+  const lit = new Set(litKeys ? litKeys.split(',') : []);
+  const lights = lightsFor(get, win, layout, lit, night || time === 'dusk');
   const svgRef = useRef<SVGSVGElement>(null);
-  const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', world.decor, world.tints, layout, time, focus, trophies, books, hide]), PX_W, PX_H);
+  const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', world.decor, world.tints, layout, time, focus, trophies, books, hide, litKeys]), PX_W, PX_H);
   // Cross-fade when only the time of day changed (overhaul stage 3).
   const [fadeFrom, setFadeFrom] = useState<string | null>(null);
   const lastArt = useRef<{ time: TimeOfDay; pixels: string | null }>({ time, pixels: null });
@@ -1167,7 +1261,7 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
     <g key={p.uid} opacity={focus && focus !== item.slot ? 0.35 : 1}>
       <g key={fresh(p.uid) ? `${p.uid}-${dropped!.key}` : p.uid} className={fresh(p.uid) ? 'room-drop' : ''} style={{ transformOrigin: `${boxOf(p)[0] + boxOf(p)[2] / 2}px ${boxOf(p)[1] + boxOf(p)[3]}px` }}>
         <g transform={placeTransform(p)}>
-          <SlotArt item={item} night={night} trophies={trophies} books={books} win={win} />
+          <SlotArt item={item} night={item.slot === 'lamp' ? lit.has(p.uid) : night} trophies={trophies} books={books} win={win} />
         </g>
       </g>
     </g>
@@ -1206,7 +1300,7 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
             <g key={s} opacity={dimmed(s) ? 0.35 : 1}>
               {hide !== `slot:${s}` && (
                 <Placed slot={s} item={get(s)} dropped={dropped}>
-                  <SlotArt item={get(s)} night={night} trophies={trophies} books={books} win={win} />
+                  <SlotArt item={get(s)} night={s === 'light' ? lit.has('light') : night} trophies={trophies} books={books} win={win} />
                 </Placed>
               )}
             </g>

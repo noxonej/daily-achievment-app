@@ -67,3 +67,8 @@
 @keyframes mat-room { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 .mat-room-wrap.is-settle { opacity: 0; transition: opacity 0.3s; }
 :root[data-motion='reduce'] :is(.mat-wrap, .mat-room-wrap) { display: none; }
+
+/* Everyday things in live mode (2026-12-01): lamps, plants, desk, window. Invisible until pressed. */
+.room-hot { background: transparent; border-radius: 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; }
+.room-hot:active, .room-rest-spot:active { background: rgba(255, 255, 255, .08); }
+.room-hot:focus-visible, .room-rest-spot:focus-visible { outline: 2px solid rgba(255, 255, 255, .7); outline-offset: 2px; }
