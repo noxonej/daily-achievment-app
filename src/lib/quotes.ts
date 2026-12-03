@@ -61,3 +61,42 @@ export function randomQuote(pool: Quote[], not?: Quote | null): Quote | null {
   }
   return pool[0];
 }
+
+/**
+ * Today's quote after `skips` taps on Skip (2026-12-03). Skip 0 is quoteOfDay; each skip gives the
+ * next line, picked the same way, so a restart shows the same quote you skipped to.
+ */
+export function quoteAfterSkips(pool: Quote[], date: string, skips: number): Quote | null {
+  if (!pool.length) return null;
+  if (skips <= 0) return quoteOfDay(pool, date);
+  const first = hashString(`quote|${date}`) % pool.length;
+  const step = (hashString(`skip|${date}|${skips}`) % Math.max(1, pool.length - 1)) + 1;
+  return pool[(first + step) % pool.length];
+}
+
+/** What you did with today's quote on this phone: how often you skipped, and whether you hid it. */
+export interface QuoteDay {
+  day: string;
+  skips: number;
+  hidden?: boolean;
+}
+
+const QUOTE_DAY_KEY = 'squzo-quote-day';
+
+export function readQuoteDay(day: string = todayKey()): QuoteDay {
+  try {
+    const v = JSON.parse(localStorage.getItem(QUOTE_DAY_KEY) ?? 'null') as QuoteDay | null;
+    if (v && v.day === day && Number.isInteger(v.skips) && v.skips >= 0) return { day, skips: Math.min(v.skips, 999), hidden: v.hidden === true };
+  } catch {
+    // private mode or broken value: start fresh
+  }
+  return { day, skips: 0 };
+}
+
+export function writeQuoteDay(v: QuoteDay) {
+  try {
+    localStorage.setItem(QUOTE_DAY_KEY, JSON.stringify(v));
+  } catch {
+    // storage blocked: works for this session only
+  }
+}
