@@ -1234,6 +1234,22 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 .tryon-chip { animation: pop-in 0.22s var(--ease-out) both; }
 :root[data-motion='reduce'] :is(.tryon-tag, .wardrobe-tile.is-trying .style-plinth, .tryon-chip) { animation: none; }
 
+/* Saved outfits (task 8): two pills under the character, a gallery of cards with a small menu. */
+.outfit-row { transition: opacity 0.2s ease, height 0.3s var(--ease-out), margin 0.3s var(--ease-out); height: 32px; position: relative; z-index: 1; }
+.outfit-row.is-hidden { opacity: 0; height: 0; margin: 0; overflow: hidden; pointer-events: none; }
+.outfit-pill { background: rgba(255, 255, 255, 0.07); color: var(--color-slate-200); border: 1px solid rgba(255, 255, 255, 0.08); transition: transform 0.15s var(--ease-out); }
+.outfit-pill:not(:disabled):active { transform: scale(0.95); }
+.outfit-pill.is-main { background: color-mix(in oklab, var(--color-amber-500) 18%, transparent); color: var(--color-amber-300); border-color: color-mix(in oklab, var(--color-amber-500) 40%, transparent); }
+.outfit-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); transition: border-color 0.2s ease, background-color 0.2s ease; animation: pop-in 0.22s var(--ease-out) both; }
+.outfit-card.is-on { border-color: var(--color-emerald-500); background: color-mix(in oklab, var(--color-emerald-500) 10%, transparent); }
+.outfit-menu { background: var(--surface, #111827); border: 1px solid rgba(255, 255, 255, 0.12); animation: pop-in 0.16s var(--ease-out) both; }
+:root[data-theme='light'] .outfit-pill { background: #ffffff; color: #334155; border-color: var(--line-strong, #e2e8f0); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06); }
+:root[data-theme='light'] .outfit-pill.is-main { background: #fff7ed; color: #b45309; border-color: #fcd34d; }
+:root[data-theme='light'] .outfit-card { background: #ffffff; border-color: var(--line-strong, #e2e8f0); }
+:root[data-theme='light'] .outfit-card.is-on { border-color: #10b981; background: #ecfdf5; }
+:root[data-theme='light'] .outfit-menu { background: #ffffff; border-color: var(--line-strong, #e2e8f0); }
+:root[data-motion='reduce'] :is(.outfit-card, .outfit-menu) { animation: none; }
+
 /* Toasts leave the way they came: the top one lifts and shrinks back toward the header (next to the
    streak), the bottom one sinks. Ease-in on the way out, so it speeds up as it goes (feels natural). */
 @keyframes toast-out { to { opacity: 0; transform: translateY(-14px) scale(0.9); filter: blur(2px); } }

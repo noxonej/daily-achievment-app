@@ -24,6 +24,7 @@ import {
 } from '../data/avatar';
 import { useWardrobeOpen, wardrobe } from '../lib/wardrobe';
 import { Avatar } from './Avatar';
+import { OutfitsBar } from './Outfits';
 import { ChestArt } from './Chest';
 import { ChestReel, type ReelPrize } from './ChestReel';
 import { OpenBurst, PrizeHalo, StageLight } from './fx/RewardFx';
@@ -209,9 +210,11 @@ export function Wardrobe() {
               </span>
             )}
           </button>
-          <p className="mt-3 text-[11px] text-slate-400 h-4">
-            {trying.length ? 'Hold your character to compare' : 'Tap any item to try it on, even before you buy it'}
-          </p>
+          {trying.length ? (
+            <p className="mt-3 text-[11px] text-slate-400 h-4">{L('Hold your character to compare. Outfits save what you own and wear.', 'Laikyk veikėją, kad palygintum. Aprangose saugoma tai, ką turi ir dėvi.')}</p>
+          ) : (
+            <OutfitsBar hidden={compact} />
+          )}
         </div>
 
         {/* categories, each with its own collected count */}

@@ -36,6 +36,13 @@ export type Action =
   | { type: 'SET_WILDCARD_ENABLED'; enabled: boolean }
   | { type: 'UNLOCK_COSMETIC'; itemId: string }
   | { type: 'EQUIP_COSMETIC'; slot: CosmeticSlot; itemId: string }
+  /** Saved outfits (master plan task 8). `id` comes from the screen, so a double tap saves once. */
+  | { type: 'OUTFIT_SAVE'; id: string; name: string }
+  | { type: 'OUTFIT_RENAME'; id: string; name: string }
+  | { type: 'OUTFIT_UPDATE'; id: string }
+  | { type: 'OUTFIT_DUPLICATE'; id: string; newId: string; name: string }
+  | { type: 'OUTFIT_DELETE'; id: string }
+  | { type: 'OUTFIT_WEAR'; id: string }
   /** World: buy a home, decor, vehicle, paint or garage spot (applies it right away; paint goes on vehicleId). */
   | { type: 'WORLD_BUY'; id: string; vehicleId?: string; at?: { x: number; y: number }; uid?: string }
   | { type: 'WORLD_MOVE'; property: string }
