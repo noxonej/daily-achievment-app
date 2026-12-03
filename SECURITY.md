@@ -106,7 +106,7 @@ console (steps further down). **Not checked** = can't be seen from the code.
 | ❌ | App Check **enforced** for Firestore | Only after the Shortcut question below |
 | ❓ | API key restricted to your website | Others can't use your key from their sites |
 | ❌ | Private vulnerability reporting turned on in GitHub (below) | So the "Report a problem" link works |
-| ❓ | Firestore backups (optional): Firebase → Firestore → Disaster recovery → enable daily backups, keep 7 days | Get data back after a bad deploy |
+| ❌ | Weekly Firestore backups, kept 8 weeks: one command in [docs/BACKUPS.md](docs/BACKUPS.md) | Get data back after a bad deploy |
 
 ### Not checked
 
@@ -146,25 +146,33 @@ needs two things: read/write Firestore and publish rules.
 
 ### App Check (A2)
 
-The code is ready (`src/lib/appCheck.ts`) and does nothing until it has two public values.
+The code is ready (`src/lib/appCheck.ts`) and does nothing until it has two public values. It runs in
+**monitor mode**: Firebase only counts which requests carry a token, it blocks nobody.
 
 1. https://console.cloud.google.com/security/recaptcha?project=squzo-861ad → enable the API if asked →
-   **Create key**. Name `Squzo web`, platform **Website**, domains `noxonej.github.io` (and later your own
-   domain). Under extra settings, leave the checkbox challenge **off**. **Create**. Copy the **key ID**.
+   **Create key**. Name `Squzo web`, platform **Website** (Web), domain `noxonej.github.io` (add your own
+   domain later). Leave the checkbox challenge **off**. **Create**. Copy the **key ID** (about 40
+   letters and numbers).
 2. https://console.firebase.google.com/project/squzo-861ad/settings/general → **Your apps**. If there is no
    web app (`</>`), click **Add app → Web**, name it `Squzo web`, don't tick Hosting, **Register app**.
    Copy the **App ID** (looks like `1:505583941780:web:abc123…`).
-3. Firebase → **Build → App Check → Apps** → your web app → **reCAPTCHA Enterprise** → paste the key ID →
-   **Save**.
-4. Send Claude both values (they're public). Claude puts them in `src/lib/appCheck.ts`.
-5. Leave **App Check → APIs → Cloud Firestore** on **Unenforced** (= monitor mode) and watch the chart for
-   a few days. "Verified requests" should become nearly all requests.
+3. https://console.firebase.google.com/project/squzo-861ad/appcheck → **Apps** → your web app →
+   **reCAPTCHA Enterprise** → paste the key ID. Set **Token time to live** to **1 day** (fewer reCAPTCHA
+   checks, see cost below) → **Save**.
+4. Send Claude both values (they're public). Claude puts them in `src/lib/appCheck.ts`
+   (`APPCHECK_SITE_KEY_DEFAULT`, `FIREBASE_APP_ID_DEFAULT`) and the next deploy turns App Check on.
+5. Leave **App Check → APIs → Cloud Firestore** on **Unenforced** (= monitor mode). After a week,
+   open that page: "Verified requests" should be nearly all requests. For the quest reward function,
+   Logs Explorer → `jsonPayload.message="claimQuest appcheck"` shows `verified: true/false` per call.
 6. **Before enforcing, read this:** enforcement is for the whole of Firestore. The iPhone steps Shortcut
    can't get an App Check token, so enforcing would stop step sync, and so would anyone on an old
-   cached version of the app. Squzo is on the **Blaze** plan now (2026-11-30), so a bot spamming the
-   anonymous collections would cost a little money (the €1 budget alert emails you first). So: keep
-   monitor mode for now, check the App Check chart weekly, and enforce if you see abuse or once step
-   sync moves somewhere else.
+   cached version of the app. So: keep monitor mode, check the chart weekly, and enforce if you see
+   abuse or once step sync moves somewhere else. Ask Claude first.
+
+**Cost:** reCAPTCHA gives 10,000 free checks a month (per Google organization). One check = one new
+token. The app keeps its token on the phone until it expires, so with a 1-day token time to live each
+player uses about 30 checks a month: the free allowance covers about 300 daily players. Beyond that,
+Google charges a flat $8 for up to 100,000 checks, so watch the reCAPTCHA page once you grow.
 
 ### API key restriction
 

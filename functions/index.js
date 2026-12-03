@@ -28,6 +28,9 @@ const { validateClaim, applyClaim } = require('./claims');
 exports.claimQuest = onCall({ memory: '256MiB', maxInstances: 10, timeoutSeconds: 20 }, async (req) => {
   const uid = req.auth && req.auth.uid;
   if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
+  // App Check monitor mode: count calls with and without a valid token in the logs
+  // (Logs Explorer: jsonPayload.message="claimQuest appcheck"). Enforce only once nearly all have one.
+  require('firebase-functions/logger').info('claimQuest appcheck', { verified: !!req.app });
   const v = validateClaim(req.data, Date.now());
   if (!v.ok) return { ok: false, reason: v.reason };
   return applyClaim(getFirestore(), uid, v.claim, FieldValue.serverTimestamp(), Date.now());
