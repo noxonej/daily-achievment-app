@@ -28,9 +28,7 @@ import { NowNextCard } from '../components/NowNextCard';
 import { MoodCheckIn } from '../components/MoodCheckIn';
 import { InstallCard } from '../components/InstallCard';
 import { WeekRecap } from '../components/WeekRecap';
-import { DailyBoxCard } from '../components/DailyBox';
 import { YourWorldCard } from '../world/WorldCard';
-import { CheckInCard } from '../components/today/CheckInCard';
 import { sleepTool } from '../components/SleepTool';
 import { QuestSwapModal } from '../components/QuestSwapModal';
 import { DailyQuote } from '../components/today/DailyQuote';
@@ -42,7 +40,6 @@ import { ScrollLockCard } from '../components/today/ScrollLockCard';
 const RECAP_KEY = 'dayforge-recap-dismissed';
 import { setIntent } from '../lib/intents';
 import { YearGoalCard } from '../components/today/YearGoalCard';
-import { WeeklyStrip } from '../components/today/WeeklyStrip';
 import { SeasonCard } from '../components/today/SeasonCard';
 import { ReminderPrompt } from '../components/today/ReminderPrompt';
 import { BackupNudge } from '../components/today/BackupNudge';
@@ -50,7 +47,7 @@ import { ProofSheet } from '../components/ProofSheet';
 import { WellnessRow } from '../components/today/WellnessRow';
 import { proofFor } from '../lib/proof';
 import { verifyUi } from '../lib/verifyUi';
-import { EventCard } from '../components/event/EventCard';
+import { RewardTiles } from '../components/today/RewardTiles';
 import { opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
 
@@ -99,8 +96,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
     }
   });
   const key = todayKey();
-  // Where the daily rewards card sits is decided when Today opens, so it doesn't jump away as you claim.
-  const [rewardsOnTop] = useState(() => state.checkIn?.last !== key);
   const log = state.dayLogs[key];
   const completed = log?.completedQuestIds ?? [];
   const notes = log?.notes ?? {};
@@ -212,7 +207,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         }
       />
 
-      <StatRow onOpen={() => onNavigate('you')} />
       {(state.dayLogs[todayKey()]?.xpCapped ?? 0) > 0 && (
         <p className="-mt-2 px-1 text-[11px] text-slate-400">
           {L(
@@ -221,42 +215,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           )}
         </p>
       )}
-
-      <ChallengeToday
-        onOpen={() => {
-          setIntent('you-squads');
-          onNavigate('you');
-        }}
-      />
-
-      {(state.prefs?.scrollLock ?? 0) > 0 && (
-        <ScrollLockCard done={doneCount + (wildcard && completed.includes(wildcard.id) ? 1 : 0)} need={state.prefs!.scrollLock!} />
-      )}
-
-      {/* Daily rewards: up top until today's is claimed, then it moves down next to the box. */}
-      {rewardsOnTop && <CheckInCard />}
-
-      <GettingStarted onNavigate={onNavigate} />
-
-      <ReminderPrompt />
-
-      <BackupNudge />
-
-      {showRecap && (
-        <WeekRecap
-          offset={-1}
-          dismissible
-          onDismiss={() => {
-            try {
-              localStorage.setItem(RECAP_KEY, key);
-            } catch {
-              // ignore
-            }
-            setShowRecap(false);
-          }}
-        />
-      )}
-
 
       <ProofSheet
         quest={proof?.quest ?? null}
@@ -283,16 +241,8 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {!simple && <DailyInsight activeDailyCount={activeDaily.length} doneCount={doneCount} />}
 
-      {wildcard && (
-        <WildcardQuestCard
-          quest={wildcard}
-          completed={completed.includes(wildcard.id)}
-          onToggle={() => tick(wildcard, completed.includes(wildcard.id))}
-          periodKey={key}
-        />
-      )}
-
       {activeDaily.length > 0 && <EditQuestsRow label={t('quests.daily')} />}
+
 
       {activeDaily.length === 0 ? (
         <EmptyState />
@@ -350,33 +300,59 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         </div>
       )}
 
+      {/* Today's bonus quest (Discover / wild card) comes after your own daily quests. */}
+      {wildcard && (
+        <WildcardQuestCard
+          quest={wildcard}
+          completed={completed.includes(wildcard.id)}
+          onToggle={() => tick(wildcard, completed.includes(wildcard.id))}
+          periodKey={key}
+        />
+      )}
+
+      {/* One nudge at a time (master plan task 3): the first that has something to say wins, in this order. */}
+      <div className="nudge-slot">
+        {(state.prefs?.scrollLock ?? 0) > 0 && (
+          <ScrollLockCard done={doneCount + (wildcard && completed.includes(wildcard.id) ? 1 : 0)} need={state.prefs!.scrollLock!} />
+        )}
+        {showRecap && (
+          <WeekRecap
+            offset={-1}
+            dismissible
+            onDismiss={() => {
+              try {
+                localStorage.setItem(RECAP_KEY, key);
+              } catch {
+                // ignore
+              }
+              setShowRecap(false);
+            }}
+          />
+        )}
+        <ReminderPrompt />
+        <GettingStarted onNavigate={onNavigate} />
+        <BackupNudge />
+        <InstallCard />
+      </div>
+
+      <ChallengeToday
+        onOpen={() => {
+          setIntent('you-squads');
+          onNavigate('you');
+        }}
+      />
+
       {/* Below the quests the screen comes in two labelled parts, so it reads like a list, not a wall (2026-12-02). */}
       <SectionLabel>{t('today.rewards')}</SectionLabel>
 
-      {/* Seasonal event (Christmas calendar), only while one runs (overhaul stage 4). */}
-      <EventCard onNavigate={onNavigate} />
-
-      {/* Weekly quests sit right under the daily ones so they're never forgotten (2026-11-24). */}
-      <WeeklyStrip onNavigate={onNavigate} />
-
-      {!rewardsOnTop && <CheckInCard />}
-
-      <DailyBoxCard />
+      {/* Calendar, weekly quests, daily reward and daily box as one compact grid (master plan task 3). */}
+      <RewardTiles onNavigate={onNavigate} />
 
       <SectionLabel>{t('today.forYou')}</SectionLabel>
 
-      {/* One short, true thing a day (2026-12-01). */}
-      <KnowledgeTodayCard />
-
-      {/* How you feel and the wellness tools come first: they set up the rest of the day. */}
+      {/* For you: two cards at most (master plan task 3). Everything else is under More. */}
       <MoodCheckIn />
-
-      <WellnessRow />
-
       <YearGoalCard onNavigate={onNavigate} />
-      <SeasonCard />
-
-      <CoachCard onNavigate={onNavigate} max={simple ? 1 : 2} />
 
       {/* Everything else stays one tap away, so Today isn't a wall of cards (2026-11-17). */}
       <button
@@ -412,6 +388,11 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       />
 
 
+          <KnowledgeTodayCard />
+          <WellnessRow />
+          <StatRow onOpen={() => onNavigate('you')} />
+          <SeasonCard />
+          <CoachCard onNavigate={onNavigate} max={simple ? 1 : 2} />
           <YourWorldCard onOpen={() => onNavigate('world')} />
 
           <ErrorBoundary name="Friends peek" fallback={() => null}>
@@ -423,7 +404,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
             />
           </ErrorBoundary>
 
-          <InstallCard />
         </div>
       )}
 
