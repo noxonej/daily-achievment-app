@@ -16,9 +16,21 @@ function fakeDb(queue: Record<string, Record<string, unknown>>) {
     set: async (v: Record<string, unknown>) => void (docs[path] = v),
     delete: async () => void delete docs[path],
   });
+  // Transactions run one at a time here (Firestore retries a transaction that raced another one,
+  // which ends the same way: the second one sees the first one's write).
+  let chain: Promise<unknown> = Promise.resolve();
+  const runTransaction = <T,>(fn: (tx: unknown) => Promise<T>): Promise<T> => {
+    const run = chain.then(() => {
+      const tx = { get: (r: ReturnType<typeof ref>) => r.get(), set: (r: ReturnType<typeof ref>, v: Record<string, unknown>) => void r.set(v) };
+      return fn(tx);
+    });
+    chain = run.catch(() => undefined);
+    return run;
+  };
   return {
     docs,
     doc: ref,
+    runTransaction,
     collection: () => ({
       orderBy: () => ({
         limit: () => ({
@@ -59,5 +71,13 @@ describe('push sender', () => {
     const stats = await runOnce(db, webpush, now);
     expect(stats.gone).toBe(1);
     expect('pushQueue/gone' in db.docs).toBe(false);
+  });
+
+  it('two senders running at the same moment send each message once (2026-12-03)', async () => {
+    const db = fakeDb({ p1: { updatedAt: now, host: 'fcm.googleapis.com', data: JSON.stringify({ on: true, sub: { endpoint: 'https://fcm.googleapis.com/x', keys }, plan: [{ tag: 'm1', at: now - 1000, date: '2026-11-21', title: 'a', body: 'b' }] }) } });
+    const calls: string[] = [];
+    const webpush = { setVapidDetails: () => undefined, sendNotification: async (s: { endpoint: string }) => void calls.push(s.endpoint) };
+    await Promise.all([runOnce(db, webpush, now), runOnce(db, webpush, now)]);
+    expect(calls).toHaveLength(1);
   });
 });

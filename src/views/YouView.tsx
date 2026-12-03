@@ -99,7 +99,7 @@ export function YouView() {
 
           <div className="relative mt-5">
             <div className="flex items-baseline justify-between text-[11px] font-semibold tabular-nums">
-              <span className="pc-ink">Level {stats.level + 1}</span>
+              <span className="pc-ink">{L(`Level ${stats.level + 1}`, `${stats.level + 1} lygis`)}</span>
               <span className="pc-sub">
                 {xpIntoLevel.toLocaleString(locale())} / {xpForNextLevel.toLocaleString(locale())} XP
               </span>
@@ -162,11 +162,13 @@ export function YouView() {
           )}
           <button onClick={() => wardrobe.open()} className="pc-cta relative mt-4 w-full flex items-center justify-center gap-2 rounded-full font-bold py-3.5">
             <Icon name="👕" size={18} />
-            {stats.chestsAvailable > 0 ? `Customize · open ${stats.chestsAvailable} ${stats.chestsAvailable === 1 ? 'chest' : 'chests'}` : t('you.customize')}
+            {stats.chestsAvailable > 0
+              ? L(`Customize · open ${stats.chestsAvailable} ${stats.chestsAvailable === 1 ? 'chest' : 'chests'}`, `Pritaikyk · atidaryk skrynių: ${stats.chestsAvailable}`)
+              : t('you.customize')}
           </button>
           <button onClick={() => setShowcase(true)} className="pc-pill relative mt-2 w-full flex items-center justify-center gap-2 rounded-full text-[13px] font-semibold py-2.5">
             <Icon name="🏠" size={15} />
-            Your showcase · what friends see
+            {L('Your showcase · what friends see', 'Tavo vitrina · ką mato draugai')}
           </button>
         </div>
 
