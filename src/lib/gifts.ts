@@ -26,6 +26,8 @@ export const GIFTS: Gift[] = [
   { id: 'test-jonce-2026-12', emailSha256: OWNER, amount: 5000, chests: 3, name: 'jonce' },
   // Jonas asked again (2026-12-02): another 10,000 coins for Jonce, once. Same two checks.
   { id: 'test-jonce-2026-12-10k', emailSha256: OWNER, amount: 10000, name: 'jonce' },
+  // Jonas asked (2026-12-03, master plan task 6): 50,000 coins for Jonce, once. Same two checks.
+  { id: 'test-jonce-2026-12-50k', emailSha256: OWNER, amount: 50000, name: 'jonce' },
 ];
 
 async function sha256(s: string): Promise<string> {
