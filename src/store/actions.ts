@@ -37,6 +37,8 @@ export type Action =
   | { type: 'UNLOCK_COSMETIC'; itemId: string }
   | { type: 'EQUIP_COSMETIC'; slot: CosmeticSlot; itemId: string }
   /** Saved outfits (master plan task 8). `id` comes from the screen, so a double tap saves once. */
+  /** Weekly friends competition (task 7): collects last week's prize once, from the server's result. */
+  | { type: 'CLAIM_WEEKLY_PRIZE'; week: string; place: number }
   | { type: 'OUTFIT_SAVE'; id: string; name: string }
   | { type: 'OUTFIT_RENAME'; id: string; name: string }
   | { type: 'OUTFIT_UPDATE'; id: string }

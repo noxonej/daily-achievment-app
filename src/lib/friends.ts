@@ -11,6 +11,7 @@ import { ACHIEVEMENTS } from '../data/achievements';
 import { rankForLevel } from './ranks';
 import { buildShowcase, parseShowcase, type Showcase } from './showcase';
 import { computeDerivedStats } from './stats';
+import { asResult, type WeeklyResult, type WeeklyScore } from './weekly';
 
 /* ---------------------------------------------------------------- types */
 
@@ -67,6 +68,18 @@ export interface FriendsState {
   toasts: Array<{ id: string; icon: string; text: string; look?: string; leaving?: boolean }>;
   global?: GlobalPlayer[];
   rarity?: RealRarity;
+  /** Weekly competition (task 7): server-counted quests this week, and your frozen past results. */
+  weekly?: WeeklyState;
+}
+
+export interface WeeklyState {
+  week: string;
+  /** uid → valid quests this week (only people who finished at least one). */
+  scores: Record<string, WeeklyScore>;
+  /** Newest first. */
+  results: WeeklyResult[];
+  /** True once the server has counted anything for you or a friend (the check is deployed). */
+  live: boolean;
 }
 
 export const DEFAULT_SHARING: Sharing = { quests: true, runs: true, streak: true, level: true, badges: true, global: false };
@@ -448,6 +461,37 @@ async function syncGlobal(ctx: Ctx, me: FriendProfile) {
   set({ global, rarity: rarity ?? undefined });
 }
 
+/**
+ * Weekly competition (task 7): reads the server's quest counts for you and each friend, and your
+ * frozen results. At most every 3 minutes (one small read per person), and a toast once when last
+ * week's result is ready.
+ */
+let weeklyAt = 0;
+async function syncWeekly(ctx: Ctx, me: FriendProfile, friendIds: string[]) {
+  const week = weekKey();
+  if (Date.now() - weeklyAt < 3 * 60_000 && current.weekly?.week === week) return;
+  weeklyAt = Date.now();
+  const api = db(ctx.accountId);
+  const ids = [me.uid, ...friendIds];
+  const [rows, resultDocs] = await Promise.all([
+    Promise.all(ids.map((id) => api.get<{ n?: unknown; at?: unknown }>(`weekly/${week}/players/${id}`).catch(() => null))),
+    api.query<unknown>(`results/${me.uid}`, 'weeks', { orderBy: 'week', limit: 8 }).catch(() => []),
+  ]);
+  const scores: Record<string, WeeklyScore> = {};
+  rows.forEach((r, i) => {
+    const n = Number(r?.n);
+    if (r && Number.isFinite(n) && n > 0) scores[ids[i]] = { n: Math.min(100000, Math.floor(n)), at: Number(r.at) || 0 };
+  });
+  const results = resultDocs.flatMap((d) => asResult(d.id, d.data) ?? []).sort((a, b) => (a.week < b.week ? 1 : -1));
+  set({ weekly: { week, scores, results, live: Object.keys(scores).length > 0 || results.length > 0 } });
+  const last = results[0];
+  const seenKey = `squzo-weekly-seen-${ctx.accountId}`;
+  if (last && last.week < week && readJson<string>(seenKey, '') < last.week) {
+    writeJson(seenKey, last.week);
+    if (last.place > 0) toast('🏆', last.prize ? `Last week you came #${last.place}! Collect your prize in Friends.` : `Last week's results are in: you came #${last.place}.`);
+  }
+}
+
 /** Pulls friends, requests, the feed and cheers; shows a toast for anything new. */
 export async function refreshFriends(): Promise<void> {
   const ctx = ctxRef;
@@ -500,6 +544,7 @@ export async function refreshFriends(): Promise<void> {
 
     set({ status: 'ready', error: undefined, me, friends: profiles, requests, feed, cheers });
     await syncGlobal(ctx, me).catch(() => undefined);
+    await syncWeekly(ctx, me, profiles.map((p) => p.uid)).catch(() => undefined);
     await syncShowcase(ctx, me).catch(() => undefined);
 
     // A friend's invite link opened before connecting: send them a request now.

@@ -1707,3 +1707,43 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 .boost-row-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
 .boost-xp .boost-row-icon { background: rgb(167 139 250 / 0.18); color: #a78bfa; }
 .boost-coin .boost-row-icon { background: rgb(251 191 36 / 0.18); color: #f59e0b; }
+
+/* Weekly friends competition (task 7): podium, your row, last week's result. */
+.weekly-crown { background: color-mix(in oklab, var(--color-yellow-400) 18%, transparent); color: var(--color-yellow-300); }
+.weekly-timer { background: rgba(255, 255, 255, 0.06); color: var(--color-slate-300); }
+.podium-ring { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.14); }
+.podium-1 .podium-ring { box-shadow: 0 0 0 3px var(--color-yellow-400), 0 8px 24px -6px color-mix(in oklab, var(--color-yellow-400) 55%, transparent); }
+.podium-2 .podium-ring { box-shadow: 0 0 0 2px var(--color-slate-300); }
+.podium-3 .podium-ring { box-shadow: 0 0 0 2px var(--color-orange-400); }
+.podium-ring.is-me { outline: 2px dashed var(--color-amber-400); outline-offset: 3px; }
+.podium-step { background: linear-gradient(to bottom, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02)); color: var(--color-slate-300); }
+.podium-1 .podium-step { background: linear-gradient(to bottom, color-mix(in oklab, var(--color-yellow-400) 35%, transparent), color-mix(in oklab, var(--color-yellow-400) 4%, transparent)); color: var(--color-yellow-200); }
+.podium-3 .podium-step { background: linear-gradient(to bottom, color-mix(in oklab, var(--color-orange-400) 28%, transparent), transparent); color: var(--color-orange-200); }
+.weekly-podium > * { animation: podium-rise 0.5s var(--ease-spring) both; }
+.weekly-podium > :nth-child(1) { animation-delay: 0.08s; }
+.weekly-podium > :nth-child(3) { animation-delay: 0.16s; }
+@keyframes podium-rise { from { opacity: 0; transform: translateY(14px); } }
+.podium-crown { animation: crown-bob 2.4s ease-in-out infinite; }
+@keyframes crown-bob { 50% { transform: translate(-50%, -3px) rotate(-6deg); } }
+.weekly-you { background: color-mix(in oklab, var(--color-amber-500) 12%, transparent); color: var(--color-amber-200); }
+.weekly-me { background: color-mix(in oklab, var(--color-amber-500) 10%, transparent); box-shadow: inset 3px 0 0 var(--color-amber-500); }
+.weekly-result { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.10); animation: pop-in 0.3s var(--ease-spring) both; }
+.weekly-result.is-win { background: linear-gradient(135deg, color-mix(in oklab, var(--color-yellow-400) 22%, transparent), color-mix(in oklab, var(--color-amber-500) 6%, transparent)); border-color: color-mix(in oklab, var(--color-yellow-400) 45%, transparent); }
+.weekly-medal { background: rgba(255, 255, 255, 0.08); color: var(--color-slate-200); }
+.weekly-result.is-win .weekly-medal { background: var(--color-yellow-400); color: #fff; }
+:root[data-theme='light'] .weekly-crown { background: #fef9c3; color: #a16207; }
+:root[data-theme='light'] .weekly-timer { background: #f1f5f9; color: #334155; }
+:root[data-theme='light'] .podium-ring { box-shadow: 0 0 0 2px #e2e8f0; }
+:root[data-theme='light'] .podium-1 .podium-ring { box-shadow: 0 0 0 3px #facc15, 0 8px 20px -8px rgba(202, 138, 4, 0.5); }
+:root[data-theme='light'] .podium-2 .podium-ring { box-shadow: 0 0 0 2px #94a3b8; }
+:root[data-theme='light'] .podium-3 .podium-ring { box-shadow: 0 0 0 2px #fb923c; }
+:root[data-theme='light'] .podium-step { background: linear-gradient(to bottom, #e2e8f0, #f8fafc); color: #475569; }
+:root[data-theme='light'] .podium-1 .podium-step { background: linear-gradient(to bottom, #fde68a, #fffbeb); color: #a16207; }
+:root[data-theme='light'] .podium-3 .podium-step { background: linear-gradient(to bottom, #fed7aa, #fff7ed); color: #c2410c; }
+:root[data-theme='light'] .weekly-you { background: #fff7ed; color: #b45309; }
+:root[data-theme='light'] .weekly-me { background: #fffbeb; box-shadow: inset 3px 0 0 #f59e0b; }
+:root[data-theme='light'] .weekly-result { background: #ffffff; border-color: #e2e8f0; }
+:root[data-theme='light'] .weekly-result.is-win { background: linear-gradient(135deg, #fef9c3, #fff7ed); border-color: #facc15; }
+:root[data-theme='light'] .weekly-medal { background: #f1f5f9; color: #334155; }
+:root[data-motion='reduce'] :is(.weekly-podium > *, .podium-crown, .weekly-result) { animation: none; }
+:root[data-theme='light'] .weekly-result.is-win .weekly-medal { background: #facc15; color: #fff; }

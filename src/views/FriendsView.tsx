@@ -15,12 +15,10 @@ import {
   disconnectFriends,
   hasCheered,
   inviteLink,
-  refreshFriends,
   removeFriend,
   blockUser,
   reportPlayer,
   useFriends,
-  weekXp,
   type ActivityItem,
   type FriendProfile,
 } from '../lib/friends';
@@ -31,6 +29,7 @@ import { GoogleButton } from '../components/GoogleConnect';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Modal } from '../components/Modal';
 import { ShowcaseEditor, VisitShowcase } from '../components/ShowcaseView';
+import { WeeklyBoard } from '../components/friends/WeeklyBoard';
 import type { Character, Sharing } from '../lib/types';
 
 function lookOf(p: { look?: string } | undefined): Character {
@@ -108,7 +107,7 @@ function Pitch({ soon, error }: { soon?: boolean; error?: string }) {
 
 function Connected() {
   const f = useFriends();
-  const { state, stats, dispatch } = useApp();
+  const { state, dispatch } = useApp();
   const auth = useAuth();
   const me = f.me!;
   const [code, setCode] = useState('');
@@ -157,10 +156,6 @@ function Connected() {
   }
 
   const mine = activeDays(state);
-  const board = [
-    { ...me, weekXp: weekXp(state), streak: stats.currentStreak, level: stats.level, isMe: true },
-    ...f.friends.map((p) => ({ ...p, isMe: false })),
-  ].sort((a, b) => (b.weekXp ?? 0) - (a.weekXp ?? 0));
 
   return (
     <div className="space-y-4">
@@ -262,65 +257,13 @@ function Connected() {
         </section>
       )}
 
-      {/* Leaderboard */}
-      <section className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">
-        <div className="flex items-center justify-between px-4 pt-4 pb-2">
-          <p className="text-sm font-bold text-white">
-            <Icon name="🏆" size="1.1em" className="icon-inline text-yellow-300" />
-            This week
-          </p>
-          <button onClick={() => void refreshFriends()} aria-label="Refresh" className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
-            <Icon name="🔄" size={15} className={f.status === 'loading' ? 'animate-spin' : ''} />
-          </button>
-        </div>
-        <ol className="px-2 pb-2 rows-stagger">
-          {board.map((p, i) => (
-            <li
-              key={p.uid}
-              className={`flex items-center gap-3 rounded-xl px-2 py-2 ${p.isMe ? 'bg-amber-500/[0.08]' : ''}`}
-              onContextMenu={(e) => {
-                if (p.isMe) return;
-                e.preventDefault();
-                setRemoving(p);
-              }}
-            >
-              <span className={`w-6 text-center font-display font-extrabold tabular-nums ${i === 0 ? 'text-yellow-300' : i === 1 ? 'text-slate-300' : i === 2 ? 'text-orange-300' : 'text-slate-500'}`}>{i + 1}</span>
-              <button
-                onClick={() => setVisit(p.isMe ? 'me' : { uid: p.uid, name: p.name, look: p.look })}
-                aria-label={p.isMe ? 'Your showcase' : `Visit ${p.name}`}
-                className="sc-visit flex-1 min-w-0 flex items-center gap-3 text-left"
-              >
-              <span className="w-10 h-10 rounded-full overflow-hidden bg-raised shrink-0">
-                <Avatar look={p.isMe ? state.character : lookOf(p)} size={40} />
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block text-sm font-bold text-white truncate">{p.isMe ? `${p.name} (you)` : p.name}</span>
-                <span className="block text-xs text-slate-400">
-                  {p.level ? `LV ${p.level}` : ''}
-                  {(p.streak ?? 0) > 0 && (
-                    <span className="text-orange-300">
-                      {p.level ? ' · ' : ''}
-                      <Icon name="🔥" size="1em" className="icon-inline !mr-0.5" fill="currentColor" />
-                      {p.streak}
-                    </span>
-                  )}
-                </span>
-              </span>
-              </button>
-              <span className="font-display font-bold text-white tabular-nums">{p.weekXp ?? 0} XP</span>
-              {!p.isMe && (
-                <button onClick={() => setRemoving(p)} aria-label={`Options for ${p.name}`} className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-300">
-                  <Icon name="⋮" size={15} />
-                </button>
-              )}
-            </li>
-          ))}
-        </ol>
-        {f.friends.length === 0 && (
-          <p className="px-4 pb-4 -mt-1 text-xs text-slate-400">Add a friend with their code, or tap Invite and send them your link.</p>
-        )}
-        {f.friends.length > 0 && <p className="px-4 pb-3 -mt-1 text-[11px] text-slate-500">Tap a friend to visit their home and garage.</p>}
-      </section>
+      {/* Weekly friends competition (task 7) */}
+      <WeeklyBoard
+        me={me}
+        friends={f.friends}
+        onVisit={(p, isMe) => setVisit(isMe ? 'me' : { uid: p.uid, name: p.name, look: p.look })}
+        onOptions={(p) => setRemoving(p)}
+      />
 
       {/* Everyone */}
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden">

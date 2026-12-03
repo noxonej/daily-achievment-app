@@ -24,7 +24,7 @@ export async function deleteMyCloudData(accountId: string, opts: { stepsToken?: 
   const uid = api.uid();
   const ids = async (parent: string, collection: string) => (await api.query(parent, collection).catch(() => [])).map((d) => d.id);
 
-  const [activity, friends, cheers, requests, blocks, profile, invitedBy] = await Promise.all([
+  const [activity, friends, cheers, requests, blocks, profile, invitedBy, results] = await Promise.all([
     ids(`activity/${uid}`, 'items'),
     ids(`friends/${uid}`, 'list'),
     ids(`cheers/${uid}`, 'items'),
@@ -32,6 +32,7 @@ export async function deleteMyCloudData(accountId: string, opts: { stepsToken?: 
     ids(`blocks/${uid}`, 'list'),
     api.get<{ code?: unknown }>(`profiles/${uid}`).catch(() => null),
     api.get<{ by?: unknown }>(`invitedBy/${uid}`).catch(() => null),
+    ids(`results/${uid}`, 'weeks'),
   ]);
   const code = typeof profile?.code === 'string' ? profile.code : '';
   const own = code ? await api.get<{ uid?: unknown }>(`codes/${code}`).catch(() => null) : null;
@@ -43,6 +44,9 @@ export async function deleteMyCloudData(accountId: string, opts: { stepsToken?: 
     ...friends.map((id) => `friends/${uid}/list/${id}`),
     ...blocks.map((id) => `blocks/${uid}/list/${id}`),
     ...recentWeeks().map((w) => `boards/${w}/players/${uid}`),
+    // Weekly competition (task 7): your server-counted scores and frozen results.
+    ...recentWeeks().map((w) => `weekly/${w}/players/${uid}`),
+    ...results.map((w) => `results/${uid}/weeks/${w}`),
     `push/${uid}`,
     `profiles/${uid}`,
     `backups/${uid}`,

@@ -206,6 +206,17 @@ service cloud.firestore {
       allow get: if signedIn() && me() == uid;
     }
 
+    // Weekly friends competition (task 7, functions/weekly.js). Only the server writes scores and
+    // results (the Admin SDK skips these rules). Scores: you and your friends can read them, one by
+    // one (no listing everyone). Results: only you. You can delete your own (account erase).
+    match /weekly/{week}/players/{uid} {
+      allow get: if signedIn() && (me() == uid || friendOf(uid));
+      allow delete: if signedIn() && me() == uid;
+    }
+    match /results/{uid}/weeks/{week} {
+      allow read, delete: if signedIn() && me() == uid;
+    }
+
     // Motivational push plan per phone, keyed by a long random token made on that phone (no sign-in
     // needed). Write-only for the app; only the push sender (admin) can read it.
     match /pushQueue/{token} {

@@ -153,6 +153,23 @@ await t('board: no ledger means 0 allowed', () => assertSucceeds(setDoc(doc(bob,
 await t('board: no ledger, XP refused', () => assertFails(setDoc(doc(bob, `boards/${WK}/players/bob`), player(10))));
 await t('board: ledger for another week counts 0', () => assertFails(setDoc(doc(me, `boards/2026-W50/players/me`), player(5))));
 
+// ---- weekly friends competition (task 7): server-only scores, friends can read, results are private
+await t('weekly: app write refused', () => assertFails(setDoc(doc(me, `weekly/${WK}/players/me`), { n: 99, at: now })));
+await t('results: app write refused', () => assertFails(setDoc(doc(me, `results/me/weeks/${WK}`), { place: 1 })));
+await env.withSecurityRulesDisabled(async (c) => {
+  const db = c.firestore();
+  await setDoc(doc(db, `weekly/${WK}/players/me`), { n: 7, at: now });
+  await setDoc(doc(db, `weekly/${WK}/players/carol`), { n: 3, at: now });
+  await setDoc(doc(db, `results/me/weeks/${WK}`), { place: 1, n: 7 });
+  await setDoc(doc(db, 'friends/carol/list/me'), { at: now });
+});
+await t('weekly: read own ok', () => assertSucceeds(getDoc(doc(me, `weekly/${WK}/players/me`))));
+await t('weekly: friend reads score ok', () => assertSucceeds(getDoc(doc(me, `weekly/${WK}/players/carol`))));
+await t('weekly: stranger read refused', () => assertFails(getDoc(doc(dave, `weekly/${WK}/players/carol`))));
+await t('results: read own ok', () => assertSucceeds(getDoc(doc(me, `results/me/weeks/${WK}`))));
+await t('results: friend read refused', () => assertFails(getDoc(doc(carol, `results/me/weeks/${WK}`))));
+await t('weekly: delete own ok', () => assertSucceeds(deleteDoc(doc(me, `weekly/${WK}/players/me`))));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 await env.cleanup();
 process.exit(fail ? 1 : 0);

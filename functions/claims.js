@@ -29,6 +29,7 @@ const CUSTOM_XP = 5;
 const MAX_CUSTOM_DAY = 10;
 const CRIT = 1.5;
 const CATALOG = require('./questCatalog.json');
+const { bumpWeekly } = require('./weekly');
 const KINDS = ['check', 'checkin', 'session', 'evening', 'photo', 'steps', 'quiz', 'note', 'count', 'timer'];
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -80,11 +81,12 @@ function validateClaim(input, nowMs) {
 }
 
 /** Applies a valid claim in a transaction. Same quest + day again = no change ("duplicate"). */
-async function applyClaim(db, uid, claim, serverTime) {
+async function applyClaim(db, uid, claim, serverTime, nowMs = Date.now()) {
   const dayRef = db.doc(`claims/${uid}/days/${claim.day}`);
   const ledgerRef = db.doc(`ledger/${uid}`);
+  const weeklyRef = db.doc(`weekly/${claim.week}/players/${uid}`);
   return db.runTransaction(async (tx) => {
-    const [daySnap, ledSnap] = await Promise.all([tx.get(dayRef), tx.get(ledgerRef)]);
+    const [daySnap, ledSnap, wkSnap] = await Promise.all([tx.get(dayRef), tx.get(ledgerRef), tx.get(weeklyRef)]);
     const dayData = daySnap.exists ? daySnap.data() : {};
     const quests = dayData.quests && typeof dayData.quests === 'object' ? dayData.quests : {};
     const dayXp = Number(dayData.xp) || 0;
@@ -105,7 +107,9 @@ async function applyClaim(db, uid, claim, serverTime) {
       weekXp = claim.xp;
     } else if (claim.week === ledWeek) weekXp = ledWeekXp + claim.xp;
     tx.set(ledgerRef, { week, weekXp, totalXp: (Number(led.totalXp) || 0) + claim.xp, at: serverTime }, { merge: true });
-    return { ok: true, duplicate: false, dayXp: dayXp + claim.xp, week, weekXp };
+    // Weekly friends competition (task 7): one valid quest = one point, until the week locks.
+    const weekQuests = bumpWeekly(tx, db, uid, claim.week, nowMs, wkSnap.exists ? wkSnap.data() : null, serverTime);
+    return { ok: true, duplicate: false, dayXp: dayXp + claim.xp, week, weekXp, ...(weekQuests ? { weekQuests } : {}) };
   });
 }
 
