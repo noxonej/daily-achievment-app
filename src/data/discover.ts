@@ -1,4 +1,5 @@
 import type { Difficulty } from '../lib/types';
+import { DISCOVER_MORE } from './discoverMore';
 
 /**
  * Discover quests (2026-12-01): one bonus quest a day that makes you a little more curious.
@@ -24,7 +25,8 @@ export type DiscoverCat =
   | 'social'
   | 'creative'
   | 'focus'
-  | 'home';
+  | 'home'
+  | 'skills';
 
 export interface Lesson {
   /** Three short points: the thing to learn. */
@@ -65,6 +67,7 @@ export const CAT_INFO: Record<DiscoverCat, { label: string; icon: string; learn:
   creative: { label: 'Create', icon: '🎨', learn: false },
   focus: { label: 'Focus', icon: '🎯', learn: false },
   home: { label: 'Home', icon: '🏠', learn: false },
+  skills: { label: 'Skills', icon: '🛠', learn: true },
 };
 
 export function difficultyFor(minutes: number): Difficulty {
@@ -569,6 +572,9 @@ export const DISCOVER: DiscoverQuest[] = [
   A('hm-clothes', 'home', '👕', 'Five clothes to give away', 'Find five pieces you don’t wear and put them in a bag to donate or sell. Photo of the pile.', 15, true),
   A('hm-fix', 'home', '🔧', 'Fix one small thing', 'A loose screw, a squeaky door, a broken zip. Look up how if needed. Photo of the fix.', 20, true),
   A('hm-plant', 'home', '🪴', 'Care for a plant', 'Water, clean the leaves or repot one plant at home. Photo of it.', 10, true),
+
+  // 2026-12-02: about 120 more, including the new Skills category (data/discoverMore.ts).
+  ...DISCOVER_MORE,
 ];
 
 export function discoverById(id: string | undefined): DiscoverQuest | undefined {

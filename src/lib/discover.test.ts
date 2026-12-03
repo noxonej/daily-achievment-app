@@ -37,7 +37,7 @@ describe('discover content', () => {
   it('has unique ids, every category, and well-formed lessons', () => {
     const ids = new Set(DISCOVER.map((d) => d.id));
     expect(ids.size).toBe(DISCOVER.length);
-    expect(DISCOVER.length).toBeGreaterThanOrEqual(120);
+    expect(DISCOVER.length).toBeGreaterThanOrEqual(240);
     for (const cat of Object.keys(CAT_INFO) as DiscoverCat[]) expect(DISCOVER.some((d) => d.cat === cat)).toBe(true);
     for (const d of DISCOVER) {
       expect(d.title.length).toBeLessThanOrEqual(48);
@@ -52,7 +52,7 @@ describe('discover content', () => {
   });
 
   it('mixes learning days with doing days, and has short and long quests', () => {
-    const cats = Array.from({ length: 12 }, (_, i) => catForDay(addDaysToKey('2026-12-01', i)));
+    const cats = Array.from({ length: ROTATION.length }, (_, i) => catForDay(addDaysToKey('2026-12-01', i)));
     expect(new Set(cats).size).toBe(ROTATION.length);
     const learnDays = cats.filter((c) => CAT_INFO[c].learn).length;
     expect(learnDays).toBeGreaterThan(4);

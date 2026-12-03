@@ -310,17 +310,18 @@ export const CLIPS: Record<ClipName, Clip> = {
 };
 
 /** The emotes you can pick in the room, in the order the picker shows them. */
-export const EMOTES: Array<{ id: ClipName; name: string; lt: string; icon: string }> = [
-  { id: 'wave', name: 'Wave', lt: 'Mojuoti', icon: '👋' },
-  { id: 'nod', name: 'Nod', lt: 'Linktelėti', icon: '🙂' },
-  { id: 'clap', name: 'Clap', lt: 'Ploti', icon: '👏' },
-  { id: 'bow', name: 'Bow', lt: 'Nusilenkti', icon: '🙇' },
-  { id: 'flex', name: 'Flex', lt: 'Raumenys', icon: '💪' },
-  { id: 'dance', name: 'Dance', lt: 'Šokis', icon: '🕺' },
-  { id: 'think', name: 'Think', lt: 'Galvoti', icon: '🤔' },
-  { id: 'shrug', name: 'Shrug', lt: 'Gūžtelėti', icon: '🤷' },
-  { id: 'salute', name: 'Salute', lt: 'Saliutas', icon: '🫡' },
-  { id: 'stretch', name: 'Stretch', lt: 'Pasitempti', icon: '🙆' },
+/** Emote menu entries. Their pixel icons live in world/room/EmoteIcons.tsx (no emoji, 2026-12-02). */
+export const EMOTES: Array<{ id: ClipName; name: string; lt: string }> = [
+  { id: 'wave', name: 'Wave', lt: 'Mojuoti' },
+  { id: 'nod', name: 'Nod', lt: 'Linktelėti' },
+  { id: 'clap', name: 'Clap', lt: 'Ploti' },
+  { id: 'bow', name: 'Bow', lt: 'Nusilenkti' },
+  { id: 'flex', name: 'Flex', lt: 'Raumenys' },
+  { id: 'dance', name: 'Dance', lt: 'Šokis' },
+  { id: 'think', name: 'Think', lt: 'Galvoti' },
+  { id: 'shrug', name: 'Shrug', lt: 'Gūžtelėti' },
+  { id: 'salute', name: 'Salute', lt: 'Saliutas' },
+  { id: 'stretch', name: 'Stretch', lt: 'Pasitempti' },
 ];
 
 export const isEmote = (id: unknown): id is ClipName => EMOTES.some((e) => e.id === id);

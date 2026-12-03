@@ -5,6 +5,7 @@ import { useDaylight } from '../../lib/daylight';
 import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
 import { CLIPS, EMOTES, isEmote, type Base, type ClipName } from '../char/anim';
+import { EmoteIcon, PixelStar } from './EmoteIcons';
 import type { Character } from '../../lib/types';
 import { isReduced, remember, restSpots, useLife, type RestSpot } from './life';
 import { todayKey } from '../../lib/date';
@@ -1257,7 +1258,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
             {EMOTES.map((e) => (
               <div key={e.id} className={`room-emote ${myEmote === e.id ? 'is-mine' : ''}`}>
                 <button type="button" role="menuitem" className="room-emote-play" onClick={() => doEmote(e.id)}>
-                  <span className="text-xl leading-none" aria-hidden="true">{e.icon}</span>
+                  <EmoteIcon id={e.id} />
                   <span className="px-label">{L(e.name, e.lt)}</span>
                 </button>
                 <button
@@ -1267,7 +1268,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
                   aria-label={L(`Make ${e.name} my move`, `${e.lt}: mano judesys`)}
                   onClick={() => app.dispatch({ type: 'SET_PREFS', prefs: { emote: myEmote === e.id ? undefined : e.id } })}
                 >
-                  ★
+                  <PixelStar on={myEmote === e.id} />
                 </button>
               </div>
             ))}

@@ -30,3 +30,16 @@ describe('test gift for Jonce', () => {
     expect(createInitialState().bonusShards).toBe(0);
   });
 });
+
+describe('10k gift for Jonce (2026-12-02)', () => {
+  it('reaches only the owner account named Jonce and pays 10,000 once', () => {
+    expect(giftsMatching(OWNER, ['Jonce']).map((g) => g.id)).toContain('test-jonce-2026-12-10k');
+    expect(giftsMatching(OWNER, ['Jonas']).map((g) => g.id)).not.toContain('test-jonce-2026-12-10k');
+    expect(giftsMatching(OTHER, ['Jonce'])).toEqual([]);
+    const start = createInitialState();
+    const g = GIFTS.find((x) => x.id === 'test-jonce-2026-12-10k')!;
+    const a = reducer(start, { type: 'GIFT_COINS', id: g.id, amount: g.amount, chests: g.chests });
+    expect(computeDerivedStats(a).availableShards - computeDerivedStats(start).availableShards).toBe(10000);
+    expect(reducer(a, { type: 'GIFT_COINS', id: g.id, amount: g.amount, chests: g.chests })).toBe(a);
+  });
+});
