@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  TreePine, Snowflake,
+  TreePine, Snowflake, EyeOff,
   Camera, Sofa, Frame, LampFloor, Grid3x3, RectangleHorizontal, Users, Building2, Mic, Ear, Video, Flag, Puzzle, Send, PersonStanding, Cat,
   Activity, Archive, Award, Backpack, Banknote, Bath, Bed, BedDouble, Bell, BookOpen, Brush, Bus, Cake, Calculator,
   Calendar, CalendarDays, Car, ChartColumn, Check, ChefHat, CircleCheck, CircleDashed, Clapperboard, ClipboardList,
@@ -52,7 +52,7 @@ const EMOJI_ICONS: Record<string, LucideIcon> = {
   '😞': Frown, '😕': Annoyed, '😐': Meh, '🙂': Smile, '😄': Laugh, '📤': Share, '➕': SquarePlus, '🔐': ShieldCheck,
   '🌇': Sunset, '✂': Scissors, '🔓': LockOpen, '👚': ShirtIcon,
   '›': ChevronRight, '🔍': Search, '📌': Pin, '📍': PinOff, '🗑': Trash2, '＋': Plus, '🔊': Volume2, '📳': Vibrate,
-  '🔤': Languages, '🕐': Clock, '🌗': SunMoon, '💾': Database, '📕': BookHeart, '⏭': SkipForward, '₿': Bitcoin, '🧾': Receipt, '🐷': PiggyBank, '🪙': CircleDollarSign, '📆': CalendarClock,
+  '🔤': Languages, '🕐': Clock, '🌗': SunMoon, '💾': Database, '📕': BookHeart, '⏭': SkipForward, '🙈': EyeOff, '₿': Bitcoin, '🧾': Receipt, '🐷': PiggyBank, '🪙': CircleDollarSign, '📆': CalendarClock,
   '✝': Cross, '🔀': Shuffle, '▾': ChevronDown, '🏖': TreePalm, '💛': Heart, '🧗': MountainSnow, '🛎': BellRing, '🧠': Brain, '❝': Quote, '🎧': Headphones,
   '⚖': Scale, '🎈': Balloon, '🎢': FerrisWheel, '💳': CreditCard, '📈': ChartLine, '🔞': ShieldAlert, '🥧': ChartPie, '👏': Hand, '🍿': Popcorn, '⚽': Volleyball,
 };

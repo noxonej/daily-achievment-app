@@ -33,7 +33,7 @@ import { YourWorldCard } from '../world/WorldCard';
 import { CheckInCard } from '../components/today/CheckInCard';
 import { sleepTool } from '../components/SleepTool';
 import { QuestSwapModal } from '../components/QuestSwapModal';
-import { DailyBoost } from '../components/today/DailyBoost';
+import { DailyQuote } from '../components/today/DailyQuote';
 import { CoachCard } from '../components/today/CoachCard';
 import { QuickAdd } from '../components/today/QuickAdd';
 import { TodayHero } from '../components/today/TodayHero';
@@ -157,6 +157,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           {greeting()}
           {state.profile?.name ? `, ${state.profile.name}` : ''}
         </h1>
+        <DailyQuote />
       </div>
 
       {state.sleep?.sleepingSince && Date.now() - new Date(state.sleep.sleepingSince).getTime() > 30 * 60000 && (
@@ -399,8 +400,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       <NowNextCard onOpenPlan={() => onNavigate('plan')} />
 
       <QuickAdd />
-
-      <DailyBoost />
 
       {/* Plan already has its own button at the top of Today, so only "I spent" stays here. */}
       <QuickAction

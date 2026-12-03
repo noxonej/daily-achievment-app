@@ -1654,3 +1654,8 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 }
 .header-icon-btn:hover { background: color-mix(in oklab, var(--color-white) 11%, transparent); }
 .header-icon-btn:active { transform: scale(0.94); }
+
+/* Daily quote popup buttons (master plan task 2). */
+.quote-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; border-radius: 14px; background: rgb(255 255 255 / 0.05); font-size: 12px; font-weight: 600; color: var(--color-slate-200); }
+.quote-btn:hover { background: rgb(255 255 255 / 0.09); }
+.quote-btn:active { transform: scale(0.97); }
