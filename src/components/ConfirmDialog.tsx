@@ -1,4 +1,5 @@
 import { Modal } from './Modal';
+import { t } from '../lib/prefs';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -27,7 +28,7 @@ export function ConfirmDialog({
           onClick={onCancel}
           className="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold py-2.5 transition"
         >
-          Cancel
+          {t('common.cancel')}
         </button>
         <button
           onClick={onConfirm}

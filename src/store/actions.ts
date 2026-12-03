@@ -47,6 +47,7 @@ export type Action =
   | { type: 'WORLD_LAYOUT_MOVE'; uid: string; x: number; y: number; s?: 's' | 'm' | 'l' }
   | { type: 'WORLD_LAYOUT_REMOVE'; uid: string }
   | { type: 'WORLD_FEATURE'; vehicleId: string }
+  | { type: 'WORLD_SELL'; vehicleId: string; tx: string }
   | { type: 'WORLD_PAINT'; vehicleId: string; paint: string }
   | { type: 'WORLD_MOD'; vehicleId: string; partId: string }
   /** Pick where your vehicles live (an owned GARAGE_ENVS place). */

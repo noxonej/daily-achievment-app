@@ -633,7 +633,13 @@ export function canUnlock(unlock: Unlock, stats: DerivedStats): Gate {
 
 /** Coins spent in the World. Items that no longer exist (the retired 300-car collection) cost nothing, so they are refunded. */
 export function worldSpent(state: AppState): number {
-  return Object.entries(state.world?.paid ?? {}).reduce((a, [id, n]) => a + (Number.isFinite(n) && unlockOf(id) ? n : 0), 0);
+  const owned = Object.entries(state.world?.paid ?? {}).reduce((a, [id, n]) => a + (Number.isFinite(n) && unlockOf(id) ? n : 0), 0);
+  return owned + salesNet(state.world);
+}
+
+/** Net coins the shop kept across all vehicle sales (paid − coins back; negative for free ones). See world/sell.ts. */
+export function salesNet(world: Pick<WorldState, 'sales'> | undefined): number {
+  return (world?.sales ?? []).reduce((n, s) => n + ((Number(s.paid) || 0) - (Number(s.coins) || 0)), 0);
 }
 
 /** Retired vehicles someone had bought, with the coins they got back. */

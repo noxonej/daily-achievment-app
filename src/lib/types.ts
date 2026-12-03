@@ -511,6 +511,18 @@ export interface WorldState {
   layout?: PlacedDecor[];
   /** Last room tidy-up that ran on this save (see tidyLayout, 2026-12-02). */
   tidy?: number;
+  /** Vehicles you sold, oldest first (world/sell.ts, 2026-12-03). */
+  sales?: VehicleSale[];
+}
+
+/** One vehicle sale: what was paid for it and the coins you got back. `tx` makes a repeated request a no-op. */
+export interface VehicleSale {
+  tx: string;
+  id: string;
+  paid: number;
+  coins: number;
+  /** ISO time of the sale. */
+  at: string;
 }
 
 /** One decoration placed in the room; x/y = top-left in room units, s = size (wall art). */

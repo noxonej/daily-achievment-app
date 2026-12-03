@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { ConfirmDialog } from '../components/ConfirmDialog';
+import { L } from '../lib/lang';
+import { sellQuote } from './sell';
 import { useApp } from '../store/AppContext';
 import { useBackToClose } from '../lib/backstack';
 import { avatarPixels } from '../components/PixelAvatar';
@@ -201,6 +204,10 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
     if (bought && !GARAGE_SPOTS.some((g) => g.id === bought.id)) document.querySelector('.garage-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, [bought]);
   const tuned = tunedStats(stage, parts);
+  const quote = sellQuote(world, stage.id);
+  const [selling, setSelling] = useState<{ id: string; tx: string } | null>(null);
+  const sellingQuote = selling ? sellQuote(world, selling.id) : null;
+  const sellingName = selling ? VEHICLES.find((v) => v.id === selling.id)?.name ?? '' : '';
   const parked = owned.filter((v) => v.id !== stage.id);
 
   const list = useMemo(() => {
@@ -381,8 +388,14 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         </div>
       ) : (
         <div className="space-y-2.5">
-          <div className="flex items-baseline justify-between">
+          <div className="flex items-baseline justify-between gap-3">
             <p className="eyebrow">Customise</p>
+            <span className="flex-1" />
+            {quote.ok && (
+              <button onClick={() => setSelling({ id: stage.id, tx: `sell-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Sell ${stage.name}`, `Parduoti ${stage.name}`)}>
+                {L('Sell', 'Parduoti')}
+              </button>
+            )}
             {stage.id !== featured.id ? (
               <button
                 onClick={() => {
@@ -720,6 +733,30 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         </div>
       )}
 
+      {selling && sellingQuote?.ok && (
+        <ConfirmDialog
+          open
+          title={L(`Sell ${sellingName}?`, `Parduoti ${sellingName}?`)}
+          message={
+            sellingQuote.basis === 'paid'
+              ? L(
+                  `You get ${sellingQuote.coins.toLocaleString()} coins (55% of the ${sellingQuote.paid.toLocaleString()} you paid). Its garage spot frees up. Buying it again later costs the full price and gives no purchase XP.`,
+                  `Gausi ${sellingQuote.coins.toLocaleString()} monetų (55 % nuo sumokėtų ${sellingQuote.paid.toLocaleString()}). Garaže atsilaisvins vieta. Vėl pirkdamas mokėsi visą kainą ir negausi pirkimo XP.`,
+                )
+              : L(
+                  `It was free, so you get 30% of its value: ${sellingQuote.coins.toLocaleString()} coins. Its garage spot frees up. You can't win it back, only buy it if it's in the shop.`,
+                  `Jis buvo nemokamas, todėl gausi 30 % jo vertės: ${sellingQuote.coins.toLocaleString()} monetų. Garaže atsilaisvins vieta. Atgal jo nelaimėsi, galėsi tik nusipirkti, jei jis yra parduotuvėje.`,
+                )
+          }
+          confirmLabel={L(`Sell for ${sellingQuote.coins.toLocaleString()}`, `Parduoti už ${sellingQuote.coins.toLocaleString()}`)}
+          onCancel={() => setSelling(null)}
+          onConfirm={() => {
+            dispatch({ type: 'WORLD_SELL', vehicleId: selling.id, tx: selling.tx });
+            setSelling(null);
+            setInspectId(null);
+          }}
+        />
+      )}
       {picking && createPortal(<LegendaryPick onClose={() => setPicking(false)} />, document.body)}
     </>
   );

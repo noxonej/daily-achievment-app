@@ -3,6 +3,8 @@ import type { AppState } from '../../lib/types';
 import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, MAX_EXTRAS, garageSpots, garageUsed, isCar, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
 import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, tidyLayout } from '../../world/room/layout';
 import { BUY_XP_SHARE } from '../../lib/xp';
+import { applySale, soldBefore } from '../../world/sell';
+import { nowDate } from '../../lib/clock';
 import { CHEST_DUPLICATE_SHARDS, chestPool, findItem, isOwned, normalizeLook } from '../../data/avatar';
 import {  computeDerivedStats } from '../../lib/stats';
 import type { Action } from '../actions';
@@ -61,7 +63,16 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       if (bought && action.vehicleId && owns(world, action.vehicleId)) {
         next.mods = { ...(world.mods ?? {}), [action.vehicleId]: { ...(world.mods?.[action.vehicleId] ?? {}), [bought.kind]: bought.value } };
       }
-      return { ...state, world: next, bonusXp: (state.bonusXp ?? 0) + Math.round(unlock.coins * BUY_XP_SHARE) };
+      // Buying something back that you sold gives no purchase XP (no sell-and-rebuy XP farming).
+      const buyXp = soldBefore(world, action.id) ? 0 : Math.round(unlock.coins * BUY_XP_SHARE);
+      return { ...state, world: next, bonusXp: (state.bonusXp ?? 0) + buyXp };
+    }
+
+
+    case 'WORLD_SELL': {
+      const world = worldOf(state);
+      const next = applySale(world, action.vehicleId, action.tx, nowDate().toISOString());
+      return next === world ? state : { ...state, world: next };
     }
 
 
