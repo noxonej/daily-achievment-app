@@ -69,6 +69,13 @@ export const FRAMES = {
   think: { headX: 1, eyes: 'side', arms: ['down', 'bentF'] },
   shrug: { body: -1, arms: ['out', 'out'] },
   salute: { body: -1, arms: ['down', 'wave'] },
+  // In-betweens (2026-12-03): an arm passes through these on its way up or down, so a raise is a
+  // movement instead of a pop from the side straight to over the head.
+  raiseR: { arms: ['down', 'out'] },
+  raiseBoth: { body: -1, arms: ['out', 'out'] },
+  liftR: { arms: ['down', 'fwd'] },
+  // Getting going: weight forward before the first stride, and one calmer step when stopping.
+  lean: { legs: [{}, { lift: 1 }], arms: ['fwd', 'back'] },
 } satisfies Record<string, Rig>;
 
 export type FrameId = keyof typeof FRAMES;
@@ -96,9 +103,10 @@ interface Clip {
 
 /** Base loops. Walk/run cadence matches the walking speed in the room (see Room.tsx). */
 export const LOOPS: Record<Base, Step[]> = {
+  // 2026-12-03: slower, calmer breathing (was 1.3 s / 1.1 s, which read as a twitch).
   idle: [
-    { f: 'stand', ms: 1300 },
-    { f: 'inhale', ms: 1100 },
+    { f: 'stand', ms: 1700 },
+    { f: 'inhale', ms: 1300 },
   ],
   walk: [
     { f: 'walk1', ms: 130 },
@@ -165,7 +173,8 @@ export const CLIPS: Record<ClipName, Clip> = {
     face: 'grin',
     steps: [
       { f: 'crouch', ms: 90 },
-      { f: 'armsUp', ms: 340 },
+      { f: 'raiseBoth', ms: 70 },
+      { f: 'armsUp', ms: 280 },
       { f: 'land1', ms: 90 },
       { f: 'pumpLow', ms: 110 },
       { f: 'pump', ms: 360 },
@@ -186,7 +195,7 @@ export const CLIPS: Record<ClipName, Clip> = {
   wave: {
     priority: 1,
     seated: true,
-    steps: [{ f: 'wave1', ms: 110 }, ...rep(3, [{ f: 'wave2', ms: 150 }, { f: 'wave1', ms: 150 }]), { f: 'stand', ms: 80 }],
+    steps: [{ f: 'raiseR', ms: 80 }, { f: 'wave1', ms: 120 }, ...rep(3, [{ f: 'wave2', ms: 170 }, { f: 'wave1', ms: 170 }]), { f: 'raiseR', ms: 90 }, { f: 'stand', ms: 120 }],
   },
   look: {
     priority: 1,
@@ -203,7 +212,9 @@ export const CLIPS: Record<ClipName, Clip> = {
     face: 'calm',
     steps: [
       { f: 'inhale', ms: 160 },
+      { f: 'raiseBoth', ms: 110 },
       { f: 'stretch', ms: 900 },
+      { f: 'raiseBoth', ms: 120 },
       { f: 'settle', ms: 160 },
       { f: 'stand', ms: 200 },
     ],
@@ -214,7 +225,9 @@ export const CLIPS: Record<ClipName, Clip> = {
     face: 'sleepy',
     steps: [
       { f: 'inhale', ms: 200 },
+      { f: 'raiseR', ms: 110 },
       { f: 'yawn', ms: 1100 },
+      { f: 'raiseR', ms: 110 },
       { f: 'settle', ms: 160 },
       { f: 'stand', ms: 200 },
     ],
@@ -233,6 +246,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     steps: [
       { f: 'settle', ms: 90 },
       { f: 'reach', ms: 700 },
+      { f: 'settle', ms: 110 },
       { f: 'stand', ms: 150 },
     ],
   },
@@ -254,7 +268,9 @@ export const CLIPS: Record<ClipName, Clip> = {
     steps: [
       { f: 'settle', ms: 100 },
       { f: 'flex1', ms: 240 },
+      { f: 'raiseBoth', ms: 90 },
       { f: 'flex2', ms: 700 },
+      { f: 'raiseBoth', ms: 100 },
       { f: 'settle', ms: 150 },
       { f: 'stand', ms: 120 },
     ],
@@ -282,7 +298,9 @@ export const CLIPS: Record<ClipName, Clip> = {
     priority: 1,
     seated: true,
     steps: [
+      { f: 'liftR', ms: 100 },
       { f: 'think', ms: 1500 },
+      { f: 'liftR', ms: 110 },
       { f: 'stand', ms: 160 },
     ],
   },
@@ -291,7 +309,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     seated: true,
     face: 'calm',
     steps: [
-      { f: 'inhale', ms: 100 },
+      { f: 'inhale', ms: 120 },
       { f: 'shrug', ms: 750 },
       { f: 'settle', ms: 140 },
       { f: 'stand', ms: 120 },
@@ -302,7 +320,9 @@ export const CLIPS: Record<ClipName, Clip> = {
     seated: true,
     face: 'calm',
     steps: [
+      { f: 'raiseR', ms: 90 },
       { f: 'salute', ms: 1000 },
+      { f: 'raiseR', ms: 100 },
       { f: 'stand', ms: 160 },
     ],
   },
@@ -328,12 +348,24 @@ export const isEmote = (id: unknown): id is ClipName => EMOTES.some((e) => e.id 
 
 export interface Sample {
   frame: FrameId;
-  /** Pixels the whole sprite is lifted (jumps). */
+  /** Sprite pixels the whole sprite is lifted (jumps). Fractional: drawn at screen-pixel steps. */
   lift: number;
   flip: boolean;
   face?: string;
   /** The clip playing now, if any. */
   clip: ClipName | null;
+}
+
+/**
+ * Height of a jump at u (0 = take-off, 1 = landing), from 0 up to 1 and back (2026-12-03).
+ * A real throw is a parabola; this one leaves the floor a touch faster and hangs a moment at the
+ * top, which reads as springy rather than floaty. The value is NOT rounded to whole sprite pixels
+ * any more: the sprite draws it at screen-pixel steps, so the arc glides instead of jumping
+ * 2–3 big pixels at a time.
+ */
+export function arc(u: number): number {
+  const p = 4 * u * (1 - u);
+  return p * (1.15 - 0.15 * p);
 }
 
 const total = (steps: Step[]) => steps.reduce((n, s) => n + s.ms, 0);
@@ -352,6 +384,7 @@ export class Animator {
   base: Base = 'idle';
   private baseT0 = 0;
   private settleUntil = 0;
+  private leanUntil = 0;
   private clip: { name: ClipName; t0: number; length: number } | null = null;
   /** With reduced motion: no bobbing, bouncing or arcs, only faces and arm poses. */
   reduced: boolean;
@@ -383,8 +416,14 @@ export class Animator {
       this.baseT0 = now;
     }
     // Stopping: one frame where the weight settles, instead of snapping to a stand.
-    if (loops(prev) && next === 'idle') this.settleUntil = now + (prev === 'run' ? 120 : 80);
+    // 2026-12-03: a little longer (was 80 / 120 ms) so stopping eases out instead of snapping.
+    if (loops(prev) && next === 'idle') this.settleUntil = now + (prev === 'run' ? 180 : 130);
     else this.settleUntil = 0;
+    // Starting from a stand: lean into the first step for a moment instead of jumping straight
+    // into a full stride.
+    this.leanUntil = !loops(prev) && loops(next) && !this.reduced ? now + 90 : 0;
+    // ...and the stride itself starts once the lean is done, on its first frame.
+    if (this.leanUntil) this.baseT0 = this.leanUntil;
     // Starting to move (or lying down) cuts off a gesture; a jump can carry on into a walk.
     if (this.clip && (next === 'sleep' || (loops(next) && this.clip.name !== 'jump') || (next === 'sit' && !CLIPS[this.clip.name].seated))) this.clip = null;
     this.base = next;
@@ -423,7 +462,7 @@ export class Animator {
         if (!this.reduced)
           for (const [start, len, h] of def.air ?? []) {
             const u = (t - start) / len;
-            if (u > 0 && u < 1) lift = Math.max(lift, Math.round(4 * h * u * (1 - u)));
+            if (u > 0 && u < 1) lift = Math.max(lift, arc(u) * h);
           }
         let frame = this.reduced && s.f !== 'lookR' ? ('stand' as FrameId) : s.f;
         if (this.moving) frame = at(LOOPS[this.base], (now - this.baseT0) % total(LOOPS[this.base])).f;
@@ -431,6 +470,7 @@ export class Animator {
       }
     }
     if (now < this.settleUntil && !this.reduced) return { frame: 'settle', lift: 0, flip: false, clip: null };
+    if (now < this.leanUntil && this.moving) return { frame: 'lean', lift: 0, flip: false, clip: null };
     if (this.reduced && !this.moving) return { frame: 'stand', lift: 0, flip: false, clip: null };
     const loop = LOOPS[this.base];
     const t = (now - this.baseT0) % total(loop);

@@ -73,12 +73,13 @@
 :root[data-motion='reduce'] :is(.room-walk, .room-gim-hop, .room-gim-spin, .room-gim-wiggle, .room-gim-wave, .room-bubble-say) { animation: none !important; }
 
 /* pets wander around your home (2026-11-17) */
-.room-pet { transform: translateX(-50%); animation: room-pet-roam 11s steps(40) infinite; }
-.room-pet-hop { animation: room-pet-hop 0.9s steps(3) infinite; }
+/* 2026-12-03: pets glide (was 40 steps over 11 s, under 4 moves a second) and hop smoothly. */
+.room-pet { transform: translateX(-50%); animation: room-pet-roam 11s ease-in-out infinite; }
+.room-pet-hop { animation: room-pet-hop 0.9s ease-in-out infinite; }
 @keyframes room-pet-roam {
   0%, 12% { translate: 0 0; scale: 1 1; }
   42%, 50% { translate: 160% 0; scale: 1 1; }
-  51%, 62% { translate: 160% 0; scale: -1 1; }
+  50.2%, 62% { translate: 160% 0; scale: -1 1; }
   92%, 100% { translate: 0 0; scale: -1 1; }
 }
 @keyframes room-pet-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8%); } }

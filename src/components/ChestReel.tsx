@@ -21,7 +21,7 @@ interface Tile {
   /** A pixel picture (data URL) of your character wearing it, for clothes. */
   img?: string;
   /** Zoom the picture in on the head (hats, hair, glasses, faces) or the hands (gloves, watches). */
-  zoom?: 'head' | 'hands';
+  zoom?: 'head' | 'hands' | 'feet';
   /** A backdrop: drawn as a little window of its colours behind the character. */
   bg?: string;
   icon?: string;
@@ -56,7 +56,7 @@ function itemTile(item: AvatarItem, look: Character, key: string): Tile {
     THUMBS.set(`${item.id}|${look.skin}|${look.hair}`, img);
   }
   const bg = item.slot === 'backdrop' ? `linear-gradient(160deg, ${item.c1 ?? RARITY[item.rarity].hex}, ${item.c2 ?? '#0f172a'})` : undefined;
-  return { key, rarity: item.rarity, img, name: item.name, zoom: HEAD_SLOTS.has(item.slot) ? 'head' : item.slot === 'hands' ? 'hands' : undefined, bg };
+  return { key, rarity: item.rarity, img, name: item.name, zoom: HEAD_SLOTS.has(item.slot) ? 'head' : item.slot === 'hands' ? 'hands' : item.slot === 'shoes' ? 'feet' : undefined, bg };
 }
 const THUMBS = new Map<string, string>();
 const HEAD_SLOTS = new Set(['hair', 'hairColor', 'headwear', 'face', 'expression', 'skin']);

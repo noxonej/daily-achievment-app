@@ -288,13 +288,13 @@ export function Wardrobe() {
                   <div
                     className="style-plinth relative flex items-center justify-center rounded-[13px] overflow-hidden"
                     // The floor line sits right under the feet, so the character stands on it.
-                    style={{ ['--floor' as string]: HEAD_SLOTS.has(item.slot) ? '101%' : '95%' }}
+                    style={{ ['--floor' as string]: HEAD_SLOTS.has(item.slot) ? '101%' : item.slot === 'shoes' ? '80.5%' : '95%' }}
                   >
                     <Avatar
                       look={{ ...look, [item.slot]: item.id }}
                       size={84}
                       bare={item.slot !== 'backdrop'}
-                      framing={HEAD_SLOTS.has(item.slot) ? 'head' : item.slot === 'backdrop' ? 'full' : 'body'}
+                      framing={HEAD_SLOTS.has(item.slot) ? 'head' : item.slot === 'backdrop' ? 'full' : item.slot === 'shoes' ? 'feet' : 'body'}
                       className={isOwnedItem || isTrying ? '' : 'saturate-[.75] opacity-90'}
                     />
                     {!isOwnedItem && (

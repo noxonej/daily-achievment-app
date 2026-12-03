@@ -197,7 +197,7 @@ export interface UnlockedAchievement {
   unlockedAt: string;
 }
 
-export type AvatarSlot = 'skin' | 'expression' | 'hair' | 'hairColor' | 'outfit' | 'headwear' | 'face' | 'hands' | 'backdrop' | 'pet';
+export type AvatarSlot = 'skin' | 'expression' | 'hair' | 'hairColor' | 'outfit' | 'headwear' | 'face' | 'hands' | 'shoes' | 'backdrop' | 'pet';
 export type CosmeticSlot = AvatarSlot;
 
 /** The avatar's look: one item id per slot. */
