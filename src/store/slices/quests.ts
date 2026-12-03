@@ -8,6 +8,7 @@ import { buildWeeklyWildcardQuestForWeek } from '../../lib/wildcard';
 import { canSwapDiscover, discoverQuest, pickDiscover, quizXp, rememberSeen } from '../../lib/discover';
 import { discoverById } from '../../data/discover';
 import {  DIFFICULTY_XP } from '../../lib/xp';
+import { CUSTOM_QUEST_XP, builtInXp, questSlug, ruledXp } from '../../lib/questCatalog';
 import { checkNote, noteDone } from '../../lib/questRules';
 import type { Action } from '../actions';
 import {  recomputeDailyLog, recomputeWeeklyLog, mondayKey, currentProgress, withProgress, withQuestDone, periodKeyOf } from '../state';
@@ -192,16 +193,19 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
 
 
     case 'ADD_QUEST': {
+      // Library picks keep their difficulty's XP (never more than the built-in quest gives);
+      // anything typed by you is a custom quest: exactly 5 XP (master plan task 4).
+      const builtIn = action.quest.lib ? builtInXp(action.quest.title) : null;
       const q: Quest = {
         id: `custom-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
         title: action.quest.title,
         description: action.quest.description,
         frequency: action.quest.frequency,
         difficulty: action.quest.difficulty,
-        xp: DIFFICULTY_XP[action.quest.difficulty],
+        xp: builtIn === null ? CUSTOM_QUEST_XP : Math.min(builtIn, DIFFICULTY_XP[action.quest.difficulty] ?? builtIn),
         icon: action.quest.icon || (action.quest.frequency === 'daily' ? '🎯' : '🏔️'),
         category: action.quest.category || 'Custom',
-        custom: true,
+        custom: builtIn === null,
         archived: false,
         createdAt: new Date().toISOString(),
         promptForNote: action.quest.promptForNote,
@@ -222,10 +226,15 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
         quests: state.quests.map((q) => {
           if (q.id !== action.questId) return q;
           // Editing a quest makes what you typed its real version, so drop today's twist.
-          const updated = { ...q, ...action.updates };
+          const { lib: _lib, ...updates } = action.updates;
+          void _lib;
+          const updated: Quest = { ...q, ...updates };
           delete updated.twist;
-          if (!action.updates.verify && 'verify' in action.updates) delete updated.verify;
-          if (action.updates.difficulty) updated.xp = DIFFICULTY_XP[action.updates.difficulty];
+          if (!updates.verify && 'verify' in updates) delete updated.verify;
+          // A built-in quest whose title you change becomes your own custom quest (5 XP). Changing
+          // the difficulty never takes a quest above its built-in XP, and custom quests stay at 5.
+          if (!q.custom && updates.title !== undefined && ![q.title, q.twist?.baseTitle].some((t) => t !== undefined && questSlug(t) === questSlug(updates.title!))) updated.custom = true;
+          updated.xp = updated.custom ? CUSTOM_QUEST_XP : builtInXp(updated.title) === null ? q.xp : ruledXp(updated);
           return updated;
         }),
       };

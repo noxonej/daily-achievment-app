@@ -18,6 +18,17 @@
 const MAX_QUEST_XP = 200;
 const MAX_DAY_XP = 3000;
 const MAX_DAY_QUESTS = 40;
+/**
+ * Custom quests (master plan task 4, 2026-12-03): exactly 5 XP, and at most MAX_CUSTOM_DAY of them
+ * count a day, so making, deleting and re-making quests can't farm XP or competition points.
+ * Built-in quests send `lib` (a slug of their built-in title); the server caps them at that quest's
+ * XP from questCatalog.json (×1.5 for a critical hit). An unknown or missing `lib` = custom.
+ * The same `lib` counts once a day, so copies of one library quest don't add up.
+ */
+const CUSTOM_XP = 5;
+const MAX_CUSTOM_DAY = 10;
+const CRIT = 1.5;
+const CATALOG = require('./questCatalog.json');
 const KINDS = ['check', 'checkin', 'session', 'evening', 'photo', 'steps', 'quiz', 'note', 'count', 'timer'];
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -48,17 +59,24 @@ function isoWeek(day) {
 /** Checks a claim. Returns { ok: true, claim } or { ok: false, reason }. Pure, so it is unit-tested. */
 function validateClaim(input, nowMs) {
   const data = input && typeof input === 'object' ? input : {};
-  const { questId, day, tz, xp, kind } = data;
+  const { questId, day, tz, xp, kind, lib } = data;
   if (typeof questId !== 'string' || !/^[A-Za-z0-9_.:-]{1,80}$/.test(questId)) return { ok: false, reason: 'bad-quest' };
   if (typeof day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return { ok: false, reason: 'bad-day' };
   if (!Number.isInteger(tz) || tz < -840 || tz > 840) return { ok: false, reason: 'bad-tz' };
   if (!Number.isFinite(xp) || xp < 0) return { ok: false, reason: 'bad-xp' };
   if (typeof kind !== 'string' || !KINDS.includes(kind)) return { ok: false, reason: 'bad-kind' };
+  if (lib !== undefined && (typeof lib !== 'string' || !/^[a-z0-9-]{1,60}$/.test(lib))) return { ok: false, reason: 'bad-lib' };
   const today = localDay(nowMs, tz);
   if (day > today) return { ok: false, reason: 'future' };
   // Yesterday is still accepted (a phone that was offline over midnight); anything older is not.
   if (day < today && day !== localDay(dayStartMs(today, tz) - 12 * 3600000, tz)) return { ok: false, reason: 'too-old' };
-  return { ok: true, claim: { questId, day, week: isoWeek(day), xp: Math.min(MAX_QUEST_XP, Math.round(xp)), kind } };
+  // The phone says how much XP; the server decides how much counts.
+  const builtIn = typeof lib === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, lib) ? CATALOG[lib] : null;
+  const cap = builtIn === null ? CUSTOM_XP : Math.round(builtIn * CRIT);
+  const weekly = questId.startsWith('w.');
+  // One record per built-in quest a day (copies count once); custom quests keep their own id.
+  const key = builtIn === null ? questId : weekly ? `w.${questId.split('.')[1]}.lib.${lib}`.slice(0, 80) : `lib.${lib}`;
+  return { ok: true, claim: { questId: key, day, week: isoWeek(day), xp: Math.min(MAX_QUEST_XP, cap, Math.round(xp)), kind, custom: builtIn === null } };
 }
 
 /** Applies a valid claim in a transaction. Same quest + day again = no change ("duplicate"). */
@@ -71,12 +89,14 @@ async function applyClaim(db, uid, claim, serverTime) {
     const quests = dayData.quests && typeof dayData.quests === 'object' ? dayData.quests : {};
     const dayXp = Number(dayData.xp) || 0;
     const n = Number(dayData.n) || 0;
+    const nCustom = Number(dayData.nc) || 0;
     const led = ledSnap.exists ? ledSnap.data() : {};
     const ledWeek = typeof led.week === 'string' ? led.week : '';
     const ledWeekXp = Number(led.weekXp) || 0;
     if (quests[claim.questId] !== undefined) return { ok: true, duplicate: true, dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
     if (n >= MAX_DAY_QUESTS || dayXp + claim.xp > MAX_DAY_XP) return { ok: false, reason: 'daily-limit', dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
-    tx.set(dayRef, { quests: { ...quests, [claim.questId]: claim.xp }, xp: dayXp + claim.xp, n: n + 1, at: serverTime });
+    if (claim.custom && nCustom >= MAX_CUSTOM_DAY) return { ok: false, reason: 'custom-limit', dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
+    tx.set(dayRef, { quests: { ...quests, [claim.questId]: claim.xp }, xp: dayXp + claim.xp, n: n + 1, nc: nCustom + (claim.custom ? 1 : 0), at: serverTime });
     // A late claim for last week doesn't move this week's total.
     let week = ledWeek;
     let weekXp = ledWeekXp;
@@ -89,4 +109,4 @@ async function applyClaim(db, uid, claim, serverTime) {
   });
 }
 
-module.exports = { validateClaim, applyClaim, localDay, isoWeek, MAX_QUEST_XP, MAX_DAY_XP, MAX_DAY_QUESTS };
+module.exports = { validateClaim, applyClaim, localDay, isoWeek, MAX_QUEST_XP, MAX_DAY_XP, MAX_DAY_QUESTS, CUSTOM_XP, MAX_CUSTOM_DAY };

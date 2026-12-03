@@ -45,9 +45,10 @@ describe('loading old saves (migration safety)', () => {
     const stats = computeDerivedStats(s);
     expect(stats.totalXp).toBe(40); // past days keep exactly what they earned
     expect(stats.currentStreak).toBe(2);
-    // The old water quest becomes a glasses counter, and quest XP got the +50% from v7.
+    // The old water quest becomes a glasses counter. "Practice guitar" is your own quest, so from
+    // v8 (2026-12-03) it gives 5 XP from now on; the past 40 XP stay.
     expect(s.quests.find((q) => q.id === 'default-0')?.measure?.unit).toBe('glasses');
-    expect(s.quests.find((q) => q.id === 'my-1')?.xp).toBe(30);
+    expect(s.quests.find((q) => q.id === 'my-1')?.xp).toBe(5);
   });
 
   it('keeps the original save untouched and works with the app afterwards', () => {

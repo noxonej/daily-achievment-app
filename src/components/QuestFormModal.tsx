@@ -3,9 +3,9 @@ import { needsProof, verifyRuleFor } from '../lib/verify';
 import type { QuestVerify } from '../lib/types';
 import { STAT_IDS, STATS, questStats, type StatId } from '../lib/irlStats';
 import { L, isLt } from '../lib/lang';
+import { questSlug, ruledXp } from '../lib/questCatalog';
 import { Modal } from './Modal';
 import type { Difficulty, Frequency, Quest } from '../lib/types';
-import { DIFFICULTY_LABEL, DIFFICULTY_XP } from '../lib/xp';
 import { Icon, IconGrid } from './Icon';
 import { UNIT_META } from '../lib/measure';
 import type { MeasureUnit, QuestMeasure } from '../lib/types';
@@ -72,6 +72,9 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
   }
   const icons = ICONS.includes(icon) ? ICONS : [icon, ...ICONS];
 
+  // Editing a built-in quest with its own title kept: it keeps its XP. Anything else is custom (5 XP).
+  const keepsTitle = !!initial && [initial.title, initial.twist?.baseTitle].some((t) => t !== undefined && questSlug(t) === questSlug(title.trim()));
+  const builtInEdit = initial && !initial.custom && keepsTitle ? ruledXp({ ...initial, difficulty }) : null;
   const numberInvalid = kind === 'number' && !(targetNum > 0);
 
   function handleSubmit() {
@@ -218,25 +221,14 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
           </div>
         </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">Difficulty</label>
-          <div className="grid grid-cols-4 gap-2">
-            {(['easy', 'medium', 'hard', 'epic'] as Difficulty[]).map((d) => (
-              <button
-                key={d}
-                onClick={() => setDifficulty(d)}
-                className={`rounded-lg border px-2 py-2 text-xs font-semibold transition ${
-                  difficulty === d
-                    ? 'border-amber-400 bg-amber-500/20 text-amber-200'
-                    : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/20'
-                }`}
-              >
-                {DIFFICULTY_LABEL[d]}
-                <span className="block text-[10px] text-slate-500">+{DIFFICULTY_XP[d]} XP</span>
-              </button>
-            ))}
-          </div>
-        </div>
+        {/* Master plan task 4: no difficulty picker. Your own quests give 5 XP; library ones keep theirs. */}
+        <p className="rounded-xl bg-white/[0.04] px-3 py-2.5 text-[13px] text-slate-300" role="note">
+          {builtInEdit
+            ? L(`Library quest · ${builtInEdit} XP`, `Bibliotekos užduotis · ${builtInEdit} XP`)
+            : initial && !initial.custom
+              ? L('A new title makes this a custom quest · 5 XP', 'Pakeitus pavadinimą tai taps tavo užduotimi · 5 XP')
+              : L('Custom quest · 5 XP — pick from the library for more.', 'Tavo užduotis · 5 XP — daugiau XP gausi pasirinkęs iš bibliotekos.')}
+        </p>
 
         <div>
           <label className="block text-xs font-semibold text-slate-400 mb-1.5">How is it completed?</label>
