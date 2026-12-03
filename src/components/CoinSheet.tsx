@@ -4,6 +4,7 @@ import { L } from '../lib/lang';
 import { Modal } from './Modal';
 import { Coin } from './Coin';
 import { Icon } from './Icon';
+import { VEHICLES } from '../world/catalog';
 
 /**
  * "What are coins?" (2026-12-01). Opens from the coin balance. Explains, with your own numbers:
@@ -23,6 +24,8 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
     [L('Your own rewards', 'Tavo apdovanojimai'), b.rewards],
     [L('Streak shields', 'Serijos skydai'), b.shields],
   ];
+  // Latest sales first (world/sell.ts); "Where they went" already counts them as money back.
+  const sales = [...(state.world?.sales ?? [])].reverse().slice(0, 8);
   const spentTotal = spent.reduce((a, [, v]) => a + v, 0);
   const kind = { decor: L('furniture', 'baldai'), vehicle: L('vehicle', 'transportas'), home: L('home', 'namai') };
 
@@ -67,6 +70,20 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
             </ul>
           )}
         </section>
+
+        {sales.length > 0 && (
+          <section>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">{L('Sold', 'Parduota')}</p>
+            <ul className="space-y-1">
+              {sales.map((s) => (
+                <li key={s.tx} className="flex items-center gap-2 text-[13px]">
+                  <span className="flex-1 min-w-0 truncate text-slate-300">{L(`Sold ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Parduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`)}</span>
+                  <span className="tabular-nums font-semibold text-white">+{n(s.coins)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section>
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">{L('What you can buy', 'Ką gali nusipirkti')}</p>
