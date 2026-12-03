@@ -10,9 +10,16 @@
  * Firebase is in "monitor" mode, requests without a token still work, so turning this on can't
  * lock anybody out. Failures are silent: the request just goes without the header.
  */
-const SITE_KEY: string = (import.meta.env.VITE_APPCHECK_SITE_KEY as string | undefined) || '';
+/**
+ * The two public values from SECURITY.md → App Check. Paste them here (they are not secrets: every
+ * visitor's browser sees them). Empty = App Check stays off. Build-time env vars win when set.
+ */
+export const APPCHECK_SITE_KEY_DEFAULT = '';
 /** The web app id from Firebase → Project settings → Your apps (looks like 1:5055…:web:abc123). */
-const APP_ID: string = (import.meta.env.VITE_FIREBASE_APP_ID as string | undefined) || '';
+export const FIREBASE_APP_ID_DEFAULT = '';
+
+const SITE_KEY: string = (import.meta.env.VITE_APPCHECK_SITE_KEY as string | undefined) || APPCHECK_SITE_KEY_DEFAULT;
+const APP_ID: string = (import.meta.env.VITE_FIREBASE_APP_ID as string | undefined) || FIREBASE_APP_ID_DEFAULT;
 const PROJECT_ID: string = (import.meta.env.VITE_FIREBASE_PROJECT_ID as string | undefined) || 'squzo-861ad';
 const API_KEY: string = (import.meta.env.VITE_FIREBASE_API_KEY as string | undefined) || 'AIzaSyDUDTAX2zxf_mVHVILcaiBe_nPiR9dLuG8';
 
@@ -22,7 +29,33 @@ interface Grecaptcha {
   enterprise: { ready: (cb: () => void) => void; execute: (key: string, o: { action: string }) => Promise<string> };
 }
 
-let cached: { token: string; expiresAt: number } | null = null;
+/**
+ * Tokens are kept in localStorage until they expire, so reopening the app reuses one instead of
+ * asking reCAPTCHA again. That matters for cost: the free reCAPTCHA allowance is 10,000 checks a
+ * month, and every new token is one check.
+ */
+const STORE_KEY = 'squzo-appcheck';
+type Cached = { token: string; expiresAt: number };
+function readStored(): Cached | null {
+  try {
+    const raw = globalThis.localStorage?.getItem(STORE_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw) as Partial<Cached> & { appId?: string };
+    if (typeof v.token !== 'string' || typeof v.expiresAt !== 'number' || v.appId !== APP_ID) return null;
+    return { token: v.token, expiresAt: v.expiresAt };
+  } catch {
+    return null;
+  }
+}
+function writeStored(c: Cached): void {
+  try {
+    globalThis.localStorage?.setItem(STORE_KEY, JSON.stringify({ ...c, appId: APP_ID }));
+  } catch {
+    /* private mode or full storage: memory cache still works */
+  }
+}
+
+let cached: Cached | null = null;
 let pending: Promise<string | null> | null = null;
 let scriptPromise: Promise<Grecaptcha | null> | null = null;
 let failedUntil = 0;
@@ -57,15 +90,18 @@ async function fetchToken(): Promise<string | null> {
   if (!res.ok) return null;
   const j = (await res.json()) as { token?: string; ttl?: string };
   if (typeof j.token !== 'string') return null;
-  // ttl looks like "3600s". Refresh 5 minutes early.
+  // ttl looks like "3600s" (set in Firebase → App Check → Apps → token time to live).
   const ttl = Math.max(60, parseFloat(j.ttl ?? '3600') || 3600);
-  cached = { token: j.token, expiresAt: Date.now() + (ttl - 300) * 1000 };
+  // Refresh 5 minutes early (or at half-life for very short tokens).
+  cached = { token: j.token, expiresAt: Date.now() + Math.max(ttl / 2, ttl - 300) * 1000 };
+  writeStored(cached);
   return j.token;
 }
 
 /** A fresh App Check token, or null (not configured, offline, blocked…). Never throws. */
 export async function appCheckToken(): Promise<string | null> {
   if (!appCheckConfigured()) return null;
+  cached ??= readStored();
   if (cached && cached.expiresAt > Date.now()) return cached.token;
   if (Date.now() < failedUntil) return null;
   pending ??= fetchToken()
