@@ -31,6 +31,17 @@ try {
 window.addEventListener('error', (e) => console.error('[Squzo] Uncaught error:', e.error ?? e.message))
 window.addEventListener('unhandledrejection', (e) => console.error('[Squzo] Unhandled promise rejection:', e.reason))
 
+// Long-press on a picture: no Save image / Copy menu (Android Chrome, desktop right-click).
+// Text fields keep their normal menu so copy and paste still work.
+document.addEventListener('contextmenu', (e) => {
+  const t = e.target as Element | null
+  if (t && t.closest && t.closest('img, svg, canvas, picture, video')) e.preventDefault()
+})
+document.addEventListener('dragstart', (e) => {
+  const t = e.target as Element | null
+  if (t && t.closest && t.closest('img, svg, canvas')) e.preventDefault()
+})
+
 // Rewards use server-checked time, so moving the phone's clock can't replay days (overhaul stage 1).
 startClockGuard()
 createRoot(document.getElementById('root')!).render(
