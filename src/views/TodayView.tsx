@@ -48,6 +48,7 @@ import { WellnessRow } from '../components/today/WellnessRow';
 import { proofFor } from '../lib/proof';
 import { verifyUi } from '../lib/verifyUi';
 import { RewardTiles } from '../components/today/RewardTiles';
+import { BoostChips } from '../components/today/Boosts';
 import { opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
 
@@ -185,6 +186,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         }}
         extras={
           <>
+            <BoostChips />
             {(state.streakShields ?? 0) > 0 && (
               <span aria-label={`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title="Protects your streak if you miss two days">
                 <Icon name="🛡" size={12} />

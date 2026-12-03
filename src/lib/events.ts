@@ -18,6 +18,8 @@ import { todayKey } from './date';
 export interface CalendarReward {
   coins?: number;
   chest?: boolean;
+  /** A boost for your inventory (master plan task 5): XP ×2, coins ×2, or one of each. */
+  boost?: 'xp' | 'coin' | 'both';
   /** A limited World item (decor id). */
   item?: string;
 }
@@ -47,28 +49,28 @@ export const CHRISTMAS: SeasonalEvent = {
   calendar: [
     { item: 'plant-xmastree' }, // 1: your Christmas tree
     { coins: 30 },
-    { coins: 40 },
+    { boost: 'xp' }, // 3: XP boost ×2 (was coins until 2026-12-03)
     { coins: 30 },
     { chest: true },
     { item: 'col-snowglobe' }, // 6: St Nicholas
     { coins: 40 },
     { coins: 50 },
-    { coins: 30 },
+    { boost: 'coin' }, // 9: coin boost ×2 (was coins until 2026-12-03)
     { chest: true },
     { coins: 40 },
     { item: 'art-wreath' }, // 12
     { coins: 50 },
     { coins: 40 },
     { chest: true },
-    { coins: 50 },
+    { boost: 'xp' }, // 16: XP boost ×2 (was coins until 2026-12-03)
     { coins: 40 },
     { item: 'lamp-xmascandles' }, // 18
     { coins: 60 },
     { chest: true },
     { coins: 60 },
-    { coins: 70 },
+    { boost: 'coin' }, // 22: coin boost ×2 (was coins until 2026-12-03)
     { coins: 80 },
-    { item: 'rug-xmas', coins: 150, chest: true }, // 24: Christmas Eve
+    { item: 'rug-xmas', coins: 150, chest: true, boost: 'both' }, // 24: Christmas Eve, both boosts too
   ],
 };
 

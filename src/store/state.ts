@@ -182,6 +182,21 @@ export function setBonusPct(pct: number) {
  * Locks each newly ticked quest's XP for the period (overhaul stage 1): editing a quest's difficulty
  * after ticking it can't raise what it already earned. A lock stays for the whole day/week.
  */
+/** Extra XP and coins from boosts for the quests stamped as boosted (custom quests never), at most `cap` each. */
+export function boostExtras(earned: Array<{ quest: Quest; xp: number }>, xpIds: string[] | undefined, coinIds: string[] | undefined, cap: number): { xp: number; coins: number } {
+  if (!xpIds?.length && !coinIds?.length) return { xp: 0, coins: 0 };
+  const x = new Set(xpIds ?? []);
+  const c = new Set(coinIds ?? []);
+  let xp = 0;
+  let coins = 0;
+  for (const e of earned) {
+    if (e.quest.custom) continue;
+    if (x.has(e.quest.id)) xp += e.xp;
+    if (c.has(e.quest.id)) coins += e.xp;
+  }
+  return { xp: Math.min(xp, Math.max(0, cap)), coins: Math.min(coins, Math.max(0, cap)) };
+}
+
 function lockXp(quests: Quest[], ids: string[], existing?: Record<string, number>): Record<string, number> | undefined {
   let locked = existing;
   for (const id of ids) {
@@ -221,12 +236,16 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
   });
   // B8: at most DAILY_TYPE_CAP XP a day per quest type (Body, Mind, ...).
   const { xp: xpEarned, lost } = cappedXp(earned);
+  // Boosts (lib/boosts.ts): quests finished under an XP boost give their XP once more, under a coin
+  // boost their coins once more. Custom quests stay at exactly 5. Never more than the day's capped XP.
+  const { xp: boostXp, coins: boostCoins } = boostExtras(earned, existing?.xpBoosted, existing?.coinBoosted, xpEarned);
   const perfectDay = activeDaily.length > 0 && activeDaily.every((q) => completedQuestIds.includes(q.id));
   return {
     ...existing,
     date: dateKey,
     completedQuestIds,
-    xpEarned: Math.round(xpEarned * (existing?.xpBoost ?? 1) * (1 + currentBonusPct / 100)),
+    xpEarned: Math.round(xpEarned * (existing?.xpBoost ?? 1) * (1 + currentBonusPct / 100)) + boostXp,
+    boostCoins: boostCoins || undefined,
     ...(currentBonusPct > 0 ? { bonusPct: currentBonusPct } : {}),
     ...(lockedXp ? { lockedXp } : {}),
     unproven: unproven.length ? unproven : undefined,
@@ -243,16 +262,20 @@ export function recomputeWeeklyLog(quests: Quest[], completedQuestIds: string[],
   const wKey = weekKey();
   const unproven = (existing?.unproven ?? []).filter((id) => completedQuestIds.includes(id));
   const lockedXp = lockXp(quests, completedQuestIds, existing?.lockedXp);
-  const xpEarned = completedQuestIds.reduce((sum, id) => {
+  const earned = completedQuestIds.flatMap((id) => {
     const q = unproven.includes(id) ? undefined : quests.find((x) => x.id === id);
-    return sum + (q ? (q.custom ? lockedXp?.[id] ?? q.xp : questReward(wKey, id, lockedXp?.[id] ?? q.xp).xp) : 0);
-  }, 0);
+    return q ? [{ quest: q, xp: q.custom ? lockedXp?.[id] ?? q.xp : questReward(wKey, id, lockedXp?.[id] ?? q.xp).xp }] : [];
+  });
+  const baseXp = earned.reduce((n, e) => n + e.xp, 0);
+  const { xp: boostXp, coins: boostCoins } = boostExtras(earned, existing?.xpBoosted, existing?.coinBoosted, baseXp);
+  const xpEarned = baseXp + boostXp;
   const perfectWeek = activeWeekly.length > 0 && activeWeekly.every((q) => completedQuestIds.includes(q.id));
   return {
     ...existing,
     weekKey: wKey,
     completedQuestIds,
     xpEarned,
+    boostCoins: boostCoins || undefined,
     ...(lockedXp ? { lockedXp } : {}),
     unproven: unproven.length ? unproven : undefined,
     perfectWeek,

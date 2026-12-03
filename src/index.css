@@ -1675,3 +1675,19 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 :root[data-theme='light'] .reward-tile.is-open { background: var(--surface); }
 :root[data-theme='light'] .reward-tile-icon { background: rgb(15 23 42 / 0.05); }
 :root[data-theme='light'] .quote-btn { background: rgb(15 23 42 / 0.05); }
+
+/* Boosts (master plan task 5). */
+.boost-chip { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; border: 1px solid; }
+.boost-chip.boost-xp { color: #c4b5fd; border-color: rgb(167 139 250 / 0.4); background: rgb(167 139 250 / 0.1); }
+.boost-chip.boost-coin { color: #fcd34d; border-color: rgb(251 191 36 / 0.4); background: rgb(251 191 36 / 0.1); }
+.boost-chip.is-on.boost-xp { background: rgb(139 92 246 / 0.28); color: #ede9fe; }
+.boost-chip.is-on.boost-coin { background: rgb(245 158 11 / 0.28); color: #fef3c7; }
+:root[data-theme='light'] .boost-chip.boost-xp { color: #6d28d9; }
+:root[data-theme='light'] .boost-chip.boost-coin { color: #b45309; }
+:root[data-theme='light'] .boost-chip.is-on.boost-xp { color: #4c1d95; }
+:root[data-theme='light'] .boost-chip.is-on.boost-coin { color: #78350f; }
+.boost-row { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: rgb(255 255 255 / 0.04); }
+:root[data-theme='light'] .boost-row { background: rgb(15 23 42 / 0.04); }
+.boost-row-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; }
+.boost-xp .boost-row-icon { background: rgb(167 139 250 / 0.18); color: #a78bfa; }
+.boost-coin .boost-row-icon { background: rgb(251 191 36 / 0.18); color: #f59e0b; }

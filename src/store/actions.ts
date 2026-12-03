@@ -57,7 +57,9 @@ export type Action =
   /** Use a legendary milestone (level 100, 365-day streak...) to take one legendary vehicle. */
   | { type: 'LEGENDARY_PICK'; pickId: string; vehicleId: string }
   /** itemId is the rolled prize, or null when everything is owned (gives bonus coins instead). */
-  | { type: 'OPEN_CHEST'; itemId: string | null; skip?: boolean; worldId?: string }
+  | { type: 'OPEN_CHEST'; itemId: string | null; skip?: boolean; worldId?: string; boost?: 'xp' | 'coin' }
+  /** Switch on a boost you own (master plan task 5). */
+  | { type: 'ACTIVATE_BOOST'; kind: 'xp' | 'coin' }
   | { type: 'SET_QUEST_NOTE'; questId: string; note: string; /** true = the "Mark done" tap, false = undo; left out while typing. */ done?: boolean }
   /** Saves a quest's proof answer for today; the first proof per quest per day gives a small coin bonus. */
   | { type: 'PROOF_QUEST'; questId: string; text: string }

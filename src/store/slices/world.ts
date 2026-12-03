@@ -5,6 +5,7 @@ import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, ti
 import { BUY_XP_SHARE } from '../../lib/xp';
 import { applySale, soldBefore } from '../../world/sell';
 import { nowDate } from '../../lib/clock';
+import { grantBoost } from '../../lib/boosts';
 import { CHEST_DUPLICATE_SHARDS, chestPool, findItem, isOwned, normalizeLook } from '../../data/avatar';
 import {  computeDerivedStats } from '../../lib/stats';
 import type { Action } from '../actions';
@@ -212,6 +213,8 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       if (stats.chestsAvailable <= 0) return state;
       const chestsOpened = (state.chestsOpened ?? 0) + 1;
       if (action.skip) return { ...state, chestsOpened, skipPasses: (state.skipPasses ?? 0) + 1 };
+      // A boost from the chest goes to your inventory; you switch it on yourself (master plan task 5).
+      if (action.boost === 'xp' || action.boost === 'coin') return grantBoost({ ...state, chestsOpened }, action.boost);
       if (action.worldId) {
         const world = worldOf(state);
         if (!worldChestPool(world).some((d) => d.id === action.worldId) && !legendaryPool(world).some((v) => v.id === action.worldId)) return state;

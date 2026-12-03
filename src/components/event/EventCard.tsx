@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { L } from '../../lib/lang';
 import { useApp } from '../../store/AppContext';
 import { activeEvent, calendarDay, eventItems, eventKey, type CalendarReward } from '../../lib/events';
 import { doneByHand } from '../../store/state';
@@ -14,6 +15,8 @@ function rewardText(r: CalendarReward): string {
   if (r.item) parts.push(DECOR.find((d) => d.id === r.item)?.name ?? 'A gift');
   if (r.coins) parts.push(`${r.coins} coins`);
   if (r.chest) parts.push('a chest');
+  if (r.boost === 'xp' || r.boost === 'both') parts.push(L('an XP boost ×2', 'XP stiprintuvas ×2'));
+  if (r.boost === 'coin' || r.boost === 'both') parts.push(L('a coin boost ×2', 'monetų stiprintuvas ×2'));
   return parts.join(' + ');
 }
 

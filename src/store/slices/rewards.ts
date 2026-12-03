@@ -6,6 +6,7 @@ import { addDaysToKey, todayKey } from '../../lib/date';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
+import { activateBoost, grantBoost } from '../../lib/boosts';
 import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
 import { activeEvent, calendarDay, eventKey } from '../../lib/events';
 import { owns, worldOf } from '../../world/catalog';
@@ -37,6 +38,7 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       let next: AppState = { ...state, events: { ...(state.events ?? {}), [key]: [...opened, day] } };
       if (r.coins) next = { ...next, bonusShards: (next.bonusShards ?? 0) + r.coins };
       if (r.chest) next = { ...next, bonusChests: (next.bonusChests ?? 0) + 1 };
+      if (r.boost) next = grantBoost(next, r.boost);
       if (r.item) {
         const world = worldOf(next);
         if (owns(world, r.item)) next = { ...next, bonusShards: (next.bonusShards ?? 0) + 100 };
@@ -50,6 +52,10 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       return next;
     }
 
+
+    case 'ACTIVATE_BOOST': {
+      return activateBoost(state, action.kind);
+    }
 
     case 'GIFT_COINS': {
       if ((state.gifts ?? []).includes(action.id)) return state;

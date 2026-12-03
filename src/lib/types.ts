@@ -177,6 +177,12 @@ export interface DayLog {
   quizWrong?: Record<string, number>;
   /** Quests that repeat an activity already rewarded today (e.g. a second "Meditate"): done, but 0 XP. */
   dupes?: string[];
+  /** Quests finished while an XP boost ×2 was on (lib/boosts.ts, 2026-12-03). */
+  xpBoosted?: string[];
+  /** Quests finished while a coin boost ×2 was on. */
+  coinBoosted?: string[];
+  /** Extra coins from the coin boost on this day's quests (worked out by recomputeDailyLog). */
+  boostCoins?: number;
 }
 
 export interface WeekLog {
@@ -190,6 +196,9 @@ export interface WeekLog {
   verified?: Record<string, Proven>;
   unproven?: string[];
   lockedXp?: Record<string, number>;
+  xpBoosted?: string[];
+  coinBoosted?: string[];
+  boostCoins?: number;
 }
 
 export interface UnlockedAchievement {
@@ -534,6 +543,20 @@ export interface PlacedDecor {
   s?: 's' | 'm' | 'l';
 }
 
+/** XP boost ×2 and coin boost ×2 (master plan task 5). */
+export type BoostKind = 'xp' | 'coin';
+export interface ActiveBoost {
+  /** Trusted ms (lib/clock.ts now()) when it was switched on, and when it ends. */
+  start: number;
+  end: number;
+}
+export interface Boosts {
+  /** Boosts you own and haven't used yet. */
+  xp: number;
+  coin: number;
+  active?: Partial<Record<BoostKind, ActiveBoost>>;
+}
+
 export interface AppState {
   quests: Quest[];
   goals: LongTermGoal[];
@@ -627,6 +650,8 @@ export interface AppState {
   curios?: { found: Record<string, string> };
   /** Knowledge cards read: day → card id (data/knowledge.ts, 2026-12-01). */
   knowledge?: { read: Record<string, string> };
+  /** Boosts you own and the ones running (2026-12-03, optional). */
+  boosts?: Boosts;
 }
 
 /** A challenge quest: what to do each day. */
