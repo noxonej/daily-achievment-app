@@ -2,7 +2,8 @@
 import type { AppState, CustomReward, Redemption } from '../../lib/types';
 import { claimCheckIn } from '../../lib/checkIn';
 import { SEASON_TIERS, claimedTiers, seasonKey, seasonPoints } from '../../lib/seasons';
-import { addDaysToKey, todayKey } from '../../lib/date';
+import { addDaysToKey, todayKey, weekKey } from '../../lib/date';
+import { WEEKLY_PRIZES, prizesOf } from '../../lib/weekly';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
@@ -55,6 +56,15 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
 
     case 'ACTIVATE_BOOST': {
       return activateBoost(state, action.kind);
+    }
+
+    case 'CLAIM_WEEKLY_PRIZE': {
+      // Once per finished week, only for a podium place, amount from our own table (task 7).
+      const prize = WEEKLY_PRIZES[action.place];
+      const paid = prizesOf(state);
+      if (!prize || !/^\d{4}-W\d{2}$/.test(action.week) || action.week >= weekKey() || action.week in paid) return state;
+      const next = { ...state, bonusXp: (state.bonusXp ?? 0) + prize.xp, weeklyPrizes: { ...paid, [action.week]: action.place } };
+      return prize.boost ? grantBoost(next, prize.boost) : next;
     }
 
     case 'GIFT_COINS': {

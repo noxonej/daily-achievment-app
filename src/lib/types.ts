@@ -578,6 +578,8 @@ export interface AppState {
   character: Character;
   /** Saved outfits (master plan task 8, 2026-12-03): named looks that point at items you own. */
   outfits?: SavedOutfit[];
+  /** Weekly friends competition prizes already collected: ISO week → place (task 7). */
+  weeklyPrizes?: Record<string, number>;
   /** Avatar items bought with shards. */
   unlockedCosmeticIds: string[];
   /** Shards paid for each bought item, so later price changes don't change your balance. */
