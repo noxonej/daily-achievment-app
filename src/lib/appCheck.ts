@@ -14,9 +14,9 @@
  * The two public values from SECURITY.md → App Check. Paste them here (they are not secrets: every
  * visitor's browser sees them). Empty = App Check stays off. Build-time env vars win when set.
  */
-export const APPCHECK_SITE_KEY_DEFAULT = '';
+export const APPCHECK_SITE_KEY_DEFAULT = '6LcMqT4uAAAAAOWRjJzGQolBGGnPlP225BWzAtOC';
 /** The web app id from Firebase → Project settings → Your apps (looks like 1:5055…:web:abc123). */
-export const FIREBASE_APP_ID_DEFAULT = '';
+export const FIREBASE_APP_ID_DEFAULT = '1:505583941780:web:8630463959ef5c47515c81';
 
 const SITE_KEY: string = (import.meta.env.VITE_APPCHECK_SITE_KEY as string | undefined) || APPCHECK_SITE_KEY_DEFAULT;
 const APP_ID: string = (import.meta.env.VITE_FIREBASE_APP_ID as string | undefined) || FIREBASE_APP_ID_DEFAULT;

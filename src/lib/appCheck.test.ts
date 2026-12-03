@@ -2,19 +2,23 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { appCheckConfigured, appCheckHeaders, fsFetch } from './appCheck';
 
 describe('App Check', () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  it('is off until the site key and app id are set', async () => {
-    expect(appCheckConfigured()).toBe(false);
-    expect(await appCheckHeaders()).toEqual({});
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    localStorage.clear();
   });
 
-  it('fsFetch passes the request through unchanged when off', async () => {
+  it('is on with the built-in Squzo site key and web app id', () => {
+    expect(appCheckConfigured()).toBe(true);
+  });
+
+  it('fsFetch keeps the request as it was when no token can be had (offline, blocked)', async () => {
     const seen: RequestInit[] = [];
     vi.stubGlobal('fetch', async (_u: string, init: RequestInit) => {
       seen.push(init);
       return new Response('{}');
     });
+    // No document in Node: reCAPTCHA can't load, so the header is simply left out.
+    expect(await appCheckHeaders()).toEqual({});
     await fsFetch('https://firestore.googleapis.com/x', { method: 'PATCH', headers: { 'content-type': 'application/json' } });
     expect(seen[0].method).toBe('PATCH');
     expect(seen[0].headers).toEqual({ 'content-type': 'application/json' });
