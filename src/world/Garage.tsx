@@ -231,7 +231,6 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
 
   return (
     <>
-      <CarFund vehicle={isCar(featured) ? featured : (VEHICLES.find((v) => isCar(v) && v.cls === "car") ?? featured)} />
       {refunds.length > 0 && !refundSeen && (
         <div className="rounded-[20px] bg-amber-500/10 p-3.5 flex items-start gap-3 text-[13px]">
           <Icon name="🚗" size={18} className="shrink-0 mt-0.5 text-amber-300" />
@@ -732,6 +731,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           </div>
         </div>
       )}
+
+      {/* real-life savings fund: last, so the in-game garage comes first */}
+      <CarFund vehicle={isCar(featured) ? featured : (VEHICLES.find((v) => isCar(v) && v.cls === "car") ?? featured)} />
 
       {selling && sellingQuote?.ok && (
         <ConfirmDialog
