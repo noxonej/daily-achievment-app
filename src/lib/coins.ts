@@ -34,7 +34,9 @@ export function coinBreakdown(state: AppState, totalXp: number): CoinBreakdown {
   const rewards = (state.redemptions ?? []).reduce((n, r) => n + r.cost, 0);
   const world = worldSpent(state);
   const shields = state.shieldCoinsSpent ?? 0;
-  const bonus = state.bonusShards ?? 0;
+  // Coin boost on quests (lib/boosts.ts): stored per day, so unticking a quest takes it back.
+  const boosted = Object.values(state.dayLogs ?? {}).reduce((n, l) => n + (l.boostCoins ?? 0), 0) + Object.values(state.weekLogs ?? {}).reduce((n, l) => n + (l.boostCoins ?? 0), 0);
+  const bonus = (state.bonusShards ?? 0) + boosted;
   const balance = Math.max(0, totalXp + bonus - style - rewards - world - shields);
   return { fromXp: totalXp, bonus, style, world, rewards, shields, balance };
 }

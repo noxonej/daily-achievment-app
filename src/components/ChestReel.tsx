@@ -13,7 +13,12 @@ import { Icon } from './Icon';
  * around it is just for show. Drawn in Squzo's own pixel style.
  */
 
-export type ReelPrize = { kind: 'item'; item: AvatarItem } | { kind: 'world'; drop: WorldDrop } | { kind: 'skip' } | { kind: 'coins' };
+export type ReelPrize = { kind: 'item'; item: AvatarItem } | { kind: 'world'; drop: WorldDrop } | { kind: 'skip' } | { kind: 'coins' } | { kind: 'boost'; boost: 'xp' | 'coin' };
+
+/** Boost tiles (master plan task 5): XP ×2 in violet, coins ×2 in gold. */
+export function boostTile(kind: 'xp' | 'coin', key: string): Tile {
+  return kind === 'xp' ? { key, rarity: 'epic', icon: '⚡', color: '#a78bfa', name: 'XP boost ×2' } : { key, rarity: 'epic', icon: 'coin', color: '#fbbf24', name: 'Coin boost ×2' };
+}
 
 interface Tile {
   key: string;
@@ -72,6 +77,7 @@ function prizeTile(p: ReelPrize, look: Character): Tile {
       name: p.drop.name,
     };
   if (p.kind === 'skip') return { key: 'win', rarity: 'skip', icon: '⏭', name: 'Skip Pass' };
+  if (p.kind === 'boost') return boostTile(p.boost, 'win');
   return { key: 'win', rarity: 'legendary', icon: 'coin', name: 'Coins' };
 }
 
@@ -96,6 +102,11 @@ export function buildStrip(prize: ReelPrize, lookIn: Partial<Character> | undefi
       continue;
     }
     // A near miss: a legendary just past the prize, so it feels close.
+    // Now and then a boost goes by, so you know chests can hold them.
+    if (i !== WIN_AT + 1 && i !== WIN_AT - 1 && rand() < 0.08) {
+      out.push(boostTile(rand() < 0.55 ? 'xp' : 'coin', `f${i}`));
+      continue;
+    }
     const r = (i === WIN_AT + 1 || i === WIN_AT - 1) && rand() < 0.35 ? 'legendary' : weightedRarity(rand);
     const it = pick(r);
     if (it) out.push(itemTile(it, look, `f${i}`));

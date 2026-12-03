@@ -5,6 +5,9 @@ import { STUDIO_FLOOR, STUDIO_H, STUDIO_W, studioUrl } from '../world/px/studio'
 import { characterUrl } from '../world/px/garage';
 import { avatarPixels } from './PixelAvatar';
 import { useBackToClose } from '../lib/backstack';
+import { rollChestBoost } from '../lib/boosts';
+import type { BoostKind } from '../lib/types';
+import { L } from '../lib/lang';
 import { useApp } from '../store/AppContext';
 import { ownership } from '../store/reducer';
 import type { AvatarSlot, Character } from '../lib/types';
@@ -452,7 +455,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   // undefined = not opened yet, null = coins (everything owned), 'skip' = a Skip Pass.
-  const [prize, setPrize] = useState<AvatarItem | null | 'skip' | { world: WorldDrop } | undefined>(undefined);
+  const [prize, setPrize] = useState<AvatarItem | null | 'skip' | { world: WorldDrop } | { boost: BoostKind } | undefined>(undefined);
   const look = normalizeLook(state.character);
   const ctx = useMemo(() => ownership(state, stats), [state, stats]);
 
@@ -483,14 +486,16 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
     const first = (state.chestsOpened ?? 0) === 0;
     // 0.3%: a legendary vehicle, the rarest thing in Squzo. Rolled before anything else.
     const legend = first ? null : rollLegendary(worldOf(state));
-    const skip = !legend && !first && Math.random() < SKIP_PASS_CHANCE;
+    // About 10% an XP boost ×2, 8% a coin boost ×2 (master plan task 5); never in the lucky first chest.
+    const boost = !legend && !first ? rollChestBoost() : null;
+    const skip = !legend && !first && !boost && Math.random() < SKIP_PASS_CHANCE;
     // Sometimes a chest holds something for your World (home decor, paint or even a vehicle).
-    const worldDrop = legend ?? (!first && !skip && Math.random() < WORLD_DROP_CHANCE ? rollWorldDrop(worldOf(state)) : null);
-    const won = skip || worldDrop ? null : rollChest(ctx, Math.random, first);
+    const worldDrop = legend ?? (!first && !skip && !boost && Math.random() < WORLD_DROP_CHANCE ? rollWorldDrop(worldOf(state)) : null);
+    const won = skip || worldDrop || boost ? null : rollChest(ctx, Math.random, first);
     // The prize is saved the moment you tap, before the animation: closing or reloading the app
     // mid-animation can't re-roll a chest, and a chest can never pay out twice.
-    dispatch({ type: 'OPEN_CHEST', itemId: won?.id ?? null, skip, worldId: worldDrop?.id });
-    setPrize(skip ? 'skip' : worldDrop ? { world: worldDrop } : won);
+    dispatch({ type: 'OPEN_CHEST', itemId: won?.id ?? null, skip, worldId: worldDrop?.id, ...(boost ? { boost } : {}) });
+    setPrize(boost ? { boost } : skip ? 'skip' : worldDrop ? { world: worldDrop } : won);
     // Rarer prizes build up longer: 2 knocks for common/rare, 3 for epic, 4 for legendary or better.
     const rar = worldDrop?.rarity ?? won?.rarity ?? 'rare';
     const n = rar === 'legendary' || rar === 'mythic' ? 4 : rar === 'epic' ? 3 : 2;
@@ -509,11 +514,20 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
     later(k * 260 + 80, burst);
   }
   const drop = prize && typeof prize === 'object' && 'world' in prize ? prize.world : null;
-  const item = prize && prize !== 'skip' && !drop ? (prize as AvatarItem) : null;
-  const r = drop ? RARITY[drop.rarity] : item ? RARITY[item.rarity] : prize === 'skip' ? { ...RARITY.epic, hex: '#14b8a6', text: 'text-teal-300', label: 'Rare drop' } : RARITY.legendary;
+  const boostWon = prize && typeof prize === 'object' && 'boost' in prize ? prize.boost : null;
+  const item = prize && prize !== 'skip' && !drop && !boostWon ? (prize as AvatarItem) : null;
+  const r = drop
+    ? RARITY[drop.rarity]
+    : item
+      ? RARITY[item.rarity]
+      : boostWon
+        ? { ...RARITY.epic, hex: boostWon === 'xp' ? '#a78bfa' : '#f59e0b', text: boostWon === 'xp' ? 'text-violet-300' : 'text-amber-300', label: 'Boost' }
+        : prize === 'skip'
+          ? { ...RARITY.epic, hex: '#14b8a6', text: 'text-teal-300', label: 'Rare drop' }
+          : RARITY.legendary;
   const remaining = stats.chestsAvailable;
   const reelPrize = useMemo<ReelPrize | null>(
-    () => (prize === undefined ? null : drop ? { kind: 'world', drop } : prize === 'skip' ? { kind: 'skip' } : item ? { kind: 'item', item } : { kind: 'coins' }),
+    () => (prize === undefined ? null : boostWon ? { kind: 'boost', boost: boostWon } : drop ? { kind: 'world', drop } : prize === 'skip' ? { kind: 'skip' } : item ? { kind: 'item', item } : { kind: 'coins' }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [prize],
   );
@@ -553,7 +567,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                 ? '\u00a0'
                 : (state.chestsOpened ?? 0) === 0
                 ? 'Your first chest is a lucky one: epic or better!'
-                : 'Common 62% · Rare 26% · Epic 9.5% · Legendary 2.5% · World items · legendary vehicle 0.3%'}
+                : 'Common 62% · Rare 26% · Epic 9.5% · Legendary 2.5% · World items · boosts ~18% · legendary vehicle 0.3%'}
           </p>
         </button>
       ) : (
@@ -571,6 +585,10 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                   </span>
                 )}
               </div>
+            ) : boostWon ? (
+              <div className={`prize-card relative w-[180px] h-[180px] rounded-[28%] flex items-center justify-center chest-prize-rise bg-gradient-to-b ${boostWon === 'xp' ? 'from-violet-500 to-indigo-700' : 'from-amber-400 to-orange-700'}`} style={{ boxShadow: `0 24px 50px -20px #000` }}>
+                <Icon name={boostWon === 'xp' ? '⚡' : '🪙'} size={96} strokeWidth={1.6} className="text-[#fff]" />
+              </div>
             ) : prize === 'skip' ? (
               <div className="prize-card relative w-[180px] h-[180px] rounded-[28%] flex items-center justify-center chest-prize-rise bg-gradient-to-b from-teal-500 to-emerald-700" style={{ boxShadow: `0 24px 50px -20px #000` }}>
                 <Icon name="⏭" size={96} strokeWidth={1.6} className="text-[#fff]" />
@@ -581,9 +599,9 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
               </div>
             )}
           </div>
-          <p className={`chest-stamp mt-7 text-xs font-black uppercase tracking-[0.25em] ${r.text}`}>{legendDrop ? 'Legendary vehicle · 0.3%' : drop ? `${r.label} · World` : item ? r.label : prize === 'skip' ? 'Rare drop' : 'Bonus'}</p>
+          <p className={`chest-stamp mt-7 text-xs font-black uppercase tracking-[0.25em] ${r.text}`}>{legendDrop ? 'Legendary vehicle · 0.3%' : drop ? `${r.label} · World` : item ? r.label : boostWon ? L('Boost', 'Stiprintuvas') : prize === 'skip' ? 'Rare drop' : 'Bonus'}</p>
           <p className="font-display text-3xl font-extrabold text-white mt-1 fade-up [animation-delay:.1s]">
-            {drop ? drop.name : item ? item.name : prize === 'skip' ? 'Skip Pass' : `+${CHEST_DUPLICATE_SHARDS} coins`}
+            {drop ? drop.name : item ? item.name : boostWon === 'xp' ? L('XP boost ×2', 'XP stiprintuvas ×2') : boostWon === 'coin' ? L('Coin boost ×2', 'Monetų stiprintuvas ×2') : prize === 'skip' ? 'Skip Pass' : `+${CHEST_DUPLICATE_SHARDS} coins`}
           </p>
           <p className="text-sm text-slate-400 mt-1 fade-up [animation-delay:.15s] max-w-xs">
             {drop
@@ -596,6 +614,11 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                   : 'A chest-only item for your home. Nobody can buy this one.'
               : item
               ? `New ${AVATAR_SLOTS.find((s) => s.id === item.slot)?.label.toLowerCase()} added to your wardrobe`
+              : boostWon
+                ? L(
+                    `Saved in your boosts. Switch it on from Today when you want ${boostWon === 'xp' ? 'double XP' : 'double coins'} for 24 hours.`,
+                    `Išsaugota tavo stiprintuvuose. Įjunk jį Šiandien skiltyje, kai norėsi ${boostWon === 'xp' ? 'dvigubos XP' : 'dvigubų monetų'} 24 valandoms.`,
+                  )
               : prize === 'skip'
                 ? 'Skip one daily quest on a busy day without losing your streak. Use it from the Today screen.'
                 : "You've collected everything a chest can give!"}

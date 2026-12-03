@@ -7,7 +7,9 @@ import { socialSlice } from './slices/social';
 import type { AppState } from '../lib/types';
 import { legendaryBonus, worldOf } from '../world/catalog';
 import type { Action } from './actions';
-import { setBonusPct } from './state';
+import { recomputeDailyLog, recomputeWeeklyLog, setBonusPct } from './state';
+import { withBoosts } from '../lib/boosts';
+import { todayKey, weekKey } from '../lib/date';
 import { questsSlice } from './slices/quests';
 import { rewardsSlice } from './slices/rewards';
 import { worldSlice } from './slices/world';
@@ -39,7 +41,8 @@ export function reducer(state: AppState, action: Action): AppState {
   setBonusPct(legendaryBonus(worldOf(state)));
   for (const slice of SLICES) {
     const next = slice(state, action);
-    if (next !== undefined) return next;
+    // Boosts (master plan task 5): stamp quests finished while a boost runs, double coin rewards.
+    if (next !== undefined) return next === state ? next : withBoosts(state, next, action, { day: todayKey(), week: weekKey() }, recomputeDailyLog, recomputeWeeklyLog);
   }
   return state;
 }
