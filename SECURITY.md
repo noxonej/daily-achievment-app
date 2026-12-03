@@ -102,11 +102,11 @@ console (steps further down). **Not checked** = can't be seen from the code.
 | ❌ | Redeploy functions: `firebase deploy --only functions` | Custom-quest limits (task 4), weekly competition + `weeklyResults` (task 7) |
 | ❌ | `config/claims.enforce = true` (only when ready, ask Claude first) | Public board only shows verified XP |
 | ❌ | Least-privilege service account (below) | A leaked key can do much less |
-| ❌ | App Check registered (reCAPTCHA Enterprise) + site key and app id sent to Claude | Blocks bots |
+| ✅ | App Check registered (reCAPTCHA Enterprise), values in the app (2026-12-03, monitor mode) | Blocks bots |
 | ❌ | App Check **enforced** for Firestore | Only after the Shortcut question below |
 | ❓ | API key restricted to your website | Others can't use your key from their sites |
 | ❌ | Private vulnerability reporting turned on in GitHub (below) | So the "Report a problem" link works |
-| ❌ | Weekly Firestore backups, kept 8 weeks: one command in [docs/BACKUPS.md](docs/BACKUPS.md) | Get data back after a bad deploy |
+| ✅ | Weekly Firestore backups (Sunday), kept 8 weeks (on since 2026-12-03): one command in [docs/BACKUPS.md](docs/BACKUPS.md) | Get data back after a bad deploy |
 
 ### Not checked
 
