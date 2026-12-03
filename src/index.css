@@ -1578,6 +1578,14 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
    smaller than 16px, so text boxes are at least 16px on touch screens instead of blocking zoom. */
 @layer base {
   input, select, textarea { font-size: 16px; }
+  /* Long-pressing any picture (items, cars, scooters, avatars) must not open the phone's own
+     Share / Save to Photos / Copy Subject menu, which also broke hold-to-buy (2026-12-03). */
+  img, svg, canvas, picture, video {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
 }
 @media (pointer: coarse) {
   :is(input, select, textarea):is(.text-xs, .text-sm, .text-\[11px\], .text-\[14px\], .text-\[15px\]) { font-size: 16px; }
