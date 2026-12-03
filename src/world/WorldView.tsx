@@ -3,7 +3,7 @@ import './world.css';
 import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { PurchaseSheet, PurchaseToast } from './Purchase';
+import { BuyReveal, PurchaseSheet } from './Purchase';
 import { usePixelated } from './px/pixelate';
 import { useApp } from '../store/AppContext';
 import { Segmented } from '../components/Segmented';
@@ -63,7 +63,7 @@ export function WorldView() {
   const toGarage = useIntent('world-garage');
   const [section, setSection] = useState<Section>(toGarage ? 'garage' : 'room');
   const [pending, setPending] = useState<Pending | null>(null);
-  const [toast, setToast] = useState<(Pending & { key: number }) | null>(null);
+  const [reveal, setReveal] = useState<(Pending & { key: number }) | null>(null);
   const [bought, setBought] = useState<{ id: string; key: number; uid?: string } | null>(null);
   const coins = useCountUp(stats.availableShards, 700);
   const [coinInfo, setCoinInfo] = useState(false);
@@ -76,8 +76,10 @@ export function WorldView() {
     const key = Date.now();
     // A new home: go and see it build up.
     if (PROPERTIES.some((x) => x.id === p.id)) setSection('room');
-    setBought({ id: p.id, key, uid });
-    if (p.coins > 0) setToast({ ...p, key });
+    // Paid things get the unlock moment first; the room/garage plays its arrival once it closes,
+    // so you actually see the ride drive in instead of it happening behind the overlay.
+    if (p.coins > 0) setReveal({ ...p, key, uid });
+    else setBought({ id: p.id, key, uid });
   }
   const decorThumb = useCallback(
     (id: string) => {
@@ -134,7 +136,14 @@ export function WorldView() {
           setPending(null);
         }}
       />
-      <PurchaseToast item={toast} onDone={() => setToast(null)} />
+      <BuyReveal
+        item={reveal}
+        decorThumb={decorThumb}
+        onDone={() => {
+          if (reveal) setBought({ id: reveal.id, key: Date.now(), uid: reveal.uid });
+          setReveal(null);
+        }}
+      />
       <CoinSheet open={coinInfo} onClose={() => setCoinInfo(false)} />
     </div>
   );

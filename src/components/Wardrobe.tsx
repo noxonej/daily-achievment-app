@@ -29,7 +29,9 @@ import { ChestArt } from './Chest';
 import { ChestReel, type ReelPrize } from './ChestReel';
 import { OpenBurst, PrizeHalo, StageLight } from './fx/RewardFx';
 import { Icon } from './Icon';
-import { Confetti } from './Confetti';
+import { PixelBurst } from './fx/PixelBurst';
+import { playUnlock, primeSound } from '../lib/focusTimer';
+import '../world/reveal.css';
 import './chest.css';
 import { BUY_XP_SHARE } from '../lib/xp';
 
@@ -143,6 +145,7 @@ export function Wardrobe() {
   const lockedOther = trying.length - buyable.length;
   function buyAll() {
     if (!canBuy) return;
+    primeSound();
     for (const i of buyable) {
       dispatch({ type: 'UNLOCK_COSMETIC', itemId: i.id });
       dispatch({ type: 'EQUIP_COSMETIC', slot: i.slot, itemId: i.id });
@@ -411,30 +414,39 @@ export function Wardrobe() {
 /** The fitting-room moment after buying style items: spin, spotlight, XP back (2026-11-17). */
 function NewLook({ look, items, coins, onDone }: { look: Character; items: AvatarItem[]; coins: number; onDone: () => void }) {
   const xp = Math.round(coins * BUY_XP_SHARE);
+  const [key] = useState(() => Date.now());
   useBackToClose(true, onDone);
   useEffect(() => {
-    const t = setTimeout(onDone, 3800);
+    playUnlock(1);
+    const t = setTimeout(onDone, 3200);
     return () => clearTimeout(t);
   }, [onDone]);
+  // Same pixel unlock moment as World purchases (2026-12-03): flash, shake, pixel confetti, stamp.
   return (
-    <div data-overlay className="theme-dark box-stage fixed inset-0 z-[86] flex flex-col items-center justify-center px-6 backdrop-in" onClick={onDone}>
-      <StageLight tint="#f9a8d4" lit />
-      <span className="box-stage-floor" aria-hidden="true" />
-      <Confetti count={36} />
-      <div className="relative look-spin">
-        <PrizeHalo color="#f9a8d4" big />
-        <div className="relative">
-          <Avatar look={look} size={200} bare alive />
+    <div data-overlay className="br-stage theme-dark fixed inset-0 z-[86] flex flex-col items-center justify-center px-6 overflow-hidden" style={{ ['--ray' as string]: '#f9a8d4' }} onClick={onDone}>
+      <span className="br-vignette" aria-hidden="true" />
+      <span className="pr-rays" aria-hidden="true" />
+      <div className="relative flex flex-col items-center br-shake">
+        <div className="relative look-spin">
+          <span className="br-ring" aria-hidden="true" />
+          <PrizeHalo color="#f9a8d4" big />
+          <div className="relative">
+            <Avatar look={look} size={200} bare alive />
+          </div>
+        </div>
+        <div className="pr-info mt-6 flex flex-col items-center text-center" data-on="">
+          <p className="br-stamp px-label text-[22px] leading-none">New look!</p>
+          <p className="pr-i2 mt-3 font-display text-[26px] font-semibold text-[#fff] text-center">{items.length === 1 ? items[0].name : `${items.length} new items`}</p>
+          {xp > 0 && (
+            <p className="pr-i4 mt-4">
+              <span className="pr-owned num-px text-[20px]">+{xp} XP</span>
+            </p>
+          )}
+          <p className="pr-i5 mt-8 text-[12px] text-slate-500">Tap to continue</p>
         </div>
       </div>
-      <p className="mt-6 px-label text-[11px] text-pink-300">New look</p>
-      <p className="mt-2 font-display text-[26px] font-semibold text-[#fff] text-center">{items.length === 1 ? items[0].name : `${items.length} new items`}</p>
-      {xp > 0 && (
-        <span className="mt-4 rounded-full bg-emerald-400/15 px-3 py-1.5 text-emerald-200">
-          <span className="num-px text-[20px]">+{xp} XP</span>
-        </span>
-      )}
-      <p className="mt-8 text-[12px] text-slate-500">Tap to continue</p>
+      <span className="br-flash" aria-hidden="true" />
+      <PixelBurst fire={key} count={56} colors={['#f9a8d4', '#fcd34d', '#ffffff', '#c4b5fd']} />
     </div>
   );
 }

@@ -106,3 +106,66 @@
 }
 /* small or short phones: the stage shrinks a little so the name and "Owned" stay on screen */
 @media (max-height: 640px) { .pr-pod { scale: .8; } .pr-info { margin-top: 0; } }
+
+/* ---- Buy reveal (2026-12-03): pixel-game unlock moment ----
+   charge (dark silhouette, rim light, knocks) → pop (flash, shake, slam, rings, rays, pixel confetti, stamp). */
+.br-stage { background: radial-gradient(60% 45% at 50% 40%, color-mix(in srgb, var(--ray) 22%, #0b0e15) 0%, #07090e 70%); animation: br-in .18s steps(3, end) both; }
+@keyframes br-in { from { opacity: 0; } to { opacity: 1; } }
+.br-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(closest-side at 50% 42%, transparent 55%, rgba(0, 0, 0, .55)); }
+
+/* build-up: a black shape with a growing glow, rattling harder each knock */
+.br-sil { filter: brightness(0) drop-shadow(0 0 6px var(--ray)) drop-shadow(0 0 2px #fff); }
+.br-sil.pr-soft { filter: brightness(.3) blur(5px) drop-shadow(0 0 8px var(--ray)); }
+.br-charge { animation: br-rattle calc(var(--charge-ms) / var(--knocks)) steps(4, end) var(--knocks) both, br-grow var(--charge-ms) cubic-bezier(.5, 0, 1, .5) both; }
+@keyframes br-rattle {
+  0% { translate: 0 0; rotate: 0deg; }
+  25% { translate: -3px -4px; rotate: -2deg; }
+  50% { translate: 3px 0; rotate: 2deg; }
+  75% { translate: -2px -2px; rotate: -1deg; }
+  100% { translate: 0 0; rotate: 0deg; }
+}
+@keyframes br-grow { from { scale: .72; opacity: .4; } to { scale: .92; opacity: 1; } }
+
+/* the pop: slams in big, squashes, settles; colour comes back from a white-hot frame */
+.br-slam { animation: br-slam .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes br-slam {
+  0% { transform: scale(1.45); }
+  35% { transform: scale(.9, 1.06); }
+  60% { transform: scale(1.05, .97); }
+  100% { transform: none; }
+}
+.br-lit { animation: br-lit .6s steps(6, end) both; }
+@keyframes br-lit {
+  0% { filter: brightness(3) drop-shadow(0 0 18px var(--ray)); }
+  100% { filter: brightness(1) drop-shadow(0 0 10px color-mix(in srgb, var(--ray) 60%, transparent)); }
+}
+.br-shake { animation: br-shake .32s steps(5, end) both; }
+@keyframes br-shake {
+  0% { translate: 0 0; } 20% { translate: -6px 3px; } 40% { translate: 5px -4px; } 60% { translate: -3px 2px; } 80% { translate: 2px -1px; } 100% { translate: 0 0; }
+}
+.is-common .br-shake { animation-duration: .2s; }
+
+/* full-screen white flash, three hard frames */
+.br-flash { position: absolute; inset: 0; pointer-events: none; background: #fff; animation: br-flash .3s steps(3, end) both; }
+@keyframes br-flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+/* square pixel shockwave rings */
+.br-ring { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; pointer-events: none;
+  border: 6px solid var(--ray); image-rendering: pixelated; opacity: 0; animation: br-ring .55s steps(7, end) both; }
+.br-ring-2 { border-color: #fff; border-width: 4px; animation-delay: .12s; }
+@keyframes br-ring { 0% { opacity: 1; transform: scale(.4) rotate(45deg); } 100% { opacity: 0; transform: scale(3.2) rotate(45deg); } }
+
+/* the "NEW RIDE!" stamp */
+.br-stamp { color: #fff; text-shadow: 3px 3px 0 color-mix(in srgb, var(--ray) 80%, #000), -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; letter-spacing: .08em; }
+.pr-info[data-on] > .br-stamp { animation: br-stamp .42s cubic-bezier(.2, 1.6, .4, 1) .05s both; }
+@keyframes br-stamp { 0% { opacity: 0; transform: scale(2.4) rotate(-8deg); } 100% { opacity: 1; transform: rotate(-3deg); } }
+.is-legendary .br-stamp { color: #fde68a; }
+
+:root[data-motion='reduce'] :is(.br-stage, .br-charge, .br-slam, .br-lit, .br-shake, .br-flash, .br-ring, .br-stamp) { animation: none !important; }
+:root[data-motion='reduce'] :is(.br-flash, .br-ring) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.br-stage, .br-charge, .br-slam, .br-lit, .br-shake, .br-flash, .br-ring, .br-stamp) { animation: none !important; }
+  :is(.br-flash, .br-ring) { display: none; }
+}
+.br-pod { width: min(300px, 82vw); height: 200px; }
+@media (max-height: 640px) { .br-pod { height: 150px; scale: .82; } }

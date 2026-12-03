@@ -101,6 +101,45 @@ export function playTick(crit = false) {
   }
 }
 
+/** Call from a tap (pointerdown) so phones allow the sound that follows a moment later. */
+export function primeSound() {
+  if (soundsOn) unlockAudio();
+}
+
+/**
+ * A short 8-bit "unlock" jingle for shop purchases (2026-12-03): a quick square-wave run up and a
+ * final chord. Rarer things get a longer run. Very quiet on purpose; off when Sounds are off.
+ */
+export function playUnlock(level: 0 | 1 | 2 | 3 = 0) {
+  try {
+    if (!soundsOn) return;
+    unlockAudio();
+    if (!audio) return;
+    const now = audio.currentTime;
+    const run = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98].slice(0, 3 + level);
+    const step = 0.06;
+    const note = (freq: number, t: number, len: number, vol: number, type: OscillatorType) => {
+      const o = audio!.createOscillator();
+      const g = audio!.createGain();
+      o.type = type;
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g).connect(audio!.destination);
+      o.start(t);
+      o.stop(t + len + 0.02);
+    };
+    run.forEach((f, i) => note(f, now + i * step, 0.09, 0.05, 'square'));
+    const end = now + run.length * step + 0.02;
+    const top = run[run.length - 1];
+    [top, top * 1.26, top * 1.5].forEach((f) => note(f, end, 0.45 + level * 0.12, 0.035, 'square'));
+    note(top / 2, end, 0.5, 0.06, 'triangle');
+  } catch {
+    // sound is a nice-to-have
+  }
+}
+
 export const focusTimer = {
   open(label?: string) {
     set({ open: true, ...(label !== undefined && !state.endAt && !state.pausedLeftMs ? { label } : {}) });

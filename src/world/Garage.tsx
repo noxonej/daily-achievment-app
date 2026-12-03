@@ -201,7 +201,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
   const myUpgrades = garageUpgradesOf(world);
   // Show the garage when something new arrives in it.
   useEffect(() => {
-    if (bought && !GARAGE_SPOTS.some((g) => g.id === bought.id)) document.querySelector('.garage-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (bought && !GARAGE_SPOTS.some((g) => g.id === bought.id)) document.querySelector('.garage-card')?.scrollIntoView({ behavior: 'instant', block: 'center' });
   }, [bought]);
   const tuned = tunedStats(stage, parts);
   const quote = sellQuote(world, stage.id);
