@@ -1,6 +1,6 @@
 # Squzo security
 
-Last checked: 2026-11-21 (round 2: PRs for parts A1–A11).
+Last checked: 2026-12-03 (master plan task 9, full review below). Before that: 2026-11-21 (round 2, A1–A11).
 
 ## Report a problem
 
@@ -31,6 +31,10 @@ https://github.com/noxonej/daily-achievment-app/security/advisories/new
 | Notification plan + push address | `pushQueue/{random token}` | Only the push sender | No (no name or account in it) |
 | Apple Health steps (if you set up the Shortcut) | `stepsInbox/{random token}` | Whoever has the 32-character token (your app and Shortcut) | No (one number) |
 | Push keys, rules hash | `private/*` | Only the push sender | — |
+| Verified quest totals (week, weekly XP, total XP) | `ledger/{uid}` | Only you. Written only by the `claimQuest` function | No |
+| Which quests the server accepted per day (quest id or built-in quest slug + XP, no titles) | `claims/{uid}/days/{day}` | Only you. Written only by the server | No |
+| Weekly competition score (number of valid quests this week + when) | `weekly/{week}/players/{uid}` | You and your friends. Written only by the server | No |
+| Your frozen weekly result (place, quests, top 3 uids) | `results/{uid}/weeks/{week}` | Only you. Written only by the server | No |
 
 Never sent anywhere: your money numbers, savings, crypto, week plan, diary and notes (except inside
 the encrypted backup).
@@ -53,19 +57,71 @@ Firebase sign-in itself.
 - **No secrets in the code.** The Firebase web API key and the Google OAuth client ID are public by
   design; the rules decide what they may do.
 
-## Console checklist (things only Jonas can do)
+## Full review, 2026-12-03 (master plan task 9)
 
-Status as far as the code can tell on 2026-11-21. ✅ = done, ❌ = still to do, ❓ = check yourself.
+Every line says how it was checked. **Verified** = checked in the code or by running something.
+**Needs fixing** = a real gap in the code. **Needs manual configuration** = only Jonas can do it, in a
+console (steps further down). **Not checked** = can't be seen from the code.
+
+### Verified
+
+| Area | What was checked |
+|---|---|
+| Secrets | Searched every tracked file for private keys, service-account JSON, GitHub/AWS/OpenAI-style tokens and `.env` files: none. The only keys in the code are the Firebase web API key and the Google OAuth client ID, which are public by design (the rules decide what they can do). `FIREBASE_SERVICE_ACCOUNT` lives only in GitHub Actions secrets. |
+| App dependencies | `npm audit --omit=dev` in the app: 0 known vulnerabilities. |
+| Server dependencies | `npm audit --omit=dev` in `functions/`: 1 critical (websocket-driver), 1 low (node-forge), fixed in this PR by `npm audit fix` (lockfile only, same major versions). One moderate (`uuid` inside firebase-admin 12) is left, see Needs fixing. |
+| Code injection | No `dangerouslySetInnerHTML`, `innerHTML =`, `eval` or `new Function` in the app. Links and pictures from others pass `src/lib/url.ts` (http(s) only, Google photos only). |
+| Content Security Policy | Added to the built `index.html` by `vite.config.ts`: scripts only from Squzo (+ hashed inline), Google sign-in and reCAPTCHA; `object-src 'none'`; connections only to Firebase/Google APIs, the Cloud Functions host and CoinGecko. |
+| Database rules | Read `firestore.rules` end to end. Private data (`backups`, `push`, `ledger`, `claims`, `results`, `cheers`, `blocks`) is owner-only. Server-owned data (`ledger`, `claims`, `weekly`, `results`) can't be written from the app at all. Every app write is checked field by field (sizes, ranges, server-clock times). Friendship needs a request from the other person, so nobody can add themselves to your friends. Tested in the emulator by `tests/rules` (CI job `rules`). |
+| Quest rewards (anti-farming) | `functions/claims.js` (tested in `tests/server/claims.test.ts`): one record per quest per day, server clock only (today or yesterday in your time zone), caps per quest / day / count, built-in quests capped at their catalogue XP, custom quests = 5 XP and max 10 a day, copies of one library quest count once. |
+| Weekly competition | `functions/weekly.js` (tested in `tests/server/weekly.test.ts`): score = server-accepted quests only, week locks Monday 12:00 UTC, results frozen once per circle, prizes need 3 real players. The prize amount comes from the app's own table, never from the server document. |
+| Duplicate rewards in the app | Each one-time reward has an id that is remembered: gifts (`state.gifts`), weekly prizes (`weeklyPrizes`), car sales (`tx`), chests/boxes/events (per day), outfits (ids from the screen). Tests cover the "same id twice" case. |
+| Cost limits | `claimQuest` max 10 instances, 20 s; `weeklyResults` once a week; push sender caps 2,000 phones a run. |
+| GitHub Actions | All workflows use `permissions: contents: read` (deploy adds only Pages). No `pull_request_target`. The service-account secret is only used by `push.yml` on schedule / pushes to the default branch, never on pull requests from forks. |
+| Account erase | "Delete my cloud data" also removes the new `weekly` and `results` documents. |
+
+### Needs fixing (in code)
+
+| Issue | Risk | Plan |
+|---|---|---|
+| Rewards live in your own save (local-first app). Someone who edits their phone's storage can give themselves XP or coins. | Low: only affects their own phone. Shared/competitive numbers (weekly competition, verified ledger) are server-checked. | Fine for now. If coins ever buy something real, move the coin balance to the server. |
+| Public "Everyone this week" board still trusts the phone's weekly XP until `config/claims.enforce` is on. | Medium: a cheater can top the public board (friends' weekly competition is already safe). | Turn on enforce once most players run the new app (Needs manual configuration). |
+| Anonymous writes (`stats`, `pushQueue`, `stepsInbox`) need no sign-in. A bot could spam them. | Medium **on the Blaze plan** (each write costs a little). | App Check (below) + the budget alert. |
+| `claimQuest` doesn't require App Check yet. | Low/medium: needs a real Google sign-in anyway. | After App Check works, add `enforceAppCheck: true` to the function. |
+| `uuid` < 11.1.1 inside firebase-admin 12 (moderate). Only affects code that passes a buffer to uuid v3/v5/v6, which Squzo never does. | Low. | Upgrade firebase-admin to 13 in a separate PR and test pushes. |
+| Two push senders run every 15 minutes (GitHub Actions and the deployed `sendReminders` function) and the "already sent" mark wasn't atomic, so a phone could get the same nudge twice. | Low (annoying, not dangerous). | Fixed in the bug-hunt PR (task 10) with a transaction. Also pick one sender. |
+
+### Needs manual configuration (Jonas)
+
+✅ = done, ❌ = still to do, ❓ = check yourself.
 
 | | Setting | Why |
 |---|---|---|
 | ✅ | `FIREBASE_SERVICE_ACCOUNT` secret (push works) | Sends notifications, publishes the rules |
+| ✅ | Blaze plan with a €1 budget alert (Jonas, 2026-11-30) | You get an email before costs grow. A budget warns, it doesn't stop spending |
+| ❌ | Redeploy functions: `firebase deploy --only functions` | Custom-quest limits (task 4), weekly competition + `weeklyResults` (task 7) |
+| ❌ | `config/claims.enforce = true` (only when ready, ask Claude first) | Public board only shows verified XP |
 | ❌ | Least-privilege service account (below) | A leaked key can do much less |
 | ❌ | App Check registered (reCAPTCHA Enterprise) + site key and app id sent to Claude | Blocks bots |
 | ❌ | App Check **enforced** for Firestore | Only after the Shortcut question below |
 | ❓ | API key restricted to your website | Others can't use your key from their sites |
-| ❓ | Billing: Spark (free) plan, or a €5 budget alert on Blaze | Nobody can run up a bill |
-| ❌ | Report a vulnerability turned on in GitHub (Settings → Code security → Private vulnerability reporting → Enable) | So the link above works |
+| ❌ | Private vulnerability reporting turned on in GitHub (below) | So the "Report a problem" link works |
+| ❓ | Firestore backups (optional): Firebase → Firestore → Disaster recovery → enable daily backups, keep 7 days | Get data back after a bad deploy |
+
+### Not checked
+
+- The Firebase and Google Cloud consoles themselves (which rules version is live, Auth → authorized
+  domains, IAM members, OAuth consent screen). Only Jonas can see them.
+- The native app builds (Capacitor): signing keys and store settings.
+- Live attack testing against the real project (no permission to do that).
+
+## Click-by-click: GitHub private vulnerability reporting
+
+1. Open https://github.com/noxonej/daily-achievment-app/settings/security_analysis
+2. Find **Private vulnerability reporting** → click **Enable**.
+3. While you're there: **Dependabot alerts** → **Enable** (emails you when a dependency has a known hole).
+4. Check: https://github.com/noxonej/daily-achievment-app/security/advisories/new should now show a
+   "Report a vulnerability" form.
 
 ### Least-privilege service account (A9)
 
@@ -105,9 +161,10 @@ The code is ready (`src/lib/appCheck.ts`) and does nothing until it has two publ
    a few days. "Verified requests" should become nearly all requests.
 6. **Before enforcing, read this:** enforcement is for the whole of Firestore. The iPhone steps Shortcut
    can't get an App Check token, so enforcing would stop step sync, and so would anyone on an old
-   cached version of the app. On the free Spark plan a bot can't cost you money; the worst case is
-   using up the free daily quota (the app would pause until midnight Pacific time). So: keep monitor
-   mode for now; enforce only if you see abuse, or once step sync moves somewhere else.
+   cached version of the app. Squzo is on the **Blaze** plan now (2026-11-30), so a bot spamming the
+   anonymous collections would cost a little money (the €1 budget alert emails you first). So: keep
+   monitor mode for now, check the App Check chart weekly, and enforce if you see abuse or once step
+   sync moves somewhere else.
 
 ### API key restriction
 
@@ -126,12 +183,13 @@ says **None**, it isn't done yet.
 
 ### Billing / budget alert
 
-How to check: https://console.cloud.google.com/billing/linkedaccount?project=squzo-861ad. If it says
-the project has **no billing account**, you're on the free Spark plan and nothing can be charged. Done.
+Squzo is on **Blaze** (pay as you go) since 2026-11-30, with a €1 budget alert. To check or change it:
 
-If you ever switch to Blaze: Billing → **Budgets & alerts** → **Create budget** → project
-`squzo-861ad` → amount **€5** → alerts at 50%, 90%, 100% → email → **Finish**. (A budget *warns*, it
-doesn't stop spending.)
+1. https://console.cloud.google.com/billing/budgets → pick the billing account linked to `squzo-861ad`.
+2. Click the budget. Check: **Projects** = `squzo-861ad`, amount €1 (or raise it to €5 once real
+   users arrive), alerts at **50%, 90%, 100%**, and **Email alerts to billing admins** ticked.
+3. **Save**. A budget only *warns*, it doesn't stop spending. To also cap it, keep `maxInstances` on
+   the functions (already set) and turn on App Check.
 
 ## Leaderboard server check (A7, proposal, not built)
 
