@@ -6,6 +6,8 @@ import { BUY_XP_SHARE } from '../lib/xp';
 import { Coin } from '../components/Coin';
 import { Icon } from '../components/Icon';
 import { StageLight } from '../components/fx/RewardFx';
+import { PixelBurst } from '../components/fx/PixelBurst';
+import { playUnlock, primeSound } from '../lib/focusTimer';
 import './reveal.css';
 import { VehicleDraw } from './VehicleDraw';
 import { HomeThumb } from './room/Room';
@@ -93,6 +95,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
   const HOLD_MS = 650;
   const fill = (p: number) => btn.current?.style.setProperty('--hold', `${p * 100}%`);
   function down() {
+    primeSound();
     cancelAnimationFrame(raf.current);
     start.current = performance.now();
     setHolding(true);
@@ -204,54 +207,108 @@ function buzz(p: number | number[]) {
   }
 }
 
+const STAMP: Record<Kind, string> = { vehicle: 'New ride!', home: 'New home!', decor: 'New item!', upgrade: 'Upgraded!', garage: 'Built!' };
+const LEVEL: Record<Rarity, 0 | 1 | 2 | 3> = { common: 0, rare: 1, epic: 2, legendary: 3 };
+/** How long the build-up lasts and how long the result stays, by rarity (ms). */
+const CHARGE = [420, 650, 900, 1200];
+const HOLD = [2000, 2300, 2700, 3300];
+
 /**
- * Step 2 (rebuilt 2026-11-27): no more gift box. The thing you bought materialises in its real
- * place (the room builds it up from the floor, a ride drives into the garage, new parts are
- * scanned onto the car) and this small banner says what you got, how rare it is and the XP back.
- * It never covers the scene, closes by itself and can be tapped away.
+ * Step 2 (rebuilt 2026-12-03, Jonas: "I bought a motorcycle and nothing"): a short pixel-game
+ * unlock moment before the thing appears in its real place. The item shows as a dark silhouette
+ * that shakes harder the rarer it is, then a white flash, a screen shake, pixel confetti, light
+ * rays (rare and up), an 8-bit jingle and a "New ride!" stamp. About 2.5 s, tap to skip.
+ * transform/opacity/filter only plus one tiny canvas that stops by itself, so it stays smooth on
+ * low-end Android. When it closes, WorldView lets the room build the item / the ride drive in.
  */
-export function PurchaseToast({ item, onDone }: { item: (Buyable & { key: number }) | null; onDone: () => void }) {
-  const [leaving, setLeaving] = useState(false);
+export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key: number }) | null; onDone: () => void; decorThumb?: (id: string) => ReactNode }) {
+  const [phase, setPhase] = useState<'charge' | 'pop' | 'out'>('charge');
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const done = useRef(onDone);
+  done.current = onDone;
+  const rarity = item ? rarityOf(item) : 'common';
+  const lv = LEVEL[rarity];
+  useBackToClose(!!item, () => close());
+
+  function clear() {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  }
+  function close() {
+    clear();
+    setPhase('out');
+    timers.current.push(setTimeout(() => done.current(), 260));
+  }
+  function pop() {
+    clear();
+    setPhase('pop');
+    playUnlock(lv);
+    buzz(lv >= 2 ? [40, 30, 70] : [35, 25, 40]);
+    timers.current.push(setTimeout(close, HOLD[lv]));
+  }
+
   useEffect(() => {
     if (!item) return;
-    setLeaving(false);
-    buzz([20, 40, 30]);
-    const t1 = setTimeout(() => setLeaving(true), reducedMotion() ? 3200 : 2900);
-    const t2 = setTimeout(onDone, 3300);
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-    };
+    clear();
+    if (reducedMotion()) {
+      setPhase('pop');
+      playUnlock(lv);
+      timers.current.push(setTimeout(close, 2600));
+    } else {
+      setPhase('charge');
+      // little knocks during the build-up
+      for (let k = 1; k <= lv + 1; k++) timers.current.push(setTimeout(() => buzz(12 + k * 4), (CHARGE[lv] / (lv + 2)) * k));
+      timers.current.push(setTimeout(pop, CHARGE[lv]));
+    }
+    return clear;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [item?.key]);
+
   if (!item) return null;
   const kind = kindOf(item.id);
-  const rarity = rarityOf(item);
-  const color = RARITY_COLOR[rarity];
+  // Common grey looks flat on a big moment, so common things glow in their own kind's colour.
+  const color = rarity === 'common' ? LABEL[kind].color : RARITY_COLOR[rarity];
   const xp = Math.round(item.coins * BUY_XP_SHARE);
+  const soft = kind === 'home' || (kind === 'garage' && !VEHICLES.some((v) => v.id === item.id));
+  const popped = phase !== 'charge';
   return createPortal(
-    <div className="fixed inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))] z-[86] flex justify-center px-4 pointer-events-none">
-      <button
-        key={item.key}
-        onClick={onDone}
-        role="status"
-        aria-live="polite"
-        className={`buy-toast theme-dark pointer-events-auto flex items-center gap-3 rounded-2xl pl-2 pr-3.5 py-2 text-left ${leaving ? 'is-leaving' : ''} is-${rarity}`}
-        style={{ ['--rc' as string]: color }}
-      >
-        <span className="buy-toast-icon shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-[#fff]">
-          <Icon name="✓" size={20} strokeWidth={3} />
-        </span>
-        <span className="min-w-0">
-          <span className="flex items-center gap-1.5">
-            <span className="px-label text-[9px]" style={{ color }}>{RARITY_LABEL[rarity]}</span>
-            <span className="px-label text-[9px] text-slate-400">{LABEL[kind].tag}</span>
-          </span>
-          <span className="block font-display text-[16px] font-semibold text-[#fff] leading-tight truncate max-w-[200px]">{item.name}</span>
-          <span className="block text-[11px] text-slate-400">{LABEL[kind].done}</span>
-        </span>
-        {xp > 0 && <span className="shrink-0 num-px text-[18px] text-emerald-300">+{xp} XP</span>}
-      </button>
+    <div
+      data-overlay
+      className={`br-stage theme-dark fixed inset-0 z-[86] flex flex-col items-center justify-center px-6 overflow-hidden ${phase === 'out' ? 'pr-out' : ''} is-${rarity}`}
+      style={{ ['--ray' as string]: color, ['--charge-ms' as string]: `${CHARGE[lv]}ms`, ['--knocks' as string]: lv + 1 }}
+      onClick={() => (phase === 'charge' ? pop() : close())}
+      role="dialog"
+      aria-label={`${STAMP[kind]} ${item.name}`}
+    >
+      <span className="br-vignette" aria-hidden="true" />
+      {popped && lv >= 1 && <span className="pr-rays" aria-hidden="true" />}
+      <div key={popped ? 'p' : 'c'} className={`relative flex flex-col items-center ${popped ? 'br-shake' : ''}`}>
+        <div className="br-pod relative flex items-center justify-center">
+          {popped && <span className="br-ring" aria-hidden="true" />}
+          {popped && lv >= 2 && <span className="br-ring br-ring-2" aria-hidden="true" />}
+          <div className={popped ? 'br-slam' : 'br-charge'}>
+            <div className={`${popped ? 'br-lit' : 'br-sil'} ${soft ? 'pr-soft' : ''}`}>
+              <BuyArt item={item} decorThumb={decorThumb} big />
+            </div>
+          </div>
+        </div>
+        <div className="pr-info mt-4 flex flex-col items-center text-center" data-on={popped ? '' : undefined}>
+          <p className="br-stamp px-label text-[22px] leading-none pr-i1">{STAMP[kind]}</p>
+          <p className="pr-i2 mt-3 font-display text-[26px] font-semibold text-[#fff] leading-tight">{item.name}</p>
+          <p className="pr-i3 mt-2 flex items-center gap-2">
+            <span className="pr-rarity px-label text-[10px]" style={{ color, borderColor: color }}>{RARITY_LABEL[rarity]}</span>
+            <span className="text-[12px] text-slate-400">{LABEL[kind].done}</span>
+          </p>
+          {xp > 0 && (
+            <p className="pr-i4 mt-4">
+              <span className="pr-owned num-px text-[20px]">+{xp} XP</span>
+            </p>
+          )}
+          <p className="pr-i5 mt-6 text-[12px] text-slate-500">Tap to continue</p>
+        </div>
+      </div>
+      {popped && <span className="br-flash" aria-hidden="true" />}
+      <PixelBurst fire={popped ? item.key : 0} count={[28, 44, 64, 96][lv]} colors={[color, '#fcd34d', '#ffffff', color, '#fde68a']} />
     </div>,
     document.body,
   );
