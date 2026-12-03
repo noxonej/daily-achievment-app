@@ -212,6 +212,16 @@ export type CosmeticSlot = AvatarSlot;
 /** The avatar's look: one item id per slot. */
 export type Character = Record<AvatarSlot, string>;
 
+/** A saved outfit: item ids per slot (references, never copies of items). Skin is never part of it. */
+export interface SavedOutfit {
+  id: string;
+  name: string;
+  look: Partial<Record<Exclude<AvatarSlot, 'skin'>, string>>;
+  /** ISO times. */
+  createdAt: string;
+  updatedAt: string;
+}
+
 export type WeekdayId = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
 export type PlanCategory = 'health' | 'eating' | 'mind' | 'study' | 'work' | 'money' | 'personal';
@@ -566,6 +576,8 @@ export interface AppState {
   lastOpenedDate: string;
   wildcardEnabled: boolean;
   character: Character;
+  /** Saved outfits (master plan task 8, 2026-12-03): named looks that point at items you own. */
+  outfits?: SavedOutfit[];
   /** Avatar items bought with shards. */
   unlockedCosmeticIds: string[];
   /** Shards paid for each bought item, so later price changes don't change your balance. */

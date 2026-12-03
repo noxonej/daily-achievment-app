@@ -6,6 +6,7 @@ import { BUY_XP_SHARE } from '../../lib/xp';
 import { applySale, soldBefore } from '../../world/sell';
 import { nowDate } from '../../lib/clock';
 import { grantBoost } from '../../lib/boosts';
+import { MAX_OUTFITS, cleanName, lookToOutfit, outfitsOf, wearOutfit } from '../../lib/outfits';
 import { CHEST_DUPLICATE_SHARDS, chestPool, findItem, isOwned, normalizeLook } from '../../data/avatar';
 import {  computeDerivedStats } from '../../lib/stats';
 import type { Action } from '../actions';
@@ -207,6 +208,50 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       return { ...state, character: { ...normalizeLook(state.character), [action.slot]: action.itemId } };
     }
 
+
+    case 'OUTFIT_SAVE': {
+      const list = outfitsOf(state);
+      if (!action.id || list.some((o) => o.id === action.id) || list.length >= MAX_OUTFITS) return state;
+      const at = nowDate().toISOString();
+      const outfit = { id: action.id.slice(0, 40), name: cleanName(action.name, `Outfit ${list.length + 1}`), look: lookToOutfit(state.character), createdAt: at, updatedAt: at };
+      return { ...state, outfits: [...list, outfit] };
+    }
+
+    case 'OUTFIT_RENAME': {
+      const list = outfitsOf(state);
+      const o = list.find((x) => x.id === action.id);
+      if (!o) return state;
+      const name = cleanName(action.name, o.name);
+      if (name === o.name) return state;
+      return { ...state, outfits: list.map((x) => (x.id === o.id ? { ...x, name, updatedAt: nowDate().toISOString() } : x)) };
+    }
+
+    case 'OUTFIT_UPDATE': {
+      const list = outfitsOf(state);
+      if (!list.some((x) => x.id === action.id)) return state;
+      return { ...state, outfits: list.map((x) => (x.id === action.id ? { ...x, look: lookToOutfit(state.character), updatedAt: nowDate().toISOString() } : x)) };
+    }
+
+    case 'OUTFIT_DUPLICATE': {
+      const list = outfitsOf(state);
+      const o = list.find((x) => x.id === action.id);
+      if (!o || !action.newId || list.some((x) => x.id === action.newId) || list.length >= MAX_OUTFITS) return state;
+      const at = nowDate().toISOString();
+      return { ...state, outfits: [...list, { ...o, look: { ...o.look }, id: action.newId.slice(0, 40), name: cleanName(action.name, o.name), createdAt: at, updatedAt: at }] };
+    }
+
+    case 'OUTFIT_DELETE': {
+      const list = outfitsOf(state);
+      if (!list.some((x) => x.id === action.id)) return state;
+      return { ...state, outfits: list.filter((x) => x.id !== action.id) };
+    }
+
+    case 'OUTFIT_WEAR': {
+      const o = outfitsOf(state).find((x) => x.id === action.id);
+      if (!o) return state;
+      const character = wearOutfit(state.character, o, ownership(state, computeDerivedStats(state)));
+      return { ...state, character };
+    }
 
     case 'OPEN_CHEST': {
       const stats = computeDerivedStats(state);
