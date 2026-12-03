@@ -1,3 +1,4 @@
+import { L } from '../lib/lang';
 import { useEffect } from 'react';
 import { useApp } from '../store/AppContext';
 import { Icon } from './Icon';
@@ -30,7 +31,7 @@ export function CelebrationOverlay() {
         <span className="shrink-0 w-10 h-10 rounded-full bg-amber-500 text-[#fff] flex items-center justify-center"><Icon name={current.icon} size={20} /></span>
         <span className="text-left min-w-0">
           <p className="text-[10px] uppercase tracking-[0.14em] font-bold text-slate-400">
-            {current.kind === 'goal' ? 'Goal Complete' : 'Achievement Unlocked'}
+            {current.kind === 'goal' ? L('Goal Complete', 'Tikslas pasiektas') : L('Achievement Unlocked', 'Naujas pasiekimas')}
           </p>
           <p className="text-sm font-semibold text-white truncate">{current.title}</p>
         </span>

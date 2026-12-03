@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../store/AppContext';
-import { refreshFriends, useFriends, weekXp, type FriendProfile } from '../../lib/friends';
+import { refreshWeeklyNow, useFriends, weekXp, type FriendProfile } from '../../lib/friends';
 import { L } from '../../lib/lang';
 import { nowDate } from '../../lib/clock';
 import { todayKey, weekKey as weekKeyOf } from '../../lib/date';
@@ -106,7 +106,7 @@ export function WeeklyBoard({ me, friends, onVisit, onOptions }: { me: FriendPro
             <Icon name="⏳" size={11} />
             {countdown(end.getTime() - now.getTime())}
           </span>
-          <button onClick={() => void refreshFriends()} aria-label={L('Refresh', 'Atnaujinti')} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
+          <button onClick={() => void refreshWeeklyNow()} aria-label={L('Refresh', 'Atnaujinti')} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
             <Icon name="🔄" size={15} className={f.status === 'loading' ? 'animate-spin' : ''} />
           </button>
         </div>

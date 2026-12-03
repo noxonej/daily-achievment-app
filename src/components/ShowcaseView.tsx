@@ -1,3 +1,4 @@
+import { L } from '../lib/lang';
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Character } from '../lib/types';
@@ -74,7 +75,7 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
         {prog && (
           <div className="mt-3">
             <div className="flex items-baseline justify-between text-[11px] font-semibold tabular-nums text-slate-400">
-              <span>Level {sc.level + 1}</span>
+              <span>{L(`Level ${sc.level + 1}`, `${sc.level + 1} lygis`)}</span>
               <span>
                 {prog.xpIntoLevel.toLocaleString()} / {prog.xpForNextLevel.toLocaleString()} XP
               </span>

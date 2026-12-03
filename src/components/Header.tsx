@@ -1,3 +1,4 @@
+import { L } from '../lib/lang';
 import { useEffect, useRef, useState } from 'react';
 import { Fire } from './fx/Fire';
 import { useApp } from '../store/AppContext';
@@ -203,7 +204,7 @@ function LevelPopover({ onClose, into, need, level }: { onClose: () => void; int
         </div>
       </div>
       <div className="mt-3 flex items-baseline justify-between text-[11px] tabular-nums">
-        <span className="font-bold text-white">Level {level}</span>
+        <span className="font-bold text-white">{L(`Level ${level}`, `${level} lygis`)}</span>
         <span className="text-slate-400">{into} / {need} XP</span>
       </div>
       <div className="mt-1 h-1.5 rounded-full bg-white/10 overflow-hidden">

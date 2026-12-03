@@ -467,6 +467,11 @@ async function syncGlobal(ctx: Ctx, me: FriendProfile) {
  * week's result is ready.
  */
 let weeklyAt = 0;
+/** The refresh button on the board: read the scores again now, not after the 3-minute wait. */
+export function refreshWeeklyNow() {
+  weeklyAt = 0;
+  return refreshFriends();
+}
 async function syncWeekly(ctx: Ctx, me: FriendProfile, friendIds: string[]) {
   const week = weekKey();
   if (Date.now() - weeklyAt < 3 * 60_000 && current.weekly?.week === week) return;

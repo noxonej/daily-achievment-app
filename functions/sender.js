@@ -112,16 +112,23 @@ async function runOnce(db, webpush, now = Date.now(), opts = {}) {
         return;
       }
       const sentRef = db.doc(`pushSent/${doc.id}`);
-      const sentDoc = await sentRef.get();
-      const sent = (sentDoc.exists && sentDoc.data().tags) || {};
-      // A test message (started by hand) goes to every phone right away.
-      const msg = opts.test ? { tag: `test-${now}`, title: 'Squzo is connected ✅', body: 'Notifications work. Your daily nudges will show up here.' } : pick(s, sent, now);
+      // Pick and mark in one transaction (2026-12-03): two senders can run at the same moment (the
+      // GitHub Actions loop and the sendReminders function, both every 15 minutes). Reading and then
+      // writing separately let both pick the same message, so a phone got the nudge twice.
+      const msg = await db.runTransaction(async (tx) => {
+        const sentDoc = await tx.get(sentRef);
+        const sent = (sentDoc.exists && sentDoc.data().tags) || {};
+        // A test message (started by hand) goes to every phone right away.
+        const m = opts.test ? { tag: `test-${now}`, title: 'Squzo is connected ✅', body: 'Notifications work. Your daily nudges will show up here.' } : pick(s, sent, now);
+        if (!m) return null;
+        // Mark first, so a slow or repeated run can never send the same message twice.
+        const keep = Object.keys(sent).sort().slice(-40);
+        const tags = Object.fromEntries(keep.map((k) => [k, true]));
+        tags[m.tag] = true;
+        tx.set(sentRef, { tags });
+        return m;
+      });
       if (!msg) return;
-      // Mark first, so a slow or repeated run can never send the same message twice.
-      const keep = Object.keys(sent).sort().slice(-40);
-      const tags = Object.fromEntries(keep.map((k) => [k, true]));
-      tags[msg.tag] = true;
-      await sentRef.set({ tags });
       // Only the fields web-push needs, so nothing else from the doc reaches the request.
       const sub = { endpoint: s.sub.endpoint, keys: { p256dh: s.sub.keys.p256dh, auth: s.sub.keys.auth } };
       try {
