@@ -818,6 +818,9 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     setMoving(true);
     cancelAnimationFrame(walkRaf.current);
     let last = performance.now();
+    // Speeds up over the first moment (2026-12-03) instead of going from standing to full speed
+    // in one frame, which looked like the character was yanked along.
+    const t0 = last;
     // The camera glides after the character instead of snapping to it.
     let camX = tx0;
     const step = (t: number) => {
@@ -846,7 +849,8 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         runRef.current = run;
         setRunning(run);
       }
-      const v = run ? RUN_SPEED : WALK_SPEED;
+      const ramp = Math.min(1, (t - t0) / 220);
+      const v = (run ? RUN_SPEED : WALK_SPEED) * (0.35 + 0.65 * (1 - (1 - ramp) * (1 - ramp)));
       // Near the room's edge the camera stops, so the character stops short of the pad's corner.
       const padEdge = 118;
       const hiX = padSide === 'right' ? Math.min(1110, (size.w - padEdge - minX) / k) : 1110;

@@ -110,7 +110,12 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       const showFace = s.face ?? L.face;
       const frameRig = FRAMES[s.frame as FrameId] as { eyes?: string };
       const blink = now < blinkEnd && pose !== 'sleep' && !frameRig.eyes && canBlink(L.look, L.mood, showFace);
-      const key = `${s.frame}|${s.lift}|${s.flip}|${showFace ?? ''}|${blink}|${pose}`;
+      // The lift is fractional (2026-12-03): round it to whole SCREEN pixels, not sprite pixels,
+      // so a jump glides up and down instead of hopping a big sprite pixel at a time. The art
+      // itself stays on its pixel grid; only where the whole picture sits moves finely.
+      const S0 = scaleRef.current;
+      const liftPx = Math.round(s.lift * S0);
+      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}`;
       if (key !== last || L.dirty) {
         last = key;
         L.dirty = false;
@@ -124,14 +129,14 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
         ctx.clearRect(0, 0, SPRITE_W, SPRITE_H);
         const onFloor = L.ground && pose === 'stand';
         if (onFloor) {
-          // A pixel shadow that shrinks while the character is in the air.
+          // A pixel shadow that shrinks and fades a little while the character is in the air.
           const w = Math.max(6, 14 - Math.round(s.lift * 0.9));
-          ctx.fillStyle = 'rgba(0,0,0,0.3)';
+          ctx.fillStyle = `rgba(0,0,0,${(0.3 - Math.min(0.1, s.lift * 0.015)).toFixed(3)})`;
           ctx.fillRect(16 - w / 2, HEADROOM + 30, w, 1);
           ctx.fillRect(16 - w / 2 + 1, HEADROOM + 31, w - 2, 1);
         }
         if (s.flip) ctx.setTransform(-S, 0, 0, S, SPRITE_W * S, 0);
-        ctx.drawImage(img, 0, HEADROOM - RIG_PAD - s.lift);
+        ctx.drawImage(img, 0, HEADROOM - RIG_PAD - liftPx / S);
         ctx.setTransform(S, 0, 0, S, 0, 0);
         const petId = L.look?.pet;
         if (onFloor && petId && petId !== 'pet-none') {

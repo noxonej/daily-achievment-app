@@ -5,13 +5,16 @@ describe('character animator', () => {
   it('loops idle with breathing', () => {
     const a = new Animator(0);
     expect(a.sample(100).frame).toBe('stand');
-    expect(a.sample(1400).frame).toBe('inhale');
+    expect(a.sample(1400).frame).toBe('stand');
+    expect(a.sample(1800).frame).toBe('inhale');
   });
 
   it('settles for a moment after walking, then stands', () => {
     const a = new Animator(0);
     a.setBase('walk', 0);
-    expect(a.sample(10).frame).toBe('walk1');
+    // Leans into the first step, then strides from the first walking frame.
+    expect(a.sample(10).frame).toBe('lean');
+    expect(a.sample(100).frame).toBe('walk1');
     a.setBase('idle', 500);
     expect(a.sample(520).frame).toBe('settle');
     expect(a.sample(700).frame).toBe('stand');
@@ -20,8 +23,8 @@ describe('character animator', () => {
   it('keeps the stride phase between walk and run', () => {
     const a = new Animator(0);
     a.setBase('walk', 0);
-    a.setBase('run', 260); // halfway through the walk cycle
-    expect(a.sample(261).frame).toBe('run3');
+    a.setBase('run', 350); // halfway through the walk cycle (it started after the 90 ms lean)
+    expect(a.sample(351).frame).toBe('run3');
   });
 
   it('never stacks clips: a weaker clip cannot cut into a stronger one', () => {
@@ -46,8 +49,11 @@ describe('character animator', () => {
     const a = new Animator(0);
     a.play('jump', 0);
     const lifts = Array.from({ length: 80 }, (_, i) => a.sample(i * 10).lift);
-    expect(Math.max(...lifts)).toBe(6);
+    expect(Math.max(...lifts)).toBeCloseTo(6, 1);
     expect(lifts[0]).toBe(0);
+    // Smooth (2026-12-03): no big steps between frames, and the arc isn't snapped to whole pixels.
+    for (let i = 1; i < lifts.length; i++) expect(Math.abs(lifts[i] - lifts[i - 1])).toBeLessThan(1);
+    expect(lifts.some((l) => l > 0 && !Number.isInteger(l))).toBe(true);
     expect(a.sample(2000).lift).toBe(0);
     expect(a.playing).toBe(null);
   });

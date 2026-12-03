@@ -837,6 +837,67 @@ function drawHands(g: Grid, item: AvatarItem) {
   }
 }
 
+/* ------------------------------------------------------------------ shoes */
+/**
+ * Shoes (2026-12-03), seen from the front like the rest of the character. Each pattern is the
+ * LEFT foot, 4 wide and 2 tall (upper, sole), with column 0 on the outside; the right foot is the
+ * mirror image, a shade darker like the outfit boots. `cuff` rows (3 wide, over the shin, inner
+ * side first) go up the leg for high-tops and boots, and `side` pixels stick out on the outside
+ * (wings, flames). Letters: U upper, u upper dark, H shine, A accent (c2), a light accent,
+ * W white sole, w grey sole, K dark sole, k skin, Y yellow, O orange, R red.
+ */
+interface ShoeArt {
+  rows: [string, string];
+  cuff?: string[];
+  /** [dx outside the foot (1 = next to it), dy from the upper row, letter]. */
+  side?: Array<[number, number, string]>;
+}
+const SHOES: Record<string, ShoeArt> = {
+  sneaker: { rows: ['UAAU', 'WWWW'] },
+  runner: { rows: ['UWUU', 'AAAA'] },
+  slides: { cuff: ['kkk'], rows: ['UAUU', 'wwww'] },
+  checker: { rows: ['UWUW', 'WWWW'] },
+  rain: { cuff: ['HUU', 'UUU'], rows: ['UUUU', 'uuuu'] },
+  boot: { cuff: ['UUU'], rows: ['UAUU', 'KKKK'] },
+  loafer: { rows: ['UHUU', 'KKKK'] },
+  hightop: { cuff: ['AUU'], rows: ['UAAU', 'WWWW'] },
+  chelsea: { cuff: ['UAU'], rows: ['UUHU', 'KKKK'] },
+  snow: { cuff: ['AAA', 'UUU'], rows: ['UUUU', 'KKKK'] },
+  glow: { rows: ['UAUU', 'aaaa'] },
+  moon: { cuff: ['UUU', 'UAU'], rows: ['HUUU', 'uuuu'] },
+  lava: { cuff: ['UUU'], rows: ['UOUR', 'OYOY'] },
+  wings: { rows: ['UAAU', 'AAAA'], side: [[1, -1, 'W'], [2, -2, 'W'], [2, -1, 'w']] },
+  galaxy: { cuff: ['UYU'], rows: ['UUAY', 'aaaa'] },
+  flame: { cuff: ['OUU'], rows: ['YOUU', 'KKKK'], side: [[1, -1, 'O'], [1, 0, 'Y']] },
+};
+
+/**
+ * Draws one shoe with its sole's left edge at (bx, y). `top` is the highest row a cuff may reach
+ * (just under the hips), so a tall boot never runs up into the shirt.
+ */
+function drawShoe(g: Grid, item: AvatarItem, bx: number, y: number, left: boolean, top: number, skin: string) {
+  const art = SHOES[item.style];
+  if (!art) return;
+  const dim = left ? 0 : -0.12;
+  const c1 = item.c1 ?? '#1f2937';
+  const c2 = item.c2 ?? '#f8fafc';
+  const pal: Record<string, string> = {
+    U: c1, u: shade(c1, -0.22), H: shade(c1, 0.4), A: c2, a: shade(c2, 0.35),
+    W: '#f1f5f9', w: '#cbd5e1', K: '#231a15', k: skin, Y: '#fde047', O: '#f97316', R: '#ef4444',
+  };
+  const col = (ch: string) => (pal[ch] ? shade(pal[ch], dim) : null);
+  // Column i of a pattern, counted from the outside of the foot.
+  const X = (i: number) => (left ? bx + i : bx + 3 - i);
+  art.rows.forEach((row, r) => [...row].forEach((ch, i) => put(g, X(i), y + r, col(ch))));
+  // The shin sits on the inner three columns of the sole (see the leg code in compose).
+  (art.cuff ?? []).forEach((row, n) => {
+    const cy = y - (art.cuff!.length - n);
+    if (cy < top) return;
+    [...row].forEach((ch, i) => put(g, X(i + 1), cy, col(ch)));
+  });
+  for (const [dx, dy, ch] of art.side ?? []) put(g, left ? bx - dx : bx + 3 + dx, y + dy, col(ch));
+}
+
 /** How the character is posed in a room (2026-11-24): standing, sitting on a seat or asleep in bed. */
 export interface Pose {
   pose: 'stand' | 'sit' | 'sleep';
@@ -985,6 +1046,8 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
   const face = findItem(look.face);
   const pet = findItem(look.pet);
   const ostyle = outfitLook(outfit);
+  const shoeItem = findItem(look.shoes);
+  const shoes = shoeItem && SHOES[shoeItem.style] ? shoeItem : undefined;
 
   // 1. behind: long hair, capes
   if (hairItem && HAIR_BACK[hairItem.style]) drawHair(back, HAIR_BACK[hairItem.style], hairColor);
@@ -1003,22 +1066,28 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
     rect(legs, 16, 23, 4, 2, shade(ostyle.pants, -0.05));
     rect(legs, 12, 25, 3, 2, ostyle.pants);
     rect(legs, 17, 25, 3, 2, shade(ostyle.pants, -0.15));
-    rect(legs, 11, 27, 4, 2, ostyle.boots);
-    rect(legs, 17, 27, 4, 2, shade(ostyle.boots, -0.15));
+    if (shoes) {
+      drawShoe(legs, shoes, 11, 27, true, 25, skin);
+      drawShoe(legs, shoes, 17, 27, false, 25, skin);
+    } else {
+      rect(legs, 11, 27, 4, 2, ostyle.boots);
+      rect(legs, 17, 27, 4, 2, shade(ostyle.boots, -0.15));
+    }
   } else {
     // Each leg hangs from the hips (which move with the body) down to its boot (which can lift
     // and step sideways), so a crouch bends the legs and a stretch lengthens them.
     const top = 23 + body;
     const [lp, rp] = R.legs ?? [{}, {}];
-    const leg = (x: number, bx: number, p: LegPose, pants: string, boot: string) => {
+    const leg = (x: number, bx: number, p: LegPose, pants: string, boot: string, left: boolean) => {
       const lift = Math.max(0, p.lift ?? 0);
       const dx = p.dx ?? 0;
       const bootY = 28 - lift;
       rect(legs, x + dx, top, 3, Math.max(1, bootY - top), pants);
-      rect(legs, bx + dx, bootY, 4, 2, boot);
+      if (shoes) drawShoe(legs, shoes, bx + dx, bootY, left, top + 1, skin);
+      else rect(legs, bx + dx, bootY, 4, 2, boot);
     };
-    leg(13, 12, lp, ostyle.pants, ostyle.boots);
-    leg(16, 16, rp, shade(ostyle.pants, -0.15), shade(ostyle.boots, -0.15));
+    leg(13, 12, lp, ostyle.pants, ostyle.boots, true);
+    leg(16, 16, rp, shade(ostyle.pants, -0.15), shade(ostyle.boots, -0.15), false);
   }
   // 3. body
   drawOutfit(torso, outfit, skin);
@@ -1255,7 +1324,7 @@ export function PixelAvatar({
    * "head" zooms in on the face (small pictures do this automatically), "full" shows the whole body
    * with room around it, "body" fills the picture with the whole body (Style tiles for clothes).
    */
-  framing?: 'head' | 'bust' | 'full' | 'body';
+  framing?: 'head' | 'bust' | 'full' | 'body' | 'feet';
   size?: number;
   shape?: 'rounded' | 'circle' | 'square';
   className?: string;
@@ -1279,9 +1348,10 @@ export function PixelAvatar({
   // Head view: pixel area x7.5–24.5, y-0.5–16.5 (room for tall hats).
   // Bust view: pixel area x2.5–29.5, y-2–25 (head, shoulders, a bit of the chest and any hat).
   // Body view: pixel area x1–31, y1–31, feet standing at 96.5.
-  const s = mode === 'head' ? 100 / 17 : mode === 'bust' ? 100 / 27 : mode === 'body' ? 100 / 30 : 2.8;
-  const tx = mode === 'head' ? -7.5 * s : mode === 'bust' ? -2.5 * s : mode === 'body' ? -1 * s : 50 - 16 * s;
-  const ty = mode === 'head' ? 0.5 * s : mode === 'bust' ? 2 * s : mode === 'body' ? -3.5 : 7;
+  // Feet view (Shoes tiles): legs and shoes up close, x7.7–24.3, soles standing at 80 (clear of the lock badge).
+  const s = mode === 'head' ? 100 / 17 : mode === 'bust' ? 100 / 27 : mode === 'body' ? 100 / 30 : mode === 'feet' ? 6 : 2.8;
+  const tx = mode === 'head' ? -7.5 * s : mode === 'bust' ? -2.5 * s : mode === 'body' ? -1 * s : mode === 'feet' ? 50 - 16 * s : 50 - 16 * s;
+  const ty = mode === 'head' ? 0.5 * s : mode === 'bust' ? 2 * s : mode === 'body' ? -3.5 : mode === 'feet' ? 80 - 30 * s : 7;
   const clip = `${id}c`;
   // Blinking: only for wide-open eyes with nothing covering them (glasses, masks).
   const faceKey = findItem(l.expression)?.style ?? 'happy';
