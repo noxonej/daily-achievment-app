@@ -115,6 +115,7 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
                           promptForNote: item.promptForNote,
                           measure: item.measure,
                           noteList: item.noteList,
+                          lib: true,
                         },
                       });
                     }}

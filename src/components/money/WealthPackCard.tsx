@@ -41,7 +41,7 @@ export function WealthPackCard() {
       </ul>
       {missing.length > 0 ? (
         <button
-          onClick={() => missing.forEach((q) => dispatch({ type: 'ADD_QUEST', quest: { title: q.title, description: q.description, frequency: q.frequency, difficulty: q.difficulty, icon: q.icon, category: q.category } }))}
+          onClick={() => missing.forEach((q) => dispatch({ type: 'ADD_QUEST', quest: { title: q.title, description: q.description, frequency: q.frequency, difficulty: q.difficulty, icon: q.icon, category: q.category, lib: true } }))}
           className="mt-3 w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold py-2.5"
         >
           {missing.length === pack.length ? L('Add all 4 to my day', 'Pridėti visas 4') : L(`Add the other ${missing.length}`, `Pridėti likusias ${missing.length}`)}

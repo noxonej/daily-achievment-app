@@ -11,6 +11,7 @@ import { nowDate } from '../lib/clock';
 import { buildDefaultQuests } from '../data/defaultQuests';
 import { buildDefaultGoals } from '../data/defaultGoals';
 import { questReward } from '../lib/rewards';
+import { CUSTOM_QUEST_XP, builtInXp } from '../lib/questCatalog';
 import {  DEFAULT_LOOK, type OwnershipContext } from '../data/avatar';
 import { DEFAULT_PREFS, guessLanguage } from '../lib/i18n';
 import { createEmptyMoney } from '../lib/money';
@@ -139,6 +140,8 @@ export interface NewQuestInput {
   stats?: Quest['stats'];
   /** How it's proven (overhaul stage 1); missing = automatic. */
   verify?: Quest['verify'];
+  /** Picked from Squzo's own lists (library, coach, wealth pack): keeps its difficulty's XP. Missing = custom (5 XP). */
+  lib?: boolean;
 }
 
 /** True when this goal's account holds only this goal's money (no other goal shares it). */
@@ -212,7 +215,9 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
       return [];
     }
     if (act) doneActs.add(act);
-    return [{ quest: q, xp: questReward(dateKey, id, lockedXp?.[id] ?? q.xp).xp }];
+    // Custom quests give exactly their XP: no critical hit (master plan task 4).
+    const base = lockedXp?.[id] ?? q.xp;
+    return [{ quest: q, xp: q.custom ? base : questReward(dateKey, id, base).xp }];
   });
   // B8: at most DAILY_TYPE_CAP XP a day per quest type (Body, Mind, ...).
   const { xp: xpEarned, lost } = cappedXp(earned);
@@ -240,7 +245,7 @@ export function recomputeWeeklyLog(quests: Quest[], completedQuestIds: string[],
   const lockedXp = lockXp(quests, completedQuestIds, existing?.lockedXp);
   const xpEarned = completedQuestIds.reduce((sum, id) => {
     const q = unproven.includes(id) ? undefined : quests.find((x) => x.id === id);
-    return sum + (q ? questReward(wKey, id, lockedXp?.[id] ?? q.xp).xp : 0);
+    return sum + (q ? (q.custom ? lockedXp?.[id] ?? q.xp : questReward(wKey, id, lockedXp?.[id] ?? q.xp).xp) : 0);
   }, 0);
   const perfectWeek = activeWeekly.length > 0 && activeWeekly.every((q) => completedQuestIds.includes(q.id));
   return {
@@ -311,7 +316,7 @@ export function doneByHand(log: DayLog | undefined): number {
   return log.completedQuestIds.filter((id) => !skipped.has(id)).length;
 }
 
-export const CONTENT_VERSION = 7;
+export const CONTENT_VERSION = 8;
 /** Bump to tidy everyone's room again after a placement fix. */
 export const LAYOUT_TIDY = 1;
 
@@ -354,6 +359,14 @@ export const ONBOARDING_LOOKS: Array<[string, string]> = [
   ['emerald', 'aurora'], ['violet', 'candy'], ['ocean', 'deepsea'], ['amber', 'graphite'], ['sunset', 'ember'], ['indigo', 'midnight'], ['cyber', 'nebula'],
 ];
 
+/** v8 rule for one quest (exported for tests). Only quests saved as custom change. */
+export function migrateCustomQuest(q: Quest): Quest {
+  if (!q.custom) return q;
+  const max = builtInXp(q.twist?.baseTitle ?? q.title);
+  if (max !== null) return { ...q, custom: false, xp: Math.min(q.xp, max) };
+  return q.xp === CUSTOM_QUEST_XP ? q : { ...q, xp: CUSTOM_QUEST_XP };
+}
+
 export function migrateContent(stateIn: AppState): AppState {
   // 2026-12-02: one tidy-up of decorations that ended up overlapping, over the window or on the
   // home's beams. Its own marker (world.tidy), so it doesn't depend on the content version.
@@ -379,5 +392,10 @@ export function migrateContent(stateIn: AppState): AppState {
   if (version < 6 && appearance.accent === 'flame') appearance = { ...appearance, accent: 'squzo' };
   // v7: every quest gives 50% more XP (past days keep what they earned).
   if (version < 7) quests = quests.map((q) => ({ ...q, xp: Math.round((q.xp * 1.5) / 5) * 5 || q.xp }));
+  // v8 (2026-12-03): custom quests give 5 XP. Until now every added quest was saved as custom, even
+  // ones picked from the library, so a quest whose title is a built-in one becomes a library quest
+  // again (never above that quest's own XP); everything else is custom and gives 5 XP from now on.
+  // Past days keep the XP they earned (it's stored per day), and today's ticks keep their locked XP.
+  if (version < 8) quests = quests.map(migrateCustomQuest);
   return { ...state, quests, runs: state.runs ?? [], appearance, prefs, contentVersion: CONTENT_VERSION };
 }

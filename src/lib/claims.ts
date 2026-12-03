@@ -2,6 +2,7 @@ import type { AppState } from './types';
 import { addDaysToKey, todayKey, weekKey } from './date';
 import { questReward } from './rewards';
 import { verifyRuleFor } from './verify';
+import { libKey } from './questCatalog';
 import { callFunction, loadSession, publicGet } from './firebase';
 
 /**
@@ -22,6 +23,8 @@ interface Claim {
   tz: number;
   xp: number;
   kind: string;
+  /** Built-in quest key (questCatalog.ts); missing = custom quest, which the server caps at 5 XP. */
+  lib?: string;
 }
 
 interface Ledger {
@@ -63,7 +66,8 @@ export function claimsFor(state: AppState, at = new Date()): Claim[] {
       const q = state.quests.find((x) => x.id === id);
       const xp = questReward(day, id, log.lockedXp?.[id] ?? q?.xp ?? 0).xp;
       const kind = log.verified?.[id]?.kind ?? (q ? verifyRuleFor(q).kind : 'check');
-      out.push({ questId: id.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day, tz, xp, kind });
+      const lib = q ? libKey(q) : undefined;
+      out.push({ questId: id.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day, tz, xp, kind, ...(lib ? { lib } : {}) });
     }
   }
   // Weekly quests: one claim on the day they were finished (by id + week).
@@ -72,7 +76,8 @@ export function claimsFor(state: AppState, at = new Date()): Claim[] {
     if (wk?.unproven?.includes(id)) continue;
     const q = state.quests.find((x) => x.id === id);
     const xp = questReward(weekKey(at), id, wk?.lockedXp?.[id] ?? q?.xp ?? 0).xp;
-    out.push({ questId: `w.${weekKey(at)}.${id}`.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day: today, tz, xp, kind: wk?.verified?.[id]?.kind ?? 'check' });
+    const lib = q ? libKey(q) : undefined;
+    out.push({ questId: `w.${weekKey(at)}.${id}`.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day: today, tz, xp, kind: wk?.verified?.[id]?.kind ?? 'check', ...(lib ? { lib } : {}) });
   }
   return out;
 }

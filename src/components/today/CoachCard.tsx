@@ -35,6 +35,7 @@ export function CoachCard({ onNavigate, max = 2 }: { onNavigate: (v: ViewId) => 
           promptForNote: q.promptForNote,
           measure: q.measure,
           noteList: q.noteList,
+          lib: true,
         },
       });
       setAdded(q.title);
