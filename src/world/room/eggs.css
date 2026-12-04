@@ -1,0 +1,75 @@
+/* Easter eggs in the room (eggs.ts, 2026-12-04). */
+
+/* Disco: coloured light sweeps over the room for a few seconds. */
+.room-disco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  mix-blend-mode: overlay;
+  background:
+    radial-gradient(circle at 20% 30%, #ff3ea5aa 0 14%, transparent 15%),
+    radial-gradient(circle at 70% 20%, #3ee0ffaa 0 12%, transparent 13%),
+    radial-gradient(circle at 50% 70%, #ffe14aaa 0 13%, transparent 14%),
+    radial-gradient(circle at 85% 65%, #8b5cf6aa 0 12%, transparent 13%);
+  background-size: 200% 200%;
+  animation: room-disco 0.9s steps(4) infinite, room-disco-out 4.2s linear forwards;
+}
+@keyframes room-disco {
+  0% { background-position: 0 0; filter: hue-rotate(0deg); }
+  100% { background-position: 100% 100%; filter: hue-rotate(360deg); }
+}
+@keyframes room-disco-out {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Shooting star across the window. */
+.room-star-wrap {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 901;
+}
+.room-star {
+  position: absolute;
+  left: 90%;
+  top: 8%;
+  width: 34%;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ffffff, #fff3b0 25%, #fffbe600);
+  box-shadow: 0 0 10px #fff6c4;
+  transform-origin: left center;
+  transform: rotate(152deg);
+  animation: room-star 1.4s cubic-bezier(0.3, 0.2, 0.4, 1) forwards;
+}
+@keyframes room-star {
+  0% { translate: 0 0; opacity: 0; }
+  10% { opacity: 1; }
+  100% { translate: -95% 70%; opacity: 0; }
+}
+
+/* The tiny ghost peeking out from behind the bed on some nights. */
+.room-ghost {
+  left: 0.5%;
+  top: 60%;
+  width: 3.2%;
+  aspect-ratio: 11 / 12;
+  z-index: 4;
+  padding: 0;
+  background: none;
+  border: 0;
+  opacity: 0.85;
+  animation: room-ghost-peek 9s ease-in-out infinite;
+}
+.room-ghost svg { display: block; image-rendering: pixelated; }
+@keyframes room-ghost-peek {
+  0%, 55%, 100% { transform: translate(-120%, 6%); opacity: 0; }
+  62%, 88% { transform: translate(10%, 0); opacity: 0.85; }
+  75% { transform: translate(10%, -14%); opacity: 0.85; }
+}
+
+:root[data-motion='reduce'] .room-disco { animation: room-disco-out 4.2s linear forwards; }
+:root[data-motion='reduce'] .room-star { animation: none; opacity: 0; }
+:root[data-motion='reduce'] .room-ghost { animation: none; transform: none; }
