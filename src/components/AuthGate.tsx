@@ -29,6 +29,7 @@ import { cloudRestore, friendsConfigured, friendsSignIn, mergePrivateText } from
 import { ensureBackupKey } from '../lib/backupCrypto';
 import { settings } from '../lib/settingsNav';
 import { wardrobe } from '../lib/wardrobe';
+import { RecaptchaNotice } from './RecaptchaNotice';
 
 function legacyData(): { name: string } | null {
   try {
@@ -314,6 +315,7 @@ function CreateAccount({
       <p className="text-center text-[11px] text-slate-500 mt-3 leading-relaxed">
         {existing ? 'Your account is saved on this device.' : 'Already have an account? Continue with Google to get it back.'}
       </p>
+      <RecaptchaNotice className="text-center mt-2" />
     </Shell>
   );
 }

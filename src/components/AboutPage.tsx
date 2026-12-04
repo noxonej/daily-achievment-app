@@ -4,6 +4,7 @@ import { analyticsOn, setAnalyticsOn } from '../lib/analytics';
 import { Logo, Wordmark } from './Logo';
 import { Icon } from './Icon';
 import { settings } from '../lib/settingsNav';
+import { RecaptchaNotice } from './RecaptchaNotice';
 
 /**
  * Settings > About: what Squzo is for, how it works, and the simple rules (privacy and terms) in
@@ -122,7 +123,12 @@ export function AboutPage() {
             Settings → Data deletes what's on this phone.
           </li>
           <li>If you clear your browser data or lose the phone without a backup, your progress can't be recovered. Make backups.</li>
+          <li>
+            <b>Spam protection</b> (Google reCAPTCHA): a quiet check, with no puzzle, that the app talking to Squzo's
+            cloud is the real app and not a bot.
+          </li>
         </ul>
+        <RecaptchaNotice className="mt-3" />
       </Section>
 
       <Section icon="📄" title="Terms of use (the short version)">

@@ -1740,3 +1740,7 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 :root[data-theme='light'] .weekly-medal { background: #f1f5f9; color: #334155; }
 :root[data-motion='reduce'] :is(.weekly-podium > *, .podium-crown, .weekly-result) { animation: none; }
 :root[data-theme='light'] .weekly-result.is-win .weekly-medal { background: #facc15; color: #fff; }
+
+/* App Check's invisible reCAPTCHA badge: hidden (not display:none, which stops reCAPTCHA working).
+   Google's required notice is shown instead on sign-in and in Settings → About (RecaptchaNotice). */
+.grecaptcha-badge { visibility: hidden !important; }
