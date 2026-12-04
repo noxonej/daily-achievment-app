@@ -34,7 +34,9 @@ import {
   legendaryPool,
   ownedVehicles,
   owns,
+  partKinds,
   partsOf,
+  fitsPart,
   refundedVehicles,
   trophiesEarned,
   vehicleHex,
@@ -166,8 +168,10 @@ const PART_TABS: Array<{ id: keyof CarMods | 'paint'; label: string }> = [
   { id: 'rim', label: 'Wheels' },
   { id: 'rimColor', label: 'Rim finish' },
   { id: 'spoiler', label: 'Spoiler' },
+  { id: 'tint', label: 'Windows' },
   { id: 'kit', label: 'Body kit' },
   { id: 'stance', label: 'Height' },
+  { id: 'glow', label: 'Underglow' },
 ];
 
 const RARITY_LABEL: Record<Vehicle['rarity'], string> = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
@@ -221,12 +225,14 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
     setInspectId(v.id === featured.id ? null : v.id);
     setTryPart(null);
     setTryPaint(null);
-    if (!isCar(v)) setTab('paint');
+    if (tab !== 'paint' && !partKinds(v).includes(tab)) setTab('paint');
     document.querySelector('.garage-scene')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   const nextSpot = GARAGE_SPOTS.find((g) => !(g.id in world.paid));
-  const tabParts = tab === 'paint' ? [] : PARTS.filter((p) => p.kind === tab);
+  const kinds = partKinds(stage);
+  const tabs = PART_TABS.filter((t) => t.id === 'paint' || kinds.includes(t.id));
+  const tabParts = tab === 'paint' ? [] : PARTS.filter((p) => p.kind === tab && fitsPart(stage, p));
   const silhouette = stage.cls === 'legendary' && !have;
 
   return (
@@ -388,7 +394,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
       ) : (
         <div className="space-y-2.5">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="eyebrow">Customise</p>
+            <p className="eyebrow">Tune &amp; customise</p>
             <span className="flex-1" />
             {quote.ok && (
               <button onClick={() => setSelling({ id: stage.id, tx: `sell-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Sell ${stage.name}`, `Parduoti ${stage.name}`)}>
@@ -409,9 +415,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               <span className="text-xs font-semibold text-slate-500">In the spotlight</span>
             )}
           </div>
-          {car && (
+          {tabs.length > 1 && (
             <div className="-mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Parts">
-              {PART_TABS.map((t) => (
+              {tabs.map((t) => (
                 <button
                   key={t.id}
                   role="tab"
@@ -428,7 +434,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               ))}
             </div>
           )}
-          {tab === 'paint' || !car ? (
+          {tab === 'paint' || !kinds.includes(tab) ? (
             <div className="grid grid-cols-6 gap-x-2 gap-y-2.5">
               {PAINTS.map((p) => {
                 const mine = owns(world, p.id);

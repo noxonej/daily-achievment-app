@@ -500,6 +500,10 @@ export interface CarMods {
   livery?: string;
   /** Rim finish: silver, black, white, bronze, gold. */
   rimColor?: string;
+  /** Window tint (added 2026-12-04): none, light, dark, limo, ice, mirror. Cars only. */
+  tint?: string;
+  /** Neon light under the vehicle (added 2026-12-04): none or a colour name. */
+  glow?: string;
 }
 
 /** Your World: home, decor, vehicles. Item lists live in src/world/catalog.ts; only ids are saved. */

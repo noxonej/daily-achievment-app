@@ -1,6 +1,6 @@
 /** Reducer slice: Wardrobe and World: cosmetics, chests, home, decor, garage and cars. Returns undefined for actions it doesn't handle. */
 import type { AppState } from '../../lib/types';
-import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, MAX_EXTRAS, garageSpots, garageUsed, isCar, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
+import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, fitsPart, MAX_EXTRAS, garageSpots, garageUsed, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
 import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, tidyLayout } from '../../world/room/layout';
 import { BUY_XP_SHARE } from '../../lib/xp';
 import { applySale, soldBefore } from '../../world/sell';
@@ -62,8 +62,9 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
         next.paints = { ...(world.paints ?? {}), [action.vehicleId]: action.id };
       }
       const bought = PARTS.find((p) => p.id === action.id);
-      if (bought && action.vehicleId && owns(world, action.vehicleId)) {
-        next.mods = { ...(world.mods ?? {}), [action.vehicleId]: { ...(world.mods?.[action.vehicleId] ?? {}), [bought.kind]: bought.value } };
+      const forVehicle = action.vehicleId ? VEHICLES.find((v) => v.id === action.vehicleId) : undefined;
+      if (bought && forVehicle && owns(world, forVehicle.id) && fitsPart(forVehicle, bought)) {
+        next.mods = { ...(world.mods ?? {}), [forVehicle.id]: { ...(world.mods?.[forVehicle.id] ?? {}), [bought.kind]: bought.value } };
       }
       // Buying something back that you sold gives no purchase XP (no sell-and-rebuy XP farming).
       const buyXp = soldBefore(world, action.id) ? 0 : Math.round(unlock.coins * BUY_XP_SHARE);
@@ -165,7 +166,7 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       const world = worldOf(state);
       const vehicle = VEHICLES.find((v) => v.id === action.vehicleId);
       const p = PARTS.find((x) => x.id === action.partId);
-      if (!vehicle || !isCar(vehicle) || !p || !owns(world, vehicle.id) || !canFit(world, vehicle, p)) return state;
+      if (!vehicle || !p || !owns(world, vehicle.id) || !canFit(world, vehicle, p)) return state;
       const mods = { ...(world.mods ?? {}), [vehicle.id]: { ...(world.mods?.[vehicle.id] ?? {}), [p.kind]: p.value } };
       return { ...state, world: { ...world, mods } };
     }

@@ -1,5 +1,5 @@
 import { Mask, Px, ramp, type Pt } from './raster';
-import { drawWheel } from './cars';
+import { drawWheel, underglow } from './cars';
 
 /**
  * Pixel-art bicycles, motorcycles and e-scooters (2026-11-16), drawn at exactly the same pixel
@@ -19,7 +19,20 @@ export interface TwoWheelLook {
   paint: string;
   /** Second colour (seat stitching, accents). */
   accent?: string;
+  /** Tuning (2026-12-04). Unset = the model's own wheels. */
+  rim?: string;
+  rimColor?: string;
+  /** stock, low (1 px) or slammed (2 px): the body sits lower on its wheels. */
+  stance?: string;
+  /** Underglow colour as hex. */
+  glow?: string;
 }
+
+/**
+ * While one vehicle is drawn: the tuned wheels to use, and the separate layer the wheels go on
+ * (so a lowered body can be moved down over them). Drawing is synchronous, so this is safe.
+ */
+let tuning: { rim?: string; rimColor?: string; wheels?: Px } = {};
 
 type Draw = (px: Px, look: TwoWheelLook) => void;
 
@@ -64,6 +77,12 @@ function tube(px: Px, a: Pt, b: Pt, base: string, thick = 2) {
 
 /** Thin-tyred bicycle wheel with wire spokes (deep = carbon aero rim). */
 function spokedWheel(px: Px, cx: number, r: number, opts: { rim?: string; deep?: boolean; spokes?: number; tyre?: number } = {}) {
+  if (tuning.wheels) px = tuning.wheels;
+  if (tuning.rimColor) opts = { ...opts, rim: tuning.rimColor };
+  if (tuning.rim) {
+    const style = { wire: { deep: false, spokes: 14 }, aero: { deep: true, spokes: 10 }, rays: { deep: true, spokes: 6 }, five: { deep: true, spokes: 5 } }[tuning.rim];
+    if (style) opts = { ...opts, ...style };
+  }
   const cy = GY - r;
   const rimC = ramp(opts.rim ?? '#c9ced6');
   const tyre = opts.tyre ?? 1.6;
@@ -108,6 +127,9 @@ function lineAlpha(px: Px, x0: number, y0: number, x1: number, y1: number, c: st
 }
 
 function motoWheel(px: Px, cx: number, r: number, style: string, rim = '#2a2c33', opts: { tyre?: number; knobby?: boolean; disc?: boolean } = {}) {
+  if (tuning.wheels) px = tuning.wheels;
+  if (tuning.rim) style = tuning.rim;
+  if (tuning.rimColor) rim = tuning.rimColor;
   const t = opts.tyre ?? 2.5;
   drawWheel(px, cx, GY - r, r, style, rim, { tyre: t });
   if (opts.knobby) {
@@ -391,8 +413,21 @@ export const TWO_WHEELERS: Record<string, Draw> = {
 };
 
 export function drawTwoWheeler(model: string, look: TwoWheelLook): Px {
-  const px = new Px(TW_W, TW_H);
-  (TWO_WHEELERS[model] ?? TWO_WHEELERS.citybike)(px, look);
+  const drop = look.stance === 'slammed' ? 2 : look.stance === 'low' ? 1 : 0;
+  const body = new Px(TW_W, TW_H);
+  const wheels = new Px(TW_W, TW_H);
+  tuning = { rim: look.rim, rimColor: look.rimColor, wheels: drop ? wheels : undefined };
+  try {
+    (TWO_WHEELERS[model] ?? TWO_WHEELERS.citybike)(body, look);
+  } finally {
+    tuning = {};
+  }
+  let px = body;
+  if (drop) {
+    // Lowered: wheels stay on the ground, everything else sits a pixel or two lower.
+    px = wheels;
+    px.stamp(body, 0, drop);
+  }
   px.outline(OUTLINE);
   // shadow
   let a = TW_W;
@@ -402,6 +437,7 @@ export function drawTwoWheeler(model: string, look: TwoWheelLook): Px {
     b = Math.max(b, x);
   }
   for (let x = a - 3; x <= b + 3; x++) if (!px.has(x, GY + 1)) px.set(x, GY + 1, '#000000', x < a || x > b ? 0.12 : 0.28);
+  if (look.glow && b > a) underglow(px, a + 2, b - 2, GY, look.glow);
   void TRIM;
   return px;
 }
