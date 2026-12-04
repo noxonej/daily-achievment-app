@@ -117,7 +117,7 @@ const LATER_IDLE = [240_000, 360_000];
  * The character's current "moment" (a short gesture with a face), driven by idle time, taps and
  * one-off events. `poke()` resets the idle clock (call it on any interaction).
  */
-export function useLife(life: Life, enabled: boolean, nightish: boolean) {
+export function useLife(life: Life, enabled: boolean, nightish: boolean, rare?: () => Omit<Moment, 'key'> | null) {
   const [moment, setMoment] = useState<Moment | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const endTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -125,6 +125,8 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean) {
   const count = useRef(0);
   const lifeRef = useRef(life);
   lifeRef.current = life;
+  const rareRef = useRef(rare);
+  rareRef.current = rare;
 
   const play = useCallback((m: Omit<Moment, 'key'>) => {
     if (endTimer.current) clearTimeout(endTimer.current);
@@ -138,6 +140,14 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean) {
     if (!enabled || document.hidden) return;
     const [a, b] = count.current === 0 ? FIRST_IDLE : LATER_IDLE;
     timer.current = setTimeout(() => {
+      // Easter egg: very rarely, something odd instead (eggs.ts).
+      const odd = lifeRef.current === 'stand' && Math.random() < 0.04 ? rareRef.current?.() : null;
+      if (odd) {
+        count.current++;
+        play(odd);
+        schedule();
+        return;
+      }
       let pool = IDLE[lifeRef.current];
       // A yawn now and then in the evening.
       if (nightish && lifeRef.current !== 'sleep') pool = [...pool, { kind: 'yawn', face: 'sleepy', ms: 1800 }];

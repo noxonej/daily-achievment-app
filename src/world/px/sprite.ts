@@ -31,7 +31,7 @@ export function vehiclePixels(v: Vehicle, hex: string, parts?: CarMods, lights =
       stance: parts?.stance,
       livery: parts?.livery,
       tint: parts?.tint,
-      glow: parts?.glow === undefined ? undefined : GLOW_COLORS[parts.glow] ?? 'none',
+      glow: parts?.glow === undefined || parts.glow === 'factory' ? undefined : GLOW_COLORS[parts.glow] ?? 'none',
       lights,
     });
   } else {
