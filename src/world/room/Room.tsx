@@ -7,7 +7,9 @@ import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/Character
 import { CLIPS, EMOTES, isEmote, type Base, type ClipName } from '../char/anim';
 import { EmoteIcon, PixelStar } from './EmoteIcons';
 import type { Character } from '../../lib/types';
-import { isReduced, remember, restSpots, useLife, type RestSpot } from './life';
+import { isReduced, remember, restSpots, useLife, type Moment, type RestSpot } from './life';
+import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
+import './eggs.css';
 import { todayKey } from '../../lib/date';
 import { L } from '../../lib/lang';
 import './life.css';
@@ -599,7 +601,61 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const litKeys = useMemo(() => lightKeys(world).filter((k) => isLit(k, switches, time !== 'day')).join(','), [world, switches, time]);
   const hots = useMemo(() => (live ? hotspots(world, windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)) : []), [live, world]);
   const lifeState = rest ? (rest.kind === 'bed' ? 'sleep' : 'sit') : 'stand';
-  const { moment, play, poke, tap, clear } = useLife(lifeState, walkable && !focus && !moving, time !== 'day');
+  // Easter eggs (eggs.ts): a found one says "Secret found! n/7" right after its own moment.
+  const playRef = useRef<(m: Omit<Moment, 'key'>) => void>(() => {});
+  const eggTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const egg = (id: EggId, m: Omit<Moment, 'key'>) => {
+    playRef.current(m);
+    const line = findEgg(id);
+    if (eggTimer.current) clearTimeout(eggTimer.current);
+    if (line) eggTimer.current = setTimeout(() => playRef.current({ kind: 'cheer', face: 'starstruck', say: `🥚 ${line}`, ms: 2200 }), m.ms);
+  };
+  const eggRef = useRef(egg);
+  eggRef.current = egg;
+  useEffect(() => () => void (eggTimer.current && clearTimeout(eggTimer.current)), []);
+  const combo = useCombo(1300);
+  const [disco, setDisco] = useState(0);
+  const [star, setStar] = useState(0);
+  const [ghost, setGhost] = useState(() => walkable && live && ghostTonight(new Date().getHours()));
+  useEffect(() => {
+    if (!disco) return;
+    const id = setTimeout(() => setDisco(0), 4200);
+    return () => clearTimeout(id);
+  }, [disco]);
+  useEffect(() => {
+    if (!star) return;
+    const id = setTimeout(() => setStar(0), 1800);
+    return () => clearTimeout(id);
+  }, [star]);
+  const rareMoment = useMemo(
+    () => () => {
+      const [en, lt] = RARE_LINES[Math.floor(Math.random() * RARE_LINES.length)];
+      const m: Omit<Moment, 'key'> = { kind: 'shrug', face: 'sideeye', say: L(en, lt), ms: 2600 };
+      const line = findEgg('rare');
+      if (line) setTimeout(() => playRef.current({ kind: 'cheer', face: 'starstruck', say: `🥚 ${line}`, ms: 2200 }), m.ms);
+      return m;
+    },
+    [],
+  );
+  const { moment, play, poke, tap, clear } = useLife(lifeState, walkable && !focus && !moving, time !== 'day', rareMoment);
+  playRef.current = play;
+  // 11:11: make a wish (checked while the room is open, once per 11:11).
+  useEffect(() => {
+    if (!walkable) return;
+    const check = () => {
+      if (document.hidden || !isElevenEleven()) return;
+      const stamp = `${todayKey()}:${new Date().getHours()}`;
+      if (remember('local', 'squzo-egg-1111') === stamp) return;
+      remember('local', 'squzo-egg-1111', stamp);
+      eggRef.current('wish', { kind: 'think', face: 'starstruck', say: L('11:11, make a wish ✨', '11:11, sugalvok norą ✨'), ms: 2400 });
+    };
+    const first = setTimeout(check, 1500);
+    const id = setInterval(check, 15_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, [walkable]);
   const pose = useMemo<Pose>(() => ({ pose: lifeState, face: moment?.face, blanket: rest?.blanket }), [lifeState, moment?.face, rest?.blanket]);
   // The animation state (see char/anim.ts): a base loop plus one gesture at a time.
   const animBase: Base = lifeState === 'sleep' ? 'sleep' : lifeState === 'sit' ? 'sit' : moving ? (running ? 'run' : 'walk') : 'idle';
@@ -707,13 +763,27 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         setSwitches(next);
         saveSwitches(day, next);
         setJump({ name: 'reach', key: Date.now() });
-        play({ kind: 'nod', face: on ? 'grin' : 'calm', say: on ? 'Light on' : 'Light off', ms: 1300 });
+        if (combo(`light:${h.key}`) === 6) {
+          setDisco(Date.now());
+          egg('disco', { kind: 'dance', face: 'grin', say: L('Disco mode! 🪩', 'Disko režimas! 🪩'), ms: 3000 });
+        } else play({ kind: 'nod', face: on ? 'grin' : 'calm', say: on ? 'Light on' : 'Light off', ms: 1300 });
       } else if (h.kind === 'plant') {
         setJump({ name: 'reach', key: Date.now() });
         const first = water(day, h.key);
+        if (combo(`plant:${h.key}`) === 5) {
+          egg('drown', { kind: 'shrug', face: 'sideeye', say: L('Okay, now it’s swimming 😅', 'Gerai, dabar jis plaukioja 😅'), ms: 2200 });
+          poke();
+          return;
+        }
         play(first ? { kind: 'nod', face: 'grin', say: '💧 Watered!', ms: 1600 } : { kind: 'look', face: 'calm', say: 'Watered today already', ms: 1600 });
       } else if (h.kind === 'window') {
         setFacing(1);
+        if (dark && combo('window') === 5) {
+          setStar(Date.now());
+          egg('star', { kind: 'look', face: 'starstruck', say: L('A shooting star! Make a wish 🌠', 'Krentanti žvaigždė! Sugalvok norą 🌠'), ms: 2400 });
+          poke();
+          return;
+        }
         play({ kind: 'look', face: 'calm', say: windowLine((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).view, dark), ms: 2200 });
       }
       poke();
@@ -1047,6 +1117,29 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         {/* Daylight layer over the room and the character, so both share the same light. It glides
             between values (60 s), so the light changes like real evening light. */}
         <span className="room-daylight" style={{ backgroundColor: light.tint, opacity: light.tintAlpha, transitionDuration: forced ? '0.9s' : undefined }} aria-hidden="true" />
+        {disco > 0 && <span key={disco} className="room-disco" aria-hidden="true" />}
+        {star > 0 &&
+          (() => {
+            const w = windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier);
+            return (
+              <span className="room-star-wrap" style={{ left: `${(w.x / ROOM_W) * 100}%`, top: `${(w.y / ROOM_H) * 100}%`, width: `${(w.w / ROOM_W) * 100}%`, height: `${(w.h / ROOM_H) * 100}%` }} aria-hidden="true">
+                <span key={star} className="room-star" />
+              </span>
+            );
+          })()}
+        {ghost && walkable && live && !focus && !placing && (
+          <button
+            type="button"
+            aria-label={L('Something is peeking out…', 'Kažkas žvalgosi…')}
+            className="room-ghost absolute"
+            onClick={() => {
+              setGhost(false);
+              egg('ghost', { kind: 'look', face: 'starstruck', say: L('A ghost?! 👻 Was it always here?', 'Vaiduoklis?! 👻'), ms: 2400 });
+            }}
+          >
+            <GhostPx />
+          </button>
+        )}
         {mat && matItem && <Materialise itemId={matItem.id} box={matItem.box} tier={(PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier} phase={mat.phase} />}
         {mat?.whole && (
           <span key={mat.key} className={`absolute inset-0 pointer-events-none mat-room-wrap is-${mat.phase}`} aria-hidden="true">
@@ -1093,7 +1186,11 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
             {walkable && !moving && !focus && (
               <button
                 type="button"
-                onClick={() => (restRef.current ? standUp() : tap(myEmote))}
+                onClick={() => {
+                  if (restRef.current) standUp();
+                  else if (combo('char') === 7) egg('dance', { kind: 'dance', face: 'grin', say: L('Okay, okay! Dance break! 🕺', 'Gerai, gerai! Šokių pertrauka! 🕺'), ms: 2600 });
+                  else tap(myEmote);
+                }}
                 aria-label={lifeState === 'sleep' ? L('Wake up', 'Keltis') : rest ? L('Get up', 'Atsistoti') : 'Say hi to your character'}
                 className={`room-char-tap absolute pointer-events-auto ${character ? 'room-char-tap-big' : ''}`}
               />
@@ -1557,4 +1654,15 @@ function Stepper({ moving, children }: { moving: boolean; children: ReactNode })
     return () => clearInterval(id);
   }, [moving]);
   return <WalkStepContext.Provider value={frame}>{children}</WalkStepContext.Provider>;
+}
+
+/** The tiny ghost that peeks out some nights (easter egg). */
+function GhostPx() {
+  // 11 x 12 pixel ghost: 1 = body, 2 = eyes/mouth.
+  const rows = ['...11111...', '..1111111..', '.111111111.', '.112111211.', '.112111211.', '11111111111', '11111211111', '11111111111', '11111111111', '11111111111', '11.111.1111', '1...1...11.'];
+  return (
+    <svg viewBox="0 0 11 12" width="100%" height="100%" shapeRendering="crispEdges">
+      {rows.flatMap((r, y) => [...r].map((c, x) => (c === '.' ? null : <rect key={`${x}-${y}`} x={x} y={y} width={1} height={1} fill={c === '1' ? '#f4f6ff' : '#1d1f2b'} />)))}
+    </svg>
+  );
 }

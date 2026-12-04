@@ -34,7 +34,9 @@ export type Extra =
   | 'wheelie'
   | 'pins'
   | 'number'
-  | 'spare';
+  | 'spare'
+  | 'ghostgear'
+  | 'tailfins';
 
 export interface CarShape {
   /** Upper outline from the rear end to the front end. */
@@ -63,6 +65,8 @@ export interface CarShape {
   rimColor?: string;
   /** Tyre wall in pixels (default 3). */
   tyre?: number;
+  /** Underglow colour (default purple). */
+  glow?: string;
 }
 
 /* ------------------------------------------------------------------ shapes */
@@ -516,6 +520,50 @@ export const SHAPES: Record<string, CarShape> = {
     livery: 'rally',
     rimColor: '#f1f1ec',
   },
+  /** Spectra 59: vintage ghost-hunter wagon with roof gear and little tail fins (original homage, 2026-12-04). */
+  spectra: {
+    top: [[4, 12], [4, 22], [6, 30], [10, 34], [66, 34], [70, 33], [80, 25], [100, 23], [116, 21], [122, 18], [123, 12]],
+    bottom: [[123, 7], [119, 4], [8, 4], [4, 7]],
+    glass: [[10, 26], [12, 32], [14, 33], [65, 33], [68, 32], [77, 25.5]],
+    pillars: [30, 48, 62],
+    belt: 24,
+    wheels: [26, 102],
+    r: 9.5,
+    head: [[117, 21], [122, 19], [122, 16], [117, 17]],
+    tail: [[4, 22], [7, 22], [7, 15], [4, 15]],
+    doors: [48, 76],
+    handle: 51,
+    mirror: [78, 25],
+    intake: [[[117, 13], [123, 13], [123, 8], [117, 8]]],
+    extras: ['ghostgear', 'tailfins', 'exhaust'],
+    rim: 'hubcap',
+    spoiler: 'none',
+    livery: 'spectra',
+    rimColor: '#d9dde3',
+  },
+  /** Ronin RS: boxy night-street coupe, crimson slash, bronze wheels, cyan underglow (original homage, 2026-12-04). */
+  ronin: {
+    top: [[12, 12], [12, 21], [15, 25], [30, 26], [40, 28], [48, 32], [66, 32], [72, 30], [84, 22], [106, 20], [113, 18], [115, 14], [115, 9]],
+    bottom: [[115, 5], [110, 3], [16, 3], [12, 5]],
+    glass: [[38, 26.5], [48, 30.5], [66, 30.5], [71, 28.5], [82, 22.5]],
+    pillars: [56],
+    belt: 21,
+    wheels: [30, 97],
+    r: 9.5,
+    head: [[106, 19], [113, 17], [113, 15], [106, 16]],
+    tail: [[12, 20], [16, 20], [16, 16], [12, 16]],
+    doors: [48, 80],
+    handle: 52,
+    mirror: [81, 23],
+    intake: [[[104, 10], [115, 10], [114, 5], [104, 5]]],
+    extras: ['underglow', 'vents', 'exhaust'],
+    rim: 'split',
+    spoiler: 'gt',
+    kit: 'sport',
+    livery: 'katana',
+    rimColor: '#b08d57',
+    glow: '#22d3ee',
+  },
   /** Phantom LM: endurance hypercar with shark fin and glowing light bars. */
   phantom: {
     top: [[6, 9], [6, 22], [10, 23], [28, 22], [44, 23], [52, 28], [58, 30], [67, 30], [73, 27], [82, 19], [102, 15], [114, 12], [120, 8], [120, 5]],
@@ -958,6 +1006,47 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
     px.disc(x + 2, cy, 1.2, '#fff1c2');
     for (let k = 1; k < 7; k++) px.set(x - k, cy, '#ff9a3c', 0.6 - k * 0.08);
   }
+  if (extras.has('ghostgear')) {
+    // roof rack with two beacons, a sniffer dish, a canister and an aerial
+    const g = shape.glass;
+    const a = X(g[1][0]) + 2;
+    const b = X(g[g.length - 2][0]) - 2;
+    const t = Math.min(topAt(a), topAt(b));
+    px.rect(a, t - 2, b - a, 1, '#2a2c33');
+    for (let x = a + 1; x < b; x += 6) px.set(x, t - 1, '#2a2c33');
+    // beacons: mint at the back, amber at the front
+    px.rect(a + 1, t - 5, 4, 3, '#0f766e');
+    px.rect(a + 2, t - 5, 2, 2, '#5eead4');
+    px.set(a + 2, t - 5, '#ecfeff');
+    px.rect(b - 5, t - 5, 4, 3, '#b45309');
+    px.rect(b - 4, t - 5, 2, 2, '#fcd34d');
+    px.set(b - 4, t - 5, '#fffbe6');
+    // canister in the middle
+    const m = Math.round((a + b) / 2);
+    px.rect(m - 6, t - 5, 9, 3, '#9aa1ab');
+    px.rect(m - 6, t - 5, 9, 1, '#c8ced6');
+    px.rect(m - 6, t - 3, 9, 1, '#6b717b');
+    px.set(m - 7, t - 4, '#2a2c33');
+    px.set(m + 3, t - 4, '#2a2c33');
+    // little dish on a post
+    px.rect(m + 7, t - 5, 1, 3, '#2a2c33');
+    px.line(m + 5, t - 8, m + 9, t - 6, '#d9dde3');
+    px.line(m + 5, t - 7, m + 8, t - 5, '#9aa1ab');
+    // aerial
+    px.rect(a + 8, t - 9, 1, 7, '#2a2c33');
+    px.set(a + 8, t - 10, '#5eead4');
+  }
+  if (extras.has('tailfins')) {
+    // small 50s fins rising at the rear
+    const a = X(shape.top[0][0]);
+    for (let i = 0; i < 14; i++) {
+      const x = a + i;
+      const h = Math.max(0, Math.round(5 - i * 0.4));
+      const t = topAt(x);
+      for (let y = 1; y <= h; y++) px.set(x, t - y, y === h ? pr[5] : pr[3]);
+    }
+    px.rect(a, Y(shape.belt) - 3, 2, 2, '#e11d48');
+  }
   if (extras.has('exhaust')) {
     const x = X(shape.top[0][0]);
     const y = Y(shape.bottom[shape.bottom.length - 1][1]) - 1;
@@ -1009,8 +1098,8 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
   }
   if (extras.has('underglow')) {
     for (let x = x0 + 4; x <= x1 - 4; x++) {
-      if (!px.has(x, gy + 1)) px.set(x, gy + 1, '#a855f7', 0.7);
-      if (!px.has(x, gy + 2)) px.set(x, gy + 2, '#a855f7', 0.3);
+      if (!px.has(x, gy + 1)) px.set(x, gy + 1, shape.glow ?? '#a855f7', 0.7);
+      if (!px.has(x, gy + 2)) px.set(x, gy + 2, shape.glow ?? '#a855f7', 0.3);
     }
   }
   return px;
@@ -1121,6 +1210,35 @@ function applyLivery(
           if (band === 1) px.set(x, y, cols[0]);
           if (band === 2) px.set(x, y, cols[1]);
           if (band === 3 && y > yBelt + 4) px.set(x, y, cols[2]);
+        }
+      break;
+    }
+    case 'spectra': {
+      // mint rocker stripe with a thin dark pinline, and a made-up emblem on the rear door:
+      // a little lime ghost on a dark shield (an original badge, not any film logo)
+      for (let x = x0 + 2; x <= x1 - 2; x++) {
+        if (body.on(x, yBelt + 1)) px.set(x, yBelt + 1, '#1d1f26');
+        for (let y = yBelt + 7; y <= yBelt + 9; y++) if (body.on(x, y)) px.set(x, y, y === yBelt + 7 ? '#5eead4' : '#14b8a6');
+      }
+      const cx = Math.round(g.X(41));
+      const cy = yBelt + 4;
+      const shield = ['.#####.', '#######', '#######', '#######', '.#####.', '..###..'];
+      const ghost = ['.....', '.###.', '#.#.#', '#####', '#.#.#', '.....'];
+      shield.forEach((r, j) => [...r].forEach((c, i) => c === '#' && body.on(cx - 3 + i, cy - 2 + j) && px.set(cx - 3 + i, cy - 2 + j, '#1d1f26')));
+      ghost.forEach((r, j) => [...r].forEach((c, i) => c === '#' && px.set(cx - 2 + i, cy - 2 + j, '#a3e635')));
+      break;
+    }
+    case 'katana': {
+      // one long crimson slash rising from the rear wheel to the front fender, edged in black
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const u = (x - x0) / (x1 - x0);
+          const line = yBelt + 9 - u * 7;
+          const w = 0.6 + Math.sin(u * Math.PI) * 1.6;
+          const d = y - line;
+          if (Math.abs(d) < w) px.set(x, y, u > 0.15 && u < 0.92 ? '#dc2626' : '#991b1b');
+          else if (Math.abs(d) < w + 1 && u > 0.1 && u < 0.95) px.set(x, y, '#16171c');
         }
       break;
     }
