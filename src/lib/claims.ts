@@ -65,7 +65,7 @@ export function claimsFor(state: AppState, at = new Date()): Claim[] {
       if (no.has(id)) continue;
       const q = state.quests.find((x) => x.id === id);
       const xp = questReward(day, id, log.lockedXp?.[id] ?? q?.xp ?? 0).xp;
-      const kind = log.verified?.[id]?.kind ?? (q ? verifyRuleFor(q).kind : 'check');
+      const kind = serverKind(log.verified?.[id]?.kind ?? (q ? verifyRuleFor(q).kind : 'check'));
       const lib = q ? libKey(q) : undefined;
       out.push({ questId: id.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day, tz, xp, kind, ...(lib ? { lib } : {}) });
     }
@@ -77,12 +77,20 @@ export function claimsFor(state: AppState, at = new Date()): Claim[] {
     const q = state.quests.find((x) => x.id === id);
     const xp = questReward(weekKey(at), id, wk?.lockedXp?.[id] ?? q?.xp ?? 0).xp;
     const lib = q ? libKey(q) : undefined;
-    out.push({ questId: `w.${weekKey(at)}.${id}`.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day: today, tz, xp, kind: wk?.verified?.[id]?.kind ?? 'check', ...(lib ? { lib } : {}) });
+    out.push({ questId: `w.${weekKey(at)}.${id}`.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day: today, tz, xp, kind: serverKind(wk?.verified?.[id]?.kind ?? 'check'), ...(lib ? { lib } : {}) });
   }
   return out;
 }
 
-const keyOf = (c: Pick<Claim, 'day' | 'questId'>) => `${c.day}|${c.questId}`;
+/** Weekly ("w.…") and monthly ("m.…") claims are one per period, whatever day they're sent on. */
+const keyOf = (c: Pick<Claim, 'day' | 'questId'>) => (/^[wm]\./.test(c.questId) ? c.questId : `${c.day}|${c.questId}`);
+
+/** Proof kinds the server knows; newer ones are sent as the closest older kind. */
+const SERVER_KINDS = new Set(['check', 'checkin', 'session', 'evening', 'photo', 'steps', 'quiz', 'note', 'count', 'timer']);
+export function serverKind(kind: string): string {
+  if (SERVER_KINDS.has(kind)) return kind;
+  return kind === 'answer' ? 'note' : kind === 'track' ? 'count' : 'check';
+}
 
 /** Adds new claims to the queue (each quest once). */
 export function queueClaims(accountId: string, state: AppState) {
