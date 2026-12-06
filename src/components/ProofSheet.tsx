@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
 import type { Quest } from '../lib/types';
-import { PROOF_BONUS, countWords, proofFor } from '../lib/proof';
+import { PROOF_BONUS, fieldOk, joinAnswers, proofFor } from '../lib/proof';
 import { questRarity, rarityText } from '../lib/rarity';
+import { L } from '../lib/lang';
 
 /**
- * Proof before (or right after) a quest counts: "What did you read about?". Answering gives a
- * small coin bonus and a "Proven" tick. "Just tick it" still completes it, nobody is forced.
+ * Proof before (or right after) a quest counts: questions that match the quest ("What did you
+ * read?" + "How many pages?"). Answering gives a small coin bonus and a "Proven" tick. "Just tick
+ * it" still completes it, nobody is forced.
  */
 export function ProofSheet({
   quest,
@@ -23,15 +25,14 @@ export function ProofSheet({
   onSkip: () => void;
   onClose: () => void;
 }) {
-  const [text, setText] = useState('');
-  useEffect(() => setText(''), [quest?.id]);
+  const [values, setValues] = useState<string[]>([]);
+  useEffect(() => setValues([]), [quest?.id]);
   const ask = quest ? proofFor(quest) : null;
-  const words = countWords(text);
-  const ok = !!ask && words >= ask.minWords;
+  const ok = !!ask && ask.fields.every((f, i) => fieldOk(f, values[i] ?? ''));
   const pct = quest ? questRarity(quest) : 0;
 
   return (
-    <Modal open={!!quest && !!ask} onClose={onClose} title={after ? 'Nice work! Prove it' : 'Prove it'}>
+    <Modal open={!!quest && !!ask} onClose={onClose} title={after ? L('Nice work! Prove it', 'Šaunu! Įrodyk') : L('Prove it', 'Įrodyk')}>
       {quest && ask && (
         <div className="space-y-4">
           <div className="flex items-center gap-3">
@@ -42,38 +43,48 @@ export function ProofSheet({
               <p className="font-semibold text-white truncate">{quest.title}</p>
               <p className="text-xs text-violet-200">
                 <Icon name="👥" size={11} className="icon-inline" />
-                {pct < 10 ? `Only about ${rarityText(pct)} of people do this. You're one of them.` : `About ${rarityText(pct)} of people do this.`}
+                {pct < 10
+                  ? L(`Only about ${rarityText(pct)} of people do this. You're one of them.`, `Tai daro tik apie ${rarityText(pct)} žmonių. Tu vienas iš jų.`)
+                  : L(`About ${rarityText(pct)} of people do this.`, `Tai daro apie ${rarityText(pct)} žmonių.`)}
               </p>
             </div>
           </div>
-          <label className="block">
-            <span className="block font-display text-lg font-semibold text-white">{ask.question}</span>
-            <textarea
-              autoFocus
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              rows={3}
-              maxLength={500}
-              placeholder={ask.placeholder}
-              className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-base text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400/60"
-            />
-            <span className="mt-1 flex justify-between text-[11px] text-slate-500">
-              <span>Writing it down helps you remember twice as much.</span>
-              <span className={ok ? 'text-emerald-300' : ''}>
-                {Math.min(words, ask.minWords)}/{ask.minWords} words
-              </span>
-            </span>
-          </label>
+          {ask.fields.map((f, i) => (
+            <label key={f.q} className="block">
+              <span className="block font-display text-[17px] font-semibold text-white">{f.q}</span>
+              {f.num ? (
+                <input
+                  autoFocus={i === 0}
+                  inputMode="numeric"
+                  value={values[i] ?? ''}
+                  onChange={(e) => setValues((v) => Object.assign([...v], { [i]: e.target.value.replace(/[^\d.,]/g, '').slice(0, 6) }))}
+                  placeholder={f.placeholder}
+                  className="mt-2 w-32 rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-base text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400/60"
+                />
+              ) : (
+                <textarea
+                  autoFocus={i === 0}
+                  value={values[i] ?? ''}
+                  onChange={(e) => setValues((v) => Object.assign([...v], { [i]: e.target.value }))}
+                  rows={f.min > 2 ? 2 : 1}
+                  maxLength={240}
+                  placeholder={f.placeholder}
+                  className="mt-2 w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-base text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400/60 resize-none"
+                />
+              )}
+            </label>
+          ))}
+          <p className="text-[11px] text-slate-500">{L('Writing it down helps you remember twice as much.', 'Užsirašius įsimeni dvigubai daugiau.')}</p>
           <button
             disabled={!ok}
-            onClick={() => onConfirm(text)}
+            onClick={() => onConfirm(joinAnswers(ask.fields, values))}
             className="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#03140c] font-bold py-3 flex items-center justify-center gap-2"
           >
             <Icon name="✓" size={18} />
-            {after ? 'Save proof' : 'Confirm'} · +{PROOF_BONUS} coins
+            {after ? L('Save proof', 'Išsaugoti') : L('Confirm', 'Patvirtinti')} · +{PROOF_BONUS} {L('coins', 'monetų')}
           </button>
           <button onClick={onSkip} className="w-full text-center text-sm font-semibold text-slate-400 hover:text-white py-1">
-            {after ? 'Skip' : 'Just tick it (no bonus)'}
+            {after ? L('Skip', 'Praleisti') : L('Just tick it (no bonus)', 'Tiesiog pažymėti (be premijos)')}
           </button>
         </div>
       )}

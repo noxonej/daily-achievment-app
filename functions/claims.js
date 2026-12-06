@@ -74,10 +74,22 @@ function validateClaim(input, nowMs) {
   // The phone says how much XP; the server decides how much counts.
   const builtIn = typeof lib === 'string' && Object.prototype.hasOwnProperty.call(CATALOG, lib) ? CATALOG[lib] : null;
   const cap = builtIn === null ? CUSTOM_XP : Math.round(builtIn * CRIT);
+  // Weekly quests ("w.<week>.<id>") and monthly ones ("m.<month>.<id>") are recorded once per week or
+  // month (2026-12-06). Before, they were kept in the day's record, so a weekly quest the app sent
+  // again the next day counted again, every day of the week. The period in the id must be the
+  // claim day's own week or month, so a made-up period can't open a fresh record either.
   const weekly = questId.startsWith('w.');
+  const monthly = questId.startsWith('m.');
+  const week = isoWeek(day);
+  let period = null;
+  if (weekly || monthly) {
+    period = questId.split('.')[1] || '';
+    if (period !== (weekly ? week : day.slice(0, 7))) return { ok: false, reason: 'bad-period' };
+  }
+  const tag = weekly ? 'w' : 'm';
   // One record per built-in quest a day (copies count once); custom quests keep their own id.
-  const key = builtIn === null ? questId : weekly ? `w.${questId.split('.')[1]}.lib.${lib}`.slice(0, 80) : `lib.${lib}`;
-  return { ok: true, claim: { questId: key, day, week: isoWeek(day), xp: Math.min(MAX_QUEST_XP, cap, Math.round(xp)), kind, custom: builtIn === null } };
+  const key = builtIn === null ? questId : period ? `${tag}.${period}.lib.${lib}`.slice(0, 80) : `lib.${lib}`;
+  return { ok: true, claim: { questId: key, day, week, xp: Math.min(MAX_QUEST_XP, cap, Math.round(xp)), kind, custom: builtIn === null, ...(period ? { period } : {}) } };
 }
 
 /** Applies a valid claim in a transaction. Same quest + day again = no change ("duplicate"). */
@@ -85,8 +97,11 @@ async function applyClaim(db, uid, claim, serverTime, nowMs = Date.now()) {
   const dayRef = db.doc(`claims/${uid}/days/${claim.day}`);
   const ledgerRef = db.doc(`ledger/${uid}`);
   const weeklyRef = db.doc(`weekly/${claim.week}/players/${uid}`);
+  // Weekly and monthly quests: their own record for the whole week or month.
+  const periodRef = claim.period ? db.doc(`claims/${uid}/periods/${claim.period}`) : null;
   return db.runTransaction(async (tx) => {
-    const [daySnap, ledSnap, wkSnap] = await Promise.all([tx.get(dayRef), tx.get(ledgerRef), tx.get(weeklyRef)]);
+    const [daySnap, ledSnap, wkSnap, perSnap] = await Promise.all([tx.get(dayRef), tx.get(ledgerRef), tx.get(weeklyRef), periodRef ? tx.get(periodRef) : null]);
+    const perQuests = perSnap && perSnap.exists && perSnap.data().quests && typeof perSnap.data().quests === 'object' ? perSnap.data().quests : {};
     const dayData = daySnap.exists ? daySnap.data() : {};
     const quests = dayData.quests && typeof dayData.quests === 'object' ? dayData.quests : {};
     const dayXp = Number(dayData.xp) || 0;
@@ -95,10 +110,11 @@ async function applyClaim(db, uid, claim, serverTime, nowMs = Date.now()) {
     const led = ledSnap.exists ? ledSnap.data() : {};
     const ledWeek = typeof led.week === 'string' ? led.week : '';
     const ledWeekXp = Number(led.weekXp) || 0;
-    if (quests[claim.questId] !== undefined) return { ok: true, duplicate: true, dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
+    if (quests[claim.questId] !== undefined || perQuests[claim.questId] !== undefined) return { ok: true, duplicate: true, dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
     if (n >= MAX_DAY_QUESTS || dayXp + claim.xp > MAX_DAY_XP) return { ok: false, reason: 'daily-limit', dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
     if (claim.custom && nCustom >= MAX_CUSTOM_DAY) return { ok: false, reason: 'custom-limit', dayXp, week: ledWeek || claim.week, weekXp: ledWeekXp };
-    tx.set(dayRef, { quests: { ...quests, [claim.questId]: claim.xp }, xp: dayXp + claim.xp, n: n + 1, nc: nCustom + (claim.custom ? 1 : 0), at: serverTime });
+    if (periodRef) tx.set(periodRef, { quests: { ...perQuests, [claim.questId]: claim.xp }, at: serverTime });
+    tx.set(dayRef, { quests: periodRef ? quests : { ...quests, [claim.questId]: claim.xp }, xp: dayXp + claim.xp, n: n + 1, nc: nCustom + (claim.custom ? 1 : 0), at: serverTime });
     // A late claim for last week doesn't move this week's total.
     let week = ledWeek;
     let weekXp = ledWeekXp;

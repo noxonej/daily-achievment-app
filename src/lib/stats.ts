@@ -1,6 +1,6 @@
 import { coinBreakdown } from './coins';
 import type { AppState, DayLog, DerivedStats } from './types';
-import { addDaysToKey, daysBetween, todayKey } from './date';
+import { addDaysToKey, daysBetween, parseKey, todayKey, weekKey } from './date';
 import { levelFromTotalXp } from './xp';
 
 /** Coins for one streak shield, and how many you can hold at once. */
@@ -74,9 +74,19 @@ function computeStreaks(dayLogs: Record<string, DayLog>, shielded: Set<string> =
   return { current, longest };
 }
 
+/**
+ * Logs dated after tomorrow can only come from a phone clock that was moved forward (the app's
+ * clock is checked against the server, lib/clock.ts). Their XP waits until that day really comes:
+ * it isn't deleted, it just doesn't count yet (2026-12-06). One day of slack covers time zones.
+ */
+export function countedLogs<T>(logs: Record<string, T>, latest: string): T[] {
+  return Object.entries(logs).filter(([k]) => k <= latest).map(([, v]) => v);
+}
+
 export function computeDerivedStats(state: AppState): DerivedStats {
-  const dayLogsArr = Object.values(state.dayLogs);
-  const weekLogsArr = Object.values(state.weekLogs);
+  const tomorrow = addDaysToKey(todayKey(), 1);
+  const dayLogsArr = countedLogs(state.dayLogs, tomorrow);
+  const weekLogsArr = countedLogs(state.weekLogs, weekKey(parseKey(tomorrow)));
 
   const totalXp =
     dayLogsArr.reduce((s, l) => s + l.xpEarned, 0) + weekLogsArr.reduce((s, l) => s + l.xpEarned, 0) + (state.bonusXp ?? 0);

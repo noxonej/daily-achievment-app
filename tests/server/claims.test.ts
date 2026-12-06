@@ -175,6 +175,34 @@ describe('custom quests on the server (master plan task 4)', () => {
   });
 
   it('weekly library quests get their own weekly key', () => {
-    expect(ok({ ...base, questId: 'w.2026-W49.q1' })).toMatchObject({ questId: 'w.2026-W49.lib.read-15-pages' });
+    expect(ok({ ...base, questId: 'w.2026-W49.q1' })).toMatchObject({ questId: 'w.2026-W49.lib.read-15-pages', period: '2026-W49' });
+  });
+
+  it('a weekly quest counts once a week, even when the phone sends it again on later days (2026-12-06)', async () => {
+    const db = fakeDb();
+    const wk = { ...base, questId: 'w.2026-W49.q1' };
+    const tue = await applyClaim(db, 'u1', ok({ ...wk, day: '2026-12-01' }), 't');
+    const wed = await applyClaim(db, 'u1', ok(wk), 't');
+    const thu = await applyClaim(db, 'u1', ok({ ...wk, day: '2026-12-03' }, Date.UTC(2026, 11, 3, 10)), 't');
+    expect(tue).toMatchObject({ duplicate: false, weekXp: 30 });
+    expect(wed).toMatchObject({ duplicate: true, weekXp: 30 });
+    expect(thu).toMatchObject({ duplicate: true, weekXp: 30 });
+    // Custom weekly quests too.
+    const c = { ...custom, questId: 'w.2026-W49.custom-1' };
+    expect(await applyClaim(db, 'u1', ok(c), 't')).toMatchObject({ duplicate: false });
+    expect(await applyClaim(db, 'u1', ok({ ...c, day: '2026-12-03' }, Date.UTC(2026, 11, 3, 10)), 't')).toMatchObject({ duplicate: true });
+  });
+
+  it('a weekly or monthly id must name the claim day’s own week or month', () => {
+    expect(validateClaim({ ...base, questId: 'w.2026-W01.q1' }, NOW)).toMatchObject({ ok: false, reason: 'bad-period' });
+    expect(validateClaim({ ...base, questId: 'm.2026-11.q1' }, NOW)).toMatchObject({ ok: false, reason: 'bad-period' });
+    expect(ok({ ...base, questId: 'm.2026-12.q1' })).toMatchObject({ period: '2026-12', questId: 'm.2026-12.lib.read-15-pages' });
+  });
+
+  it('a monthly quest counts once a month', async () => {
+    const db = fakeDb();
+    const m = { ...base, questId: 'm.2026-12.q1' };
+    expect(await applyClaim(db, 'u1', ok({ ...m, day: '2026-12-01' }), 't')).toMatchObject({ duplicate: false });
+    expect(await applyClaim(db, 'u1', ok(m), 't')).toMatchObject({ duplicate: true });
   });
 });

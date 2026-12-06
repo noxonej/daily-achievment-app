@@ -232,20 +232,35 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
     };
   }, []);
 
+  // The current day, rechecked every minute and when the app comes back to the front. Before
+  // 2026-12-06 the day's quests were only refreshed when the app started, so a phone that kept
+  // Squzo open overnight showed yesterday's bonus quests the next morning.
+  const [dayNow, setDayNow] = useState(() => todayKey());
+  useEffect(() => {
+    const check = () => setDayNow(todayKey());
+    const onVisible = () => document.visibilityState === 'visible' && check();
+    document.addEventListener('visibilitychange', onVisible);
+    const t = setInterval(check, 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      clearInterval(t);
+    };
+  }, []);
+
   // Ensure today's wildcard quest exists (or prune it if the feature is off).
   useEffect(() => {
     dispatch({ type: 'SYNC_WILDCARD' });
-  }, [state.wildcardEnabled]);
+  }, [state.wildcardEnabled, dayNow]);
 
   // Daily twists: some days a quest asks for a bit more, a bit less, or a different version.
   useEffect(() => {
     dispatch({ type: 'SYNC_DAILY_TWIST' });
-  }, [state.lastOpenedDate, state.prefs?.dailyTwists]);
+  }, [state.lastOpenedDate, state.prefs?.dailyTwists, dayNow]);
 
   // A Streak Shield quietly covers a missed yesterday when the app opens on a new day.
   useEffect(() => {
     dispatch({ type: 'CHECK_STREAK_SHIELDS' });
-  }, [state.lastOpenedDate]);
+  }, [state.lastOpenedDate, dayNow]);
 
   const [undoToast, setUndoToast] = useState<{ id: number; message: string; prev: AppState } | null>(null);
   const undoable = useCallback(

@@ -47,6 +47,19 @@ export interface Quest {
   verify?: QuestVerify;
   /** Today's Discover quest (2026-12-01): its id in data/discover.ts (learning ones end with a question). */
   discoverId?: string;
+  /**
+   * A generated challenge (quest overhaul, 2026-12-06): its pool id, difficulty tier (0 easy …
+   * 3 advanced), the day or week it belongs to, and the language its text was written in.
+   */
+  gen?: GenRef;
+}
+
+export interface GenRef {
+  id: string;
+  tier: 0 | 1 | 2 | 3;
+  /** Day key (daily) or week key (weekly) this instance belongs to. */
+  key: string;
+  lang?: string;
 }
 
 /** 'timer' = a session quest (training, reading...) that ends with a "how did it go?" check-in. */
