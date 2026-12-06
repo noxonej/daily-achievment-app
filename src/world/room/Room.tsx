@@ -4,10 +4,10 @@ import { activeEvent } from '../../lib/events';
 import { useDaylight } from '../../lib/daylight';
 import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
-import { CLIPS, EMOTES, isEmote, type Base, type ClipName } from '../char/anim';
+import { CLIPS, EMOTES, GET_UP_MS, isEmote, type Base, type ClipName } from '../char/anim';
 import { EmoteIcon, PixelStar } from './EmoteIcons';
 import type { Character } from '../../lib/types';
-import { isReduced, remember, restSpots, useLife, type Moment, type RestSpot } from './life';
+import { isReduced, remember, restSpots, useLife, type Life, type Moment, type RestSpot } from './life';
 import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
 import './eggs.css';
 import { todayKey } from '../../lib/date';
@@ -600,7 +600,8 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const [switches, setSwitches] = useState(() => loadSwitches(todayKey()));
   const litKeys = useMemo(() => lightKeys(world).filter((k) => isLit(k, switches, time !== 'day')).join(','), [world, switches, time]);
   const hots = useMemo(() => (live ? hotspots(world, windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)) : []), [live, world]);
-  const lifeState = rest ? (rest.kind === 'bed' ? 'sleep' : 'sit') : 'stand';
+  // At a desk the chair means work: sit facing the computer (2026-12-06).
+  const lifeState: Life = rest ? (rest.kind === 'bed' ? 'sleep' : rest.desk && character ? 'desk' : 'sit') : 'stand';
   // Easter eggs (eggs.ts): a found one says "Secret found! n/7" right after its own moment.
   const playRef = useRef<(m: Omit<Moment, 'key'>) => void>(() => {});
   const eggTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -656,9 +657,9 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       clearInterval(id);
     };
   }, [walkable]);
-  const pose = useMemo<Pose>(() => ({ pose: lifeState, face: moment?.face, blanket: rest?.blanket }), [lifeState, moment?.face, rest?.blanket]);
+  const pose = useMemo<Pose>(() => ({ pose: lifeState === 'desk' ? 'sit' : lifeState, face: moment?.face, blanket: rest?.blanket }), [lifeState, moment?.face, rest?.blanket]);
   // The animation state (see char/anim.ts): a base loop plus one gesture at a time.
-  const animBase: Base = lifeState === 'sleep' ? 'sleep' : lifeState === 'sit' ? 'sit' : moving ? (running ? 'run' : 'walk') : 'idle';
+  const animBase: Base = lifeState === 'sleep' ? 'sleep' : lifeState === 'sit' ? 'sit' : lifeState === 'desk' ? 'desk' : moving ? (running ? 'run' : 'walk') : 'idle';
   const momentClip = useMemo(() => (moment && moment.kind !== 'none' ? { name: moment.kind as ClipName, key: moment.key } : null), [moment]);
   // A jump or an "admire the new thing" reach wins over an idle moment when it is newer.
   const [admire, setAdmire] = useState<{ name: ClipName; key: number } | null>(null);
@@ -715,9 +716,22 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Getting up takes a moment (the sprite plays its stand-up frames while it glides off the
+  // seat), so a walk waits for it instead of sliding off while still sitting (2026-12-06).
+  const upUntil = useRef(0);
+  const [leaving, setLeaving] = useState(0);
+  useEffect(() => {
+    if (!leaving) return;
+    const id = setTimeout(() => setLeaving(0), GET_UP_MS + 40);
+    return () => clearTimeout(id);
+  }, [leaving]);
   function standUp() {
     const r = restRef.current;
     if (!r) return;
+    if (!isReduced() && r.kind !== 'bed') {
+      upUntil.current = performance.now() + GET_UP_MS;
+      setLeaving(Date.now());
+    }
     if (r.kind === 'bed') remember('session', 'squzo-room-awake', '1');
     restRef.current = null;
     posRef.current = nearestFree({ x: r.kind === 'bed' ? r.x + 60 : r.x, y: r.kind === 'chair' ? 530 : 514 }, solidsRef.current, { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM });
@@ -884,18 +898,32 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   function walk(dx: number, dy: number) {
     if (restRef.current) standUp();
     held.current = { dx, dy };
-    if (dx) setFacing(dx > 0 ? 1 : -1);
-    setMoving(true);
+    // Still getting up: wait for that to finish, then set off.
+    const wait = upUntil.current - performance.now();
+    let started = wait <= 0;
+    if (started && dx) setFacing(dx > 0 ? 1 : -1);
+    if (started) setMoving(true);
     cancelAnimationFrame(walkRaf.current);
     let last = performance.now();
     // Speeds up over the first moment (2026-12-03) instead of going from standing to full speed
     // in one frame, which looked like the character was yanked along.
-    const t0 = last;
+    let t0 = last;
     // The camera glides after the character instead of snapping to it.
     let camX = tx0;
     const step = (t: number) => {
       const h = held.current;
       if (!h) return;
+      if (!started) {
+        if (t < upUntil.current) {
+          last = t;
+          walkRaf.current = requestAnimationFrame(step);
+          return;
+        }
+        started = true;
+        t0 = last = t;
+        if (h.dx) setFacing(h.dx > 0 ? 1 : -1);
+        setMoving(true);
+      }
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
       const p = posRef.current;
@@ -1148,11 +1176,20 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           </span>
         )}
 
+        {/* at the desk the screen is on: a soft flickering glow while you work (2026-12-06) */}
+        {lifeState === 'desk' && decorFor(world, 'tech').model !== 'none' && (
+          <span
+            aria-hidden="true"
+            className="room-screen-glow absolute pointer-events-none"
+            style={{ left: `${(880 / ROOM_W) * 100}%`, top: `${(240 / ROOM_H) * 100}%`, width: `${(220 / ROOM_W) * 100}%`, height: `${(110 / ROOM_H) * 100}%`, zIndex: 590 }}
+          />
+        )}
+
         {/* your character: standing on the rug, sitting, or asleep in bed */}
         {(character || children) && (
           <div
             ref={charRef}
-            className={`absolute pointer-events-none ${rest ? 'room-rest' : ''} ${decorating || editing ? 'opacity-40' : ''}`}
+            className={`absolute pointer-events-none ${rest ? 'room-rest' : leaving ? 'room-unrest' : ''} ${rest?.desk && character ? 'room-at-desk' : ''} ${decorating || editing ? 'opacity-40' : ''}`}
             style={rest ? restStyle(rest, !!character) : charStyle(posRef.current, !!character)}
           >
             {moment?.say && !moving && (

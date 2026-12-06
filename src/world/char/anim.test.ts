@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Animator, CLIPS, FRAMES, LOOPS } from './anim';
+import { Animator, BRIDGES, CLIPS, FRAMES, GET_UP_MS, LOOPS, type Frame } from './anim';
 
 describe('character animator', () => {
   it('loops idle with breathing', () => {
@@ -85,8 +85,45 @@ describe('character animator', () => {
     expect(a.sample(5000).frame).toBe('stand');
   });
 
+  it('sitting down and getting up play in-between frames instead of popping (2026-12-06)', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    expect(a.bridging).toBe(true);
+    const seen = new Set<string>();
+    for (let t = 0; t < 1000; t += 20) seen.add(a.sample(t).frame);
+    // turns round, crouches, lands in the chair...
+    for (const f of ['turnDesk', 'backStand', 'backLow', 'backLand']) expect(seen).toContain(f);
+    // ...then types
+    expect(FRAMES[a.sample(1100).frame]).toMatchObject({ view: 'back', seat: true });
+    expect(a.bridging).toBe(false);
+    a.setBase('idle', 5000);
+    expect(a.sample(5010).frame).toBe('typeRest');
+    expect((FRAMES[a.sample(5000 + GET_UP_MS - 5).frame] as Frame).seat).toBe(false);
+    expect(a.sample(5000 + GET_UP_MS + 10).frame).toBe('stand');
+  });
+
+  it('walking off cancels the sit-down frames, and reduced motion skips them', () => {
+    const a = new Animator(0);
+    a.setBase('sit', 0);
+    a.setBase('walk', 50);
+    expect(a.bridging).toBe(false);
+    const r = new Animator(0, true);
+    r.setBase('desk', 0);
+    expect(r.bridging).toBe(false);
+  });
+
+  it('desk moments play while sitting at the desk and end typing again', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    for (const n of ['deskStretch', 'deskScratch', 'deskLook', 'deskNod'] as const) {
+      expect(a.play(n, 2000)).toBe(true);
+      a.stop();
+    }
+    expect(a.play('jump', 2000)).toBe(false);
+  });
+
   it('every step points at a real frame', () => {
-    const steps = [...Object.values(LOOPS).flat(), ...Object.values(CLIPS).flatMap((c) => c.steps)];
+    const steps = [...Object.values(LOOPS).flat(), ...Object.values(CLIPS).flatMap((c) => c.steps), ...Object.values(BRIDGES).flat()];
     for (const s of steps) expect(FRAMES[s.f]).toBeDefined();
   });
 
