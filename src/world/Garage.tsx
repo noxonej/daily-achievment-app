@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { L } from '../lib/lang';
-import { sellQuote } from './sell';
+import { giveAwayQuote, sellQuote } from './sell';
 import { useApp } from '../store/AppContext';
 import { useBackToClose } from '../lib/backstack';
 import { avatarPixels } from '../components/PixelAvatar';
@@ -208,6 +208,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
   const [selling, setSelling] = useState<{ id: string; tx: string } | null>(null);
   const sellingQuote = selling ? sellQuote(world, selling.id) : null;
   const sellingName = selling ? VEHICLES.find((v) => v.id === selling.id)?.name ?? '' : '';
+  const giftQuote = giveAwayQuote(world, stage.id);
+  const [gifting, setGifting] = useState<{ id: string; tx: string } | null>(null);
+  const giftingName = gifting ? VEHICLES.find((v) => v.id === gifting.id)?.name ?? '' : '';
   const parked = owned.filter((v) => v.id !== stage.id);
 
   const list = useMemo(() => {
@@ -393,6 +396,11 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             {quote.ok && (
               <button onClick={() => setSelling({ id: stage.id, tx: `sell-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Sell ${stage.name}`, `Parduoti ${stage.name}`)}>
                 {L('Sell', 'Parduoti')}
+              </button>
+            )}
+            {giftQuote.ok && (
+              <button onClick={() => setGifting({ id: stage.id, tx: `gift-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Give away ${stage.name}`, `Atiduoti ${stage.name}`)}>
+                {L('Give away', 'Atiduoti')}
               </button>
             )}
             {stage.id !== featured.id ? (
@@ -755,6 +763,24 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           onConfirm={() => {
             dispatch({ type: 'WORLD_SELL', vehicleId: selling.id, tx: selling.tx });
             setSelling(null);
+            setInspectId(null);
+          }}
+        />
+      )}
+      {gifting && (
+        <ConfirmDialog
+          open
+          danger
+          title={L(`Give away ${giftingName}?`, `Atiduoti ${giftingName}?`)}
+          message={L(
+            `It leaves your garage for good and you get 0 coins. Its garage spot frees up. ${quote.ok && gifting.id === stage.id ? `Selling it instead would give you ${quote.coins.toLocaleString()} coins.` : ''}`.trim(),
+            `Jis visam laikui išvažiuos iš garažo, o tu gausi 0 monetų. Garaže atsilaisvins vieta. ${quote.ok && gifting.id === stage.id ? `Pardavęs gautum ${quote.coins.toLocaleString()} monetų.` : ''}`.trim(),
+          )}
+          confirmLabel={L('Give away for free', 'Atiduoti nemokamai')}
+          onCancel={() => setGifting(null)}
+          onConfirm={() => {
+            dispatch({ type: 'WORLD_GIVE_AWAY', vehicleId: gifting.id, tx: gifting.tx });
+            setGifting(null);
             setInspectId(null);
           }}
         />

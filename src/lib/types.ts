@@ -555,6 +555,8 @@ export interface VehicleSale {
   coins: number;
   /** ISO time of the sale. */
   at: string;
+  /** Given away for free (coins is 0). A free starter you gave away is no longer owned (2026-12-06). */
+  gift?: boolean;
 }
 
 /** One decoration placed in the room; x/y = top-left in room units, s = size (wall art). */
