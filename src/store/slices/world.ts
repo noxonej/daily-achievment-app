@@ -3,7 +3,7 @@ import type { AppState } from '../../lib/types';
 import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, MAX_EXTRAS, garageSpots, garageUsed, isCar, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
 import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, tidyLayout } from '../../world/room/layout';
 import { BUY_XP_SHARE } from '../../lib/xp';
-import { applySale, soldBefore } from '../../world/sell';
+import { applyGiveAway, applySale, soldBefore } from '../../world/sell';
 import { nowDate } from '../../lib/clock';
 import { grantBoost } from '../../lib/boosts';
 import { MAX_OUTFITS, cleanName, lookToOutfit, outfitsOf, wearOutfit } from '../../lib/outfits';
@@ -74,6 +74,12 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
     case 'WORLD_SELL': {
       const world = worldOf(state);
       const next = applySale(world, action.vehicleId, action.tx, nowDate().toISOString());
+      return next === world ? state : { ...state, world: next };
+    }
+
+    case 'WORLD_GIVE_AWAY': {
+      const world = worldOf(state);
+      const next = applyGiveAway(world, action.vehicleId, action.tx, nowDate().toISOString());
       return next === world ? state : { ...state, world: next };
     }
 

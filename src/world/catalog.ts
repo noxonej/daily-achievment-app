@@ -616,7 +616,10 @@ export function unlockOf(id: string): Unlock | undefined {
 export function owns(world: WorldState, id: string): boolean {
   const u = unlockOf(id);
   if (!u) return false;
-  return (u.coins === 0 && u.level <= 1 && !u.milestone && !u.chest && !u.legendary) || id in world.paid;
+  if (id in world.paid) return true;
+  if (!(u.coins === 0 && u.level <= 1 && !u.milestone && !u.chest && !u.legendary)) return false;
+  // A free starter you gave away stays gone until you take it again (world/sell.ts, 2026-12-06).
+  return !(world.sales ?? []).some((s) => s.id === id && s.gift);
 }
 
 export type Gate = { ok: true } | { ok: false; reason: 'level' | 'milestone' | 'coins' | 'space' | 'chest'; text: string };
