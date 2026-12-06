@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { Character } from '../../lib/types';
 import { RIG_PAD, canBlink, petPixels, riggedPixels, type Pose } from '../../components/PixelAvatar';
 import { useTodayMood } from '../../store/AppContext';
-import { Animator, FRAMES, petStepFor, type Base, type ClipName, type FrameId } from './anim';
+import { Animator, FRAMES, petStepFor, type Base, type ClipName, type Frame, type FrameId } from './anim';
 import { isReduced } from '../room/life';
 
 /**
@@ -106,23 +106,27 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
         blinkEnd = now + 110;
         blinkAt = now + (Math.random() < 0.2 ? 260 : 2400 + Math.random() * 3600);
       }
-      const pose: Pose['pose'] = L.base === 'sit' ? 'sit' : L.base === 'sleep' ? 'sleep' : 'stand';
+      // Standing or sitting, front or back: the frame says so while sitting down or getting up,
+      // otherwise the base does (2026-12-06).
+      const frameRig = FRAMES[s.frame as FrameId] as Frame;
+      const seated = frameRig.seat ?? (L.base === 'sit' || L.base === 'desk');
+      const back = L.base !== 'sleep' && (frameRig.view ? frameRig.view === 'back' : L.base === 'desk');
+      const pose: Pose['pose'] = L.base === 'sleep' ? 'sleep' : seated ? 'sit' : 'stand';
       const showFace = s.face ?? L.face;
-      const frameRig = FRAMES[s.frame as FrameId] as { eyes?: string };
-      const blink = now < blinkEnd && pose !== 'sleep' && !frameRig.eyes && canBlink(L.look, L.mood, showFace);
+      const blink = now < blinkEnd && pose !== 'sleep' && !back && !frameRig.eyes && canBlink(L.look, L.mood, showFace);
       // The lift is fractional (2026-12-03): round it to whole SCREEN pixels, not sprite pixels,
       // so a jump glides up and down instead of hopping a big sprite pixel at a time. The art
       // itself stays on its pixel grid; only where the whole picture sits moves finely.
       const S0 = scaleRef.current;
       const liftPx = Math.round(s.lift * S0);
-      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}`;
+      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}`;
       if (key !== last || L.dirty) {
         last = key;
         L.dirty = false;
         const lookKey = JSON.stringify(L.look ?? {});
-        const fkey = `${lookKey}|${L.mood}|${pose}|${L.blanket ?? ''}|${s.frame}|${showFace ?? ''}|${blink}`;
+        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${L.blanket ?? ''}|${s.frame}|${showFace ?? ''}|${blink}`;
         const rig = { ...FRAMES[s.frame as FrameId], ...(blink ? { eyes: 'closed' } : {}) };
-        const img = frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket }, rig));
+        const img = frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket, back }, rig));
         const S = scaleRef.current;
         ctx.imageSmoothingEnabled = false;
         ctx.setTransform(S, 0, 0, S, 0, 0);
@@ -162,7 +166,11 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       el.width = SPRITE_W * S;
       el.height = SPRITE_H * S;
       live.current.dirty = true;
-      start();
+      // Resizing a canvas wipes it. Draw again right now, not on the next frame: otherwise the
+      // character blinked out for a frame whenever its size changed, e.g. while gliding onto a
+      // seat or walking towards or away from you (2026-12-06).
+      if (raf) cancelAnimationFrame(raf);
+      tick(performance.now());
     };
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     ro?.observe(el);
