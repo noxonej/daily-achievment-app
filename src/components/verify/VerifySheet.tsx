@@ -4,10 +4,11 @@ import { Icon } from '../Icon';
 import { useApp } from '../../store/AppContext';
 import { periodKeyOf } from '../../store/state';
 import { effectiveQuest, eveningHour, timerElapsedMs, timerFinished, verifyRuleFor, PROOF_KINDS, SESSION_FEELS, type SessionFeel, type VerifyRule } from '../../lib/verify';
-import { L } from '../../lib/lang';
+import { L, isLt } from '../../lib/lang';
 import { fieldOk } from '../../lib/proof';
 import { genAsks } from '../../lib/questGen';
-import { checkPhoto, saveThumb, PHOTO_PROBLEM_TEXT, type PhotoProblem } from '../../lib/photoCheck';
+import { checkPhoto, saveThumb, photoProblemText, type PhotoProblem } from '../../lib/photoCheck';
+import { askPhotoAi, photoTarget } from '../../lib/photoAi';
 import { now, nowDate } from '../../lib/clock';
 import { questReward } from '../../lib/rewards';
 import { playChime } from '../../lib/focusTimer';
@@ -433,52 +434,83 @@ function AnswerPanel({ quest, xp }: { quest: Quest; xp: number }) {
 // ---------- Photo ----------
 
 function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string }) {
-  void see;
-  const { state, dispatch } = useApp();
+  const { state, dispatch, storageKey } = useApp();
   const input = useRef<HTMLInputElement>(null);
-  const [phase, setPhase] = useState<'idle' | 'checking' | 'ok'>('idle');
+  // checking = phone checks (fast), looking = image AI on the server, ok = counted, no = AI said it doesn't show it.
+  const [phase, setPhase] = useState<'idle' | 'checking' | 'looking' | 'ok' | 'no'>('idle');
   const [problem, setProblem] = useState<PhotoProblem | null>(null);
   const [thumb, setThumb] = useState<string | null>(null);
+  const [note, setNote] = useState<string>('');
+  const [aiSeen, setAiSeen] = useState(false);
+  const target = photoTarget(quest, see);
 
   async function onFile(f: File | undefined) {
     if (!f) return;
+    if (input.current) input.current.value = '';
     setProblem(null);
+    setNote('');
     setPhase('checking');
-    // Give the "checking" state a moment on screen, so it reads as something happening.
+    // Let the "checking" state paint before the work starts, so the button never looks frozen.
+    await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 0)));
     const started = now();
     try {
       const r = await checkPhoto(f, state.proofHashes);
-      await new Promise((res) => setTimeout(res, Math.max(0, 700 - (now() - started))));
       setThumb(r.thumb);
+      setPhase('looking');
+      const v = await askPhotoAi(storageKey, { image: r.ai, see: target, title: quest.title, lang: isLt() ? 'lt' : 'en' });
+      if (v.state === 'no') {
+        setPhase('no');
+        setNote(v.reason || L(`This photo doesn’t seem to show ${target}. Try another one.`, `Panašu, kad nuotraukoje nesimato: ${target}. Bandyk kitą.`));
+        return;
+      }
+      setAiSeen(v.state === 'match');
+      if (v.state === 'match' && v.reason) setNote(v.reason);
+      await new Promise((res) => setTimeout(res, Math.max(0, 600 - (now() - started))));
       setPhase('ok');
       void saveThumb(`${periodKeyOf(quest)}:${quest.id}`, r.thumb);
       dispatch({ type: 'VERIFY_QUEST', questId: quest.id, proof: { kind: 'photo', hash: r.hash, takenAt: r.takenAt } });
-      setTimeout(verifyUi.close, 1300);
+      setTimeout(verifyUi.close, 1600);
     } catch (e) {
       setPhase('idle');
       setProblem(typeof e === 'string' ? (e as PhotoProblem) : 'broken');
     }
   }
 
+  const busy = phase === 'checking' || phase === 'looking';
   return (
     <div className="space-y-3">
-      <div className={`verify-photo ${phase === 'checking' ? 'is-checking' : ''} ${phase === 'ok' ? 'is-ok' : ''}`}>
-        {thumb ? <img src={thumb} alt="Your proof photo" /> : <Icon name="📷" size={34} className="text-slate-500" />}
-        {phase === 'checking' && <span className="verify-photo__scan" aria-hidden="true" />}
+      <p className="text-center text-[13px] text-slate-300">
+        {L('Show: ', 'Parodyk: ')}
+        <span className="font-semibold text-white">{see || quest.title}</span>
+      </p>
+      <div className={`verify-photo ${busy ? 'is-checking' : ''} ${phase === 'ok' ? 'is-ok' : ''} ${phase === 'no' ? 'is-no' : ''}`}>
+        {thumb ? <img src={thumb} alt={L('Your proof photo', 'Tavo įrodymo nuotrauka')} /> : <Icon name="📷" size={34} className="text-slate-500" />}
+        {busy && <span className="verify-photo__scan" aria-hidden="true" />}
         {phase === 'ok' && (
           <span className="verify-photo__ok">
             <Icon name="✓" size={20} /> +{xp} XP
           </span>
         )}
       </div>
-      {problem && <p role="alert" className="text-sm text-center text-rose-300">{PHOTO_PROBLEM_TEXT[problem]}</p>}
+      <p className="text-center text-[13px] min-h-[1.25rem]" aria-live="polite">
+        {phase === 'checking' && <span className="text-slate-300">{L('Checking the photo on your phone…', 'Tikrinama nuotrauka telefone…')}</span>}
+        {phase === 'looking' && <span className="text-slate-300">{L('Looking at what’s in the photo…', 'Žiūrime, kas nuotraukoje…')}</span>}
+        {phase === 'ok' && <span className="text-emerald-300">{note || (aiSeen ? L('Looks right. Counted!', 'Atrodo gerai. Įskaityta!') : L('Counted!', 'Įskaityta!'))}</span>}
+        {phase === 'no' && <span role="alert" className="text-rose-300">{note}</span>}
+      </p>
+      {problem && <p role="alert" className="text-sm text-center text-rose-300">{photoProblemText(problem)}</p>}
       <input ref={input} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => onFile(e.target.files?.[0] ?? undefined)} />
       {phase !== 'ok' && (
-        <button disabled={phase === 'checking'} onClick={() => input.current?.click()} className="verify-primary">
-          <Icon name="📷" size={18} /> {phase === 'checking' ? 'Checking photo…' : 'Take a photo'}
+        <button disabled={busy} onClick={() => input.current?.click()} className="verify-primary">
+          <Icon name="📷" size={18} /> {busy ? L('Checking…', 'Tikrinama…') : phase === 'no' || problem ? L('Take another photo', 'Nufotografuok dar kartą') : L('Take a photo', 'Nufotografuok')}
         </button>
       )}
-      <p className="text-[11px] text-center text-slate-500">Checked on your phone: it must be new, not used before, and not blank. It isn’t uploaded.</p>
+      <p className="text-[11px] text-center text-slate-500">
+        {L(
+          'It must be new, sharp and not used before. A small copy is checked by image AI to see it shows the result, then thrown away. Your phone keeps the only thumbnail.',
+          'Ji turi būti nauja, ryški ir nenaudota anksčiau. Maža kopija patikrinama vaizdų DI, ar joje matyti rezultatas, ir ištrinama. Miniatiūra lieka tik tavo telefone.',
+        )}
+      </p>
     </div>
   );
 }

@@ -6,7 +6,7 @@
 |---|---|---|
 | Steps | step quests | Only the phone's motion sensor or Apple Health sync. Typing a number is off; a day's total can't exceed what a person can walk since midnight. |
 | Timer | meditate, read, workout, study, practise | One quest timer at a time. XP when the minutes really passed (pauses don't count). The Breathe tool proves a breathing quest that fits in its session. |
-| Photo | tidy, clean, organise, desk, cook | A new photo (file from the last 3 h), not blank, and not matching a photo used before (64-bit difference hash, ≤ 6 bits apart). Checked and kept on the phone only. |
+| Photo | tidy, clean, organise, desk, cook | A new photo (file from the last 3 h), not blank, and not matching a photo used before (64-bit difference hash, ≤ 6 bits apart). Also not a heavy blur. Then a ~512 px copy goes to the `checkPhoto` function, where image AI (Claude) checks that it shows what the quest asks for ("a made bed"); screenshots, photos of a screen and unrelated pictures are refused. The copy isn't stored. If the AI can't be reached (offline, not set up, 25 checks a day used), the phone checks alone decide. |
 | Write | journal, gratitude | The writing rules in questRules.ts (unchanged). |
 | Count | water, km | Logged amounts with daily limits (e.g. 30 glasses, 60 km typed-in runs). |
 | Evening | "No junk food", "No social media"… | Can be checked from 18:00. |
@@ -34,4 +34,4 @@ A server would close the rest. The plan, when it's worth it:
 1. Firebase Cloud Functions (needs the Blaze plan; at Squzo's size it stays inside the free allowance).
 2. The app sends each completion (quest id, day, proof kind, timer start/end, photo hash) to a `completions` function. The function uses server time, keeps one record per quest per day, and adds the XP to a server-side total.
 3. The leaderboard and friends read only that server total.
-4. Photo content checks ("is this really a tidy desk?") would need an image AI call per photo, which costs money, so it's not planned now.
+4. Photo content checks ("is this really a tidy desk?") now run in the `checkPhoto` function (2026-12-06, needs the ANTHROPIC_API_KEY secret). Honest limit: a determined cheater can still photograph someone else's tidy desk, and the reward itself is granted on the phone.

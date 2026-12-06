@@ -48,3 +48,24 @@ exports.weeklyResults = onSchedule({ schedule: '10 12 * * 1', timeZone: 'UTC', m
   const out = await freezeWeek(getFirestore(), week, FieldValue.serverTimestamp());
   console.log('weekly results', out);
 });
+
+/**
+ * Photo proof with image AI (quest overhaul stage 4, see photoAi.js). Needs the ANTHROPIC_API_KEY
+ * secret (firebase functions:secrets:set ANTHROPIC_API_KEY). Without it the app keeps the phone check.
+ */
+const { defineSecret } = require('firebase-functions/params');
+const { checkPhotoProof } = require('./photoAi');
+const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
+let anthropic = null;
+
+exports.checkPhoto = onCall({ memory: '256MiB', maxInstances: 10, timeoutSeconds: 60, secrets: [ANTHROPIC_API_KEY] }, async (req) => {
+  const uid = req.auth && req.auth.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
+  require('firebase-functions/logger').info('checkPhoto appcheck', { verified: !!req.app });
+  const key = ANTHROPIC_API_KEY.value();
+  if (key && !anthropic) {
+    const Anthropic = require('@anthropic-ai/sdk');
+    anthropic = new (Anthropic.default || Anthropic)({ apiKey: key, timeout: 45_000, maxRetries: 1 });
+  }
+  return checkPhotoProof({ db: getFirestore(), client: key ? anthropic : null, uid, data: req.data, nowMs: Date.now() });
+});
