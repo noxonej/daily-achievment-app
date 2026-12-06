@@ -83,13 +83,35 @@ export function countedLogs<T>(logs: Record<string, T>, latest: string): T[] {
   return Object.entries(logs).filter(([k]) => k <= latest).map(([, v]) => v);
 }
 
+/** XP from weekly and monthly challenges you collected (quest overhaul, 2026-12-06). */
+export function periodChallengeXp(state: Pick<AppState, 'gen'>, tomorrow = addDaysToKey(todayKey(), 1)): number {
+  const wk = weekKey(parseKey(tomorrow));
+  const mo = tomorrow.slice(0, 7);
+  let xp = 0;
+  for (const [key, p] of Object.entries(state.gen?.periods ?? {})) {
+    if (key.includes('W') ? key > wk : key > mo) continue;
+    for (const v of Object.values(p.claimed ?? {})) if (Number.isFinite(v) && v > 0) xp += Math.min(v, 200);
+  }
+  return xp;
+}
+
+/** Total XP: every counted day and week, bonus XP and collected challenges. */
+export function totalXpOf(state: AppState): number {
+  const tomorrow = addDaysToKey(todayKey(), 1);
+  return (
+    countedLogs(state.dayLogs, tomorrow).reduce((s, l) => s + l.xpEarned, 0) +
+    countedLogs(state.weekLogs, weekKey(parseKey(tomorrow))).reduce((s, l) => s + l.xpEarned, 0) +
+    (state.bonusXp ?? 0) +
+    periodChallengeXp(state, tomorrow)
+  );
+}
+
 export function computeDerivedStats(state: AppState): DerivedStats {
   const tomorrow = addDaysToKey(todayKey(), 1);
   const dayLogsArr = countedLogs(state.dayLogs, tomorrow);
   const weekLogsArr = countedLogs(state.weekLogs, weekKey(parseKey(tomorrow)));
 
-  const totalXp =
-    dayLogsArr.reduce((s, l) => s + l.xpEarned, 0) + weekLogsArr.reduce((s, l) => s + l.xpEarned, 0) + (state.bonusXp ?? 0);
+  const totalXp = totalXpOf(state);
   const totalQuestsCompleted =
     dayLogsArr.reduce((s, l) => s + l.completedQuestIds.length - (l.skipped?.length ?? 0), 0) +
     weekLogsArr.reduce((s, l) => s + l.completedQuestIds.length, 0);

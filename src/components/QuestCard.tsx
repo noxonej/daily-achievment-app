@@ -2,7 +2,7 @@ import type { Quest } from '../lib/types';
 import { TwistTag } from './TwistTag';
 import { QuestBadges } from './QuestBadges';
 import { ProofChip } from './verify/VerifySheet';
-import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
+import { DIFFICULTY_COLOR, difficultyLabel } from '../lib/xp';
 import { InfoDisclosure } from './InfoDisclosure';
 import { FloatingReward } from './FloatingReward';
 import { useCompletionFx } from '../lib/useCompletionFx';
@@ -81,7 +81,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
           <span
             className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}
           >
-            {DIFFICULTY_LABEL[quest.difficulty]}
+            {difficultyLabel(quest)}
           </span>
           <span className={`text-[11px] font-display font-bold ${noXp ? 'text-slate-500 line-through' : 'text-amber-300'}`}>+{quest.xp} XP</span>
         </div>

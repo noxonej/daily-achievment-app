@@ -67,7 +67,7 @@ export type QuestVerify = 'timer' | 'photo' | 'check';
 
 /** Proof that a quest was really done (overhaul stage 1). */
 export interface Proven {
-  kind: 'timer' | 'photo' | 'steps' | 'checkin' | 'quiz';
+  kind: 'timer' | 'photo' | 'steps' | 'checkin' | 'quiz' | 'answer';
   /** Quiz: wrong answers before the right one. */
   wrong?: number;
   /** Check-in: how the session went. */
@@ -679,6 +679,28 @@ export interface AppState {
   knowledge?: { read: Record<string, string> };
   /** Boosts you own and the ones running (2026-12-03, optional). */
   boosts?: Boosts;
+  /** Generated challenges (quest overhaul, 2026-12-06, optional). */
+  gen?: GenState;
+}
+
+/** Generated challenges: your favourite category, what was offered, and weekly/monthly sets. */
+export interface GenState {
+  /** Favourite category: one challenge a day comes from it. */
+  fav?: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health';
+  /** Pool ids offered per day (last 60 days), including ones rerolled away. */
+  offers: Record<string, string[]>;
+  /** The day the daily reroll was used. */
+  reroll?: string;
+  /** Weekly ("2026-W49") and monthly ("2026-12") challenge sets. */
+  periods?: Record<string, GenPeriod>;
+}
+
+export interface GenPeriod {
+  items: Array<{ id: string; tier: 0 | 1 | 2 | 3 }>;
+  /** Collected challenges: id → XP given. */
+  claimed?: Record<string, number>;
+  /** Answers given when collecting (e.g. the book you finished). */
+  notes?: Record<string, string>;
 }
 
 /** A challenge quest: what to do each day. */

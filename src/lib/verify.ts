@@ -21,8 +21,10 @@ import type { AppState, Quest, QuestVerify } from './types';
 import { now } from './clock';
 import { todayKey, weekKey } from './date';
 import { discoverById } from '../data/discover';
+import { poolQuest } from '../data/questPool';
+import { L } from './lang';
 
-export type VerifyKind = 'steps' | 'session' | 'photo' | 'note' | 'count' | 'evening' | 'check' | 'quiz';
+export type VerifyKind = 'steps' | 'session' | 'photo' | 'note' | 'count' | 'evening' | 'check' | 'quiz' | 'answer';
 
 export interface VerifyRule {
   kind: VerifyKind;
@@ -32,10 +34,15 @@ export interface VerifyRule {
   chip: string;
   /** One line: how to complete it. */
   how: string;
+  /** Evening checks: the hour they open (default EVENING_HOUR). */
+  hour?: number;
+  /** Photo: what the picture should show (generated challenges). */
+  see?: string;
 }
 
 /** Kinds where XP needs proof. */
-export const PROOF_KINDS: ReadonlySet<VerifyKind> = new Set(['steps', 'photo', 'quiz']);
+/** 'answer' (2026-12-06): generated challenges with short questions written for them. */
+export const PROOF_KINDS: ReadonlySet<VerifyKind> = new Set(['steps', 'photo', 'quiz', 'answer']);
 
 /** How a session went (the check-in for training, reading, study, meditation). */
 export type SessionFeel = 'easy' | 'good' | 'tough';
@@ -77,7 +84,9 @@ function timerMinutes(text: string, kind: 'meditate' | 'read' | 'workout' | 'stu
 }
 
 /** The proof rule for a quest (its own setting first, else worked out from what it asks). */
-export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'> & { discoverId?: string }): VerifyRule {
+export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'> & { discoverId?: string; gen?: Quest['gen'] }): VerifyRule {
+  const gen = genRule(q);
+  if (gen) return gen;
   if (discoverById(q.discoverId)?.learn) return { kind: 'quiz', chip: 'Quick question', how: 'Read three short points, then answer one question. Right first time = full XP.' };
   if (q.measure?.unit === 'steps') return { kind: 'steps', chip: 'Real steps', how: 'Counted by your phone. Steps can’t be typed in.' };
   if (q.promptForNote || q.noteList) return { kind: 'note', chip: 'Write', how: 'Write it in the card, then tap Mark done.' };
@@ -105,8 +114,37 @@ export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptFo
   return { kind: 'check', chip: 'Check-in', how: 'Tap when you’ve done it. Be honest with yourself.' };
 }
 
+/** Generated challenges say how they're proven (data/questPool.ts), so nothing is guessed from words. */
+function genRule(q: { gen?: Quest['gen']; measure?: Quest['measure'] }): VerifyRule | null {
+  const pq = poolQuest(q.gen?.id);
+  if (!pq || !q.gen) return null;
+  const n = pq.n?.[q.gen.tier];
+  const lt = q.gen.lang === 'lt';
+  const p = pq.proof;
+  switch (p.k) {
+    case 'count':
+      if (p.unit === 'steps') return { kind: 'steps', chip: lt ? 'Tikri žingsniai' : 'Real steps', how: lt ? 'Skaičiuoja telefonas. Žingsnių įvesti negalima.' : 'Counted by your phone. Steps can’t be typed in.' };
+      return { kind: 'count', chip: lt ? 'Žymėk' : 'Log it', how: lt ? 'Žymėk, kiek padarei. Užduotis baigiasi pasiekus tikslą.' : 'Log the amount as you go. It completes at the goal.' };
+    case 'timer':
+      return { kind: 'session', minutes: clampMin(n ?? 10), chip: lt ? 'Kaip sekėsi?' : 'How did it go?', how: lt ? `Apie ${n ?? 10} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.` : `About ${n ?? 10} minutes. When you're done, tap how it went. A timer is there if you want one.` };
+    case 'photo':
+      return { ...photoRule(), see: p.see[lt ? 1 : 0] };
+    case 'answer':
+      return { kind: 'answer', chip: lt ? 'Atsakyk' : 'Answer', how: lt ? 'Baigęs trumpai atsakyk į klausim' + (p.asks.length > 1 ? 'us' : 'ą') + '. Tai ir yra įrodymas.' : `When you're done, answer ${p.asks.length > 1 ? 'a few short questions' : 'one short question'}. That's your proof.` };
+    case 'evening':
+      return { kind: 'evening', hour: p.from, chip: lt ? `Nuo ${p.from}:00` : `From ${p.from}:00`, how: lt ? `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${p.from}:00.` : `You'll know at the end of the day. Check it from ${p.from}:00.` };
+    case 'check':
+      return { kind: 'check', chip: lt ? 'Pasitikrink' : 'Check-in', how: lt ? 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.' : 'Tap when you’ve done it. Be honest with yourself.' };
+  }
+}
+
+/** The hour an evening check opens. */
+export function eveningHour(rule: VerifyRule): number {
+  return rule.hour ?? EVENING_HOUR;
+}
+
 function photoRule(): VerifyRule {
-  return { kind: 'photo', chip: 'Photo proof', how: 'Take a photo of the result. It stays on your phone.' };
+  return { kind: 'photo', chip: L('Photo proof', 'Nuotrauka'), how: L('Take a photo of the result.', 'Nufotografuok rezultatą.') };
 }
 
 function sessionRule(minutes: number, k: 'meditate' | 'read' | 'workout' | 'study'): VerifyRule {
@@ -122,7 +160,7 @@ export function needsProof(q: Parameters<typeof verifyRuleFor>[0]): boolean {
 /** The quest as it is today: a Quest Swap shows (and is proven as) the replacement. */
 export function effectiveQuest(state: AppState, q: Quest, dayKey: string): Quest {
   const swap = q.frequency === 'daily' ? state.dayLogs[dayKey]?.swaps?.[q.id] : undefined;
-  return swap ? { ...q, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined, verify: undefined, discoverId: undefined } : q;
+  return swap ? { ...q, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined, verify: undefined, discoverId: undefined, gen: undefined } : q;
 }
 
 // ---------- Timers ----------
@@ -174,7 +212,7 @@ export function opensProofSheet(state: AppState, q: Quest, isDone: boolean): boo
   const rule = verifyRuleFor(effectiveQuest(state, q, key));
   const log = q.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
   if (isDone) return !!log?.verified?.[q.id];
-  return rule.kind === 'session' || rule.kind === 'photo' || rule.kind === 'quiz' || (rule.kind === 'evening' && new Date(now()).getHours() < EVENING_HOUR);
+  return rule.kind === 'session' || rule.kind === 'photo' || rule.kind === 'quiz' || rule.kind === 'answer' || (rule.kind === 'evening' && new Date(now()).getHours() < eveningHour(rule));
 }
 
 export type { QuestVerify };

@@ -7,7 +7,7 @@ import { useApp } from '../store/AppContext';
 import { Modal } from './Modal';
 import type { Quest } from '../lib/types';
 import { UNIT_META } from '../lib/measure';
-import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
+import { DIFFICULTY_COLOR, difficultyLabel } from '../lib/xp';
 import { useCompletionFx } from '../lib/useCompletionFx';
 import { questReward } from '../lib/rewards';
 import { runTracker } from '../lib/runTracker';
@@ -95,7 +95,7 @@ export function MeasureQuestCard({
           )}
         </div>
         <div className="shrink-0 flex flex-col items-end gap-1">
-          <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}>{DIFFICULTY_LABEL[quest.difficulty]}</span>
+          <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}>{difficultyLabel(quest)}</span>
           <span className="text-[11px] font-display font-bold text-amber-300">+{quest.xp} XP</span>
         </div>
       </div>
@@ -118,9 +118,9 @@ export function MeasureQuestCard({
           <span className="shrink-0 flex items-center gap-1.5">
             <span className={`text-xs font-bold tabular-nums ${completed ? 'text-emerald-300' : 'text-slate-400'}`}>{Math.floor(pct)}%</span>
             {/* Down here, the settings button no longer squeezes the quest's name on small phones. */}
-            <button onClick={() => setAdjusting(true)} aria-label={`Adjust ${quest.title}`} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
+            {!quest.gen && <button onClick={() => setAdjusting(true)} aria-label={`Adjust ${quest.title}`} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
               <Icon name="⚙" size={16} />
-            </button>
+            </button>}
           </span>
         </div>
         {m.unit === 'glasses' ? (
