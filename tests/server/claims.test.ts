@@ -104,8 +104,9 @@ describe('applying claims', () => {
     const db2 = fakeDb();
     let sum = 0;
     let i = 0;
-    for (; sum + Math.round(CATALOG[big[i]] * 1.5) <= 3000; i++) {
-      sum += Math.round(CATALOG[big[i]] * 1.5);
+    const capOf = (k: string) => Math.min(200, Math.round(CATALOG[k] * 1.5));
+    for (; sum + capOf(big[i]) <= 3000; i++) {
+      sum += capOf(big[i]);
       expect(await applyClaim(db2, 'u2', claim({ questId: `q${i}`, xp: 200, lib: big[i] }), 't')).toMatchObject({ ok: true, dayXp: sum });
     }
     expect(await applyClaim(db2, 'u2', claim({ questId: 'q99', xp: 200, lib: big[i] }), 't')).toMatchObject({ ok: false, reason: 'daily-limit', dayXp: sum });

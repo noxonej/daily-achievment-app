@@ -1,3 +1,4 @@
+import { PeriodChallenges } from '../components/challenges/Challenges';
 import { EditQuestsRow } from '../components/EditQuestsRow';
 import { verifyUi } from '../lib/verifyUi';
 import { opensProofSheet } from '../lib/verify';
@@ -59,6 +60,9 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
           <p className="text-sm text-slate-400 mt-1">Bigger challenges. You've got until Sunday to finish these.</p>
         </div>
       )}
+
+      {/* Weekly and monthly challenges, with progress from what you really did (2026-12-06). */}
+      <PeriodChallenges />
 
       {embedded ? (
         // Inside Quests the glowing "This week" card already shows the progress.

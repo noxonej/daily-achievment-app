@@ -79,6 +79,16 @@ export function claimsFor(state: AppState, at = new Date()): Claim[] {
     const lib = q ? libKey(q) : undefined;
     out.push({ questId: `w.${weekKey(at)}.${id}`.slice(0, 80).replace(/[^A-Za-z0-9_.:-]/g, '_'), day: today, tz, xp, kind: serverKind(wk?.verified?.[id]?.kind ?? 'check'), ...(lib ? { lib } : {}) });
   }
+  // Weekly and monthly challenges you collected (2026-12-06): one claim per period.
+  const mo = today.slice(0, 7);
+  for (const [key, period] of Object.entries(state.gen?.periods ?? {})) {
+    if (key !== weekKey(at) && key !== mo) continue;
+    const per = key.includes('W') ? 'w' : 'm';
+    for (const [id, xp] of Object.entries(period.claimed ?? {})) {
+      const tier = period.items.find((i) => i.id === id)?.tier ?? 0;
+      out.push({ questId: `${per}.${key}.g-${id}`.slice(0, 80), day: today, tz, xp, kind: 'count', lib: `g${per}-${id}-${tier}` });
+    }
+  }
   return out;
 }
 

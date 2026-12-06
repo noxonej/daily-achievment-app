@@ -141,3 +141,15 @@
 .quiz-why b { color: var(--color-white); }
 .quiz-why.is-right { background: color-mix(in oklab, var(--color-emerald-500) 12%, transparent); }
 .quiz-why.is-right b { color: var(--color-emerald-300); }
+
+/* Written answers for generated challenges (2026-12-06). */
+.verify-input {
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-white) 5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-white) 12%, transparent);
+  padding: 0.6rem 0.75rem;
+  font-size: 16px;
+  color: var(--color-white);
+}
+.verify-input::placeholder { color: var(--color-slate-500); }
+.verify-input:focus { outline: none; border-color: color-mix(in oklab, var(--color-emerald-400) 60%, transparent); }

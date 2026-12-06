@@ -4,7 +4,6 @@ import type { AppState, GoalLogEntry, LongTermGoal, Quest, RunRecord } from '../
 import { PROOF_BONUS } from '../../lib/proof';
 import {  todayKey, weekKey } from '../../lib/date';
 import { applyDailyTwists, untwisted } from '../../lib/dailyTwist';
-import { buildWeeklyWildcardQuestForWeek } from '../../lib/wildcard';
 import { canSwapDiscover, discoverQuest, pickDiscover, quizXp, rememberSeen } from '../../lib/discover';
 import { discoverById } from '../../data/discover';
 import {  DIFFICULTY_XP } from '../../lib/xp';
@@ -12,7 +11,8 @@ import { CUSTOM_QUEST_XP, builtInXp, questSlug, ruledXp } from '../../lib/questC
 import { checkNote, noteDone } from '../../lib/questRules';
 import type { Action } from '../actions';
 import {  recomputeDailyLog, recomputeWeeklyLog, mondayKey, currentProgress, withProgress, withQuestDone, periodKeyOf } from '../state';
-import { effectiveQuest, needsProof, photoUsedBefore, timerFinished, verifyRuleFor, PHOTO_HISTORY, PHOTO_MAX_AGE_MS, EVENING_HOUR } from '../../lib/verify';
+import { effectiveQuest, eveningHour, needsProof, photoUsedBefore, timerFinished, verifyRuleFor, PHOTO_HISTORY, PHOTO_MAX_AGE_MS } from '../../lib/verify';
+import { syncGen, rerollGen, setGenFav, answerQuest, claimPeriod } from '../genSlice';
 import { now, nowDate } from '../../lib/clock';
 import { creditGoal, goalCreditsLeft, plausibleSteps, linkedGoalKinds } from '../../lib/fairRewards';
 import type { Proven } from '../../lib/types';
@@ -49,7 +49,8 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const isDone = !!log?.completedQuestIds.includes(quest.id);
       const eff = effectiveQuest(state, quest, key);
       // "No junk food"-type quests can only be known at the end of the day.
-      if (!isDone && quest.frequency === 'daily' && verifyRuleFor(eff).kind === 'evening' && nowDate().getHours() < EVENING_HOUR) return state;
+      const rule = verifyRuleFor(eff);
+      if (!isDone && quest.frequency === 'daily' && rule.kind === 'evening' && nowDate().getHours() < eveningHour(rule)) return state;
       // Ticking a quest that needs proof (photo, real steps) without it: done, but no XP.
       let next = withQuestDone(state, quest, !isDone, undefined, needsProof(eff));
       // Unticking stops its timer too.
@@ -224,7 +225,8 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       return {
         ...state,
         quests: state.quests.map((q) => {
-          if (q.id !== action.questId) return q;
+          // Generated challenges are Squzo's: reroll one instead of editing it.
+          if (q.id !== action.questId || q.gen) return q;
           // Editing a quest makes what you typed its real version, so drop today's twist.
           const { lib: _lib, ...updates } = action.updates;
           void _lib;
@@ -361,18 +363,17 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       let quests = withoutStale;
       let changed = removedStale;
       let discover = state.discover;
-      if (!quests.some((q) => q.wildcardDate === today)) {
+      if (!quests.some((q) => q.wildcardDate === today && !q.gen)) {
         // Today's Discover quest (2026-12-01): categories take turns and quests rarely repeat.
         const pick = pickDiscover(today, discover?.seen);
         quests = [...quests, discoverQuest(today, pick)];
         discover = { ...(discover ?? { seen: [] }), seen: rememberSeen(discover?.seen, pick.id) };
         changed = true;
       }
-      if (!quests.some((q) => q.wildcardWeekKey === thisWeek)) {
-        quests = [...quests, buildWeeklyWildcardQuestForWeek(thisWeek)];
-        changed = true;
-      }
-      return changed ? { ...state, quests, discover } : state;
+      // The weekly wild card made way for weekly challenges (2026-12-06); an old one this week stays.
+      const base = changed ? { ...state, quests, discover } : state;
+      // Today's challenges and this week's and month's (quest overhaul, 2026-12-06).
+      return syncGen(base, today);
     }
 
 
@@ -381,7 +382,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const today = todayKey();
       if (!canSwapDiscover(state, today)) return state;
       const seen = state.discover?.seen ?? [];
-      const current = state.quests.find((q) => q.wildcardDate === today);
+      const current = state.quests.find((q) => q.wildcardDate === today && !q.gen);
       const pick = pickDiscover(today, seen, 1);
       if (!current || pick.id === current.discoverId) return state;
       const next = discoverQuest(today, pick);
@@ -398,7 +399,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       // first time, half after a wrong answer). Wrong = try again. Once proven, nothing changes.
       const quest = state.quests.find((q) => q.id === action.questId);
       const key = todayKey();
-      if (!quest || quest.archived || quest.wildcardDate !== key) return state;
+      if (!quest || quest.archived || quest.wildcardDate !== key || quest.gen) return state;
       const lesson = discoverById(quest.discoverId)?.learn;
       const log = state.dayLogs[key];
       if (!lesson || log?.verified?.[quest.id] || !Number.isInteger(action.choice) || action.choice < 0 || action.choice > 2) return state;
@@ -415,6 +416,22 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
     }
 
 
+    case 'REROLL_GEN':
+      return rerollGen(state, action.questId, todayKey());
+
+    case 'SET_GEN_FAV':
+      return setGenFav(state, action.fav, todayKey());
+
+    case 'ANSWER_QUEST': {
+      const quest = state.quests.find((q) => q.id === action.questId);
+      if (!quest) return state;
+      const next = answerQuest(state, quest, action.answers);
+      return next === state ? state : creditLinkedGoals(next, quest);
+    }
+
+    case 'CLAIM_PERIOD':
+      return claimPeriod(state, action.key, action.id, todayKey(), action.answer);
+
     case 'SET_WILDCARD_ENABLED': {
       return { ...state, wildcardEnabled: action.enabled };
     }
@@ -422,7 +439,8 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
 
     case 'SET_MEASURE': {
       const quest = state.quests.find((q) => q.id === action.questId);
-      if (!quest?.measure || action.measure.unit !== quest.measure.unit || !(action.measure.target > 0)) return state;
+      // A challenge's goal is set by its difficulty: it can't be lowered by hand.
+      if (!quest?.measure || quest.gen || action.measure.unit !== quest.measure.unit || !(action.measure.target > 0)) return state;
       const before = currentProgress(state, quest);
       const oldSize = quest.measure.size ?? 250;
       const newSize = action.measure.size ?? 250;
@@ -530,7 +548,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const quest = state.quests.find((q) => q.id === action.questId);
       const today = todayKey();
       const log = state.dayLogs[today];
-      if (!quest || quest.frequency !== 'daily' || (state.questSwaps ?? 0) <= 0) return state;
+      if (!quest || quest.frequency !== 'daily' || quest.gen || (state.questSwaps ?? 0) <= 0) return state;
       if (log?.completedQuestIds.includes(quest.id) || log?.swaps?.[quest.id]) return state;
       // A swap must be a genuinely different quest (2026-11-27), not the same goal with a new number.
       if (sameObjective(quest, action.replacement)) return state;
@@ -547,7 +565,7 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const quest = state.quests.find((q) => q.id === action.questId);
       const today = todayKey();
       const log = state.dayLogs[today];
-      if (!quest || quest.frequency !== 'daily' || quest.archived || (state.skipPasses ?? 0) <= 0) return state;
+      if (!quest || quest.frequency !== 'daily' || quest.archived || quest.gen || (state.skipPasses ?? 0) <= 0) return state;
       if (log?.completedQuestIds.includes(quest.id)) return state;
       const skipped = [...(log?.skipped ?? []), quest.id];
       return {

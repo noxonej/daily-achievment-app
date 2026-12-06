@@ -25,6 +25,8 @@ export interface ProofField {
   num?: boolean;
   /** Text: real words needed. Number: smallest accepted value. */
   min: number;
+  /** Number: largest believable value. */
+  max?: number;
 }
 
 export interface ProofAsk {
@@ -121,7 +123,7 @@ export function countWords(s: string): number {
 export function fieldOk(f: ProofField, value: string): boolean {
   if (f.num) {
     const n = Number(value.replace(',', '.'));
-    return Number.isFinite(n) && n >= f.min && n <= 100000;
+    return value.trim() !== '' && Number.isFinite(n) && n >= f.min && n <= (f.max ?? 100000);
   }
   // A one-word answer (a book title) needs at least two letters; longer answers count real words.
   return f.min <= 1 ? /[\p{L}\p{N}]{2,}/u.test(value) : countWords(value) >= f.min;

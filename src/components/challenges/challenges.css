@@ -1,0 +1,90 @@
+/* Generated challenges (quest overhaul, 2026-12-06). Each card takes its category colour from --cat. */
+.challenges { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.challenges__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.25rem 0; }
+.challenges__title { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-slate-400); }
+.challenges__sub { margin-top: 2px; font-size: 12px; color: var(--color-slate-500); }
+.challenges__fav {
+  display: inline-flex; align-items: center; gap: 0.35rem; flex-shrink: 0;
+  border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 12px; font-weight: 700;
+  color: var(--color-slate-200);
+  background: color-mix(in oklab, var(--color-white) 5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-white) 12%, transparent);
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+.challenges__fav:hover { background: color-mix(in oklab, var(--color-white) 9%, transparent); }
+.challenges__fav:active { transform: scale(0.97); }
+
+.challenge { position: relative; min-width: 0; padding-left: 0.6rem; }
+.challenge::before {
+  content: ''; position: absolute; left: 0; top: 1.7rem; bottom: 0.35rem; width: 3px; border-radius: 3px;
+  background: var(--cat);
+  opacity: 0.85;
+}
+.challenge__meta { display: flex; align-items: center; gap: 0.4rem; padding: 0 0.15rem 0.3rem; min-height: 1.4rem; }
+.challenge__cat {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--cat);
+}
+.challenge__favtag {
+  font-size: 10px; font-weight: 700; border-radius: 999px; padding: 0 0.4rem;
+  color: var(--cat); border: 1px solid color-mix(in oklab, var(--cat) 45%, transparent);
+}
+.challenge__reroll {
+  display: inline-flex; align-items: center; gap: 0.2rem;
+  font-size: 11px; font-weight: 600; color: var(--color-slate-400);
+  border-radius: 999px; padding: 0.1rem 0.45rem;
+}
+.challenge__reroll:hover { color: var(--color-white); background: color-mix(in oklab, var(--color-white) 6%, transparent); }
+
+.fav-option {
+  display: flex; align-items: center; gap: 0.5rem;
+  border-radius: 0.9rem; padding: 0.75rem 0.85rem; font-weight: 700; font-size: 14px; text-align: left;
+  color: var(--color-slate-100);
+  background: color-mix(in oklab, var(--cat) 8%, transparent);
+  border: 1px solid color-mix(in oklab, var(--cat) 25%, transparent);
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+.fav-option:active { transform: scale(0.97); }
+.fav-option.is-on { background: color-mix(in oklab, var(--cat) 22%, transparent); border-color: var(--cat); color: var(--color-white); }
+.fav-option svg, .fav-option img { color: var(--cat); }
+
+/* Weekly and monthly challenges */
+.period-challenges { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+.period-card { min-width: 0; }
+.period-card {
+  border-radius: 1rem; padding: 0.85rem 0.95rem 0.75rem;
+  background: color-mix(in oklab, var(--cat) 6%, color-mix(in oklab, var(--color-white) 3%, transparent));
+  border: 1px solid color-mix(in oklab, var(--cat) 22%, transparent);
+}
+.period-card.is-ready { border-color: color-mix(in oklab, var(--cat) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat) 25%, transparent), 0 6px 24px -12px var(--cat); }
+.period-card.is-claimed { opacity: 0.75; }
+.period-card__icon {
+  flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 0.7rem;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--cat); background: color-mix(in oklab, var(--cat) 14%, transparent);
+}
+.period-card__kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cat); }
+.period-card__title { margin-top: 1px; font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--color-white); }
+.period-card__what { margin-top: 2px; font-size: 12px; color: var(--color-slate-400); }
+.period-card__xp { flex-shrink: 0; font-size: 11px; font-weight: 800; color: var(--color-amber-300); }
+.period-card__bar { margin-top: 0.65rem; height: 6px; border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--color-white) 8%, transparent); }
+.period-card__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--cat); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.period-card__foot { margin-top: 0.45rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 12px; font-weight: 600; color: var(--color-slate-300); }
+.period-card__done { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--color-emerald-300); }
+.period-card__collect {
+  border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 12px; font-weight: 800;
+  color: #0b1220; background: var(--cat);
+  animation: period-pulse 1.8s ease-in-out infinite;
+}
+.period-card__collect:active { transform: scale(0.96); }
+@keyframes period-pulse { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .period-card__collect { animation: none; }
+  .period-card__bar > span { transition: none; }
+}
+.period-challenges.is-compact .period-card { padding: 0.7rem 0.85rem 0.6rem; }
+
+/* Light mode: darker category ink on pale cards. */
+:root[data-theme='light'] :is(.challenge__cat, .period-card__kicker, .challenge__favtag) { color: color-mix(in oklab, var(--cat) 70%, black); }
+:root[data-theme='light'] .period-card__icon { color: color-mix(in oklab, var(--cat) 70%, black); }

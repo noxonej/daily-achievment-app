@@ -1,0 +1,330 @@
+import type { AppState, Difficulty, Quest } from './types';
+import { CAT_META, CATS, DAILY_POOL, PERIOD_POOL, poolQuest, type PeriodQuest, type PoolAsk, type PoolQuest, type QCat, type T2, type Tier } from '../data/questPool';
+import { DIFFICULTY_XP } from './xp';
+import { hashString } from './hash';
+import { addDaysToKey, daysBetween } from './date';
+import { sameObjective } from './questSwap';
+import type { ProofField } from './proof';
+import { genPoolId, realDone } from './questTrack';
+
+/**
+ * The challenge generator (quest overhaul, 2026-12-06).
+ *
+ * Every morning you get DAILY_COUNT fresh challenges, and each week and month bigger ones:
+ *
+ * 1. History: every quest offered is remembered by day (gen.offers). A quest isn't offered again
+ *    for OFFER_REST days, and once finished it rests for DONE_REST days.
+ * 2. Families: two quests that ask for the same activity (push-ups at 15 or at 40, "track
+ *    spending" and "write down what you spent") share a family. One family per day, and a family
+ *    offered yesterday isn't offered today. Quests that do the same as one of your own habits are
+ *    left out too ("Read 15 pages" habit → no extra reading-pages challenge).
+ * 3. Weighted random: quests not seen for longer, and never finished, are more likely. A
+ *    category that came up yesterday is less likely today, and no two challenges of a day share
+ *    a category, so categories rotate.
+ * 4. Favourite category: one challenge a day comes from it (a different quest each day, the
+ *    same rules apply). If it has nothing left, the normal mix fills the slot.
+ * 5. Difficulty grows with you: a tier from your level (beginners never get Hard or Advanced)
+ *    and from how many quests of that category you finished in the last 30 days. One slot each
+ *    day is always Easy or a recovery quest, and the tier sometimes steps down for variety.
+ * 6. Never short: if the rules leave too few quests, they relax step by step (shorter rests,
+ *    then any quest not already picked today), so a day always gets its full set.
+ *
+ * Picks are random but seeded by the day, so one day always gives the same set on one phone.
+ */
+
+export const DAILY_COUNT = 3;
+export const WEEKLY_COUNT = 2;
+export const MONTHLY_COUNT = 1;
+/** Days before an offered quest can come back. */
+export const OFFER_REST = 5;
+/** Days before a finished quest can come back. */
+export const DONE_REST = 9;
+/** Days of offers remembered. */
+export const HISTORY_DAYS = 60;
+
+const DIFF: Difficulty[] = ['easy', 'medium', 'hard', 'epic'];
+export const WEEKLY_XP: Record<Tier, number> = { 0: 40, 1: 60, 2: 80, 3: 100 };
+export const MONTHLY_XP: Record<Tier, number> = { 0: 100, 1: 140, 2: 170, 3: 200 };
+
+export const ix = (lang: string | undefined) => ((lang ?? '').toLowerCase().startsWith('lt') ? 1 : 0);
+export const tx = (t: T2, lang: string | undefined, n?: number) => t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US'));
+
+/** Small seeded random numbers (mulberry32). */
+export function seeded(seed: string): () => number {
+  let a = hashString(seed) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Highest tier for a level: beginners Easy/Medium, then Hard, Advanced from level 10. */
+export function levelCap(level: number): Tier {
+  return level < 4 ? 1 : level < 10 ? 2 : 3;
+}
+
+/** Tier from experience in a category (quests of it finished in the last 30 days). */
+export function experienceTier(done: number): Tier {
+  return done < 2 ? 0 : done < 6 ? 1 : done < 14 ? 2 : 3;
+}
+
+/** The closest allowed tier at or below `want` (or the quest's lowest one). */
+export function fitTier(allowed: readonly Tier[], want: number): Tier {
+  const below = allowed.filter((t) => t <= want);
+  return below.length ? below[below.length - 1] : allowed[0];
+}
+
+export interface GenHistory {
+  /** Pool ids offered per day. */
+  offers: Record<string, string[]>;
+  /** Pool ids finished per day. */
+  done: Record<string, string[]>;
+}
+
+export interface DailyInput {
+  day: string;
+  level: number;
+  fav?: QCat;
+  history: GenHistory;
+  /** Your own active quests' titles (to avoid doubling them). */
+  habits: string[];
+  /** Pool ids that must not be picked (e.g. today's others when rerolling). */
+  exclude?: string[];
+  /** Families that must not be picked (the other challenges of the day, when rerolling). */
+  excludeFams?: string[];
+  seed?: string;
+  /** The last slot is an easy or recovery one (default true). */
+  easyLast?: boolean;
+}
+
+export interface GenPick {
+  id: string;
+  tier: Tier;
+}
+
+function lastDay(map: Record<string, string[]>, id: string, day: string): number {
+  let best = Infinity;
+  for (const [d, ids] of Object.entries(map)) {
+    if (d >= day || !ids.includes(id)) continue;
+    best = Math.min(best, daysBetween(d, day));
+  }
+  return best;
+}
+
+/** Finished quests per category in the 30 days before `day`. */
+export function categoryExperience(history: GenHistory, day: string): Record<QCat, number> {
+  const out = Object.fromEntries(CATS.map((c) => [c, 0])) as Record<QCat, number>;
+  for (const [d, ids] of Object.entries(history.done)) {
+    if (d >= day || daysBetween(d, day) > 30) continue;
+    for (const id of ids) {
+      const q = poolQuest(id);
+      if (q) out[q.cat] += 1;
+    }
+  }
+  return out;
+}
+
+function enTitle(q: PoolQuest, tier: Tier): string {
+  return tx(q.title, 'en', q.n?.[tier]);
+}
+
+/** Today's daily challenges. Pure and deterministic for the same input. */
+export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
+  const { day, level, fav, history } = input;
+  const rand = seeded(`${input.seed ?? ''}:${day}:daily`);
+  const cap = levelCap(level);
+  const exp = categoryExperience(history, day);
+  const yesterday = addDaysToKey(day, -1);
+  const yIds = history.offers[yesterday] ?? [];
+  const yFams = new Set(yIds.map((id) => poolQuest(id)?.fam));
+  const yCats = yIds.map((id) => poolQuest(id)?.cat);
+  const exclude = new Set(input.exclude ?? []);
+
+  const base = DAILY_POOL.filter((q) => (q.level ?? 1) <= level && q.tiers[0] <= cap && !exclude.has(q.id));
+  // Doing the same as one of your own quests isn't a new challenge.
+  const fresh = base.filter((q) => !input.habits.some((h) => sameObjective({ title: h }, { title: enTitle(q, q.tiers[0]) })));
+
+  const offered = new Map(fresh.map((q) => [q.id, lastDay(history.offers, q.id, day)]));
+  const finished = new Map(fresh.map((q) => [q.id, lastDay(history.done, q.id, day)]));
+  const everDone = new Set(Object.values(history.done).flat());
+
+  const weight = (q: PoolQuest) => {
+    const since = Math.min(offered.get(q.id) ?? Infinity, 30);
+    let w = 1 + since / 10;
+    if (!everDone.has(q.id)) w *= 1.4;
+    const yc = yCats.filter((c) => c === q.cat).length;
+    w /= 1 + yc;
+    return w;
+  };
+
+  // Rules from strict to relaxed: the first level that has a quest wins for each slot.
+  const levels: Array<(q: PoolQuest) => boolean> = [
+    (q) => (offered.get(q.id) ?? Infinity) > OFFER_REST && (finished.get(q.id) ?? Infinity) > DONE_REST && !yFams.has(q.fam),
+    (q) => (offered.get(q.id) ?? Infinity) > 2 && (finished.get(q.id) ?? Infinity) > 3 && !yFams.has(q.fam),
+    (q) => (offered.get(q.id) ?? Infinity) > 1,
+    () => true,
+  ];
+
+  const picks: GenPick[] = [];
+  const usedFams = new Set<string>(input.excludeFams ?? []);
+  const usedCats = new Set<QCat>();
+
+  const choose = (filter: (q: PoolQuest) => boolean, easy: boolean): boolean => {
+    for (const ok of levels) {
+      // Strict pass keeps categories apart; the last fallback may repeat a category, never a family.
+      for (const spreadCats of [true, false]) {
+        const cands = (levels.indexOf(ok) < 3 || fresh.length >= count ? fresh : base).filter(
+          (q) => filter(q) && ok(q) && !usedFams.has(q.fam) && !picks.some((p) => p.id === q.id) && (!spreadCats || !usedCats.has(q.cat)),
+        );
+        if (!cands.length) continue;
+        const pool = easy && cands.some((q) => q.recovery || q.tiers[0] === 0) ? cands.filter((q) => q.recovery || q.tiers[0] === 0) : cands;
+        const total = pool.reduce((s, q) => s + weight(q), 0);
+        let r = rand() * total;
+        let q = pool[pool.length - 1];
+        for (const c of pool) {
+          r -= weight(c);
+          if (r <= 0) {
+            q = c;
+            break;
+          }
+        }
+        let want: number = Math.min(cap, experienceTier(exp[q.cat]));
+        if (easy) want = 0;
+        else if (want > 0 && rand() < 0.25) want -= 1;
+        picks.push({ id: q.id, tier: fitTier(q.tiers.filter((t) => t <= cap), want) });
+        usedFams.add(q.fam);
+        usedCats.add(q.cat);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  if (fav) choose((q) => q.cat === fav, false);
+  while (picks.length < count) {
+    const easySlot = input.easyLast !== false && count > 1 && picks.length === count - 1;
+    if (!choose(() => true, easySlot)) break;
+  }
+  return picks;
+}
+
+export interface PeriodInput {
+  /** "2026-W49" or "2026-12". */
+  key: string;
+  per: 'week' | 'month';
+  level: number;
+  fav?: QCat;
+  /** Period challenge ids given in earlier periods, newest last. */
+  recent: string[];
+  /** Days in the last 30 with a quest done (sets the size of the goals). */
+  activeDays30: number;
+  seed?: string;
+}
+
+/** This week's or month's challenges. */
+export function pickPeriod(input: PeriodInput, count = input.per === 'week' ? WEEKLY_COUNT : MONTHLY_COUNT): GenPick[] {
+  const rand = seeded(`${input.seed ?? ''}:${input.key}:${input.per}`);
+  const cap = levelCap(input.level);
+  const a = input.activeDays30;
+  const want = Math.min(cap, a < 6 ? 0 : a < 14 ? 1 : a < 22 ? 2 : 3);
+  const pool = PERIOD_POOL.filter((q) => q.per === input.per && q.tiers[0] <= cap);
+  const recent = new Set(input.recent.slice(-(count * 2)));
+  const picks: GenPick[] = [];
+  const fams = new Set<string>();
+  const cats = new Set<QCat>();
+  const take = (filter: (q: PeriodQuest) => boolean) => {
+    for (const strict of [true, false]) {
+      const c = pool.filter((q) => filter(q) && !fams.has(q.fam) && !cats.has(q.cat) && (!strict || !recent.has(q.id)));
+      if (!c.length) continue;
+      const q = c[Math.floor(rand() * c.length)];
+      picks.push({ id: q.id, tier: fitTier(q.tiers.filter((t) => t <= cap), want) });
+      fams.add(q.fam);
+      cats.add(q.cat);
+      return true;
+    }
+    return false;
+  };
+  if (input.fav) take((q) => q.cat === input.fav);
+  while (picks.length < count && take(() => true));
+  return picks;
+}
+
+/* ---------------------------------------------------------------- quests made from picks */
+
+export const GEN_CATEGORY: Record<QCat, string> = {
+  fitness: 'Fitness', discipline: 'Discipline', education: 'Education', finance: 'Finance', productivity: 'Productivity', health: 'Health',
+};
+
+/** A daily challenge as a quest for today. */
+export function genQuest(pick: GenPick, day: string, lang: string | undefined, createdAt = new Date().toISOString()): Quest | null {
+  const q = poolQuest(pick.id);
+  if (!q) return null;
+  const n = q.n?.[pick.tier];
+  const difficulty = DIFF[pick.tier];
+  return {
+    id: `gen-${day}-${q.id}`,
+    title: tx(q.title, lang, n),
+    description: tx(q.what, lang, n),
+    frequency: 'daily',
+    difficulty,
+    xp: DIFFICULTY_XP[difficulty],
+    icon: q.icon,
+    category: GEN_CATEGORY[q.cat],
+    custom: false,
+    archived: false,
+    createdAt,
+    // Shares the wild card's "belongs to one day" marker, so it leaves at midnight and never counts
+    // toward a perfect day (it's a bonus).
+    wildcardDate: day,
+    gen: { id: q.id, tier: pick.tier, key: day, lang: ix(lang) ? 'lt' : 'en' },
+    ...(q.proof.k === 'count' && n ? { measure: { unit: q.proof.unit, target: n } } : {}),
+    ...(q.proof.k === 'photo' ? { verify: 'photo' as const } : {}),
+  };
+}
+
+/** The same quest with its text in another language (when you switch language). */
+export function relabel(q: Quest, lang: string | undefined): Quest {
+  if (!q.gen || q.gen.lang === (ix(lang) ? 'lt' : 'en')) return q;
+  const fresh = genQuest({ id: q.gen.id, tier: q.gen.tier }, q.gen.key, lang, q.createdAt);
+  return fresh ? { ...q, title: fresh.title, description: fresh.description, gen: fresh.gen } : q;
+}
+
+/** XP of a weekly or monthly challenge. */
+export function periodXp(per: 'week' | 'month', tier: Tier): number {
+  return per === 'week' ? WEEKLY_XP[tier] : MONTHLY_XP[tier];
+}
+
+/** The questions of a challenge with "answer" proof, as form fields in a language. */
+export function genAsks(q: Pick<Quest, 'gen'>, lang?: string): ProofField[] {
+  const pq = poolQuest(q.gen?.id);
+  if (!pq || pq.proof.k !== 'answer' || !q.gen) return [];
+  const n = pq.n?.[q.gen.tier];
+  return pq.proof.asks.map((a) => askField(a, lang ?? q.gen?.lang, n));
+}
+
+export function askField(a: PoolAsk, lang: string | undefined, n?: number): ProofField {
+  return { q: tx(a.q, lang, n), placeholder: tx(a.ph, lang, n), min: a.min === 'n' ? n ?? 1 : a.min, ...(a.num ? { num: true } : {}), ...(a.max ? { max: a.max } : {}) };
+}
+
+/** Category info for a quest card. */
+export function genMeta(q: Pick<Quest, 'gen'>): { cat: QCat; color: string; icon: string; label: T2 } | null {
+  const pq = poolQuest(q.gen?.id);
+  if (!pq) return null;
+  const m = CAT_META[pq.cat];
+  return { cat: pq.cat, color: m.color, icon: m.icon, label: m.label };
+}
+
+/** Offers and finished challenges per day, read from the saved history and the day logs. */
+export function genHistory(state: Pick<AppState, 'gen' | 'dayLogs'>): GenHistory {
+  const done: Record<string, string[]> = {};
+  for (const day of Object.keys(state.gen?.offers ?? {})) {
+    const ids = realDone(state.dayLogs[day]).map(genPoolId).filter((x): x is string => !!x);
+    if (ids.length) done[day] = ids;
+  }
+  return { offers: state.gen?.offers ?? {}, done };
+}
+
+export { CATS, CAT_META };

@@ -60,3 +60,9 @@ export const DIFFICULTY_COLOR: Record<string, string> = {
   hard: 'text-orange-400 bg-orange-400/10 border-orange-400/30',
   epic: 'text-rose-400 bg-rose-400/10 border-rose-400/30',
 };
+
+/** The difficulty label for a quest card: generated challenges say "Advanced" for their top tier. */
+export function difficultyLabel(q: { difficulty: string; gen?: { tier: number; lang?: string } }): string {
+  if (q.gen) return [['Easy', 'Lengva'], ['Medium', 'Vidutinė'], ['Hard', 'Sunki'], ['Advanced', 'Pažengusi']][q.gen.tier]?.[q.gen.lang === 'lt' ? 1 : 0] ?? DIFFICULTY_LABEL[q.difficulty];
+  return DIFFICULTY_LABEL[q.difficulty];
+}
