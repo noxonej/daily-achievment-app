@@ -174,6 +174,10 @@ export interface DayLog {
   xpBoost?: number;
   /** Legendary collection XP bonus (percent) that applied to this day. */
   bonusPct?: number;
+  /** Extra XP today from item rarity bonuses (lib/perks.ts). */
+  perkXp?: number;
+  /** Item bonus percent stamped per quest when it was ticked. */
+  perkPct?: Record<string, number>;
   /** Daily quests swapped for something else today (Quest Swap), keyed by the original quest id. */
   swaps?: Record<string, { title: string; description?: string; icon: string }>;
   /** Daily quests skipped with a Skip Pass: they count as done for streaks and perfect days, but give no XP. */

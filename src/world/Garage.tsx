@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { PerkLine } from '../components/PerkChip';
+import { TIER_META, tierLabel, vehiclePerk, vehicleTier } from '../lib/perks';
 import { createPortal } from 'react-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { L } from '../lib/lang';
@@ -170,7 +172,6 @@ const PART_TABS: Array<{ id: keyof CarMods | 'paint'; label: string }> = [
   { id: 'stance', label: 'Height' },
 ];
 
-const RARITY_LABEL: Record<Vehicle['rarity'], string> = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
 
 export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p: Pending) => void; bought: { id: string; key: number } | null }) {
   const { state, dispatch } = useApp();
@@ -273,8 +274,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         />
         <div className="absolute left-3 top-3 right-3 flex items-start justify-between gap-2 pointer-events-none">
           <div className="theme-dark min-w-0 rounded-xl bg-black/55 backdrop-blur-sm px-2.5 py-1.5">
-            <p className="px-label text-[8px] leading-none" style={{ color: RARITY_COLOR[stage.rarity] }}>
-              {RARITY_LABEL[stage.rarity]}
+            <p className="px-label text-[8px] leading-none" style={{ color: vehicleTier(stage) === 'uncommon' ? TIER_META.uncommon.hex : RARITY_COLOR[stage.rarity] }}>
+              {tierLabel(vehicleTier(stage))}
             </p>
             <p className="mt-1 font-display text-[16px] font-semibold text-[#fff] leading-tight truncate">{stage.name}</p>
             <p className="text-[11px] text-white/60 leading-tight truncate">{stage.maker}</p>
@@ -357,6 +358,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           <Icon name="›" size={20} className="text-[#fff]" />
         </button>
       )}
+
+      {/* Rarity bonus (2026-12-07): your main ride helps Wealth quests. */}
+      <PerkLine kind="ride" perk={vehiclePerk(stage)} />
 
       {/* get it, or make it yours */}
       {!have ? (

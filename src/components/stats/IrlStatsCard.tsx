@@ -1,5 +1,8 @@
 import { ShareButton } from '../ShareButton';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useApp } from '../../store/AppContext';
+import { STAT_PERK_CAP, activePerks, tierLabel } from '../../lib/perks';
+import { legendaryBonus, worldOf } from '../../world/catalog';
 import { STAT_IDS, STATS, overallStatLevel, type StatId } from '../../lib/irlStats';
 import { Icon } from '../Icon';
 import { StatsRadar } from './StatsRadar';
@@ -58,7 +61,44 @@ export function IrlStatsCard() {
           );
         })}
       </ul>
+      <ItemBonuses />
     </section>
+  );
+}
+
+/** What your items add right now (rarity bonuses, 2026-12-07). */
+function ItemBonuses() {
+  const { state } = useApp();
+  const perks = useMemo(() => activePerks(state), [state]);
+  const legend = legendaryBonus(worldOf(state));
+  const lt = isLt();
+  const on = STAT_IDS.filter((id) => perks.byStat[id] > 0);
+  return (
+    <div className="mt-4 rounded-2xl bg-white/[0.035] p-3" data-testid="item-bonuses">
+      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">{L('Item bonuses', 'Daiktų premijos')}</p>
+      {on.length === 0 && legend === 0 ? (
+        <p className="mt-1 text-xs text-slate-400">{L('None yet. Rarer things you wear, put in your room or drive give extra XP on matching quests.', 'Kol kas nėra. Retesni daiktai, kuriuos dėvi, laikai kambaryje ar vairuoji, duoda papildomos XP už tinkamas užduotis.')}</p>
+      ) : (
+        <>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {on.map((id) => (
+              <span key={id} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold tabular-nums" style={{ color: STATS[id].color, background: `${STATS[id].color}1f` }}>
+                <Icon name={STATS[id].icon} size={12} />+{perks.byStat[id]}% {lt ? STATS[id].lt : STATS[id].label}
+              </span>
+            ))}
+            {legend > 0 && <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-bold bg-[#d4a63a]/15 text-[#f3d27a]">+{legend}% {L('all XP (legendaries)', 'visai XP (legendiniai)')}</span>}
+          </div>
+          {perks.sources.length > 0 && (
+            <p className="mt-2 text-[11px] text-slate-400 leading-snug">
+              {L('From', 'Iš')}: {perks.sources.map((s) => `${s.name} (${tierLabel(s.perk.tier)})`).join(', ')}
+            </p>
+          )}
+        </>
+      )}
+      <p className="mt-1.5 text-[11px] text-slate-500 leading-snug">
+        {L(`Uncommon +1%, Rare +2%, Epic +3%, Legendary +5%. Up to +${STAT_PERK_CAP}% per stat. Only what you use now counts.`, `Neįprastas +1%, retas +2%, epinis +3%, legendinis +5%. Iki +${STAT_PERK_CAP}% vienam rodikliui. Skaičiuojama tik tai, ką naudoji dabar.`)}
+      </p>
+    </div>
   );
 }
 

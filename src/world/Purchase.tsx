@@ -9,6 +9,8 @@ import { StageLight } from '../components/fx/RewardFx';
 import { PixelBurst } from '../components/fx/PixelBurst';
 import { playUnlock, primeSound } from '../lib/focusTimer';
 import './reveal.css';
+import { PerkLine } from '../components/PerkChip';
+import { decorTier } from '../lib/perks';
 import { VehicleDraw } from './VehicleDraw';
 import { HomeThumb } from './room/Room';
 import { garageSceneUrl } from './px/garage';
@@ -136,6 +138,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
         </div>
         <p className="mt-2 text-center px-label text-[10px]" style={{ color: label.color }}>{label.tag}</p>
         <p className="text-center font-display text-[24px] font-semibold text-[#fff] leading-tight mt-1">{item.name}</p>
+        <PerkLine id={item.id} className="mt-3" />
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           <div className="shop-stat">
@@ -188,6 +191,11 @@ export function rarityOf(item: Buyable): Rarity {
   if (v) return v.rarity;
   const home = PROPERTIES.find((p) => p.id === item.id);
   if (home) return home.tier >= 6 ? 'legendary' : home.tier >= 5 ? 'epic' : home.tier >= 3 ? 'rare' : 'common';
+  const d = DECOR.find((x) => x.id === item.id);
+  if (d) {
+    const t = decorTier(d);
+    return t === 'legendary' || t === 'mythic' ? 'legendary' : t === 'epic' ? 'epic' : t === 'rare' ? 'rare' : 'common';
+  }
   return item.coins >= 6000 ? 'legendary' : item.coins >= 1500 ? 'epic' : item.coins >= 300 ? 'rare' : 'common';
 }
 

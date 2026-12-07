@@ -9,6 +9,7 @@ import { legendaryBonus, worldOf } from '../world/catalog';
 import type { Action } from './actions';
 import { recomputeDailyLog, recomputeWeeklyLog, setBonusPct } from './state';
 import { withBoosts } from '../lib/boosts';
+import { activePerks } from '../lib/perks';
 import { todayKey, weekKey } from '../lib/date';
 import { questsSlice } from './slices/quests';
 import { rewardsSlice } from './slices/rewards';
@@ -38,7 +39,7 @@ const SLICES = [socialSlice, questsSlice, rewardsSlice, worldSlice, planSlice, m
 
 export function reducer(state: AppState, action: Action): AppState {
   // Legendary collection XP bonus for today's XP (see recomputeDailyLog in state.ts).
-  setBonusPct(legendaryBonus(worldOf(state)));
+  setBonusPct(legendaryBonus(worldOf(state)), activePerks(state).byStat);
   for (const slice of SLICES) {
     const next = slice(state, action);
     // Boosts (master plan task 5): stamp quests finished while a boost runs, double coin rewards.
