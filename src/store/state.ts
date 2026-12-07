@@ -3,6 +3,7 @@
  * initial state, content migrations, and small helpers several slices need.
  */
 import { cappedXp } from '../lib/xpCap';
+import { questStats, type StatId } from '../lib/irlStats';
 import { activityKey } from '../lib/questSwap';
 import { safeLink } from '../lib/url';
 import type { Proven, AppState, DayLog, Difficulty, Frequency, GoalTimeframe, LongTermGoal, PlanItem, Quest, WeekLog, WeekPlan, WeekdayId, MoneyAccount, QuestMeasure, MoneyState, SavingsGoal } from '../lib/types';
@@ -173,9 +174,38 @@ export interface NewGoalInput {
  * reduce call so today's XP always uses the bonus you have right now; past days are never touched.
  */
 export let currentBonusPct = 0;
+/** Item rarity bonuses per IRL stat for the action being reduced (lib/perks.ts, 2026-12-07). */
+export let currentStatPerks: Partial<Record<StatId, number>> = {};
 /** Set at the top of every reduce call (see reducer.ts). */
-export function setBonusPct(pct: number) {
+export function setBonusPct(pct: number, perks: Partial<Record<StatId, number>> = {}) {
   currentBonusPct = pct;
+  currentStatPerks = perks;
+}
+
+/**
+ * Item bonus per quest (lib/perks.ts), stamped when the quest is ticked, like the boosts: taking an
+ * item off later doesn't change what a quest already earned, and unticking drops the stamp.
+ */
+export function lockPerks(quests: Quest[], ids: string[], perks: Partial<Record<StatId, number>>, existing?: Record<string, number>): Record<string, number> | undefined {
+  const out: Record<string, number> = {};
+  for (const id of ids) {
+    if (existing?.[id] !== undefined) {
+      out[id] = existing[id];
+      continue;
+    }
+    const q = quests.find((x) => x.id === id);
+    if (!q || q.custom) continue;
+    const pct = Math.max(0, Math.min(100, perks[questStats(q)[0]] ?? 0));
+    if (pct > 0) out[id] = pct;
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/** Extra XP from item bonuses, with the same per-type cap as plain XP. Custom quests get none. */
+export function perkExtra(earned: Array<{ quest: Quest; xp: number }>, locks: Record<string, number> | undefined, base: number): number {
+  if (!locks) return 0;
+  const lifted = earned.map((e) => (e.quest.custom ? e : { ...e, xp: e.xp * (1 + (locks[e.quest.id] ?? 0) / 100) }));
+  return Math.max(0, Math.round(cappedXp(lifted).xp - base));
 }
 
 /**
@@ -239,13 +269,17 @@ export function recomputeDailyLog(quests: Quest[], completedIds: string[], exist
   // Boosts (lib/boosts.ts): quests finished under an XP boost give their XP once more, under a coin
   // boost their coins once more. Custom quests stay at exactly 5. Never more than the day's capped XP.
   const { xp: boostXp, coins: boostCoins } = boostExtras(earned, existing?.xpBoosted, existing?.coinBoosted, xpEarned);
+  const perkPct = lockPerks(quests, completedQuestIds, currentStatPerks, existing?.perkPct);
+  const perkXp = perkExtra(earned, perkPct, xpEarned);
   const perfectDay = activeDaily.length > 0 && activeDaily.every((q) => completedQuestIds.includes(q.id));
   return {
     ...existing,
     date: dateKey,
     completedQuestIds,
-    xpEarned: Math.round(xpEarned * (existing?.xpBoost ?? 1) * (1 + currentBonusPct / 100)) + boostXp,
+    xpEarned: Math.round((xpEarned + perkXp) * (existing?.xpBoost ?? 1) * (1 + currentBonusPct / 100)) + boostXp,
     boostCoins: boostCoins || undefined,
+    perkXp: perkXp || undefined,
+    perkPct,
     ...(currentBonusPct > 0 ? { bonusPct: currentBonusPct } : {}),
     ...(lockedXp ? { lockedXp } : {}),
     unproven: unproven.length ? unproven : undefined,

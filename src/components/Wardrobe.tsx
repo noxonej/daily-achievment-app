@@ -34,6 +34,8 @@ import { playUnlock, primeSound } from '../lib/focusTimer';
 import '../world/reveal.css';
 import './chest.css';
 import { BUY_XP_SHARE } from '../lib/xp';
+import { PerkBadge, PerkLine } from './PerkChip';
+import { TIER_META, avatarPerk, avatarTier as tierOf, tierLabel } from '../lib/perks';
 
 function unlockLabel(item: AvatarItem): string {
   switch (item.unlock.kind) {
@@ -319,8 +321,12 @@ export function Wardrobe() {
                   </div>
                   {/* Rarity gets its own line under the picture (never on top of the item); common items
                       leave it empty so every tile's name and price line up. */}
-                  <span className={`px-label px-0.5 mt-1.5 h-[9px] text-[8px] leading-none ${r.text}`} aria-hidden={item.rarity === 'common'}>
-                    {item.rarity === 'common' ? '' : r.label}
+                  {/* Rarity bonuses (2026-12-07): the tier and its XP bonus share this line. */}
+                  <span className="px-0.5 mt-1.5 h-[11px] flex items-center justify-between gap-1" aria-hidden={tierOf(item) === 'common'}>
+                    <span className="px-label text-[8px] leading-none" style={{ color: TIER_META[tierOf(item)].hex }}>
+                      {tierOf(item) === 'common' ? '' : tierLabel(tierOf(item))}
+                    </span>
+                    <PerkBadge perk={avatarPerk(item)} />
                   </span>
                   <span className="mt-0.5 px-0.5 text-[12px] font-semibold text-white leading-tight line-clamp-1">{item.name}</span>
                   <span className="flex items-center gap-1 min-w-0">
@@ -372,11 +378,13 @@ export function Wardrobe() {
                 >
                   <span className={`w-1.5 h-1.5 rounded-full`} style={{ background: RARITY[i.rarity].hex }} aria-hidden="true" />
                   <span className="font-semibold text-white">{i.name}</span>
+                  <PerkBadge perk={avatarPerk(i)} />
                   <span className="text-slate-400">{hint(i)}</span>
                   <Icon name="✕" size={12} className="text-slate-500" />
                 </button>
               ))}
             </div>
+            {trying.length === 1 && <PerkLine kind="style" perk={avatarPerk(trying[0])} className="mt-2" />}
             <div className="mt-2.5 flex items-center gap-2">
               <p className="flex-1 min-w-0 text-[11px] text-slate-400 leading-snug">
                 {buyable.length === 0

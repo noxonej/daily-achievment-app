@@ -1,4 +1,6 @@
 import { PageHeader } from '../components/PageHeader';
+import { PerkBadge } from '../components/PerkChip';
+import { TIER_META, decorPerk, decorTier, tierLabel } from '../lib/perks';
 import './world.css';
 import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
@@ -511,7 +513,12 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
                   >
                     <Thumb item={item} tier={property.tier} trophies={trophies} books={books} locked={!have && !gate.ok} />
                   </button>
-                  <p className="mt-2 text-[13px] font-semibold text-white leading-tight">{item.name}</p>
+                  {/* Rarity bonus (2026-12-07): tier + what it adds while it's in your room. */}
+                  <p className="mt-2 flex items-center justify-between gap-1">
+                    <span className="px-label text-[8px] leading-none" style={{ color: TIER_META[decorTier(item)].hex }}>{tierLabel(decorTier(item))}</span>
+                    <PerkBadge perk={decorPerk(item)} />
+                  </p>
+                  <p className="mt-1 text-[13px] font-semibold text-white leading-tight">{item.name}</p>
                   {item.blurb && <p className="text-[11px] text-slate-400 leading-snug mt-0.5">{item.blurb}</p>}
                   {!have && <Requirements unlock={item.unlock} stats={stats} compact />}
                   <div className="mt-2 flex gap-1.5">
