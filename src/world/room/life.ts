@@ -42,6 +42,7 @@ const BED_GEOM: Record<string, { top: number; pillow: number }> = {
   captain: { top: 380, pillow: 92 },
   canopy: { top: 406, pillow: 60 },
   royal: { top: 404, pillow: 84 },
+  daybed: { top: 394, pillow: 70 },
 };
 
 export function restSpots(get: (slot: 'bed' | 'seat' | 'chair' | 'desk') => DecorItem | undefined): RestSpot[] {

@@ -90,6 +90,39 @@ function spec(item: DecorItem): Spec | null {
           ),
         },
       };
+    case 'mesh': {
+      // Mesh task chair (2026-12-07): tall breathable back with a headrest and a lumbar bar.
+      const outline = 'M974 448 Q970 420 975 398 L992 394 V386 H982 Q982 372 1000 371 Q1018 372 1018 386 H1008 V394 L1025 398 Q1030 420 1026 448 Z';
+      return {
+        base: 'star',
+        seat: { x: 0, z: 0, hw: 34, hd: 30, y0: seatY, y1: seatY + 11, fill: '#23262d', top: '#2e323a', side: '#181a1f' },
+        back: {
+          z: 30,
+          sy: 0.74,
+          t: 8,
+          outline,
+          shell: '#1c1e24',
+          edge: '#121418',
+          face: (
+            <>
+              <path d={outline} fill="#22252c" />
+              <path d="M979 444 Q976 420 980 402 Q1000 396 1020 402 Q1024 420 1021 444 Z" fill={c} />
+              <g stroke={shade(c, 0.3)} strokeWidth={1} opacity={0.7}>
+                {[406, 412, 418, 424, 430, 436].map((y) => (
+                  <path key={y} d={`M980 ${y} H1020`} />
+                ))}
+                {[986, 993, 1000, 1007, 1014].map((x) => (
+                  <path key={x} d={`M${x} 402 V444`} />
+                ))}
+              </g>
+              <rect x={984} y={375} width={32} height={9} rx={4} fill={c} />
+              <rect x={982} y={426} width={36} height={5} rx={2} fill={a} />
+            </>
+          ),
+        },
+        arms: [-1, 1].map((sx) => ({ x: sx * 36, z: 6, hw: 3, hd: 15, y0: 432, y1: 446, fill: '#23262d', top: '#343841', side: '#181a1f' })),
+      };
+    }
     case 'racer':
       return {
         base: 'star',
