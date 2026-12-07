@@ -154,6 +154,14 @@ export function shellHit(property: string, [x, y, w, h]: Box, wall: boolean): st
       return wall && x < 86 ? 'the pillar' : null;
     case 'loft':
       return wall && (x < 46 || r > 1154) ? 'the pillar' : null;
+    case 'lighthouse': {
+      // Portholes low on the sides and the ship's wheel up on the right (shells.tsx).
+      if (y < 26) return 'the ceiling';
+      const hit = (bx: number, by: number, bw: number, bh: number) => x < bx + bw && r > bx && y < by + bh && y + h > by;
+      if (wall && (hit(112, 274, 76, 76) || hit(1012, 274, 76, 76))) return 'the porthole';
+      if (wall && hit(284, 84, 92, 92)) return "the ship's wheel";
+      return null;
+    }
     case 'villa':
     case 'mansion':
       return wall && (x < 56 || r > 1144) ? 'the column' : null;

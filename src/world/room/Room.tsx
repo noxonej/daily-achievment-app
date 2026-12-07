@@ -217,6 +217,19 @@ function Wall({ item }: { item: DecorItem }) {
           )}
         </g>
       )}
+      {m === 'subway' && (
+        // Subway tiles (2026-12-07): small white bricks with light grout.
+        <g stroke={shade(c, 0.14)} strokeWidth={1} opacity={0.85}>
+          {Array.from({ length: 30 }, (_, r) => (
+            <g key={r}>
+              <line x1={0} y1={30 + r * 12} x2={ROOM_W} y2={30 + r * 12} />
+              {Array.from({ length: 41 }, (_, i) => (
+                <line key={i} x1={i * 30 + (r % 2 ? 15 : 0)} y1={30 + r * 12} x2={i * 30 + (r % 2 ? 15 : 0)} y2={42 + r * 12} />
+              ))}
+            </g>
+          ))}
+        </g>
+      )}
       {/* ceiling band and crown moulding */}
       <rect x={0} y={0} width={ROOM_W} height={26} fill={shade(c, 0.35)} />
       <rect x={0} y={26} width={ROOM_W} height={4} fill={tint(c, 0.25)} />
@@ -270,6 +283,19 @@ function Floor({ item }: { item: DecorItem }) {
           {[0.16, 0.36, 0.6, 0.88].map((t) => (
             <line key={t} x1={0} y1={yAt(t)} x2={ROOM_W} y2={yAt(t)} />
           ))}
+        </g>
+      )}
+      {m === 'checker' && (
+        // Checkerboard tiles (2026-12-07), in the floor's perspective.
+        <g>
+          {[0, 0.16, 0.36, 0.6, 0.88].map((t0, r, ts) => {
+            const t1 = ts[r + 1] ?? 1;
+            return Array.from({ length: 17 }, (_, i) => {
+              if ((i + r) % 2) return null;
+              const x = -200 + i * 100;
+              return <path key={`${r}-${i}`} d={`M${px(x, t0)} ${yAt(t0)} L${px(x + 100, t0)} ${yAt(t0)} L${px(x + 100, t1)} ${yAt(t1)} L${px(x, t1)} ${yAt(t1)} Z`} fill={item.accent ?? shade(c, 0.6)} />;
+            });
+          })}
         </g>
       )}
       {m === 'carpet' &&

@@ -57,6 +57,7 @@ const GROUND: Record<string, GroundSpec> = {
   castle: ['band', '#a8a29e', '#57534e'],
   clouds: ['cloud'],
   crystal: ['platform', '#e9d5ff', '#6d28d9'],
+  library: ['band', '#92400e', '#451a03'],
 };
 
 function Ground({ spec }: { spec: GroundSpec }) {
@@ -580,6 +581,37 @@ export function Backdrop({ item, x, ground = false }: { item: AvatarItem; x: Ctx
         </>
       );
       break;
+    case 'library': {
+      // Grand library (2026-12-07): tall shelves of books, an arched window and a reading lamp.
+      defs = grad('#3b2415', '#1c120b', 'v');
+      const cols = ['#b91c1c', '#1d4ed8', '#15803d', '#a16207', '#7c3aed', '#0f766e', '#be185d', '#f59e0b'];
+      extra = (
+        <>
+          {[0, 76].map((x0) => (
+            <g key={x0}>
+              <rect x={x0} y="6" width="24" height="84" fill="#5b3a21" />
+              {[16, 34, 52, 70].map((y, r) => (
+                <g key={y}>
+                  {Array.from({ length: 6 }, (_, i) => (
+                    <rect key={i} x={x0 + 2 + i * 3.6} y={y - 9 - ((i + r) % 3)} width="3" height={9 + ((i + r) % 3)} fill={cols[(i * 3 + r + x0) % cols.length]} />
+                  ))}
+                  <rect x={x0} y={y} width="24" height="2.4" fill="#7c4a23" />
+                </g>
+              ))}
+            </g>
+          ))}
+          <path d="M34 62 V22 Q50 6 66 22 V62Z" fill="#1e3a5f" />
+          <path d="M34 62 V22 Q50 6 66 22 V62Z" fill="none" stroke="#7c4a23" strokeWidth="2.4" />
+          <path d="M50 10 V62 M34 36 H66" stroke="#7c4a23" strokeWidth="1.4" />
+          <circle cx="58" cy="22" r="3" fill="#fef3c7" opacity=".85" />
+          {[[40, 18], [44, 28], [61, 42]].map(([cx, cy]) => (
+            <path key={`${cx}${cy}`} d={star(cx, cy, 1.4, 0.4, 4)} fill="#fff" opacity=".8" />
+          ))}
+          <ellipse cx="50" cy="40" rx="30" ry="22" fill="#fbbf24" opacity=".08" />
+        </>
+      );
+      break;
+    }
     case 'clouds':
       defs = (
         <linearGradient id={g} x1="0" y1="0" x2="0" y2="1">

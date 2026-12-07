@@ -115,4 +115,18 @@ export const ART_BOUNDS: Record<string, [number, number, number, number]> = {
   'collectible:arcade': [7, 16, 84, 175],
   'collectible:plinth': [11, 22, 77, 169],
   'collectible:globe': [10, 54, 93, 137],
+  // 2026-12-07 new items
+  'poster:sunrise': [20, 10, 133, 155],
+  'art:moss': [12, 16, 92, 128],
+  'shelf:cubby': [20, 20, 190, 104],
+  'bed:daybed': [5, 66, 300, 154],
+  'lamp:lava': [10, 80, 52, 133],
+  'seat:futon': [20, 22, 300, 130],
+  'table:chess': [16, -6, 128, 84],
+  'desk:workbench': [0, 10, 260, 122],
+  'tech:tablet': [38, 18, 172, 86],
+  'chair:mesh': [31, 26, 88, 134],
+  'plant:paradise': [-14, -27, 113, 247],
+  'rug:sunburst': [40, 6, 320, 68],
+  'collectible:rocket': [11, 14, 72, 177],
 };

@@ -50,6 +50,20 @@ export const POSTERS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <path d="M0 118 L40 92 L100 116 V130 H0 Z" fill={shade(c, 0.55)} />
     </Frame>
   ),
+  /** Day One sunrise (2026-12-07): a big "1" in front of the sun coming up. */
+  sunrise: ({ c }) => (
+    <Frame x={120} y={110} w={130} h={150} frame="#2b2f38">
+      <rect width={100} height={130} fill="#fde7c7" />
+      <rect y={60} width={100} height={70} fill="#fbd0a0" />
+      {Array.from({ length: 9 }, (_, i) => (
+        <path key={i} d={`M50 86 L${50 + Math.cos(Math.PI + (i * Math.PI) / 8) * 70} ${86 + Math.sin(Math.PI + (i * Math.PI) / 8) * 70}`} stroke={tint(c, 0.4)} strokeWidth={5} />
+      ))}
+      <circle cx={50} cy={86} r={26} fill={c} />
+      <path d="M0 96 L28 74 L46 90 L66 70 L100 98 V130 H0 Z" fill="#7c3a2d" />
+      <path d="M0 112 L40 100 L100 114 V130 H0 Z" fill="#4a2620" />
+      <path d="M44 22 L56 14 H60 V56 H66 V62 H44 V56 H50 V26 L44 29 Z" fill="#1f2937" />
+    </Frame>
+  ),
   /** Space mission poster: planet, rocket trail, stars. */
   space: () => (
     <Frame x={120} y={110} w={130} h={150} frame="#1f2430" mat={false}>
@@ -195,6 +209,20 @@ export const ART: Record<string, (p: DrawProps & { night: boolean }) => React.Re
       <circle cx={782} cy={150} r={24} fill={c} />
       <rect x={790} y={170} width={36} height={52} fill={shade(c, 0.4)} />
       <path d="M756 220 Q790 180 828 214" stroke="#1f2937" strokeWidth={4} fill="none" />
+    </g>
+  ),
+  /** Moss frame (2026-12-07): living moss in an oak frame. */
+  moss: ({ c }) => (
+    <g>
+      <rect x={752} y={114} width={88} height={122} fill="#000" opacity={0.18} />
+      <rect x={748} y={108} width={88} height={122} rx={2} fill="#9a6b43" />
+      <rect x={756} y={116} width={72} height={106} fill={shade(c, 0.35)} />
+      {[[770, 130, 12], [796, 128, 14], [818, 140, 10], [764, 156, 11], [790, 158, 15], [816, 168, 12], [770, 186, 13], [800, 192, 12], [822, 206, 9], [776, 210, 10]].map(([x, y, r], i) => (
+        <circle key={i} cx={x} cy={y} r={r} fill={i % 3 === 0 ? tint(c, 0.15) : i % 3 === 1 ? c : shade(c, 0.12)} />
+      ))}
+      {[[784, 144], [808, 182], [768, 200]].map(([x, y]) => (
+        <circle key={`f${x}`} cx={x} cy={y} r={2.5} fill="#fde68a" />
+      ))}
     </g>
   ),
   /** Soft neon script: a calm glow, not a rave. */
@@ -343,6 +371,24 @@ export const SHELVES: Record<string, (p: DrawProps & { trophies: number; books: 
       <Trophies n={Math.max(1, trophies)} x0={986} y={196} max={5} />
     </g>
   ),
+  /** Cube shelf (2026-12-07): six cubbies with books, trophies, a plant and boxes. */
+  cubby: ({ c, trophies, books }) => (
+    <g>
+      <rect x={904} y={116} width={186} height={100} rx={3} fill="#000" opacity={0.15} />
+      <rect x={900} y={112} width={186} height={100} rx={3} fill={c} />
+      <rect x={906} y={118} width={174} height={88} fill={shade(c, 0.35)} />
+      <path d="M964 118 V206 M1022 118 V206 M906 162 H1080" stroke={c} strokeWidth={6} />
+      <Books n={books + 3} x0={912} y={159} max={4} />
+      <Trophies n={Math.max(1, trophies)} x0={1030} y={159} max={2} />
+      <rect x={974} y={130} width={38} height={29} rx={3} fill="#f59e0b" />
+      <rect x={988} y={136} width={10} height={3} rx={1} fill="#fde68a" />
+      <rect x={914} y={178} width={42} height={25} rx={3} fill="#a78bfa" />
+      <circle cx={993} cy={182} r={11} fill="#4ade80" />
+      <rect x={985} y={186} width={16} height={17} rx={2} fill="#e5e7eb" />
+      <rect x={1032} y={190} width={40} height={13} rx={2} fill="#1f2937" />
+      <rect x={1036} y={182} width={32} height={8} rx={2} fill="#ef4444" />
+    </g>
+  ),
   /** Pegboard with tools, headphones and small frames. */
   pegboard: ({ c }) => (
     <g>
@@ -433,6 +479,31 @@ export const WINDOWS: Record<string, (p: DrawProps & { win: Win }) => React.Reac
       <path d={`M${win.x + 12} ${win.y} V${win.y + win.h * 0.5} M${win.x + win.w - 12} ${win.y} V${win.y + win.h * 0.5}`} stroke={shade(c, 0.3)} strokeWidth={1} />
     </g>
   ),
+  /** Garden shutters (2026-12-07): louvered wooden shutters and a window box of flowers. */
+  shutters: ({ c, win }) => (
+    <g>
+      {[-1, 1].map((side) => {
+        const x = side < 0 ? win.x - 46 : win.x + win.w + 6;
+        return (
+          <g key={side}>
+            <rect x={x} y={win.y - 4} width={40} height={win.h + 8} rx={2} fill={c} />
+            <rect x={x + 4} y={win.y} width={32} height={win.h} fill={shade(c, 0.15)} />
+            {Array.from({ length: Math.floor(win.h / 8) }, (_, i) => (
+              <rect key={i} x={x + 5} y={win.y + 3 + i * 8} width={30} height={4} fill={tint(c, 0.1)} />
+            ))}
+            <rect x={x + 4} y={win.y + win.h / 2 - 3} width={32} height={6} fill={c} />
+          </g>
+        );
+      })}
+      <rect x={win.x - 10} y={win.y + win.h - 2} width={win.w + 20} height={18} rx={2} fill={shade(c, 0.2)} />
+      {Array.from({ length: Math.floor((win.w + 10) / 18) }, (_, i) => (
+        <g key={i}>
+          <circle cx={win.x + 4 + i * 18} cy={win.y + win.h - 8} r={7} fill={i % 2 ? '#3f7a4a' : '#4a8a55'} />
+          <circle cx={win.x + 6 + i * 18} cy={win.y + win.h - 12} r={3.5} fill={['#f472b6', '#facc15', '#f8fafc', '#fb923c'][i % 4]} />
+        </g>
+      ))}
+    </g>
+  ),
   /** Sheer white drapes that let the light through. */
   sheer: ({ win }) => (
     <g opacity={0.55}>
@@ -469,6 +540,26 @@ export const LIGHTS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <path d="M600 28 V92" stroke="#2a2a2a" strokeWidth={2} />
       <rect x={595} y={90} width={10} height={8} fill="#6b7280" />
       <circle cx={600} cy={106} r={10} fill={night ? '#fff3c4' : '#f6efe0'} />
+    </g>
+  ),
+  /** Mirror ball (2026-12-07): throws little lights around the room at night. */
+  mirrorball: ({ night }) => (
+    <g>
+      <path d="M600 28 V84" stroke="#2a2a2a" strokeWidth={2} />
+      <circle cx={600} cy={108} r={24} fill="#cbd5e1" />
+      <g stroke="#94a3b8" strokeWidth={1.3} fill="none">
+        <ellipse cx={600} cy={108} rx={24} ry={9} />
+        <ellipse cx={600} cy={108} rx={24} ry={17} />
+        <ellipse cx={600} cy={108} rx={9} ry={24} />
+        <ellipse cx={600} cy={108} rx={17} ry={24} />
+        <path d="M576 108 H624 M600 84 V132" />
+      </g>
+      <circle cx={591} cy={99} r={5} fill="#fff" opacity={0.85} />
+      <circle cx={610} cy={116} r={3} fill="#e0f2fe" opacity={0.7} />
+      {night &&
+        [[180, 120], [320, 210], [430, 90], [760, 150], [880, 70], [1010, 220], [1090, 130], [520, 250], [660, 60], [250, 300]].map(([x, y], i) => (
+          <rect key={i} x={x} y={y} width={5} height={5} fill={['#fef9c3', '#bae6fd', '#fbcfe8'][i % 3]} className="room-twinkle" style={{ animationDelay: `${(i % 5) * 0.5}s` }} />
+        ))}
     </g>
   ),
   /** Scandinavian dome pendant. */
@@ -598,6 +689,20 @@ export const LAMPS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <rect x={366} y={444} width={20} height={4} fill="#3a3a3a" />
     </g>
   ),
+  /** Lava lamp on a side table (2026-12-07): slow blobs in warm light. */
+  lava: ({ c, night }) => (
+    <g>
+      <Shadow cx={376} cy={448} rx={26} ry={5} />
+      <rect x={352} y={392} width={48} height={8} rx={2} fill="#7a5236" />
+      <path d="M358 400 L356 446 M394 400 L396 446" stroke="#5a3c27" strokeWidth={4} />
+      <path d="M364 392 L368 380 H384 L388 392 Z" fill="#9ca3af" />
+      <path d="M368 380 L362 336 Q362 328 370 328 H382 Q390 328 390 336 L384 380 Z" fill={night ? tint(c, 0.55) : tint(c, 0.78)} />
+      <circle cx={373} cy={370} r={6} fill={c} />
+      <ellipse cx={379} cy={350} rx={4.5} ry={7} fill={c} />
+      <circle cx={371} cy={340} r={3} fill={c} />
+      <path d="M368 328 L372 320 H380 L384 328 Z" fill="#9ca3af" />
+    </g>
+  ),
   /** Retro mushroom table lamp on a side table. */
   mushroom: ({ c, night }) => (
     <g>
@@ -717,6 +822,23 @@ export const PLANTS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <circle cx={763} cy={338} r={5} fill="#f472b6" />
     </g>
   ),
+  /** Bird of paradise (2026-12-07): big paddle leaves and one bright flower. */
+  paradise: () => (
+    <g>
+      <Pot x={738} w={48} h={40} c="#2f3a46" />
+      <g className="room-sway" style={{ transformOrigin: '762px 412px' }}>
+        {([[-34, -120], [-12, -168], [20, -150], [38, -100], [-28, -78], [8, -110]] as const).map(([dx, dy], i) => (
+          <g key={i}>
+            <path d={`M762 412 Q${762 + dx * 0.3} ${412 + dy * 0.5} ${762 + dx} ${412 + dy + 28}`} stroke="#3f6b3a" strokeWidth={3} fill="none" />
+            <ellipse cx={762 + dx} cy={412 + dy} rx={10} ry={30} fill={i % 2 ? '#3f7a4a' : '#4a8a55'} transform={`rotate(${dx * 0.6} ${762 + dx} ${412 + dy})`} />
+          </g>
+        ))}
+        <path d="M778 298 L808 288 L792 304 Z" fill="#f97316" />
+        <path d="M786 294 L800 274 L797 296 Z" fill="#3b82f6" />
+        <path d="M772 312 L780 298" stroke="#3f6b3a" strokeWidth={3} />
+      </g>
+    </g>
+  ),
   /** Bonsai on a little stand. */
   bonsai: () => (
     <g>
@@ -748,6 +870,19 @@ export const RUGS: Record<string, (p: DrawProps) => React.ReactNode> = {
     </g>
   ),
   none: () => null,
+  /** Sunburst rug (2026-12-07): a round rug like a sunrise on the floor. */
+  sunburst: ({ c }) => (
+    <g>
+      <ellipse cx={600} cy={500} rx={160} ry={34} fill={shade(c, 0.1)} />
+      {Array.from({ length: 16 }, (_, i) => {
+        const a0 = (i / 16) * Math.PI * 2;
+        const a1 = a0 + Math.PI / 16;
+        return <path key={i} d={`M600 500 L${600 + Math.cos(a0) * 150} ${500 + Math.sin(a0) * 31} L${600 + Math.cos(a1) * 150} ${500 + Math.sin(a1) * 31} Z`} fill={tint(c, 0.22)} />;
+      })}
+      <ellipse cx={600} cy={500} rx={46} ry={10} fill="#f8e7b0" />
+      <ellipse cx={600} cy={500} rx={160} ry={34} fill="none" stroke={shade(c, 0.25)} strokeWidth={3} />
+    </g>
+  ),
   round: ({ c }) => (
     <g>
       <ellipse cx={600} cy={500} rx={170} ry={36} fill={c} />
@@ -937,6 +1072,21 @@ export const COLLECTIBLES: Record<string, (p: DrawProps) => React.ReactNode> = {
       <ellipse cx={1146} cy={378} rx={26} ry={5} fill="#0b0b0d" className="room-spin-flat" />
       <ellipse cx={1146} cy={378} rx={7} ry={1.6} fill="#ef4444" />
       <path d="M1186 374 L1166 378" stroke="#d4d4d8" strokeWidth={2} />
+    </g>
+  ),
+  /** Model rocket on a stand (2026-12-07). */
+  rocket: ({ c }) => (
+    <g>
+      <Shadow cx={1152} cy={455} rx={36} ry={6} />
+      <rect x={1126} y={440} width={52} height={12} rx={2} fill="#374151" />
+      <path d="M1152 440 V430" stroke="#9ca3af" strokeWidth={4} />
+      <path d="M1140 430 V330 Q1140 300 1152 284 Q1164 300 1164 330 V430 Z" fill="#f1f5f9" />
+      <path d="M1164 330 V430 H1158 V330 Q1158 304 1152 290 Q1164 300 1164 330 Z" fill="#cbd5e1" />
+      <path d="M1140 330 Q1140 300 1152 284 Q1164 300 1164 330 Z" fill={c} />
+      <circle cx={1152} cy={352} r={7} fill="#1e3a5f" stroke="#cbd5e1" strokeWidth={2} />
+      <path d="M1140 398 L1124 432 H1140 Z M1164 398 L1180 432 H1164 Z" fill={c} />
+      <rect x={1140} y={380} width={24} height={5} fill={c} />
+      <path d="M1145 430 h14 l-2 8 h-10 Z" fill="#6b7280" />
     </g>
   ),
   /** Cat tree with a sleeping cat that breathes. */

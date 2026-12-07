@@ -74,6 +74,8 @@ const HAIR: Record<string, string[]> = {
   dreads: ['', '', '...H.HH.HH.H', '..HHHHHHHHHH', '.HHHLHHHHLHHH', '.HHHHHHHHHHHH', '.HD.HHHHHH.DH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.D..........D'],
   longdreads: ['', '', '...H.HH.HH.H', '..HHHHHHHHHH', '.HHHLHHHHLHHH', '.HHHHHHHHHHHH', '.HD.HHHHHH.DH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.D..........D'],
   mullet: ['', '', '', '....HHHHHH', '...HLLHHHHH', '..HHHHHHHHHH', '..HHHHHHHHHH', '..HHHHHHHHHH', '..HH.HH...HH', '.HH........HH', '.HH........HH', '.HH........HH', '.H..........H'],
+  // 2026-12-07: shaggy layers, longer at the sides.
+  wolfcut: ['', '', '...H.HH.HH', '..HHHHHHHHHH', '.HHHLLHHHHHHH', '.HHHHHHHHHHHH', '.HHHHHHHHHHHH', '.HH.HHHHH.HHH', '.HH........HH', '.HH........HH', '.H.H......H.H', '.H..........H'],
   curtains: ['', '', '', '....HHHHHH', '...HHHHHHHH', '..HHHHHHHHHH', '..HHHHHDHHHH', '..HHHH..HHHH', '..HHH....HHH', '..HH......HH', '..H........H'],
 };
 /** Hair that hangs behind the head (drawn first), 14 wide from x=9. */
@@ -84,11 +86,11 @@ const HAIR_BACK: Record<string, string[]> = {
 HAIR_BACK.longdreads = ['', '', '', '', '', 'H.H.HHHHHH.H.H', 'H.H.HHHHHH.H.H', 'HDH.HHHHHH.HDH', 'H.H.HHHHHH.H.H', 'HDH.HHHHHH.HDH', 'H.H.HHHHHH.H.H', 'HDH.HHHHHH.HDH', 'H.H.HHHHHH.H.H', 'D.D.HHHHHH.D.D'];
 HAIR_BACK.clips = HAIR_BACK.long;
 
-function drawHair(g: Grid, rows: string[] | undefined, hair: string) {
+function drawHair(g: Grid, rows: string[] | undefined, hair: string, light = shade(hair, 0.35)) {
   if (!rows) return;
   sprite(g, 9, 0, rows, {
     H: hair,
-    L: shade(hair, 0.35),
+    L: light,
     D: shade(hair, -0.3),
     F: '#fdf2c2',
     A: '#f472b6',
@@ -98,7 +100,7 @@ function drawHair(g: Grid, rows: string[] | undefined, hair: string) {
   // Shade the right edge of the hair a little, like light from the top left.
   for (let y = 0; y < 18; y++)
     for (let x = 9; x < 23; x++) {
-      if (g[y][x] === hair && g[y][x + 1] !== hair && g[y][x + 1] !== shade(hair, 0.35)) g[y][x] = shade(hair, -0.18);
+      if (g[y][x] === hair && g[y][x + 1] !== hair && g[y][x + 1] !== light) g[y][x] = shade(hair, -0.18);
     }
 }
 
@@ -140,6 +142,9 @@ const HATS: Record<string, string[]> = {
   earmuffs: ['', '', '', '.....cccccc', '....c......c', '...c........c', '..CC........CC', '..CC........CC', '..CC........CC'],
   antennae: ['...G........G', '....K......K', '.....K....K', '......K..K'],
   kabuto: ['...Y........Y', '....Y......Y', '.....YCCCCY', '....CCCYYCCC', '...CCCCCCCCCC', '..cCCCCCCCCCCc', '.cc.cccccccc.cc'],
+  // 2026-12-07
+  aviator: ['', '', '.....CCCCCC', '....CCCCCCCC', '...CCCCCCCCCC', '..cKBBKccKBBKc', '..cc........cc', '..cc........cc', '...c........c'],
+  laurel: ['', '', '', '....G......G', '...GY......YG', '..G..........G', '..YG........GY', '...G........G'],
   suncrown: ['.......Y', '...Y...Y...Y', '....Y.YYY.Y', '.Y...YYOYY...Y', '..YYYYYYYYYYY', '....YRYBYRYY', '....YYYYYYYY'],
 };
 /**
@@ -150,7 +155,7 @@ const HATS: Record<string, string[]> = {
  */
 const HAT_PRESSES_HAIR = new Set([
   'cap', 'trucker', 'bandana', 'beanie', 'viking', 'wizard', 'crown', 'bucket', 'beret', 'chefhat', 'cowboy', 'tophat', 'propeller',
-  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown',
+  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown', 'aviator',
 ]);
 const HAT_PAL = (c1: string, c2: string): Record<string, string> => ({
   C: c1,
@@ -206,6 +211,8 @@ const GLASSES: Record<string, string[]> = {
   cateye: ['.K........K', '..KCCKKCCK', '...CC..CC'],
   sport: ['', '.KCCCCCCCCK', '..CC....CC'],
   laser: ['', '.RRRRRRRRRR', '.RWWRRRRWWR'],
+  // 2026-12-07: a VR headset over the eyes, two little sensor lights.
+  vr: ['.KKKKKKKKKK', 'KSCCCCCCCCSK', 'KSCBCCCCBCSK', '.KKKKKKKKKK'],
   diamond: ['.W........W', '..BWBBBBWB', '...BB..BB'],
 };
 
@@ -226,6 +233,9 @@ const PETS: Record<string, string[]> = {
   phoenix: ['...R....', '..YCY...', 'Y.CKC..Y', 'YYCCCCYY', '.YYCCYY.', '..CYYC..', '..RYYR..', '...RR...'],
   butterfly: ['........', 'CC....CC', 'CcC..CcC', 'CCCKKCCC', '.CCKKCC.', 'CcC..CcC', 'CC....CC', '........'],
   pixelpet: ['..CCCC..', '.CCCCCC.', 'CGGGGGGC', 'CGKGGKGC', 'CGGKKGGC', 'CCCCCCCC', 'CYCYCYCC', '.CCCCCC.'],
+  // 2026-12-07
+  owl: ['.C....C.', '.CCCCCC.', 'CWWCCWWC', 'CWKCCKWC', 'CCCYYCCC', '.CccccC.', '.CccccC.', '..Y..Y..'],
+  turtle: ['........', '........', '..dCCd..', '.dCdCdd.', 'dCCdCCdc', 'ddddddcK', '.c..c.cc', '.c..c...'],
   flipphone: ['......K.', '.CCCCCK.', '.CBBBBC.', '.CBBBBC.', '.CCCCCC.', '.CWCWCd.', '.CWCWCd.', '.CCCCCd.'],
 };
 
@@ -270,6 +280,8 @@ const FACES: Record<string, Spec> = {
   cosmic: { eyes: ['cosmic', 'cosmic'], mouth: 'soft' },
   silly: { eyes: ['happy', 'open'], mouth: 'tongue', extra: ['blush'] },
   sparkle: { eyes: ['sparkle', 'sparkle'], mouth: 'soft', extra: ['bling'] },
+  // 2026-12-07: heavy lids, dark stare, flat mouth. Nothing can distract you.
+  lockedin: { eyes: ['focus', 'focus'], brows: 'angry', mouth: 'flat', extra: ['sweat'] },
   /** Only while sleeping in a room (not a wardrobe item). */
   asleep: { eyes: ['closed', 'closed'], mouth: 'soft' },
 };
@@ -287,6 +299,11 @@ function drawEye(g: Grid, kind: string, x: number, inner: number, skinDark: stri
       return;
     case 'closed':
       rect(g, x, 10, 2, 1, EYE);
+      return;
+    case 'focus':
+      rect(g, x, 9, 2, 1, skinDark);
+      rect(g, x, 10, 2, 1, EYE);
+      put(g, ix, 10, '#0b0806');
       return;
     case 'half':
       rect(g, x, 9, 2, 1, skinDark);
@@ -470,7 +487,8 @@ function outfitLook(item: AvatarItem): OutfitLook {
   if (s === 'space') Object.assign(base, { pants: '#e2e8f0', boots: '#94a3b8' });
   if (s === 'armor' || s === 'dragonarmor') Object.assign(base, { pants: c2 === '#facc15' ? '#3f1d1d' : '#64748b', boots: '#334155' });
   if (s === 'hero') Object.assign(base, { pants: c1, boots: c2, cape: c2 });
-  if (['robe', 'lab', 'chef', 'pirate'].includes(s)) base.coat = s === 'robe' ? 5 : 3;
+  if (['robe', 'lab', 'chef', 'pirate', 'trench'].includes(s)) base.coat = s === 'robe' ? 5 : 3;
+  if (s === 'trench') Object.assign(base, { pants: '#334155', boots: '#3b2a1e' });
   if (s === 'robe') base.cape = shade(c1, -0.25);
   // 2026-12-02 style drop
   if (s === 'tank' || s === 'bball') base.sleeves = 'none';
@@ -637,6 +655,14 @@ function drawOutfit(g: Grid, item: AvatarItem, skin: string) {
       if (s === 'chef') p([[14, 17], [17, 17], [14, 19], [17, 19], [14, 21], [17, 21]], c2);
       if (s === 'lab') p([[14, 18], [14, 19]], c2);
       if (s === 'robe') rect(g, 13, 15, 6, 1, '#facc15');
+      break;
+    case 'trench':
+      // Double-breasted trench coat: open collar, lapels, two rows of buttons and a belt.
+      p([[15, 15], [16, 15]], skin);
+      p([[14, 15], [17, 15], [14, 16], [17, 16], [15, 16], [16, 16]], shade(c1, 0.18));
+      p([[14, 17], [17, 17], [14, 18], [17, 18]], c2);
+      rect(g, 13, 20, 6, 1, c2);
+      put(g, 15, 20, '#facc15');
       break;
     case 'stripes':
       for (const y of [16, 18, 20, 22]) rect(g, 13, y, 6, 1, c2);
@@ -826,6 +852,13 @@ function drawHands(g: Grid, item: AvatarItem) {
       rect(g, 11, 21, 2, 2, c1);
       rect(g, 19, 21, 2, 2, shade(c1, -0.15));
       break;
+    case 'wraps':
+      // Training wraps round the wrists and hands, a coloured stripe on each.
+      rect(g, 11, 20, 2, 2, c1);
+      rect(g, 19, 20, 2, 2, shade(c1, -0.12));
+      put(g, 11, 20, c2);
+      put(g, 20, 20, c2);
+      break;
     case 'boxing':
       rect(g, 11, 20, 2, 1, c2);
       rect(g, 19, 20, 2, 1, c2);
@@ -869,6 +902,9 @@ const SHOES: Record<string, ShoeArt> = {
   wings: { rows: ['UAAU', 'AAAA'], side: [[1, -1, 'W'], [2, -2, 'W'], [2, -1, 'w']] },
   galaxy: { cuff: ['UYU'], rows: ['UUAY', 'aaaa'] },
   flame: { cuff: ['OUU'], rows: ['YOUU', 'KKKK'], side: [[1, -1, 'O'], [1, 0, 'Y']] },
+  // 2026-12-07
+  cleats: { rows: ['UAAU', 'KwKw'] },
+  hover: { cuff: ['UAU', 'UUU'], rows: ['HUUA', 'aAaA'], side: [[1, 1, 'A'], [2, 1, 'a']] },
 };
 
 /**
@@ -1239,10 +1275,11 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
   // 6. hair, glasses, hat
   if (hairItem) {
     const hairG = blank();
-    drawHair(hairG, HAIR[hairItem.style], hairColor);
+    // A hair colour with a second colour (Electric streaks, 2026-12-07) dyes the light streaks.
+    const hl = findItem(look.hairColor)?.c2 ?? shade(hairColor, 0.35);
+    drawHair(hairG, HAIR[hairItem.style], hairColor, hl);
     if (fromBack) {
       // The fringe's light streaks would look like eyes from behind: plain hair there.
-      const hl = shade(hairColor, 0.35);
       for (const row of hairG) for (let x = 0; x < N; x++) if (row[x] === hl) row[x] = hairColor;
     }
     if (hat && HATS[hat.style] && HAT_PRESSES_HAIR.has(hat.style)) pressHair(hairG, HATS[hat.style]);
