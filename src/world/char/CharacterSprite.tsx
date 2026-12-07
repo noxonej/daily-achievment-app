@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Character } from '../../lib/types';
 import { RIG_PAD, canBlink, petPixels, riggedPixels, type Pose } from '../../components/PixelAvatar';
 import { useTodayMood } from '../../store/AppContext';
-import { Animator, FRAMES, petStepFor, type Base, type ClipName, type Frame, type FrameId } from './anim';
+import { Animator, FRAMES, petStepFor, type Base, type ClipName, type Frame, type FrameId, type Seat } from './anim';
 import { isReduced } from '../room/life';
 
 /**
@@ -62,9 +62,15 @@ export interface CharacterSpriteProps {
   className?: string;
   onClipEnd?: (name: ClipName) => void;
   title?: string;
+  /**
+   * Called every frame with the swivel chair's angle and how far into the seat the body is
+   * (2026-12-06). The room moves the character and turns the chair from it, so the body, the chair
+   * and the position all follow this sprite's one clock.
+   */
+  onSeat?: (seat: Seat) => void;
 }
 
-export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanket, ground = true, className = '', onClipEnd, title }: CharacterSpriteProps) {
+export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanket, ground = true, className = '', onClipEnd, title, onSeat }: CharacterSpriteProps) {
   const todayMood = useTodayMood();
   const mood = moodProp ?? todayMood;
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -76,8 +82,12 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
   live.current = { ...live.current, look, mood, face, blanket, ground, base, dirty: true };
   const endRef = useRef(onClipEnd);
   endRef.current = onClipEnd;
+  const seatRef = useRef(onSeat);
+  seatRef.current = onSeat;
 
-  useEffect(() => {
+  // Layout effect: the bridge (sitting down, turning to the desk) starts in the same frame the
+  // room changes, so the chair and the body never disagree for a frame.
+  useLayoutEffect(() => {
     anim.current!.setBase(base, performance.now());
   }, [base]);
   const clipKey = clip ? `${clip.name}:${clip.key}` : '';
@@ -111,6 +121,8 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       const frameRig = FRAMES[s.frame as FrameId] as Frame;
       const seated = frameRig.seat ?? (L.base === 'sit' || L.base === 'desk');
       const back = L.base !== 'sleep' && (frameRig.view ? frameRig.view === 'back' : L.base === 'desk');
+      const side = L.base !== 'sleep' && frameRig.view === 'side';
+      seatRef.current?.(s.seat);
       const pose: Pose['pose'] = L.base === 'sleep' ? 'sleep' : seated ? 'sit' : 'stand';
       const showFace = s.face ?? L.face;
       const blink = now < blinkEnd && pose !== 'sleep' && !back && !frameRig.eyes && canBlink(L.look, L.mood, showFace);
@@ -119,14 +131,14 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       // itself stays on its pixel grid; only where the whole picture sits moves finely.
       const S0 = scaleRef.current;
       const liftPx = Math.round(s.lift * S0);
-      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}`;
+      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}`;
       if (key !== last || L.dirty) {
         last = key;
         L.dirty = false;
         const lookKey = JSON.stringify(L.look ?? {});
-        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${L.blanket ?? ''}|${s.frame}|${showFace ?? ''}|${blink}`;
+        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${side}|${L.blanket ?? ''}|${s.frame}|${showFace ?? ''}|${blink}`;
         const rig = { ...FRAMES[s.frame as FrameId], ...(blink ? { eyes: 'closed' } : {}) };
-        const img = frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket, back }, rig));
+        const img = frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket, back, side }, rig));
         const S = scaleRef.current;
         ctx.imageSmoothingEnabled = false;
         ctx.setTransform(S, 0, 0, S, 0, 0);

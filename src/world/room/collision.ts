@@ -51,7 +51,8 @@ const SLIP = 12;
 const FIXED_FEET = 508;
 const FIXED_HALF: Record<'table' | 'chair', Record<string, number>> = {
   table: { crate: 42, round: 62, glass: 68, slab: 70, marble: 52, default: 60 },
-  chair: { stool: 34, office: 44, racer: 46, throne: 54, ergo: 44, egg: 50, default: 44 },
+  // Swivel chairs drawn to the character's size (2026-12-06): the star base is about 84 wide.
+  chair: { stool: 32, office: 42, racer: 42, throne: 44, ergo: 42, egg: 36, windsor: 34, default: 42 },
 };
 
 /** A footprint for something standing with its feet at `feet`, spanning x..x+w (trimmed to its base). */

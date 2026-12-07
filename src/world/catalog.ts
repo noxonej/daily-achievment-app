@@ -333,7 +333,7 @@ export const DECOR: DecorItem[] = [
 export const DECOR_SLOTS: Array<{ id: DecorSlot; label: string; icon: string; rect: [number, number, number, number] }> = [
   { id: 'bed', get label() { return tl('slot.bed'); }, icon: '🛏', rect: [30, 250, 310, 215] },
   { id: 'seat', get label() { return tl('slot.seat'); }, icon: '🛋', rect: [400, 320, 340, 150] },
-  { id: 'chair', get label() { return tl('slot.chair'); }, icon: '🪑', rect: [915, 230, 170, 285] },
+  { id: 'chair', get label() { return tl('slot.chair'); }, icon: '🪑', rect: [925, 355, 150, 165] },
   { id: 'desk', get label() { return tl('slot.desk'); }, icon: '🗄', rect: [860, 330, 260, 130] },
   { id: 'tech', get label() { return tl('slot.tech'); }, icon: '💻', rect: [880, 240, 220, 110] },
   { id: 'poster', get label() { return tl('slot.poster'); }, icon: '🖼', rect: [100, 100, 180, 170] },
