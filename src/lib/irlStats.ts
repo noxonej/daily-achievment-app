@@ -51,6 +51,9 @@ const CATEGORY_STATS: Record<string, StatId[]> = {
   life: ['discipline'],
   social: ['social'],
   confidence: ['social', 'mind'],
+  // Generated challenge categories (questPool.ts, 2026-12-06), so every one of them has a clear stat.
+  education: ['mind'],
+  productivity: ['discipline'],
 };
 
 /** Words in a quest's title that tell us its stat when the category doesn't (custom quests). */

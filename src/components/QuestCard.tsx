@@ -1,8 +1,5 @@
 import type { Quest } from '../lib/types';
-import { TwistTag } from './TwistTag';
-import { QuestBadges } from './QuestBadges';
-import { ProofChip } from './verify/VerifySheet';
-import { DIFFICULTY_COLOR, difficultyLabel } from '../lib/xp';
+import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import { InfoDisclosure } from './InfoDisclosure';
 import { FloatingReward } from './FloatingReward';
 import { useCompletionFx } from '../lib/useCompletionFx';
@@ -33,6 +30,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
 
   return (
     <div
+      style={categoryEdge(quest, completed)}
       className={`relative rounded-xl border px-4 py-3.5 transition-all duration-300 group ${justCompleted ? 'qb-bounce ' : ''}${
         completed
           ? 'bg-emerald-500/10 border-emerald-500/30'
@@ -45,7 +43,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
             completed ? 'bg-emerald-500/20' : 'bg-white/5 group-hover:bg-white/10'
           } ${justCompleted ? 'animate-pop-in' : ''}`}
         >{justCompleted && <CompleteBurst />}
-          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} className="text-slate-200" />}
+          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} style={{ color: questCategory(quest).color }} />}
         </div>
         <div className="min-w-0 flex-1">
           <p
@@ -58,36 +56,12 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
           {quest.description && (
             <p className="text-xs text-slate-400 mt-0.5 truncate">{quest.description}</p>
           )}
-          <TwistTag quest={quest} />
-          <QuestBadges quest={quest} />
-          <span className="mt-1 flex"><ProofChip quest={quest} /></span>
-          {(streak >= 2 || rate.of >= 7) && (
-            <p className="mt-1 flex items-center gap-2 text-[11px] font-semibold">
-              {streak >= 2 && (
-                <span className={`flex items-center gap-0.5 ${streak >= 7 ? 'text-orange-300' : 'text-orange-300/80'}`} title={`${streak} days in a row`}>
-                  <Icon name="🔥" size={11} fill={streak >= 7 ? 'currentColor' : 'none'} />
-                  {streak}
-                </span>
-              )}
-              {rate.of >= 7 && (
-                <span className="text-slate-500" title="Days done out of the last days">
-                  {rate.done}/{rate.of} days
-                </span>
-              )}
-            </p>
-          )}
+          <QuestMeta quest={quest} streak={streak} rate={rate} />
         </div>
-        <div className="shrink-0 flex flex-col items-end gap-1">
-          <span
-            className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}
-          >
-            {difficultyLabel(quest)}
-          </span>
-          <span className={`text-[11px] font-display font-bold ${noXp ? 'text-slate-500 line-through' : 'text-amber-300'}`}>+{quest.xp} XP</span>
-        </div>
+        <span className={`shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums ${noXp ? 'text-slate-500 line-through' : 'text-amber-300'}`}>+{quest.xp} XP</span>
       </button>
       {quest.details && (
-        <div className="pl-12 mt-1">
+        <div className="pl-12 -mt-0.5">
           <InfoDisclosure text={quest.details} />
         </div>
       )}

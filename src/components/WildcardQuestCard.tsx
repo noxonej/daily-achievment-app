@@ -1,4 +1,5 @@
 import type { Quest } from '../lib/types';
+import { CategoryChip } from './QuestMeta';
 import { FloatingReward } from './FloatingReward';
 import { useCompletionFx } from '../lib/useCompletionFx';
 import { questReward } from '../lib/rewards';
@@ -56,6 +57,7 @@ export function WildcardQuestCard({ quest, completed, onToggle, periodKey }: Wil
                 <Icon name="🎲" size="1.15em" className="icon-inline" />{t('quests.wildcard')}
               </span>
             )}
+            <CategoryChip quest={quest} className="shrink-0" />
           </div>
           <p
             className={`font-semibold text-[15px] leading-tight truncate ${
@@ -66,7 +68,7 @@ export function WildcardQuestCard({ quest, completed, onToggle, periodKey }: Wil
           </p>
           {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{quest.description}</p>}
         </div>
-        <span className="shrink-0 text-[11px] font-display font-bold text-amber-300">+{xp} XP</span>
+        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{xp} XP</span>
       </button>
       {swappable && (
         <button onClick={() => dispatch({ type: 'SWAP_DISCOVER' })} className="absolute -bottom-2.5 right-4 rounded-full bg-surface border border-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-slate-300 hover:text-white">

@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { TwistTag } from './TwistTag';
-import { QuestBadges } from './QuestBadges';
+import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import type { Quest } from '../lib/types';
-import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import { InfoDisclosure } from './InfoDisclosure';
 import { FloatingReward } from './FloatingReward';
 import { useCompletionFx } from '../lib/useCompletionFx';
@@ -60,6 +58,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
 
   return (
     <div
+      style={categoryEdge(quest, completed)}
       className={`relative rounded-xl border px-4 py-3.5 transition-colors ${
         completed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/10'
       }`}
@@ -70,29 +69,21 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
             completed ? 'bg-emerald-500/20' : 'bg-white/5'
           } ${justCompleted ? 'animate-pop-in' : ''}`}
         >{justCompleted && <CompleteBurst />}
-          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} className="text-slate-200" />}
+          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} style={{ color: questCategory(quest).color }} />}
         </div>
         <div className="min-w-0 flex-1">
           <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>
             {quest.title}
           </p>
           {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{quest.description}</p>}
-          <TwistTag quest={quest} />
-          <QuestBadges quest={quest} />
+          <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
               <InfoDisclosure text={quest.details} />
             </div>
           )}
         </div>
-        <div className="shrink-0 flex flex-col items-end gap-1">
-          <span
-            className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}
-          >
-            {DIFFICULTY_LABEL[quest.difficulty]}
-          </span>
-          <span className="text-[11px] font-display font-bold text-amber-300">+{quest.xp} XP</span>
-        </div>
+        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{quest.xp} XP</span>
       </div>
       {rule.kind === 'list' ? (
         <div className="space-y-2">
