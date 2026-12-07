@@ -1,13 +1,11 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { stepCounter } from '../lib/stepCounter';
-import { TwistTag } from './TwistTag';
-import { QuestBadges } from './QuestBadges';
+import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import type { QuestMeasure } from '../lib/types';
 import { useApp } from '../store/AppContext';
 import { Modal } from './Modal';
 import type { Quest } from '../lib/types';
 import { UNIT_META } from '../lib/measure';
-import { DIFFICULTY_COLOR, difficultyLabel } from '../lib/xp';
 import { useCompletionFx } from '../lib/useCompletionFx';
 import { questReward } from '../lib/rewards';
 import { runTracker } from '../lib/runTracker';
@@ -78,26 +76,22 @@ export function MeasureQuestCard({
   };
 
   return (
-    <div className={`relative rounded-xl border px-4 py-3.5 transition-colors ${justCompleted ? 'qb-bounce ' : ''}${completed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+    <div style={categoryEdge(quest, completed)} className={`relative rounded-xl border px-4 py-3.5 transition-colors ${justCompleted ? 'qb-bounce ' : ''}${completed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/10'}`}>
       <div className="flex items-center gap-3">
         <div className={`relative shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${completed ? 'bg-emerald-500/20' : 'bg-white/5'} ${justCompleted ? 'animate-pop-in' : ''}`}>{justCompleted && <CompleteBurst />}
-          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} className="text-slate-200" />}
+          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} style={{ color: questCategory(quest).color }} />}
         </div>
         <div className="min-w-0 flex-1">
           <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>{quest.title}</p>
           {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{quest.description}</p>}
-          <TwistTag quest={quest} />
-          <QuestBadges quest={quest} />
+          <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
               <InfoDisclosure text={quest.details} />
             </div>
           )}
         </div>
-        <div className="shrink-0 flex flex-col items-end gap-1">
-          <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}>{difficultyLabel(quest)}</span>
-          <span className="text-[11px] font-display font-bold text-amber-300">+{quest.xp} XP</span>
-        </div>
+        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{quest.xp} XP</span>
       </div>
 
       <div className="mt-3">

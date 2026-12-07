@@ -4,6 +4,7 @@ import { useApp } from '../../store/AppContext';
 import { L } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { Modal } from '../Modal';
+import { questCategory } from '../QuestMeta';
 import { CAT_META, CATS, periodQuest, TIER_LABEL, type QCat } from '../../data/questPool';
 import { fitTier, genMeta, ix, periodXp, tx, askField } from '../../lib/questGen';
 import { periodProgress } from '../../lib/questTrack';
@@ -48,7 +49,7 @@ export function TodayChallenges({ quests, completed, render }: { quests: Quest[]
           return (
             <div key={q.id} className="challenge" style={{ ['--cat' as string]: meta?.color ?? '#94a3b8' }}>
               <div className="challenge__meta">
-                <span className="challenge__cat">
+                <span className="challenge__cat" data-testid="quest-category" title={L(`Grows your ${questCategory(q).label} stat`, `Augina tavo rodiklį: ${questCategory(q).lt}`)}>
                   <Icon name={meta?.icon ?? '🎯'} size={11} /> {meta ? meta.label[ix(state.prefs?.language)] : ''}
                 </span>
                 {meta?.cat === fav && <span className="challenge__favtag">{L('Favourite', 'Mėgstamas')}</span>}

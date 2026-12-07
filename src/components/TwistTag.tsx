@@ -8,7 +8,7 @@ export function TwistTag({ quest }: { quest: Quest }) {
   return (
     <span
       title={t('quests.usually', { x: quest.twist.baseTitle })}
-      className="inline-flex items-center gap-1 mt-1 rounded-full bg-sky-500/10 border border-sky-400/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-sky-200"
+      className="inline-flex items-center gap-1 mt-1 rounded-full bg-sky-500/10 px-1.5 py-px text-[10.5px] font-bold leading-[1.35] text-sky-200"
     >
       <Icon name="🔀" size={10} className="shrink-0" />
       {t('quests.twist')}
