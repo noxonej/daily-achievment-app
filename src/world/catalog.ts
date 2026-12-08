@@ -2,6 +2,7 @@ import type { AppState, CarMods, DecorSlot, DerivedStats, NumericStat, WorldStat
 import { activeEvent } from '../lib/events';
 import { SHAPES } from './px/cars';
 import { tl } from '../lib/i18n';
+import { effortPrice } from '../lib/effortPrice';
 
 export type { DecorSlot, WorldState };
 
@@ -102,6 +103,12 @@ const quests = (n: number): Milestone => ({ stat: 'totalQuestsCompleted', target
 const goals = (n: number): Milestone => ({ stat: 'goalsCompleted', target: n, label: n === 1 ? 'Finish a long-term goal' : `Finish ${n} long-term goals` });
 const perfect = (n: number): Milestone => ({ stat: 'totalPerfectDays', target: n, label: `Have ${n} perfect days` });
 const km = (n: number): Milestone => ({ stat: 'kmRun', target: n, label: `Run ${n} km in total` });
+/**
+ * Days you did at least one quest, in total (2026-12-08). Long unbroken streaks (100, 250 days)
+ * punished the normal missed day for months; research on habits found one missed day doesn't hurt
+ * forming a habit. So the long gates count days, not days in a row.
+ */
+const active = (n: number): Milestone => ({ stat: 'daysActive', target: n, label: `Be active on ${n} days` });
 const saved = (n: number): Milestone => ({ stat: 'savingsReached', target: n, label: n === 1 ? 'Reach a savings goal' : `Reach ${n} savings goals` });
 /** Free-content milestones (2026-12-01): things you find and learn, not buy. */
 const curios = (n: number): Milestone => ({ stat: 'curiosFound', target: n, label: `Find ${n} curios in your home` });
@@ -119,12 +126,12 @@ export const PROPERTIES: Property[] = [
   { id: 'loft', name: 'Brickworks Loft', blurb: 'Old factory brick, tall windows and room to think.', unlock: at(18, 3000, quests(250)), view: 'skyline', wall: 'wall-brick', floor: 'floor-concrete', tier: 4 },
   { id: 'lighthouse', name: 'Lighthouse Loft', blurb: 'The keeper’s room at the top of an old lighthouse. Sea on every side, a brass porthole and a ship’s wheel.', unlock: at(28, 5800, quests(500)), view: 'sea', wall: 'wall-subway', floor: 'floor-checker', tier: 5 },
   { id: 'house', name: 'Willow Lane House', blurb: 'A garden of your own, and quiet mornings.', unlock: at(25, 5000, streak(30)), view: 'garden', wall: 'wall-cream', floor: 'floor-walnut', tier: 5 },
-  { id: 'chalet', name: 'Snowpeak Chalet', blurb: 'Snowy mountains and hot chocolate after training.', unlock: at(32, 6500, streak(45)), view: 'snow', wall: 'wall-panels', floor: 'floor-oak', tier: 5 },
+  { id: 'chalet', name: 'Snowpeak Chalet', blurb: 'Snowy mountains and hot chocolate after training.', unlock: at(32, 6500, active(45)), view: 'snow', wall: 'wall-panels', floor: 'floor-oak', tier: 5 },
   { id: 'treehouse', name: 'Jungle Treehouse', blurb: 'High up in the trees. The parrots are your alarm clock.', unlock: at(36, 7500, quests(800)), view: 'jungle', wall: 'wall-forest', floor: 'floor-oak', tier: 5 },
   { id: 'villa', name: 'Hillcrest Villa', blurb: 'Glass walls, open hills, pure calm.', unlock: at(40, 9000, goals(3)), view: 'hills', wall: 'wall-white', floor: 'floor-marble', tier: 6 },
-  { id: 'mansion', name: 'Seacliff Estate', blurb: 'The ocean from every room. You built this.', unlock: at(60, 16000, streak(100)), view: 'sea', wall: 'wall-white', floor: 'floor-marble', tier: 7 },
-  { id: 'moonbase', name: 'Moon Base', blurb: 'Earth in the window. You really went far.', unlock: at(75, 22000, streak(200)), view: 'space', wall: 'wall-concrete', floor: 'floor-concrete', tier: 6 },
-  { id: 'penthouse', name: 'Rooftop Penthouse', blurb: 'A glass wall over the whole city. Only the most consistent get here.', unlock: at(90, 30000, streak(250)), view: 'skyline', wall: 'wall-night', floor: 'floor-marble', tier: 7 },
+  { id: 'mansion', name: 'Seacliff Estate', blurb: 'The ocean from every room. You built this.', unlock: at(60, 16000, active(100)), view: 'sea', wall: 'wall-white', floor: 'floor-marble', tier: 7 },
+  { id: 'moonbase', name: 'Moon Base', blurb: 'Earth in the window. You really went far.', unlock: at(75, 22000, active(200)), view: 'space', wall: 'wall-concrete', floor: 'floor-concrete', tier: 6 },
+  { id: 'penthouse', name: 'Rooftop Penthouse', blurb: 'A glass wall over the whole city. Only the most consistent get here.', unlock: at(90, 30000, active(250)), view: 'skyline', wall: 'wall-night', floor: 'floor-marble', tier: 7 },
 ];
 
 const d = (id: string, slot: DecorSlot, name: string, model: string, color: string | undefined, unlock: Unlock, accent?: string, blurb?: string): DecorItem => ({ id, slot, name, model, color, accent, unlock, blurb });
@@ -233,7 +240,7 @@ export const DECOR: DecorItem[] = [
   d('bed-captain', 'bed', 'Storage bed', 'captain', '#6f8f7a', at(11, 1100), '#e8e2d8'),
   d('bed-platform-dark', 'bed', 'Walnut platform bed', 'platform', '#3d4a5c', at(14, 1400), '#5a3a24'),
   d('bed-canopy', 'bed', 'Canopy bed', 'canopy', '#c9b8a6', at(22, 2600, perfect(14)), '#3b2a1d'),
-  d('bed-royal', 'bed', 'Tufted king bed', 'royal', '#3f4a6b', at(34, 4800, streak(60)), '#2a2a2e'),
+  d('bed-royal', 'bed', 'Tufted king bed', 'royal', '#3f4a6b', at(34, 4800, active(60)), '#2a2a2e'),
   d('bed-royal-ivory', 'bed', 'Ivory king bed', 'royal', '#e8e0d2', chest, '#d4a63a'),
   d('bed-daybed', 'bed', 'Garden daybed', 'daybed', '#6d9b8a', at(10, 900), '#2f3a36', 'A metal daybed with throw pillows. Nap anywhere.'),
   // floor lamp
@@ -418,6 +425,7 @@ export const VEHICLES: Vehicle[] = [
   { id: 'v-bike', name: 'Dutchie', maker: 'City bike', cls: 'bicycle', rarity: 'common', blurb: 'Free, healthy, and always parks right outside.', unlock: free, paint: 'p-mint', art: two('citybike') },
   { id: 'v-racebike', name: 'Carbon Arrow', maker: 'Road racer', cls: 'bicycle', rarity: 'rare', blurb: 'Earned with your own legs: 100 km of running.', unlock: at(8, 1000, km(100)), paint: 'p-flame', art: two('racebike') },
   // e-scooters
+  { id: 'sc-commute', name: 'Glide Lite', maker: 'Second-hand e-scooter', cls: 'escooter', rarity: 'common', blurb: 'A scratched deck and a full battery. Gets you to school.', unlock: at(2, effortPrice('easy', 0.5)), paint: 'p-mint', art: two('escooter') },
   { id: 'v-scooter', name: 'Glide One', maker: 'Commuter e-scooter', cls: 'escooter', rarity: 'common', blurb: 'Zip through the city in silence.', unlock: at(4, 400), paint: 'p-white', art: two('escooter') },
   { id: 'sc-glide-pro', name: 'Glide Pro', maker: 'Dual-motor e-scooter', cls: 'escooter', rarity: 'rare', blurb: 'Suspension, two motors and a light bar.', unlock: at(14, 1600, streak(14)), paint: 'p-black', art: two('escooterpro') },
   // motorcycles
@@ -427,11 +435,16 @@ export const VEHICLES: Vehicle[] = [
   { id: 'mc-sport', name: 'Veloce RR', maker: 'Superbike', cls: 'motorcycle', rarity: 'epic', blurb: 'Tucked in, chin on the tank.', unlock: at(32, 6500, streak(30)), paint: 'p-red', art: two('sport') },
   { id: 'v-nightrider', name: 'Night Rider', maker: 'Cruiser', cls: 'motorcycle', rarity: 'epic', blurb: 'A chest-only chopper in deep galaxy purple.', unlock: chest, paint: 'p-galaxy', art: two('cruiser') },
   // cars
+  // First cars for everyone (2026-12-08): the cheapest car was 3,000 coins at level 16. These are
+  // priced in days of effort (lib/effortPrice.ts) and reuse existing pixel bodies in other paints.
+  { id: 'car-used-kei', name: 'Bento Classic', maker: 'Used kei car', cls: 'car', rarity: 'common', blurb: 'High mileage, one dent, runs forever. Your first set of keys.', unlock: at(6, effortPrice('medium', 0)), paint: 'p-cream', art: car('kei'), stats: { hp: 52, zeroTo100: 16.8, top: 125 } },
+  { id: 'car-used-hatch', name: 'Pip (used)', maker: 'Used hatchback', cls: 'car', rarity: 'common', blurb: 'Someone loved it before you. Now it’s yours.', unlock: at(9, effortPrice('medium', 1)), paint: 'p-steel', art: car('hatch'), stats: { hp: 90, zeroTo100: 12.6, top: 170 } },
+  { id: 'car-used-wagon', name: 'Fjord (used)', maker: 'Old family wagon', cls: 'car', rarity: 'rare', blurb: 'Fits a bike, a dog and three friends. Earned with 100 finished quests.', unlock: at(12, effortPrice('hard', 0), quests(100)), paint: 'p-sand', art: car('wagon'), stats: { hp: 140, zeroTo100: 10.9, top: 195 } },
   { id: 'v-hatch', name: 'Pip', maker: 'City hatchback', cls: 'car', rarity: 'rare', blurb: 'Your first car. Paid with a savings goal you reached.', unlock: at(18, 3500, saved(1)), paint: 'p-sky', art: car('hatch'), stats: { hp: 110, zeroTo100: 9.8, top: 185 } },
   { id: 'car-kei', name: 'Bento', maker: 'Kei city car', cls: 'car', rarity: 'rare', blurb: 'Tiny, cheerful, parks anywhere.', unlock: at(16, 3000), paint: 'p-mint', art: car('kei'), stats: { hp: 64, zeroTo100: 13.5, top: 140 } },
   { id: 'car-van', name: 'Wanderer', maker: 'Camper van', cls: 'car', rarity: 'rare', blurb: 'Sleep anywhere. Earned with 30 perfect days.', unlock: at(21, 4400, perfect(30)), paint: 'p-sand', art: car('van'), stats: { hp: 150, zeroTo100: 12.4, top: 160 } },
   { id: 'car-sedan', name: 'Hush E', maker: 'Electric saloon', cls: 'car', rarity: 'epic', blurb: 'Silent, smooth and very quick. Save for 2 money goals.', unlock: at(30, 7500, saved(2)), paint: 'p-white', art: car('sedan'), stats: { hp: 420, zeroTo100: 4.1, top: 230 } },
-  { id: 'car-drift', name: 'Sideways S', maker: 'Drift coupe', cls: 'special', rarity: 'epic', blurb: 'Wide arches, gold mesh wheels, smoke everywhere.', unlock: at(38, 10000, streak(60)), paint: 'p-sky', art: car('drift'), stats: { hp: 380, zeroTo100: 4.9, top: 250 } },
+  { id: 'car-drift', name: 'Sideways S', maker: 'Drift coupe', cls: 'special', rarity: 'epic', blurb: 'Wide arches, gold mesh wheels, smoke everywhere.', unlock: at(38, 10000, active(60)), paint: 'p-sky', art: car('drift'), stats: { hp: 380, zeroTo100: 4.9, top: 250 } },
   { id: 'car-lowrider', name: 'Bajito', maker: 'Lowrider', cls: 'special', rarity: 'epic', blurb: 'Slammed, pinstriped, wire wheels. Pure style.', unlock: at(34, 8500, quests(600)), paint: 'p-teal', art: car('lowrider'), stats: { hp: 230, zeroTo100: 8.8, top: 190 } },
   { id: 'car-wagon', name: 'Fjord Estate', maker: 'Family wagon', cls: 'car', rarity: 'rare', blurb: 'Room for bikes, dogs and road trips.', unlock: at(20, 4000), paint: 'p-forest', art: car('wagon'), stats: { hp: 190, zeroTo100: 7.9, top: 220 } },
   { id: 'car-pickup', name: 'Ridgeback', maker: 'Pickup truck', cls: 'car', rarity: 'rare', blurb: 'Hauls anything. Earned with 250 finished quests.', unlock: at(22, 4800, quests(250)), paint: 'p-white', art: car('pickup'), stats: { hp: 300, zeroTo100: 7.4, top: 190 } },
@@ -440,12 +453,12 @@ export const VEHICLES: Vehicle[] = [
   { id: 'car-tuner', name: 'Kaze R', maker: 'Street tuner', cls: 'car', rarity: 'epic', blurb: 'Big wing, mesh wheels, built in a garage at night.', unlock: at(34, 8500, perfect(30)), paint: 'p-yellow', art: car('tuner'), stats: { hp: 320, zeroTo100: 4.9, top: 255 } },
   { id: 'car-muscle', name: 'Thunder 68', maker: 'Muscle car', cls: 'car', rarity: 'epic', blurb: 'Long hood, loud heart. 500 quests to earn it.', unlock: at(38, 9500, quests(500)), paint: 'p-navy', art: car('muscle'), stats: { hp: 425, zeroTo100: 5.4, top: 240 } },
   { id: 'v-classic', name: 'Riviera Spider', maker: 'Classic convertible', cls: 'car', rarity: 'epic', blurb: 'Chrome, whitewalls and summer drives.', unlock: at(45, 10000, goals(5)), paint: 'p-cream', art: car('classic'), stats: { hp: 180, zeroTo100: 8.9, top: 200 } },
-  { id: 'car-gt', name: 'Aurora GT', maker: 'Grand tourer', cls: 'car', rarity: 'epic', blurb: 'Crosses a continent in one go.', unlock: at(50, 14000, streak(60)), paint: 'p-steel', art: car('gt'), stats: { hp: 560, zeroTo100: 3.9, top: 305 } },
-  { id: 'v-super', name: 'Apex V12', maker: 'Supercar', cls: 'car', rarity: 'epic', blurb: 'For people who never gave up: a 100-day streak.', unlock: at(60, 18000, streak(100)), paint: 'p-gold', art: car('super'), stats: { hp: 780, zeroTo100: 2.9, top: 340 } },
+  { id: 'car-gt', name: 'Aurora GT', maker: 'Grand tourer', cls: 'car', rarity: 'epic', blurb: 'Crosses a continent in one go.', unlock: at(50, 14000, active(60)), paint: 'p-steel', art: car('gt'), stats: { hp: 560, zeroTo100: 3.9, top: 305 } },
+  { id: 'v-super', name: 'Apex V12', maker: 'Supercar', cls: 'car', rarity: 'epic', blurb: 'For people who never gave up: 100 active days.', unlock: at(60, 18000, active(100)), paint: 'p-gold', art: car('super'), stats: { hp: 780, zeroTo100: 2.9, top: 340 } },
   // special: rally, racing, performance
   { id: 'car-rally', name: 'Gravel Hawk', maker: 'Rally special', cls: 'special', rarity: 'epic', blurb: 'Mud flaps, light pod, sideways everywhere. Run 200 km.', unlock: at(42, 11000, km(200)), paint: 'p-white', art: car('rally'), stats: { hp: 300, zeroTo100: 3.8, top: 220 } },
   { id: 'car-touring', name: 'Sprint Tourer', maker: 'Touring race car', cls: 'special', rarity: 'epic', blurb: 'A race saloon with a widebody and a GT wing.', unlock: at(55, 16000, perfect(100)), paint: 'p-teal', art: car('touring'), stats: { hp: 480, zeroTo100: 3.6, top: 285 } },
-  { id: 'car-proto', name: 'Volta LMP', maker: 'Endurance prototype', cls: 'special', rarity: 'epic', blurb: 'Built for 24 hours flat out. A 150-day streak.', unlock: at(70, 24000, streak(150)), paint: 'p-black', art: car('proto'), stats: { hp: 680, zeroTo100: 2.8, top: 345 } },
+  { id: 'car-proto', name: 'Volta LMP', maker: 'Endurance prototype', cls: 'special', rarity: 'epic', blurb: 'Built for 24 hours flat out. 150 active days.', unlock: at(70, 24000, active(150)), paint: 'p-black', art: car('proto'), stats: { hp: 680, zeroTo100: 2.8, top: 345 } },
   { id: 'v-retro', name: 'Retro Roadster', maker: 'Chest exclusive', cls: 'special', rarity: 'epic', blurb: 'A chest-only roadster. Turn heads everywhere.', unlock: chest, paint: 'p-chrome', art: car('roadster'), stats: { hp: 150, zeroTo100: 8.2, top: 195 } },
   // legendary: original designs, the rarest things in Squzo
   // Dream cars (2026-12-07): the most expensive things in the shop, bought with coins only, no chest needed.
@@ -850,7 +863,7 @@ export const GARAGE_ENVS: GarageEnv[] = [
   { id: 'gx-workshop', name: 'Tuning workshop', blurb: 'Tool wall, lift and a parts shelf.', unlock: at(15, 1500, quests(100)) },
   { id: 'gx-showroom', name: 'Glass showroom', blurb: 'Spotlights, a turntable and the city outside.', unlock: at(30, 5000, streak(30)) },
   { id: 'gx-rooftop', name: 'Rooftop at night', blurb: 'Your own spot above the city lights.', unlock: at(50, 9000) },
-  { id: 'gx-pitlane', name: 'Pit lane', blurb: 'Pit board, tyre stacks and a grandstand. For 100-day legends.', unlock: at(40, 8000, streak(100)) },
+  { id: 'gx-pitlane', name: 'Pit lane', blurb: 'Pit board, tyre stacks and a grandstand. For 100-day legends, missed days and all.', unlock: at(40, 8000, active(100)) },
 ];
 
 export function garageEnvOf(world: WorldState): GarageEnv {

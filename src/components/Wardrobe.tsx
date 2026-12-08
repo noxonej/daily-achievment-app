@@ -33,7 +33,7 @@ import { PixelBurst } from './fx/PixelBurst';
 import { playUnlock, primeSound } from '../lib/focusTimer';
 import '../world/reveal.css';
 import './chest.css';
-import { BUY_XP_SHARE } from '../lib/xp';
+import { buyXp } from '../lib/xp';
 import { PerkBadge, PerkLine } from './PerkChip';
 import { TIER_META, avatarPerk, avatarTier as tierOf, tierLabel } from '../lib/perks';
 
@@ -421,7 +421,7 @@ export function Wardrobe() {
 
 /** The fitting-room moment after buying style items: spin, spotlight, XP back (2026-11-17). */
 function NewLook({ look, items, coins, onDone }: { look: Character; items: AvatarItem[]; coins: number; onDone: () => void }) {
-  const xp = Math.round(coins * BUY_XP_SHARE);
+  const xp = buyXp(coins);
   const [key] = useState(() => Date.now());
   useBackToClose(true, onDone);
   useEffect(() => {
