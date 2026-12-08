@@ -47,7 +47,7 @@ export function CheckInCard() {
           </p>
         </div>
         {!v.claimedToday && (
-          <button onClick={claim} className="attention shrink-0 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-sm font-bold px-4 py-2.5">
+          <button onClick={claim} className="attention shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold px-4 py-2.5">
             {t('checkin.claim')}
           </button>
         )}

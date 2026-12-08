@@ -30,8 +30,8 @@
   border-radius: 16px; padding: 13px 16px; font-weight: 800; font-size: 15px;
   transition: transform 160ms cubic-bezier(.2,.8,.2,1), background-color 160ms, opacity 160ms;
 }
-.verify-primary { background: var(--color-amber-500); color: #fff; box-shadow: 0 8px 22px -10px var(--color-amber-500); }
-.verify-primary:hover { background: var(--color-amber-400); }
+.verify-primary { background: var(--color-amber-600); color: #fff; box-shadow: 0 8px 22px -10px var(--color-amber-500); }
+.verify-primary:hover { background: var(--color-amber-500); }
 .verify-primary:disabled { opacity: 0.55; }
 .verify-primary:active, .verify-secondary:active { transform: scale(0.97); }
 .verify-secondary { background: color-mix(in oklab, var(--color-slate-400) 10%, transparent); border: 1px solid color-mix(in oklab, var(--color-slate-400) 22%, transparent); color: var(--color-slate-100); font-weight: 700; }

@@ -402,7 +402,7 @@ export function Wardrobe() {
                 <button
                   disabled={!canBuy}
                   onClick={buyAll}
-                  className="shrink-0 flex items-center gap-1.5 rounded-xl bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-white text-sm font-bold px-4 py-2.5"
+                  className="shrink-0 flex items-center gap-1.5 rounded-xl bg-amber-600 disabled:bg-white/10 disabled:text-slate-500 text-white text-sm font-bold px-4 py-2.5"
                 >
                   <Icon name="💎" size={15} />
                   {buyable.length > 1 ? `Buy all · ${total}` : `Buy · ${total}`}
@@ -653,7 +653,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                   dispatch({ type: 'WORLD_PLACE', slot: drop.slot!, itemId: drop.id });
                   onClose();
                 }}
-                className="rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold px-5 py-3"
+                className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
               >
                 Put it in my home
               </button>
@@ -664,7 +664,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                   dispatch({ type: 'EQUIP_COSMETIC', slot: item.slot, itemId: item.id });
                   onClose();
                 }}
-                className="rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold px-5 py-3"
+                className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
               >
                 Wear it
               </button>

@@ -92,7 +92,7 @@ export function QuickAdd() {
             className="flex-1 min-w-0 h-11 bg-transparent text-base text-white placeholder:text-slate-500 focus:outline-none"
           />
         </label>
-        <button type="submit" disabled={!parsed} className="shrink-0 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold px-4">
+        <button type="submit" disabled={!parsed} className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold px-4">
           Add
         </button>
       </form>

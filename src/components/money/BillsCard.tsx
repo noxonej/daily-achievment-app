@@ -243,7 +243,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
         </Field>
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label="How often">
           {(['weekly', 'monthly', 'yearly'] as const).map((c) => (
-            <button key={c} role="radio" aria-checked={cycle === c} onClick={() => setCycle(c)} className={`rounded-lg py-2 text-sm font-bold ${cycle === c ? 'bg-amber-500 text-white' : 'text-slate-400'}`}>
+            <button key={c} role="radio" aria-checked={cycle === c} onClick={() => setCycle(c)} className={`rounded-lg py-2 text-sm font-bold ${cycle === c ? 'bg-amber-600 text-white' : 'text-slate-400'}`}>
               {c === 'weekly' ? 'Weekly' : c === 'monthly' ? 'Monthly' : 'Yearly'}
             </button>
           ))}
@@ -292,7 +292,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
               role="radio"
               aria-checked={kind === k}
               onClick={() => setKind(k)}
-              className={`rounded-lg py-2 text-sm font-bold ${kind === k ? 'bg-amber-500 text-white' : 'text-slate-400'}`}
+              className={`rounded-lg py-2 text-sm font-bold ${kind === k ? 'bg-amber-600 text-white' : 'text-slate-400'}`}
             >
               {k === 'subscription' ? 'Subscription' : 'Bill'}
             </button>

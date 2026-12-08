@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { L } from '../lib/lang';
 import { useApp } from '../store/AppContext';
 import { todayKey } from '../lib/date';
 import { Icon } from './Icon';
@@ -23,9 +24,9 @@ export function QuickTaskList() {
       <p className="text-sm font-semibold text-white mb-3 flex items-center justify-between gap-2">
         <span>
           <Icon name="📋" size="1.15em" className="icon-inline text-amber-300" />
-          To-dos
+          {L('To-dos', 'Darbai')}
         </span>
-        {all.length > 1 && <span className="text-[11px] font-normal text-slate-500">Star your top 3</span>}
+        {all.length > 1 && <span className="text-[11px] font-normal text-slate-500">{L('Star your top 3', 'Pažymėk 3 svarbiausius')}</span>}
       </p>
 
       {tasks.length > 0 && (
@@ -71,7 +72,7 @@ export function QuickTaskList() {
                   undoable({ type: 'DELETE_QUICK_TASK', taskId: t.id }, 'Task removed');
                 }}
                 className="shrink-0 text-slate-500 hover:text-red-400 text-xs px-1"
-                aria-label="Remove"
+                aria-label={L('Remove', 'Pašalinti')}
               >
                 <Icon name="✕" size={14} />
               </button>
@@ -80,7 +81,7 @@ export function QuickTaskList() {
         </div>
       )}
       {tasks.length === 0 && (
-        <p className="text-xs text-slate-500 mb-3">Odd little to-dos that don't deserve a full quest.</p>
+        <p className="text-xs text-slate-500 mb-3">{L('Odd little to-dos that don\'t deserve a full quest.', 'Smulkūs darbeliai, kuriems neverta kurti užduoties.')}</p>
       )}
 
       <div className="flex gap-2">
@@ -90,7 +91,7 @@ export function QuickTaskList() {
           onKeyDown={(e) => {
             if (e.key === 'Enter') handleAdd();
           }}
-          placeholder="Add a quick task…"
+          placeholder={L('Add a quick task…', 'Pridėk greitą darbą…')}
           className="flex-1 rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60"
         />
         <button

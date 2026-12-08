@@ -97,7 +97,7 @@ export function FocusTimer() {
                   focusTimer.acknowledge();
                   focusTimer.start();
                 }}
-                className="rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold px-5 py-3"
+                className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
               >
                 Another round
               </button>
@@ -173,7 +173,7 @@ export function FocusTimer() {
               <button
                 onClick={() => (running ? focusTimer.pause() : paused ? focusTimer.resume() : focusTimer.start())}
                 aria-label={running ? 'Pause' : paused ? 'Resume' : 'Start'}
-                className="w-20 h-20 rounded-full bg-amber-500 hover:bg-amber-400 text-white flex items-center justify-center shadow-[0_12px_32px_-8px_rgba(245,158,11,0.7)]"
+                className="w-20 h-20 rounded-full bg-amber-600 hover:bg-amber-500 text-white flex items-center justify-center shadow-[0_12px_32px_-8px_rgba(245,158,11,0.7)]"
               >
                 <Icon name={running ? '⏸' : '▶'} size={32} fill="currentColor" />
               </button>

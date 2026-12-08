@@ -227,7 +227,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           <>
             <BoostChips />
             {(state.streakShields ?? 0) > 0 && (
-              <span aria-label={`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title="Protects your streak if you miss two days">
+              <span aria-label={L(`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`, `Serijos skydai: ${state.streakShields}`)} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title={L('Protects your streak if you miss two days', 'Saugo tavo seriją, jei praleidi dvi dienas')}>
                 <Icon name="🛡" size={12} />
                 {state.streakShields}
               </span>
@@ -470,9 +470,9 @@ function EmptyState() {
         onClick={() => {
           settings.open('quests');
         }}
-        className="rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-semibold text-sm px-4 py-2 transition"
+        className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-4 py-2 transition"
       >
-        Add a quest
+        {L('Add a quest', 'Pridėti užduotį')}
       </button>
     </div>
   );

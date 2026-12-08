@@ -56,7 +56,7 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
         )}
         <button
           onClick={openAdd}
-          className="shrink-0 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-semibold text-sm px-3.5 py-2 transition"
+          className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-3.5 py-2 transition"
         >
           {t('goals.add')}
         </button>
@@ -71,7 +71,7 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
           </p>
           <button
             onClick={openAdd}
-            className="rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-semibold text-sm px-4 py-2 transition"
+            className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-4 py-2 transition"
           >
             {t('goals.set')}
           </button>

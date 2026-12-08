@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { L } from '../lib/lang';
 import { useApp } from '../store/AppContext';
 import { setIntent } from '../lib/intents';
 import { Icon } from '../components/Icon';
@@ -30,7 +31,7 @@ export function YourWorldCard({ onOpen }: { onOpen: () => void }) {
         onOpen();
       }}
       className="world-card w-full text-left overflow-hidden rounded-[24px] active:scale-[0.99] transition"
-      aria-label="Open your garage"
+      aria-label={L('Open your garage', 'Atidaryk savo garažą')}
     >
       <div className="theme-dark relative">
         <GarageScene world={world} stats={stats} vehicle={ride} look={state.character} />
@@ -49,7 +50,7 @@ export function YourWorldCard({ onOpen }: { onOpen: () => void }) {
               <span className="px-bar mt-1.5 block" style={{ ['--p' as string]: `${(next.v / next.t.target) * 100}%` }} />
             </>
           ) : (
-            <p className="mt-0.5 text-[12px] text-slate-400">Every garage trophy earned. Legend.</p>
+            <p className="mt-0.5 text-[12px] text-slate-400">{L('Every garage trophy earned. Legend.', 'Visi garažo trofėjai surinkti. Legenda.')}</p>
           )}
         </div>
         <Icon name="›" size={20} className="text-slate-500 shrink-0" />

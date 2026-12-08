@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { L } from '../lib/lang';
 import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import type { Quest } from '../lib/types';
 import { InfoDisclosure } from './InfoDisclosure';
@@ -116,7 +117,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
           onChange={(e) => handleChange(e.target.value)}
           onBlur={handleBlur}
           rows={3}
-          placeholder="Write here. A few real sentences mark it done."
+          placeholder={L('Write here. A few real sentences mark it done.', 'Rašyk čia. Keli tikri sakiniai pažymi užduotį atlikta.')}
           className="w-full rounded-lg bg-black/20 border border-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60 resize-none"
         />
       )}
@@ -125,7 +126,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
           <div className={`h-full rounded-full transition-all duration-300 ${check.done ? 'bg-emerald-400' : 'bg-amber-400'}`} style={{ width: `${(check.have / check.need) * 100}%` }} />
         </div>
         <span className={`text-[11px] font-semibold tabular-nums ${check.done ? 'text-emerald-300' : 'text-slate-400'}`}>
-          {completed ? 'Done' : check.done ? 'Ready' : rule.kind === 'list' ? `${check.have}/${check.need}` : `${check.have}/${check.need} words`}
+          {completed ? L('Done', 'Atlikta') : check.done ? L('Ready', 'Paruošta') : rule.kind === 'list' ? `${check.have}/${check.need}` : L(`${check.have}/${check.need} words`, `${check.have}/${check.need} žodž.`)}
         </span>
       </div>
       {!check.done && check.hint && text.trim() && <p className="text-[11px] text-slate-500 mt-1">{check.hint}</p>}
@@ -143,7 +144,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
       )}
       {completed && (
         <button type="button" onClick={() => markDone(false)} className="mt-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-300">
-          Undo
+          {L('Undo', 'Atšaukti')}
         </button>
       )}
       {justCompleted && (

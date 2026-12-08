@@ -152,7 +152,7 @@ export function GarageScene({
       )}
       {arrive ? <span key={`dust-${arrive}`} className="garage-dust" style={box(vx + vw - 30, FLOOR - 8, 40, 10)} aria-hidden="true" /> : null}
       <span className="absolute" style={box(heroX, FLOOR - 31 - HEADROOM, SPRITE_W, SPRITE_H)}>
-        <CharacterSprite look={look} base="idle" clip={clip} title="You" />
+        <CharacterSprite look={look} base="idle" clip={clip} title={L('You', 'Tu')} />
       </span>
     </div>
   );
@@ -162,14 +162,14 @@ export function GarageScene({
 
 type Filter = 'all' | 'owned' | VehicleClass;
 const FILTERS: Filter[] = ['all', 'owned', 'car', 'special', 'legendary', 'motorcycle', 'escooter', 'bicycle'];
-const PART_TABS: Array<{ id: keyof CarMods | 'paint'; label: string }> = [
-  { id: 'paint', label: 'Paint' },
-  { id: 'livery', label: 'Livery' },
-  { id: 'rim', label: 'Wheels' },
-  { id: 'rimColor', label: 'Rim finish' },
-  { id: 'spoiler', label: 'Spoiler' },
-  { id: 'kit', label: 'Body kit' },
-  { id: 'stance', label: 'Height' },
+const PART_TABS: Array<{ id: keyof CarMods | 'paint'; label: string; lt: string }> = [
+  { id: 'paint', label: 'Paint', lt: 'Dažai' },
+  { id: 'livery', label: 'Livery', lt: 'Lipdukai' },
+  { id: 'rim', label: 'Wheels', lt: 'Ratai' },
+  { id: 'rimColor', label: 'Rim finish', lt: 'Ratlankių apdaila' },
+  { id: 'spoiler', label: 'Spoiler', lt: 'Spoileris' },
+  { id: 'kit', label: 'Body kit', lt: 'Kėbulo komplektas' },
+  { id: 'stance', label: 'Height', lt: 'Aukštis' },
 ];
 
 
@@ -242,7 +242,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             <b className="text-white">New collection.</b> The old 300 generated cars were replaced by hand-made pixel vehicles. The {refunds.length === 1 ? 'car' : `${refunds.length} cars`} you bought went back as{' '}
             <b className="text-white">{refunds.reduce((n, r) => n + r.coins, 0).toLocaleString()} coins</b>, so you can pick again.
           </p>
-          <button onClick={() => dispatch({ type: 'GUIDE_MARK', key: 'garage-refund-2026-11' })} className="shrink-0 text-xs font-semibold text-slate-400" aria-label="Got it">
+          <button onClick={() => dispatch({ type: 'GUIDE_MARK', key: 'garage-refund-2026-11' })} className="shrink-0 text-xs font-semibold text-slate-400" aria-label={L('Got it', 'Supratau')}>
             <Icon name="✕" size={14} />
           </button>
         </div>
@@ -320,12 +320,12 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         </div>
       )}
       {tuned && stage.stats && (tuned.hp !== stage.stats.hp || tuned.top !== stage.stats.top || tuned.zeroTo100 !== stage.stats.zeroTo100) && (
-        <p className="-mt-1 text-[11px] text-slate-500 text-center">Green and red numbers are what your parts change.</p>
+        <p className="-mt-1 text-[11px] text-slate-500 text-center">{L('Green and red numbers are what your parts change.', 'Žali ir raudoni skaičiai rodo, ką keičia tavo dalys.')}</p>
       )}
 
       {parked.length > 0 && (
         <div>
-          <p className="eyebrow">Parked in your garage</p>
+          <p className="eyebrow">{L('Parked in your garage', 'Stovi tavo garaže')}</p>
           <div className="mt-2 -mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar pb-1">
             {parked.map((v) => {
               const sp = vehicleSprite(v, vehicleHex(world, v), partsOf(world, v), { crop: true });
@@ -351,8 +351,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             <Icon name="🏆" size={22} />
           </span>
           <span className="flex-1 min-w-0">
-            <span className="px-label block text-[9px] text-[#f3d27a]">Legendary pick unlocked</span>
-            <span className="block font-display text-[17px] font-semibold text-[#fff]">Choose your legendary vehicle</span>
+            <span className="px-label block text-[9px] text-[#f3d27a]">{L('Legendary pick unlocked', 'Atrakintas legendinis pasirinkimas')}</span>
+            <span className="block font-display text-[17px] font-semibold text-[#fff]">{L('Choose your legendary vehicle', 'Pasirink legendinę transporto priemonę')}</span>
             <span className="block text-[12px] text-white/70">You earned it: {picks[0].label.toLowerCase()}.</span>
           </span>
           <Icon name="›" size={20} className="text-[#fff]" />
@@ -379,13 +379,13 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               )}
             </div>
             <button onClick={() => setInspectId(null)} className="shrink-0 text-xs font-semibold text-slate-400 hover:text-white">
-              Back to yours
+              {L('Back to yours', 'Grįžti prie savo')}
             </button>
           </div>
           {stage.cls !== 'legendary' && (
             <div className="mt-3">
               {full && gate.ok ? (
-                <p className="text-[12px] text-slate-400">Your garage is full. Build more space below.</p>
+                <p className="text-[12px] text-slate-400">{L('Your garage is full. Build more space below.', 'Garažas pilnas. Žemiau pasistatyk daugiau vietos.')}</p>
               ) : (
                 <BuyButton gate={gate} coins={stage.unlock.coins} onClick={() => onBuy({ id: stage.id, name: stage.name, coins: stage.unlock.coins })} verb={car ? 'Get this car' : 'Get it'} />
               )}
@@ -395,7 +395,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
       ) : (
         <div className="space-y-2.5">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="eyebrow">Customise</p>
+            <p className="eyebrow">{L('Customise', 'Tobulink')}</p>
             <span className="flex-1" />
             {quote.ok && (
               <button onClick={() => setSelling({ id: stage.id, tx: `sell-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Sell ${stage.name}`, `Parduoti ${stage.name}`)}>
@@ -415,14 +415,14 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                 }}
                 className="text-xs font-semibold text-[var(--mood)]"
               >
-                Put in the spotlight
+                {L('Put in the spotlight', 'Pastatyk į centrą')}
               </button>
             ) : (
-              <span className="text-xs font-semibold text-slate-500">In the spotlight</span>
+              <span className="text-xs font-semibold text-slate-500">{L('In the spotlight', 'Centre')}</span>
             )}
           </div>
           {car && (
-            <div className="-mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Parts">
+            <div className="-mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={L('Parts', 'Dalys')}>
               {PART_TABS.map((t) => (
                 <button
                   key={t.id}
@@ -435,7 +435,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                   }}
                   className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold ${tab === t.id ? 'seg-pill seg-on' : 'bg-white/[0.05] text-slate-300'}`}
                 >
-                  {t.label}
+                  {L(t.label, t.lt)}
                 </button>
               ))}
             </div>
@@ -535,12 +535,12 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
       {/* upgrades you build into the garage itself */}
       <div>
         <div className="flex items-baseline justify-between">
-          <p className="eyebrow">Garage upgrades</p>
+          <p className="eyebrow">{L('Garage upgrades', 'Garažo patobulinimai')}</p>
           <p className="text-[12px] font-semibold text-slate-400">
             <span className="num-px text-[17px] text-slate-200">{myUpgrades.size}</span>/<span className="num-px text-[17px]">{GARAGE_UPGRADES.length}</span>
           </p>
         </div>
-        <p className="mt-1 text-[12px] text-slate-500">Built into your garage picture, and they move with you to every place.</p>
+        <p className="mt-1 text-[12px] text-slate-500">{L('Built into your garage picture, and they move with you to every place.', 'Įmontuoti į tavo garažo vaizdą ir keliauja su tavimi į kiekvieną vietą.')}</p>
         <div className="mt-2 grid grid-cols-2 gap-2">
           {GARAGE_UPGRADES.map((u) => {
             const mine = myUpgrades.has(u.id);
@@ -562,17 +562,17 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                 </button>
                 <div className="mt-2">
                   {mine ? (
-                    <span className="text-[11px] font-semibold text-emerald-300">Built</span>
+                    <span className="text-[11px] font-semibold text-emerald-300">{L('Built', 'Pastatyta')}</span>
                   ) : trying ? (
                     <BuyButton gate={g} coins={u.unlock.coins} small onClick={() => { onBuy({ id: u.id, name: u.name, coins: u.unlock.coins }); setTryUp(null); }} verb="Build" />
                   ) : g.ok || g.reason === 'coins' ? (
                     <button onClick={() => setTryUp(u.id)} className="flex items-center gap-1 text-[11px] font-semibold text-slate-300">
                       <Coin size={10} /> <span className="num-px text-[14px] text-slate-200">{u.unlock.coins.toLocaleString()}</span>
-                      <span className="ml-1 text-[var(--mood)]">Try it</span>
+                      <span className="ml-1 text-[var(--mood)]">{L('Try it', 'Išbandyk')}</span>
                     </button>
                   ) : (
                     <button onClick={() => setTryUp(u.id)} className="flex items-center gap-1 text-[11px] text-slate-500">
-                      <Icon name="🔒" size={9} /> {g.text} <span className="ml-1 font-semibold text-[var(--mood)]">Try it</span>
+                      <Icon name="🔒" size={9} /> {g.text} <span className="ml-1 font-semibold text-[var(--mood)]">{L('Try it', 'Išbandyk')}</span>
                     </button>
                   )}
                 </div>
@@ -586,7 +586,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
       {/* the collection */}
       <div>
         <div className="flex items-baseline justify-between">
-          <p className="eyebrow">Collection</p>
+          <p className="eyebrow">{L('Collection', 'Kolekcija')}</p>
           <p className="text-[12px] font-semibold text-slate-400">
             <span className="num-px text-[17px] text-slate-200">{owned.length}</span>/<span className="num-px text-[17px]">{VEHICLES.length}</span>
             {bonus > 0 && <span className="ml-2 text-[#f3d27a]">+{bonus}% XP</span>}
@@ -625,11 +625,11 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                 <span className="block text-[10px] text-slate-400 truncate">{v.maker}</span>
                 <span className="mt-1 flex items-center gap-1 text-[10px] font-bold">
                   {mine ? (
-                    <span className="text-emerald-300">Yours</span>
+                    <span className="text-emerald-300">{L('Yours', 'Tavo')}</span>
                   ) : legend ? (
                     <span className="text-[#f3d27a]">0.3% chest · level 100</span>
                   ) : v.unlock.chest ? (
-                    <span className="text-violet-300">Chest only</span>
+                    <span className="text-violet-300">{L('Chest only', 'Tik iš skrynios')}</span>
                   ) : g.ok ? (
                     <>
                       <Coin size={10} /> <span className="num-px text-[15px] text-slate-200">{v.unlock.coins.toLocaleString()}</span>
@@ -647,8 +647,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
       {/* garage places */}
       <div>
         <div className="flex items-baseline justify-between">
-          <p className="eyebrow">Garage places</p>
-          <p className="text-[12px] text-slate-500">Unlock better places as you grow</p>
+          <p className="eyebrow">{L('Garage places', 'Garažo vietos')}</p>
+          <p className="text-[12px] text-slate-500">{L('Unlock better places as you grow', 'Augdamas atrakink geresnes vietas')}</p>
         </div>
         <div className="mt-2 -mx-4 px-4 flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
           {GARAGE_ENVS.map((e) => {
@@ -668,10 +668,10 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                 <p className="text-[11px] text-slate-400 leading-snug">{e.blurb}</p>
                 <div className="mt-2">
                   {here ? (
-                    <span className="text-[11px] font-semibold text-emerald-300">You're here</span>
+                    <span className="text-[11px] font-semibold text-emerald-300">{L('You\'re here', 'Tu čia')}</span>
                   ) : mine ? (
                     <button onClick={() => { dispatch({ type: 'WORLD_GARAGE', id: e.id }); setTryEnv(null); }} className="pill-light w-full px-3 py-1.5 text-xs">
-                      Move here
+                      {L('Move here', 'Kraustytis čia')}
                     </button>
                   ) : g.ok ? (
                     <BuyButton gate={g} coins={e.unlock.coins} small onClick={() => { onBuy({ id: e.id, name: e.name, coins: e.unlock.coins }); setTryEnv(null); }} verb="Build" />
@@ -688,8 +688,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
 
       {/* trophies: earned by living, never bought */}
       <div className="rounded-[22px] bg-white/[0.035] p-4">
-        <p className="eyebrow">Garage trophies</p>
-        <p className="mt-1 text-[12px] text-slate-400">Real milestones hang something in your garage. You can't buy these.</p>
+        <p className="eyebrow">{L('Garage trophies', 'Garažo trofėjai')}</p>
+        <p className="mt-1 text-[12px] text-slate-400">{L('Real milestones hang something in your garage. You can\'t buy these.', 'Tikri pasiekimai pakabina kažką tavo garaže. Šių nusipirkti negalima.')}</p>
         <ul className="mt-3 space-y-2.5">
           {TROPHIES.map((t) => {
             const v = Math.min(stats[t.stat], t.target);
@@ -717,8 +717,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
 
       {/* legendary info */}
       <div className="legend-info rounded-[22px] p-4">
-        <p className="px-label text-[9px] text-[#f3d27a]">Legendary collection</p>
-        <p className="mt-1 font-display text-[17px] font-semibold text-white">The five rarest things in Squzo</p>
+        <p className="px-label text-[9px] text-[#f3d27a]">{L('Legendary collection', 'Legendinė kolekcija')}</p>
+        <p className="mt-1 font-display text-[17px] font-semibold text-white">{L('The five rarest things in Squzo', 'Penki rečiausi daiktai Squzo')}</p>
         <p className="mt-1 text-[12.5px] text-slate-400 leading-relaxed">
           Each chest has a {(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance to hold one. Level 100, a 365-day streak and 2,000 finished quests each let you pick one. Every legendary adds +1% XP for good, up to +{LEGENDARY_BONUS_CAP}%.
         </p>
@@ -808,12 +808,12 @@ function LegendaryPick({ onClose }: { onClose: () => void }) {
   return (
     <div data-overlay className="theme-dark box-stage fixed inset-0 z-[80] flex flex-col backdrop-in">
       <div className="shrink-0 flex items-center gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
-        <button onClick={onClose} aria-label="Close" className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+        <button onClick={onClose} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
           <Icon name="✕" size={20} />
         </button>
         <div className="flex-1 min-w-0">
           <p className="px-label text-[9px] text-[#f3d27a]">{pick?.label ?? 'Legendary pick'}</p>
-          <p className="font-display text-lg font-semibold text-white">Choose one legendary</p>
+          <p className="font-display text-lg font-semibold text-white">{L('Choose one legendary', 'Pasirink vieną legendinį')}</p>
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-4 pb-6 space-y-2.5">

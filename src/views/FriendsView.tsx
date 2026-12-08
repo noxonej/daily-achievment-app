@@ -166,7 +166,7 @@ function Connected() {
             <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Your friend code</p>
             <p className="font-display text-2xl font-extrabold text-white tracking-wider mt-0.5">{me.code}</p>
           </div>
-          <button onClick={invite} className="shrink-0 rounded-xl bg-amber-500 hover:bg-amber-400 text-white text-sm font-bold px-4 py-2.5 flex items-center gap-1.5">
+          <button onClick={invite} className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold px-4 py-2.5 flex items-center gap-1.5">
             <Icon name="📤" size={16} />
             {copied ? 'Copied!' : 'Invite'}
           </button>

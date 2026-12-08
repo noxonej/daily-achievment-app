@@ -50,7 +50,7 @@ export function CashCounter({ open, onClose }: { open: boolean; onClose: () => v
         −
       </button>
       <span className="w-8 text-center font-bold text-white tabular-nums">{counts[v] ?? 0}</span>
-      <button onClick={() => change(v, 1)} aria-label={`One more ${v}`} className="w-9 h-9 rounded-lg bg-amber-500 text-white text-lg">
+      <button onClick={() => change(v, 1)} aria-label={`One more ${v}`} className="w-9 h-9 rounded-lg bg-amber-600 text-white text-lg">
         +
       </button>
     </div>
@@ -98,7 +98,7 @@ export function CashCounter({ open, onClose }: { open: boolean; onClose: () => v
             setSaved(true);
             setTimeout(onClose, 700);
           }}
-          className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3 flex items-center justify-center gap-2"
+          className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 flex items-center justify-center gap-2"
         >
           {saved ? <Icon name="✓" size={18} strokeWidth={3} className="animate-check" /> : null}
           {saved ? 'Saved' : account ? `Set ${account.name} to ${fmt(total)}` : 'Add a spending account first'}

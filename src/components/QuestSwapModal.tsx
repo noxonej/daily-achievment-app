@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { L } from '../lib/lang';
 import type { Quest } from '../lib/types';
 import { swapOptions, type Replacement } from '../lib/questSwap';
 import { useApp } from '../store/AppContext';
@@ -33,7 +34,7 @@ export function QuestSwapModal({
 
   if (picking && !skip) {
     return (
-      <Modal open={open} onClose={close} title="Pick your new quest">
+      <Modal open={open} onClose={close} title={L('Pick your new quest', 'Pasirink naują užduotį')}>
         <p className="text-sm text-slate-400 mb-4">
           Instead of <b className="text-slate-200">{picking.quest.title}</b>. None of these are the same goal again, and none are harder. Same XP as the original.
         </p>
@@ -59,7 +60,7 @@ export function QuestSwapModal({
           ))}
         </div>
         <button onClick={() => setPicking(null)} className="mt-3 w-full text-center text-xs font-semibold text-slate-400 hover:text-white py-2">
-          Back
+          {L('Back', 'Atgal')}
         </button>
       </Modal>
     );

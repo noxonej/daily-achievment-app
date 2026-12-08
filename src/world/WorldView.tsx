@@ -1,4 +1,5 @@
 import { PageHeader } from '../components/PageHeader';
+import { L } from '../lib/lang';
 import { PerkBadge } from '../components/PerkChip';
 import { TIER_META, decorPerk, decorTier, tierLabel } from '../lib/perks';
 import './world.css';
@@ -160,7 +161,7 @@ function CollectionStrip({ onOpen }: { onOpen: (s: 'room' | 'garage' | 'homes') 
   const counts = useMemo(() => collectionCounts(world), [world]);
   const go = { homes: 'homes', vehicles: 'garage', decor: 'room', collectibles: 'room', event: 'room' } as const;
   return (
-    <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar" aria-label="Your collection">
+    <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar" aria-label={L('Your collection', 'Tavo kolekcija')}>
       {counts.map((c) => {
         const pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
         const full = c.total > 0 && c.owned >= c.total;
@@ -349,7 +350,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
           {slot ? (
             <button onClick={() => pick(null)} className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-black/65 pl-2.5 pr-3.5 py-1.5 text-[13px] font-semibold text-white">
               <Icon name="↩" size={14} />
-              Whole room
+              {L('Whole room', 'Visas kambarys')}
             </button>
           ) : editMode ? (
             <span className="flex items-center gap-2 rounded-full bg-amber-500 pl-3 pr-3.5 py-1.5">
@@ -365,7 +366,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
           <div className="flex items-center gap-2">
             {preview && (
               <button key={preview.id} onClick={() => setPreviewId(null)} className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-amber-500 pl-3 pr-2.5 py-1.5 text-[12px] font-semibold text-[#fff] toast-in-up" aria-label={`Stop trying ${preview.name}`}>
-                Trying
+                {L('Trying', 'Bandoma')}
                 <Icon name="✕" size={13} />
               </button>
             )}
@@ -391,7 +392,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
                   <p className={`text-[12px] ${blocked ? 'text-red-300' : 'text-emerald-300'}`}>{blocked ? `Overlaps ${blocked}. Drag it somewhere free.` : draft.buy ? 'Preview: drag it where you want it.' : 'Fits here. Drag to move.'}</p>
                 </div>
                 {(draftItem.slot === 'poster' || draftItem.slot === 'art') && (
-                  <div className="flex gap-1 shrink-0" role="radiogroup" aria-label="Size">
+                  <div className="flex gap-1 shrink-0" role="radiogroup" aria-label={L('Size', 'Dydis')}>
                     {(['s', 'm', 'l'] as const).map((k) => {
                       const on = (draft.s ?? 'm') === k;
                       return (
@@ -406,15 +407,15 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
               <div className="mt-3 flex gap-2">
                 {!draft.isNew && (
                   <button onClick={putAway} className="rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-semibold text-slate-200">
-                    Put away
+                    {L('Put away', 'Padėti')}
                   </button>
                 )}
                 <button onClick={() => setDraft(null)} className="rounded-full bg-white/[0.07] px-3.5 py-2 text-[13px] font-semibold text-slate-200">
-                  Cancel
+                  {L('Cancel', 'Atšaukti')}
                 </button>
                 {draft.buy ? (
                   <div className="ml-auto">
-                    <BuyButton gate={blocked ? { ok: false, reason: 'space', text: 'Overlaps' } : canUnlock(draftItem.unlock, stats)} coins={draftItem.unlock.coins} onClick={saveDraft} verb="Get" />
+                    <BuyButton gate={blocked ? { ok: false, reason: 'space', text: L('Overlaps', 'Persidengia') } : canUnlock(draftItem.unlock, stats)} coins={draftItem.unlock.coins} onClick={saveDraft} verb="Get" />
                   </div>
                 ) : (
                   <button onClick={saveDraft} disabled={!!blocked} className="ml-auto rounded-full bg-amber-500 disabled:opacity-40 px-5 py-2 text-[13px] font-bold text-[#fff]">
@@ -439,7 +440,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
             {pets.length > 0 ? t('world.petHint') : ''}
           </p>
           <div className="flex gap-2 shrink-0">
-            <button onClick={() => setCuriosOpen(true)} aria-label="Curios" className="flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-2 text-[13px] font-semibold text-white">
+            <button onClick={() => setCuriosOpen(true)} aria-label={L('Curios', 'Įdomybės')} className="flex items-center gap-1.5 rounded-full bg-white/[0.07] px-3 py-2 text-[13px] font-semibold text-white">
               <Icon name="🔍" size={14} />
               <span className="tabular-nums">{curioKinds}/12</span>
             </button>
@@ -493,7 +494,8 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
           {(slot === 'wall' || slot === 'floor') && <TintPicker part={slot} />}
           {movable && (
             <p className="mt-2 rounded-2xl bg-white/[0.035] px-3 py-2.5 text-[12px] text-slate-400 leading-snug">
-              <b className="text-white font-semibold">Put as many as you like.</b> {onWall(slot) ? 'Hang them anywhere on the wall' : 'Stand them anywhere on the floor'}, even the same one twice. Drag them around with Decorate.
+              <b className="text-white font-semibold">{L('Put as many as you like.', 'Dėk kiek nori.')}</b>{' '}
+              {onWall(slot) ? L('Hang them anywhere on the wall, even the same one twice. Drag them around with Decorate.', 'Kabink bet kur ant sienos, net tą patį du kartus. Perstumdyk su „Dekoruoti“.') : L('Stand them anywhere on the floor, even the same one twice. Drag them around with Decorate.', 'Statyk bet kur ant grindų, net tą patį du kartus. Perstumdyk su „Dekoruoti“.')}
             </p>
           )}
           <div className="mt-2 grid grid-cols-2 min-[520px]:grid-cols-3 gap-2 rows-stagger">
@@ -530,10 +532,10 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
                         </button>
                       </>
                     ) : on ? (
-                      <span className="flex-1 self-center text-xs font-bold text-[var(--mood)]">In your room</span>
+                      <span className="flex-1 self-center text-xs font-bold text-[var(--mood)]">{L('In your room', 'Tavo kambaryje')}</span>
                     ) : have ? (
                       <button onClick={() => place(item)} className="flex-1 rounded-full bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-semibold text-white">
-                        Place
+                        {L('Place', 'Padėti')}
                       </button>
                     ) : null}
                     {have ? null : (
@@ -582,7 +584,7 @@ function TintPicker({ part }: { part: 'wall' | 'floor' }) {
         <span className="text-[13px] font-semibold text-white">{part === 'wall' ? 'Paint the walls' : 'Floor colour'}</span>
         {current && (
           <button onClick={() => set(null)} className="text-[12px] font-semibold text-slate-400 hover:text-white">
-            Reset
+            {L('Reset', 'Atstatyti')}
           </button>
         )}
       </div>
@@ -626,7 +628,7 @@ function Thumb({ item, tier, trophies, books, locked }: { item: DecorItem; tier:
   return (
     <div className="car-tile aspect-[4/3] w-full relative">
       {empty ? (
-        <span className="absolute inset-0 flex items-center justify-center text-[12px] font-semibold text-white/50">Leave empty</span>
+        <span className="absolute inset-0 flex items-center justify-center text-[12px] font-semibold text-white/50">{L('Leave empty', 'Palikti tuščią')}</span>
       ) : (
         <>
           <svg ref={svgRef} viewBox={`${vx} ${vy} ${vw} ${vh}`} className="absolute inset-0 w-full h-full" style={{ opacity: pixels ? 0 : 1 }} aria-hidden="true">
@@ -656,7 +658,7 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <p className="eyebrow">Homes</p>
+        <p className="eyebrow">{L('Homes', 'Namai')}</p>
         <p className="text-[13px] font-semibold text-slate-400"><span className="text-white">{PROPERTIES.filter((p) => owns(world, p.id)).length}</span>/{PROPERTIES.length} owned</p>
       </div>
       <p className="mt-1 text-[13px] text-slate-400">Every home is a different place: its own walls, view and style. Tap one to look inside before you move.</p>
@@ -682,10 +684,10 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
               </button>
               <div className="px-3 pb-3 pt-2">
                 {here ? (
-                  <span className="text-xs font-bold text-[var(--mood)]">You live here</span>
+                  <span className="text-xs font-bold text-[var(--mood)]">{L('You live here', 'Tu čia gyveni')}</span>
                 ) : owned ? (
                   <button onClick={() => dispatch({ type: 'WORLD_MOVE', property: p.id })} className="w-full rounded-full bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-semibold text-white">
-                    Live here
+                    {L('Live here', 'Gyventi čia')}
                   </button>
                 ) : (
                   <>
@@ -710,7 +712,7 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
           action={
             world.property === shown.id ? null : owns(world, shown.id) ? (
               <button onClick={() => { dispatch({ type: 'WORLD_MOVE', property: shown.id }); setPreview(null); }} className="rounded-full bg-amber-500 px-5 py-2.5 text-sm font-bold text-[#fff]">
-                Live here
+                {L('Live here', 'Gyventi čia')}
               </button>
             ) : (
               <BuyButton gate={canUnlock(shown.unlock, stats)} coins={shown.unlock.coins} onClick={() => { setPreview(null); onBuy({ id: shown.id, name: shown.name, coins: shown.unlock.coins }); }} verb="Move in" />
@@ -737,7 +739,7 @@ function HomePreview({ id, onClose, action }: { id: string; onClose: () => void;
           <p className="px-label text-[9px] text-amber-200">{owns(world, id) ? 'Your home' : 'Preview'}</p>
           <p className="font-display text-xl font-semibold text-white">{property.name}</p>
         </div>
-        <button onClick={onClose} aria-label="Close" className="w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
+        <button onClick={onClose} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
           <Icon name="✕" size={20} />
         </button>
       </div>

@@ -213,7 +213,7 @@ export function TodayHero({
           <span className="w-full h-1 rounded-full bg-white/[0.08] overflow-hidden">
             <span className="block h-full rounded-full bg-[var(--mood)] transition-[width] duration-700" style={{ width: `${Math.max(4, (xpIntoLevel / xpForNextLevel) * 100)}%` }} />
           </span>
-          <span className="text-[11px] text-slate-400 tabular-nums whitespace-nowrap">{t('hero.xpTo', { xp: toNext, level: level + 1 })}</span>
+          <span className="text-[11px] leading-tight text-center text-slate-400 tabular-nums">{t('hero.xpTo', { xp: toNext, level: level + 1 })}</span>
         </div>
         <div className="flex flex-col items-center gap-1.5 px-2">
           <span className="flex items-center gap-1.5">

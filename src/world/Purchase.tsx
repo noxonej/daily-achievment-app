@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { L } from '../lib/lang';
 import { createPortal } from 'react-dom';
 import { useApp } from '../store/AppContext';
 import { useBackToClose } from '../lib/backstack';
@@ -146,15 +147,15 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
               <Coin size={14} />
               <span className="num-px text-[22px] text-[#fff]">{item.coins.toLocaleString()}</span>
             </span>
-            <span className="px-label text-[8px] text-slate-400">Price</span>
+            <span className="px-label text-[8px] text-slate-400">{L('Price', 'Kaina')}</span>
           </div>
           <div className="shop-stat">
             <span className={`num-px text-[22px] ${left < 0 ? 'text-red-300' : 'text-[#fff]'}`}>{Math.max(0, left).toLocaleString()}</span>
-            <span className="px-label text-[8px] text-slate-400">Left after</span>
+            <span className="px-label text-[8px] text-slate-400">{L('Left after', 'Liks')}</span>
           </div>
           <div className="shop-stat">
             <span className="num-px text-[22px] text-emerald-300">+{xp}</span>
-            <span className="px-label text-[8px] text-slate-400">XP back</span>
+            <span className="px-label text-[8px] text-slate-400">{L('XP back', 'XP atgal')}</span>
           </div>
         </div>
 
@@ -174,7 +175,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
           </span>
         </button>
         <button onClick={onCancel} className="mt-2 w-full py-2.5 text-[14px] font-semibold text-slate-400 hover:text-white">
-          Not now
+          {L('Not now', 'Ne dabar')}
         </button>
       </div>
     </div>,
@@ -312,7 +313,7 @@ export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key
               <span className="pr-owned num-px text-[20px]">+{xp} XP</span>
             </p>
           )}
-          <p className="pr-i5 mt-6 text-[12px] text-slate-500">Tap to continue</p>
+          <p className="pr-i5 mt-6 text-[12px] text-slate-500">{L('Tap to continue', 'Paliesk, kad tęstum')}</p>
         </div>
       </div>
       {popped && <span className="br-flash" aria-hidden="true" />}
