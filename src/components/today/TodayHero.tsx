@@ -15,6 +15,10 @@ import { weekdayName } from '../../lib/locale';
  * The top of Today, drawn straight onto the glow: this week as rings (how much of each day you did),
  * a big arc for today, one tap for what's next, and your streak, level and coins underneath.
  */
+
+/** Today's challenges (gen-…) and Discover quests (wildcard-…) are bonus quests. */
+const isBonusId = (id: string) => id.startsWith('gen-') || id.startsWith('wildcard-');
+
 export function TodayHero({
   quests,
   completed,
@@ -46,7 +50,8 @@ export function TodayHero({
     const date = addDaysToKey(today, i - dow);
     const log = state.dayLogs[date];
     const isToday = date === today;
-    const frac = isToday ? pct : log ? Math.min(1, log.completedQuestIds.length / Math.max(1, log.dailyQuestCount || 1)) : 0;
+    // Bonus quests (challenges, Discover) don't count toward the total, so they mustn't count as done either.
+    const frac = isToday ? pct : log ? Math.min(1, log.completedQuestIds.filter((id) => !isBonusId(id)).length / Math.max(1, log.dailyQuestCount || 1)) : 0;
     return { date, day: Number(date.slice(8)), label: weekdayName(i, 'short'), frac, rest: rest.has(date) || shielded.has(date), future: date > today, isToday };
   });
   const perfect = total > 0 && done === total;

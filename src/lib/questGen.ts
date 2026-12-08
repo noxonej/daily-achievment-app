@@ -3,7 +3,7 @@ import { CAT_META, CATS, DAILY_POOL, PERIOD_POOL, poolQuest, type PeriodQuest, t
 import { DIFFICULTY_XP } from './xp';
 import { hashString } from './hash';
 import { addDaysToKey, daysBetween } from './date';
-import { sameObjective } from './questSwap';
+import { sameAsHabit } from './questSwap';
 import type { ProofField } from './proof';
 import { genPoolId, realDone } from './questTrack';
 
@@ -39,6 +39,12 @@ export const MONTHLY_COUNT = 1;
 export const OFFER_REST = 5;
 /** Days before a finished quest can come back. */
 export const DONE_REST = 9;
+/** Days a quest family (push-ups at any number) stays away after it was offered. */
+export const FAMILY_REST = 3;
+/** A category can show up at most this many days in a row... */
+export const CAT_RUN = 2;
+/** ...and on at most this many of any 7 days. */
+export const CAT_WEEK = 4;
 /** Days of offers remembered. */
 export const HISTORY_DAYS = 60;
 
@@ -131,6 +137,19 @@ function enTitle(q: PoolQuest, tier: Tier): string {
   return tx(q.title, 'en', q.n?.[tier]);
 }
 
+/**
+ * Categories that can't come up today: shown on each of the last CAT_RUN days, or on CAT_WEEK of
+ * the last 6 days (so 4 of any 7 at most). Without this, Favourite = Finance gave money 60 of 60 days.
+ */
+export function cappedCats(history: GenHistory, day: string): Set<QCat> {
+  const daysWith = (cat: QCat, from: number, to: number) => {
+    let n = 0;
+    for (let i = from; i <= to; i++) if ((history.offers[addDaysToKey(day, -i)] ?? []).some((id) => poolQuest(id)?.cat === cat)) n++;
+    return n;
+  };
+  return new Set(CATS.filter((c) => daysWith(c, 1, CAT_RUN) >= CAT_RUN || daysWith(c, 1, 6) >= CAT_WEEK));
+}
+
 /** Today's daily challenges. Pure and deterministic for the same input. */
 export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   const { day, level, fav, history } = input;
@@ -139,13 +158,16 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   const exp = categoryExperience(history, day);
   const yesterday = addDaysToKey(day, -1);
   const yIds = history.offers[yesterday] ?? [];
-  const yFams = new Set(yIds.map((id) => poolQuest(id)?.fam));
+  // Families are remembered for FAMILY_REST days, not just yesterday.
+  const yFams = new Set<string | undefined>();
+  for (let i = 1; i <= FAMILY_REST; i++) for (const id of history.offers[addDaysToKey(day, -i)] ?? []) yFams.add(poolQuest(id)?.fam);
   const yCats = yIds.map((id) => poolQuest(id)?.cat);
+  const capped = cappedCats(history, day);
   const exclude = new Set(input.exclude ?? []);
 
   const base = DAILY_POOL.filter((q) => (q.level ?? 1) <= level && q.tiers[0] <= cap && !exclude.has(q.id));
   // Doing the same as one of your own quests isn't a new challenge.
-  const fresh = base.filter((q) => !input.habits.some((h) => sameObjective({ title: h }, { title: enTitle(q, q.tiers[0]) })));
+  const fresh = base.filter((q) => !input.habits.some((h) => sameAsHabit(h, enTitle(q, q.tiers[0]))));
 
   const offered = new Map(fresh.map((q) => [q.id, lastDay(history.offers, q.id, day)]));
   const finished = new Map(fresh.map((q) => [q.id, lastDay(history.done, q.id, day)]));
@@ -161,10 +183,11 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   };
 
   // Rules from strict to relaxed: the first level that has a quest wins for each slot.
+  // Category caps (no more than 2 days in a row, 4 of 7) hold on every level but the last resort.
   const levels: Array<(q: PoolQuest) => boolean> = [
-    (q) => (offered.get(q.id) ?? Infinity) > OFFER_REST && (finished.get(q.id) ?? Infinity) > DONE_REST && !yFams.has(q.fam),
-    (q) => (offered.get(q.id) ?? Infinity) > 2 && (finished.get(q.id) ?? Infinity) > 3 && !yFams.has(q.fam),
-    (q) => (offered.get(q.id) ?? Infinity) > 1,
+    (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > OFFER_REST && (finished.get(q.id) ?? Infinity) > DONE_REST && !yFams.has(q.fam),
+    (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > 2 && (finished.get(q.id) ?? Infinity) > 3 && !yFams.has(q.fam),
+    (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > 1,
     () => true,
   ];
 
@@ -203,7 +226,9 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
     return false;
   };
 
-  if (fav) choose((q) => q.cat === fav, false);
+  // Favourite is a boost, not a daily lock: it gets the first slot only on days its category isn't
+  // capped, so it lands on about 4 days a week instead of all 7.
+  if (fav && !capped.has(fav)) choose((q) => q.cat === fav && !capped.has(q.cat), false);
   while (picks.length < count) {
     const easySlot = input.easyLast !== false && count > 1 && picks.length === count - 1;
     if (!choose(() => true, easySlot)) break;
@@ -247,7 +272,10 @@ export function pickPeriod(input: PeriodInput, count = input.per === 'week' ? WE
     }
     return false;
   };
-  if (input.fav) take((q) => q.cat === input.fav);
+  // Favourite never fills both the weekly and the monthly slot: it only steers the weekly one, and
+  // not two weeks running (with 2 money weekly quests it showed the same cards all month).
+  const lastFav = input.recent.slice(-count).some((id) => PERIOD_POOL.find((q) => q.id === id)?.cat === input.fav);
+  if (input.fav && input.per === 'week' && !lastFav) take((q) => q.cat === input.fav);
   while (picks.length < count && take(() => true));
   return picks;
 }

@@ -87,10 +87,10 @@ function timerMinutes(text: string, kind: 'meditate' | 'read' | 'workout' | 'stu
 export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'> & { discoverId?: string; gen?: Quest['gen'] }): VerifyRule {
   const gen = genRule(q);
   if (gen) return gen;
-  if (discoverById(q.discoverId)?.learn) return { kind: 'quiz', chip: 'Quick question', how: 'Read three short points, then answer one question. Right first time = full XP.' };
-  if (q.measure?.unit === 'steps') return { kind: 'steps', chip: 'Real steps', how: 'Counted by your phone. Steps can’t be typed in.' };
-  if (q.promptForNote || q.noteList) return { kind: 'note', chip: 'Write', how: 'Write it in the card, then tap Mark done.' };
-  if (q.measure) return { kind: 'count', chip: 'Log it', how: 'Log the amount as you go. It completes at the goal.' };
+  if (discoverById(q.discoverId)?.learn) return { kind: 'quiz', chip: L('Quick question', 'Greitas klausimas'), how: L('Read three short points, then answer one question. Right first time = full XP.', 'Perskaityk tris trumpus punktus ir atsakyk į vieną klausimą. Teisingai iš pirmo karto = visas XP.') };
+  if (q.measure?.unit === 'steps') return { kind: 'steps', chip: L('Real steps', 'Tikri žingsniai'), how: L('Counted by your phone. Steps can’t be typed in.', 'Skaičiuoja telefonas. Žingsnių įvesti negalima.') };
+  if (q.promptForNote || q.noteList) return { kind: 'note', chip: L('Write', 'Rašyk'), how: L('Write it in the card, then tap Mark done.', 'Parašyk kortelėje ir paspausk „Atlikta“.') };
+  if (q.measure) return { kind: 'count', chip: L('Log it', 'Žymėk'), how: L('Log the amount as you go. It completes at the goal.', 'Žymėk, kiek padarei. Užduotis baigiasi pasiekus tikslą.') };
   const text = `${q.title} ${q.description ?? ''}`.toLowerCase();
   const own = q.verify;
   if (own === 'photo') return photoRule();
@@ -103,15 +103,15 @@ export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptFo
     // A quest that needs proof can't be switched to a plain check-in (that would skip the proof).
     const auto = verifyRuleFor({ ...q, verify: undefined });
     if (PROOF_KINDS.has(auto.kind)) return auto;
-    return { kind: 'check', chip: 'Check-in', how: 'Tap when you’ve done it. Be honest with yourself.' };
+    return { kind: 'check', chip: L('Check-in', 'Pasitikrink'), how: L('Tap when you’ve done it. Be honest with yourself.', 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.') };
   }
-  if (RE.evening.test(q.title.toLowerCase())) return { kind: 'evening', chip: `From ${EVENING_HOUR}:00`, how: `You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.` };
+  if (RE.evening.test(q.title.toLowerCase())) return { kind: 'evening', chip: L(`From ${EVENING_HOUR}:00`, `Nuo ${EVENING_HOUR}:00`), how: L(`You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.`, `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${EVENING_HOUR}:00.`) };
   if (RE.photo.test(text)) return photoRule();
   if (RE.meditate.test(text)) return sessionRule(timerMinutes(text, 'meditate'), 'meditate');
   if (RE.read.test(text)) return sessionRule(timerMinutes(text, 'read'), 'read');
   if (RE.workout.test(text)) return sessionRule(timerMinutes(text, 'workout'), 'workout');
   if (RE.study.test(text)) return sessionRule(timerMinutes(text, 'study'), 'study');
-  return { kind: 'check', chip: 'Check-in', how: 'Tap when you’ve done it. Be honest with yourself.' };
+  return { kind: 'check', chip: L('Check-in', 'Pasitikrink'), how: L('Tap when you’ve done it. Be honest with yourself.', 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.') };
 }
 
 /** Generated challenges say how they're proven (data/questPool.ts), so nothing is guessed from words. */
@@ -149,7 +149,16 @@ function photoRule(): VerifyRule {
 
 function sessionRule(minutes: number, k: 'meditate' | 'read' | 'workout' | 'study'): VerifyRule {
   const what = { meditate: 'Meditate', read: 'Read', workout: 'Train', study: 'Focus' }[k];
-  return { kind: 'session', minutes, chip: 'How did it go?', how: `${what} your way, about ${minutes} minutes. When you're done, tap how it went. Want a timer? It's there, but not needed.` };
+  const ltWhat = { meditate: 'Medituok', read: 'Skaityk', workout: 'Treniruokis', study: 'Susikaupk' }[k];
+  return {
+    kind: 'session',
+    minutes,
+    chip: L('How did it go?', 'Kaip sekėsi?'),
+    how: L(
+      `${what} your way, about ${minutes} minutes. When you're done, tap how it went. Want a timer? It's there, but not needed.`,
+      `${ltWhat} savaip, apie ${minutes} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.`,
+    ),
+  };
 }
 
 /** True when ticking this quest without proof should earn no XP. */
