@@ -4,10 +4,12 @@ import { activeEvent } from '../../lib/events';
 import { useDaylight } from '../../lib/daylight';
 import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
-import { CLIPS, EMOTES, isEmote, type Base, type ClipName } from '../char/anim';
+import { CLIPS, DESK_IN_MS, EMOTES, getUpMs, isEmote, type Base, type ClipName, type Seat } from '../char/anim';
+import { DeskChair, SCOOT, type DeskChairApi } from './DeskChair';
+import { SwivelChairArt, hasSwivel } from './swivel';
 import { EmoteIcon, PixelStar } from './EmoteIcons';
 import type { Character } from '../../lib/types';
-import { isReduced, remember, restSpots, useLife, type Moment, type RestSpot } from './life';
+import { isReduced, remember, restSpots, useLife, type Life, type Moment, type RestSpot } from './life';
 import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
 import './eggs.css';
 import { todayKey } from '../../lib/date';
@@ -18,7 +20,7 @@ import { usePixelated } from '../px/pixelate';
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { DecorSlot, PlacedDecor, WorldState } from '../../lib/types';
 import { DECOR, DECOR_SLOTS, PROPERTIES, decorFor, type DecorItem } from '../catalog';
-import { BEDS, CHAIRS, DESKS, SEATS, TABLES, TECH, type DrawProps } from './furniture';
+import { BEDS, DESKS, SEATS, TABLES, TECH, type DrawProps } from './furniture';
 import { ART, COLLECTIBLES, LAMPS, LIGHTS, PLANTS, POSTERS, RUGS, SHELVES, WINDOWS, type Win } from './decor';
 import { mix, shade, tint } from './paint';
 import { boxOf, isMovable, itemOf, layoutOf, onWall, placeTransform, rectOf, windowRect as layoutWindowRect } from './layout';
@@ -62,7 +64,8 @@ export function SlotArt({ item, night, trophies = 0, books = 0, win }: { item: D
     case 'seat':
       return <>{SEATS[m]?.(p)}</>;
     case 'chair':
-      return <>{CHAIRS[m]?.(p)}</>;
+      // One drawing for every angle (swivel.tsx, 2026-12-06): the room, the shop and the turning chair match.
+      return <SwivelChairArt item={item} />;
     case 'desk':
       return <>{DESKS[m]?.(p)}</>;
     case 'tech':
@@ -214,6 +217,19 @@ function Wall({ item }: { item: DecorItem }) {
           )}
         </g>
       )}
+      {m === 'subway' && (
+        // Subway tiles (2026-12-07): small white bricks with light grout.
+        <g stroke={shade(c, 0.14)} strokeWidth={1} opacity={0.85}>
+          {Array.from({ length: 30 }, (_, r) => (
+            <g key={r}>
+              <line x1={0} y1={30 + r * 12} x2={ROOM_W} y2={30 + r * 12} />
+              {Array.from({ length: 41 }, (_, i) => (
+                <line key={i} x1={i * 30 + (r % 2 ? 15 : 0)} y1={30 + r * 12} x2={i * 30 + (r % 2 ? 15 : 0)} y2={42 + r * 12} />
+              ))}
+            </g>
+          ))}
+        </g>
+      )}
       {/* ceiling band and crown moulding */}
       <rect x={0} y={0} width={ROOM_W} height={26} fill={shade(c, 0.35)} />
       <rect x={0} y={26} width={ROOM_W} height={4} fill={tint(c, 0.25)} />
@@ -267,6 +283,19 @@ function Floor({ item }: { item: DecorItem }) {
           {[0.16, 0.36, 0.6, 0.88].map((t) => (
             <line key={t} x1={0} y1={yAt(t)} x2={ROOM_W} y2={yAt(t)} />
           ))}
+        </g>
+      )}
+      {m === 'checker' && (
+        // Checkerboard tiles (2026-12-07), in the floor's perspective.
+        <g>
+          {[0, 0.16, 0.36, 0.6, 0.88].map((t0, r, ts) => {
+            const t1 = ts[r + 1] ?? 1;
+            return Array.from({ length: 17 }, (_, i) => {
+              if ((i + r) % 2) return null;
+              const x = -200 + i * 100;
+              return <path key={`${r}-${i}`} d={`M${px(x, t0)} ${yAt(t0)} L${px(x + 100, t0)} ${yAt(t0)} L${px(x + 100, t1)} ${yAt(t1)} L${px(x, t1)} ${yAt(t1)} Z`} fill={item.accent ?? shade(c, 0.6)} />;
+            });
+          })}
         </g>
       )}
       {m === 'carpet' &&
@@ -600,7 +629,20 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const [switches, setSwitches] = useState(() => loadSwitches(todayKey()));
   const litKeys = useMemo(() => lightKeys(world).filter((k) => isLit(k, switches, time !== 'day')).join(','), [world, switches, time]);
   const hots = useMemo(() => (live ? hotspots(world, windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)) : []), [live, world]);
-  const lifeState = rest ? (rest.kind === 'bed' ? 'sleep' : 'sit') : 'stand';
+  // At a desk the chair means work: sit facing the computer (2026-12-06).
+  const lifeState: Life = rest ? (rest.kind === 'bed' ? 'sleep' : rest.desk && character ? 'desk' : 'sit') : 'stand';
+  // The desk chair turns (PC rework 2026-12-06): in a room you live in, it is drawn on its own
+  // (DeskChair) so it can swivel with you; everywhere else it is part of the room picture.
+  const chairItem = decorFor(world, 'chair');
+  const swivel = walkable && !!character && hasSwivel(chairItem);
+  const chairApi = useRef<DeskChairApi>(null);
+  /**
+   * Sitting down or getting up on a sofa or chair: where on the floor the character stands and
+   * which seat. While it is set, the character's position comes from the sprite's own timeline
+   * (onSeat), not from CSS transitions, so body, chair and position move as one.
+   */
+  const seatPath = useRef<{ floor: { x: number; y: number }; spot: RestSpot } | null>(null);
+  const lastSeat = useRef<Seat>({ a: 0, g: 0, s: 0 });
   // Easter eggs (eggs.ts): a found one says "Secret found! n/7" right after its own moment.
   const playRef = useRef<(m: Omit<Moment, 'key'>) => void>(() => {});
   const eggTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -656,9 +698,9 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       clearInterval(id);
     };
   }, [walkable]);
-  const pose = useMemo<Pose>(() => ({ pose: lifeState, face: moment?.face, blanket: rest?.blanket }), [lifeState, moment?.face, rest?.blanket]);
+  const pose = useMemo<Pose>(() => ({ pose: lifeState === 'desk' ? 'sit' : lifeState, face: moment?.face, blanket: rest?.blanket }), [lifeState, moment?.face, rest?.blanket]);
   // The animation state (see char/anim.ts): a base loop plus one gesture at a time.
-  const animBase: Base = lifeState === 'sleep' ? 'sleep' : lifeState === 'sit' ? 'sit' : moving ? (running ? 'run' : 'walk') : 'idle';
+  const animBase: Base = lifeState === 'sleep' ? 'sleep' : lifeState === 'sit' ? 'sit' : lifeState === 'desk' ? 'desk' : moving ? (running ? 'run' : 'walk') : 'idle';
   const momentClip = useMemo(() => (moment && moment.kind !== 'none' ? { name: moment.kind as ClipName, key: moment.key } : null), [moment]);
   // A jump or an "admire the new thing" reach wins over an idle moment when it is newer.
   const [admire, setAdmire] = useState<{ name: ClipName; key: number } | null>(null);
@@ -715,18 +757,35 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // Getting up takes a moment (the sprite plays its stand-up frames while it glides off the
+  // seat), so a walk waits for it instead of sliding off while still sitting (2026-12-06).
+  const upUntil = useRef(0);
+  const [leaving, setLeaving] = useState(0);
+  useEffect(() => {
+    if (!leaving) return;
+    const id = setTimeout(() => setLeaving(0), getUpMs('desk') + 40);
+    return () => clearTimeout(id);
+  }, [leaving]);
   function standUp() {
     const r = restRef.current;
     if (!r) return;
+    const up = getUpMs(r.desk && character ? 'desk' : 'sit');
+    if (!isReduced() && r.kind !== 'bed') {
+      upUntil.current = performance.now() + up;
+      setLeaving(Date.now());
+    }
     if (r.kind === 'bed') remember('session', 'squzo-room-awake', '1');
     restRef.current = null;
-    posRef.current = nearestFree({ x: r.kind === 'bed' ? r.x + 60 : r.x, y: r.kind === 'chair' ? 530 : 514 }, solidsRef.current, { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM });
+    posRef.current = nearestFree({ x: r.kind === 'bed' ? r.x + 60 : r.x, y: r.kind === 'chair' ? CHAIR_FRONT : 514 }, solidsRef.current, { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM });
+    // Back to where it came from: the sprite's get-up frames carry it there (onSeat).
+    seatPath.current = r.kind !== 'bed' && character && !isReduced() ? { floor: posRef.current, spot: r } : null;
     setPos(posRef.current);
     setRest(null);
     clear();
     poke();
   }
   function sitDown(sp: RestSpot) {
+    seatPath.current = sp.kind !== 'bed' && character && !isReduced() ? { floor: { ...posRef.current }, spot: sp } : null;
     setRest(sp);
     setFacing(1);
     clear();
@@ -740,7 +799,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       if (same) return;
     }
     const target = sp.kind === 'bed' ? sp.x + 60 : sp.x;
-    goTo(target, sp.kind === 'chair' ? 530 : 512, () => sitDown(sp));
+    goTo(target, sp.kind === 'chair' ? CHAIR_FRONT : 512, () => sitDown(sp));
   }
   /** Walk by yourself to a spot on the floor (round any furniture), then do something there. */
   function goTo(x: number, y: number, arrive: () => void) {
@@ -801,9 +860,11 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         return;
       }
       if (restRef.current) standUp();
-      goTo(chair.x, 530, () => {
+      goTo(chair.x, CHAIR_FRONT, () => {
         sitDown(chair);
-        open();
+        // Let the sit-down and the swivel to the screen play first, then open the discovery.
+        if (chair.desk && character && !isReduced()) setTimeout(() => onUseDesk?.(), DESK_IN_MS + 150);
+        else open();
       });
       return;
     }
@@ -863,6 +924,24 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   // Until you look around, the camera frames the character where it is (e.g. asleep in bed at night).
   const tx0 = pan ?? (rest ? clampX(size.w * frameAt - rest.x * k) : centreX);
 
+  /** Where the character is while sitting down / getting up / scooted in, from the sprite's timeline. */
+  function seatedStyle(seat: Seat) {
+    const sp = seatPath.current ?? (restRef.current && restRef.current.kind !== 'bed' ? { floor: posRef.current, spot: restRef.current } : null);
+    if (!sp) return null;
+    return glideStyle(sp.floor, sp.spot, seat, !!character);
+  }
+  /** Every frame from the sprite (CharacterSprite onSeat): move the body and turn the chair. */
+  function onSeat(seat: Seat) {
+    lastSeat.current = seat;
+    const sp = seatPath.current;
+    const onChair = (sp?.spot.kind ?? restRef.current?.kind) === 'chair';
+    chairApi.current?.set(onChair ? seat.a : 0, onChair ? seat.s : 0);
+    if (!sp) return;
+    const el = charRef.current;
+    if (el) Object.assign(el.style, glideStyle(sp.floor, sp.spot, seat, !!character));
+    // Fully up again: the walk takes over from here.
+    if (!restRef.current && seat.g <= 0.0001) seatPath.current = null;
+  }
   function placeChar() {
     const el = charRef.current;
     if (!el) return;
@@ -884,18 +963,35 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   function walk(dx: number, dy: number) {
     if (restRef.current) standUp();
     held.current = { dx, dy };
-    if (dx) setFacing(dx > 0 ? 1 : -1);
-    setMoving(true);
+    // Still getting up: wait for that to finish, then set off.
+    const wait = upUntil.current - performance.now();
+    let started = wait <= 0;
+    if (started && dx) setFacing(dx > 0 ? 1 : -1);
+    if (started) setMoving(true);
     cancelAnimationFrame(walkRaf.current);
     let last = performance.now();
     // Speeds up over the first moment (2026-12-03) instead of going from standing to full speed
     // in one frame, which looked like the character was yanked along.
-    const t0 = last;
-    // The camera glides after the character instead of snapping to it.
-    let camX = tx0;
+    let t0 = last;
+    // The camera glides after the character instead of snapping to it. It starts from where the
+    // camera really is: the keyboard handler is set up once, so its idea of the framing could be
+    // from long ago, and the camera jumped across the room on the first arrow press (2026-12-06).
+    const shown = /translate3d\((-?[\d.]+)px/.exec(cameraRef.current?.style.transform ?? '');
+    let camX = shown ? Number(shown[1]) : tx0;
     const step = (t: number) => {
       const h = held.current;
       if (!h) return;
+      if (!started) {
+        if (t < upUntil.current) {
+          last = t;
+          walkRaf.current = requestAnimationFrame(step);
+          return;
+        }
+        started = true;
+        t0 = last = t;
+        if (h.dx) setFacing(h.dx > 0 ? 1 : -1);
+        setMoving(true);
+      }
       const dt = Math.min(0.05, (t - last) / 1000);
       last = t;
       const p = posRef.current;
@@ -1111,7 +1207,17 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           transition: moving || drag.current?.moved || inertia.current ? 'none' : CAMERA_EASE,
         }}
       >
-        <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} />
+        <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} noChair={swivel} />
+        {swivel && sceneHide !== 'slot:chair' && (
+          <DeskChair
+            ref={chairApi}
+            item={chairItem}
+            time={time}
+            screenOn={decorFor(world, 'tech').model !== 'none'}
+            initial={rest?.kind === 'chair' && lifeState === 'desk' ? { a: 180, s: 1 } : { a: 0, s: 0 }}
+            dim={!!focus && focus !== 'chair'}
+          />
+        )}
         {/* Seasonal ambience (Christmas snow and lights), drawn over the room, never saved into it. */}
         {season && <EventLayer ev={season} win={windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)} dark={light.dark} />}
         {/* Daylight layer over the room and the character, so both share the same light. It glides
@@ -1148,12 +1254,21 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           </span>
         )}
 
+        {/* at the desk the screen is on: a soft flickering glow while you work (2026-12-06) */}
+        {lifeState === 'desk' && decorFor(world, 'tech').model !== 'none' && (
+          <span
+            aria-hidden="true"
+            className="room-screen-glow absolute pointer-events-none"
+            style={{ left: `${(880 / ROOM_W) * 100}%`, top: `${(240 / ROOM_H) * 100}%`, width: `${(220 / ROOM_W) * 100}%`, height: `${(110 / ROOM_H) * 100}%`, zIndex: 590 }}
+          />
+        )}
+
         {/* your character: standing on the rug, sitting, or asleep in bed */}
         {(character || children) && (
           <div
             ref={charRef}
-            className={`absolute pointer-events-none ${rest ? 'room-rest' : ''} ${decorating || editing ? 'opacity-40' : ''}`}
-            style={rest ? restStyle(rest, !!character) : charStyle(posRef.current, !!character)}
+            className={`absolute pointer-events-none ${rest && !(character && rest.kind !== 'bed') ? 'room-rest' : leaving && !character ? 'room-unrest' : ''} ${decorating || editing ? 'opacity-40' : ''}`}
+            style={(character && seatPath.current ? seatedStyle(lastSeat.current) : null) ?? (rest ? restStyle(rest, !!character) : charStyle(posRef.current, !!character))}
           >
             {moment?.say && !moving && (
               <span key={moment.key} className="room-bubble-say absolute left-1/2 -translate-x-1/2 -translate-y-full z-[1]" style={{ top: character ? '22%' : '-0.5rem' }} aria-hidden="true">
@@ -1168,6 +1283,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
             <div style={{ transform: lifeState === 'sleep' ? 'rotate(-90deg)' : `scaleX(${facing})` }}>
               {character ? (
                 <CharacterSprite
+                  onSeat={onSeat}
                   look={character.look}
                   mood={character.mood}
                   base={animBase}
@@ -1418,7 +1534,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
  * memoised component (2026-11-27) so walking, the walk pad, looking around and the character's
  * animations never re-render the thousands of shapes in it: it only redraws when the room changes.
  */
-const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books, dropped, hide, lit: litKeys }: { world: WorldState; time: TimeOfDay; focus: DecorSlot | null; trophies: number; books: number; dropped: Dropped | null; hide?: string; lit: string }) {
+const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books, dropped, hide, lit: litKeys, noChair = false }: { world: WorldState; time: TimeOfDay; focus: DecorSlot | null; trophies: number; books: number; dropped: Dropped | null; hide?: string; lit: string; noChair?: boolean }) {
   const property = PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0];
   const night = time === 'night';
   const win = windowRect(property.tier);
@@ -1428,7 +1544,7 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
   const lit = new Set(litKeys ? litKeys.split(',') : []);
   const lights = lightsFor(get, win, layout, lit, night || time === 'dusk');
   const svgRef = useRef<SVGSVGElement>(null);
-  const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', world.decor, world.tints, layout, time, focus, trophies, books, hide, litKeys]), PX_W, PX_H);
+  const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', world.decor, world.tints, layout, time, focus, trophies, books, hide, litKeys, noChair]), PX_W, PX_H);
   // Cross-fade when only the time of day changed (overhaul stage 3).
   const [fadeFrom, setFadeFrom] = useState<string | null>(null);
   const lastArt = useRef<{ time: TimeOfDay; pixels: string | null }>({ time, pixels: null });
@@ -1488,7 +1604,7 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
           {standing.filter((x) => x.bottom < 470).map(drawPlaced)}
           {fixed.map((s) => (
             <g key={s} opacity={dimmed(s) ? 0.35 : 1}>
-              {hide !== `slot:${s}` && (
+              {hide !== `slot:${s}` && !(noChair && s === 'chair') && (
                 <Placed slot={s} item={get(s)} dropped={dropped}>
                   <SlotArt item={get(s)} night={s === 'light' ? lit.has('light') : night} trophies={trophies} books={books} win={win} />
                 </Placed>
@@ -1599,6 +1715,33 @@ function Joystick({ side, onMove, onEnd }: { side: 'left' | 'right'; onMove: (dx
       <span ref={knob} className="room-stick-knob" style={{ transform: 'translate(-50%, -50%)' }} aria-hidden="true" />
     </div>
   );
+}
+
+/** In front of the desk chair, where the character stands before sitting down (just clear of its base). */
+const CHAIR_FRONT = 522;
+
+/**
+ * Between standing on the floor spot (g = 0) and sitting in the seat (g = 1), scooted in to the desk
+ * by s (2026-12-06). Position and size are blended in room units, so it is one smooth movement
+ * that the sprite's sit-down frames play over, instead of a CSS slide that ran on its own clock.
+ */
+function glideStyle(floor: { x: number; y: number }, spot: RestSpot, seat: Seat, big: boolean) {
+  const fw = (big ? CHAR_W : 172) * (0.92 + ((floor.y - 500) / 52) * 0.16);
+  const sw = (big ? CHAR_W : 172) * spot.scale * (1 - 0.03 * seat.s);
+  const below = (w: number) => (big ? (w / SPRITE_W) * (SPRITE_H - HEADROOM - 30) : 0);
+  const g = Math.min(1, Math.max(0, seat.g));
+  const fy = floor.y + below(fw);
+  const sy = spot.y - seat.s * SCOOT + below(sw);
+  const x = floor.x + (spot.x - floor.x) * g;
+  const y = fy + (sy - fy) * g;
+  const w = fw + (sw - fw) * g;
+  return {
+    left: `${(x / ROOM_W) * 100}%`,
+    bottom: `${((ROOM_H - y) / ROOM_H) * 100}%`,
+    width: `${(w / ROOM_W) * 100}%`,
+    transform: 'translateX(-50%)',
+    zIndex: g > 0 ? '600' : String(Math.round(floor.y)),
+  };
 }
 
 /** Where the character stands: further back is a little smaller. */

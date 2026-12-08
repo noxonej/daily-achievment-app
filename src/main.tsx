@@ -5,8 +5,16 @@ import '@fontsource/space-grotesk/latin-600.css'
 import '@fontsource/space-grotesk/latin-700.css'
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/outfit'
+import '@fontsource/space-grotesk/latin-ext-500.css'
+import '@fontsource/space-grotesk/latin-ext-600.css'
+import '@fontsource/space-grotesk/latin-ext-700.css'
 import '@fontsource/jersey-15/latin-400.css'
+// Lithuanian letters (ą č ę ė į š ų ū ž) live in the latin-ext subset. Each subset has its own
+// unicode-range, so phones only download it when such a letter is on screen.
+import '@fontsource/jersey-15/latin-ext-400.css'
 import '@fontsource/silkscreen/latin-400.css'
+// Silkscreen has no Lithuanian letters: Pixelify Sans fills those in, so labels stay pixel.
+import '@fontsource/pixelify-sans/latin-ext-400.css'
 import './index.css'
 import './lib/startupCleanup'
 import './lib/install'

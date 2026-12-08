@@ -1,4 +1,5 @@
 import type { DerivedStats } from '../lib/types';
+import { L } from '../lib/lang';
 import { Coin } from '../components/Coin';
 import { Icon } from '../components/Icon';
 import type { Unlock } from './catalog';
@@ -11,7 +12,7 @@ export function Requirements({ unlock, stats, compact = false }: { unlock: Unloc
       <ul className={`mt-2 flex flex-wrap gap-1.5 ${compact ? 'text-[10px]' : 'text-[11px]'}`}>
         <li className="flex items-center gap-1 rounded-full px-2 py-0.5 font-semibold bg-violet-500/15 text-violet-200">
           <Icon name="df:chest" size={10} />
-          Chest drop only
+          {L('Chest drop only', 'Tik iš skrynios')}
         </li>
       </ul>
     );

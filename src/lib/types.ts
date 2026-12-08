@@ -47,6 +47,19 @@ export interface Quest {
   verify?: QuestVerify;
   /** Today's Discover quest (2026-12-01): its id in data/discover.ts (learning ones end with a question). */
   discoverId?: string;
+  /**
+   * A generated challenge (quest overhaul, 2026-12-06): its pool id, difficulty tier (0 easy …
+   * 3 advanced), the day or week it belongs to, and the language its text was written in.
+   */
+  gen?: GenRef;
+}
+
+export interface GenRef {
+  id: string;
+  tier: 0 | 1 | 2 | 3;
+  /** Day key (daily) or week key (weekly) this instance belongs to. */
+  key: string;
+  lang?: string;
 }
 
 /** 'timer' = a session quest (training, reading...) that ends with a "how did it go?" check-in. */
@@ -54,7 +67,7 @@ export type QuestVerify = 'timer' | 'photo' | 'check';
 
 /** Proof that a quest was really done (overhaul stage 1). */
 export interface Proven {
-  kind: 'timer' | 'photo' | 'steps' | 'checkin' | 'quiz';
+  kind: 'timer' | 'photo' | 'steps' | 'checkin' | 'quiz' | 'answer';
   /** Quiz: wrong answers before the right one. */
   wrong?: number;
   /** Check-in: how the session went. */
@@ -161,6 +174,10 @@ export interface DayLog {
   xpBoost?: number;
   /** Legendary collection XP bonus (percent) that applied to this day. */
   bonusPct?: number;
+  /** Extra XP today from item rarity bonuses (lib/perks.ts). */
+  perkXp?: number;
+  /** Item bonus percent stamped per quest when it was ticked. */
+  perkPct?: Record<string, number>;
   /** Daily quests swapped for something else today (Quest Swap), keyed by the original quest id. */
   swaps?: Record<string, { title: string; description?: string; icon: string }>;
   /** Daily quests skipped with a Skip Pass: they count as done for streaks and perfect days, but give no XP. */
@@ -546,6 +563,8 @@ export interface VehicleSale {
   coins: number;
   /** ISO time of the sale. */
   at: string;
+  /** Given away for free (coins is 0). A free starter you gave away is no longer owned (2026-12-06). */
+  gift?: boolean;
 }
 
 /** One decoration placed in the room; x/y = top-left in room units, s = size (wall art). */
@@ -670,6 +689,28 @@ export interface AppState {
   knowledge?: { read: Record<string, string> };
   /** Boosts you own and the ones running (2026-12-03, optional). */
   boosts?: Boosts;
+  /** Generated challenges (quest overhaul, 2026-12-06, optional). */
+  gen?: GenState;
+}
+
+/** Generated challenges: your favourite category, what was offered, and weekly/monthly sets. */
+export interface GenState {
+  /** Favourite category: one challenge a day comes from it. */
+  fav?: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health';
+  /** Pool ids offered per day (last 60 days), including ones rerolled away. */
+  offers: Record<string, string[]>;
+  /** The day the daily reroll was used. */
+  reroll?: string;
+  /** Weekly ("2026-W49") and monthly ("2026-12") challenge sets. */
+  periods?: Record<string, GenPeriod>;
+}
+
+export interface GenPeriod {
+  items: Array<{ id: string; tier: 0 | 1 | 2 | 3 }>;
+  /** Collected challenges: id → XP given. */
+  claimed?: Record<string, number>;
+  /** Answers given when collecting (e.g. the book you finished). */
+  notes?: Record<string, string>;
 }
 
 /** A challenge quest: what to do each day. */

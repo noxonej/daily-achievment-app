@@ -13,10 +13,22 @@ import type { ArmPose, Rig } from '../../components/PixelAvatar';
  * whole sprite by whole pixels.
  */
 
-export type Base = 'idle' | 'walk' | 'run' | 'sit' | 'sleep';
-export type ClipName = 'jump' | 'celebrate' | 'cheer' | 'wave' | 'look' | 'stretch' | 'yawn' | 'nod' | 'hop' | 'reach' | 'dance' | 'flex' | 'bow' | 'clap' | 'think' | 'shrug' | 'salute' | 'none';
+/** 'desk' (2026-12-06): sitting at the desk, seen from behind, typing away at the computer. */
+export type Base = 'idle' | 'walk' | 'run' | 'sit' | 'desk' | 'sleep';
+export type ClipName = 'jump' | 'celebrate' | 'cheer' | 'wave' | 'look' | 'stretch' | 'yawn' | 'nod' | 'hop' | 'reach' | 'dance' | 'flex' | 'bow' | 'clap' | 'think' | 'shrug' | 'salute' | 'deskStretch' | 'deskScratch' | 'deskLook' | 'deskNod' | 'none';
 
 const D: [ArmPose, ArmPose] = ['down', 'down'];
+
+/**
+ * A pose plus how the body is placed (2026-12-06). `seat` says sitting or standing and `view`
+ * front or back; leave them out and the base decides (sitting for sit/desk, from behind at the
+ * desk). Getting into and out of a seat sets them per frame, so the body turns and lowers itself
+ * instead of popping from one picture to the other.
+ */
+export type Frame = Rig;
+
+const BK = { view: 'back', seat: true } as const;
+const TY: [ArmPose, ArmPose] = ['type', 'type'];
 
 /** Every pose the character can hold. */
 export const FRAMES = {
@@ -76,13 +88,65 @@ export const FRAMES = {
   liftR: { arms: ['down', 'fwd'] },
   // Getting going: weight forward before the first stride, and one calmer step when stopping.
   lean: { legs: [{}, { lift: 1 }], arms: ['fwd', 'back'] },
-} satisfies Record<string, Rig>;
+  // Sitting down on a couch or chair, and getting up again (2026-12-06): knees bend, the body
+  // drops into the seat with a small squash, and on the way up it leans forward first.
+  sitBend: { seat: false, view: 'front', body: 1, arms: ['fwd', 'fwd'] },
+  sitLow: { seat: false, view: 'front', body: 2, arms: ['fwd', 'fwd'] },
+  sitLand: { seat: true, view: 'front', body: 1, arms: ['fwd', 'fwd'] },
+  sitDone: { seat: true, view: 'front' },
+  riseLean: { seat: true, view: 'front', body: 1, head: 1, arms: ['fwd', 'fwd'] },
+  standFront: { seat: false, view: 'front' },
+  // At the desk, seen from behind: turn to the desk, lower onto the chair, scoot in, type.
+  turnDesk: { seat: false, view: 'front', headX: 1, eyes: 'side' },
+  backStand: { seat: false, view: 'back' },
+  backBend: { seat: false, view: 'back', body: 1 },
+  backLow: { seat: false, view: 'back', body: 2 },
+  backLand: { ...BK, body: 1 },
+  backSit: { ...BK },
+  backBreath: { ...BK, body: -1 },
+  // Typing: hands on the keys (elbows out), one elbow lifts a pixel on each key press.
+  type1: { ...BK, arms: ['type', 'typeUp'] },
+  type2: { ...BK, arms: ['typeUp', 'type'] },
+  typeRest: { ...BK, arms: TY },
+  typeRead: { ...BK, arms: TY, head: 1 },
+  typePeer: { ...BK, arms: TY, headX: 1 },
+  deskReach: { ...BK, body: 1, arms: TY },
+  deskArmsOut: { ...BK, arms: ['out', 'out'] },
+  deskStretch: { ...BK, body: -1, arms: ['up', 'up'] },
+  deskScratch: { ...BK, arms: ['type', 'scratch'] },
+  deskScratch2: { ...BK, headX: -1, arms: ['type', 'scratch'] },
+  deskTurn: { ...BK, headX: -1 },
+  // Turning round on a swivel chair (2026-12-06 PC rework): one view per part of the turn, picked
+  // from the chair's angle (see viewAt), so the body always faces the way the seat faces.
+  swFront: { seat: true, view: 'front' },
+  swFront3q: { seat: true, view: 'front', headX: 1, eyes: 'side' },
+  swSide: { seat: true, view: 'side' },
+  swBack3q: { seat: true, view: 'back', headX: 1 },
+  swBack: { seat: true, view: 'back' },
+  // Sitting facing out, a look over the shoulder at the computer before turning to it.
+  glance: { seat: true, view: 'front', headX: 1, eyes: 'side', arms: ['fwd', 'fwd'] },
+  // Swivelled round on the chair to face you.
+  faceTurn: { seat: true, view: 'front', headX: 1, eyes: 'side' },
+  faceSit: { seat: true, view: 'front' },
+  faceWave1: { seat: true, view: 'front', arms: ['down', 'up'] },
+  faceWave2: { seat: true, view: 'front', arms: ['down', 'wave'] },
+} satisfies Record<string, Frame>;
 
 export type FrameId = keyof typeof FRAMES;
 
 export interface Step {
-  f: FrameId;
+  /** The pose, or 'turn': the view that matches the chair's angle at that moment. */
+  f: FrameId | 'turn';
   ms: number;
+  /**
+   * Where the seat is at the END of this step (2026-12-06): a = chair angle (0 faces you, 180 the
+   * desk), g = how far from the floor spot into the seat (0–1), s = how far scooted in to the
+   * desk (0–1). Left out = stays as it is. In between they ease, so body, chair and position move
+   * as one.
+   */
+  a?: number;
+  g?: number;
+  s?: number;
   /** Mirror the sprite for this step (looking the other way). */
   flip?: boolean;
   /** A face for this step only. */
@@ -99,6 +163,8 @@ interface Clip {
   priority: number;
   /** Plays while sitting (arms and head only). */
   seated?: boolean;
+  /** Its steps turn the swivel chair (Step.a / s), and 'turn' steps pick the view from the angle. */
+  turns?: boolean;
 }
 
 /** Base loops. Walk/run cadence matches the walking speed in the room (see Room.tsx). */
@@ -124,11 +190,166 @@ export const LOOPS: Record<Base, Step[]> = {
     { f: 'stand', ms: 1500 },
     { f: 'inhale', ms: 1200 },
   ],
+  // At the desk (2026-12-06): typing in bursts like a real person, with pauses to read the screen.
+  desk: [
+    { f: 'type1', ms: 120 },
+    { f: 'type2', ms: 110 },
+    { f: 'type1', ms: 130 },
+    { f: 'type2', ms: 110 },
+    { f: 'type1', ms: 120 },
+    { f: 'typeRest', ms: 480 },
+    { f: 'type2', ms: 120 },
+    { f: 'type1', ms: 110 },
+    { f: 'type2', ms: 130 },
+    { f: 'typeRest', ms: 300 },
+    { f: 'typeRead', ms: 1100 },
+    { f: 'typeRest', ms: 260 },
+    { f: 'type1', ms: 110 },
+    { f: 'type2', ms: 120 },
+    { f: 'type1', ms: 110 },
+    { f: 'type2', ms: 120 },
+    { f: 'type1', ms: 110 },
+    { f: 'type2', ms: 120 },
+    { f: 'typeRest', ms: 700 },
+    { f: 'backBreath', ms: 900 },
+    { f: 'typePeer', ms: 800 },
+    { f: 'typeRest', ms: 300 },
+  ],
   sleep: [
     { f: 'stand', ms: 1800 },
     { f: 'inhale', ms: 1800 },
   ],
 };
+
+/**
+ * Getting into and out of a seat (2026-12-06, PC rework later that day). These play once when the
+ * base changes. Each step says where the seat is at its end (see Step), and the room moves the
+ * character and turns the chair from the same numbers, so there is one clock for all of it.
+ *
+ * The desk: sit down facing out, glance at the computer, then the chair and the body swivel round
+ * together (ease in, ease out, a little settle past the end like a real chair), scoot in, hands on
+ * the keys. Getting up is the same backwards.
+ */
+export const BRIDGES = {
+  sitIn: [
+    { f: 'sitBend', ms: 100, g: 0.35 },
+    { f: 'sitLow', ms: 120, g: 0.8 },
+    { f: 'sitLand', ms: 120, g: 1 },
+    { f: 'sitDone', ms: 80 },
+  ],
+  sitOut: [
+    { f: 'riseLean', ms: 110 },
+    { f: 'sitLow', ms: 100, g: 0.55 },
+    { f: 'sitBend', ms: 100, g: 0.15 },
+    { f: 'standFront', ms: 70, g: 0 },
+  ],
+  deskIn: [
+    { f: 'sitBend', ms: 110, g: 0.35, a: 0, s: 0 },
+    { f: 'sitLow', ms: 130, g: 0.8 },
+    { f: 'sitLand', ms: 120, g: 1 },
+    { f: 'sitDone', ms: 120 },
+    { f: 'glance', ms: 200 },
+    { f: 'turn', ms: 980, a: 180 },
+    { f: 'backSit', ms: 90 },
+    { f: 'deskReach', ms: 280, s: 1 },
+    { f: 'typeRest', ms: 200 },
+  ],
+  deskOut: [
+    { f: 'typeRest', ms: 90 },
+    { f: 'backSit', ms: 260, s: 0, g: 1 },
+    { f: 'turn', ms: 900, a: 0 },
+    { f: 'sitDone', ms: 110 },
+    { f: 'riseLean', ms: 120 },
+    { f: 'sitLow', ms: 110, g: 0.55 },
+    { f: 'sitBend', ms: 110, g: 0.15 },
+    { f: 'standFront', ms: 80, g: 0 },
+  ],
+} satisfies Record<string, Step[]>;
+
+/** How long sitting down at the desk takes, up to the hands on the keys. */
+export const DESK_IN_MS = BRIDGES.deskIn.reduce((n, s) => n + s.ms, 0);
+/** How long getting up takes; the room waits this long before walking off. */
+export const getUpMs = (from: Base) => total(from === 'desk' ? BRIDGES.deskOut : BRIDGES.sitOut);
+/** @deprecated use getUpMs: the longest way up. */
+export const GET_UP_MS = Math.max(...[BRIDGES.sitOut, BRIDGES.deskOut].map((b) => b.reduce((n, s) => n + s.ms, 0)));
+
+/** The swivel chair and how far into the seat the body is, at one moment. */
+export interface Seat {
+  /** Chair angle in degrees: 0 faces you, 90 faces right, 180 faces the desk. */
+  a: number;
+  /** 0 = standing on the floor spot, 1 = in the seat. */
+  g: number;
+  /** 0 = at the chair's spot, 1 = scooted in to the desk. */
+  s: number;
+}
+
+/** Which way the body looks for a chair angle: front, three-quarter, side, three-quarter back, back. */
+export function viewAt(angle: number): FrameId {
+  const a = ((angle % 360) + 360) % 360;
+  const d = a > 180 ? 360 - a : a;
+  if (d < 24) return 'swFront';
+  if (d < 66) return 'swFront3q';
+  if (d < 114) return 'swSide';
+  if (d < 156) return 'swBack3q';
+  return 'swBack';
+}
+
+const easeInOut = (u: number) => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+/**
+ * A chair turning (2026-12-06): pushes off slowly, turns, slows down, swings a few degrees past
+ * where it stops and settles back, like a real swivel chair. 0 → 1 at the ends.
+ */
+export function swivelEase(u: number): number {
+  const x = Math.min(1, Math.max(0, u));
+  const base = x < 0.5 ? 4 * x * x * x : 1 - (-2 * x + 2) ** 3 / 2;
+  const over = x > 0.62 ? 0.035 * Math.sin((Math.PI * (x - 0.62)) / 0.38) : 0;
+  return base + over;
+}
+
+/**
+ * The pose for a step at a chair angle: 'turn' follows the angle, and a pose drawn for the other
+ * way round (typing from behind while the chair still faces you, say after getting up half-way
+ * through the turn) gives way to the view the chair really has, so body and chair never disagree.
+ */
+function fitView(f: FrameId | 'turn', a: number): FrameId {
+  if (f === 'turn') return viewAt(a);
+  const v = (FRAMES[f] as Frame).view;
+  const want = viewAt(a);
+  if (v === 'back' && want !== 'swBack') return want;
+  if ((FRAMES[f] as Frame).seat && v === 'front' && want !== 'swFront' && want !== 'swFront3q') return want;
+  return f;
+}
+
+/** Where the seat is `t` ms into these steps, starting from `from`. Pure, for the sprite and the room. */
+export function seatAt(steps: Step[], t: number, from: Seat): { seat: Seat; frame: FrameId } {
+  let acc = 0;
+  let cur = { ...from };
+  for (const st of steps) {
+    const end = acc + st.ms;
+    const next: Seat = { a: st.a ?? cur.a, g: st.g ?? cur.g, s: st.s ?? cur.s };
+    if (t < end) {
+      const u = Math.max(0, (t - acc) / st.ms);
+      const e = easeInOut(u);
+      const seat: Seat = {
+        a: cur.a + (next.a - cur.a) * (st.a != null && st.a !== cur.a ? swivelEase(u) : e),
+        g: cur.g + (next.g - cur.g) * e,
+        s: cur.s + (next.s - cur.s) * e,
+      };
+      return { seat, frame: fitView(st.f, seat.a) };
+    }
+    cur = next;
+    acc = end;
+  }
+  const last = steps[steps.length - 1];
+  return { seat: cur, frame: fitView(last.f, cur.a) };
+}
+
+/** The seat while just sitting there (no bridge playing). */
+export function restingSeat(base: Base): Seat {
+  if (base === 'desk') return { a: 180, g: 1, s: 1 };
+  if (base === 'sit') return { a: 0, g: 1, s: 0 };
+  return { a: 0, g: 0, s: 0 };
+}
 
 const rep = (n: number, steps: Step[]) => Array.from({ length: n }, () => steps).flat();
 
@@ -326,6 +547,66 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'stand', ms: 160 },
     ],
   },
+  // At the desk (2026-12-06): small things people do at a computer.
+  deskStretch: {
+    priority: 1,
+    seated: true,
+    face: 'calm',
+    steps: [
+      { f: 'typeRest', ms: 120 },
+      { f: 'deskArmsOut', ms: 120 },
+      { f: 'deskStretch', ms: 1000 },
+      { f: 'deskArmsOut', ms: 140 },
+      { f: 'backBreath', ms: 240 },
+      { f: 'typeRest', ms: 200 },
+    ],
+  },
+  deskScratch: {
+    priority: 1,
+    seated: true,
+    steps: [
+      { f: 'typeRest', ms: 120 },
+      ...rep(3, [
+        { f: 'deskScratch', ms: 170 },
+        { f: 'deskScratch2', ms: 170 },
+      ]),
+      { f: 'deskScratch', ms: 300 },
+      { f: 'typeRead', ms: 500 },
+    ],
+  },
+  // Pushes back from the desk a little, swivels round with the chair to look at you and waves,
+  // then turns back and scoots in again (2026-12-06: the chair turns too, it used to stay put).
+  deskLook: {
+    priority: 1,
+    seated: true,
+    turns: true,
+    face: 'grin',
+    steps: [
+      { f: 'typeRest', ms: 80 },
+      { f: 'backSit', ms: 220, s: 0.35 },
+      { f: 'turn', ms: 720, a: 12 },
+      { f: 'faceSit', ms: 120 },
+      { f: 'faceWave1', ms: 130 },
+      ...rep(2, [
+        { f: 'faceWave2' as const, ms: 170 },
+        { f: 'faceWave1' as const, ms: 170 },
+      ]),
+      { f: 'faceSit', ms: 280 },
+      { f: 'turn', ms: 720, a: 180 },
+      { f: 'backSit', ms: 120 },
+      { f: 'deskReach', ms: 200, s: 1 },
+      { f: 'typeRest', ms: 120 },
+    ],
+  },
+  // Nodding along to music.
+  deskNod: {
+    priority: 1,
+    seated: true,
+    steps: [...rep(5, [
+      { f: 'typeRead', ms: 230 },
+      { f: 'typeRest', ms: 230 },
+    ])],
+  },
   none: { priority: 0, seated: true, steps: [{ f: 'stand', ms: 1200 }] },
 };
 
@@ -354,6 +635,8 @@ export interface Sample {
   face?: string;
   /** The clip playing now, if any. */
   clip: ClipName | null;
+  /** Swivel chair angle and how far into the seat (2026-12-06). */
+  seat: Seat;
 }
 
 /**
@@ -385,6 +668,10 @@ export class Animator {
   private baseT0 = 0;
   private settleUntil = 0;
   private leanUntil = 0;
+  /** Sitting down or getting up: plays before the base loop (see BRIDGES). */
+  private bridge: { steps: Step[]; t0: number; length: number; from: Seat } | null = null;
+  /** Where the seat was at the last sample, so a new bridge starts from there (no snapping). */
+  private seatNow: Seat = { a: 0, g: 0, s: 0 };
   private clip: { name: ClipName; t0: number; length: number } | null = null;
   /** With reduced motion: no bobbing, bouncing or arcs, only faces and arm poses. */
   reduced: boolean;
@@ -424,8 +711,24 @@ export class Animator {
     this.leanUntil = !loops(prev) && loops(next) && !this.reduced ? now + 90 : 0;
     // ...and the stride itself starts once the lean is done, on its first frame.
     if (this.leanUntil) this.baseT0 = this.leanUntil;
+    // Sitting down / getting up (2026-12-06): a few in-between frames instead of a pop.
+    const seated = (b: Base) => b === 'sit' || b === 'desk';
+    let bridge: Step[] | null = null;
+    if (!this.reduced) {
+      if (seated(next) && !seated(prev) && prev !== 'sleep') bridge = next === 'desk' ? BRIDGES.deskIn : BRIDGES.sitIn;
+      else if (seated(prev) && next === 'idle') bridge = prev === 'desk' ? BRIDGES.deskOut : BRIDGES.sitOut;
+    }
+    // A bridge starts from wherever the seat is now: getting up half-way through sitting down
+    // turns back from the angle the chair has reached instead of jumping (2026-12-06).
+    const from: Seat = bridge ? { ...this.seatNow, ...(seated(prev) || this.bridge ? {} : { a: 0, g: 0, s: 0 }) } : this.seatNow;
+    this.bridge = bridge ? { steps: bridge, t0: now, length: total(bridge), from } : null;
+    if (!bridge) this.seatNow = restingSeat(next);
+    if (bridge) {
+      this.baseT0 = now + total(bridge);
+      this.settleUntil = 0;
+    }
     // Starting to move (or lying down) cuts off a gesture; a jump can carry on into a walk.
-    if (this.clip && (next === 'sleep' || (loops(next) && this.clip.name !== 'jump') || (next === 'sit' && !CLIPS[this.clip.name].seated))) this.clip = null;
+    if (this.clip && (next === 'sleep' || (loops(next) && this.clip.name !== 'jump') || (seated(next) && !CLIPS[this.clip.name].seated))) this.clip = null;
     this.base = next;
   }
 
@@ -433,7 +736,7 @@ export class Animator {
   play(name: ClipName, now: number): boolean {
     const c = CLIPS[name];
     if (this.base === 'sleep' && name !== 'none') return false;
-    if (this.base === 'sit' && !c.seated) return false;
+    if ((this.base === 'sit' || this.base === 'desk') && !c.seated) return false;
     if (this.moving && name !== 'jump') return false;
     if (this.clip && now - this.clip.t0 < this.clip.length && CLIPS[this.clip.name].priority > c.priority) return false;
     this.clip = { name, t0: now, length: total(c.steps) };
@@ -445,7 +748,23 @@ export class Animator {
     this.clip = null;
   }
 
+  /** True while sitting down or getting up. */
+  get bridging(): boolean {
+    return !!this.bridge;
+  }
+
   sample(now: number): Sample {
+    const br = this.bridge;
+    if (br) {
+      const t = now - br.t0;
+      if (t < br.length) {
+        const { seat, frame } = seatAt(br.steps, Math.max(0, t), br.from);
+        this.seatNow = seat;
+        return { frame, lift: 0, flip: false, clip: null, seat };
+      }
+      this.bridge = null;
+      this.seatNow = restingSeat(this.base);
+    }
     const clip = this.clip;
     if (clip) {
       const t = now - clip.t0;
@@ -464,17 +783,30 @@ export class Animator {
             const u = (t - start) / len;
             if (u > 0 && u < 1) lift = Math.max(lift, arc(u) * h);
           }
-        let frame = this.reduced && s.f !== 'lookR' ? ('stand' as FrameId) : s.f;
-        if (this.moving) frame = at(LOOPS[this.base], (now - this.baseT0) % total(LOOPS[this.base])).f;
-        return { frame, lift, flip: !!s.flip, face: s.face ?? def.face, clip: clip.name };
+        let frame: FrameId = this.reduced && s.f !== 'lookR' ? 'stand' : s.f === 'turn' ? viewAt(this.seatNow.a) : s.f;
+        if (this.moving) {
+          const lf = at(LOOPS[this.base], (now - this.baseT0) % total(LOOPS[this.base])).f;
+          frame = lf === 'turn' ? viewAt(this.seatNow.a) : lf;
+        }
+        let seat = this.seatNow;
+        if (def.turns) {
+          // A clip that turns the chair (deskLook): the same timeline as getting in and out.
+          const r = seatAt(def.steps, t, restingSeat(this.base));
+          seat = r.seat;
+          if (!this.reduced) frame = r.frame;
+        }
+        this.seatNow = seat;
+        return { frame, lift, flip: !!s.flip, face: s.face ?? def.face, clip: clip.name, seat };
       }
     }
-    if (now < this.settleUntil && !this.reduced) return { frame: 'settle', lift: 0, flip: false, clip: null };
-    if (now < this.leanUntil && this.moving) return { frame: 'lean', lift: 0, flip: false, clip: null };
-    if (this.reduced && !this.moving) return { frame: 'stand', lift: 0, flip: false, clip: null };
+    const seat = this.seatNow;
+    if (now < this.settleUntil && !this.reduced) return { frame: 'settle', lift: 0, flip: false, clip: null, seat };
+    if (now < this.leanUntil && this.moving) return { frame: 'lean', lift: 0, flip: false, clip: null, seat };
+    if (this.reduced && !this.moving) return { frame: this.base === 'desk' ? 'typeRest' : 'stand', lift: 0, flip: false, clip: null, seat };
     const loop = LOOPS[this.base];
     const t = (now - this.baseT0) % total(loop);
-    return { frame: at(loop, t < 0 ? 0 : t).f, lift: 0, flip: false, clip: null };
+    const f = at(loop, t < 0 ? 0 : t).f;
+    return { frame: f === 'turn' ? viewAt(seat.a) : f, lift: 0, flip: false, clip: null, seat };
   }
 }
 

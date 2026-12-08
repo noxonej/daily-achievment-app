@@ -166,3 +166,17 @@ describe('rotation', () => {
     }
   });
 });
+
+describe('the Discover switch', () => {
+  it('off and on again keeps today’s challenges (they used to vanish until tomorrow)', () => {
+    const on = reducer({ ...createInitialState(), onboarded: true, wildcardEnabled: true, quests: [] }, { type: 'SYNC_WILDCARD' });
+    const gens = (s: typeof on) => s.quests.filter((q) => q.gen).map((q) => q.id).sort();
+    expect(gens(on).length).toBeGreaterThan(0);
+    const off = reducer(reducer(on, { type: 'SET_WILDCARD_ENABLED', enabled: false }), { type: 'SYNC_WILDCARD' });
+    expect(off.quests.some((q) => q.wildcardDate && !q.gen)).toBe(false);
+    expect(gens(off)).toEqual(gens(on));
+    const back = reducer(reducer(off, { type: 'SET_WILDCARD_ENABLED', enabled: true }), { type: 'SYNC_WILDCARD' });
+    expect(gens(back)).toEqual(gens(on));
+    expect(back.quests.some((q) => q.wildcardDate && !q.gen)).toBe(true);
+  });
+});

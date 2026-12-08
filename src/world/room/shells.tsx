@@ -82,6 +82,33 @@ const SHELLS: Record<string, () => ReactNode> = {
       <path d={`M${W - 470} 0 L${W} 360`} stroke="#3b2416" strokeWidth={6} />
     </g>
   ),
+  /** Lighthouse Loft (2026-12-07): red and white bands up top, brass portholes and a ship's wheel. */
+  lighthouse: () => (
+    <g>
+      {Array.from({ length: 12 }, (_, i) => (
+        <rect key={i} x={i * 100} y={0} width={100} height={22} fill={i % 2 ? '#f8fafc' : '#b91c1c'} />
+      ))}
+      <rect x={0} y={22} width={W} height={4} fill="#7c2d12" />
+      {[150, 1050].map((cx) => (
+        <g key={cx}>
+          <circle cx={cx} cy={312} r={34} fill="#b08d3c" />
+          <circle cx={cx} cy={312} r={26} fill="#7fb6d9" />
+          <circle cx={cx - 8} cy={304} r={7} fill="#fff" opacity={0.5} />
+          {Array.from({ length: 8 }, (_, i) => (
+            <circle key={i} cx={cx + Math.cos((i * Math.PI) / 4) * 30} cy={312 + Math.sin((i * Math.PI) / 4) * 30} r={2.4} fill="#7a5b1f" />
+          ))}
+        </g>
+      ))}
+      <g transform="translate(330 130)">
+        <circle r={30} fill="none" stroke="#7c4a23" strokeWidth={6} />
+        <circle r={8} fill="#7c4a23" />
+        {Array.from({ length: 8 }, (_, i) => (
+          <path key={i} d={`M0 0 L${Math.cos((i * Math.PI) / 4) * 42} ${Math.sin((i * Math.PI) / 4) * 42}`} stroke="#7c4a23" strokeWidth={5} strokeLinecap="round" />
+        ))}
+      </g>
+      <rect x={0} y={WALL_H - 44} width={W} height={6} fill="#b08d3c" />
+    </g>
+  ),
   /** Parkside Studio: clean crown moulding and a picture rail. */
   studio: () => (
     <g>

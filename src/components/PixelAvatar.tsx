@@ -74,6 +74,8 @@ const HAIR: Record<string, string[]> = {
   dreads: ['', '', '...H.HH.HH.H', '..HHHHHHHHHH', '.HHHLHHHHLHHH', '.HHHHHHHHHHHH', '.HD.HHHHHH.DH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.D..........D'],
   longdreads: ['', '', '...H.HH.HH.H', '..HHHHHHHHHH', '.HHHLHHHHLHHH', '.HHHHHHHHHHHH', '.HD.HHHHHH.DH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.HD........DH', '.HH........HH', '.D..........D'],
   mullet: ['', '', '', '....HHHHHH', '...HLLHHHHH', '..HHHHHHHHHH', '..HHHHHHHHHH', '..HHHHHHHHHH', '..HH.HH...HH', '.HH........HH', '.HH........HH', '.HH........HH', '.H..........H'],
+  // 2026-12-07: shaggy layers, longer at the sides.
+  wolfcut: ['', '', '...H.HH.HH', '..HHHHHHHHHH', '.HHHLLHHHHHHH', '.HHHHHHHHHHHH', '.HHHHHHHHHHHH', '.HH.HHHHH.HHH', '.HH........HH', '.HH........HH', '.H.H......H.H', '.H..........H'],
   curtains: ['', '', '', '....HHHHHH', '...HHHHHHHH', '..HHHHHHHHHH', '..HHHHHDHHHH', '..HHHH..HHHH', '..HHH....HHH', '..HH......HH', '..H........H'],
 };
 /** Hair that hangs behind the head (drawn first), 14 wide from x=9. */
@@ -84,11 +86,11 @@ const HAIR_BACK: Record<string, string[]> = {
 HAIR_BACK.longdreads = ['', '', '', '', '', 'H.H.HHHHHH.H.H', 'H.H.HHHHHH.H.H', 'HDH.HHHHHH.HDH', 'H.H.HHHHHH.H.H', 'HDH.HHHHHH.HDH', 'H.H.HHHHHH.H.H', 'HDH.HHHHHH.HDH', 'H.H.HHHHHH.H.H', 'D.D.HHHHHH.D.D'];
 HAIR_BACK.clips = HAIR_BACK.long;
 
-function drawHair(g: Grid, rows: string[] | undefined, hair: string) {
+function drawHair(g: Grid, rows: string[] | undefined, hair: string, light = shade(hair, 0.35)) {
   if (!rows) return;
   sprite(g, 9, 0, rows, {
     H: hair,
-    L: shade(hair, 0.35),
+    L: light,
     D: shade(hair, -0.3),
     F: '#fdf2c2',
     A: '#f472b6',
@@ -98,7 +100,7 @@ function drawHair(g: Grid, rows: string[] | undefined, hair: string) {
   // Shade the right edge of the hair a little, like light from the top left.
   for (let y = 0; y < 18; y++)
     for (let x = 9; x < 23; x++) {
-      if (g[y][x] === hair && g[y][x + 1] !== hair && g[y][x + 1] !== shade(hair, 0.35)) g[y][x] = shade(hair, -0.18);
+      if (g[y][x] === hair && g[y][x + 1] !== hair && g[y][x + 1] !== light) g[y][x] = shade(hair, -0.18);
     }
 }
 
@@ -140,6 +142,9 @@ const HATS: Record<string, string[]> = {
   earmuffs: ['', '', '', '.....cccccc', '....c......c', '...c........c', '..CC........CC', '..CC........CC', '..CC........CC'],
   antennae: ['...G........G', '....K......K', '.....K....K', '......K..K'],
   kabuto: ['...Y........Y', '....Y......Y', '.....YCCCCY', '....CCCYYCCC', '...CCCCCCCCCC', '..cCCCCCCCCCCc', '.cc.cccccccc.cc'],
+  // 2026-12-07
+  aviator: ['', '', '.....CCCCCC', '....CCCCCCCC', '...CCCCCCCCCC', '..cKBBKccKBBKc', '..cc........cc', '..cc........cc', '...c........c'],
+  laurel: ['', '', '', '....G......G', '...GY......YG', '..G..........G', '..YG........GY', '...G........G'],
   suncrown: ['.......Y', '...Y...Y...Y', '....Y.YYY.Y', '.Y...YYOYY...Y', '..YYYYYYYYYYY', '....YRYBYRYY', '....YYYYYYYY'],
 };
 /**
@@ -150,7 +155,7 @@ const HATS: Record<string, string[]> = {
  */
 const HAT_PRESSES_HAIR = new Set([
   'cap', 'trucker', 'bandana', 'beanie', 'viking', 'wizard', 'crown', 'bucket', 'beret', 'chefhat', 'cowboy', 'tophat', 'propeller',
-  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown',
+  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown', 'aviator',
 ]);
 const HAT_PAL = (c1: string, c2: string): Record<string, string> => ({
   C: c1,
@@ -206,6 +211,8 @@ const GLASSES: Record<string, string[]> = {
   cateye: ['.K........K', '..KCCKKCCK', '...CC..CC'],
   sport: ['', '.KCCCCCCCCK', '..CC....CC'],
   laser: ['', '.RRRRRRRRRR', '.RWWRRRRWWR'],
+  // 2026-12-07: a VR headset over the eyes, two little sensor lights.
+  vr: ['.KKKKKKKKKK', 'KSCCCCCCCCSK', 'KSCBCCCCBCSK', '.KKKKKKKKKK'],
   diamond: ['.W........W', '..BWBBBBWB', '...BB..BB'],
 };
 
@@ -226,6 +233,9 @@ const PETS: Record<string, string[]> = {
   phoenix: ['...R....', '..YCY...', 'Y.CKC..Y', 'YYCCCCYY', '.YYCCYY.', '..CYYC..', '..RYYR..', '...RR...'],
   butterfly: ['........', 'CC....CC', 'CcC..CcC', 'CCCKKCCC', '.CCKKCC.', 'CcC..CcC', 'CC....CC', '........'],
   pixelpet: ['..CCCC..', '.CCCCCC.', 'CGGGGGGC', 'CGKGGKGC', 'CGGKKGGC', 'CCCCCCCC', 'CYCYCYCC', '.CCCCCC.'],
+  // 2026-12-07
+  owl: ['.C....C.', '.CCCCCC.', 'CWWCCWWC', 'CWKCCKWC', 'CCCYYCCC', '.CccccC.', '.CccccC.', '..Y..Y..'],
+  turtle: ['........', '........', '..dCCd..', '.dCdCdd.', 'dCCdCCdc', 'ddddddcK', '.c..c.cc', '.c..c...'],
   flipphone: ['......K.', '.CCCCCK.', '.CBBBBC.', '.CBBBBC.', '.CCCCCC.', '.CWCWCd.', '.CWCWCd.', '.CCCCCd.'],
 };
 
@@ -270,6 +280,8 @@ const FACES: Record<string, Spec> = {
   cosmic: { eyes: ['cosmic', 'cosmic'], mouth: 'soft' },
   silly: { eyes: ['happy', 'open'], mouth: 'tongue', extra: ['blush'] },
   sparkle: { eyes: ['sparkle', 'sparkle'], mouth: 'soft', extra: ['bling'] },
+  // 2026-12-07: heavy lids, dark stare, flat mouth. Nothing can distract you.
+  lockedin: { eyes: ['focus', 'focus'], brows: 'angry', mouth: 'flat', extra: ['sweat'] },
   /** Only while sleeping in a room (not a wardrobe item). */
   asleep: { eyes: ['closed', 'closed'], mouth: 'soft' },
 };
@@ -287,6 +299,11 @@ function drawEye(g: Grid, kind: string, x: number, inner: number, skinDark: stri
       return;
     case 'closed':
       rect(g, x, 10, 2, 1, EYE);
+      return;
+    case 'focus':
+      rect(g, x, 9, 2, 1, skinDark);
+      rect(g, x, 10, 2, 1, EYE);
+      put(g, ix, 10, '#0b0806');
       return;
     case 'half':
       rect(g, x, 9, 2, 1, skinDark);
@@ -470,7 +487,8 @@ function outfitLook(item: AvatarItem): OutfitLook {
   if (s === 'space') Object.assign(base, { pants: '#e2e8f0', boots: '#94a3b8' });
   if (s === 'armor' || s === 'dragonarmor') Object.assign(base, { pants: c2 === '#facc15' ? '#3f1d1d' : '#64748b', boots: '#334155' });
   if (s === 'hero') Object.assign(base, { pants: c1, boots: c2, cape: c2 });
-  if (['robe', 'lab', 'chef', 'pirate'].includes(s)) base.coat = s === 'robe' ? 5 : 3;
+  if (['robe', 'lab', 'chef', 'pirate', 'trench'].includes(s)) base.coat = s === 'robe' ? 5 : 3;
+  if (s === 'trench') Object.assign(base, { pants: '#334155', boots: '#3b2a1e' });
   if (s === 'robe') base.cape = shade(c1, -0.25);
   // 2026-12-02 style drop
   if (s === 'tank' || s === 'bball') base.sleeves = 'none';
@@ -637,6 +655,14 @@ function drawOutfit(g: Grid, item: AvatarItem, skin: string) {
       if (s === 'chef') p([[14, 17], [17, 17], [14, 19], [17, 19], [14, 21], [17, 21]], c2);
       if (s === 'lab') p([[14, 18], [14, 19]], c2);
       if (s === 'robe') rect(g, 13, 15, 6, 1, '#facc15');
+      break;
+    case 'trench':
+      // Double-breasted trench coat: open collar, lapels, two rows of buttons and a belt.
+      p([[15, 15], [16, 15]], skin);
+      p([[14, 15], [17, 15], [14, 16], [17, 16], [15, 16], [16, 16]], shade(c1, 0.18));
+      p([[14, 17], [17, 17], [14, 18], [17, 18]], c2);
+      rect(g, 13, 20, 6, 1, c2);
+      put(g, 15, 20, '#facc15');
       break;
     case 'stripes':
       for (const y of [16, 18, 20, 22]) rect(g, 13, y, 6, 1, c2);
@@ -826,6 +852,13 @@ function drawHands(g: Grid, item: AvatarItem) {
       rect(g, 11, 21, 2, 2, c1);
       rect(g, 19, 21, 2, 2, shade(c1, -0.15));
       break;
+    case 'wraps':
+      // Training wraps round the wrists and hands, a coloured stripe on each.
+      rect(g, 11, 20, 2, 2, c1);
+      rect(g, 19, 20, 2, 2, shade(c1, -0.12));
+      put(g, 11, 20, c2);
+      put(g, 20, 20, c2);
+      break;
     case 'boxing':
       rect(g, 11, 20, 2, 1, c2);
       rect(g, 19, 20, 2, 1, c2);
@@ -869,6 +902,9 @@ const SHOES: Record<string, ShoeArt> = {
   wings: { rows: ['UAAU', 'AAAA'], side: [[1, -1, 'W'], [2, -2, 'W'], [2, -1, 'w']] },
   galaxy: { cuff: ['UYU'], rows: ['UUAY', 'aaaa'] },
   flame: { cuff: ['OUU'], rows: ['YOUU', 'KKKK'], side: [[1, -1, 'O'], [1, 0, 'Y']] },
+  // 2026-12-07
+  cleats: { rows: ['UAAU', 'KwKw'] },
+  hover: { cuff: ['UAU', 'UUU'], rows: ['HUUA', 'aAaA'], side: [[1, 1, 'A'], [2, 1, 'a']] },
 };
 
 /**
@@ -905,6 +941,13 @@ export interface Pose {
   face?: string;
   /** Duvet colour when asleep. */
   blanket?: string;
+  /**
+   * Seen from behind (2026-12-06): sitting at the desk, facing the computer. The face is hidden,
+   * the back of the head is hair, the outfit is its plain back, and a cape hangs in front.
+   */
+  back?: boolean;
+  /** Seen from the side, facing right (2026-12-06): half-way round on a swivel chair. Sitting only. */
+  side?: boolean;
 }
 
 /**
@@ -913,7 +956,12 @@ export interface Pose {
  * whole pixels, so walking, running, jumping and gestures keep the same proportions as the
  * still picture. All numbers are sprite pixels; +y is down.
  */
-export type ArmPose = 'down' | 'fwd' | 'back' | 'up' | 'wave' | 'out' | 'bentF' | 'bentB';
+/**
+ * 'type' / 'typeUp' (2026-12-06) are for the back view at the desk: the forearm reaches forward to
+ * the keyboard, so from behind only the upper arm shows, and a key press lifts the elbow a pixel.
+ * 'scratch' is a hand up at the back of the head.
+ */
+export type ArmPose = 'down' | 'fwd' | 'back' | 'up' | 'wave' | 'out' | 'bentF' | 'bentB' | 'type' | 'typeUp' | 'scratch';
 export interface LegPose {
   /** How far the boot is lifted off the floor. */
   lift?: number;
@@ -932,6 +980,9 @@ export interface Rig {
   eyes?: string;
   /** Leave the pet out (it is drawn on the floor on its own while the character jumps). */
   noPet?: boolean;
+  /** Animator only (char/anim.ts): sitting or standing, and front or back, for this frame. */
+  seat?: boolean;
+  view?: 'front' | 'back' | 'side';
 }
 
 /** The old two walking frames (1 / 2) as a rig: one boot lifts a pixel. */
@@ -939,6 +990,33 @@ function stepRig(step: number): Rig {
   if (step === 1) return { legs: [{ lift: 1 }, {}] };
   if (step === 2) return { legs: [{}, { lift: 1 }] };
   return {};
+}
+
+/**
+ * The back of the head (2026-12-06, sitting at the desk): hair down to the nape for any haircut,
+ * a strip of neck below it, and the ears just showing at the sides. Bald or buzzed heads are skin.
+ */
+function drawBackOfHead(head: Grid, style: string | undefined, hair: string, skin: string, skinDark: string) {
+  const rows = style ? HAIR[style] ?? [] : [];
+  const bald = !style || style === 'bald' || rows.length === 0;
+  const short = style === 'buzz';
+  const fill = bald ? skin : short ? shade(hair, -0.3) : hair;
+  // Where the hair stops: buzz cuts and bald heads show more neck.
+  const nape = bald ? 15 : short ? 13 : 14;
+  for (let y = 6; y < 15; y++)
+    for (let x = 11; x <= 20; x++) {
+      const c = y < nape ? fill : skin;
+      head[y][x] = x === 20 ? shade(c, -0.18) : c;
+    }
+  if (bald) rect(head, 20, 7, 1, 7, skinDark);
+  // A darker line where the hair meets the neck. (No highlights in the middle: two light dots on
+  // the back of a head read as eyes.)
+  else for (let x = 12; x <= 19; x++) put(head, x, nape - 1, shade(fill, -0.15));
+  // Ears.
+  put(head, 10, 10, skin);
+  put(head, 10, 11, skinDark);
+  put(head, 21, 10, skinDark);
+  put(head, 21, 11, skinDark);
 }
 
 /** Copies the painted pixels of `src` onto `dst`, moved by dx / dy. */
@@ -1008,6 +1086,23 @@ function placeArm(lo: Grid, hi: Grid, cells: Array<{ c: number; r: number; col: 
         put(hi, X(c + o), 15 - r + dy, p.col);
         continue;
       }
+      case 'type':
+      case 'typeUp': {
+        // Hands on the keyboard (seen from behind): the forearm goes forward out of sight, the
+        // elbow sits a pixel out from the body, and a key press lifts it one more pixel.
+        const up = pose === 'typeUp' ? 1 : 0;
+        if (r > 3 - up) continue;
+        if (r >= 2) c += 1;
+        put(lo, X(c), 16 + r + dy, p.col);
+        continue;
+      }
+      case 'scratch': {
+        // Elbow out and up, hand at the back of the head.
+        if (r > 4) continue;
+        const o = r <= 1 ? r : 2;
+        put(hi, X(c + o), 16 - (r >= 2 ? r * 2 - 2 : 0) + dy, p.col);
+        continue;
+      }
       case 'out':
         // Held out to the side (reaching, balancing): the arm turns flat.
         put(lo, X(2 + r), 16 + Math.min(1, c) + dy, p.col);
@@ -1026,6 +1121,7 @@ function placeArm(lo: Grid, hi: Grid, cells: Array<{ c: number; r: number; col: 
  * like it glitched while walking, 2026-11-29). The result is then pad + 32 rows tall.
  */
 function compose(look: Character, mood: number | undefined, step = 0, pose: Pose = { pose: 'stand' }, rig?: Rig, pad = 0): Grid {
+  if (pose.side && pose.pose === 'sit') return composeSide(look, rig ?? {}, pad);
   const R = rig ?? stepRig(step);
   const body = pose.pose === 'sleep' ? 0 : R.body ?? 0;
   const headY = pose.pose === 'sleep' ? 0 : body + (R.head ?? 0);
@@ -1059,8 +1155,13 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
     }
     [[10, 19], [21, 22], [10, 25], [21, 26], [11, 27], [20, 24]].forEach(([x, y], i) => put(cape, x, y, i % 2 ? '#38bdf8' : '#fde68a'));
   } else if (ostyle.cape) rect(cape, 12, 15, 8, 13, ostyle.cape);
+  const fromBack = !!pose.back && pose.pose !== 'sleep';
   // 2. legs and boots
-  if (pose.pose === 'sit') {
+  if (pose.pose === 'sit' && fromBack) {
+    // Sitting, seen from behind: only the seat of the trousers shows; the legs are under the desk.
+    rect(legs, 12, 23 + body, 8, 2, ostyle.pants);
+    rect(legs, 18, 23 + body, 2, 2, shade(ostyle.pants, -0.15));
+  } else if (pose.pose === 'sit') {
     // Sitting, seen from the front: the lap (thighs coming towards you) and short shins.
     rect(legs, 12, 23, 4, 2, shade(ostyle.pants, 0.1));
     rect(legs, 16, 23, 4, 2, shade(ostyle.pants, -0.05));
@@ -1100,6 +1201,29 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
   // 3b. hands: gloves, watches and wristbands
   const hands = findItem(look.hands);
   if (hands && hands.style !== 'none') drawHands(torso, hands);
+  // 3b2. from behind: the outfit's plain back. Every cloth pixel takes the outfit's main colour
+  // (the most common one on the chest), with the right edge in shade; skin (neck, hands) stays.
+  if (fromBack) {
+    const count = new Map<string, number>();
+    for (let y = 17; y <= 21; y++)
+      for (let x = 13; x <= 18; x++) {
+        const c = torso[y][x];
+        if (c && c !== skin) count.set(c, (count.get(c) ?? 0) + 1);
+      }
+    const main = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? outfit.c1 ?? '#64748b';
+    for (let y = 15; y < N; y++)
+      for (let x = 0; x < N; x++) {
+        const c = torso[y][x];
+        if (!c || c === skin || c === skinDark) continue;
+        torso[y][x] = x >= 18 ? shade(main, -0.16) : main;
+      }
+    // A V-neck or open collar is skin at the front; the back is cloth up to the neck.
+    for (let y = 15; y <= 18; y++)
+      for (let x = 13; x <= 18; x++) if (torso[y][x] === skin || torso[y][x] === skinDark) torso[y][x] = x >= 18 ? shade(main, -0.16) : main;
+    // A seam down the middle of the back and a collar line.
+    for (let y = 17; y < 23; y++) if (torso[y][15]) torso[y][15] = shade(main, -0.08);
+    for (let x = 13; x <= 18; x++) if (torso[15][x] && torso[15][x] !== skin) torso[15][x] = shade(main, -0.22);
+  }
   // 3c. arms come off the torso so they can swing, bend and wave
   const [al, ar] = pose.pose === 'sleep' ? (['down', 'down'] as const) : R.arms ?? (['down', 'down'] as const);
   const armsLo = blank();
@@ -1108,50 +1232,61 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
     placeArm(armsLo, raised, takeArm(torso, false), false, ar, 0);
   }
   // 4. head with a rounded jaw and the far side a little darker
-  rect(head, 11, 6, 10, 9, skin);
+  if (fromBack) drawBackOfHead(head, hairItem?.style, hairColor, skin, skinDark);
+  else rect(head, 11, 6, 10, 9, skin);
   head[6][11] = null;
   head[6][20] = null;
   head[14][11] = null;
   head[14][20] = null;
-  rect(head, 20, 7, 1, 7, skinDark);
-  rect(head, 12, 14, 8, 1, skinDark);
-  head[14][12] = skin;
+  if (!fromBack) {
+    rect(head, 20, 7, 1, 7, skinDark);
+    rect(head, 12, 14, 8, 1, skinDark);
+    head[14][12] = skin;
+  }
+  // The face goes on its own layer, left out when seen from behind.
+  const fg = fromBack ? blank() : head;
   // 5. face
   const styleKey = findItem(look.expression)?.style ?? 'happy';
   const key = pose.pose === 'sleep' ? 'asleep' : pose.face && FACES[pose.face] ? pose.face : styleKey === 'mood' ? (mood ? MOOD_FACE[mood] : 'happy') : styleKey;
   const f = FACES[key] ?? FACES.happy;
   const eyes: [string, string] = R.eyes && pose.pose !== 'sleep' ? [R.eyes, R.eyes] : f.eyes;
-  drawEye(head, eyes[0], 13, 1, skinDark);
-  drawEye(head, eyes[1], 17, -1, skinDark);
+  drawEye(fg, eyes[0], 13, 1, skinDark);
+  drawEye(fg, eyes[1], 17, -1, skinDark);
   const brow = shade(hairColor, -0.35);
   if (f.brows === 'angry') {
-    [[12, 8], [13, 8], [14, 9], [19, 8], [18, 8], [17, 9]].forEach(([x, y]) => put(head, x, y, brow));
+    [[12, 8], [13, 8], [14, 9], [19, 8], [18, 8], [17, 9]].forEach(([x, y]) => put(fg, x, y, brow));
   } else if (f.brows === 'sad') {
-    [[14, 8], [13, 8], [12, 9], [17, 8], [18, 8], [19, 9]].forEach(([x, y]) => put(head, x, y, brow));
+    [[14, 8], [13, 8], [12, 9], [17, 8], [18, 8], [19, 9]].forEach(([x, y]) => put(fg, x, y, brow));
   } else if (f.brows === 'raised') {
-    [[13, 7], [14, 7], [17, 7], [18, 7]].forEach(([x, y]) => put(head, x, y, brow));
+    [[13, 7], [14, 7], [17, 7], [18, 7]].forEach(([x, y]) => put(fg, x, y, brow));
   } else if (f.brows === 'one') {
-    [[17, 7], [18, 7], [13, 8], [14, 8]].forEach(([x, y]) => put(head, x, y, brow));
+    [[17, 7], [18, 7], [13, 8], [14, 8]].forEach(([x, y]) => put(fg, x, y, brow));
   }
-  drawMouth(head, f.mouth, shade(skin, -0.3));
+  drawMouth(fg, f.mouth, shade(skin, -0.3));
   const extras = new Set(f.extra ?? []);
   if (extras.has('blush')) {
-    put(head, 12, 12, '#f472b6');
-    put(head, 19, 12, '#f472b6');
+    put(fg, 12, 12, '#f472b6');
+    put(fg, 19, 12, '#f472b6');
   }
   if (extras.has('whiskers')) {
-    put(head, 9, 12, OUTLINE);
-    put(head, 22, 12, OUTLINE);
+    put(fg, 9, 12, OUTLINE);
+    put(fg, 22, 12, OUTLINE);
   }
   // 6. hair, glasses, hat
   if (hairItem) {
     const hairG = blank();
-    drawHair(hairG, HAIR[hairItem.style], hairColor);
+    // A hair colour with a second colour (Electric streaks, 2026-12-07) dyes the light streaks.
+    const hl = findItem(look.hairColor)?.c2 ?? shade(hairColor, 0.35);
+    drawHair(hairG, HAIR[hairItem.style], hairColor, hl);
+    if (fromBack) {
+      // The fringe's light streaks would look like eyes from behind: plain hair there.
+      for (const row of hairG) for (let x = 0; x < N; x++) if (row[x] === hl) row[x] = hairColor;
+    }
     if (hat && HATS[hat.style] && HAT_PRESSES_HAIR.has(hat.style)) pressHair(hairG, HATS[hat.style]);
     blit(head, hairG);
   }
   if (face && GLASSES[face.style]) {
-    sprite(head, 10, 8, GLASSES[face.style], { ...HAT_PAL(face.c1 ?? '#1f2937', face.c2 ?? '#94a3b8'), C: face.c1 ?? '#f472b6' });
+    sprite(fg, 10, 8, GLASSES[face.style], { ...HAT_PAL(face.c1 ?? '#1f2937', face.c2 ?? '#94a3b8'), C: face.c1 ?? '#f472b6' });
   }
   if (hat && HATS[hat.style]) {
     const rows = HATS[hat.style];
@@ -1159,33 +1294,44 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
   }
   // 7. after-hair extras (they sit on top of everything)
   if (extras.has('tear')) {
-    put(head, 13, 11, '#7dd3fc');
-    put(head, 13, 12, '#38bdf8');
+    put(fg, 13, 11, '#7dd3fc');
+    put(fg, 13, 12, '#38bdf8');
   }
   if (extras.has('tear2')) {
-    put(head, 18, 11, '#7dd3fc');
-    put(head, 18, 12, '#38bdf8');
+    put(fg, 18, 11, '#7dd3fc');
+    put(fg, 18, 12, '#38bdf8');
   }
   if (extras.has('sweat')) {
-    put(head, 21, 7, '#7dd3fc');
-    put(head, 21, 8, '#38bdf8');
+    put(fg, 21, 7, '#7dd3fc');
+    put(fg, 21, 8, '#38bdf8');
   }
   if (extras.has('drop')) {
-    put(head, 22, 8, '#bae6fd');
-    put(head, 22, 9, '#7dd3fc');
+    put(fg, 22, 8, '#bae6fd');
+    put(fg, 22, 9, '#7dd3fc');
   }
-  if (extras.has('vein')) [[23, 4], [24, 5], [23, 6], [25, 4], [25, 6]].forEach(([x, y]) => put(head, x, y, '#ef4444'));
-  if (extras.has('pop')) [[7, 4], [8, 5], [6, 7], [24, 4], [23, 5], [25, 7]].forEach(([x, y]) => put(head, x, y, OUTLINE));
-  if (extras.has('zzz')) [[23, 3], [24, 3], [24, 4], [23, 5], [24, 5], [26, 1], [27, 1], [26, 2]].forEach(([x, y]) => put(head, x, y, '#e2e8f0'));
-  if (extras.has('bling')) [[8, 6], [7, 7], [9, 7], [8, 8], [24, 10], [23, 11], [25, 11], [24, 12]].forEach(([x, y]) => put(head, x, y, '#fde047'));
+  if (extras.has('vein')) [[23, 4], [24, 5], [23, 6], [25, 4], [25, 6]].forEach(([x, y]) => put(fg, x, y, '#ef4444'));
+  if (extras.has('pop')) [[7, 4], [8, 5], [6, 7], [24, 4], [23, 5], [25, 7]].forEach(([x, y]) => put(fg, x, y, OUTLINE));
+  if (extras.has('zzz')) [[23, 3], [24, 3], [24, 4], [23, 5], [24, 5], [26, 1], [27, 1], [26, 2]].forEach(([x, y]) => put(fg, x, y, '#e2e8f0'));
+  if (extras.has('bling')) [[8, 6], [7, 7], [9, 7], [8, 8], [24, 10], [23, 11], [25, 11], [24, 12]].forEach(([x, y]) => put(fg, x, y, '#fde047'));
   // Put the layers together, back to front.
-  blit(g, back, headX, headY);
-  blit(g, cape, 0, body);
-  blit(g, legs);
-  blit(g, torso, 0, body);
-  blit(g, armsLo, 0, body);
-  blit(g, head, headX, headY);
-  blit(g, raised, 0, body);
+  if (fromBack) {
+    // From behind the cape and long hair hang in front of the body.
+    blit(g, legs);
+    blit(g, torso, 0, body);
+    blit(g, armsLo, 0, body);
+    blit(g, cape, 0, body);
+    blit(g, head, headX, headY);
+    blit(g, back, headX, headY);
+    blit(g, raised, 0, body);
+  } else {
+    blit(g, back, headX, headY);
+    blit(g, cape, 0, body);
+    blit(g, legs);
+    blit(g, torso, 0, body);
+    blit(g, armsLo, 0, body);
+    blit(g, head, headX, headY);
+    blit(g, raised, 0, body);
+  }
   // What went above row 0 (head, hat, raised hands) lands in the extra rows on top.
   const top: Grid = Array.from({ length: pad }, () => Array<string | null>(N).fill(null));
   if (pad) {
@@ -1234,6 +1380,128 @@ function compose(look: Character, mood: number | undefined, step = 0, pose: Pose
     const c = pet.c1 ?? (pet.style === 'robot' ? '#cbd5e1' : '#f1f5f9');
     sprite(g, 23, 22, step ? petStep(PETS[pet.style], step) : PETS[pet.style], { C: c, c: shade(c, 0.3), d: shade(c, -0.25), K: '#1b1512', W: WHITE, P: '#f9a8d4', Y: '#facc15', R: '#ef4444', O: '#f97316', B: '#38bdf8', S: '#cbd5e1', G: '#bef264' });
   }
+  return pad ? [...top, ...g] : g;
+}
+
+
+/**
+ * The character seated, seen from the side and facing right (2026-12-06, PC chair rework). Drawn
+ * for the moment half-way through turning round on a swivel chair, so the turn goes front →
+ * three-quarter → side → three-quarter back → back instead of popping from front to back.
+ * Same 32-pixel grid and colours as the front view: head in profile (nose, one eye, the ear and
+ * the hair round the back), a narrow body, one arm resting forward and the legs bent at the knee.
+ */
+function composeSide(look: Character, R: Rig, pad: number): Grid {
+  const g = blank();
+  const body = R.body ?? 0;
+  const skin = findItem(look.skin)?.c1 ?? '#f6c9a0';
+  const skinDark = shade(skin, -0.18);
+  const hairItem = findItem(look.hair);
+  const hairColor = findItem(look.hairColor)?.c1 ?? '#6b4429';
+  const outfit = findItem(look.outfit)!;
+  const ostyle = outfitLook(outfit);
+  const hat = findItem(look.headwear);
+  const face = findItem(look.face);
+  const shoeItem = findItem(look.shoes);
+  // The outfit's main colour: the most common cloth colour on the chest of the front view.
+  const torsoF = blank();
+  drawOutfit(torsoF, outfit, skin);
+  const count = new Map<string, number>();
+  for (let y = 17; y <= 21; y++)
+    for (let x = 13; x <= 18; x++) {
+      const c = torsoF[y][x];
+      if (c && c !== skin) count.set(c, (count.get(c) ?? 0) + 1);
+    }
+  const main = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? outfit.c1 ?? '#64748b';
+  // Behind everything: a cape down the back, long hair hanging behind the head.
+  if (ostyle.cape) rect(g, 11, 15 + body, 2, 10, ostyle.cape);
+  if (hairItem && HAIR_BACK[hairItem.style]) {
+    const hb = blank();
+    drawHair(hb, HAIR_BACK[hairItem.style], hairColor);
+    for (let y = 0; y < N; y++) for (let x = 0; x <= 15; x++) if (hb[y][x]) put(g, x - 1, y + body, hb[y][x]);
+  }
+  // Legs: thigh along the seat, knee, shin down to the floor, the shoe pointing forward.
+  const pants = ostyle.pants;
+  rect(g, 13, 22, 8, 2, pants);
+  rect(g, 13, 22, 8, 1, shade(pants, 0.12));
+  rect(g, 19, 24, 2, 3, shade(pants, -0.08));
+  const shoe = shoeItem && shoeItem.style !== 'none' ? shoeItem.c1 ?? ostyle.boots : ostyle.boots;
+  rect(g, 19, 27, 4, 2, shoe);
+  put(g, 22, 27, null);
+  put(g, 19, 28, shade(shoe, -0.2));
+  // Body: narrow from the side, the back a shade darker.
+  rect(g, 13, 15 + body, 6, 8, main);
+  rect(g, 13, 15 + body, 1, 8, shade(main, -0.16));
+  if (ostyle.coat) rect(g, 13, 22, 6, 1, outfit.c1 ?? main);
+  // The near arm: upper arm down the side, forearm resting forward, hand at the end.
+  const sleeve = ostyle.sleeves === 'none' ? skin : main;
+  const lower = ostyle.sleeves === 'long' ? shade(main, -0.08) : skin;
+  rect(g, 15, 16 + body, 2, ostyle.sleeves === 'long' ? 4 : 2, shade(sleeve, -0.06));
+  if (ostyle.sleeves !== 'long') rect(g, 15, 18 + body, 2, 2, skin);
+  rect(g, 16, 20 + body, 4, 1, lower);
+  rect(g, 20, 20 + body, 1, 1, skin);
+  put(g, 16, 21 + body, shade(lower, -0.2));
+  // Head in profile.
+  const hy = body + (R.head ?? 0);
+  rect(g, 11, 6 + hy, 10, 9, skin);
+  put(g, 11, 6 + hy, null);
+  put(g, 20, 6 + hy, null);
+  put(g, 11, 14 + hy, null);
+  put(g, 20, 14 + hy, skinDark);
+  rect(g, 12, 14 + hy, 8, 1, skinDark);
+  put(g, 21, 10 + hy, skin);
+  put(g, 21, 11 + hy, skinDark);
+  // Neck.
+  rect(g, 14, 15 + body, 3, 1, skinDark);
+  // Ear.
+  put(g, 14, 10 + hy, skinDark);
+  put(g, 14, 11 + hy, skinDark);
+  put(g, 15, 10 + hy, skin);
+  // Eye (closed in a blink), brow, mouth.
+  const eyeDark = '#1b1512';
+  if (R.eyes === 'closed') put(g, 18, 11 + hy, eyeDark);
+  else {
+    put(g, 18, 10 + hy, eyeDark);
+    put(g, 18, 11 + hy, eyeDark);
+    put(g, 19, 10 + hy, WHITE);
+  }
+  put(g, 19, 13 + hy, shade(skin, -0.3));
+  put(g, 20, 13 + hy, shade(skin, -0.3));
+  // Hair: the front view's cap on top, kept only round the back of the head below the brow.
+  if (hairItem && hairItem.style !== 'bald') {
+    const hg = blank();
+    drawHair(hg, HAIR[hairItem.style], hairColor);
+    if (hat && HATS[hat.style] && HAT_PRESSES_HAIR.has(hat.style)) pressHair(hg, HATS[hat.style]);
+    const short = hairItem.style === 'buzz';
+    const fill = short ? shade(hairColor, -0.3) : hairColor;
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++) {
+        const c = hg[y][x];
+        if (!c) continue;
+        // Below the brow only the back of the head keeps its hair (the face is on the right).
+        if (y >= 9 && x > 14) continue;
+        put(g, x, y + hy, c);
+      }
+    const nape = short ? 11 : 13;
+    for (let y = 7; y <= nape; y++) for (let x = 11; x <= 13; x++) if (!g[y + hy][x] || g[y + hy][x] === skin) put(g, x, y + hy, fill);
+    put(g, 14, 7 + hy, fill);
+    put(g, 14, 8 + hy, fill);
+  }
+  // Glasses: one lens and the arm back to the ear.
+  if (face && GLASSES[face.style]) {
+    const fc = face.c1 ?? '#1f2937';
+    rect(g, 17, 9 + hy, 3, 1, fc);
+    put(g, 17, 10 + hy, fc);
+    put(g, 19, 10 + hy, fc);
+    put(g, 15, 9 + hy, fc);
+    put(g, 16, 9 + hy, fc);
+  }
+  if (hat && HATS[hat.style]) {
+    const head = blank();
+    sprite(head, 8, 0, HATS[hat.style], HAT_PAL(hat.c1 ?? '#2563eb', hat.c2 ?? shade(hat.c1 ?? '#2563eb', -0.3)));
+    blit(g, head, 0, hy);
+  }
+  const top: Grid = Array.from({ length: pad }, () => Array<string | null>(N).fill(null));
   return pad ? [...top, ...g] : g;
 }
 

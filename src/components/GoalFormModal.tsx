@@ -204,7 +204,7 @@ export function GoalFormModal({ open, onClose, onSubmit, initial }: GoalFormModa
         <button
           onClick={handleSubmit}
           disabled={!valid}
-          className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 active:scale-95 transition-all"
+          className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 active:scale-95 transition-all"
         >
           {initial ? 'Save Changes' : 'Create Goal'}
         </button>

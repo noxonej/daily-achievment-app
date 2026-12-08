@@ -113,3 +113,49 @@ describe('selling in the app state', () => {
     expect(coins(reducer(s, { type: 'WORLD_SELL', vehicleId: kei.id, tx: 'z' })) - coins(s)).toBe(1650);
   });
 });
+
+describe('giving a vehicle away for free (2026-12-06)', () => {
+  it('a bought car leaves, gives 0 coins, frees its spot and moves the spotlight', () => {
+    const s = rich({ ...base, paid: { [kei.id]: 3000, [scooter.id]: 400 }, vehicle: kei.id });
+    const a = reducer(s, { type: 'WORLD_GIVE_AWAY', vehicleId: kei.id, tx: 'g1' });
+    expect(owns(a.world!, kei.id)).toBe(false);
+    expect(garageUsed(a.world!)).toBe(garageUsed(s.world!) - 1);
+    expect(coins(a)).toBe(coins(s));
+    expect(a.world!.vehicle).not.toBe(kei.id);
+    expect(a.world!.sales).toEqual([{ tx: 'g1', id: kei.id, paid: 3000, coins: 0, at: expect.any(String), gift: true }]);
+    expect(reducer(a, { type: 'WORLD_GIVE_AWAY', vehicleId: kei.id, tx: 'g1' })).toBe(a);
+    expect(reducer(a, { type: 'WORLD_GIVE_AWAY', vehicleId: kei.id, tx: 'g2' })).toBe(a);
+  });
+
+  it('the free starter bike can be given away and is no longer owned or selected', () => {
+    const s = rich({ ...base, vehicle: 'v-bike' });
+    expect(owns(s.world!, 'v-bike')).toBe(true);
+    const a = reducer(s, { type: 'WORLD_GIVE_AWAY', vehicleId: 'v-bike', tx: 'b1' });
+    expect(owns(a.world!, 'v-bike')).toBe(false);
+    expect(a.world!.vehicle).toBeUndefined();
+    expect(coins(a)).toBe(coins(s));
+  });
+
+  it('taking the free bike back and selling it is still refused (no coin loop)', () => {
+    let s = rich({ ...base, vehicle: 'v-bike' });
+    s = reducer(s, { type: 'WORLD_GIVE_AWAY', vehicleId: 'v-bike', tx: 'b1' });
+    s = reducer(s, { type: 'WORLD_BUY', id: 'v-bike' });
+    expect(owns(s.world!, 'v-bike')).toBe(true);
+    const before = coins(s);
+    expect(reducer(s, { type: 'WORLD_SELL', vehicleId: 'v-bike', tx: 'x' })).toBe(s);
+    s = reducer(s, { type: 'WORLD_GIVE_AWAY', vehicleId: 'v-bike', tx: 'b2' });
+    expect(owns(s.world!, 'v-bike')).toBe(false);
+    expect(coins(s)).toBe(before);
+  });
+
+  it('legendaries and things you do not own cannot be given away', () => {
+    const s = rich({ ...base, paid: { [legend.id]: 0 } });
+    expect(reducer(s, { type: 'WORLD_GIVE_AWAY', vehicleId: legend.id, tx: 'l' })).toBe(s);
+    expect(reducer(s, { type: 'WORLD_GIVE_AWAY', vehicleId: kei.id, tx: 'k' })).toBe(s);
+  });
+
+  it('selling still works next to giving away', () => {
+    const s = rich({ ...base, paid: { [kei.id]: 3000 } });
+    expect(coins(reducer(s, { type: 'WORLD_SELL', vehicleId: kei.id, tx: 's' })) - coins(s)).toBe(1650);
+  });
+});

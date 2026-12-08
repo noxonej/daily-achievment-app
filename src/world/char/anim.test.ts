@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Animator, CLIPS, FRAMES, LOOPS } from './anim';
+import { Animator, BRIDGES, CLIPS, FRAMES, LOOPS, getUpMs, swivelEase, viewAt, type Frame } from './anim';
 
 describe('character animator', () => {
   it('loops idle with breathing', () => {
@@ -85,9 +85,129 @@ describe('character animator', () => {
     expect(a.sample(5000).frame).toBe('stand');
   });
 
+  it('at the desk: sits facing out, then body and chair swivel round together (PC rework 2026-12-06)', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    expect(a.bridging).toBe(true);
+    const len = BRIDGES.deskIn.reduce((n, s) => n + s.ms, 0);
+    const views: string[] = [];
+    let lastA = -1;
+    let lastG = -1;
+    for (let t = 0; t <= len + 40; t += 10) {
+      const s = a.sample(t);
+      const f = FRAMES[s.frame] as Frame;
+      // Sits down while still facing you: the chair has not turned yet.
+      if (s.seat.g < 1) expect(s.seat.a).toBe(0);
+      // Into the seat only ever goes forward, and the turn never goes backwards (bar the settle).
+      expect(s.seat.g).toBeGreaterThanOrEqual(lastG - 1e-9);
+      expect(s.seat.a).toBeGreaterThanOrEqual(Math.min(lastA, 180) - 0.5);
+      lastA = s.seat.a;
+      lastG = s.seat.g;
+      const v = s.frame.startsWith('sw') ? s.frame : f.view ?? 'front';
+      if (views[views.length - 1] !== v) views.push(v);
+    }
+    // front → three-quarter → side → three-quarter back → back, in that order, each once.
+    const turn = views.filter((v) => v.startsWith('sw'));
+    expect(turn).toEqual(['swFront', 'swFront3q', 'swSide', 'swBack3q', 'swBack']);
+    // Swings a few degrees past the desk and settles back, ends scooted in and typing.
+    expect(lastA).toBe(180);
+    const end = a.sample(len + 100);
+    expect(end.seat).toEqual({ a: 180, g: 1, s: 1 });
+    expect(FRAMES[end.frame]).toMatchObject({ view: 'back', seat: true });
+    expect(a.bridging).toBe(false);
+  });
+
+  it('the swivel eases in and out and overshoots only a little', () => {
+    expect(swivelEase(0)).toBe(0);
+    expect(swivelEase(1)).toBeCloseTo(1, 6);
+    const vals = Array.from({ length: 101 }, (_, i) => swivelEase(i / 100));
+    expect(Math.max(...vals)).toBeLessThan(1.04);
+    // Slow start: the first 10 % of the time turns less than 2 % of the way.
+    expect(vals[10]).toBeLessThan(0.02);
+    for (let i = 1; i < vals.length; i++) expect(Math.abs(vals[i] - vals[i - 1])).toBeLessThan(0.03);
+  });
+
+  it('getting up from the desk turns back to face you before standing, without jumps', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    a.sample(5000);
+    a.setBase('idle', 5000);
+    expect(a.sample(5005).seat).toMatchObject({ a: 180, g: 1 });
+    const out = getUpMs('desk');
+    let prev = a.sample(5010).seat;
+    for (let t = 5010; t < 5000 + out; t += 10) {
+      const s = a.sample(t).seat;
+      expect(Math.abs(s.a - prev.a)).toBeLessThan(8);
+      expect(Math.abs(s.g - prev.g)).toBeLessThan(0.2);
+      // Stands up only once the chair faces you again.
+      if (s.g < 1) expect(s.a).toBeLessThan(1);
+      prev = s;
+    }
+    expect(a.sample(5000 + out + 10).frame).toBe('stand');
+    expect(a.sample(5000 + out + 10).seat).toEqual({ a: 0, g: 0, s: 0 });
+  });
+
+  it('getting up half-way through the turn turns back from where the chair is', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    const mid = a.sample(1300).seat.a;
+    expect(mid).toBeGreaterThan(20);
+    expect(mid).toBeLessThan(170);
+    a.setBase('idle', 1300);
+    expect(Math.abs(a.sample(1310).seat.a - mid)).toBeLessThan(3);
+  });
+
+  it('the desk wave turns the chair round to you and back', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    a.sample(4000);
+    a.play('deskLook', 4000);
+    const len = CLIPS.deskLook.steps.reduce((n, s) => n + s.ms, 0);
+    const angles = Array.from({ length: Math.ceil(len / 20) }, (_, i) => a.sample(4000 + i * 20).seat.a);
+    expect(Math.min(...angles)).toBeLessThan(20);
+    for (let i = 1; i < angles.length; i++) expect(Math.abs(angles[i] - angles[i - 1])).toBeLessThan(14);
+    expect(a.sample(4000 + len + 50).seat.a).toBe(180);
+  });
+
+  it('sitting on the sofa glides into the seat without turning', () => {
+    const a = new Animator(0);
+    a.setBase('sit', 0);
+    const len = BRIDGES.sitIn.reduce((n, s) => n + s.ms, 0);
+    for (let t = 0; t < len; t += 10) expect(a.sample(t).seat.a).toBe(0);
+    expect(a.sample(len + 10).seat).toEqual({ a: 0, g: 1, s: 0 });
+  });
+
+  it('every chair angle has a view', () => {
+    expect(viewAt(0)).toBe('swFront');
+    expect(viewAt(90)).toBe('swSide');
+    expect(viewAt(180)).toBe('swBack');
+    expect(viewAt(186)).toBe('swBack');
+    expect(viewAt(-5)).toBe('swFront');
+  });
+
+  it('walking off cancels the sit-down frames, and reduced motion skips them', () => {
+    const a = new Animator(0);
+    a.setBase('sit', 0);
+    a.setBase('walk', 50);
+    expect(a.bridging).toBe(false);
+    const r = new Animator(0, true);
+    r.setBase('desk', 0);
+    expect(r.bridging).toBe(false);
+  });
+
+  it('desk moments play while sitting at the desk and end typing again', () => {
+    const a = new Animator(0);
+    a.setBase('desk', 0);
+    for (const n of ['deskStretch', 'deskScratch', 'deskLook', 'deskNod'] as const) {
+      expect(a.play(n, 2000)).toBe(true);
+      a.stop();
+    }
+    expect(a.play('jump', 2000)).toBe(false);
+  });
+
   it('every step points at a real frame', () => {
-    const steps = [...Object.values(LOOPS).flat(), ...Object.values(CLIPS).flatMap((c) => c.steps)];
-    for (const s of steps) expect(FRAMES[s.f]).toBeDefined();
+    const steps = [...Object.values(LOOPS).flat(), ...Object.values(CLIPS).flatMap((c) => c.steps), ...Object.values(BRIDGES).flat()];
+    for (const s of steps) if (s.f !== 'turn') expect(FRAMES[s.f]).toBeDefined();
   });
 
   it('every emote you can pick plays from standing and ends back at rest (2026-12-02)', async () => {

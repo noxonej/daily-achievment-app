@@ -1,4 +1,5 @@
 import './decorate.css';
+import { L } from '../../lib/lang';
 import { useEffect, useRef, useState } from 'react';
 import type { PlacedDecor, WorldState } from '../../lib/types';
 import { ItemArt, ROOM_H, ROOM_W } from './Room';
@@ -35,7 +36,7 @@ export function DecorateOverlay({ world, draft, onSelect, onDraft }: { world: Wo
   const toRoom = (e: React.PointerEvent, host: DOMRect) => ({ x: ((e.clientX - host.left) / host.width) * ROOM_W, y: ((e.clientY - host.top) / host.height) * ROOM_H });
 
   return (
-    <div className="absolute inset-0 z-[800]" aria-label="Decorating">
+    <div className="absolute inset-0 z-[800]" aria-label={L('Decorating', 'Dekoruojama')}>
       {layout.map((p) => {
         if (p.uid === draft?.uid) return null;
         // Tap targets follow the drawing, not its (often much bigger) slot box (2026-12-02).

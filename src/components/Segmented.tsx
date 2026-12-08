@@ -28,12 +28,13 @@ export function Segmented<T extends string>({
           key={o.id}
           onClick={() => onChange(o.id)}
           aria-pressed={o.id === value}
-          className={`seg-btn relative min-w-0 flex items-center justify-center gap-1.5 px-2 py-2.5 font-bold transition-colors ${tight ? 'seg-tight text-[13px] min-[400px]:text-sm' : 'text-sm'} ${
+          className={`seg-btn relative min-w-0 flex items-center justify-center gap-1.5 px-2 py-2.5 font-bold transition-colors ${options.length >= 5 ? 'seg-tight px-1 text-[11.5px] min-[400px]:text-[13px] min-[440px]:text-sm' : tight ? 'seg-tight text-[13px] min-[400px]:text-sm' : 'text-sm'} ${
             o.id === value ? 'seg-on' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
           {o.icon && <Icon name={o.icon} size={15} className={`shrink-0 ${iconClass}`} />}
-          <span className="min-w-0 leading-tight text-center">{o.label}</span>
+          {/* Long Lithuanian words ("Dienoraštis") may break instead of spilling into the next tab. */}
+          <span className="min-w-0 leading-tight text-center [overflow-wrap:anywhere] hyphens-auto">{o.label}</span>
           {!!o.badge && (
             <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-[10px] font-black text-white flex items-center justify-center">{o.badge}</span>
           )}

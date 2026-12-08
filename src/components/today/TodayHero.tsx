@@ -15,6 +15,10 @@ import { weekdayName } from '../../lib/locale';
  * The top of Today, drawn straight onto the glow: this week as rings (how much of each day you did),
  * a big arc for today, one tap for what's next, and your streak, level and coins underneath.
  */
+
+/** Today's challenges (gen-…) and Discover quests (wildcard-…) are bonus quests. */
+const isBonusId = (id: string) => id.startsWith('gen-') || id.startsWith('wildcard-');
+
 export function TodayHero({
   quests,
   completed,
@@ -46,7 +50,8 @@ export function TodayHero({
     const date = addDaysToKey(today, i - dow);
     const log = state.dayLogs[date];
     const isToday = date === today;
-    const frac = isToday ? pct : log ? Math.min(1, log.completedQuestIds.length / Math.max(1, log.dailyQuestCount || 1)) : 0;
+    // Bonus quests (challenges, Discover) don't count toward the total, so they mustn't count as done either.
+    const frac = isToday ? pct : log ? Math.min(1, log.completedQuestIds.filter((id) => !isBonusId(id)).length / Math.max(1, log.dailyQuestCount || 1)) : 0;
     return { date, day: Number(date.slice(8)), label: weekdayName(i, 'short'), frac, rest: rest.has(date) || shielded.has(date), future: date > today, isToday };
   });
   const perfect = total > 0 && done === total;
@@ -208,7 +213,7 @@ export function TodayHero({
           <span className="w-full h-1 rounded-full bg-white/[0.08] overflow-hidden">
             <span className="block h-full rounded-full bg-[var(--mood)] transition-[width] duration-700" style={{ width: `${Math.max(4, (xpIntoLevel / xpForNextLevel) * 100)}%` }} />
           </span>
-          <span className="text-[11px] text-slate-400 tabular-nums whitespace-nowrap">{t('hero.xpTo', { xp: toNext, level: level + 1 })}</span>
+          <span className="text-[11px] leading-tight text-center text-slate-400 tabular-nums">{t('hero.xpTo', { xp: toNext, level: level + 1 })}</span>
         </div>
         <div className="flex flex-col items-center gap-1.5 px-2">
           <span className="flex items-center gap-1.5">

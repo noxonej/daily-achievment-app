@@ -16,6 +16,7 @@ import { SectionLabel } from '../components/PageHeader';
 import { NoteQuestCard } from '../components/NoteQuestCard';
 import { MeasureQuestCard } from '../components/MeasureQuestCard';
 import { WildcardQuestCard } from '../components/WildcardQuestCard';
+import { PeriodChallenges, TodayChallenges } from '../components/challenges/Challenges';
 import { KnowledgeTodayCard } from '../components/Discoveries';
 import { QuickTaskList } from '../components/QuickTaskList';
 import { DailyNoteBox } from '../components/DailyNoteBox';
@@ -101,7 +102,9 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   const completed = log?.completedQuestIds ?? [];
   const notes = log?.notes ?? {};
   const allActiveDaily = state.quests.filter((q) => q.frequency === 'daily' && !q.archived);
-  const wildcard = allActiveDaily.find((q) => q.wildcardDate === key);
+  const wildcard = allActiveDaily.find((q) => q.wildcardDate === key && !q.gen);
+  // Generated challenges (2026-12-06): their own section, after your own quests.
+  const challenges = allActiveDaily.filter((q) => q.gen?.key === key);
   const activeDaily = allActiveDaily.filter((q) => q.wildcardDate !== key);
   const doneCount = activeDaily.filter((q) => completed.includes(q.id)).length;
   const isPerfect = activeDaily.length > 0 && doneCount === activeDaily.length;
@@ -137,6 +140,42 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
     return ac - bc;
   });
   useFlip(listRef, sorted.map((q) => q.id).join(','));
+
+  // One card for a quest, by kind (number, written, normal). Used for your quests and today's challenges.
+  function renderCard(quest: Quest) {
+    return quest.measure ? (
+              <MeasureQuestCard
+                key={quest.id}
+                quest={quest}
+                value={log?.progress?.[quest.id] ?? 0}
+                completed={completed.includes(quest.id)}
+                onSet={(value) => {
+                  const target = quest.measure?.target ?? Infinity;
+                  const was = log?.progress?.[quest.id] ?? 0;
+                  dispatch({ type: 'SET_PROGRESS', questId: quest.id, value });
+                  if (was < target && value >= target && proofFor(quest) && !log?.proofs?.[quest.id]) setProof({ quest, after: true });
+                }}
+                periodKey={key}
+              />
+            ) : quest.promptForNote ? (
+              <NoteQuestCard
+                key={quest.id}
+                quest={quest}
+                note={notes[quest.id] ?? ''}
+                completed={completed.includes(quest.id)}
+                onChangeNote={(note, done) => dispatch({ type: 'SET_QUEST_NOTE', questId: quest.id, note, done })}
+                periodKey={key}
+              />
+            ) : (
+              <QuestCard
+                key={quest.id}
+                quest={quest}
+                completed={completed.includes(quest.id)}
+                onToggle={() => tick(quest, completed.includes(quest.id))}
+                periodKey={key}
+              />
+              );
+  }
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-5 stagger">
@@ -188,7 +227,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           <>
             <BoostChips />
             {(state.streakShields ?? 0) > 0 && (
-              <span aria-label={`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title="Protects your streak if you miss two days">
+              <span aria-label={L(`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`, `Serijos skydai: ${state.streakShields}`)} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title={L('Protects your streak if you miss two days', 'Saugo tavo seriją, jei praleidi dvi dienas')}>
                 <Icon name="🛡" size={12} />
                 {state.streakShields}
               </span>
@@ -264,43 +303,16 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               : original;
             return (
               <div key={original.id} data-flip={original.id}>
-              {quest.measure ? (
-              <MeasureQuestCard
-                key={quest.id}
-                quest={quest}
-                value={log?.progress?.[quest.id] ?? 0}
-                completed={completed.includes(quest.id)}
-                onSet={(value) => {
-                  const target = quest.measure?.target ?? Infinity;
-                  const was = log?.progress?.[quest.id] ?? 0;
-                  dispatch({ type: 'SET_PROGRESS', questId: quest.id, value });
-                  if (was < target && value >= target && proofFor(quest) && !log?.proofs?.[quest.id]) setProof({ quest, after: true });
-                }}
-                periodKey={key}
-              />
-            ) : quest.promptForNote ? (
-              <NoteQuestCard
-                key={quest.id}
-                quest={quest}
-                note={notes[quest.id] ?? ''}
-                completed={completed.includes(quest.id)}
-                onChangeNote={(note, done) => dispatch({ type: 'SET_QUEST_NOTE', questId: quest.id, note, done })}
-                periodKey={key}
-              />
-            ) : (
-              <QuestCard
-                key={quest.id}
-                quest={quest}
-                completed={completed.includes(quest.id)}
-                onToggle={() => tick(quest, completed.includes(quest.id))}
-                periodKey={key}
-              />
-              )}
+              {renderCard(quest)}
               </div>
             );
           })}
         </div>
       )}
+
+      {/* Today's challenges (2026-12-06), then this week's and month's, then the Discover quest. */}
+      {challenges.length > 0 && <TodayChallenges quests={challenges} completed={completed} render={renderCard} />}
+      <PeriodChallenges compact />
 
       {/* Today's bonus quest (Discover / wild card) comes after your own daily quests. */}
       {wildcard && (
@@ -458,9 +470,9 @@ function EmptyState() {
         onClick={() => {
           settings.open('quests');
         }}
-        className="rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-semibold text-sm px-4 py-2 transition"
+        className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-4 py-2 transition"
       >
-        Add a quest
+        {L('Add a quest', 'Pridėti užduotį')}
       </button>
     </div>
   );

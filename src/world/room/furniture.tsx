@@ -47,6 +47,25 @@ export const BEDS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <rect x={60} y={430} width={256} height={10} fill="#2b2d33" />
     </g>
   ),
+  /** Garden daybed (2026-12-07): a metal frame with rails on three sides and throw pillows. */
+  daybed: ({ c, a }) => (
+    <g>
+      <Shadow cx={185} cy={460} rx={150} />
+      <g stroke={a} strokeWidth={5} strokeLinecap="round" fill="none">
+        <path d="M52 458 V330 Q52 316 66 316 H304 Q318 316 318 330 V458" />
+        {[84, 116, 148, 180, 212, 244, 276].map((x) => (
+          <path key={x} d={`M${x} 318 V392`} strokeWidth={3} />
+        ))}
+        <path d="M52 352 H318" strokeWidth={3} />
+      </g>
+      <rect x={56} y={392} width={258} height={38} rx={8} fill="#f1ede6" />
+      <rect x={56} y={404} width={258} height={26} rx={8} fill={c} />
+      <rect x={56} y={404} width={258} height={6} fill={tint(c, 0.15)} />
+      <rect x={70} y={368} width={62} height={30} rx={12} fill={tint(c, 0.35)} />
+      <rect x={126} y={372} width={54} height={26} rx={11} fill="#fbf8f3" />
+      <rect x={56} y={428} width={258} height={8} fill={a} />
+    </g>
+  ),
   /** Low oak platform bed with a slatted headboard. */
   platform: ({ c, a }) => (
     <g>
@@ -158,6 +177,24 @@ export const SEATS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <path d="M470 384 Q480 372 500 372" stroke={tint(c, 0.3)} strokeWidth={5} fill="none" strokeLinecap="round" />
     </g>
   ),
+  /** Low futon on a wooden frame (2026-12-07): tufted cushions and two throw pillows. */
+  futon: ({ c, a }) => (
+    <g>
+      <Shadow cx={570} cy={462} rx={150} />
+      <path d="M444 444 V460 M696 444 V460" stroke={shade(a, 0.2)} strokeWidth={8} />
+      <rect x={428} y={430} width={284} height={16} rx={3} fill={a} />
+      <path d="M436 432 L446 352 Q448 342 458 342 H682 Q692 342 694 352 L704 432 Z" fill={shade(c, 0.1)} />
+      {[490, 570, 650].map((x) => (
+        <circle key={x} cx={x} cy={384} r={3} fill={shade(c, 0.3)} />
+      ))}
+      <rect x={430} y={404} width={280} height={32} rx={12} fill={c} />
+      {[480, 560, 640].map((x) => (
+        <circle key={x} cx={x} cy={420} r={2.5} fill={shade(c, 0.3)} />
+      ))}
+      <rect x={452} y={376} width={60} height={30} rx={10} fill="#f4c95d" />
+      <rect x={636} y={378} width={56} height={28} rx={10} fill={tint(c, 0.35)} />
+    </g>
+  ),
   /** Mid-century loveseat on tapered legs. */
   loveseat: ({ c, a }) => (
     <g>
@@ -254,112 +291,8 @@ export const SEATS: Record<string, (p: DrawProps) => React.ReactNode> = {
   ),
 };
 
-/* ================================================================ CHAIRS (seen from behind, x 940–1060, floor y≈505) */
-
-const Caster = ({ x, y }: { x: number; y: number }) => <circle cx={x} cy={y} r={5} fill="#16171b" />;
-const Base5 = ({ cx, y }: { cx: number; y: number }) => (
-  <g>
-    <rect x={cx - 5} y={y - 48} width={10} height={44} rx={3} fill="#3b3e46" />
-    <path d={`M${cx - 52} ${y} L${cx} ${y - 10} L${cx + 52} ${y} M${cx - 24} ${y + 4} L${cx} ${y - 10} L${cx + 24} ${y + 4}`} stroke="#25272d" strokeWidth={7} strokeLinecap="round" fill="none" />
-    <Caster x={cx - 52} y={y + 3} />
-    <Caster x={cx + 52} y={y + 3} />
-    <Caster x={cx - 24} y={y + 7} />
-    <Caster x={cx + 24} y={y + 7} />
-  </g>
-);
-
-export const CHAIRS: Record<string, (p: DrawProps) => React.ReactNode> = {
-  stool: ({ c }) => (
-    <g>
-      <Shadow cx={1000} cy={506} rx={46} />
-      <path d="M972 504 L982 430 M1028 504 L1018 430 M990 504 L994 430 M1010 504 L1006 430" stroke={shade(c, 0.25)} strokeWidth={6} strokeLinecap="round" />
-      <ellipse cx={1000} cy={426} rx={38} ry={10} fill={c} />
-      <path d="M978 470 H1022" stroke={shade(c, 0.25)} strokeWidth={4} />
-    </g>
-  ),
-  /** Simple office chair with a mesh back. */
-  office: ({ c }) => (
-    <g>
-      <Shadow cx={1000} cy={508} rx={60} />
-      <Base5 cx={1000} y={500} />
-      <rect x={952} y={430} width={96} height={22} rx={9} fill={shade(c, 0.2)} />
-      <path d="M960 432 Q956 350 968 318 Q1000 306 1032 318 Q1044 350 1040 432 Z" fill={shade(c, 0.35)} />
-      <path d="M966 428 Q962 352 972 324 Q1000 314 1028 324 Q1038 352 1034 428 Z" fill={c} opacity={0.75} />
-      <g stroke={shade(c, 0.45)} strokeWidth={1} opacity={0.5}>
-        {[340, 356, 372, 388, 404, 420].map((y) => (
-          <path key={y} d={`M966 ${y} H1034`} />
-        ))}
-      </g>
-    </g>
-  ),
-  /** Racing-style gaming chair: tall back, side wings, headrest pillow, stripes. */
-  racer: ({ c, a }) => (
-    <g>
-      <Shadow cx={1000} cy={508} rx={62} />
-      <Base5 cx={1000} y={500} />
-      <rect x={946} y={432} width={108} height={22} rx={8} fill="#1b1c21" />
-      <path d="M952 440 L944 330 Q942 290 960 280 L964 250 Q1000 236 1036 250 L1040 280 Q1058 290 1056 330 L1048 440 Z" fill="#1c1d22" />
-      <path d="M962 436 L956 336 Q956 304 970 296 L974 268 Q1000 258 1026 268 L1030 296 Q1044 304 1044 336 L1038 436 Z" fill={shade(c, 0.05)} />
-      <path d="M986 266 L984 436 M1014 266 L1016 436" stroke={a} strokeWidth={7} />
-      <rect x={976} y={278} width={48} height={20} rx={9} fill="#121317" />
-      <path d="M944 330 L930 354 L944 380 M1056 330 L1070 354 L1056 380" stroke="#1c1d22" strokeWidth={8} strokeLinecap="round" fill="none" />
-      <circle cx={1000} cy={360} r={8} fill="none" stroke={a} strokeWidth={2} opacity={0.7} />
-    </g>
-  ),
-  /** Huge padded "throne" gaming chair with a high rounded back and arm pads. */
-  throne: ({ c, a }) => (
-    <g>
-      <Shadow cx={1000} cy={510} rx={70} />
-      <Base5 cx={1000} y={502} />
-      <path d="M940 450 Q930 360 944 280 Q956 220 1000 214 Q1044 220 1056 280 Q1070 360 1060 450 Z" fill={shade(c, 0.25)} />
-      <path d="M952 444 Q944 366 956 290 Q966 236 1000 232 Q1034 236 1044 290 Q1056 366 1048 444 Z" fill={c} />
-      {[0, 1, 2, 3].map((i) => (
-        <path key={i} d={`M960 ${290 + i * 38} Q1000 ${282 + i * 38} 1040 ${290 + i * 38}`} stroke={shade(c, 0.2)} strokeWidth={3} fill="none" />
-      ))}
-      <rect x={918} y={400} width={28} height={50} rx={10} fill={shade(c, 0.3)} />
-      <rect x={1054} y={400} width={28} height={50} rx={10} fill={shade(c, 0.3)} />
-      <rect x={918} y={400} width={28} height={8} rx={4} fill={a} />
-      <rect x={1054} y={400} width={28} height={8} rx={4} fill={a} />
-      <path d="M1000 232 V444" stroke={a} strokeWidth={2} opacity={0.6} />
-    </g>
-  ),
-  /** Ergonomic pro chair: split mesh back, lumbar bar, headrest on a stalk. */
-  ergo: ({ c, a }) => (
-    <g>
-      <Shadow cx={1000} cy={508} rx={60} />
-      <Base5 cx={1000} y={500} />
-      <rect x={950} y={432} width={100} height={20} rx={8} fill="#26282e" />
-      <path d="M1000 300 V254" stroke="#2e3036" strokeWidth={6} />
-      <path d="M970 256 Q1000 238 1030 256 L1026 276 Q1000 266 974 276 Z" fill={c} />
-      <path d="M962 430 Q954 360 966 312 Q1000 296 1034 312 Q1046 360 1038 430 Z" fill="#2a2c32" />
-      <path d="M968 424 Q962 364 972 320 Q1000 308 1028 320 Q1038 364 1032 424 Z" fill={c} opacity={0.55} />
-      <path d="M964 392 Q1000 404 1036 392" stroke={a} strokeWidth={6} strokeLinecap="round" fill="none" />
-      <path d="M948 400 H936 V430 M1052 400 H1064 V430" stroke="#2e3036" strokeWidth={6} strokeLinecap="round" fill="none" />
-    </g>
-  ),
-  /** Egg pod chair on a disc base. */
-  egg: ({ c, a }) => (
-    <g>
-      <Shadow cx={1000} cy={508} rx={56} />
-      <ellipse cx={1000} cy={502} rx={44} ry={8} fill={shade(a, 0.2)} />
-      <rect x={995} y={450} width={10} height={52} fill={a} />
-      <path d="M940 420 Q930 300 1000 260 Q1070 300 1060 420 Q1040 462 1000 462 Q960 462 940 420 Z" fill={c} />
-      <path d="M952 412 Q946 318 1000 284 Q1054 318 1048 412" stroke={tint(c, 0.2)} strokeWidth={4} fill="none" />
-    </g>
-  ),
-  /** Wooden library chair with turned spindles. */
-  windsor: ({ c }) => (
-    <g>
-      <Shadow cx={1000} cy={506} rx={50} />
-      <path d="M966 504 L970 444 M1034 504 L1030 444" stroke={shade(c, 0.2)} strokeWidth={6} strokeLinecap="round" />
-      <rect x={958} y={432} width={84} height={16} rx={6} fill={c} />
-      <path d="M962 436 Q960 330 1000 316 Q1040 330 1038 436" stroke={c} strokeWidth={8} fill="none" />
-      {[976, 988, 1000, 1012, 1024].map((x) => (
-        <path key={x} d={`M${x} 436 V330`} stroke={shade(c, 0.1)} strokeWidth={4} />
-      ))}
-    </g>
-  ),
-};
+/* ================================================================ CHAIRS
+   Desk chairs are built in 3D so they can swivel: see swivel.tsx (2026-12-06). */
 
 /* ================================================================ DESKS (x 870–1110, top y≈345, floor y≈450) */
 
@@ -372,6 +305,28 @@ export const DESKS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <rect x={880} y={346} width={220} height={14} rx={3} fill={c} />
       <rect x={880} y={358} width={220} height={4} fill={shade(c, 0.25)} />
       <path d="M892 360 V450 M1088 360 V450" stroke={shade(c, 0.3)} strokeWidth={8} />
+    </g>
+  ),
+  /** Maker workbench (2026-12-07): butcher-block top, a drawer stack and a shelf of boxes. */
+  workbench: ({ c, a }) => (
+    <g>
+      <Shadow cx={990} cy={452} rx={130} />
+      <rect x={874} y={340} width={232} height={18} rx={2} fill={c} />
+      {[892, 922, 952, 982, 1012, 1042, 1072].map((x) => (
+        <rect key={x} x={x} y={340} width={2} height={18} fill={shade(c, 0.15)} />
+      ))}
+      <rect x={874} y={356} width={232} height={4} fill={shade(c, 0.3)} />
+      <rect x={882} y={360} width={64} height={90} fill={a} />
+      {[364, 392, 420].map((y) => (
+        <g key={y}>
+          <rect x={886} y={y} width={56} height={24} fill={tint(a, 0.1)} />
+          <rect x={906} y={y + 10} width={16} height={4} rx={2} fill="#d1d5db" />
+        </g>
+      ))}
+      <path d="M1094 360 V450" stroke={a} strokeWidth={10} />
+      <rect x={946} y={420} width={150} height={8} fill={a} />
+      <rect x={978} y={396} width={36} height={24} rx={2} fill="#f59e0b" />
+      <rect x={1022} y={400} width={42} height={20} rx={2} fill="#38bdf8" />
     </g>
   ),
   /** Trestle desk with A-frame legs. */
@@ -516,6 +471,21 @@ export const TECH: Record<string, (p: DrawProps & { on?: boolean }) => React.Rea
       <Keyboard x={950} w={72} />
     </g>
   ),
+  /** Creator setup (2026-12-07): a monitor, a pen display you draw on and a macro pad. */
+  tablet: ({ a, night }) => (
+    <g>
+      <Stand cx={1000} top={316} />
+      <Screen x={948} y={258} w={104} h={62} on tone="#0ea5e9" id="tab" />
+      <path d="M918 342 L928 324 H1000 L996 342 Z" fill="#1f2937" />
+      <path d="M923 338 L931 327 H994 L991 338 Z" fill={night ? '#38bdf8' : '#7dd3fc'} opacity={0.85} />
+      <path d="M948 336 Q960 328 976 332" stroke="#f8fafc" strokeWidth={2} fill="none" />
+      <path d="M1006 340 L1030 322" stroke={a} strokeWidth={3} strokeLinecap="round" />
+      <rect x={1040} y={330} width={50} height={10} rx={2} fill="#2d2f35" />
+      {[1046, 1058, 1070, 1082].map((x, i) => (
+        <rect key={x} x={x} y={333} width={6} height={4} rx={1} fill={night && i % 2 ? a : '#9ca3af'} />
+      ))}
+    </g>
+  ),
   /** Two monitors side by side, RGB keyboard. */
   dual: ({ a }) => (
     <g>
@@ -599,6 +569,30 @@ export const TABLES: Record<string, (p: DrawProps) => React.ReactNode> = {
         <rect key={y} x={534} y={y} width={72} height={10} fill={shade(c, 0.12)} />
       ))}
       <rect x={560} y={448} width={20} height={14} rx={2} fill="#e9e3d6" />
+    </g>
+  ),
+  /** Chess table (2026-12-07): a game in progress on a pedestal table. */
+  chess: ({ c }) => (
+    <g>
+      <Shadow cx={570} cy={508} rx={60} />
+      <path d="M570 478 V506 M546 508 H594" stroke={shade(c, 0.3)} strokeWidth={7} strokeLinecap="round" />
+      <path d="M514 462 H626 L634 480 H506 Z" fill={c} />
+      <path d="M522 464 H618 L624 478 H516 Z" fill="#efe6d4" />
+      {Array.from({ length: 3 }, (_, r) =>
+        Array.from({ length: 8 }, (_, i) => {
+          if ((i + r) % 2) return null;
+          const y0 = 464 + r * 4.67;
+          const k0 = r / 3;
+          const k1 = (r + 1) / 3;
+          const x = (k: number, j: number) => 522 - 6 * k + (j * (96 + 12 * k)) / 8;
+          return <path key={`${r}${i}`} d={`M${x(k0, i)} ${y0} H${x(k0, i + 1)} L${x(k1, i + 1)} ${y0 + 4.67} H${x(k1, i)} Z`} fill="#5b4636" />;
+        }),
+      )}
+      <rect x={538} y={452} width={6} height={12} rx={1} fill="#f8fafc" />
+      <circle cx={541} cy={450} r={3.5} fill="#f8fafc" />
+      <rect x={598} y={446} width={7} height={18} rx={1} fill="#1f2937" />
+      <path d="M598 446 h7 l-1 -5 h-5 Z M600.5 438 h2 v-4 h-2 Z" fill="#1f2937" />
+      <rect x={572} y={456} width={5} height={8} rx={1} fill="#1f2937" />
     </g>
   ),
   /** Round wooden coffee table on three legs. */

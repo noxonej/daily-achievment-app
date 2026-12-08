@@ -1,3 +1,4 @@
+import { PeriodChallenges } from '../components/challenges/Challenges';
 import { EditQuestsRow } from '../components/EditQuestsRow';
 import { verifyUi } from '../lib/verifyUi';
 import { opensProofSheet } from '../lib/verify';
@@ -60,6 +61,9 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
         </div>
       )}
 
+      {/* Weekly and monthly challenges, with progress from what you really did (2026-12-06). */}
+      <PeriodChallenges />
+
       {embedded ? (
         // Inside Quests the glowing "This week" card already shows the progress.
         <div className="relative -mt-2 flex items-center justify-between gap-2">
@@ -118,7 +122,7 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
             onClick={() => {
               settings.open('quests');
             }}
-            className="rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-semibold text-sm px-4 py-2 transition"
+            className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-4 py-2 transition"
           >
             Add a quest
           </button>

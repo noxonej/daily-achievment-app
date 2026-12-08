@@ -42,3 +42,18 @@ describe('IRL stats', () => {
     expect(st.body.level).toBeGreaterThan(st.mind.level);
   });
 });
+
+describe('Discover quests feed the stat of their topic', () => {
+  it('money lessons are Wealth, not Discipline', async () => {
+    const { DISCOVER } = await import('../data/discover');
+    const { questStats } = await import('./irlStats');
+    const counts: Record<string, number> = {};
+    for (const d of DISCOVER) {
+      const s = questStats({ title: d.title, category: 'Wildcard', discoverId: d.id })[0];
+      counts[s] = (counts[s] ?? 0) + 1;
+      if (d.cat === 'finance') expect(s, d.title).toBe('wealth');
+    }
+    // Before 2026-12-08, 203 of 250 were Discipline.
+    expect(counts.discipline ?? 0).toBeLessThan(DISCOVER.length / 3);
+  });
+});

@@ -1,13 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
+import { L } from '../lib/lang';
 import { stepCounter } from '../lib/stepCounter';
-import { TwistTag } from './TwistTag';
-import { QuestBadges } from './QuestBadges';
+import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import type { QuestMeasure } from '../lib/types';
 import { useApp } from '../store/AppContext';
 import { Modal } from './Modal';
 import type { Quest } from '../lib/types';
 import { UNIT_META } from '../lib/measure';
-import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import { useCompletionFx } from '../lib/useCompletionFx';
 import { questReward } from '../lib/rewards';
 import { runTracker } from '../lib/runTracker';
@@ -78,26 +77,22 @@ export function MeasureQuestCard({
   };
 
   return (
-    <div className={`relative rounded-xl border px-4 py-3.5 transition-colors ${justCompleted ? 'qb-bounce ' : ''}${completed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/10'}`}>
+    <div style={categoryEdge(quest, completed)} className={`relative rounded-xl border px-4 py-3.5 transition-colors ${justCompleted ? 'qb-bounce ' : ''}${completed ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-white/[0.03] border-white/10'}`}>
       <div className="flex items-center gap-3">
         <div className={`relative shrink-0 w-9 h-9 rounded-lg flex items-center justify-center ${completed ? 'bg-emerald-500/20' : 'bg-white/5'} ${justCompleted ? 'animate-pop-in' : ''}`}>{justCompleted && <CompleteBurst />}
-          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} className="text-slate-200" />}
+          {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} style={{ color: questCategory(quest).color }} />}
         </div>
         <div className="min-w-0 flex-1">
           <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>{quest.title}</p>
           {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{quest.description}</p>}
-          <TwistTag quest={quest} />
-          <QuestBadges quest={quest} />
+          <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
               <InfoDisclosure text={quest.details} />
             </div>
           )}
         </div>
-        <div className="shrink-0 flex flex-col items-end gap-1">
-          <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}>{DIFFICULTY_LABEL[quest.difficulty]}</span>
-          <span className="text-[11px] font-display font-bold text-amber-300">+{quest.xp} XP</span>
-        </div>
+        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{quest.xp} XP</span>
       </div>
 
       <div className="mt-3">
@@ -118,9 +113,9 @@ export function MeasureQuestCard({
           <span className="shrink-0 flex items-center gap-1.5">
             <span className={`text-xs font-bold tabular-nums ${completed ? 'text-emerald-300' : 'text-slate-400'}`}>{Math.floor(pct)}%</span>
             {/* Down here, the settings button no longer squeezes the quest's name on small phones. */}
-            <button onClick={() => setAdjusting(true)} aria-label={`Adjust ${quest.title}`} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
+            {!quest.gen && <button onClick={() => setAdjusting(true)} aria-label={`Adjust ${quest.title}`} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
               <Icon name="⚙" size={16} />
-            </button>
+            </button>}
           </span>
         </div>
         {m.unit === 'glasses' ? (
@@ -160,7 +155,7 @@ export function MeasureQuestCard({
               ) : (
                 <>
                   <Icon name="▶" size={14} fill="currentColor" />
-                  Count steps
+                  {L('Count steps', 'Skaičiuoti žingsnius')}
                 </>
               )}
             </button>
@@ -168,7 +163,7 @@ export function MeasureQuestCard({
           {m.unit === 'km' && (
             <button onClick={() => runTracker.open()} className="flex items-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold px-3 py-2">
               <Icon name="▶" size={14} fill="currentColor" />
-              Start run
+              {L('Start run', 'Pradėti bėgimą')}
             </button>
           )}
           {/* Steps only come from the phone (motion sensor or Health sync), never typed in (overhaul stage 1). */}
@@ -195,13 +190,13 @@ export function MeasureQuestCard({
               aria-label={m.unit === 'steps' ? "Today's step total" : `Add ${meta.label}`}
               className="flex-1 min-w-0 rounded-lg bg-black/20 border border-white/10 px-3 h-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60"
             />
-            <button type="submit" disabled={!entry || !(entryNum >= 0)} className="shrink-0 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white text-sm font-bold px-3">
+            <button type="submit" disabled={!entry || !(entryNum >= 0)} className="shrink-0 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-sm font-bold px-3">
               {m.unit === 'steps' ? 'Set' : 'Add'}
             </button>
           </form>}
           {value > 0 && (
-            <button onClick={() => onSet(0)} aria-label="Reset" className="rounded-lg text-xs text-slate-500 hover:text-slate-300 px-2">
-              Reset
+            <button onClick={() => onSet(0)} aria-label={L('Reset', 'Iš naujo')} className="rounded-lg text-xs text-slate-500 hover:text-slate-300 px-2">
+              {L('Reset', 'Iš naujo')}
             </button>
           )}
         </div>
@@ -293,8 +288,8 @@ function AdjustMeasure({ open, onClose, questId, title, measure }: { open: boole
         {water ? (
           <>
             <section>
-              <p className="text-sm font-semibold text-slate-300 mb-2">What do you drink from?</p>
-              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Glass size">
+              <p className="text-sm font-semibold text-slate-300 mb-2">{L('What do you drink from?', 'Iš ko geri?')}</p>
+              <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={L('Glass size', 'Stiklinės dydis')}>
                 {SIZES.map((g) => (
                   <button key={g.ml} role="radio" aria-checked={size === g.ml} onClick={() => setSize(g.ml)} className={chip(size === g.ml)}>
                     <span className="block">{g.label}</span>
@@ -304,8 +299,8 @@ function AdjustMeasure({ open, onClose, questId, title, measure }: { open: boole
               </div>
             </section>
             <section>
-              <p className="text-sm font-semibold text-slate-300 mb-2">Daily goal</p>
-              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Daily goal">
+              <p className="text-sm font-semibold text-slate-300 mb-2">{L('Daily goal', 'Dienos tikslas')}</p>
+              <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={L('Daily goal', 'Dienos tikslas')}>
                 {GOALS.map((g) => (
                   <button key={g} role="radio" aria-checked={goalL === g} onClick={() => setGoalL(g)} className={chip(goalL === g)}>
                     {g.toLocaleString(locale())} L
@@ -326,7 +321,7 @@ function AdjustMeasure({ open, onClose, questId, title, measure }: { open: boole
             </label>
             {measure.unit !== 'km' && (
               <div>
-                <span className="text-sm font-semibold text-slate-300">Quick-add buttons</span>
+                <span className="text-sm font-semibold text-slate-300">{L('Quick-add buttons', 'Greito pridėjimo mygtukai')}</span>
                 <div className="grid grid-cols-2 gap-2 mt-1.5">
                   {[
                     [q1, setQ1],
@@ -347,8 +342,8 @@ function AdjustMeasure({ open, onClose, questId, title, measure }: { open: boole
             )}
           </>
         )}
-        <button onClick={save} disabled={!valid} className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3">
-          Save
+        <button onClick={save} disabled={!valid} className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3">
+          {L('Save', 'Išsaugoti')}
         </button>
       </div>
     </Modal>

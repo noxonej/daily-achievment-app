@@ -7,6 +7,7 @@
  */
 import type { AppState, Quest } from './types';
 import { DIFFICULTY_XP } from './xp';
+import { discoverById, type DiscoverCat } from '../data/discover';
 
 export type StatId = 'body' | 'mind' | 'wealth' | 'discipline' | 'social';
 
@@ -51,6 +52,9 @@ const CATEGORY_STATS: Record<string, StatId[]> = {
   life: ['discipline'],
   social: ['social'],
   confidence: ['social', 'mind'],
+  // Generated challenge categories (questPool.ts, 2026-12-06), so every one of them has a clear stat.
+  education: ['mind'],
+  productivity: ['discipline'],
 };
 
 /** Words in a quest's title that tell us its stat when the category doesn't (custom quests). */
@@ -62,10 +66,32 @@ const KEYWORDS: Array<[RegExp, StatId[]]> = [
   [/friend|call|family|mom|dad|text|talk|compliment|meet|help|volunteer|date|social/i, ['social']],
 ];
 
+/**
+ * Discover quests all have the category "Wildcard", which isn't a stat, so 203 of 250 fell through
+ * to Discipline (even "The rule of 72"). Their own topic decides now (2026-12-08).
+ */
+export const DISCOVER_STATS: Record<DiscoverCat, StatId> = {
+  finance: 'wealth',
+  business: 'wealth',
+  psychology: 'mind',
+  science: 'mind',
+  history: 'mind',
+  tech: 'mind',
+  world: 'mind',
+  skills: 'mind',
+  creative: 'mind',
+  body: 'body',
+  social: 'social',
+  focus: 'discipline',
+  home: 'discipline',
+};
+
 /** The stats a quest feeds: its own pick (custom quests), its category, or words in its title. */
-export function questStats(q: Pick<Quest, 'category' | 'title'> & { stats?: StatId[] }): StatId[] {
+export function questStats(q: Pick<Quest, 'category' | 'title'> & { stats?: StatId[]; discoverId?: string }): StatId[] {
   const own = (q.stats ?? []).filter((s): s is StatId => STAT_IDS.includes(s)).slice(0, 2);
   if (own.length) return own;
+  const d = discoverById(q.discoverId);
+  if (d) return [DISCOVER_STATS[d.cat]];
   const byCat = CATEGORY_STATS[(q.category ?? '').trim().toLowerCase()];
   if (byCat) return byCat;
   for (const [re, ids] of KEYWORDS) if (re.test(q.title ?? '')) return ids;

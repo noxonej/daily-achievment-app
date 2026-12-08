@@ -25,7 +25,7 @@ const THEMES: Array<[string, RegExp]> = [
   ['sleep-time', /\bbed before|sleep|bedtime|slow evening/],
   ['wake-time', /wake up|snooz|same time/],
   ['daylight', /daylight|sunlight|go outside|fresh air/],
-  ['water', /water\b|glasses of water|\b\d+l\b|sugary drinks/],
+  ['water', /drink\b.*water|glasses of water|\b\d+l\b|sugary drinks|hydrat/],
   ['steps-walk', /steps|walk after|go for a (hike|long walk)|take the stairs|\bwalk\b/],
   ['run', /\brun\b|running|\bkm\b/],
   ['push', /push-?ups|pull-?ups/],
@@ -86,6 +86,46 @@ export function objectiveWords(title: string): Set<string> {
 export interface Objective {
   title: string;
   description?: string;
+}
+
+/**
+ * Narrow themes for "is this challenge just one of your own habits again?" (2026-12-08).
+ * The swap themes above are broad on purpose (a swap should feel really different), but used
+ * against habits they hid 16 of the 93 challenges: "Drink 2L of water" blocked the cold-shower
+ * quest, "Journal" blocked every quest that says "write down", "Tidy your space" blocked making
+ * your bed. Here a theme only matches the same activity.
+ */
+const HABIT_THEMES: Array<[string, RegExp]> = [
+  ['water', /\bdrink\b.*\bwater\b|glasses of water|\b\d+([.,]\d+)?\s?l\b|hydrat/],
+  ['steps', /\bsteps\b/],
+  ['read-pages', /\bread\b.*\b(pages?|book|chapter)\b|\bpages\b/],
+  ['journal', /\bjournal/],
+  ['meditate', /meditat/],
+  ['gratitude', /gratitude|grateful/],
+  ['tidy', /\btidy|declutter/],
+  ['junk-food', /junk food|fast food/],
+  ['workout', /move your body|\bworkout\b|work-out/],
+  ['cold', /cold (shower|water)/],
+  ['no-phone', /without (your |the )?phone|no phone|phone (in another room|away)/],
+];
+
+function habitThemes(title: string): Set<string> {
+  const text = title.toLowerCase();
+  return new Set(HABIT_THEMES.filter(([, re]) => re.test(text)).map(([id]) => id));
+}
+
+/** True when a challenge asks for the same activity as one of your own habits. */
+export function sameAsHabit(habit: string, challenge: string): boolean {
+  if (habit.trim().toLowerCase() === challenge.trim().toLowerCase()) return true;
+  const th = habitThemes(habit);
+  for (const t of habitThemes(challenge)) if (th.has(t)) return true;
+  const wa = objectiveWords(habit);
+  const wb = objectiveWords(challenge);
+  // One shared word ("read", "walk") isn't enough: the themes above cover the real repeats.
+  if (Math.min(wa.size, wb.size) < 2) return false;
+  let both = 0;
+  for (const w of wa) if (wb.has(w)) both++;
+  return both / Math.min(wa.size, wb.size) >= 0.6;
 }
 
 /** True when two quests ask for basically the same thing (another number or wording doesn't count). */

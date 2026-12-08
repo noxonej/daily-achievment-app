@@ -57,7 +57,7 @@ export function HealthStepsSetup({ open, onClose }: { open: boolean; onClose: ()
           </Step>
           <Step n={4}>
             Add <b className="text-white">Get Contents of URL</b> and paste your link:
-            <button onClick={copy} className="mt-2 w-full flex items-center gap-2 rounded-xl bg-amber-500 text-white font-bold px-3 py-2.5 justify-center">
+            <button onClick={copy} className="mt-2 w-full flex items-center gap-2 rounded-xl bg-amber-600 text-white font-bold px-3 py-2.5 justify-center">
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               {copied ? 'Link copied' : 'Copy my link'}
             </button>

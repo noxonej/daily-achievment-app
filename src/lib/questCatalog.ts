@@ -5,6 +5,8 @@ import { buildDefaultQuests } from '../data/defaultQuests';
 import { WILDCARD_POOL } from '../data/wildcardPool';
 import { WEEKLY_WILDCARD_POOL } from '../data/weeklyWildcardPool';
 import { DISCOVER, difficultyFor } from '../data/discover';
+import { DAILY_POOL, PERIOD_POOL } from '../data/questPool';
+import { MONTHLY_XP, WEEKLY_XP } from './questGen';
 
 /**
  * Built-in quests and custom quests (master plan task 4, 2026-12-03).
@@ -47,6 +49,11 @@ export function builtInXpTable(): Record<string, number> {
   for (const q of WILDCARD_POOL) add(q.title, q.difficulty);
   for (const q of WEEKLY_WILDCARD_POOL) add(q.title, q.difficulty);
   for (const d of DISCOVER) add(d.title, difficultyFor(d.minutes));
+  // Generated challenges (2026-12-06) have their own keys, so they never raise a library title's cap:
+  // g-<id>-<tier> for daily ones, gw-/gm- for weekly and monthly ones.
+  const DIFF = ['easy', 'medium', 'hard', 'epic'] as const;
+  for (const q of DAILY_POOL) for (const tier of q.tiers) t[`g-${q.id}-${tier}`] = DIFFICULTY_XP[DIFF[tier]];
+  for (const q of PERIOD_POOL) for (const tier of q.tiers) t[`g${q.per === 'week' ? 'w' : 'm'}-${q.id}-${tier}`] = (q.per === 'week' ? WEEKLY_XP : MONTHLY_XP)[tier];
   table = Object.fromEntries(Object.entries(t).sort(([a], [b]) => a.localeCompare(b)));
   return table;
 }
@@ -57,8 +64,12 @@ export function builtInXp(title: string): number | null {
 }
 
 /** The library key the server checks, or undefined for custom quests. */
-export function libKey(q: Pick<Quest, 'title' | 'custom' | 'twist'>): string | undefined {
+export function libKey(q: Pick<Quest, 'title' | 'custom' | 'twist'> & { gen?: Quest['gen'] }): string | undefined {
   if (q.custom) return undefined;
+  if (q.gen) {
+    const g = `g-${q.gen.id}-${q.gen.tier}`;
+    return builtInXpTable()[g] !== undefined ? g : undefined;
+  }
   const k = questSlug(q.twist?.baseTitle ?? q.title);
   return k && builtInXpTable()[k] !== undefined ? k : undefined;
 }

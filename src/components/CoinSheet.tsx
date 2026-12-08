@@ -73,11 +73,11 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
 
         {sales.length > 0 && (
           <section>
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">{L('Sold', 'Parduota')}</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">{L('Sold or given away', 'Parduota ar atiduota')}</p>
             <ul className="space-y-1">
               {sales.map((s) => (
                 <li key={s.tx} className="flex items-center gap-2 text-[13px]">
-                  <span className="flex-1 min-w-0 truncate text-slate-300">{L(`Sold ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Parduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`)}</span>
+                  <span className="flex-1 min-w-0 truncate text-slate-300">{s.gift ? L(`Gave away ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Atiduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`) : L(`Sold ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Parduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`)}</span>
                   <span className="tabular-nums font-semibold text-white">+{n(s.coins)}</span>
                 </li>
               ))}

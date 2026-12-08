@@ -3,8 +3,12 @@ import { Modal } from '../Modal';
 import { Icon } from '../Icon';
 import { useApp } from '../../store/AppContext';
 import { periodKeyOf } from '../../store/state';
-import { effectiveQuest, timerElapsedMs, timerFinished, verifyRuleFor, EVENING_HOUR, PROOF_KINDS, SESSION_FEELS, type SessionFeel, type VerifyRule } from '../../lib/verify';
-import { checkPhoto, saveThumb, PHOTO_PROBLEM_TEXT, type PhotoProblem } from '../../lib/photoCheck';
+import { effectiveQuest, eveningHour, timerElapsedMs, timerFinished, verifyRuleFor, PROOF_KINDS, SESSION_FEELS, type SessionFeel, type VerifyRule } from '../../lib/verify';
+import { L, isLt } from '../../lib/lang';
+import { fieldOk } from '../../lib/proof';
+import { genAsks } from '../../lib/questGen';
+import { checkPhoto, saveThumb, photoProblemText, type PhotoProblem } from '../../lib/photoCheck';
+import { askPhotoAi, photoTarget } from '../../lib/photoAi';
 import { now, nowDate } from '../../lib/clock';
 import { questReward } from '../../lib/rewards';
 import { playChime } from '../../lib/focusTimer';
@@ -28,7 +32,7 @@ function mmss(ms: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-const KIND_ICON: Record<VerifyRule['kind'], string> = { session: '💬', photo: '📷', steps: '👟', note: '✎', count: '📊', evening: '🌙', check: '✓', quiz: '💡' };
+const KIND_ICON: Record<VerifyRule['kind'], string> = { session: '💬', photo: '📷', steps: '👟', note: '✎', count: '📊', evening: '🌙', check: '✓', quiz: '💡', answer: '✍' };
 
 /** The small "how to prove it" chip on quest cards. */
 export function ProofChip({ quest }: { quest: Quest }) {
@@ -42,32 +46,36 @@ export function ProofChip({ quest }: { quest: Quest }) {
   if (rule.kind === 'note' || rule.kind === 'count') return null;
   if (log && 'dupes' in log && log.dupes?.includes(quest.id))
     return (
-      <span className="proof-chip proof-chip--warn" title="You already did this activity today in another quest: it counts once.">
-        Done already today · 0 XP
+      <span className="proof-chip proof-chip--warn" title={L('You already did this activity today in another quest: it counts once.', 'Šią veiklą šiandien jau atlikai kitoje užduotyje: ji skaičiuojama vieną kartą.')}>
+        {L('Done already today · 0 XP', 'Šiandien jau atlikta · 0 XP')}
       </span>
     );
   if (proven)
     return (
       <span className="proof-chip proof-chip--ok">
-        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? 'Photo proven' : proven.kind === 'timer' ? `${proven.minutes} min done` : proven.kind === 'checkin' ? feelText(proven.feel) : proven.kind === 'quiz' ? 'Learned' : 'Proven'}
+        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? L('Photo proven', 'Nuotrauka patvirtinta') : proven.kind === 'timer' ? L(`${proven.minutes} min done`, `${proven.minutes} min. atlikta`) : proven.kind === 'checkin' ? feelText(proven.feel) : proven.kind === 'quiz' ? L('Learned', 'Išmokta') : proven.kind === 'answer' ? L('Answered', 'Atsakyta') : L('Proven', 'Įrodyta')}
       </span>
     );
   if (noXp)
     return (
-      <span className="proof-chip proof-chip--warn" title="Ticked without proof: counts for your streak, no XP.">
-        No proof · 0 XP
+      <span className="proof-chip proof-chip--warn" title={L('Ticked without proof: counts for your streak, no XP.', 'Pažymėta be įrodymo: serijai tinka, XP negausi.')}>
+        {L('No proof · 0 XP', 'Be įrodymo · 0 XP')}
       </span>
     );
   return (
     <span className={`proof-chip ${running ? 'proof-chip--live' : ''}`}>
-      <Icon name={KIND_ICON[rule.kind]} size={10} /> {running ? 'Timer running' : rule.chip}
+      <Icon name={KIND_ICON[rule.kind]} size={10} /> {running ? L('Timer running', 'Laikmatis eina') : rule.chip}
     </span>
   );
 }
 
+function feelLabel(id: SessionFeel): string {
+  return id === 'easy' ? L('Easy', 'Lengva') : id === 'good' ? L('Good', 'Gerai') : L('Tough', 'Sunku');
+}
+
 function feelText(feel?: SessionFeel): string {
   const f = SESSION_FEELS.find((x) => x.id === feel);
-  return f ? `${f.icon} ${f.label}` : 'Done';
+  return f ? `${f.icon} ${feelLabel(f.id)}` : L('Done', 'Atlikta');
 }
 
 /** One place for every quest's proof sheet + the floating timer pill. Rendered once in App. */
@@ -77,7 +85,7 @@ export function VerifyHost() {
   const quest = openId ? state.quests.find((q) => q.id === openId) ?? null : null;
   return (
     <>
-      <Modal open={!!quest} onClose={verifyUi.close} title="Complete quest">
+      <Modal open={!!quest} onClose={verifyUi.close} title={L('Complete quest', 'Atlikti užduotį')}>
         {quest && <VerifyBody quest={quest} />}
       </Modal>
       <TimerPill hidden={!!quest} />
@@ -94,6 +102,8 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
   const done = !!log?.completedQuestIds.includes(original.id);
   const proven = log?.verified?.[original.id];
   const { xp } = questReward(key, original.id, log?.lockedXp?.[original.id] ?? original.xp);
+  // A quiz answered right while this sheet is open stays on screen, so the "why" can be read.
+  const [quizLive] = useState(() => rule.kind === 'quiz' && !proven);
 
   return (
     <div className="space-y-4">
@@ -111,24 +121,26 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
       <div className="verify-how">
         <span className="verify-how__icon"><Icon name={KIND_ICON[rule.kind]} size={16} /></span>
         <div className="min-w-0">
-          <p className="text-[13px] font-bold text-white">{PROOF_KINDS.has(rule.kind) ? `Proof needed: ${rule.chip}` : rule.kind === 'session' ? 'Quick check-in' : `Check-in: ${rule.chip}`}</p>
+          <p className="text-[13px] font-bold text-white">{rule.kind === 'quiz' ? rule.chip : PROOF_KINDS.has(rule.kind) ? L(`Proof needed: ${rule.chip}`, `Reikia įrodymo: ${rule.chip}`) : rule.kind === 'session' ? L('Quick check-in', 'Greitas pasitikrinimas') : L(`Check-in: ${rule.chip}`, `Pasitikrinimas: ${rule.chip}`)}</p>
           <p className="text-xs text-slate-400 mt-0.5">{rule.how}</p>
         </div>
       </div>
 
-      {proven ? (
+      {proven && !quizLive ? (
         <ProvenState kind={proven.kind} minutes={proven.minutes} feel={proven.feel} />
       ) : rule.kind === 'session' ? (
         <SessionPanel quest={original} rule={rule} xp={xp} />
       ) : rule.kind === 'quiz' ? (
         <QuizPanel quest={original} xp={xp} />
       ) : rule.kind === 'photo' ? (
-        <PhotoPanel quest={original} xp={xp} />
+        <PhotoPanel quest={original} xp={xp} see={rule.see} />
+      ) : rule.kind === 'answer' ? (
+        <AnswerPanel quest={original} xp={xp} />
       ) : rule.kind === 'steps' ? (
-        <p className="text-sm text-slate-300">Your steps fill this quest on their own. Turn on <b>Count steps</b> on the quest card, or connect Apple Health.</p>
+        <p className="text-sm text-slate-300">{L('Your steps fill this quest on their own. Turn on step counting on the quest card, or connect Apple Health.', 'Žingsniai šią užduotį užpildo patys. Įjunk žingsnių skaičiavimą užduoties kortelėje arba prijunk Apple Health.')}</p>
       ) : null}
 
-      {(rule.kind === 'photo' || rule.kind === 'quiz' ? !proven : rule.kind === 'session' && done) && (
+      {(rule.kind === 'photo' || rule.kind === 'quiz' || rule.kind === 'answer' ? !proven : rule.kind === 'session' && done) && (
         <button
           onClick={() => {
             dispatch({ type: 'TOGGLE_QUEST', questId: original.id });
@@ -136,11 +148,11 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
           }}
           className="w-full text-center text-[13px] font-semibold text-slate-500 hover:text-slate-200 py-1"
         >
-          {done ? 'Untick it' : 'Did it without proof? Tick it (keeps your streak, no XP)'}
+          {done ? L('Untick it', 'Atžymėti') : L('Did it without proof? Tick it (keeps your streak, no XP)', 'Atlikai be įrodymo? Pažymėk (serija išlieka, XP negausi)')}
         </button>
       )}
       {(rule.kind === 'check' || rule.kind === 'evening') && (
-        <CheckPanel quest={original} done={done} evening={rule.kind === 'evening'} />
+        <CheckPanel quest={original} done={done} evening={rule.kind === 'evening'} hour={eveningHour(rule)} />
       )}
     </div>
   );
@@ -152,15 +164,15 @@ function ProvenState({ kind, minutes, feel }: { kind: string; minutes?: number; 
     return (
       <div className="verify-proven">
         <span className="verify-proven__badge"><Icon name="💡" size={22} /></span>
-        <p className="font-display font-bold text-white">Learned something new</p>
-        <p className="text-xs text-slate-400">XP is yours, once today. Tomorrow brings another one.</p>
+        <p className="font-display font-bold text-white">{L('Learned something new', 'Išmokai kažką naujo')}</p>
+        <p className="text-xs text-slate-400">{L('XP is yours, once today. Tomorrow brings another one.', 'XP tavo, kartą per dieną. Rytoj bus kita.')}</p>
       </div>
     );
   return (
     <div className="verify-proven">
       <span className="verify-proven__badge"><Icon name="✓" size={22} /></span>
-      <p className="font-display font-bold text-white">{checkin ? `Done · ${feelText(feel)}` : kind === 'timer' ? 'Done' : 'Proven'}</p>
-      <p className="text-xs text-slate-400">{kind === 'timer' ? `${minutes} minutes done.` : kind === 'photo' ? 'Photo checked.' : checkin ? (feel === 'tough' ? 'Tough ones count double in spirit. Well done.' : 'Nice work.') : 'Done.'} XP is yours, once today.</p>
+      <p className="font-display font-bold text-white">{checkin ? `${L('Done', 'Atlikta')} · ${feelText(feel)}` : kind === 'timer' ? L('Done', 'Atlikta') : L('Proven', 'Įrodyta')}</p>
+      <p className="text-xs text-slate-400">{kind === 'timer' ? L(`${minutes} minutes done.`, `${minutes} min. atlikta.`) : kind === 'photo' ? L('Photo checked.', 'Nuotrauka patikrinta.') : kind === 'answer' ? L('Answers saved.', 'Atsakymai išsaugoti.') : checkin ? (feel === 'tough' ? L('Tough ones count double in spirit. Well done.', 'Sunkios skaičiuojasi dvigubai. Šaunu.') : L('Nice work.', 'Puikiai.')) : L('Done.', 'Atlikta.')} {L('XP is yours, once today.', 'XP tavo, kartą per dieną.')}</p>
     </div>
   );
 }
@@ -181,30 +193,30 @@ function SessionPanel({ quest, rule, xp }: { quest: Quest; rule: VerifyRule; xp:
   }
   return (
     <div className="space-y-3">
-      <p className="text-center text-[15px] font-semibold text-white">Done? How did it go?</p>
-      <div className="grid grid-cols-3 gap-2" role="group" aria-label="How did it go?">
+      <p className="text-center text-[15px] font-semibold text-white">{L('Done? How did it go?', 'Atlikai? Kaip sekėsi?')}</p>
+      <div className="grid grid-cols-3 gap-2" role="group" aria-label={L('How did it go?', 'Kaip sekėsi?')}>
         {SESSION_FEELS.map((f) => (
           <button key={f.id} onClick={() => pick(f.id)} disabled={!!picked} className={`verify-feel ${picked === f.id ? 'is-picked' : ''}`}>
             <span className="text-2xl leading-none" aria-hidden="true">{f.icon}</span>
-            <span className="text-[13px] font-bold">{f.label}</span>
+            <span className="text-[13px] font-bold">{feelLabel(f.id)}</span>
           </button>
         ))}
       </div>
-      <p className="text-center text-[12px] text-slate-500">{picked ? `+${xp} XP` : `Tap one to finish · +${xp} XP`}</p>
+      <p className="text-center text-[12px] text-slate-500">{picked ? `+${xp} XP` : L(`Tap one to finish · +${xp} XP`, `Pasirink, kad baigtum · +${xp} XP`)}</p>
       {!picked && (showTimer ? (
         <TimerPanel quest={quest} rule={rule} xp={xp} />
       ) : (
         <button onClick={() => setShowTimer(true)} className="w-full text-center text-[13px] font-semibold text-slate-400 hover:text-slate-200 py-1 flex items-center justify-center gap-1.5">
-          <Icon name="⏱" size={14} /> Want a {rule.minutes} min timer?
+          <Icon name="⏱" size={14} /> {L(`Want a ${rule.minutes} min timer?`, `Nori ${rule.minutes} min. laikmačio?`)}
         </button>
       ))}
     </div>
   );
 }
 
-function CheckPanel({ quest, done, evening }: { quest: Quest; done: boolean; evening: boolean }) {
+function CheckPanel({ quest, done, evening, hour }: { quest: Quest; done: boolean; evening: boolean; hour: number }) {
   const { dispatch } = useApp();
-  const early = evening && !done && nowDate().getHours() < EVENING_HOUR;
+  const early = evening && !done && nowDate().getHours() < hour;
   return (
     <button
       disabled={early}
@@ -215,7 +227,7 @@ function CheckPanel({ quest, done, evening }: { quest: Quest; done: boolean; eve
       className="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#03140c] font-bold py-3 flex items-center justify-center gap-2"
     >
       <Icon name={done ? '↺' : '✓'} size={18} />
-      {done ? 'Untick' : early ? `Opens at ${EVENING_HOUR}:00` : 'I did it'}
+      {done ? L('Untick', 'Atžymėti') : early ? L(`Opens at ${hour}:00`, `Atsidarys ${hour}:00`) : L('I did it', 'Padariau')}
     </button>
   );
 }
@@ -244,27 +256,27 @@ function TimerPanel({ quest, rule, xp }: { quest: Quest; rule: VerifyRule; xp: n
         </svg>
         <div className="verify-timer__center">
           <span className="num-px text-4xl text-white tabular-nums">{finished ? 'DONE' : mmss(total - elapsed)}</span>
-          <span className="text-[11px] font-semibold text-slate-400">{finished ? 'Time is up' : mine?.runningSince ? 'Keep going' : mine ? 'Paused' : `${rule.minutes} minutes`}</span>
+          <span className="text-[11px] font-semibold text-slate-400">{finished ? L('Time is up', 'Laikas baigėsi') : mine?.runningSince ? L('Keep going', 'Tęsk') : mine ? L('Paused', 'Pristabdyta') : L(`${rule.minutes} minutes`, `${rule.minutes} min.`)}</span>
         </div>
       </div>
-      {other && !mine && <p className="text-xs text-center text-amber-200">Starting this stops the timer on “{other.title}”.</p>}
+      {other && !mine && <p className="text-xs text-center text-amber-200">{L(`Starting this stops the timer on “${other.title}”.`, `Pradėjus šį, sustos „${other.title}“ laikmatis.`)}</p>}
       {finished ? (
         <ClaimButton xp={xp} onClaim={() => dispatch({ type: 'VERIFY_QUEST', questId: quest.id, proof: { kind: 'timer' } })} />
       ) : !mine ? (
         <button onClick={() => dispatch({ type: 'QUEST_TIMER', op: 'start', questId: quest.id })} className="verify-primary">
-          <Icon name="▶" size={18} /> Start timer
+          <Icon name="▶" size={18} /> {L('Start timer', 'Pradėti laikmatį')}
         </button>
       ) : (
         <div className="grid grid-cols-2 gap-2">
           <button onClick={() => dispatch({ type: 'QUEST_TIMER', op: mine.runningSince ? 'pause' : 'resume' })} className="verify-secondary">
-            <Icon name={mine.runningSince ? '⏸' : '▶'} size={16} /> {mine.runningSince ? 'Pause' : 'Resume'}
+            <Icon name={mine.runningSince ? '⏸' : '▶'} size={16} /> {mine.runningSince ? L('Pause', 'Pauzė') : L('Resume', 'Tęsti')}
           </button>
           <button onClick={() => dispatch({ type: 'QUEST_TIMER', op: 'cancel' })} className="verify-secondary">
-            <Icon name="✕" size={16} /> Stop
+            <Icon name="✕" size={16} /> {L('Stop', 'Stabdyti')}
           </button>
         </div>
       )}
-      {mine?.runningSince && !finished && <p className="text-[11px] text-center text-slate-500">You can close this or lock your phone. The timer keeps going.</p>}
+      {mine?.runningSince && !finished && <p className="text-[11px] text-center text-slate-500">{L('You can close this or lock your phone. The timer keeps going.', 'Gali tai uždaryti ar užrakinti telefoną. Laikmatis eis toliau.')}</p>}
     </div>
   );
 }
@@ -281,7 +293,7 @@ function ClaimButton({ xp, onClaim }: { xp: number; onClaim: () => void }) {
       }}
       className={`verify-primary verify-primary--claim ${busy ? 'is-claimed' : ''}`}
     >
-      <Icon name="✓" size={18} /> {busy ? 'Done!' : `Complete · +${xp} XP`}
+      <Icon name="✓" size={18} /> {busy ? L('Done!', 'Atlikta!') : L(`Complete · +${xp} XP`, `Baigti · +${xp} XP`)}
     </button>
   );
 }
@@ -303,8 +315,11 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
   const d = discoverById(quest.discoverId);
   const key = periodKeyOf(quest);
   const wrong = state.dayLogs[key]?.quizWrong?.[quest.id] ?? 0;
-  const [left, setLeft] = useState(READ_SECONDS);
+  // Already read it once today (a wrong try): no second wait.
+  const [left, setLeft] = useState(wrong > 0 ? 0 : READ_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
+  // The order is fixed while you look at it. It only reshuffles when you choose "Try again".
+  const [seq, setSeq] = useState(() => order(`${quest.id}:${wrong}`));
   useEffect(() => {
     if (left <= 0) return;
     const id = setTimeout(() => setLeft((n) => n - 1), 1000);
@@ -313,13 +328,13 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
   if (!d?.learn) return null;
   const lesson = d.learn;
   const right = picked === lesson.answer;
-  const seq = order(`${quest.id}:${wrong}`);
-  const reward = wrong > 0 ? Math.max(1, Math.round(xp / 2)) : xp;
+  // The reward for this try: the count only grows after the answer, so read it from before the tap.
+  const tries = picked !== null && !right ? wrong - 1 : wrong;
+  const reward = tries > 0 ? Math.max(1, Math.round(xp / 2)) : xp;
   function answer(i: number) {
     if (picked !== null || left > 0) return;
     setPicked(i);
     dispatch({ type: 'ANSWER_DISCOVER', questId: quest.id, choice: i });
-    if (i === lesson.answer) setTimeout(verifyUi.close, 2600);
   }
   return (
     <div className="space-y-3">
@@ -332,92 +347,186 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
         ))}
       </ol>
       <p className="pt-1 text-[15px] font-semibold text-white leading-snug">{lesson.q}</p>
-      <div className="grid gap-2" role="group" aria-label="Answers">
+      <div className="grid gap-2" role="group" aria-label={L('Answers', 'Atsakymai')}>
         {seq.map((i) => {
           // After a wrong pick the right answer isn't shown (you get another go); after a right one it lights up.
-          const state = picked === null ? '' : picked === i ? (right ? 'is-right' : 'is-wrong') : 'is-dim';
+          const look = picked === null ? '' : picked === i ? (right ? 'is-right' : 'is-wrong') : 'is-dim';
           return (
-            <button key={`${wrong}-${i}`} onClick={() => answer(i)} disabled={picked !== null || left > 0} className={`quiz-option ${state}`}>
+            <button key={i} onClick={() => answer(i)} disabled={picked !== null || left > 0} className={`quiz-option ${look}`}>
               {lesson.options[i]}
             </button>
           );
         })}
       </div>
       {picked === null ? (
-        <p className="text-center text-[12px] text-slate-500" aria-live="polite">
-          {left > 0 ? `Read first… ${left}` : `Pick one · +${reward} XP`}
+        <p className="text-center text-[12px] text-slate-400" aria-live="polite">
+          {left > 0 ? L(`Read first… ${left}`, `Pirma perskaityk… ${left}`) : L(`Pick one · +${reward} XP`, `Pasirink · +${reward} XP`)}
         </p>
       ) : right ? (
-        <div className="quiz-why is-right" role="status">
-          <b>Right! +{reward} XP</b> {lesson.why}
+        <div className="space-y-2">
+          <div className="quiz-why is-right" role="status">
+            <b>{L(`Right! +${reward} XP`, `Teisingai! +${reward} XP`)}</b> <span className="block mt-1"><b className="!text-white">{L('Why: ', 'Kodėl: ')}</b>{lesson.why}</span>
+          </div>
+          <button onClick={verifyUi.close} className="verify-primary">
+            <Icon name="✓" size={18} /> {L('Got it', 'Supratau')}
+          </button>
         </div>
       ) : (
         <div className="space-y-2">
           <div className="quiz-why" role="status">
-            <b>Not quite.</b> Read the points again and try once more (half XP).
+            <b>{L('Not quite.', 'Ne visai.')}</b> {L('Read the points again and try once more (half XP).', 'Perskaityk punktus dar kartą ir bandyk vėl (pusė XP).')}
           </div>
-          <button onClick={() => setPicked(null)} className="verify-secondary">
-            <Icon name="↺" size={16} /> Try again
+          <button
+            onClick={() => {
+              setPicked(null);
+              setSeq(order(`${quest.id}:${wrong}`));
+            }}
+            className="verify-secondary"
+          >
+            <Icon name="↺" size={16} /> {L('Try again', 'Bandyk dar')}
           </button>
         </div>
       )}
       {lesson.deeper && (picked === null || right) && (
-        <p className="text-center text-[11px] text-slate-500">
-          Want more? Search “{lesson.deeper}”
+        <p className="text-center text-[11px] text-slate-400">
+          {L(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`)}
         </p>
       )}
     </div>
   );
 }
 
+// ---------- Written answers (generated challenges) ----------
+
+/** The challenge's own questions ("Which muscle group did you train?"). Every answer must fit. */
+function AnswerPanel({ quest, xp }: { quest: Quest; xp: number }) {
+  const { dispatch } = useApp();
+  const fields = genAsks(quest, quest.gen?.lang);
+  const [values, setValues] = useState<string[]>(() => fields.map(() => ''));
+  const [sent, setSent] = useState(false);
+  const ok = fields.length > 0 && fields.every((f, i) => fieldOk(f, values[i] ?? ''));
+  const set = (i: number, v: string) => setValues((old) => old.map((x, j) => (j === i ? v : x)));
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!ok || sent) return;
+        setSent(true);
+        dispatch({ type: 'ANSWER_QUEST', questId: quest.id, answers: values });
+        setTimeout(verifyUi.close, 650);
+      }}
+    >
+      {fields.map((f, i) => (
+        <label key={f.q} className="block">
+          <span className="block text-[14px] font-semibold text-white">{f.q}</span>
+          {f.num ? (
+            <input
+              inputMode="decimal"
+              value={values[i]}
+              onChange={(e) => set(i, e.target.value.replace(/[^\d.,]/g, '').slice(0, 9))}
+              placeholder={f.placeholder}
+              className="verify-input mt-1.5 w-36"
+            />
+          ) : (
+            <textarea
+              value={values[i]}
+              onChange={(e) => set(i, e.target.value.slice(0, 300))}
+              rows={f.min > 4 ? 3 : 1}
+              placeholder={f.placeholder}
+              className="verify-input mt-1.5 w-full resize-none"
+            />
+          )}
+          {f.num && f.min > 1 && <span className="mt-1 block text-[11px] text-slate-500">{L(`Goal: ${f.min.toLocaleString()}`, `Tikslas: ${f.min.toLocaleString('lt-LT')}`)}</span>}
+        </label>
+      ))}
+      <button type="submit" disabled={!ok || sent} className={`verify-primary verify-primary--claim ${sent ? 'is-claimed' : ''}`}>
+        <Icon name="✓" size={18} /> {sent ? L('Done!', 'Atlikta!') : L(`Complete · +${xp} XP`, `Baigti · +${xp} XP`)}
+      </button>
+    </form>
+  );
+}
+
 // ---------- Photo ----------
 
-function PhotoPanel({ quest, xp }: { quest: Quest; xp: number }) {
-  const { state, dispatch } = useApp();
+function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string }) {
+  const { state, dispatch, storageKey } = useApp();
   const input = useRef<HTMLInputElement>(null);
-  const [phase, setPhase] = useState<'idle' | 'checking' | 'ok'>('idle');
+  // checking = phone checks (fast), looking = image AI on the server, ok = counted, no = AI said it doesn't show it.
+  const [phase, setPhase] = useState<'idle' | 'checking' | 'looking' | 'ok' | 'no'>('idle');
   const [problem, setProblem] = useState<PhotoProblem | null>(null);
   const [thumb, setThumb] = useState<string | null>(null);
+  const [note, setNote] = useState<string>('');
+  const [aiSeen, setAiSeen] = useState(false);
+  const target = photoTarget(quest, see);
 
   async function onFile(f: File | undefined) {
     if (!f) return;
+    if (input.current) input.current.value = '';
     setProblem(null);
+    setNote('');
     setPhase('checking');
-    // Give the "checking" state a moment on screen, so it reads as something happening.
+    // Let the "checking" state paint before the work starts, so the button never looks frozen.
+    await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 0)));
     const started = now();
     try {
       const r = await checkPhoto(f, state.proofHashes);
-      await new Promise((res) => setTimeout(res, Math.max(0, 700 - (now() - started))));
       setThumb(r.thumb);
+      setPhase('looking');
+      const v = await askPhotoAi(storageKey, { image: r.ai, see: target, title: quest.title, lang: isLt() ? 'lt' : 'en' });
+      if (v.state === 'no') {
+        setPhase('no');
+        setNote(v.reason || L(`This photo doesn’t seem to show ${target}. Try another one.`, `Panašu, kad nuotraukoje nesimato: ${target}. Bandyk kitą.`));
+        return;
+      }
+      setAiSeen(v.state === 'match');
+      if (v.state === 'match' && v.reason) setNote(v.reason);
+      await new Promise((res) => setTimeout(res, Math.max(0, 600 - (now() - started))));
       setPhase('ok');
       void saveThumb(`${periodKeyOf(quest)}:${quest.id}`, r.thumb);
       dispatch({ type: 'VERIFY_QUEST', questId: quest.id, proof: { kind: 'photo', hash: r.hash, takenAt: r.takenAt } });
-      setTimeout(verifyUi.close, 1300);
+      setTimeout(verifyUi.close, 1600);
     } catch (e) {
       setPhase('idle');
       setProblem(typeof e === 'string' ? (e as PhotoProblem) : 'broken');
     }
   }
 
+  const busy = phase === 'checking' || phase === 'looking';
   return (
     <div className="space-y-3">
-      <div className={`verify-photo ${phase === 'checking' ? 'is-checking' : ''} ${phase === 'ok' ? 'is-ok' : ''}`}>
-        {thumb ? <img src={thumb} alt="Your proof photo" /> : <Icon name="📷" size={34} className="text-slate-500" />}
-        {phase === 'checking' && <span className="verify-photo__scan" aria-hidden="true" />}
+      <p className="text-center text-[13px] text-slate-300">
+        {L('Show: ', 'Parodyk: ')}
+        <span className="font-semibold text-white">{see || quest.title}</span>
+      </p>
+      <div className={`verify-photo ${busy ? 'is-checking' : ''} ${phase === 'ok' ? 'is-ok' : ''} ${phase === 'no' ? 'is-no' : ''}`}>
+        {thumb ? <img src={thumb} alt={L('Your proof photo', 'Tavo įrodymo nuotrauka')} /> : <Icon name="📷" size={34} className="text-slate-500" />}
+        {busy && <span className="verify-photo__scan" aria-hidden="true" />}
         {phase === 'ok' && (
           <span className="verify-photo__ok">
             <Icon name="✓" size={20} /> +{xp} XP
           </span>
         )}
       </div>
-      {problem && <p role="alert" className="text-sm text-center text-rose-300">{PHOTO_PROBLEM_TEXT[problem]}</p>}
+      <p className="text-center text-[13px] min-h-[1.25rem]" aria-live="polite">
+        {phase === 'checking' && <span className="text-slate-300">{L('Checking the photo on your phone…', 'Tikrinama nuotrauka telefone…')}</span>}
+        {phase === 'looking' && <span className="text-slate-300">{L('Looking at what’s in the photo…', 'Žiūrime, kas nuotraukoje…')}</span>}
+        {phase === 'ok' && <span className="text-emerald-300">{note || (aiSeen ? L('Looks right. Counted!', 'Atrodo gerai. Įskaityta!') : L('Counted!', 'Įskaityta!'))}</span>}
+        {phase === 'no' && <span role="alert" className="text-rose-300">{note}</span>}
+      </p>
+      {problem && <p role="alert" className="text-sm text-center text-rose-300">{photoProblemText(problem)}</p>}
       <input ref={input} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => onFile(e.target.files?.[0] ?? undefined)} />
       {phase !== 'ok' && (
-        <button disabled={phase === 'checking'} onClick={() => input.current?.click()} className="verify-primary">
-          <Icon name="📷" size={18} /> {phase === 'checking' ? 'Checking photo…' : 'Take a photo'}
+        <button disabled={busy} onClick={() => input.current?.click()} className="verify-primary">
+          <Icon name="📷" size={18} /> {busy ? L('Checking…', 'Tikrinama…') : phase === 'no' || problem ? L('Take another photo', 'Nufotografuok dar kartą') : L('Take a photo', 'Nufotografuok')}
         </button>
       )}
-      <p className="text-[11px] text-center text-slate-500">Checked on your phone: it must be new, not used before, and not blank. It isn’t uploaded.</p>
+      <p className="text-[11px] text-center text-slate-500">
+        {L(
+          'It must be new, sharp and not used before. A small copy is checked by image AI to see it shows the result, then thrown away. Your phone keeps the only thumbnail.',
+          'Ji turi būti nauja, ryški ir nenaudota anksčiau. Maža kopija patikrinama vaizdų DI, ar joje matyti rezultatas, ir ištrinama. Miniatiūra lieka tik tavo telefone.',
+        )}
+      </p>
     </div>
   );
 }

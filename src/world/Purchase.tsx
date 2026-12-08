@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { L } from '../lib/lang';
 import { createPortal } from 'react-dom';
 import { useApp } from '../store/AppContext';
 import { useBackToClose } from '../lib/backstack';
@@ -9,6 +10,8 @@ import { StageLight } from '../components/fx/RewardFx';
 import { PixelBurst } from '../components/fx/PixelBurst';
 import { playUnlock, primeSound } from '../lib/focusTimer';
 import './reveal.css';
+import { PerkLine } from '../components/PerkChip';
+import { decorTier } from '../lib/perks';
 import { VehicleDraw } from './VehicleDraw';
 import { HomeThumb } from './room/Room';
 import { garageSceneUrl } from './px/garage';
@@ -136,6 +139,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
         </div>
         <p className="mt-2 text-center px-label text-[10px]" style={{ color: label.color }}>{label.tag}</p>
         <p className="text-center font-display text-[24px] font-semibold text-[#fff] leading-tight mt-1">{item.name}</p>
+        <PerkLine id={item.id} className="mt-3" />
 
         <div className="mt-4 grid grid-cols-3 gap-2 text-center">
           <div className="shop-stat">
@@ -143,15 +147,15 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
               <Coin size={14} />
               <span className="num-px text-[22px] text-[#fff]">{item.coins.toLocaleString()}</span>
             </span>
-            <span className="px-label text-[8px] text-slate-400">Price</span>
+            <span className="px-label text-[8px] text-slate-400">{L('Price', 'Kaina')}</span>
           </div>
           <div className="shop-stat">
             <span className={`num-px text-[22px] ${left < 0 ? 'text-red-300' : 'text-[#fff]'}`}>{Math.max(0, left).toLocaleString()}</span>
-            <span className="px-label text-[8px] text-slate-400">Left after</span>
+            <span className="px-label text-[8px] text-slate-400">{L('Left after', 'Liks')}</span>
           </div>
           <div className="shop-stat">
             <span className="num-px text-[22px] text-emerald-300">+{xp}</span>
-            <span className="px-label text-[8px] text-slate-400">XP back</span>
+            <span className="px-label text-[8px] text-slate-400">{L('XP back', 'XP atgal')}</span>
           </div>
         </div>
 
@@ -171,7 +175,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
           </span>
         </button>
         <button onClick={onCancel} className="mt-2 w-full py-2.5 text-[14px] font-semibold text-slate-400 hover:text-white">
-          Not now
+          {L('Not now', 'Ne dabar')}
         </button>
       </div>
     </div>,
@@ -188,6 +192,11 @@ export function rarityOf(item: Buyable): Rarity {
   if (v) return v.rarity;
   const home = PROPERTIES.find((p) => p.id === item.id);
   if (home) return home.tier >= 6 ? 'legendary' : home.tier >= 5 ? 'epic' : home.tier >= 3 ? 'rare' : 'common';
+  const d = DECOR.find((x) => x.id === item.id);
+  if (d) {
+    const t = decorTier(d);
+    return t === 'legendary' || t === 'mythic' ? 'legendary' : t === 'epic' ? 'epic' : t === 'rare' ? 'rare' : 'common';
+  }
   return item.coins >= 6000 ? 'legendary' : item.coins >= 1500 ? 'epic' : item.coins >= 300 ? 'rare' : 'common';
 }
 
@@ -304,7 +313,7 @@ export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key
               <span className="pr-owned num-px text-[20px]">+{xp} XP</span>
             </p>
           )}
-          <p className="pr-i5 mt-6 text-[12px] text-slate-500">Tap to continue</p>
+          <p className="pr-i5 mt-6 text-[12px] text-slate-500">{L('Tap to continue', 'Paliesk, kad tęstum')}</p>
         </div>
       </div>
       {popped && <span className="br-flash" aria-hidden="true" />}

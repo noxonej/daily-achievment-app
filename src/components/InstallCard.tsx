@@ -42,7 +42,7 @@ export function InstallCard({ always = false }: { always?: boolean }) {
       {canPrompt ? (
         <button
           onClick={() => void prompt()}
-          className="mt-3.5 w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold py-2.5 text-sm"
+          className="mt-3.5 w-full rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 text-sm"
         >
           Install app
         </button>

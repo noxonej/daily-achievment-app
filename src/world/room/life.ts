@@ -29,6 +29,8 @@ export interface RestSpot {
   scale: number;
   /** Duvet colour for the bed. */
   blanket?: string;
+  /** The chair is at a desk: sit facing the computer and work (2026-12-06). */
+  desk?: boolean;
 }
 
 /** Mattress top and pillow left edge for each bed model (from furniture.tsx). */
@@ -40,9 +42,10 @@ const BED_GEOM: Record<string, { top: number; pillow: number }> = {
   captain: { top: 380, pillow: 92 },
   canopy: { top: 406, pillow: 60 },
   royal: { top: 404, pillow: 84 },
+  daybed: { top: 394, pillow: 70 },
 };
 
-export function restSpots(get: (slot: 'bed' | 'seat' | 'chair') => DecorItem | undefined): RestSpot[] {
+export function restSpots(get: (slot: 'bed' | 'seat' | 'chair' | 'desk') => DecorItem | undefined): RestSpot[] {
   const out: RestSpot[] = [];
   const bed = get('bed');
   if (bed && bed.model !== 'none') {
@@ -56,7 +59,8 @@ export function restSpots(get: (slot: 'bed' | 'seat' | 'chair') => DecorItem | u
     out.push({ kind: 'seat', from: cx - 120, to: cx + 120, x: cx, y: seat.model === 'beanbag' ? 458 : 456, scale: 0.84 });
   }
   const chair = get('chair');
-  if (chair && chair.model !== 'none') out.push({ kind: 'chair', from: 915, to: 1085, x: 1000, y: 486, scale: 0.86 });
+  const desk = get('desk');
+  if (chair && chair.model !== 'none') out.push({ kind: 'chair', from: 915, to: 1085, x: 1000, y: 486, scale: 0.86, desk: !!desk && desk.model !== 'none' });
   return out;
 }
 
@@ -73,7 +77,7 @@ export interface Moment {
   ms: number;
 }
 
-type Life = 'stand' | 'sit' | 'sleep';
+export type Life = 'stand' | 'sit' | 'desk' | 'sleep';
 
 const IDLE: Record<Life, Array<Omit<Moment, 'key'>>> = {
   // 2026-12-02: calmer. No random hops or music notes; small, natural things people do.
@@ -88,6 +92,13 @@ const IDLE: Record<Life, Array<Omit<Moment, 'key'>>> = {
     { kind: 'nod', face: 'calm', ms: 1800 },
     { kind: 'wave', face: 'wink', say: '👋', ms: 1500 },
   ],
+  // At the desk the typing loop keeps going; now and then one of these breaks it up.
+  desk: [
+    { kind: 'deskStretch', ms: 1800 },
+    { kind: 'deskScratch', ms: 1800 },
+    { kind: 'deskLook', face: 'grin', ms: 2200 },
+    { kind: 'deskNod', ms: 2300 },
+  ],
   sleep: [],
 };
 
@@ -101,6 +112,7 @@ const TAP: Record<Life, Array<Omit<Moment, 'key'>>> = {
     { kind: 'wave', face: 'wink', say: 'Hi!', ms: 1300 },
     { kind: 'nod', face: 'grin', ms: 1200 },
   ],
+  desk: [{ kind: 'deskLook', face: 'grin', say: 'Hi!', ms: 2200 }],
   sleep: [{ kind: 'none', face: 'sleepy', say: '5 more min…', ms: 1600 }],
 };
 
@@ -112,6 +124,8 @@ export const isReduced = () =>
 
 const FIRST_IDLE = [35_000, 60_000];
 const LATER_IDLE = [240_000, 360_000];
+/** At the desk something small happens more often, so working looks alive (2026-12-06). */
+const DESK_IDLE = [9_000, 16_000];
 
 /**
  * The character's current "moment" (a short gesture with a face), driven by idle time, taps and
@@ -127,6 +141,7 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean, rare?: 
   lifeRef.current = life;
   const rareRef = useRef(rare);
   rareRef.current = rare;
+  const desk = life === 'desk';
 
   const play = useCallback((m: Omit<Moment, 'key'>) => {
     if (endTimer.current) clearTimeout(endTimer.current);
@@ -138,7 +153,7 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean, rare?: 
   const schedule = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
     if (!enabled || document.hidden) return;
-    const [a, b] = count.current === 0 ? FIRST_IDLE : LATER_IDLE;
+    const [a, b] = desk ? DESK_IDLE : count.current === 0 ? FIRST_IDLE : LATER_IDLE;
     timer.current = setTimeout(() => {
       // Easter egg: very rarely, something odd instead (eggs.ts).
       const odd = lifeRef.current === 'stand' && Math.random() < 0.04 ? rareRef.current?.() : null;
@@ -157,7 +172,7 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean, rare?: 
       if (pick) play(pick);
       schedule();
     }, a + Math.random() * (b - a));
-  }, [enabled, nightish, play]);
+  }, [enabled, nightish, play, desk]);
 
   const poke = useCallback(() => {
     count.current = 0;
@@ -178,7 +193,7 @@ export function useLife(life: Life, enabled: boolean, nightish: boolean, rare?: 
   /** Tap the character: your own emote if you picked one (and it fits how you're resting), else a small reaction. */
   const tap = useCallback(
     (own?: ClipName) => {
-      const seatedOk = own && (lifeRef.current === 'stand' || (lifeRef.current === 'sit' && SEATED_EMOTES.has(own)));
+      const seatedOk = own && (lifeRef.current === 'stand' || ((lifeRef.current === 'sit' || lifeRef.current === 'desk') && SEATED_EMOTES.has(own)));
       if (own && seatedOk) play({ kind: own, ms: 1800 });
       else {
         const pool = TAP[lifeRef.current].filter((m) => m.kind + (m.face ?? '') !== last.current);

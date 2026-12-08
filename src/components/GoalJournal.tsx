@@ -169,7 +169,7 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
           type="button"
           onClick={save}
           disabled={!valid}
-          className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 transition"
+          className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 transition"
         >
           Save {unit === 'one' ? `(+1 ${goal.unit})` : `(+${amount} ${unit === 'km' ? 'km' : 'h'})`}
         </button>

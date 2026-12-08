@@ -16,6 +16,7 @@ import {
   ArrowLeft, Timer, Play, Pause, RotateCcw, Frown, Annoyed, Meh, Laugh, Share, SquarePlus, Undo2, Info, EllipsisVertical, ShieldCheck, Sunset,
   Scissors, LockOpen, Shirt as ShirtIcon,
   ChevronRight, SkipForward, Bitcoin, Receipt, PiggyBank, CalendarClock, CircleDollarSign, Search, Pin, PinOff, Trash2, Plus, Volume2, Vibrate, Languages, Clock, SunMoon, Database, BookHeart,
+  Keyboard, CircleHelp, Rainbow, TreeDeciduous, Apple, Briefcase, Inbox, BellOff, Eye, HeartPulse, Presentation,
   Cross, Shuffle, ChevronDown, TreePalm, Heart, MountainSnow, BellRing, Brain, Quote, Headphones, Scale, Balloon, FerrisWheel, CreditCard, ChartLine, ShieldAlert, ChartPie, Popcorn, Volleyball, Bike, Waves, AlarmClock, Stethoscope, Link, Ban, Tag,
 } from 'lucide-react';
 
@@ -24,6 +25,10 @@ import {
  * Every emoji is drawn as a matching line icon instead, so saved quests, goals and categories keep working.
  */
 const EMOJI_ICONS: Record<string, LucideIcon> = {
+  // Challenge pool (quest overhaul, 2026-12-06).
+  '⌨': Keyboard, '❓': CircleHelp, '🌀': RefreshCw, '🌈': Rainbow, '🌳': TreeDeciduous, '🍎': Apple, '🍏': Apple, '🏛': Landmark, '🐸': Mountain,
+  '👀': Eye, '💼': Briefcase, '📁': FolderOpen, '📥': Inbox, '🔕': BellOff, '🛀': Bath, '🛌': BedDouble, '🛠': Wrench, '🥣': Soup, '🦩': PersonStanding,
+  '🦵': Footprints, '🦷': Sparkle, '🦿': Footprints, '🧑‍🏫': Presentation, '🫀': HeartPulse, '🫶': HandHeart,
   '🛋': Sofa, '🖼': Frame, '🪴': Sprout, '🧱': Grid3x3, '🟫': RectangleHorizontal, '🛋️': Sofa, '🕯': LampFloor,
   '⛓': Link, '🥇': Medal, '🚫': Ban, '🏷': Tag, '🚲': Bike, '🌊': Waves, '⏰': AlarmClock, '🩺': Stethoscope, '🎯': Target, '✕': X, '🔥': Flame, '🏆': Trophy, '✨': Sparkles, '📚': Library, '🗓': CalendarDays, '🚗': Car,
   '✓': Check, '📝': NotebookPen, '📅': Calendar, '✅': CircleCheck, '🧘': Flower2, '💪': Dumbbell, '💻': Laptop,

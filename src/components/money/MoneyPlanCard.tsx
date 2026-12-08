@@ -142,7 +142,7 @@ function IncomeSetup({ onDone }: { onDone: () => void }) {
               setKind(k);
               setRate(Math.round(suggestedSaveRate(k) * 100));
             }}
-            className={`rounded-lg py-2 text-sm font-bold ${kind === k ? 'bg-amber-500 text-white' : 'text-slate-400'}`}
+            className={`rounded-lg py-2 text-sm font-bold ${kind === k ? 'bg-amber-600 text-white' : 'text-slate-400'}`}
           >
             {k === 'allowance' ? 'Pocket money' : 'Salary / job'}
           </button>

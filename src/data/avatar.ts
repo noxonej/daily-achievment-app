@@ -47,6 +47,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'skin-frost', slot: 'skin', name: 'Frost', rarity: 'rare', unlock: shop(560, 350), style: 'skin', c1: '#bfe3ff' },
   { id: 'skin-alien', slot: 'skin', name: 'Alien', rarity: 'epic', unlock: chest, style: 'skin', c1: '#9be59b' },
   { id: 'skin-gold', slot: 'skin', name: 'Golden', rarity: 'legendary', unlock: chest, style: 'skin', c1: '#f5c542' },
+  { id: 'skin-lavender', slot: 'skin', name: 'Lavender', rarity: 'rare', unlock: shop(600), style: 'skin', c1: '#cdb9ef' },
 
   // Faces & expressions
   { id: 'exp-happy', slot: 'expression', name: 'Happy', rarity: 'common', unlock: free, style: 'happy' },
@@ -79,6 +80,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'exp-main', slot: 'expression', name: 'Main character', rarity: 'epic', unlock: level(15), style: 'maincharacter' },
   { id: 'exp-silly', slot: 'expression', name: 'Silly', rarity: 'common', unlock: free, style: 'silly' },
   { id: 'exp-sparkle', slot: 'expression', name: 'Sparkle eyes', rarity: 'rare', unlock: shop(300, 200), style: 'sparkle' },
+  { id: 'exp-lockedin', slot: 'expression', name: 'Locked in', rarity: 'rare', unlock: shop(300), style: 'lockedin' },
 
   // Hair styles
   { id: 'hair-twists', slot: 'hair', name: 'Twists', rarity: 'common', unlock: free, style: 'twists' },
@@ -88,6 +90,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'hair-frosted', slot: 'hair', name: 'Frosted tips', rarity: 'rare', unlock: shop(320, 200), style: 'frosted' },
   { id: 'hair-spacebuns', slot: 'hair', name: 'Space buns', rarity: 'common', unlock: shop(60, 120), style: 'spacebuns' },
   { id: 'hair-curtains', slot: 'hair', name: 'Curtains', rarity: 'common', unlock: free, style: 'curtains' },
+  { id: 'hair-wolfcut', slot: 'hair', name: 'Wolf cut', rarity: 'rare', unlock: shop(320), style: 'wolfcut' },
   { id: 'hair-clips', slot: 'hair', name: 'Butterfly clips', rarity: 'rare', unlock: shop(350, 220), style: 'clips' },
   { id: 'hair-short', slot: 'hair', name: 'Classic', rarity: 'common', unlock: free, style: 'short' },
   { id: 'hair-buzz', slot: 'hair', name: 'Buzz cut', rarity: 'common', unlock: free, style: 'buzz' },
@@ -118,6 +121,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'hc-red', slot: 'hairColor', name: 'Cherry red', rarity: 'rare', unlock: shop(240, 150), style: 'color', c1: '#dc2626' },
   { id: 'hc-purple', slot: 'hairColor', name: 'Purple', rarity: 'rare', unlock: chest, style: 'color', c1: '#8b5cf6' },
   { id: 'hc-snow', slot: 'hairColor', name: 'Snow', rarity: 'epic', unlock: chest, style: 'color', c1: '#f8fafc' },
+  { id: 'hc-streak', slot: 'hairColor', name: 'Electric streaks', rarity: 'epic', unlock: shop(900), style: 'color', c1: '#1f1b2e', c2: '#38bdf8' },
 
   // Outfits
   { id: 'out-smiley', slot: 'outfit', name: 'Smiley tee', rarity: 'common', unlock: free, style: 'graphic', c1: '#e8dcc6', c2: '#c9b99c' },
@@ -184,6 +188,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'out-mecha', slot: 'outfit', name: 'Mecha suit', rarity: 'legendary', unlock: shop(5000), style: 'mecha', c1: '#cbd5e1', c2: '#22d3ee' },
   { id: 'out-goldtux', slot: 'outfit', name: 'Golden tux', rarity: 'legendary', unlock: shop(4000), style: 'goldtux', c1: '#eab308', c2: '#111827' },
   { id: 'out-comet', slot: 'outfit', name: 'Comet cape', rarity: 'legendary', unlock: chest, style: 'comet', c1: '#4338ca', c2: '#38bdf8' },
+  { id: 'out-trench', slot: 'outfit', name: 'Trench coat', rarity: 'epic', unlock: shop(1100), style: 'trench', c1: '#b08d57', c2: '#6b4f2a' },
 
   // Headwear
   { id: 'hw-none', slot: 'headwear', name: 'None', rarity: 'common', unlock: free, style: 'none' },
@@ -225,6 +230,8 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'hw-antennae', slot: 'headwear', name: 'Alien antennae', rarity: 'rare', unlock: shop(300), style: 'antennae' },
   { id: 'hw-kabuto', slot: 'headwear', name: 'Samurai helmet', rarity: 'epic', unlock: shop(1200), style: 'kabuto', c1: '#991b1b', c2: '#1f2937' },
   { id: 'hw-suncrown', slot: 'headwear', name: 'Sun crown', rarity: 'legendary', unlock: shop(4500), style: 'suncrown' },
+  { id: 'hw-aviator', slot: 'headwear', name: 'Pilot cap', rarity: 'rare', unlock: shop(380), style: 'aviator', c1: '#7c4a2d', c2: '#4a2c1a' },
+  { id: 'hw-laurel', slot: 'headwear', name: 'Golden laurel', rarity: 'epic', unlock: level(30), style: 'laurel' },
 
   // Eyewear
   // Hands: gloves, watches and wristbands
@@ -252,6 +259,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'hands-watch-white', slot: 'hands', name: 'White diver watch', rarity: 'rare', unlock: shop(200), style: 'watch', c1: '#e5e7eb', c2: '#38bdf8' },
   { id: 'hands-diamond', slot: 'hands', name: 'Iced-out watch', rarity: 'legendary', unlock: chest, style: 'watch', c1: '#e0f2fe', c2: '#ffffff' },
   { id: 'hands-gauntlet', slot: 'hands', name: 'Power gauntlet', rarity: 'legendary', unlock: chest, style: 'boxing', c1: '#facc15', c2: '#a855f7' },
+  { id: 'hands-wraps', slot: 'hands', name: 'Training wraps', rarity: 'rare', unlock: shop(220), style: 'wraps', c1: '#1e293b', c2: '#ef4444' },
 
   // Shoes (2026-12-03). "Outfit's own" keeps the boots each outfit comes with, so old looks don't change.
   { id: 'shoes-none', slot: 'shoes', name: "Outfit's own", rarity: 'common', unlock: free, style: 'none' },
@@ -278,6 +286,8 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'shoes-wings', slot: 'shoes', name: 'Winged sneakers', rarity: 'legendary', unlock: shop(4500), style: 'wings', c1: '#f8fafc', c2: '#facc15' },
   { id: 'shoes-galaxy', slot: 'shoes', name: 'Galaxy kicks', rarity: 'legendary', unlock: shop(3800), style: 'galaxy', c1: '#312e81', c2: '#c084fc' },
   { id: 'shoes-flame', slot: 'shoes', name: 'Flame walkers', rarity: 'legendary', unlock: chest, style: 'flame', c1: '#18181b', c2: '#f97316' },
+  { id: 'shoes-cleats', slot: 'shoes', name: 'Match cleats', rarity: 'rare', unlock: shop(280), style: 'cleats', c1: '#f8fafc', c2: '#16a34a' },
+  { id: 'shoes-hover', slot: 'shoes', name: 'Hover boots', rarity: 'legendary', unlock: shop(4200), style: 'hover', c1: '#e2e8f0', c2: '#22d3ee' },
 
   { id: 'face-none', slot: 'face', name: 'None', rarity: 'common', unlock: free, style: 'none' },
   { id: 'face-oval', slot: 'face', name: 'Tiny tinted shades', rarity: 'common', unlock: shop(60, 120), style: 'oval', c1: '#f472b6' },
@@ -299,6 +309,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'face-sport', slot: 'face', name: 'Sport shades', rarity: 'rare', unlock: shop(300), style: 'sport', c1: '#f97316' },
   { id: 'face-laser', slot: 'face', name: 'Laser visor', rarity: 'epic', unlock: shop(1000), style: 'laser' },
   { id: 'face-diamond', slot: 'face', name: 'Diamond shades', rarity: 'legendary', unlock: shop(3500), style: 'diamond' },
+  { id: 'face-vr', slot: 'face', name: 'VR headset', rarity: 'epic', unlock: shop(950), style: 'vr', c1: '#334155', c2: '#94a3b8' },
 
   // Backdrops
   { id: 'bg-midnight', slot: 'backdrop', name: 'Midnight', rarity: 'common', unlock: free, style: 'gradient', c1: '#334155', c2: '#0f172a' },
@@ -331,6 +342,7 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'bg-castle', slot: 'backdrop', name: 'Castle hall', rarity: 'epic', unlock: chest, style: 'castle' },
   { id: 'bg-clouds', slot: 'backdrop', name: 'Cloud kingdom', rarity: 'legendary', unlock: shop(4000), style: 'clouds' },
   { id: 'bg-crystal', slot: 'backdrop', name: 'Crystal cave', rarity: 'legendary', unlock: chest, style: 'crystal' },
+  { id: 'bg-library', slot: 'backdrop', name: 'Grand library', rarity: 'epic', unlock: shop(1100), style: 'library' },
 
   // Pets (sit on your shoulder)
   { id: 'pet-none', slot: 'pet', name: 'None', rarity: 'common', unlock: free, style: 'none' },
@@ -349,6 +361,8 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'pet-fox', slot: 'pet', name: 'Fox', rarity: 'rare', unlock: chest, style: 'fox', c1: '#f97316' },
   { id: 'pet-ghost', slot: 'pet', name: 'Ghost', rarity: 'epic', unlock: chest, style: 'ghost' },
   { id: 'pet-phoenix', slot: 'pet', name: 'Phoenix', rarity: 'legendary', unlock: chest, style: 'phoenix', c1: '#f97316' },
+  { id: 'pet-owl', slot: 'pet', name: 'Owl', rarity: 'rare', unlock: shop(480), style: 'owl', c1: '#8b5e34' },
+  { id: 'pet-turtle', slot: 'pet', name: 'Turtle', rarity: 'rare', unlock: shop(480), style: 'turtle', c1: '#4d7c0f' },
 
   // Mythic: daily-box exclusives
   { id: 'out-holo', slot: 'outfit', name: 'Holo hoodie', rarity: 'mythic', unlock: box, style: 'holo' },

@@ -117,6 +117,7 @@ export const PROPERTIES: Property[] = [
   { id: 'cabin', name: 'Pine Cabin', blurb: 'Logs, a fire and a forest outside. No wifi, no excuses.', unlock: at(12, 2000, quests(150)), view: 'forest', wall: 'wall-panels', floor: 'floor-walnut', tier: 3 },
   { id: 'beachhut', name: 'Beach Hut', blurb: 'Sand on the floor, waves at the door.', unlock: at(15, 2500, streak(14)), view: 'beach', wall: 'wall-ocean', floor: 'floor-oak', tier: 3 },
   { id: 'loft', name: 'Brickworks Loft', blurb: 'Old factory brick, tall windows and room to think.', unlock: at(18, 3000, quests(250)), view: 'skyline', wall: 'wall-brick', floor: 'floor-concrete', tier: 4 },
+  { id: 'lighthouse', name: 'Lighthouse Loft', blurb: 'The keeper’s room at the top of an old lighthouse. Sea on every side, a brass porthole and a ship’s wheel.', unlock: at(28, 5800, quests(500)), view: 'sea', wall: 'wall-subway', floor: 'floor-checker', tier: 5 },
   { id: 'house', name: 'Willow Lane House', blurb: 'A garden of your own, and quiet mornings.', unlock: at(25, 5000, streak(30)), view: 'garden', wall: 'wall-cream', floor: 'floor-walnut', tier: 5 },
   { id: 'chalet', name: 'Snowpeak Chalet', blurb: 'Snowy mountains and hot chocolate after training.', unlock: at(32, 6500, streak(45)), view: 'snow', wall: 'wall-panels', floor: 'floor-oak', tier: 5 },
   { id: 'treehouse', name: 'Jungle Treehouse', blurb: 'High up in the trees. The parrots are your alarm clock.', unlock: at(36, 7500, quests(800)), view: 'jungle', wall: 'wall-forest', floor: 'floor-oak', tier: 5 },
@@ -150,6 +151,7 @@ export const DECOR: DecorItem[] = [
   d('wall-acoustic', 'wall', 'Studio foam panels', 'acoustic', '#2b2f38', at(18, 1400)),
   d('wall-night', 'wall', 'Night navy', 'paint', '#16213e', chest),
   d('wall-whitebrick', 'wall', 'White brick', 'brick', '#d9d4cc', chest),
+  d('wall-subway', 'wall', 'Subway tiles', 'subway', '#eef1f4', at(13, 900), undefined, 'Small white tiles, like a cafe kitchen.'),
   // floors
   d('floor-oak', 'floor', 'Light oak', 'planks', '#c9a479', free),
   d('floor-walnut', 'floor', 'Walnut', 'planks', '#7a5236', at(4, 200)),
@@ -167,6 +169,7 @@ export const DECOR: DecorItem[] = [
   d('win-blinds', 'window', 'Wooden blinds', 'blinds', '#b98d5f', at(6, 280)),
   d('win-sheer', 'window', 'Sheer drapes', 'sheer', '#ffffff', at(10, 450)),
   d('win-velvet', 'window', 'Velvet drapes', 'velvet', '#6b1f2e', at(24, 2000, streak(21)), '#d4a63a'),
+  d('win-shutters', 'window', 'Garden shutters', 'shutters', '#5b8a72', at(8, 500), undefined, 'Wooden shutters and a window box of flowers.'),
   // ceiling light
   d('light-bulb', 'light', 'Bare bulb', 'bulb', undefined, free),
   d('light-pendant', 'light', 'Dome pendant', 'pendant', '#2f3a3a', at(5, 300)),
@@ -175,6 +178,7 @@ export const DECOR: DecorItem[] = [
   d('light-led-blue', 'light', 'LED strip (ice)', 'led', '#7cc7ff', chest),
   d('light-track', 'light', 'Track spotlights', 'track', '#1f2228', at(15, 1100)),
   d('light-chandelier', 'light', 'Crystal chandelier', 'chandelier', '#d4a63a', at(32, 4200, goals(2))),
+  d('light-mirrorball', 'light', 'Mirror ball', 'mirrorball', '#cbd5e1', at(15, 1600), undefined, 'Throws little lights all over the room at night.'),
   // posters (above the bed)
   d('poster-none', 'poster', 'Nothing', 'none', undefined, free),
   d('poster-mountain', 'poster', 'Mountain print', 'mountain', '#f08a4b', free),
@@ -194,6 +198,7 @@ export const DECOR: DecorItem[] = [
   d('art-none', 'art', 'Nothing', 'none', undefined, free),
   d('art-poster', 'art', 'Mountain poster', 'poster', '#f08a4b', free),
   d('art-wave', 'art', 'Ocean print', 'poster', '#3b82f6', at(6, 400)),
+  d('poster-sunrise', 'poster', 'Day One', 'sunrise', '#f97316', at(5, 300), undefined, 'Every streak starts with day one.'),
   d('art-abstract', 'art', 'Abstract canvas', 'abstract', '#c86b4e', at(4, 300)),
   d('art-sunset', 'art', 'Sunset canvas', 'abstract', '#e0703c', at(12, 900)),
   d('art-clock', 'art', 'Wall clock', 'clock', '#1f2937', at(5, 320)),
@@ -219,6 +224,7 @@ export const DECOR: DecorItem[] = [
   d('shelf-glass', 'shelf', 'Lit glass cabinet', 'glass', '#d9e7ee', at(26, 2600, streak(30))),
   d('shelf-glass-gold', 'shelf', 'Golden glass cabinet', 'glass', '#d4a63a', chest),
   d('shelf-curio', 'shelf', 'Curio cabinet', 'curio', '#6b4a32', at(1, 0, curios(7)), undefined, 'Shows off what you found.'),
+  d('shelf-cubby', 'shelf', 'Cube shelf', 'cubby', '#e7dccb', at(7, 550), undefined, 'Six cubbies for books, trophies and a box of cables.'),
   // bed
   d('bed-mattress', 'bed', 'Floor mattress', 'mattress', '#8fa3c0', free, undefined, 'Everyone starts somewhere.'),
   d('bed-single', 'bed', 'Metal single bed', 'single', '#5b7fa8', at(3, 250)),
@@ -229,9 +235,11 @@ export const DECOR: DecorItem[] = [
   d('bed-canopy', 'bed', 'Canopy bed', 'canopy', '#c9b8a6', at(22, 2600, perfect(14)), '#3b2a1d'),
   d('bed-royal', 'bed', 'Tufted king bed', 'royal', '#3f4a6b', at(34, 4800, streak(60)), '#2a2a2e'),
   d('bed-royal-ivory', 'bed', 'Ivory king bed', 'royal', '#e8e0d2', chest, '#d4a63a'),
+  d('bed-daybed', 'bed', 'Garden daybed', 'daybed', '#6d9b8a', at(10, 900), '#2f3a36', 'A metal daybed with throw pillows. Nap anywhere.'),
   // floor lamp
   d('lamp-none', 'lamp', 'No lamp', 'none', undefined, free),
   d('lamp-floor', 'lamp', 'Floor lamp', 'floor', '#e8d9c2', free),
+  d('floor-checker', 'floor', 'Checkerboard', 'checker', '#efe9df', at(10, 700), '#2b2d33', 'Black and white tiles, diner style.'),
   d('lamp-lantern', 'lamp', 'Paper lantern', 'lantern', undefined, at(4, 220)),
   d('lamp-tripod', 'lamp', 'Tripod lamp', 'tripod', '#8b6446', at(7, 450)),
   d('lamp-mushroom', 'lamp', 'Mushroom lamp', 'mushroom', '#e07a3c', at(8, 520)),
@@ -251,6 +259,7 @@ export const DECOR: DecorItem[] = [
   d('seat-royal', 'seat', 'Royal velvet cloud', 'cloud', '#5b3fd6', chest),
   d('seat-leather', 'seat', 'Leather chesterfield', 'chesterfield', '#6b3a22', at(28, 3200, saved(1)), '#c9a24a'),
   d('seat-white-leather', 'seat', 'White chesterfield', 'chesterfield', '#ece7df', chest, '#c9a24a'),
+  d('seat-futon', 'seat', 'Low futon', 'futon', '#4f6d8f', at(8, 700), '#a77b52', 'Folds out for friends who stay over.'),
   // coffee table
   d('table-none', 'table', 'No table', 'none', undefined, free),
   d('table-crate', 'table', 'Wooden crate', 'crate', '#b88b5e', free),
@@ -258,6 +267,7 @@ export const DECOR: DecorItem[] = [
   d('table-glass', 'table', 'Glass coffee table', 'glass', '#bcd7e6', at(10, 700)),
   d('table-slab', 'table', 'Live-edge slab', 'slab', '#8b5a34', at(16, 1300)),
   d('table-marble', 'table', 'Marble drum table', 'marble', '#efebe5', at(26, 2800, quests(400))),
+  d('table-chess', 'table', 'Chess table', 'chess', '#6b4a32', at(9, 650), undefined, 'A game in progress. Your move.'),
   // desk
   d('desk-none', 'desk', 'No desk', 'none', undefined, free),
   d('desk-simple', 'desk', 'Simple desk', 'simple', '#c9a479', free),
@@ -269,6 +279,7 @@ export const DECOR: DecorItem[] = [
   d('desk-studio', 'desk', 'Creator studio desk', 'studio', '#efe9e1', at(16, 1800, focus(1200))),
   d('desk-glass', 'desk', 'Glass desk', 'glass', '#bcd7e6', at(20, 2200)),
   d('desk-exec', 'desk', 'Executive desk', 'exec', '#5a3a24', at(35, 4500, goals(3)), '#d4a63a'),
+  d('desk-workbench', 'desk', 'Maker workbench', 'workbench', '#c8955c', at(12, 900), '#3b4048', 'Butcher-block top and drawers for every cable.'),
   // computer setup
   d('tech-none', 'tech', 'Nothing', 'none', undefined, free),
   d('tech-laptop', 'tech', 'Laptop + coffee', 'laptop', '#b8bec8', free),
@@ -278,6 +289,7 @@ export const DECOR: DecorItem[] = [
   d('tech-ultrawide', 'tech', 'Curved ultrawide', 'ultrawide', '#1f2228', at(15, 1900), '#7cc7ff'),
   d('tech-streamer', 'tech', 'Streamer setup', 'streamer', '#1f2228', at(19, 2600, focus(900)), '#f9a8d4'),
   d('tech-triple', 'tech', 'Triple-screen rig', 'triple', '#1f2228', at(27, 3800), '#86efac'),
+  d('tech-tablet', 'tech', 'Creator pen display', 'tablet', '#1f2937', at(13, 1500), '#f472b6', 'A screen you draw on, a big monitor and a macro pad.'),
   // chair
   d('chair-stool', 'chair', 'Wooden stool', 'stool', '#b88b5e', free),
   d('chair-office', 'chair', 'Office chair', 'office', '#3c4250', at(3, 200)),
@@ -288,6 +300,7 @@ export const DECOR: DecorItem[] = [
   d('chair-egg', 'chair', 'Egg pod chair', 'egg', '#e8e2d8', at(17, 1700), '#2a2a2e'),
   d('chair-throne', 'chair', 'Gaming throne', 'throne', '#24262c', at(23, 2600, streak(30)), '#d4a63a'),
   d('chair-throne-white', 'chair', 'White gaming throne', 'throne', '#ece9e3', chest, '#7cc7ff'),
+  d('chair-mesh', 'chair', 'Mesh pro chair', 'mesh', '#3f4652', at(17, 1500), '#38bdf8', 'Breathable mesh, a headrest and real lumbar support.'),
   // plants
   d('plant-none', 'plant', 'No plant', 'none', undefined, free),
   d('plant-small', 'plant', 'Little succulent', 'small', undefined, free),
@@ -300,8 +313,11 @@ export const DECOR: DecorItem[] = [
   // Christmas (seasonal event, overhaul 2026-11-30): buy them while Christmas runs, or open them
   // in the Christmas calendar. Kept forever.
   d('plant-xmastree', 'plant', 'Christmas tree', 'xmastree', undefined, xmas(450), undefined, 'Lights up at night. Christmas only.'),
+  d('plant-paradise', 'plant', 'Bird of paradise', 'paradise', '#3f7a4a', at(10, 800), undefined, 'Big paddle leaves and one bright orange flower.'),
   d('art-wreath', 'art', 'Christmas wreath', 'wreath', undefined, xmas(300), undefined, 'Christmas only.'),
+  d('art-moss', 'art', 'Moss frame', 'moss', '#4d7c0f', at(11, 700), undefined, 'Living moss in an oak frame. No watering needed.'),
   d('lamp-xmascandles', 'lamp', 'Candle arch', 'candles', undefined, xmas(350), undefined, 'Warm candlelight. Christmas only.'),
+  d('lamp-lava', 'lamp', 'Lava lamp', 'lava', '#f43f5e', at(6, 420), undefined, 'Slow blobs rise and fall. Very calming.'),
   d('col-snowglobe', 'collectible', 'Snow globe', 'snowglobe', undefined, xmas(400), undefined, 'Christmas only.'),
   d('rug-xmas', 'rug', 'Knitted Christmas rug', 'xmas', '#9b2c2c', xmas(500), undefined, 'Christmas only.'),
   // rugs
@@ -315,6 +331,7 @@ export const DECOR: DecorItem[] = [
   d('rug-shag', 'rug', 'Shaggy cloud rug', 'shag', '#e8e2d8', at(14, 1000)),
   d('rug-persian', 'rug', 'Persian rug', 'persian', '#8a2f2f', at(24, 2200, quests(500))),
   d('rug-persian-navy', 'rug', 'Navy Persian rug', 'persian', '#23395d', chest),
+  d('rug-sunburst', 'rug', 'Sunburst rug', 'sunburst', '#e0a63a', at(11, 800), undefined, 'A round rug like a sunrise on the floor.'),
   // collectibles (right corner)
   d('col-none', 'collectible', 'Nothing', 'none', undefined, free),
   d('col-guitar', 'collectible', 'Acoustic guitar', 'guitar', '#c98a4b', at(6, 500)),
@@ -327,13 +344,14 @@ export const DECOR: DecorItem[] = [
   d('col-plinth', 'collectible', 'Champion trophy', 'plinth', '#d4a63a', at(40, 6000, goals(5))),
   d('col-cat-black', 'collectible', 'Cat tree (black cat)', 'cat', '#2b2b30', chest),
   d('col-globe', 'collectible', 'Explorer\'s globe', 'globe', '#7a5236', at(1, 0, lessons(10)), undefined, 'Free for passing 10 lessons.'),
+  d('col-rocket', 'collectible', 'Model rocket', 'rocket', '#dc2626', at(14, 1200), undefined, 'A scale model of a moon rocket. Aim high.'),
 ];
 
 /** Spots in the room: label, icon and where it is (room coordinates, for tap targets and the camera). */
 export const DECOR_SLOTS: Array<{ id: DecorSlot; label: string; icon: string; rect: [number, number, number, number] }> = [
   { id: 'bed', get label() { return tl('slot.bed'); }, icon: '🛏', rect: [30, 250, 310, 215] },
   { id: 'seat', get label() { return tl('slot.seat'); }, icon: '🛋', rect: [400, 320, 340, 150] },
-  { id: 'chair', get label() { return tl('slot.chair'); }, icon: '🪑', rect: [915, 230, 170, 285] },
+  { id: 'chair', get label() { return tl('slot.chair'); }, icon: '🪑', rect: [925, 355, 150, 165] },
   { id: 'desk', get label() { return tl('slot.desk'); }, icon: '🗄', rect: [860, 330, 260, 130] },
   { id: 'tech', get label() { return tl('slot.tech'); }, icon: '💻', rect: [880, 240, 220, 110] },
   { id: 'poster', get label() { return tl('slot.poster'); }, icon: '🖼', rect: [100, 100, 180, 170] },
@@ -430,6 +448,9 @@ export const VEHICLES: Vehicle[] = [
   { id: 'car-proto', name: 'Volta LMP', maker: 'Endurance prototype', cls: 'special', rarity: 'epic', blurb: 'Built for 24 hours flat out. A 150-day streak.', unlock: at(70, 24000, streak(150)), paint: 'p-black', art: car('proto'), stats: { hp: 680, zeroTo100: 2.8, top: 345 } },
   { id: 'v-retro', name: 'Retro Roadster', maker: 'Chest exclusive', cls: 'special', rarity: 'epic', blurb: 'A chest-only roadster. Turn heads everywhere.', unlock: chest, paint: 'p-chrome', art: car('roadster'), stats: { hp: 150, zeroTo100: 8.2, top: 195 } },
   // legendary: original designs, the rarest things in Squzo
+  // Dream cars (2026-12-07): the most expensive things in the shop, bought with coins only, no chest needed.
+  { id: 'car-aurelia', name: 'Aurelia Grand', maker: 'Grand luxury coupe', cls: 'car', rarity: 'legendary', blurb: 'Hand-stitched leather, a bonnet that goes on forever and a V12 that only whispers. A car you save up for.', unlock: at(25, 60000), paint: '#1f3a33', art: car('grand'), stats: { hp: 720, zeroTo100: 3.4, top: 330 } },
+  { id: 'car-zenith', name: 'Zenith E-1', maker: 'Electric hypercar', cls: 'car', rarity: 'legendary', blurb: 'Four motors, 1,900 hp and no sound at all. Light bars front and back, a glow underneath. The top of the shop.', unlock: at(40, 120000), paint: '#e9eef5', art: car('zenith'), stats: { hp: 1900, zeroTo100: 1.9, top: 412 } },
   { id: 'lg-nocturne', name: 'Nocturne', maker: 'Legendary · night cruiser', cls: 'legendary', rarity: 'legendary', blurb: 'Armoured, silent, with a jet turbine and a tail fin. Rules the city after dark.', unlock: legendary, paint: '#1c1d23', art: car('nocturne'), stats: { hp: 900, zeroTo100: 2.6, top: 330 }, xpBonus: 1 },
   { id: 'lg-quarter', name: 'Quarter King', maker: 'Legendary · drag muscle', cls: 'legendary', rarity: 'legendary', blurb: 'A supercharger through the hood and a wheelie bar. Ten seconds or less.', unlock: legendary, paint: '#121318', art: car('quarter'), stats: { hp: 900, zeroTo100: 2.4, top: 290 }, xpBonus: 1 },
   { id: 'lg-kaze', name: 'Midnight Kaze', maker: 'Legendary · street racer', cls: 'legendary', rarity: 'legendary', blurb: 'Widebody, underglow and a wild vinyl. Born on the night highway.', unlock: legendary, paint: '#2c3e8f', art: car('kaze'), stats: { hp: 650, zeroTo100: 3.1, top: 315 }, xpBonus: 1 },
@@ -693,7 +714,10 @@ export function unlockOf(id: string): Unlock | undefined {
 export function owns(world: WorldState, id: string): boolean {
   const u = unlockOf(id);
   if (!u) return false;
-  return (u.coins === 0 && u.level <= 1 && !u.milestone && !u.chest && !u.legendary) || id in world.paid;
+  if (id in world.paid) return true;
+  if (!(u.coins === 0 && u.level <= 1 && !u.milestone && !u.chest && !u.legendary)) return false;
+  // A free starter you gave away stays gone until you take it again (world/sell.ts, 2026-12-06).
+  return !(world.sales ?? []).some((s) => s.id === id && s.gift);
 }
 
 export type Gate = { ok: true } | { ok: false; reason: 'level' | 'milestone' | 'coins' | 'space' | 'chest'; text: string };

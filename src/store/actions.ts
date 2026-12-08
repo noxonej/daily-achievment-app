@@ -57,6 +57,7 @@ export type Action =
   | { type: 'WORLD_LAYOUT_REMOVE'; uid: string }
   | { type: 'WORLD_FEATURE'; vehicleId: string }
   | { type: 'WORLD_SELL'; vehicleId: string; tx: string }
+  | { type: 'WORLD_GIVE_AWAY'; vehicleId: string; tx: string }
   | { type: 'WORLD_PAINT'; vehicleId: string; paint: string }
   | { type: 'WORLD_MOD'; vehicleId: string; partId: string }
   /** Pick where your vehicles live (an owned GARAGE_ENVS place). */
@@ -129,6 +130,11 @@ export type Action =
   | { type: 'GIFT_COINS'; id: string; amount: number; chests?: number }
   | { type: 'ANSWER_DISCOVER'; questId: string; choice: number }
   | { type: 'SWAP_DISCOVER' }
+  /** Quest overhaul (2026-12-06): generated challenges. */
+  | { type: 'REROLL_GEN'; questId: string }
+  | { type: 'SET_GEN_FAV'; fav: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health' | null }
+  | { type: 'ANSWER_QUEST'; questId: string; answers: string[] }
+  | { type: 'CLAIM_PERIOD'; key: string; id: string; answer?: string }
   | { type: 'FIND_CURIO' }
   | { type: 'READ_KNOWLEDGE' }
   | { type: 'USE_SKIP_PASS'; questId: string }

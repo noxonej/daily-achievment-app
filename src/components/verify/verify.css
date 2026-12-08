@@ -30,8 +30,8 @@
   border-radius: 16px; padding: 13px 16px; font-weight: 800; font-size: 15px;
   transition: transform 160ms cubic-bezier(.2,.8,.2,1), background-color 160ms, opacity 160ms;
 }
-.verify-primary { background: var(--color-amber-500); color: #fff; box-shadow: 0 8px 22px -10px var(--color-amber-500); }
-.verify-primary:hover { background: var(--color-amber-400); }
+.verify-primary { background: var(--color-amber-600); color: #fff; box-shadow: 0 8px 22px -10px var(--color-amber-500); }
+.verify-primary:hover { background: var(--color-amber-500); }
 .verify-primary:disabled { opacity: 0.55; }
 .verify-primary:active, .verify-secondary:active { transform: scale(0.97); }
 .verify-secondary { background: color-mix(in oklab, var(--color-slate-400) 10%, transparent); border: 1px solid color-mix(in oklab, var(--color-slate-400) 22%, transparent); color: var(--color-slate-100); font-weight: 700; }
@@ -64,6 +64,7 @@
 }
 .verify-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: photo-in 360ms ease-out both; }
 .verify-photo.is-ok { border-style: solid; border-color: var(--color-emerald-400); }
+.verify-photo.is-no { border-style: solid; border-color: var(--color-rose-400); }
 .verify-photo__scan {
   position: absolute; left: 0; right: 0; height: 40%; top: 0; transform: translateY(-100%);
   background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--color-amber-400) 30%, transparent), transparent);
@@ -141,3 +142,15 @@
 .quiz-why b { color: var(--color-white); }
 .quiz-why.is-right { background: color-mix(in oklab, var(--color-emerald-500) 12%, transparent); }
 .quiz-why.is-right b { color: var(--color-emerald-300); }
+
+/* Written answers for generated challenges (2026-12-06). */
+.verify-input {
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--color-white) 5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-white) 12%, transparent);
+  padding: 0.6rem 0.75rem;
+  font-size: 16px;
+  color: var(--color-white);
+}
+.verify-input::placeholder { color: var(--color-slate-500); }
+.verify-input:focus { outline: none; border-color: color-mix(in oklab, var(--color-emerald-400) 60%, transparent); }

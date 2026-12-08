@@ -1,3 +1,4 @@
+import { L } from '../lib/lang';
 import { GoogleCard } from '../components/GoogleConnect';
 import { exportBackupFile } from '../lib/backupFile';
 import { BackupStatus } from '../components/BackupStatus';
@@ -96,12 +97,15 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white"><Icon name="🎲" size="1.15em" className="icon-inline text-rose-300" />Wildcard Quests</p>
+            <p className="text-sm font-semibold text-white"><Icon name="🎲" size="1.15em" className="icon-inline text-rose-300" />{L('Daily Discover quest', 'Dienos atradimo užduotis')}</p>
             <p className="text-xs text-slate-400 mt-0.5">
-              Bonus surprise quests — one rotates daily, one rotates weekly. Don't count toward your streak.
+              {L(
+                'One bonus quest a day to learn or try something new. It doesn’t count toward your streak. Daily challenges stay on either way.',
+                'Viena papildoma užduotis per dieną, kad išmoktum ar išbandytum kažką naujo. Serijai neturi įtakos. Dienos iššūkiai lieka bet kuriuo atveju.',
+              )}
             </p>
           </div>
-          <Switch on={!!state.wildcardEnabled} onChange={() => dispatch({ type: 'SET_WILDCARD_ENABLED', enabled: !state.wildcardEnabled })} label="Daily wildcard quest" />
+          <Switch on={!!state.wildcardEnabled} onChange={() => dispatch({ type: 'SET_WILDCARD_ENABLED', enabled: !state.wildcardEnabled })} label={L('Daily Discover quest', 'Dienos atradimo užduotis')} />
         </div>
       </div>
 
@@ -256,7 +260,7 @@ function QuestSection({
         <p className="text-sm font-bold text-white">{title}</p>
         <button
           onClick={onAdd}
-          className="rounded-lg bg-amber-500 hover:bg-amber-400 text-white text-xs font-semibold px-3 py-1.5 transition"
+          className="rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 transition"
         >
           + Add
         </button>
@@ -365,7 +369,7 @@ function AutoBackups() {
                   }
                   setConfirm(null);
                 }}
-                className="shrink-0 rounded-lg bg-amber-500 text-white text-xs font-bold px-3 py-1.5"
+                className="shrink-0 rounded-lg bg-amber-600 text-white text-xs font-bold px-3 py-1.5"
               >
                 Yes, restore
               </button>
@@ -401,7 +405,7 @@ function ScrollLockSetting() {
             <button
               key={k}
               onClick={() => dispatch({ type: 'SET_PREFS', prefs: { scrollLock: k } })}
-              className={`w-9 h-9 rounded-lg text-sm font-bold tabular-nums ${k === n ? 'bg-amber-500 text-white' : 'bg-white/5 border border-white/10 text-slate-300'}`}
+              className={`w-9 h-9 rounded-lg text-sm font-bold tabular-nums ${k === n ? 'bg-amber-600 text-white' : 'bg-white/5 border border-white/10 text-slate-300'}`}
             >
               {k}
             </button>

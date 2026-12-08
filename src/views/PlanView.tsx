@@ -216,7 +216,7 @@ function StarterModal({ open, emptyDays, onClose }: { open: boolean; emptyDays: 
               dispatch({ type: 'PLAN_LOAD_STARTER', days: routine.days });
               onClose();
             }}
-            className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold py-3 transition active:scale-[0.98]"
+            className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 transition active:scale-[0.98]"
           >
             {all ? `Use the ${routine.name} week` : `Fill ${emptyDays.length} empty ${emptyDays.length === 1 ? 'day' : 'days'}`}
           </button>
@@ -286,7 +286,7 @@ function RemindersModal({ open, onClose }: { open: boolean; onClose: () => void 
           <button
             disabled={timed === 0}
             onClick={() => downloadPlanIcs(state, before)}
-            className="mt-3 w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
+            className="mt-3 w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
           >
             {timed === 0 ? 'Add times to your items first' : `Add ${timed} reminders to my calendar`}
           </button>
@@ -612,7 +612,7 @@ function EditRow({ day, item, onDone }: { day: WeekdayId; item: PlanItem; onDone
           <button
             type="submit"
             disabled={!text.trim()}
-            className="rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 transition"
+            className="rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 transition"
           >
             Save
           </button>
@@ -682,7 +682,7 @@ function AddRow({ day }: { day: WeekdayId }) {
           type="submit"
           disabled={!text.trim()}
           aria-label="Add"
-          className="shrink-0 w-11 h-11 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-white/10 disabled:text-slate-500 text-white text-xl font-bold transition active:scale-95"
+          className="shrink-0 w-11 h-11 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-white text-xl font-bold transition active:scale-95"
         >
           +
         </button>
@@ -696,7 +696,7 @@ function AddRow({ day }: { day: WeekdayId }) {
               role="radio"
               aria-checked={once === v}
               onClick={() => setOnce(v)}
-              className={`flex items-center justify-center gap-1 rounded-md px-2.5 py-1.5 transition ${once === v ? 'bg-amber-500 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`flex items-center justify-center gap-1 rounded-md px-2.5 py-1.5 transition ${once === v ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Icon name={v ? '📆' : '🔁'} size={13} />
               {v ? 'Only once' : 'Every week'}
@@ -775,7 +775,7 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
             >
               <span
                 className={`w-5 h-5 rounded-md border flex items-center justify-center text-xs ${
-                  on ? 'bg-amber-500 border-amber-500 text-white' : 'border-white/25'
+                  on ? 'bg-amber-600 border-amber-500 text-white' : 'border-white/25'
                 }`}
               >
                 {on && <Icon name="✓" size={13} strokeWidth={3} className="animate-check" />}
@@ -791,7 +791,7 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
           dispatch({ type: 'PLAN_COPY_DAY', from, to: selected });
           onClose();
         }}
-        className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
+        className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
       >
         {selected.length === 0 ? 'Pick at least one day' : `Copy to ${selected.length} ${selected.length === 1 ? 'day' : 'days'}`}
       </button>
@@ -991,7 +991,7 @@ function EventModal({ open, onClose, defaultDate }: { open: boolean; onClose: ()
         </div>
         <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional): address, what to bring…" aria-label="Note" maxLength={120} className={`${inputClass} w-full`} />
         <CategoryPicker value={category} onChange={setCategory} />
-        <button type="submit" disabled={!text.trim()} className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3">
+        <button type="submit" disabled={!text.trim()} className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3">
           Add for {formatEventDate(date)}
         </button>
       </form>
