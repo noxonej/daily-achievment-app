@@ -1744,3 +1744,29 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 /* App Check's invisible reCAPTCHA badge: hidden (not display:none, which stops reCAPTCHA working).
    Google's required notice is shown instead on sign-in and in Settings → About (RecaptchaNotice). */
 .grecaptcha-badge { visibility: hidden !important; }
+
+/* Daily box build-up by rarity (2026-12-08). --tier is the prize colour, --charge the build-up time. */
+.box-cell { width: 240px; height: 240px; }
+.box-gift { position: relative; }
+.box-gift.is-charging { animation: box-charge var(--charge) cubic-bezier(.4, 0, .6, 1) both; transform-origin: 50% 85%; }
+@keyframes box-charge {
+  0% { transform: scale(0.95); }
+  8% { transform: scale(1); }
+  20% { transform: rotate(-2deg); } 32% { transform: rotate(2deg); }
+  46% { transform: rotate(-4deg) translateY(-1%); } 60% { transform: rotate(4deg) translateY(-2%); }
+  76% { transform: rotate(-6deg) translateY(-3%); } 90% { transform: rotate(6deg) translateY(-4%); }
+  100% { transform: scale(1.04, 0.95); }
+}
+.box-leak { position: absolute; left: 15%; right: 15%; top: 18%; height: 34%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--tier), transparent); filter: blur(6px); opacity: 0; mix-blend-mode: screen; }
+.box-gift.is-charging .box-leak { animation: box-leak var(--charge) ease-in both; }
+@keyframes box-leak { 0% { opacity: 0; transform: scale(0.6); } 100% { opacity: 0.9; transform: scale(1.15); } }
+.box-prize-in { animation: box-prize-in 0.42s cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+@keyframes box-prize-in { 0% { transform: translateY(18px) scale(0.86); opacity: 0; } 100% { transform: none; opacity: 1; } }
+.box-tier-mythic .box-prize-in { animation-duration: 0.9s; }
+.box-leave { animation: box-leave 0.2s ease-in both; }
+@keyframes box-leave { to { opacity: 0; } }
+:root[data-motion='reduce'] :is(.box-gift.is-charging, .box-leak, .box-prize-in) { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { :is(.box-gift.is-charging, .box-leak, .box-prize-in) { animation: none !important; } }
+@keyframes box-fade { from { opacity: 0; } to { opacity: 1; } }
+:root[data-motion='reduce'] .box-stage { animation: box-fade 0.2s ease both; }
