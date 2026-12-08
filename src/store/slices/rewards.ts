@@ -7,6 +7,7 @@ import { WEEKLY_PRIZES, prizesOf } from '../../lib/weekly';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
+import { answerDaily5, daily5Coins } from '../../lib/daily5';
 import { activateBoost, grantBoost } from '../../lib/boosts';
 import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
 import { activeEvent, calendarDay, eventKey } from '../../lib/events';
@@ -91,6 +92,16 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       if (state.knowledge?.read?.[day]) return state;
       const read = trimDays({ ...(state.knowledge?.read ?? {}), [day]: cardFor(day).id });
       return { ...state, knowledge: { read }, bonusShards: (state.bonusShards ?? 0) + CARD_COINS };
+    }
+
+    case 'ANSWER_DAILY5': {
+      // Five questions a day; coins once the fifth is answered (a few per right answer + a bonus).
+      const day = todayKey();
+      const quiz = answerDaily5(state.quiz, day, action.id, action.choice, action.sure, state.createdAt ?? '');
+      if (quiz === state.quiz || !quiz) return state;
+      const was = daily5Coins(state.quiz?.days[day]);
+      const now = daily5Coins(quiz.days[day]);
+      return { ...state, quiz, bonusShards: (state.bonusShards ?? 0) + Math.max(0, now - was) };
     }
 
     case 'OPEN_DAILY_BOX': {

@@ -137,6 +137,7 @@ export type Action =
   | { type: 'CLAIM_PERIOD'; key: string; id: string; answer?: string }
   | { type: 'FIND_CURIO' }
   | { type: 'READ_KNOWLEDGE' }
+  | { type: 'ANSWER_DAILY5'; id: string; choice: number; sure?: boolean }
   | { type: 'USE_SKIP_PASS'; questId: string }
   | { type: 'PRUNE_PLAN_EVENTS'; today: string }
   | { type: 'GUIDE_MARK'; key: string }
