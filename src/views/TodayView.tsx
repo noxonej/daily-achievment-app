@@ -11,12 +11,14 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store/AppContext';
 import { todayKey, formatDisplayDate } from '../lib/date';
 import { L } from '../lib/lang';
+import { StatGroups, useGroupOpen, type GroupItem } from '../components/today/StatGroups';
+import { questStats } from '../lib/irlStats';
 import { QuestCard } from '../components/QuestCard';
 import { SectionLabel } from '../components/PageHeader';
 import { NoteQuestCard } from '../components/NoteQuestCard';
 import { MeasureQuestCard } from '../components/MeasureQuestCard';
 import { WildcardQuestCard } from '../components/WildcardQuestCard';
-import { PeriodChallenges, TodayChallenges } from '../components/challenges/Challenges';
+import { PeriodChallenges, ChallengeExtras, ChallengesFooter } from '../components/challenges/Challenges';
 import { KnowledgeTodayCard } from '../components/Discoveries';
 import { QuickTaskList } from '../components/QuickTaskList';
 import { DailyNoteBox } from '../components/DailyNoteBox';
@@ -107,6 +109,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   const challenges = allActiveDaily.filter((q) => q.gen?.key === key);
   const activeDaily = allActiveDaily.filter((q) => q.wildcardDate !== key);
   const doneCount = activeDaily.filter((q) => completed.includes(q.id)).length;
+  const upNext = activeDaily.find((q) => !completed.includes(q.id) && !(log?.skipped ?? []).includes(q.id));
   const isPerfect = activeDaily.length > 0 && doneCount === activeDaily.length;
 
   const [showConfetti, setShowConfetti] = useState(false);
@@ -140,6 +143,19 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
     return ac - bc;
   });
   useFlip(listRef, sorted.map((q) => q.id).join(','));
+  const groupOpen = useGroupOpen();
+  const statOf = (q: Quest) => questStats(swaps[q.id] ? { ...q, ...swaps[q.id] } : q)[0];
+  /** Scroll to a quest's card, opening its stat group first (a closed group has no cards on screen). */
+  function showQuest(questId: string, ms = 1400) {
+    const q = allActiveDaily.find((x) => x.id === questId);
+    if (q) groupOpen.reveal(statOf(q));
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(`[data-flip="${questId}"]`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el?.classList.add('attention');
+      setTimeout(() => el?.classList.remove('attention'), ms);
+    }, 380);
+  }
 
   // One card for a quest, by kind (number, written, normal). Used for your quests and today's challenges.
   function renderCard(quest: Quest) {
@@ -216,12 +232,8 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         completed={[...completed, ...skipped]}
         boost={boost}
         onDoNext={(q) => {
-          if (q.measure || q.promptForNote || swaps[q.id]) {
-            const el = document.querySelector<HTMLElement>(`[data-flip="${q.id}"]`);
-            el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el?.classList.add('attention');
-            setTimeout(() => el?.classList.remove('attention'), 1400);
-          } else dispatch({ type: 'TOGGLE_QUEST', questId: q.id });
+          if (q.measure || q.promptForNote || swaps[q.id]) showQuest(q.id);
+          else dispatch({ type: 'TOGGLE_QUEST', questId: q.id });
         }}
         extras={
           <>
@@ -233,15 +245,15 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               </span>
             )}
             {(state.questSwaps ?? 0) > 0 && (
-              <button onClick={() => setSwapOpen(true)} aria-label={`Swap a quest (${state.questSwaps} left)`} className="flex items-center gap-1 rounded-full bg-sky-400/10 border border-sky-400/40 hover:bg-sky-400/20 px-2.5 py-1 text-[11px] font-bold text-sky-200">
-                <Icon name="🔁" size={12} />
-                Swap ({state.questSwaps})
+              <button onClick={() => setSwapOpen(true)} aria-label={L(`Swap a quest (${state.questSwaps} left)`, `Pakeisti užduotį (liko ${state.questSwaps})`)} className="flex items-center gap-1 rounded-full bg-sky-400/10 border border-sky-400/40 hover:bg-sky-400/20 px-2.5 py-1 text-[11px] font-bold text-sky-200">
+                <Icon name="↻" size={12} />
+                {L('Swap', 'Keisti')} · {state.questSwaps}
               </button>
             )}
             {(state.skipPasses ?? 0) > 0 && (
-              <button onClick={() => setSkipOpen(true)} aria-label={`Skip a quest (${state.skipPasses} left)`} className="flex items-center gap-1 rounded-full bg-teal-400/10 border border-teal-400/40 hover:bg-teal-400/20 px-2.5 py-1 text-[11px] font-bold text-teal-200">
+              <button onClick={() => setSkipOpen(true)} aria-label={L(`Skip a quest (${state.skipPasses} left)`, `Praleisti užduotį (liko ${state.skipPasses})`)} className="flex items-center gap-1 rounded-full bg-teal-400/10 border border-teal-400/40 hover:bg-teal-400/20 px-2.5 py-1 text-[11px] font-bold text-teal-200">
                 <Icon name="⏭" size={12} />
-                Skip ({state.skipPasses})
+                {L('Skip', 'Praleisti')} · {state.skipPasses}
               </button>
             )}
           </>
@@ -285,44 +297,63 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       {activeDaily.length > 0 && <EditQuestsRow label={t('quests.daily')} />}
 
 
-      {activeDaily.length === 0 ? (
+      {activeDaily.length === 0 && !challenges.length && !wildcard ? (
         <EmptyState />
       ) : (
-        <div ref={listRef} className="space-y-2.5 rows-stagger">
-          {sorted.map((original) => {
-            // A swapped quest shows its replacement for today; completing it still counts for the original slot.
-            if (skipped.includes(original.id))
-              return (
-                <div key={original.id} data-flip={original.id}>
-                  <SkippedQuest quest={original} />
-                </div>
-              );
-            const swap = swaps[original.id];
-            const quest = swap
-              ? { ...original, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined }
-              : original;
-            return (
-              <div key={original.id} data-flip={original.id}>
-              {renderCard(quest)}
-              </div>
-            );
-          })}
+        // Your quests, today's challenges and the Discover quest, folded into five stat groups (2026-12-08).
+        <div ref={listRef}>
+          <StatGroups
+            open={groupOpen}
+            upNextStat={upNext ? statOf(upNext) : undefined}
+            items={[
+              ...sorted.map((original): GroupItem => {
+                // A swapped quest shows its replacement for today; completing it still counts for the original slot.
+                const swap = swaps[original.id];
+                const quest = swap
+                  ? { ...original, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined }
+                  : original;
+                return {
+                  id: original.id,
+                  stat: statOf(original),
+                  done: completed.includes(original.id) || skipped.includes(original.id),
+                  node: <div data-flip={original.id}>{skipped.includes(original.id) ? <SkippedQuest quest={original} /> : renderCard(quest)}</div>,
+                };
+              }),
+              ...challenges.map((q): GroupItem => ({
+                id: q.id,
+                stat: statOf(q),
+                done: completed.includes(q.id),
+                bonus: true,
+                node: (
+                  <div data-flip={q.id} className="challenge">
+                    <ChallengeExtras quest={q} completed={completed.includes(q.id)} />
+                    {renderCard(q)}
+                  </div>
+                ),
+              })),
+              ...(wildcard
+                ? [
+                    {
+                      id: wildcard.id,
+                      stat: statOf(wildcard),
+                      done: completed.includes(wildcard.id),
+                      bonus: true,
+                      node: (
+                        <div data-flip={wildcard.id}>
+                          <WildcardQuestCard quest={wildcard} completed={completed.includes(wildcard.id)} onToggle={() => tick(wildcard, completed.includes(wildcard.id))} periodKey={key} />
+                        </div>
+                      ),
+                    },
+                  ]
+                : []),
+            ]}
+            footer={<ChallengesFooter quests={challenges} completed={completed} />}
+          />
         </div>
       )}
 
-      {/* Today's challenges (2026-12-06), then this week's and month's, then the Discover quest. */}
-      {challenges.length > 0 && <TodayChallenges quests={challenges} completed={completed} render={renderCard} />}
+      {/* This week's, month's and year's challenges stay their own section underneath. */}
       <PeriodChallenges compact />
-
-      {/* Today's bonus quest (Discover / wild card) comes after your own daily quests. */}
-      {wildcard && (
-        <WildcardQuestCard
-          quest={wildcard}
-          completed={completed.includes(wildcard.id)}
-          onToggle={() => tick(wildcard, completed.includes(wildcard.id))}
-          periodKey={key}
-        />
-      )}
 
       {/* One nudge at a time (master plan task 3): the first that has something to say wins, in this order. */}
       <div className="nudge-slot">
@@ -448,12 +479,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           dispatch({ type: 'USE_QUEST_SWAP', questId, replacement });
           setSwapOpen(false);
           // Show the new quest right away, so the swap is obvious.
-          setTimeout(() => {
-            const el = document.querySelector<HTMLElement>(`[data-flip="${questId}"]`);
-            el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            el?.classList.add('attention');
-            setTimeout(() => el?.classList.remove('attention'), 1600);
-          }, 350);
+          showQuest(questId, 1600);
         }}
       />
     </div>

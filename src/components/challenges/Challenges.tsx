@@ -4,7 +4,6 @@ import { useApp } from '../../store/AppContext';
 import { L } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { Modal } from '../Modal';
-import { questCategory } from '../QuestMeta';
 import { CAT_META, CATS, periodQuest, TIER_LABEL, type QCat } from '../../data/questPool';
 import { fitTier, genMeta, ix, periodXp, tx, askField } from '../../lib/questGen';
 import { periodProgress } from '../../lib/questTrack';
@@ -19,54 +18,50 @@ import './challenges.css';
  * The cards themselves are the normal quest cards (passed in as `render`), so ticking, proof,
  * number logging and timers work the same everywhere.
  */
-export function TodayChallenges({ quests, completed, render }: { quests: Quest[]; completed: string[]; render: (q: Quest) => React.ReactNode }) {
+/**
+ * The small row above a challenge inside its stat group (2026-12-08): favourite tag and the
+ * once-a-day swap. The group already shows the stat, so no second category colour.
+ */
+export function ChallengeExtras({ quest: q, completed }: { quest: Quest; completed: boolean }) {
   const { state, dispatch } = useApp();
-  const [favOpen, setFavOpen] = useState(false);
   const day = todayKey();
-  const fav = state.gen?.fav;
-  const canReroll = state.gen?.reroll !== day;
   const log = state.dayLogs[day];
+  const meta = genMeta(q);
+  const canReroll = state.gen?.reroll !== day;
+  const untouched = !completed && !log?.verified?.[q.id] && !(log?.progress?.[q.id] ?? 0) && state.questTimer?.questId !== q.id;
+  const fav = meta?.cat === state.gen?.fav;
+  if (!fav && !(canReroll && untouched)) return null;
+  return (
+    <div className="challenge__meta">
+      {fav && <span className="challenge__favtag">{L('Favourite', 'Mėgstamas')}</span>}
+      <span className="flex-1" />
+      {canReroll && untouched && (
+        <button onClick={() => dispatch({ type: 'REROLL_GEN', questId: q.id })} className="challenge__reroll" title={L('One swap a day', 'Vienas keitimas per dieną')}>
+          <Icon name="↻" size={11} /> {L('Swap', 'Keisti')}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** Under the stat groups: how the bonus challenges are going, and your favourite quest type. */
+export function ChallengesFooter({ quests, completed }: { quests: Quest[]; completed: string[] }) {
+  const { state } = useApp();
+  const [favOpen, setFavOpen] = useState(false);
+  const fav = state.gen?.fav;
   const done = quests.filter((q) => completed.includes(q.id)).length;
   if (!quests.length) return null;
   return (
-    <section className="challenges" aria-label={L("Today's challenges", 'Šiandienos iššūkiai')}>
-      <div className="challenges__head">
-        <div className="min-w-0">
-          <p className="challenges__title">{L("Today's challenges", 'Šiandienos iššūkiai')}</p>
-          <p className="challenges__sub">
-            {done === quests.length ? L('All done. New ones tomorrow.', 'Visi atlikti. Rytoj bus naujų.') : L(`${done} of ${quests.length} done · bonus XP`, `Atlikta ${done} iš ${quests.length} · papildomi XP`)}
-          </p>
-        </div>
-        <button onClick={() => setFavOpen(true)} className="challenges__fav" aria-label={L('Favourite quest type', 'Mėgstamas užduočių tipas')}>
-          <Icon name={fav ? CAT_META[fav].icon : '☆'} size={14} />
-          <span>{fav ? CAT_META[fav].label[ix(state.prefs?.language)] : L('Favourite', 'Mėgstamas')}</span>
-        </button>
-      </div>
-      <div className="space-y-2.5">
-        {quests.map((q) => {
-          const meta = genMeta(q);
-          const untouched = !completed.includes(q.id) && !log?.verified?.[q.id] && !(log?.progress?.[q.id] ?? 0) && state.questTimer?.questId !== q.id;
-          return (
-            <div key={q.id} className="challenge" style={{ ['--cat' as string]: meta?.color ?? '#94a3b8' }}>
-              <div className="challenge__meta">
-                <span className="challenge__cat" data-testid="quest-category" title={L(`Grows your ${questCategory(q).label} stat`, `Augina tavo rodiklį: ${questCategory(q).lt}`)}>
-                  <Icon name={meta?.icon ?? '🎯'} size={11} /> {meta ? meta.label[ix(state.prefs?.language)] : ''}
-                </span>
-                {meta?.cat === fav && <span className="challenge__favtag">{L('Favourite', 'Mėgstamas')}</span>}
-                <span className="flex-1" />
-                {canReroll && untouched && (
-                  <button onClick={() => dispatch({ type: 'REROLL_GEN', questId: q.id })} className="challenge__reroll">
-                    <Icon name="↻" size={11} /> {L('Swap (1 a day)', 'Keisti (1 per dieną)')}
-                  </button>
-                )}
-              </div>
-              {render(q)}
-            </div>
-          );
-        })}
-      </div>
+    <div className="challenges__head">
+      <p className="challenges__sub">
+        {done === quests.length ? L('Bonus challenges all done. New ones tomorrow.', 'Papildomi iššūkiai atlikti. Rytoj bus naujų.') : L(`Bonus challenges: ${done} of ${quests.length} · extra XP`, `Papildomi iššūkiai: ${done} iš ${quests.length} · papildomi XP`)}
+      </p>
+      <button onClick={() => setFavOpen(true)} className="challenges__fav" aria-label={L('Favourite quest type', 'Mėgstamas užduočių tipas')}>
+        <Icon name={fav ? CAT_META[fav].icon : '☆'} size={14} />
+        <span>{fav ? CAT_META[fav].label[ix(state.prefs?.language)] : L('Favourite', 'Mėgstamas')}</span>
+      </button>
       {favOpen && <FavSheet onClose={() => setFavOpen(false)} />}
-    </section>
+    </div>
   );
 }
 
@@ -82,8 +77,8 @@ function FavSheet({ onClose }: { onClose: () => void }) {
     <Modal open onClose={onClose} title={L('Favourite quest type', 'Mėgstamas užduočių tipas')}>
       <p className="text-sm text-slate-400 mb-3">
         {L(
-          'Every day one challenge comes from this type, a different one each day. You still get the others too. If you haven’t started today’s challenges, they change right away.',
-          'Kasdien vienas iššūkis bus iš šio tipo, kiekvieną dieną vis kitas. Kitų tipų iššūkius irgi gausi. Jei šiandienos dar nepradėjai, jie pasikeis iškart.',
+          'This type comes up more often, about 4 days a week, never the same quest twice in a row. Other days rest it so things stay fresh. If you haven’t started today’s challenges, they change right away.',
+          'Šis tipas pasitaikys dažniau, maždaug 4 dienas per savaitę, ir niekada ta pati užduotis du kartus iš eilės. Kitomis dienomis jis ilsisi, kad nenusibostų. Jei šiandienos iššūkių dar nepradėjai, jie pasikeis iškart.',
         )}
       </p>
       <div className="grid grid-cols-2 gap-2">
