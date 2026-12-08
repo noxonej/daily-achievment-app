@@ -102,6 +102,8 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
   const done = !!log?.completedQuestIds.includes(original.id);
   const proven = log?.verified?.[original.id];
   const { xp } = questReward(key, original.id, log?.lockedXp?.[original.id] ?? original.xp);
+  // A quiz answered right while this sheet is open stays on screen, so the "why" can be read.
+  const [quizLive] = useState(() => rule.kind === 'quiz' && !proven);
 
   return (
     <div className="space-y-4">
@@ -119,12 +121,12 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
       <div className="verify-how">
         <span className="verify-how__icon"><Icon name={KIND_ICON[rule.kind]} size={16} /></span>
         <div className="min-w-0">
-          <p className="text-[13px] font-bold text-white">{PROOF_KINDS.has(rule.kind) ? L(`Proof needed: ${rule.chip}`, `Reikia įrodymo: ${rule.chip}`) : rule.kind === 'session' ? L('Quick check-in', 'Greitas pasitikrinimas') : L(`Check-in: ${rule.chip}`, `Pasitikrinimas: ${rule.chip}`)}</p>
+          <p className="text-[13px] font-bold text-white">{rule.kind === 'quiz' ? rule.chip : PROOF_KINDS.has(rule.kind) ? L(`Proof needed: ${rule.chip}`, `Reikia įrodymo: ${rule.chip}`) : rule.kind === 'session' ? L('Quick check-in', 'Greitas pasitikrinimas') : L(`Check-in: ${rule.chip}`, `Pasitikrinimas: ${rule.chip}`)}</p>
           <p className="text-xs text-slate-400 mt-0.5">{rule.how}</p>
         </div>
       </div>
 
-      {proven ? (
+      {proven && !quizLive ? (
         <ProvenState kind={proven.kind} minutes={proven.minutes} feel={proven.feel} />
       ) : rule.kind === 'session' ? (
         <SessionPanel quest={original} rule={rule} xp={xp} />
@@ -313,8 +315,11 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
   const d = discoverById(quest.discoverId);
   const key = periodKeyOf(quest);
   const wrong = state.dayLogs[key]?.quizWrong?.[quest.id] ?? 0;
-  const [left, setLeft] = useState(READ_SECONDS);
+  // Already read it once today (a wrong try): no second wait.
+  const [left, setLeft] = useState(wrong > 0 ? 0 : READ_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
+  // The order is fixed while you look at it. It only reshuffles when you choose "Try again".
+  const [seq, setSeq] = useState(() => order(`${quest.id}:${wrong}`));
   useEffect(() => {
     if (left <= 0) return;
     const id = setTimeout(() => setLeft((n) => n - 1), 1000);
@@ -323,13 +328,13 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
   if (!d?.learn) return null;
   const lesson = d.learn;
   const right = picked === lesson.answer;
-  const seq = order(`${quest.id}:${wrong}`);
-  const reward = wrong > 0 ? Math.max(1, Math.round(xp / 2)) : xp;
+  // The reward for this try: the count only grows after the answer, so read it from before the tap.
+  const tries = picked !== null && !right ? wrong - 1 : wrong;
+  const reward = tries > 0 ? Math.max(1, Math.round(xp / 2)) : xp;
   function answer(i: number) {
     if (picked !== null || left > 0) return;
     setPicked(i);
     dispatch({ type: 'ANSWER_DISCOVER', questId: quest.id, choice: i });
-    if (i === lesson.answer) setTimeout(verifyUi.close, 2600);
   }
   return (
     <div className="space-y-3">
@@ -342,38 +347,49 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
         ))}
       </ol>
       <p className="pt-1 text-[15px] font-semibold text-white leading-snug">{lesson.q}</p>
-      <div className="grid gap-2" role="group" aria-label="Answers">
+      <div className="grid gap-2" role="group" aria-label={L('Answers', 'Atsakymai')}>
         {seq.map((i) => {
           // After a wrong pick the right answer isn't shown (you get another go); after a right one it lights up.
-          const state = picked === null ? '' : picked === i ? (right ? 'is-right' : 'is-wrong') : 'is-dim';
+          const look = picked === null ? '' : picked === i ? (right ? 'is-right' : 'is-wrong') : 'is-dim';
           return (
-            <button key={`${wrong}-${i}`} onClick={() => answer(i)} disabled={picked !== null || left > 0} className={`quiz-option ${state}`}>
+            <button key={i} onClick={() => answer(i)} disabled={picked !== null || left > 0} className={`quiz-option ${look}`}>
               {lesson.options[i]}
             </button>
           );
         })}
       </div>
       {picked === null ? (
-        <p className="text-center text-[12px] text-slate-500" aria-live="polite">
-          {left > 0 ? `Read first… ${left}` : `Pick one · +${reward} XP`}
+        <p className="text-center text-[12px] text-slate-400" aria-live="polite">
+          {left > 0 ? L(`Read first… ${left}`, `Pirma perskaityk… ${left}`) : L(`Pick one · +${reward} XP`, `Pasirink · +${reward} XP`)}
         </p>
       ) : right ? (
-        <div className="quiz-why is-right" role="status">
-          <b>Right! +{reward} XP</b> {lesson.why}
+        <div className="space-y-2">
+          <div className="quiz-why is-right" role="status">
+            <b>{L(`Right! +${reward} XP`, `Teisingai! +${reward} XP`)}</b> <span className="block mt-1"><b className="!text-white">{L('Why: ', 'Kodėl: ')}</b>{lesson.why}</span>
+          </div>
+          <button onClick={verifyUi.close} className="verify-primary">
+            <Icon name="✓" size={18} /> {L('Got it', 'Supratau')}
+          </button>
         </div>
       ) : (
         <div className="space-y-2">
           <div className="quiz-why" role="status">
-            <b>Not quite.</b> Read the points again and try once more (half XP).
+            <b>{L('Not quite.', 'Ne visai.')}</b> {L('Read the points again and try once more (half XP).', 'Perskaityk punktus dar kartą ir bandyk vėl (pusė XP).')}
           </div>
-          <button onClick={() => setPicked(null)} className="verify-secondary">
-            <Icon name="↺" size={16} /> Try again
+          <button
+            onClick={() => {
+              setPicked(null);
+              setSeq(order(`${quest.id}:${wrong}`));
+            }}
+            className="verify-secondary"
+          >
+            <Icon name="↺" size={16} /> {L('Try again', 'Bandyk dar')}
           </button>
         </div>
       )}
       {lesson.deeper && (picked === null || right) && (
-        <p className="text-center text-[11px] text-slate-500">
-          Want more? Search “{lesson.deeper}”
+        <p className="text-center text-[11px] text-slate-400">
+          {L(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`)}
         </p>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { CATS, DAILY_POOL, PERIOD_POOL, poolQuest, type QCat } from '../data/questPool';
-import { DAILY_COUNT, DONE_REST, OFFER_REST, fitTier, genAsks, genQuest, levelCap, pickDaily, pickPeriod, relabel, type GenHistory } from './questGen';
+import { CAT_WEEK, DAILY_COUNT, DONE_REST, OFFER_REST, fitTier, tx, genAsks, genQuest, levelCap, pickDaily, pickPeriod, relabel, type GenHistory } from './questGen';
 import { addDaysToKey, todayKey, weekKey } from './date';
 import { reducer } from '../store/reducer';
 import { createInitialState } from '../store/state';
@@ -8,6 +8,8 @@ import type { AppState, Quest } from './types';
 import { builtInXpTable, libKey } from './questCatalog';
 import { claimsFor } from './claims';
 import { verifyRuleFor } from './verify';
+import { sameAsHabit } from './questSwap';
+import { buildDefaultQuests } from '../data/defaultQuests';
 import { computeDerivedStats } from './stats';
 import { dayTags, periodProgress } from './questTrack';
 import { daysOfPeriod } from '../store/genSlice';
@@ -104,14 +106,40 @@ describe('daily generation', () => {
     });
   });
 
-  it('a favourite category comes every day, with a different quest each day (money is no longer the same every day)', () => {
-    const days = simulate(28, { fav: 'finance', finish: true });
-    const ids = days.map(({ picks }) => picks.find((p) => poolQuest(p.id)!.cat === 'finance')?.id);
-    expect(ids.every(Boolean)).toBe(true);
-    for (let i = 1; i < ids.length; i++) expect(poolQuest(ids[i])!.fam).not.toBe(poolQuest(ids[i - 1])!.fam);
-    expect(new Set(ids).size).toBeGreaterThanOrEqual(14);
-    // And the other two still come from other categories.
-    for (const { picks } of days) expect(picks.filter((p) => poolQuest(p.id)!.cat !== 'finance').length).toBe(DAILY_COUNT - 1);
+  it('a favourite is a boost, not a daily lock: often, but never 3 days running or more than 4 of 7', () => {
+    const days = simulate(60, { fav: 'finance', finish: true });
+    const has = days.map(({ picks }) => picks.some((p) => poolQuest(p.id)!.cat === 'finance'));
+    // Before (2026-12-08) Favourite = Finance gave money 60 of 60 days.
+    expect(has.filter(Boolean).length).toBeGreaterThanOrEqual(28);
+    expect(has.filter(Boolean).length).toBeLessThanOrEqual(36);
+    for (let i = 2; i < has.length; i++) expect(has[i] && has[i - 1] && has[i - 2], days[i].day).toBe(false);
+    for (let i = 6; i < has.length; i++) expect(has.slice(i - 6, i + 1).filter(Boolean).length).toBeLessThanOrEqual(CAT_WEEK);
+    // Each finance quest is a different activity from the last one.
+    const ids = days.map(({ picks }) => picks.find((p) => poolQuest(p.id)!.cat === 'finance')?.id).filter(Boolean);
+    expect(new Set(ids).size).toBeGreaterThanOrEqual(12);
+  });
+
+  it('every category obeys the caps: at most 2 days in a row and 4 of any 7', () => {
+    for (const fav of [undefined, ...CATS]) {
+      const days = simulate(60, { fav, finish: true });
+      for (const cat of CATS) {
+        const has = days.map(({ picks }) => picks.some((p) => poolQuest(p.id)!.cat === cat));
+        for (let i = 2; i < has.length; i++) expect(has[i] && has[i - 1] && has[i - 2], `${fav} ${cat} ${days[i].day}`).toBe(false);
+        for (let i = 6; i < has.length; i++) expect(has.slice(i - 6, i + 1).filter(Boolean).length, `${fav} ${cat}`).toBeLessThanOrEqual(CAT_WEEK);
+      }
+    }
+  });
+
+  it('the starter quests hide only the challenges that are the same activity (cold shower stays)', () => {
+    const starters = buildDefaultQuests().filter((q) => q.frequency === 'daily').map((q) => q.title);
+    const hidden = DAILY_POOL.filter((q) => starters.some((h) => sameAsHabit(h, tx(q.title, 'en', q.n?.[q.tiers[0]])))).map((q) => q.id);
+    // Before (2026-12-08) 16 of 93 were hidden, e.g. "Drink 2L of water" hid the cold shower.
+    expect(hidden.length).toBeLessThanOrEqual(5);
+    for (const id of ['dis-cold', 'dis-sugar', 'dis-bed', 'fin-track', 'fin-earn', 'pro-wins', 'edu-video', 'hea-breathe', 'hea-breakfast', 'fin-compound']) expect(hidden, id).not.toContain(id);
+    for (const id of ['hea-water', 'edu-pages']) expect(hidden, id).toContain(id);
+    // And over two months every non-hidden challenge can come up.
+    const seen = new Set(simulate(120, { habits: starters, finish: true }).flatMap(({ picks }) => picks.map((p) => p.id)));
+    expect(seen.has('dis-cold')).toBe(true);
   });
 
   it('categories rotate: every category shows up within a week', () => {
@@ -256,7 +284,9 @@ describe('challenges in the app', () => {
     expect(f.gen!.fav).toBe('finance');
     expect(gens(f).some((q) => poolQuest(q.gen!.id)!.cat === 'finance')).toBe(true);
     expect(gens(f)).toHaveLength(DAILY_COUNT);
-    const started = reducer(s, { type: 'TOGGLE_QUEST', questId: gens(s)[0].id });
+    // Start whichever challenge can be ticked straight away (some need a check-in or the evening).
+    const started = gens(s).map((q) => reducer(s, { type: 'TOGGLE_QUEST', questId: q.id })).find((x) => x !== s && gens(x).some((q) => x.dayLogs[q.gen!.key]?.completedQuestIds.includes(q.id)))!;
+    expect(started).toBeTruthy();
     const later = reducer(started, { type: 'SET_GEN_FAV', fav: 'health' });
     expect(gens(later).map((q) => q.id)).toEqual(gens(started).map((q) => q.id));
     expect(later.gen!.fav).toBe('health');

@@ -65,10 +65,11 @@ export function DailyQuote() {
         type="button"
         onClick={() => q && setOpen(true)}
         disabled={!q}
-        className="quote-line mx-auto mt-1 block h-5 max-w-full truncate px-6 text-[13px] leading-5 italic text-slate-300 opacity-45 transition-opacity hover:opacity-70 focus-visible:opacity-80"
+        className="quote-line mx-auto mt-1 mb-2 flex min-h-11 max-w-full items-center justify-center px-6 py-1 text-center text-[13px] leading-snug italic text-slate-300 opacity-80 transition-opacity hover:opacity-100 focus-visible:opacity-100"
         aria-label={q ? L(`Today's quote: ${q.text}. Tap for more.`, `Šiandienos citata: ${q.text}. Paliesk, kad pamatytum daugiau.`) : L("Loading today's quote", 'Kraunama šiandienos citata')}
       >
-        {q ? `“${q.text}”` : ' '}
+        {/* Wraps to 3 lines (one 20 px line cut ~65% of quotes) and reads at a real contrast. */}
+        <span className="line-clamp-3 whitespace-normal">{q ? `“${q.text}”` : ' '}</span>
       </button>
 
       <Modal open={open && !!q} onClose={() => setOpen(false)} title={L("Today's quote", 'Šiandienos citata')}>
