@@ -39,3 +39,7 @@
 @media (prefers-reduced-motion: reduce) { .stat-group .reveal-rows, .stat-group__chev { transition: none; } }
 /* The group already says which stat a quest grows: no second chip on each card inside it. */
 .stat-group [data-testid='quest-category'] { display: none; }
+
+/* The Daily 5 quiz card (2026-12-08). */
+.daily5-card { background: color-mix(in oklab, var(--color-violet-500) 9%, transparent); border: 1px solid color-mix(in oklab, var(--color-violet-400) 28%, transparent); }
+.daily5-card:active { transform: scale(0.99); }

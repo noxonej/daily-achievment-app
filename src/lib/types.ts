@@ -691,6 +691,8 @@ export interface AppState {
   boosts?: Boosts;
   /** Generated challenges (quest overhaul, 2026-12-06, optional). */
   gen?: GenState;
+  /** The Daily 5 quiz: spaced-review cards and each day's answers (2026-12-08, optional). */
+  quiz?: import('./daily5').QuizState;
 }
 
 /** Generated challenges: your favourite category, what was offered, and weekly/monthly sets. */

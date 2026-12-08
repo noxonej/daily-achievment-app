@@ -11,6 +11,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store/AppContext';
 import { todayKey, formatDisplayDate } from '../lib/date';
 import { L } from '../lib/lang';
+import { Daily5Card } from '../components/today/Daily5';
 import { StatGroups, useGroupOpen, type GroupItem } from '../components/today/StatGroups';
 import { questStats } from '../lib/irlStats';
 import { QuestCard } from '../components/QuestCard';
@@ -351,6 +352,9 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           />
         </div>
       )}
+
+      {/* Five questions a day that explain every answer, with spaced reviews (2026-12-08). */}
+      <Daily5Card />
 
       {/* This week's, month's and year's challenges stay their own section underneath. */}
       <PeriodChallenges compact />
