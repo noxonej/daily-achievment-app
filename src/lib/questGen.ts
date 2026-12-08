@@ -310,6 +310,7 @@ export function genQuest(pick: GenPick, day: string, lang: string | undefined, c
     gen: { id: q.id, tier: pick.tier, key: day, lang: ix(lang) ? 'lt' : 'en' },
     ...(q.proof.k === 'count' && n ? { measure: { unit: q.proof.unit, target: n } } : {}),
     ...(q.proof.k === 'photo' ? { verify: 'photo' as const } : {}),
+    ...(q.stat ? { stats: [q.stat] } : {}),
   };
 }
 

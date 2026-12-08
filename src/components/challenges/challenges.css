@@ -1,6 +1,6 @@
 /* Generated challenges (quest overhaul, 2026-12-06). Each card takes its category colour from --cat. */
 .challenges { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-.challenges__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.25rem 0; }
+.challenges__head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 0.25rem 0; }
 .challenges__title { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-slate-400); }
 .challenges__sub { margin-top: 2px; font-size: 12px; color: var(--color-slate-500); }
 .challenges__fav {
@@ -14,12 +14,8 @@
 .challenges__fav:hover { background: color-mix(in oklab, var(--color-white) 9%, transparent); }
 .challenges__fav:active { transform: scale(0.97); }
 
-.challenge { position: relative; min-width: 0; padding-left: 0.6rem; }
-.challenge::before {
-  content: ''; position: absolute; left: 0; top: 1.7rem; bottom: 0.35rem; width: 3px; border-radius: 3px;
-  background: var(--cat);
-  opacity: 0.85;
-}
+/* One colour per card (2026-12-08): the stat group says what it grows, so no category stripe. */
+.challenge { position: relative; min-width: 0; }
 .challenge__meta { display: flex; align-items: center; gap: 0.4rem; padding: 0 0.15rem 0.3rem; min-height: 1.4rem; }
 .challenge__cat {
   display: inline-flex; align-items: center; gap: 0.25rem;
@@ -28,7 +24,7 @@
 }
 .challenge__favtag {
   font-size: 10px; font-weight: 700; border-radius: 999px; padding: 0 0.4rem;
-  color: var(--cat); border: 1px solid color-mix(in oklab, var(--cat) 45%, transparent);
+  color: var(--color-amber-300); border: 1px solid color-mix(in oklab, var(--color-amber-300) 45%, transparent);
 }
 .challenge__reroll {
   display: inline-flex; align-items: center; gap: 0.2rem;

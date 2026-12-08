@@ -1,0 +1,41 @@
+/* Today's five stat groups (2026-12-08). Each row takes its stat colour from --stat. */
+.stat-groups { display: grid; gap: 0.5rem; }
+.stat-group {
+  border-radius: 18px;
+  background: color-mix(in oklab, var(--color-white) 3.5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-white) 8%, transparent);
+}
+.stat-group__head {
+  width: 100%; min-height: 52px; display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.45rem 0.8rem 0.45rem 0.6rem; border-radius: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+.stat-group__head:active { transform: scale(0.99); }
+.stat-group__head:focus-visible { outline: 2px solid var(--stat); outline-offset: 2px; }
+.stat-group__icon {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--stat); background: color-mix(in oklab, var(--stat) 14%, transparent);
+}
+.stat-group.is-done .stat-group__icon { color: var(--color-emerald-300); background: color-mix(in oklab, var(--color-emerald-400) 16%, transparent); }
+.stat-group__name { display: block; font-size: 14.5px; font-weight: 700; color: var(--color-white); line-height: 1.2; }
+.stat-group__bar { display: block; margin-top: 6px; height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in oklab, var(--color-white) 8%, transparent); }
+.stat-group__bar > span { display: block; height: 100%; border-radius: 4px; background: var(--stat); transition: width 0.4s var(--ease-out); }
+.stat-group.is-done .stat-group__bar > span { background: var(--color-emerald-400); }
+.stat-group__count { flex-shrink: 0; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-slate-300); }
+.stat-group__bonus { flex-shrink: 0; font-size: 10.5px; font-weight: 700; color: var(--color-slate-400); }
+.stat-group__chev { flex-shrink: 0; color: var(--color-slate-400); transition: transform 0.25s var(--ease-out); }
+.stat-group__chev.is-open { transform: rotate(180deg); }
+.stat-group__body > div > div { padding-left: 0.5rem; padding-right: 0.5rem; }
+.stat-group__tag {
+  display: inline-block; margin: 0 0 0.3rem 0.25rem; padding: 0 0.45rem; border-radius: 999px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-slate-300); border: 1px solid color-mix(in oklab, var(--color-white) 16%, transparent);
+}
+:root[data-theme='light'] .stat-group { background: #ffffff; border-color: rgba(16, 24, 40, 0.08); }
+:root[data-theme='light'] .stat-group__name { color: #10161f; }
+/* Reduced motion: groups open at once. */
+:root[data-motion='reduce'] .stat-group .reveal-rows, :root[data-motion='reduce'] .stat-group__chev { transition: none; }
+@media (prefers-reduced-motion: reduce) { .stat-group .reveal-rows, .stat-group__chev { transition: none; } }
+/* The group already says which stat a quest grows: no second chip on each card inside it. */
+.stat-group [data-testid='quest-category'] { display: none; }
