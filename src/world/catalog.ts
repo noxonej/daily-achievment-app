@@ -539,6 +539,19 @@ export const PARTS: Part[] = [
   part('stance', 'stock', 'Factory height', free),
   part('stance', 'low', 'Lowered', at(12, 600)),
   part('stance', 'lifted', 'Lifted', at(12, 600)),
+  part('stance', 'slammed', 'Slammed', at(18, 1200)),
+  part('tint', 'none', 'Clear glass', free),
+  part('tint', 'light', 'Light tint', at(5, 150)),
+  part('tint', 'dark', 'Dark tint', at(10, 400)),
+  part('tint', 'ice', 'Ice blue', at(16, 800)),
+  part('tint', 'limo', 'Limo black', at(22, 1200)),
+  part('tint', 'mirror', 'Mirror chrome', at(30, 2000, streak(21))),
+  part('glow', 'none', 'No glow', free),
+  part('glow', 'teal', 'Teal glow', at(8, 400)),
+  part('glow', 'pink', 'Pink glow', at(12, 600)),
+  part('glow', 'lime', 'Lime glow', at(16, 800)),
+  part('glow', 'violet', 'Violet glow', at(20, 1100)),
+  part('glow', 'gold', 'Gold glow', at(32, 2400, perfect(30))),
   part('livery', 'none', 'Clean paint', free),
   part('livery', 'pinline', 'Pinstripe', at(6, 200)),
   part('livery', 'stripe', 'Twin stripes', at(8, 350)),
@@ -552,21 +565,85 @@ export const PARTS: Part[] = [
 
 export const RIM_COLORS: Record<string, string> = { silver: '#c3c8d0', black: '#2a2c33', white: '#eceae4', bronze: '#a8784a', gold: '#d4a63a' };
 
-/** Factory parts of a car (from its drawing). */
+export const GLOW_COLORS: Record<string, string> = { teal: '#22d3ee', pink: '#f472b6', lime: '#a3e635', violet: '#a855f7', gold: '#f5c542' };
+
+/**
+ * Tuning for every vehicle (2026-12-04). Cars take every part; motorcycles and e-scooters take
+ * wheels, rim finish, lowering and underglow; bicycles take wheels, rim finish and underglow.
+ * Works from the vehicle's class and drawing, so new vehicles get tuning without extra work.
+ */
+const TWO_RIMS: Record<string, string[]> = {
+  motorcycle: ['five', 'split', 'multi', 'rays', 'mesh', 'wire', 'turbine', 'aero'],
+  escooter: ['five', 'split', 'multi', 'rays', 'turbine', 'aero'],
+  bicycle: ['wire', 'aero', 'rays', 'five'],
+};
+
+/** Which kind of rider a two-wheeler is, from its drawing. */
+function twoKind(v: Vehicle): 'motorcycle' | 'escooter' | 'bicycle' {
+  if (v.art.type !== 'two') return 'motorcycle';
+  const m = v.art.model;
+  if (m.startsWith('escooter')) return 'escooter';
+  if (m.endsWith('bike') && !/moto/.test(m)) return 'bicycle';
+  return 'motorcycle';
+}
+
+export function partKinds(v: Vehicle): Array<keyof CarMods> {
+  if (isCar(v)) return ['livery', 'rim', 'rimColor', 'tint', 'spoiler', 'kit', 'stance', 'glow'];
+  return twoKind(v) === 'bicycle' ? ['rim', 'rimColor', 'glow'] : ['rim', 'rimColor', 'stance', 'glow'];
+}
+
+/** Does this part make sense on this vehicle at all (bought or not)? */
+export function fitsPart(v: Vehicle, p: Part): boolean {
+  if (!partKinds(v).includes(p.kind)) return false;
+  if (isCar(v)) return true;
+  if (p.kind === 'rim') return TWO_RIMS[twoKind(v)].includes(p.value);
+  if (p.kind === 'stance') return p.value !== 'lifted';
+  return true;
+}
+
+/** Wheels and rim finish each two-wheeler is drawn with. */
+const TWO_FACTORY: Record<string, { rim: string; rimColor: string }> = {
+  citybike: { rim: 'wire', rimColor: 'silver' },
+  racebike: { rim: 'aero', rimColor: 'black' },
+  escooter: { rim: 'aero', rimColor: 'black' },
+  escooterpro: { rim: 'rays', rimColor: 'black' },
+  naked: { rim: 'rays', rimColor: 'black' },
+  cafe: { rim: 'wire', rimColor: 'silver' },
+  sport: { rim: 'split', rimColor: 'black' },
+  adventure: { rim: 'wire', rimColor: 'black' },
+  cruiser: { rim: 'turbine', rimColor: 'silver' },
+};
+
+/** Factory parts of a vehicle (from its drawing). */
 export function factoryParts(v: Vehicle): Required<CarMods> {
+  if (v.art.type === 'two') {
+    const f = TWO_FACTORY[v.art.model] ?? { rim: 'factory', rimColor: 'factory' };
+    return { rim: f.rim, rimColor: f.rimColor, spoiler: 'none', kit: 'stock', stance: 'stock', livery: 'none', tint: 'none', glow: 'none' };
+  }
   const s = v.art.type === 'car' ? SHAPES[v.art.shape] : undefined;
   const rc = s?.rimColor ? Object.entries(RIM_COLORS).find(([, hex]) => hex === s.rimColor)?.[0] ?? 'factory' : 'silver';
-  return { rim: s?.rim ?? 'five', spoiler: s?.spoiler ?? 'none', kit: s?.kit ?? 'stock', stance: 'stock', livery: s?.livery ?? 'none', rimColor: rc };
+  const glow = !s?.extras?.includes('underglow') ? 'none' : (Object.entries(GLOW_COLORS).find(([, hex]) => hex === (s.glow ?? '#a855f7'))?.[0] ?? 'factory');
+  return { rim: s?.rim ?? 'five', spoiler: s?.spoiler ?? 'none', kit: s?.kit ?? 'stock', stance: 'stock', livery: s?.livery ?? 'none', rimColor: rc, tint: 'none', glow };
 }
 
 export function partsOf(world: WorldState, v: Vehicle): Required<CarMods> {
   const f = factoryParts(v);
   const m = world.mods?.[v.id] ?? {};
-  return { rim: m.rim ?? f.rim, spoiler: m.spoiler ?? f.spoiler, kit: m.kit ?? f.kit, stance: m.stance ?? f.stance, livery: m.livery ?? f.livery, rimColor: m.rimColor ?? f.rimColor };
+  return {
+    rim: m.rim ?? f.rim,
+    spoiler: m.spoiler ?? f.spoiler,
+    kit: m.kit ?? f.kit,
+    stance: m.stance ?? f.stance,
+    livery: m.livery ?? f.livery,
+    rimColor: m.rimColor ?? f.rimColor,
+    tint: m.tint ?? f.tint,
+    glow: m.glow ?? f.glow,
+  };
 }
 
-/** Can this car wear this part? Its factory parts always; others once bought. */
+/** Can this vehicle wear this part? Its factory parts always; others once bought. */
 export function canFit(world: WorldState, v: Vehicle, p: Part): boolean {
+  if (!fitsPart(v, p)) return false;
   if (factoryParts(v)[p.kind] === p.value) return true;
   return owns(world, p.id);
 }
@@ -840,7 +917,7 @@ export function tunedStats(v: Vehicle, parts: Partial<CarMods>): { hp: number; z
   if (!v.stats) return null;
   const kit = { stock: 0, sport: 0.06, rally: 0.08, wide: 0.12 }[parts.kit ?? 'stock'] ?? 0;
   const wing = { none: 0, lip: 0.01, duck: 0.02, wing: 0.035, gt: 0.05 }[parts.spoiler ?? 'none'] ?? 0;
-  const stance = { stock: 0, low: 0.02, lifted: -0.03 }[parts.stance ?? 'stock'] ?? 0;
+  const stance = { stock: 0, low: 0.02, slammed: 0.03, lifted: -0.03 }[parts.stance ?? 'stock'] ?? 0;
   const aero = parts.rim === 'aero' || parts.rim === 'turbine' ? 0.015 : 0;
   const hp = Math.round(v.stats.hp * (1 + kit));
   const zeroTo100 = Math.max(1.9, Math.round(v.stats.zeroTo100 * (1 - kit * 0.6 - wing) * 10) / 10);

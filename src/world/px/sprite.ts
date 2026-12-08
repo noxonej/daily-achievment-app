@@ -1,6 +1,6 @@
 import type { CarMods } from '../../lib/types';
 import type { Vehicle } from '../catalog';
-import { RIM_COLORS } from '../catalog';
+import { GLOW_COLORS, RIM_COLORS, factoryParts } from '../catalog';
 import { SHAPES, drawCar } from './cars';
 import { Px } from './raster';
 import { drawTwoWheeler } from './twowheel';
@@ -30,10 +30,20 @@ export function vehiclePixels(v: Vehicle, hex: string, parts?: CarMods, lights =
       kit: parts?.kit,
       stance: parts?.stance,
       livery: parts?.livery,
+      tint: parts?.tint,
+      glow: parts?.glow === undefined || parts.glow === 'factory' ? undefined : GLOW_COLORS[parts.glow] ?? 'none',
       lights,
     });
   } else {
-    px = drawTwoWheeler(v.art.model, { paint: hex });
+    // Only swap what differs from the drawing, so factory bikes keep their own mixed wheels.
+    const f = factoryParts(v);
+    px = drawTwoWheeler(v.art.model, {
+      paint: hex,
+      rim: parts?.rim && parts.rim !== f.rim ? parts.rim : undefined,
+      rimColor: parts?.rimColor && parts.rimColor !== f.rimColor ? RIM_COLORS[parts.rimColor] : undefined,
+      stance: parts?.stance,
+      glow: parts?.glow ? GLOW_COLORS[parts.glow] : undefined,
+    });
   }
   if (pxCache.size > 400) pxCache.clear();
   pxCache.set(key, px);

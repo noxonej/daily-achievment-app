@@ -631,6 +631,10 @@ export interface CarLook {
   kit?: string;
   stance?: string;
   livery?: string;
+  /** Window tint: none, light, dark, ice, limo, mirror (2026-12-04). */
+  tint?: string;
+  /** Underglow colour as hex, or 'none' (2026-12-04). Unset = the car's own (if it has one). */
+  glow?: string;
   /** Livery colour (defaults to a contrasting white or ink). */
   accent?: string;
   /** Headlights and underglow on (night garage). */
@@ -759,7 +763,7 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
   const kit = look.kit ?? shape.kit ?? 'stock';
   const livery = look.livery ?? shape.livery ?? 'none';
   const stance = look.stance ?? 'stock';
-  const lift = stance === 'low' ? -1.5 : stance === 'lifted' ? 3 : 0;
+  const lift = stance === 'low' ? -1.5 : stance === 'slammed' ? -3 : stance === 'lifted' ? 3 : 0;
   const extras = new Set(shape.extras ?? []);
   const accent = look.accent ?? (luma(look.paint) > 0.62 ? '#1d1f26' : '#f4f1ea');
   const Y = (h: number) => gy - h - lift;
@@ -871,10 +875,11 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
     for (let x = 0; x < W; x++) {
       if (!glass.on(x, y)) continue;
       const edge = !glass.on(x, y - 1) || !glass.on(x - 1, y) || !glass.on(x + 1, y) || !glass.on(x, y + 1);
-      let col = y - glass.top(x) < 2 ? '#1f2633' : '#2f3a4c';
+      const g = GLASS[look.tint ?? 'none'] ?? GLASS.none;
+      let col = y - glass.top(x) < 2 ? g[0] : g[1];
       const streak = (x - y * 1.1) % 13;
-      if (streak >= 0 && streak < 1.6) col = '#8ea2bd';
-      else if (streak >= 1.6 && streak < 2.6) col = '#5d708c';
+      if (streak >= 0 && streak < 1.6) col = g[2];
+      else if (streak >= 1.6 && streak < 2.6) col = g[3];
       if (edge) col = TRIM;
       px.set(x, y, col);
     }
@@ -1134,14 +1139,30 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
     if (!px.has(x, gy + 1)) px.set(x, gy + 1, '#000000', x < x0 || x > x1 ? 0.14 : 0.3);
     if (x > x0 + 6 && x < x1 - 6 && !px.has(x, gy + 2)) px.set(x, gy + 2, '#000000', 0.13);
   }
-  if (extras.has('underglow')) {
-    for (let x = x0 + 4; x <= x1 - 4; x++) {
-      if (!px.has(x, gy + 1)) px.set(x, gy + 1, shape.glow ?? '#a855f7', 0.7);
-      if (!px.has(x, gy + 2)) px.set(x, gy + 2, shape.glow ?? '#a855f7', 0.3);
-    }
-  }
+  const glow = look.glow === 'none' ? null : look.glow ?? (extras.has('underglow') ? shape.glow ?? '#a855f7' : null);
+  if (glow) underglow(px, x0 + 4, x1 - 4, gy, glow);
   return px;
 }
+
+/** Neon light on the ground under a vehicle: bright line, softer glow below and at the ends. */
+export function underglow(px: Px, a: number, b: number, gy: number, hex: string) {
+  for (let x = a; x <= b; x++) {
+    const end = x - a < 2 || b - x < 2;
+    px.set(x, gy + 1, hex, end ? 0.6 : 1);
+    px.set(x, gy + 2, hex, end ? 0.25 : 0.55);
+    px.set(x, gy + 3, hex, end ? 0.08 : 0.22);
+  }
+}
+
+/** Glass colours per tint: top band, body, bright streak, soft streak. */
+const GLASS: Record<string, [string, string, string, string]> = {
+  none: ['#1f2633', '#2f3a4c', '#8ea2bd', '#5d708c'],
+  light: ['#1a1f29', '#262e3c', '#6f8098', '#4a5870'],
+  dark: ['#121419', '#1a1d24', '#4a5262', '#30353f'],
+  ice: ['#14304a', '#1f4f73', '#9fd8f5', '#5aa6d1'],
+  limo: ['#08090b', '#0e0f12', '#2c3038', '#1b1d22'],
+  mirror: ['#6b7380', '#a9b1bd', '#f2f5f9', '#d3d9e2'],
+};
 
 function lamp(px: Px, pts: Pt[], cols: [string, string, string], on = false) {
   const m = new Mask(px.w, px.h);
