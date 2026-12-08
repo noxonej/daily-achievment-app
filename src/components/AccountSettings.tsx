@@ -127,7 +127,7 @@ function PinModal({ open, hasPin, onClose, onSave }: { open: boolean; hasPin: bo
         <input type="password" inputMode="numeric" autoComplete="new-password" maxLength={4} value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="••••" aria-label="New PIN" className={field} />
         <input type="password" inputMode="numeric" autoComplete="new-password" maxLength={4} value={pin2} onChange={(e) => setPin2(e.target.value.replace(/\D/g, '').slice(0, 4))} placeholder="••••" aria-label="Repeat new PIN" className={field} />
         {pin2.length === 4 && pin !== pin2 && <p className="text-xs text-red-300">The PINs don't match.</p>}
-        <button disabled={!ok} onClick={() => void onSave(pin).then(() => { setPin(''); setPin2(''); })} className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3">
+        <button disabled={!ok} onClick={() => void onSave(pin).then(() => { setPin(''); setPin2(''); })} className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3">
           Save PIN
         </button>
         {hasPin && (

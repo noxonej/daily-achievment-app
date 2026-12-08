@@ -190,7 +190,7 @@ function Point({ icon, title, children }: { icon: string; title: string; childre
 function Step({ n, children }: { n: number; children: ReactNode }) {
   return (
     <li className="flex gap-3">
-      <span className="shrink-0 w-6 h-6 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center">{n}</span>
+      <span className="shrink-0 w-6 h-6 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center">{n}</span>
       <span>{children}</span>
     </li>
   );

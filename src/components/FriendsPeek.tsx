@@ -1,4 +1,5 @@
 import { friendsConfigured } from '../lib/firebase';
+import { L } from '../lib/lang';
 import { useFriends } from '../lib/friends';
 import { FeedRow } from '../views/FriendsView';
 import { Icon } from './Icon';
@@ -14,7 +15,7 @@ export function FriendsPeek({ onOpen }: { onOpen: () => void }) {
         <span className="shrink-0 w-9 h-9 rounded-xl bg-sky-500/15 text-sky-300 flex items-center justify-center">
           <Icon name="🤝" size={18} />
         </span>
-        <span className="flex-1 min-w-0 text-sm font-semibold text-white">Add friends and race them this week</span>
+        <span className="flex-1 min-w-0 text-sm font-semibold text-white">{L('Add friends and race them this week', 'Pridėk draugų ir lenktyniauk su jais šią savaitę')}</span>
         <Icon name="›" size={18} className="text-slate-500" />
       </button>
     );
@@ -26,7 +27,7 @@ export function FriendsPeek({ onOpen }: { onOpen: () => void }) {
       <button onClick={onOpen} className="w-full flex items-center justify-between px-4 pt-3.5 pb-1 text-left">
         <span className="text-sm font-bold text-white">
           <Icon name="🤝" size="1.1em" className="icon-inline text-sky-300" />
-          Friends
+          {L('Friends', 'Draugai')}
           {f.requests.length > 0 && <span className="ml-2 rounded-full bg-sky-500 text-white text-[10px] font-bold px-1.5 py-0.5">{f.requests.length} new</span>}
         </span>
         <Icon name="›" size={18} className="text-slate-500" />

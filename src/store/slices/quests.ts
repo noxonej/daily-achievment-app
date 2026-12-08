@@ -356,8 +356,11 @@ export function questsSlice(state: AppState, action: Action): AppState | undefin
       const removedStale = withoutStale.length !== state.quests.length;
 
       if (!state.wildcardEnabled) {
-        const withoutAnyWildcard = withoutStale.filter((q) => !q.wildcardDate && !q.wildcardWeekKey);
-        return withoutAnyWildcard.length !== state.quests.length ? { ...state, quests: withoutAnyWildcard } : state;
+        // The switch is for the Discover quest only (2026-12-08). It used to remove today's
+        // challenges too, and since they're made once a day, switching back on didn't bring them back.
+        const withoutDiscover = withoutStale.filter((q) => q.gen || (!q.wildcardDate && !q.wildcardWeekKey));
+        const base = withoutDiscover.length !== state.quests.length ? { ...state, quests: withoutDiscover } : state;
+        return syncGen(base, today);
       }
 
       let quests = withoutStale;

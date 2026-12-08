@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { L } from '../lib/lang';
 import { t } from '../lib/prefs';
 import { useApp } from '../store/AppContext';
 import { checkedPlanIds, formatPlanTime, planCategory, planItemsForDay, todayWeekday } from '../lib/weekPlan';
@@ -66,7 +67,7 @@ export function NowNextCard({ onOpenPlan }: { onOpenPlan: () => void }) {
       ) : !current ? (
         <p className="font-display text-xl font-bold text-white">Your day starts {inLabel(toMin(items[0].time!) - nowMin)}</p>
       ) : (
-        <p className="font-display text-xl font-bold text-white">You did it. Rest well tonight.</p>
+        <p className="font-display text-xl font-bold text-white">{L('You did it. Rest well tonight.', 'Padarei. Gerai pailsėk šiąnakt.')}</p>
       )}
 
       {current && !dayOver && (

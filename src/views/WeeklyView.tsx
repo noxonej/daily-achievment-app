@@ -122,7 +122,7 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
             onClick={() => {
               settings.open('quests');
             }}
-            className="rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-semibold text-sm px-4 py-2 transition"
+            className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-4 py-2 transition"
           >
             Add a quest
           </button>

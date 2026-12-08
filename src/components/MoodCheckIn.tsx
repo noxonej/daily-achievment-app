@@ -3,6 +3,7 @@ import { t } from '../lib/prefs';
 import { todayKey } from '../lib/date';
 import { MOODS } from '../lib/mood';
 import { Icon } from './Icon';
+import { L } from '../lib/lang';
 
 
 /** One-tap daily mood check-in. Seeing mood next to habits over time shows what actually helps. */
@@ -17,13 +18,15 @@ export function MoodCheckIn() {
       <p className="text-sm font-semibold text-white mb-3">
         {picked ? (
           <>
-            Feeling <span className={picked.color}>{picked.label.toLowerCase()}</span> today
+            {L('Feeling ', 'Šiandien jautiesi: ')}
+            <span className={picked.color}>{t(`mood.${picked.value}` as 'mood.1').toLowerCase()}</span>
+            {L(' today', '')}
           </>
         ) : (
           t('mood.question')
         )}
       </p>
-      <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Mood">
+      <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={L('Mood', 'Nuotaika')}>
         {MOODS.map((m) => {
           const on = m.value === mood;
           return (
@@ -40,7 +43,7 @@ export function MoodCheckIn() {
               }`}
             >
               <Icon name={m.icon} size={26} className={`${m.color} ${on ? 'animate-check' : ''}`} strokeWidth={on ? 2.4 : 2} />
-              <span className={`text-[10px] font-semibold ${on ? 'text-white' : 'text-slate-400'}`}>{t(`mood.${m.value}` as 'mood.1')}</span>
+              <span className={`max-w-full px-0.5 text-center text-[10px] leading-tight font-semibold [overflow-wrap:anywhere] ${on ? 'text-white' : 'text-slate-400'}`}>{t(`mood.${m.value}` as 'mood.1')}</span>
             </button>
           );
         })}

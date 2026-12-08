@@ -66,7 +66,7 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
             onClick={() => setCat(c)}
             aria-pressed={cat === c}
             className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold border transition ${
-              cat === c ? 'bg-amber-500 border-amber-500 text-white' : 'border-white/10 bg-white/5 text-slate-300'
+              cat === c ? 'bg-amber-600 border-amber-500 text-white' : 'border-white/10 bg-white/5 text-slate-300'
             }`}
           >
             {c ?? 'Every topic'}

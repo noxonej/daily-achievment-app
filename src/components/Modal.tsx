@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useNoDoubleTap } from '../lib/noDoubleTap';
 import { useBackToClose } from '../lib/backstack';
 import { Icon } from './Icon';
+import { L } from '../lib/lang';
 
 interface ModalProps {
   open: boolean;
@@ -49,24 +50,25 @@ export function Modal({ open, onClose, title, children }: ModalProps) {
         aria-modal="true"
         aria-label={shown.title}
         onClickCapture={noDoubleTap}
-        className={`relative w-full sm:max-w-md bg-surface border border-white/10 rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto ${
+        className={`relative w-full sm:max-w-md bg-surface border border-white/10 rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain ${
           closing ? 'sheet-out' : 'sheet-in'
         }`}
       >
         <div className="sm:hidden flex justify-center pt-2">
           <span className="w-10 h-1 rounded-full bg-white/15" />
         </div>
-        <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b border-white/10 bg-surface">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 pl-5 pr-3 py-2.5 border-b border-white/10 bg-surface">
           <h2 className="font-display text-lg font-bold tracking-wide text-white">{shown.title}</h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition"
-            aria-label="Close"
+            className="shrink-0 w-11 h-11 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition"
+            aria-label={L('Close', 'Uždaryti')}
           >
             <Icon name="✕" size={18} />
           </button>
         </div>
-        <div className={`p-5 ${closing ? '' : 'sheet-body-in'}`}>{shown.children}</div>
+        {/* The iPhone home bar sits over the bottom edge: keep the last button clear of it. */}
+        <div className={`p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-5 ${closing ? '' : 'sheet-body-in'}`}>{shown.children}</div>
       </div>
     </div>
   );

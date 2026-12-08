@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { L } from '../../lib/lang';
 import { useApp } from '../../store/AppContext';
 import { coachTips, hideTip, rotate, visibleTips, type CoachTip } from '../../lib/coach';
 import { focusTimer } from '../../lib/focusTimer';
@@ -53,12 +54,12 @@ export function CoachCard({ onNavigate, max = 2 }: { onNavigate: (v: ViewId) => 
   }
 
   return (
-    <section aria-label="Coach" className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+    <section aria-label={L('Coach', 'Treneris')} className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
       <div className="flex items-center gap-2 mb-3">
         <span className="w-7 h-7 rounded-lg bg-sky-500/15 text-sky-300 flex items-center justify-center">
           <Icon name="🧠" size={15} />
         </span>
-        <span className="text-xs font-bold uppercase tracking-wider text-sky-200/90">Your coach</span>
+        <span className="text-xs font-bold uppercase tracking-wider text-sky-200/90">{L('Your coach', 'Tavo treneris')}</span>
       </div>
       {added && (
         <p className="mb-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3 py-2 text-xs font-semibold text-emerald-200 fade-up">
@@ -78,7 +79,7 @@ export function CoachCard({ onNavigate, max = 2 }: { onNavigate: (v: ViewId) => 
                 {tip.action && (
                   <button
                     onClick={() => act(tip)}
-                    className="rounded-full bg-amber-500 hover:bg-amber-400 text-white text-xs font-bold px-3 py-1.5"
+                    className="rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1.5"
                   >
                     {tip.action.label}
                   </button>
@@ -90,7 +91,7 @@ export function CoachCard({ onNavigate, max = 2 }: { onNavigate: (v: ViewId) => 
                   }}
                   className="rounded-full border border-white/10 text-slate-400 hover:text-white text-xs font-semibold px-3 py-1.5"
                 >
-                  Not now
+                  {L('Not now', 'Ne dabar')}
                 </button>
               </div>
             </div>

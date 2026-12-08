@@ -297,7 +297,7 @@ function CreateAccount({
           setBusy(true);
           await onCreate(name, usePin ? pin : null, usePin ? remember : true);
         }}
-        className="w-full rounded-2xl bg-amber-500 hover:bg-amber-400 disabled:bg-white/10 disabled:text-slate-500 text-white text-base font-bold py-4"
+        className="w-full rounded-2xl bg-amber-600 hover:bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-white text-base font-bold py-4"
       >
         {existing ? 'Save & continue' : 'Create account'}
       </button>

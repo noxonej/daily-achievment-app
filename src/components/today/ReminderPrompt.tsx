@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { L } from '../../lib/lang';
 import { useApp } from '../../store/AppContext';
 import { fullPrefs } from '../../lib/prefs';
 import { Icon } from '../Icon';
@@ -64,7 +65,7 @@ export function ReminderPrompt() {
           <>
             <p className="font-display font-semibold text-white">{t('remind.iosTitle')}</p>
             <p className="text-xs text-slate-300 mt-0.5">
-              Tap <b>Share</b> → <b>Add to Home Screen</b>, then open Squzo from there and tap Allow. iPhone only sends notifications to apps on the home screen.
+              {L('Tap Share → Add to Home Screen, then open Squzo from there and tap Allow. iPhone only sends notifications to apps on the home screen.', 'Paliesk „Bendrinti“ → „Į pradžios ekraną“, tada atidaryk Squzo iš ten ir paliesk „Leisti“. iPhone pranešimus siunčia tik pradžios ekrano programėlėms.')}
             </p>
           </>
         ) : perm === 'denied' ? (
@@ -77,7 +78,7 @@ export function ReminderPrompt() {
             <p className="font-display font-semibold text-white">{t('remind.allowTitle')}</p>
             <p className="text-xs text-slate-300 mt-0.5">{t('remind.allowText')}</p>
             <button onClick={allow} className="mt-2.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-[#04232b] text-sm font-bold px-4 py-2">
-              Allow notifications
+              {L('Allow notifications', 'Leisti pranešimus')}
             </button>
           </>
         )}

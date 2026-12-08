@@ -377,7 +377,7 @@ function LanguagePage() {
               role="radio"
               aria-checked={prefs.timeFormat === f}
               onClick={() => setPrefs({ timeFormat: f })}
-              className={`rounded-xl py-2.5 text-sm font-bold transition ${prefs.timeFormat === f ? 'bg-amber-500 text-white' : 'text-slate-400 hover:text-slate-200'}`}
+              className={`rounded-xl py-2.5 text-sm font-bold transition ${prefs.timeFormat === f ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               {t(f === 'auto' ? 'prefs.auto' : f === '12' ? 'prefs.h12' : 'prefs.h24')}
             </button>

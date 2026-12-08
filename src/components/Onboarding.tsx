@@ -149,13 +149,13 @@ export function Onboarding() {
                       aria-pressed={on}
                       className={`relative text-left rounded-2xl border p-3.5 transition ${on ? 'border-amber-400 bg-amber-500/10' : 'border-white/10 bg-white/[0.03] hover:border-white/25'}`}
                     >
-                      <span className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 transition ${on ? 'bg-amber-500 text-white' : 'bg-white/5 text-amber-300'}`}>
+                      <span className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 transition ${on ? 'bg-amber-600 text-white' : 'bg-white/5 text-amber-300'}`}>
                         <Icon name={a.icon} size={20} />
                       </span>
                       <span className="block text-sm font-bold text-white leading-tight">{a.label}</span>
                       <span className="block text-xs text-slate-400 mt-0.5">{a.hint}</span>
                       {on && (
-                        <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center">
+                        <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center">
                           <Icon name="✓" size={12} strokeWidth={3} className="animate-check" />
                         </span>
                       )}
@@ -186,7 +186,7 @@ export function Onboarding() {
                       )}
                       <span className={`text-xs font-bold ${on ? 'text-white' : 'text-slate-300'}`}>{isLt() ? g.lt : g.label}</span>
                       {on && (
-                        <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center">
+                        <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-amber-600 text-white flex items-center justify-center">
                           <Icon name="✓" size={10} strokeWidth={3} />
                         </span>
                       )}
@@ -223,7 +223,7 @@ export function Onboarding() {
                         aria-pressed={on}
                         className={`w-full flex items-center gap-3 rounded-2xl border px-3.5 py-3 text-left transition ${on ? 'border-amber-400 bg-amber-500/10' : 'border-white/10 bg-white/[0.03]'}`}
                       >
-                        <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${on ? 'bg-amber-500 text-white' : 'bg-white/5 text-amber-300'}`}>
+                        <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${on ? 'bg-amber-600 text-white' : 'bg-white/5 text-amber-300'}`}>
                           <Icon name={q.icon} size={18} />
                         </span>
                         <span className="flex-1 min-w-0">
@@ -232,7 +232,7 @@ export function Onboarding() {
                             +{STATS[st].label}
                           </span>
                         </span>
-                        <span className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${on ? 'bg-amber-500 border-amber-500 text-white' : 'border-white/20'}`}>{on && <Icon name="✓" size={13} strokeWidth={3} />}</span>
+                        <span className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${on ? 'bg-amber-600 border-amber-500 text-white' : 'border-white/20'}`}>{on && <Icon name="✓" size={13} strokeWidth={3} />}</span>
                       </button>
                     </li>
                   );
@@ -308,7 +308,7 @@ function Primary({ onClick, disabled, children }: { onClick: () => void; disable
     <button
       onClick={onClick}
       disabled={disabled}
-      className="w-full rounded-2xl bg-amber-500 hover:bg-amber-400 disabled:bg-white/10 disabled:text-slate-500 text-white text-base font-bold py-4 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.6)] disabled:shadow-none transition"
+      className="w-full rounded-2xl bg-amber-600 hover:bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-white text-base font-bold py-4 shadow-[0_10px_30px_-10px_rgba(245,158,11,0.6)] disabled:shadow-none transition"
     >
       {children}
     </button>

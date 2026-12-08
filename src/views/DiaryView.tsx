@@ -201,7 +201,7 @@ function DiaryPage({ date, isToday, onToday }: { date: string; isToday: boolean;
           </span>
         )}
         {!isToday && (
-          <button onClick={onToday} className="shrink-0 rounded-full bg-amber-500 text-white text-xs font-bold px-3 py-1.5">
+          <button onClick={onToday} className="shrink-0 rounded-full bg-amber-600 text-white text-xs font-bold px-3 py-1.5">
             {t('nav.today')}
           </button>
         )}
@@ -284,7 +284,7 @@ function Notes() {
         )}
         <button
           onClick={() => setEditing('new')}
-          className={`${notes.length ? '' : 'flex-1'} shrink-0 h-11 rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-sm px-4 flex items-center justify-center gap-1.5`}
+          className={`${notes.length ? '' : 'flex-1'} shrink-0 h-11 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm px-4 flex items-center justify-center gap-1.5`}
         >
           <Icon name="＋" size={17} />
           {t('notes.new')}
@@ -403,7 +403,7 @@ function NoteEditor({ note, onClose }: { note: NoteEntry | 'new' | null; onClose
             </button>
           )}
         </div>
-        <button onClick={close} className="w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-white font-bold py-3">
+        <button onClick={close} className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold py-3">
           {t('common.done')}
         </button>
       </div>

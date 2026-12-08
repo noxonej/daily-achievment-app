@@ -43,7 +43,7 @@ export function RewardsView() {
 
       <div className="flex items-center justify-between">
         <p className="text-sm font-bold text-white">Treats you can buy</p>
-        <button onClick={() => setEditing('new')} className="rounded-full bg-amber-500 hover:bg-amber-400 text-white text-xs font-bold px-3 py-1.5">
+        <button onClick={() => setEditing('new')} className="rounded-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-3 py-1.5">
           + New reward
         </button>
       </div>
@@ -170,7 +170,7 @@ function RewardModal({ reward, onClose }: { reward: CustomReward | 'new' | null;
               dispatch({ type: 'UPSERT_REWARD', reward: { id: existing?.id, title, cost: n, icon } });
               onClose();
             }}
-            className="flex-1 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-white font-bold py-3"
+            className="flex-1 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3"
           >
             {existing ? 'Save' : 'Add reward'}
           </button>
