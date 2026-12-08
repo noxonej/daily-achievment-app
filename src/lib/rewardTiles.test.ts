@@ -35,3 +35,15 @@ describe('Today reward tiles (master plan task 3)', () => {
     expect(tile({ ...s, quests: s.quests.filter((q) => q.frequency !== 'weekly') }, 'weekly')).toBeUndefined();
   });
 });
+
+describe('box tiers and odds', () => {
+  it('shows only three tiers, and the odds add up to 100%', async () => {
+    const { boxOdds, boxTier } = await import('./dailyBox');
+    const odds = boxOdds();
+    expect(Math.round(odds.reduce((s, o) => s + o.pct, 0))).toBe(100);
+    expect(new Set(odds.map((o) => o.tier))).toEqual(new Set(['everyday', 'rare', 'mythic']));
+    expect(boxTier({ kind: 'shards', amount: 25 })).toBe('everyday');
+    expect(boxTier({ kind: 'shield' })).toBe('rare');
+    expect(boxTier({ kind: 'cosmetic', itemId: 'x' })).toBe('mythic');
+  });
+});

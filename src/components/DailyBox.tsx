@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useBackToClose } from '../lib/backstack';
 import { t } from '../lib/prefs';
@@ -6,11 +6,15 @@ import { doneByHand } from '../store/reducer';
 import { useApp } from '../store/AppContext';
 import { ownership } from '../store/reducer';
 import { todayKey } from '../lib/date';
-import { boxPool, findItem, normalizeLook, RARITY } from '../data/avatar';
-import { rewardInfo, rollBox, type BoxReward } from '../lib/dailyBox';
+import { boxPool, findItem, normalizeLook } from '../data/avatar';
+import { boxOdds, boxTier, rewardInfo, rollBox, type BoxReward } from '../lib/dailyBox';
+import { TIER, tierLabel } from '../lib/tiers';
+import { L } from '../lib/lang';
+import { Modal } from './Modal';
+import { Coin } from './Coin';
+import { PixelBurst } from './fx/PixelBurst';
 import { useDailyResetLabel } from '../lib/useResetCountdown';
 import { Avatar } from './Avatar';
-import { Confetti } from './Confetti';
 import { Icon } from './Icon';
 import { Gift } from './fx/Gift';
 import { OpenBurst, PrizeHalo, StageLight } from './fx/RewardFx';
@@ -41,7 +45,7 @@ export function DailyBoxCard() {
         <button
           onClick={() => ready && setOpening(true)}
           disabled={!ready}
-          aria-label={ready ? 'Open the daily box' : 'Daily box'}
+          aria-label={ready ? L('Open the daily box', 'Atidaryti dienos dėžutę') : L('Daily box', 'Dienos dėžutė')}
           className="dbox-stage shrink-0 w-[92px] h-[92px] rounded-[18px] flex items-end justify-center pb-1"
         >
           <Gift size={80} phase={ready ? 'ready' : opened ? 'opened' : 'idle'} locked={!ready && !opened} />
@@ -69,7 +73,7 @@ export function DailyBoxCard() {
           )}
         </div>
         {ready && (
-          <button onClick={() => setOpening(true)} className="shrink-0 self-center rounded-full bg-amber-500 hover:bg-amber-400 text-[#fff] text-[14px] font-bold px-4 py-2.5 active:scale-95 transition">
+          <button onClick={() => setOpening(true)} className="shrink-0 self-center rounded-full bg-amber-600 hover:bg-amber-500 text-[#fff] text-[14px] font-bold px-4 py-2.5 active:scale-95 transition">
             {t('box.open')}
           </button>
         )}
@@ -80,106 +84,214 @@ export function DailyBoxCard() {
   );
 }
 
-function BoxOpening({ onClose }: { onClose: () => void }) {
+type Phase = 'charge' | 'burst' | 'reveal' | 'collect';
+
+const reduced = () => document.documentElement.dataset.motion === 'reduce' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * Opening the box (rebuilt 2026-12-08). One tap on Today starts it; the build-up depends on how
+ * rare the prize is (lib/tiers.ts): Everyday is quick, Rare shakes more, Mythic holds longer and
+ * gets rays and pixel confetti. Light leaks from the lid in the prize's colour as the tease.
+ * Skip is there from the first frame, and a tap anywhere jumps to the prize. With reduced motion
+ * it fades straight to the prize. The prize is saved on the first tap, so skipping or closing
+ * can't re-roll it.
+ */
+export function BoxOpening({ onClose }: { onClose: () => void }) {
   const { state, stats, dispatch } = useApp();
-  // closed → shake (anticipation) → burst (lid flies off, light pours out) → reveal
-  const [phase, setPhase] = useState<'closed' | 'shake' | 'burst' | 'reveal'>('closed');
-  const [reward, setReward] = useState<BoxReward | null>(null);
-  const busy = phase === 'shake' || phase === 'burst';
+  const [reward] = useState<BoxReward>(() => rollBox(boxPool(ownership(state, stats))));
+  const tier = boxTier(reward);
+  const T = TIER[tier];
+  const [phase, setPhase] = useState<Phase>(() => (reduced() ? 'collect' : 'charge'));
+  const [leaving, setLeaving] = useState(false);
+  const [odds, setOdds] = useState(false);
+  const timers = useRef<number[]>([]);
+  const saved = useRef(false);
 
-  useBackToClose(true, () => !busy && onClose());
-
-  function open() {
-    if (phase !== 'closed') return;
-    const r = rollBox(boxPool(ownership(state, stats)));
-    // Saved on tap, before the animation, so closing or reloading can't re-roll today's box.
-    dispatch({ type: 'OPEN_DAILY_BOX', reward: r });
-    setReward(r);
-    setPhase('shake');
+  useEffect(() => {
+    if (!saved.current) {
+      saved.current = true;
+      dispatch({ type: 'OPEN_DAILY_BOX', reward });
+    }
+    if (phase !== 'charge') return;
     try {
-      navigator.vibrate?.([20, 60, 20, 60, 30]);
+      navigator.vibrate?.(Array.from({ length: T.shakes }, (_, i) => [18 + i * 6, 70]).flat());
     } catch {
       // optional
     }
-    setTimeout(() => {
-      setPhase('burst');
-      try {
-        navigator.vibrate?.(60);
-      } catch {
-        // optional
-      }
-    }, 750);
-    setTimeout(() => setPhase('reveal'), 1500);
-  }
+    const at = (ms: number, p: Phase) => timers.current.push(window.setTimeout(() => setPhase(p), ms));
+    at(T.chargeMs, 'burst');
+    at(T.chargeMs + 280, 'reveal');
+    at(T.chargeMs + 280 + (tier === 'mythic' ? 1300 : 450), 'collect');
+    return () => timers.current.forEach(clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const info = reward ? rewardInfo(reward) : null;
-  const item = reward?.kind === 'cosmetic' ? findItem(reward.itemId) : undefined;
-  const mythic = RARITY.mythic;
+  function skip() {
+    timers.current.forEach(clearTimeout);
+    setPhase('collect');
+  }
+  function close() {
+    if (leaving) return;
+    setLeaving(true);
+    window.setTimeout(onClose, 200);
+  }
+  useBackToClose(true, close);
+
+  const info = rewardInfo(reward);
+  const item = reward.kind === 'cosmetic' ? findItem(reward.itemId) : undefined;
+  const shown = phase === 'reveal' || phase === 'collect';
+  const coins = reward.kind === 'shards' ? reward.amount : 0;
 
   return (
-    <div data-overlay className="theme-dark box-stage fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 backdrop-in">
-      <StageLight tint="#ffe2a8" lit={phase === 'burst' || phase === 'reveal'} />
+    <div
+      data-overlay
+      className={`theme-dark box-stage box-tier-${tier} fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 ${leaving ? 'box-leave' : 'backdrop-in'}`}
+      style={{ ['--tier' as string]: T.hex, ['--shakes' as string]: T.shakes, ['--charge' as string]: `${T.chargeMs}ms` }}
+      onClick={() => !shown && skip()}
+    >
+      <StageLight tint={T.hex} lit={phase !== 'charge'} />
       <span className="box-stage-floor" aria-hidden="true" />
-      {!busy && (
-        <button onClick={onClose} aria-label="Close" className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
-          <Icon name="✕" size={20} />
+      <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] inset-x-3 flex items-center justify-between">
+        <button onClick={(e) => (e.stopPropagation(), setOdds(true))} aria-label={L('Box odds', 'Dėžutės tikimybės')} className="w-11 h-11 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+          <Icon name="ℹ" size={20} />
         </button>
-      )}
-      {phase !== 'reveal' ? (
-        <button onClick={open} className="relative flex flex-col items-center" aria-label="Open box">
-          <div className="relative">
-            {phase === 'burst' && <OpenBurst color="#fcd34d" coins={10} />}
-            <Gift size={240} phase={phase === 'closed' ? 'ready' : phase === 'shake' ? 'shake' : 'open'} />
+        {shown ? (
+          <button onClick={close} aria-label={L('Close', 'Uždaryti')} className="w-11 h-11 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+            <Icon name="✕" size={20} />
+          </button>
+        ) : (
+          <button onClick={(e) => (e.stopPropagation(), skip())} className="h-11 px-4 rounded-full text-[13px] font-semibold text-slate-200 bg-white/10">
+            {L('Skip', 'Praleisti')}
+          </button>
+        )}
+      </div>
+
+      {/* One cell for box and prize, so they swap without a layout jump. */}
+      <div className="box-cell relative grid place-items-center" aria-live="polite">
+        {!shown && (
+          <div className={`box-gift [grid-area:1/1] ${phase === 'charge' ? 'is-charging' : ''}`}>
+            <span className="box-leak" aria-hidden="true" />
+            {phase === 'burst' && <OpenBurst color={T.hex} coins={coins ? 10 : 0} />}
+            <Gift size={220} phase={phase === 'charge' ? 'ready' : 'open'} />
           </div>
-          <p className={`mt-5 px-label text-[11px] text-amber-200 transition-opacity duration-300 ${busy ? 'opacity-0' : ''}`}>Daily box</p>
-          <p className={`mt-2 font-display text-[26px] font-semibold text-white transition-opacity duration-300 ${busy ? 'opacity-0' : ''}`}>Tap to open</p>
-          <p className={`text-[13px] text-slate-400 mt-1 transition-opacity duration-300 ${busy ? 'opacity-0' : ''}`}>1 in 50 boxes hides a mythic item</p>
-        </button>
-      ) : (
-        info && (
-          <div className="relative flex flex-col items-center text-center">
-            {item && <Confetti count={60} />}
+        )}
+        {shown && (
+          <div className="[grid-area:1/1] relative flex flex-col items-center text-center box-prize-in">
+            <PixelBurst colors={tier === 'mythic' ? ['#fcd34d', '#fde68a', '#f472b6', '#a78bfa', '#fff'] : [T.hex, '#ffffff']} count={tier === 'mythic' ? 70 : tier === 'rare' ? 34 : 18} fire={phase === 'reveal' || phase === 'collect' ? 1 : 0} />
+            {tier === 'mythic' && <PrizeHalo color={T.hex} big />}
             {item ? (
-              <div className="relative">
-                <PrizeHalo color={mythic.hex} big />
-                <div className="prize-card relative rounded-[28%] p-1.5 animate-prize-in" style={{ background: 'linear-gradient(160deg,#a5b4fc,#6d5bd0)', boxShadow: '0 24px 50px -20px #000' }}>
-                  <Avatar look={{ ...normalizeLook(state.character), [item.slot]: item.id }} size={180} />
-                </div>
+              <div className="prize-card relative rounded-[28%] p-1.5" style={{ background: 'linear-gradient(160deg,#fde68a,#d4a017)', boxShadow: '0 24px 50px -20px #000' }}>
+                <Avatar look={{ ...normalizeLook(state.character), [item.slot]: item.id }} size={170} />
               </div>
             ) : (
-              <div className="relative">
-                <PrizeHalo color="#fcd34d" />
-                <div className="prize-card relative w-36 h-36 rounded-[30%] bg-gradient-to-b from-[#26324a] to-[#141a28] ring-1 ring-white/15 flex items-center justify-center animate-prize-in shadow-[0_24px_50px_-20px_#000]">
-                  <Icon name={info.icon} size={64} strokeWidth={1.6} className={info.tone} />
-                </div>
+              <div className="prize-card relative w-36 h-36 rounded-[30%] flex items-center justify-center ring-1" style={{ background: `radial-gradient(70% 70% at 50% 35%, color-mix(in oklab, ${T.hex} 30%, #1b2233), #121826)`, ['--tw-ring-color' as string]: `color-mix(in oklab, ${T.hex} 55%, transparent)` }}>
+                <PrizeArt reward={reward} />
               </div>
             )}
-            <div className="-mt-4 relative z-[-1]">
-              <Gift size={132} phase="opened" />
-            </div>
-            <p className={`mt-3 px-label text-[10px] fade-up ${item ? mythic.text : 'text-amber-200'}`}>{item ? 'Mythic · daily box exclusive' : "Today's prize"}</p>
-            <p className="font-display text-3xl font-semibold text-white mt-2 fade-up [animation-delay:.1s]">{item ? item.name : info.title}</p>
-            <p className="text-sm text-slate-400 mt-1.5 max-w-xs fade-up [animation-delay:.15s]">{info.text}</p>
-            <div className="flex gap-2.5 mt-7 fade-up [animation-delay:.2s]">
-              {item && (
-                <button
-                  onClick={() => {
-                    dispatch({ type: 'EQUIP_COSMETIC', slot: item.slot, itemId: item.id });
-                    onClose();
-                  }}
-                  className="rounded-2xl bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-bold px-5 py-3"
-                >
-                  Wear it
-                </button>
-              )}
-              <button onClick={onClose} className="rounded-2xl bg-white/10 border border-white/10 text-white font-semibold px-5 py-3">
-                {item ? 'Later' : 'Nice!'}
-              </button>
-            </div>
-            <p className="text-xs text-slate-500 mt-5">Come back tomorrow for another box.</p>
           </div>
-        )
-      )}
+        )}
+      </div>
+
+      <div className={`mt-6 min-h-[168px] flex flex-col items-center text-center transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`}>
+        <p className="px-label text-[10px]" style={{ color: T.hex }}>{item ? L('Mythic · daily box exclusive', 'Mitinis · tik iš dienos dėžutės') : tierLabel(tier)}</p>
+        <p className="font-display text-3xl font-semibold text-white mt-2">{item ? item.name : coins ? <CountUp to={coins} run={phase === 'collect'} /> : info.title}</p>
+        <p className="text-sm text-slate-300 mt-1.5 max-w-xs">{info.text}</p>
+        <div className="flex gap-2.5 mt-6">
+          {item && (
+            <button
+              onClick={() => {
+                dispatch({ type: 'EQUIP_COSMETIC', slot: item.slot, itemId: item.id });
+                close();
+              }}
+              className="rounded-2xl bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-bold px-5 h-12"
+            >
+              {L('Wear it', 'Užsidėti')}
+            </button>
+          )}
+          <button onClick={close} className="rounded-2xl bg-white/10 border border-white/10 text-white font-semibold px-6 h-12">
+            {L('Collect', 'Pasiimti')}
+          </button>
+        </div>
+        <p className="text-xs text-slate-400 mt-4">{L('Come back tomorrow for another box.', 'Grįžk rytoj kitos dėžutės.')}</p>
+      </div>
+      {odds && <OddsSheet onClose={() => setOdds(false)} />}
     </div>
+  );
+}
+
+function CountUp({ to, run }: { to: number; run: boolean }) {
+  const [n, setN] = useState(run ? 0 : to);
+  useEffect(() => {
+    if (!run || reduced()) {
+      setN(to);
+      return;
+    }
+    const start = performance.now();
+    let raf = 0;
+    const step = (t: number) => {
+      const k = Math.min(1, (t - start) / 600);
+      setN(Math.round(to * (1 - (1 - k) ** 3)));
+      if (k < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [to, run]);
+  return <>{L(`+${n} coins`, `+${n} monetų`)}</>;
+}
+
+/** Prize-specific art: a pile of pixel coins for coins, the pixel chest, and so on. */
+function PrizeArt({ reward }: { reward: BoxReward }) {
+  if (reward.kind === 'shards') {
+    const n = reward.amount >= 100 ? 5 : reward.amount >= 50 ? 4 : 3;
+    const spots = [
+      [30, 0],
+      [6, 0],
+      [54, 0],
+      [18, 30],
+      [42, 30],
+    ];
+    return (
+      <span className="relative block w-24 h-20" aria-hidden="true">
+        {spots.slice(0, n).map(([left, bottom], i) => (
+          <span key={i} className="absolute" style={{ left: `${left}%`, bottom: `${bottom}%` }}>
+            <Coin size={40} shine={i === n - 1} />
+          </span>
+        ))}
+      </span>
+    );
+  }
+  const info = rewardInfo(reward);
+  return <Icon name={info.icon} size={68} strokeWidth={1.8} className={info.tone} />;
+}
+
+/** Odds of every prize. The box is free and earned by doing a quest, never sold. */
+function OddsSheet({ onClose }: { onClose: () => void }) {
+  const odds = boxOdds();
+  return (
+    <Modal open onClose={onClose} title={L('What’s in the box', 'Kas yra dėžutėje')}>
+      <p className="text-sm text-slate-300 mb-3">
+        {L(
+          'The box is free: it opens once a day after you finish a quest yourself. It is never sold. These are the real chances:',
+          'Dėžutė nemokama: ji atsidaro kartą per dieną, kai pats atlieki užduotį. Ji niekada neparduodama. Štai tikros tikimybės:',
+        )}
+      </p>
+      {(['everyday', 'rare', 'mythic'] as const).map((tier) => (
+        <div key={tier} className="mb-3">
+          <p className="px-label text-[10px] mb-1" style={{ color: TIER[tier].hex }}>
+            {tierLabel(tier)} · {Math.round(odds.filter((o) => o.tier === tier).reduce((s, o) => s + o.pct, 0))}%
+          </p>
+          <ul className="space-y-1">
+            {odds
+              .filter((o) => o.tier === tier)
+              .map((o, i) => (
+                <li key={i} className="flex items-center justify-between text-[13px] text-slate-200">
+                  <span>{o.reward.kind === 'cosmetic' ? L('Mythic cosmetic', 'Mitinis daiktas') : rewardInfo(o.reward).title}</span>
+                  <span className="tabular-nums text-slate-400">{o.pct}%</span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
+    </Modal>
   );
 }

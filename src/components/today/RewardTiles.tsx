@@ -6,7 +6,8 @@ import { L } from '../../lib/lang';
 import { rewardTiles, type TileId } from '../../lib/rewardTiles';
 import { Icon } from '../Icon';
 import { CheckInCard } from './CheckInCard';
-import { DailyBoxCard } from '../DailyBox';
+import { BoxOpening, DailyBoxCard } from '../DailyBox';
+import { createPortal } from 'react-dom';
 import { EventCard } from '../event/EventCard';
 import { WeeklyStrip } from './WeeklyStrip';
 import type { ViewId } from '../NavTabs';
@@ -19,6 +20,8 @@ export function RewardTiles({ onNavigate }: { onNavigate: (v: ViewId) => void })
   const { state } = useApp();
   const tiles = rewardTiles(state, todayKey(), nowDate());
   const [open, setOpen] = useState<TileId | null>(null);
+  // A ready box opens in one tap, straight from its tile (2026-12-08).
+  const [boxOpen, setBoxOpen] = useState(false);
   const shown = tiles.some((t) => t.id === open) ? open : null;
 
   return (
@@ -27,7 +30,7 @@ export function RewardTiles({ onNavigate }: { onNavigate: (v: ViewId) => void })
         {tiles.map((tile) => (
           <button
             key={tile.id}
-            onClick={() => setOpen(shown === tile.id ? null : tile.id)}
+            onClick={() => (tile.id === 'box' && tile.ready ? setBoxOpen(true) : setOpen(shown === tile.id ? null : tile.id))}
             aria-expanded={shown === tile.id}
             className={`reward-tile ${tile.ready ? 'is-ready' : ''} ${shown === tile.id ? 'is-open' : ''}`}
           >
@@ -50,6 +53,7 @@ export function RewardTiles({ onNavigate }: { onNavigate: (v: ViewId) => void })
           {shown === 'weekly' && <WeeklyStrip onNavigate={onNavigate} />}
         </div>
       )}
+      {boxOpen && createPortal(<BoxOpening onClose={() => setBoxOpen(false)} />, document.body)}
     </div>
   );
 }
