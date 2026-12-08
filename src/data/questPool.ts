@@ -1,4 +1,5 @@
 import type { MeasureUnit } from '../lib/types';
+import { MONEY_PERIOD, MONEY_POOL } from './moneyPool';
 
 /**
  * Squzo's challenge pool (quest overhaul, 2026-12-06).
@@ -84,7 +85,7 @@ export const TIER_LABEL: Record<Tier, T2> = {
   3: ['Advanced', 'Pažengusi'],
 };
 
-export const DAILY_POOL: PoolQuest[] = [
+const BASE_DAILY: PoolQuest[] = [
   /* ------------------------------------------------------------------ fitness */
   { id: 'fit-pushups', cat: 'fitness', fam: 'push', icon: '💪', title: ['Do {n} push-ups', 'Padaryk {n} atsispaudimų'], what: ['Split them into sets. Push-ups on your knees or against a table count too.', 'Gali dalinti į serijas. Atsispaudimai nuo kelių ar nuo stalo irgi tinka.'], n: [15, 30, 40, 50], tiers: ALL, proof: { k: 'count', unit: 'reps' } },
   { id: 'fit-squats', cat: 'fitness', fam: 'legs', icon: '🦵', title: ['Do {n} squats', 'Padaryk {n} pritūpimų'], what: ['Feet shoulder-width apart, back straight, as deep as feels good. Sets are fine.', 'Kojos pečių plotyje, nugara tiesi, tiek giliai, kiek patogu. Gali dalinti į serijas.'], n: [20, 35, 50, 75], tiers: ALL, proof: { k: 'count', unit: 'reps' } },
@@ -218,7 +219,7 @@ export interface PeriodQuest {
   ask?: PoolAsk;
 }
 
-export const PERIOD_POOL: PeriodQuest[] = [
+const BASE_PERIOD: PeriodQuest[] = [
   // Weekly
   { id: 'wk-train', per: 'week', cat: 'fitness', fam: 'w-fit', icon: '🏋', title: ['Train on {n} days this week', 'Šią savaitę sportuok {n} dienas'], what: ['Any workout, cardio or strength quest counts. Keep at least one rest day.', 'Tinka bet kokia treniruotė, kardio ar jėgos užduotis. Palik bent vieną poilsio dieną.'], n: [2, 3, 4, 5], tiers: [0, 1, 2, 3], track: 'days:workout' },
   { id: 'wk-active', per: 'week', cat: 'fitness', fam: 'w-fit', icon: '🤸', title: ['Be active on {n} days this week', 'Šią savaitę būk aktyvus {n} dienas'], what: ['Walks, stretching and training all count.', 'Tinka vaikščiojimas, tempimas ir treniruotės.'], n: [3, 4, 5, 6], tiers: [0, 1, 2, 3], track: 'days:fitness' },
@@ -248,6 +249,9 @@ export const PERIOD_POOL: PeriodQuest[] = [
   { id: 'mo-allround', per: 'month', cat: 'productivity', fam: 'm-all', icon: '🌈', title: ['Finish quests in all 6 categories this month', 'Šį mėnesį atlik užduotis visose 6 kategorijose'], what: ['A well-rounded month: body, mind, money and habits.', 'Visapusiškas mėnuo: kūnas, protas, pinigai ir įpročiai.'], n: [6, 6, 6, 6], tiers: [1], track: 'cats' },
 ];
 
+/** Every daily challenge: the base pool plus the money pool (data/moneyPool.ts, 2026-12-08). */
+export const DAILY_POOL: PoolQuest[] = [...BASE_DAILY, ...MONEY_POOL];
+export const PERIOD_POOL: PeriodQuest[] = [...BASE_PERIOD, ...MONEY_PERIOD];
 const byId = new Map(DAILY_POOL.map((q) => [q.id, q]));
 const periodById = new Map(PERIOD_POOL.map((q) => [q.id, q]));
 

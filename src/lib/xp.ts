@@ -37,6 +37,10 @@ export const DIFFICULTY_XP: Record<string, number> = {
 
 /** Share of a purchase's price you get back as XP (2026-11-17: buying things also moves you forward). */
 export const BUY_XP_SHARE = 0.1;
+/** Most XP one purchase can give back. */
+export const BUY_XP_CAP = 1500;
+/** XP a purchase of this many coins gives back. */
+export const buyXp = (coins: number) => Math.min(BUY_XP_CAP, Math.round(coins * BUY_XP_SHARE));
 
 /** Read at render time, so it follows the chosen language. */
 export const DIFFICULTY_LABEL: Record<string, string> = {

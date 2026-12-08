@@ -2,7 +2,7 @@
 import type { AppState } from '../../lib/types';
 import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, fitsPart, MAX_EXTRAS, garageSpots, garageUsed, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
 import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, tidyLayout } from '../../world/room/layout';
-import { BUY_XP_SHARE } from '../../lib/xp';
+import { buyXp as xpForBuy } from '../../lib/xp';
 import { applyGiveAway, applySale, soldBefore } from '../../world/sell';
 import { nowDate } from '../../lib/clock';
 import { grantBoost } from '../../lib/boosts';
@@ -23,7 +23,7 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
         ...state,
         unlockedCosmeticIds: [...state.unlockedCosmeticIds, action.itemId],
         purchases: { ...(state.purchases ?? {}), [action.itemId]: item.unlock.cost },
-        bonusXp: (state.bonusXp ?? 0) + Math.round(item.unlock.cost * BUY_XP_SHARE),
+        bonusXp: (state.bonusXp ?? 0) + xpForBuy(item.unlock.cost),
       };
     }
 
@@ -67,7 +67,8 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
         next.mods = { ...(world.mods ?? {}), [forVehicle.id]: { ...(world.mods?.[forVehicle.id] ?? {}), [bought.kind]: bought.value } };
       }
       // Buying something back that you sold gives no purchase XP (no sell-and-rebuy XP farming).
-      const buyXp = soldBefore(world, action.id) ? 0 : Math.round(unlock.coins * BUY_XP_SHARE);
+      // Capped (2026-12-08): a 120,000-coin dream car gave 12,000 XP, several levels in one tap.
+      const buyXp = soldBefore(world, action.id) ? 0 : xpForBuy(unlock.coins);
       return { ...state, world: next, bonusXp: (state.bonusXp ?? 0) + buyXp };
     }
 

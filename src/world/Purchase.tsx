@@ -3,7 +3,7 @@ import { L } from '../lib/lang';
 import { createPortal } from 'react-dom';
 import { useApp } from '../store/AppContext';
 import { useBackToClose } from '../lib/backstack';
-import { BUY_XP_SHARE } from '../lib/xp';
+import { buyXp } from '../lib/xp';
 import { Coin } from '../components/Coin';
 import { Icon } from '../components/Icon';
 import { StageLight } from '../components/fx/RewardFx';
@@ -93,7 +93,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
   const kind = kindOf(item.id);
   const label = LABEL[kind];
   const left = balance - item.coins;
-  const xp = Math.round(item.coins * BUY_XP_SHARE);
+  const xp = buyXp(item.coins);
 
   const HOLD_MS = 650;
   const fill = (p: number) => btn.current?.style.setProperty('--hold', `${p * 100}%`);
@@ -277,7 +277,7 @@ export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key
   const kind = kindOf(item.id);
   // Common grey looks flat on a big moment, so common things glow in their own kind's colour.
   const color = rarity === 'common' ? LABEL[kind].color : RARITY_COLOR[rarity];
-  const xp = Math.round(item.coins * BUY_XP_SHARE);
+  const xp = buyXp(item.coins);
   const soft = kind === 'home' || (kind === 'garage' && !VEHICLES.some((v) => v.id === item.id));
   const popped = phase !== 'charge';
   return createPortal(

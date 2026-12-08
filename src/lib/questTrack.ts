@@ -1,6 +1,7 @@
 import type { AppState, DayLog, Quest } from './types';
 import { CATS, PERIOD_POOL, poolQuest, type PeriodQuest, type QCat, type Tier } from '../data/questPool';
 import { discoverById } from '../data/discover';
+import { MONEY_FAM_TAGS } from '../data/moneyPool';
 import { addDaysToKey, parseKey, todayKey } from './date';
 
 /**
@@ -21,6 +22,7 @@ const FAM_TAGS: Record<string, string[]> = {
   focus: ['focus'], 'first-task': ['focus'],
   bedtime: ['bedtime'],
   'spend-track': ['spend'],
+  ...MONEY_FAM_TAGS,
 };
 
 /** Your own quests: what they're about, from their title (English and Lithuanian words). */

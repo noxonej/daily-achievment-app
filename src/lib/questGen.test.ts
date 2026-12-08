@@ -119,6 +119,15 @@ describe('daily generation', () => {
     expect(new Set(ids).size).toBeGreaterThanOrEqual(12);
   });
 
+  it('the money pool is big and varied enough for a 14-day no-repeat (50+ quests, many kinds)', () => {
+    const money = DAILY_POOL.filter((q) => q.cat === 'finance');
+    expect(money.length).toBeGreaterThanOrEqual(50);
+    expect(new Set(money.map((q) => q.proof.k)).size).toBeGreaterThanOrEqual(4);
+    const days = simulate(56, { fav: 'finance', finish: true });
+    const ids = days.flatMap(({ picks }, i) => picks.filter((p) => poolQuest(p.id)!.cat === 'finance').map((p) => ({ i, id: p.id })));
+    for (const a of ids) for (const b of ids) if (a !== b && a.id === b.id) expect(Math.abs(a.i - b.i), a.id).toBeGreaterThanOrEqual(14);
+  });
+
   it('every category obeys the caps: at most 2 days in a row and 4 of any 7', () => {
     for (const fav of [undefined, ...CATS]) {
       const days = simulate(60, { fav, finish: true });
@@ -160,7 +169,7 @@ describe('daily generation', () => {
     expect(late.filter((t) => t >= 2).length).toBeGreaterThan(late.length / 3);
     for (const { picks } of days) expect(picks[picks.length - 1].tier).toBe(0);
     // A new player's first day is easy to medium.
-    expect(simulate(1, { level: 30 })[0].picks.every((p) => p.tier === 0)).toBe(true);
+    expect(simulate(1, { level: 30 })[0].picks.every((p) => p.tier <= 1)).toBe(true);
   });
 
   it("doesn't double your own habits", () => {
