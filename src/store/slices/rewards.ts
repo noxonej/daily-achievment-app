@@ -11,7 +11,8 @@ import { answerDaily5, daily5Coins } from '../../lib/daily5';
 import { activateBoost, grantBoost } from '../../lib/boosts';
 import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
 import { activeEvent, calendarDay, eventKey } from '../../lib/events';
-import { owns, worldOf } from '../../world/catalog';
+import { boxParts, owns, worldOf } from '../../world/catalog';
+import { BOX_SHIELD_CAP } from '../../lib/dailyBox';
 import { MAX_PLACED, freeSpot, layoutOf } from '../../world/room/layout';
 import {  ownership, recomputeDailyLog, doneByHand } from '../state';
 
@@ -123,8 +124,18 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
           next = { ...next, questSwaps: (next.questSwaps ?? 0) + 1 };
           break;
         case 'shield':
-          next = { ...next, streakShields: (next.streakShields ?? 0) + 1 };
+          // a full belt gets a swap instead (rollBox does the same, this keeps it honest)
+          if ((next.streakShields ?? 0) >= BOX_SHIELD_CAP) next = { ...next, questSwaps: (next.questSwaps ?? 0) + 1, dailyBox: { lastOpened: today, lastReward: { kind: 'swap' } } };
+          else next = { ...next, streakShields: (next.streakShields ?? 0) + 1 };
           break;
+        case 'part': {
+          const world = worldOf(state);
+          const part = boxParts(world).find((p) => p.id === r.partId);
+          if (!part) return state;
+          // paid 0: it's yours, and selling or refunds never pay out coins you didn't spend
+          next = { ...next, world: { ...world, paid: { ...world.paid, [part.id]: 0 } } };
+          break;
+        }
         case 'skip':
           next = { ...next, skipPasses: (next.skipPasses ?? 0) + 1 };
           break;
