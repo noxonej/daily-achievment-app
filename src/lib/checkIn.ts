@@ -25,6 +25,16 @@ export const CHECKIN_REWARDS: CheckInReward[] = [
 
 export const PERFECT_WEEK_BONUS = 50;
 
+/**
+ * Day 5 (2026-12-09): a Streak Shield only when you have none; otherwise a Quest Swap. Shields
+ * piled up unused while swaps ran out. Same rule for the track you see and the reward you get.
+ */
+export function checkInReward(day: number, shields: number): CheckInReward {
+  const r = CHECKIN_REWARDS[day - 1];
+  if (r?.kind === 'shield' && shields > 0) return { kind: 'swap' };
+  return r;
+}
+
 export function checkInRewardInfo(r: CheckInReward): { icon: string; short: string; title: string } {
   switch (r.kind) {
     case 'shards':
@@ -63,12 +73,12 @@ export function checkInView(state: Pick<AppState, 'checkIn'>, today: string): Ch
 }
 
 /** The new check-in record after claiming today, plus what it gives. */
-export function claimCheckIn(state: Pick<AppState, 'checkIn'>, today: string) {
+export function claimCheckIn(state: Pick<AppState, 'checkIn' | 'streakShields'>, today: string) {
   const v = checkInView(state, today);
   if (v.claimedToday) return null;
   const day = v.nextDay;
   const inARow = v.inARow + 1;
-  const reward = CHECKIN_REWARDS[day - 1];
+  const reward = checkInReward(day, state.streakShields ?? 0);
   const perfectBonus = day === 7 && inARow === 7 ? PERFECT_WEEK_BONUS : 0;
   return { record: { day, last: today, inARow }, reward, perfectBonus };
 }

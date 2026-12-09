@@ -913,6 +913,15 @@ export function fitsPart(v: Vehicle, p: Part): boolean {
   return allowed.includes(p.value) || !!p.only;
 }
 
+/**
+ * Parts the daily box can give (2026-12-09): ones you don't own yet that fit a vehicle you own.
+ * Never an exclusive or a legendary-priced part: those stay special.
+ */
+export function boxParts(world: WorldState): Part[] {
+  const mine = ownedVehicles(world);
+  return PARTS.filter((p) => !owns(world, p.id) && p.unlock.coins > 0 && !p.only && partRarity(p) !== 'legendary' && mine.some((v) => fitsPart(v, p)));
+}
+
 /** How rare a part is, for its colour in the shop (exclusives are legendary). */
 export function partRarity(p: Part): Vehicle['rarity'] {
   if (p.only || p.unlock.coins >= 8000) return 'legendary';

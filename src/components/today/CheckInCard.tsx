@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { todayKey } from '../../lib/date';
-import { CHECKIN_REWARDS, PERFECT_WEEK_BONUS, checkInRewardInfo, checkInView } from '../../lib/checkIn';
+import { CHECKIN_REWARDS, PERFECT_WEEK_BONUS, checkInReward, checkInRewardInfo, checkInView } from '../../lib/checkIn';
 import { Icon } from '../Icon';
 import { Burst } from '../fx/Burst';
 import { useDailyResetLabel } from '../../lib/useResetCountdown';
@@ -17,9 +17,11 @@ export function CheckInCard() {
   const v = checkInView(state, today);
   const [justClaimed, setJustClaimed] = useState<string | null>(null);
   const resetLabel = useDailyResetLabel();
-  const next = CHECKIN_REWARDS[v.nextDay - 1];
+  const shields = state.streakShields ?? 0;
+  const next = checkInReward(v.nextDay, shields);
   const nextInfo = checkInRewardInfo(next);
-  const todays = v.claimedToday ? checkInRewardInfo(CHECKIN_REWARDS[v.filled - 1]) : nextInfo;
+  // Only shown before claiming (after it, the card says what you got or what's tomorrow).
+  const todays = nextInfo;
 
   function claim() {
     if (v.claimedToday) return;
@@ -54,8 +56,9 @@ export function CheckInCard() {
       </div>
 
       <ol className="mt-3 grid grid-cols-7 gap-1.5" aria-label={t('checkin.week')}>
-        {CHECKIN_REWARDS.map((r, i) => {
+        {CHECKIN_REWARDS.map((_, i) => {
           const day = i + 1;
+          const r = checkInReward(day, shields);
           const info = checkInRewardInfo(r);
           const done = day <= v.filled;
           const now = !v.claimedToday && day === v.nextDay;

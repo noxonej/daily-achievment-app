@@ -16,6 +16,8 @@ import { PixelBurst } from './fx/PixelBurst';
 import { useDailyResetLabel } from '../lib/useResetCountdown';
 import { Avatar } from './Avatar';
 import { Icon } from './Icon';
+import { PARTS, boxParts, worldOf } from '../world/catalog';
+import { finishThumb, rimThumb } from '../world/px/sprite';
 import { Gift } from './fx/Gift';
 import { OpenBurst, PrizeHalo, StageLight } from './fx/RewardFx';
 
@@ -98,9 +100,13 @@ const reduced = () => document.documentElement.dataset.motion === 'reduce' || !!
  */
 export function BoxOpening({ onClose }: { onClose: () => void }) {
   const { state, stats, dispatch } = useApp();
-  const [reward] = useState<BoxReward>(() => rollBox(boxPool(ownership(state, stats))));
+  const [reward] = useState<BoxReward>(() =>
+    rollBox(boxPool(ownership(state, stats)), Math.random, { parts: boxParts(worldOf(state)).map((p) => ({ id: p.id, name: p.name })), shields: state.streakShields ?? 0 }),
+  );
   const tier = boxTier(reward);
   const T = TIER[tier];
+  // Anticipation grows with rarity: the latch, then the seam filling with light, then the lid.
+  const charge = T.chargeMs + 450;
   const [phase, setPhase] = useState<Phase>(() => (reduced() ? 'collect' : 'charge'));
   const [leaving, setLeaving] = useState(false);
   const [odds, setOdds] = useState(false);
@@ -119,9 +125,9 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
       // optional
     }
     const at = (ms: number, p: Phase) => timers.current.push(window.setTimeout(() => setPhase(p), ms));
-    at(T.chargeMs, 'burst');
-    at(T.chargeMs + 280, 'reveal');
-    at(T.chargeMs + 280 + (tier === 'mythic' ? 1300 : 450), 'collect');
+    at(charge, 'burst');
+    at(charge + 380, 'reveal');
+    at(charge + 380 + (tier === 'mythic' ? 1300 : tier === 'rare' ? 700 : 450), 'collect');
     return () => timers.current.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -146,7 +152,7 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
     <div
       data-overlay
       className={`theme-dark box-stage box-tier-${tier} fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 ${leaving ? 'box-leave' : 'backdrop-in'}`}
-      style={{ ['--tier' as string]: T.hex, ['--shakes' as string]: T.shakes, ['--charge' as string]: `${T.chargeMs}ms` }}
+      style={{ ['--tier' as string]: T.hex, ['--shakes' as string]: T.shakes, ['--charge' as string]: `${charge}ms` }}
       onClick={() => !shown && skip()}
     >
       <StageLight tint={T.hex} lit={phase !== 'charge'} />
@@ -166,18 +172,16 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
         )}
       </div>
 
-      {/* One cell for box and prize, so they swap without a layout jump. */}
+      {/* One cell: the crate stays, the prize rises out of it. */}
       <div className="box-cell relative grid place-items-center" aria-live="polite">
-        {!shown && (
-          <div className={`box-gift [grid-area:1/1] ${phase === 'charge' ? 'is-charging' : ''}`}>
-            <span className="box-leak" aria-hidden="true" />
-            {phase === 'burst' && <OpenBurst color={T.hex} coins={coins ? 10 : 0} />}
-            <Gift size={220} phase={phase === 'charge' ? 'ready' : 'open'} />
-          </div>
-        )}
+        {shown && tier !== 'everyday' && <span className="box-rays [grid-area:1/1]" aria-hidden="true" />}
+        <div className={`box-gift [grid-area:1/1] ${shown ? 'is-done' : ''}`}>
+          {phase === 'burst' && <OpenBurst color={T.hex} coins={coins ? 10 : 0} />}
+          <Gift size={220} phase={phase === 'charge' ? 'charge' : shown ? 'opened' : 'open'} />
+        </div>
         {shown && (
           <div className="[grid-area:1/1] relative flex flex-col items-center text-center box-prize-in">
-            <PixelBurst colors={tier === 'mythic' ? ['#fcd34d', '#fde68a', '#f472b6', '#a78bfa', '#fff'] : [T.hex, '#ffffff']} count={tier === 'mythic' ? 70 : tier === 'rare' ? 34 : 18} fire={phase === 'reveal' || phase === 'collect' ? 1 : 0} />
+            <PixelBurst colors={tier === 'mythic' ? ['#fcd34d', '#fde68a', '#f472b6', '#a78bfa', '#fff'] : [T.hex, '#ffffff']} count={tier === 'mythic' ? 56 : tier === 'rare' ? 28 : 14} fire={phase === 'reveal' || phase === 'collect' ? 1 : 0} />
             {tier === 'mythic' && <PrizeHalo color={T.hex} big />}
             {item ? (
               <div className="prize-card relative rounded-[28%] p-1.5" style={{ background: 'linear-gradient(160deg,#fde68a,#d4a017)', boxShadow: '0 24px 50px -20px #000' }}>
@@ -259,6 +263,12 @@ function PrizeArt({ reward }: { reward: BoxReward }) {
         ))}
       </span>
     );
+  }
+  if (reward.kind === 'part') {
+    // The real thing where we can draw it: a rim close-up, a rim metal, a paint finish.
+    const part = PARTS.find((p) => p.id === reward.partId);
+    const src = part?.kind === 'rim' ? rimThumb(part.value, 'silver') : part?.kind === 'rimColor' ? rimThumb('race5', part.value) : part?.kind === 'finish' ? finishThumb('#2f62d6', part.value) : null;
+    if (src) return <img src={src} alt="" className="px-art w-24 h-auto" draggable={false} />;
   }
   const info = rewardInfo(reward);
   return <Icon name={info.icon} size={68} strokeWidth={1.8} className={info.tone} />;

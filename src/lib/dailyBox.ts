@@ -10,6 +10,8 @@ export type BoxReward =
   | { kind: 'shield' }
   | { kind: 'skip' }
   | { kind: 'chest' }
+  /** A garage part or chest paint you don't own yet (2026-12-09). */
+  | { kind: 'part'; partId: string; name?: string }
   | { kind: 'cosmetic'; itemId: string };
 
 interface Entry {
@@ -17,21 +19,37 @@ interface Entry {
   reward: BoxReward;
 }
 
-/** Odds out of 100. The box-only cosmetic is deliberately rare (~2%). */
+/**
+ * Odds out of 100 (rebalanced 2026-12-09). Shields were too common (8%, and people stacked them),
+ * Quest Swaps too rare for how useful they are. Now: shields 4%, swaps 17%, and a new 7% chance of
+ * a garage part. Coin prizes are less often but bigger, so the average box pays more coins than
+ * before (24 vs 22.75); XP boosts, skips, chests and the mythic cosmetic keep their odds.
+ */
 export const BOX_TABLE: Entry[] = [
-  { weight: 27, reward: { kind: 'shards', amount: 25 } },
-  { weight: 18, reward: { kind: 'shards', amount: 50 } },
-  { weight: 7, reward: { kind: 'shards', amount: 100 } },
+  { weight: 22, reward: { kind: 'shards', amount: 30 } },
+  { weight: 15, reward: { kind: 'shards', amount: 60 } },
+  { weight: 7, reward: { kind: 'shards', amount: 120 } },
   { weight: 14, reward: { kind: 'xpBoost', multiplier: 1.5 } },
   { weight: 5, reward: { kind: 'xpBoost', multiplier: 2 } },
-  { weight: 12, reward: { kind: 'swap' } },
-  { weight: 8, reward: { kind: 'shield' } },
+  { weight: 17, reward: { kind: 'swap' } },
+  { weight: 4, reward: { kind: 'shield' } },
   { weight: 3, reward: { kind: 'skip' } },
   { weight: 4, reward: { kind: 'chest' } },
+  { weight: 7, reward: { kind: 'part', partId: '' } },
   { weight: 2, reward: { kind: 'cosmetic', itemId: '' } },
 ];
 
-export function rollBox(pool: AvatarItem[], rand: () => number = Math.random): BoxReward {
+/** Shields you can hold before the box gives a Quest Swap instead (same cap as the shop). */
+export const BOX_SHIELD_CAP = 2;
+
+export interface RollContext {
+  /** Parts the box may give (catalog boxParts), with their names. */
+  parts?: Array<{ id: string; name: string }>;
+  /** Shields held right now. */
+  shields?: number;
+}
+
+export function rollBox(pool: AvatarItem[], rand: () => number = Math.random, ctx: RollContext = {}): BoxReward {
   const total = BOX_TABLE.reduce((s, e) => s + e.weight, 0);
   let r = rand() * total;
   for (const e of BOX_TABLE) {
@@ -42,6 +60,15 @@ export function rollBox(pool: AvatarItem[], rand: () => number = Math.random): B
         if (pool.length === 0) return { kind: 'shards', amount: 150 };
         return { kind: 'cosmetic', itemId: pool[Math.floor(rand() * pool.length)].id };
       }
+      if (e.reward.kind === 'part') {
+        const parts = ctx.parts ?? [];
+        // Every part already in the garage: coins instead.
+        if (parts.length === 0) return { kind: 'shards', amount: 150 };
+        const p = parts[Math.floor(rand() * parts.length)];
+        return { kind: 'part', partId: p.id, name: p.name };
+      }
+      // A full shield belt: a swap is more use than a shield you can't hold.
+      if (e.reward.kind === 'shield' && (ctx.shields ?? 0) >= BOX_SHIELD_CAP) return { kind: 'swap' };
       return e.reward;
     }
   }
@@ -70,6 +97,8 @@ export function rewardInfo(r: BoxReward): { title: string; text: string; icon: s
       return { title: L('Skip Pass', 'Praleidimo bilietas'), text: L('Skip one daily quest on a busy day. Your streak stays safe (no XP for it).', 'Užimtą dieną praleisk vieną užduotį. Serija lieka saugi (XP už ją negausi).'), icon: '⏭', tone: 'text-teal-300' };
     case 'chest':
       return { title: L('Bonus reward chest', 'Papildoma prizų skrynia'), text: L('Open it in the wardrobe.', 'Atidaryk ją drabužinėje.'), icon: 'df:chest', tone: 'text-violet-300' };
+    case 'part':
+      return { title: r.name ? L(`New part: ${r.name}`, `Nauja detalė: ${r.name}`) : L('A garage part', 'Garažo detalė'), text: L('It’s in your garage now. Fit it in Tune & customise.', 'Ji jau tavo garaže. Pritaikyk skiltyje „Tobulink“.'), icon: '🔧', tone: 'text-cyan-300' };
     case 'cosmetic':
       return { title: L('Mythic item!', 'Mitinis daiktas!'), text: L('A daily-box exclusive. Almost nobody gets one.', 'Tik iš dienos dėžutės. Beveik niekas jo negauna.'), icon: '✨', tone: 'text-fuchsia-300' };
   }
@@ -79,6 +108,7 @@ export function rewardInfo(r: BoxReward): { title: string; text: string; icon: s
 export function boxTier(r: BoxReward): Tier {
   if (r.kind === 'cosmetic' || (r.kind === 'shards' && r.amount >= 150)) return 'mythic';
   if ((r.kind === 'shards' && r.amount < 100) || r.kind === 'swap') return 'everyday';
+  // parts and everything else: rare
   return 'rare';
 }
 
