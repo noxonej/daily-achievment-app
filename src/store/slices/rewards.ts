@@ -8,6 +8,7 @@ import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
 import { answerDaily5, daily5Coins } from '../../lib/daily5';
+import { collectAuto, collectMilestone } from '../../lib/quizRewards';
 import { activateBoost, grantBoost } from '../../lib/boosts';
 import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
 import { activeEvent, calendarDay, eventKey } from '../../lib/events';
@@ -102,7 +103,20 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       if (quiz === state.quiz || !quiz) return state;
       const was = daily5Coins(state.quiz?.days[day]);
       const now = daily5Coins(quiz.days[day]);
-      return { ...state, quiz, bonusShards: (state.bonusShards ?? 0) + Math.max(0, now - was) };
+      const paid = { ...state, quiz, bonusShards: (state.bonusShards ?? 0) + Math.max(0, now - was) };
+      // Streak milestones of 3, 7 and 14 days pay out by themselves (lib/quizRewards.ts).
+      return collectAuto(paid, day);
+    }
+
+    case 'CLAIM_QUIZ_MILESTONE':
+      // Rare ones (30, 60, 100 days). The screen checks the server's count first when signed in.
+      return collectMilestone(state, todayKey(), action.days);
+
+    case 'QUIZ_SERVER': {
+      // What the server counted (functions/quiz.js). Numbers only, kept sane.
+      if (!state.quiz) return state;
+      const n = (v: number) => (Number.isFinite(v) ? Math.max(0, Math.min(3650, Math.round(v))) : 0);
+      return { ...state, quiz: { ...state.quiz, server: { streak: n(action.streak), best: n(action.best), at: Date.now() } } };
     }
 
     case 'OPEN_DAILY_BOX': {

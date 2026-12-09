@@ -140,6 +140,8 @@ export type Action =
   | { type: 'FIND_CURIO' }
   | { type: 'READ_KNOWLEDGE' }
   | { type: 'ANSWER_DAILY5'; id: string; choice: number; sure?: boolean }
+  | { type: 'CLAIM_QUIZ_MILESTONE'; days: number }
+  | { type: 'QUIZ_SERVER'; streak: number; best: number }
   | { type: 'USE_SKIP_PASS'; questId: string }
   | { type: 'PRUNE_PLAN_EVENTS'; today: string }
   | { type: 'GUIDE_MARK'; key: string }

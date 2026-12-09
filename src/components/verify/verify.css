@@ -154,3 +154,34 @@
 }
 .verify-input::placeholder { color: var(--color-slate-500); }
 .verify-input:focus { outline: none; border-color: color-mix(in oklab, var(--color-emerald-400) 60%, transparent); }
+
+/* Daily 5 streak rewards ladder (2026-12-09). */
+.quiz-ladder { border-radius: 18px; padding: 12px; background: color-mix(in oklab, var(--color-slate-400) 7%, transparent); }
+.quiz-step {
+  display: flex; align-items: center; gap: 10px; border-radius: 14px; padding: 8px 10px;
+  border: 1px solid color-mix(in oklab, var(--color-slate-400) 18%, transparent);
+}
+.quiz-step.is-locked .quiz-step__art { filter: grayscale(0.55); opacity: 0.8; }
+.quiz-step.is-collected { border-color: color-mix(in oklab, var(--color-emerald-400) 35%, transparent); }
+.quiz-step.is-ready { border-color: color-mix(in oklab, var(--color-amber-400) 70%, transparent); background: color-mix(in oklab, var(--color-amber-500) 10%, transparent); }
+.quiz-step.is-rare.is-locked { border-style: dashed; }
+.quiz-step__days {
+  flex: none; width: 34px; text-align: center; font-family: var(--font-pixel, inherit); font-size: 15px; font-weight: 800; color: var(--color-amber-300);
+}
+.quiz-step__days::after { content: 'd'; font-size: 10px; margin-left: 1px; color: var(--color-slate-400); }
+.quiz-step__art { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; overflow: hidden; background: color-mix(in oklab, var(--color-slate-900) 40%, transparent); }
+.quiz-step__bar { display: block; height: 4px; margin-top: 5px; border-radius: 99px; overflow: hidden; background: color-mix(in oklab, var(--color-slate-400) 18%, transparent); }
+.quiz-step__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--color-violet-400); }
+.quiz-step__claim {
+  flex: none; border-radius: 12px; padding: 8px 12px; min-height: 40px; font-size: 13px; font-weight: 800;
+  color: var(--color-slate-950); background: var(--color-amber-300);
+  animation: claim-pop 420ms cubic-bezier(.34,1.56,.64,1) both;
+}
+.quiz-step__claim:disabled { opacity: 0.6; }
+.quiz-got {
+  display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 10px 12px;
+  background: color-mix(in oklab, var(--color-amber-500) 16%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-amber-400) 60%, transparent);
+  animation: claim-pop 520ms cubic-bezier(.34,1.56,.64,1) both;
+}
+@media (prefers-reduced-motion: reduce) { .quiz-step__claim, .quiz-got { animation: none; } }

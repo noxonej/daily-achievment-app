@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { addDaysToKey, todayKey } from '../../lib/date';
 import { L, isLt } from '../../lib/lang';
-import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, TOPIC_NAME, daily5Coins, optionOrder, pickDaily5, quizLesson, quizStreak } from '../../lib/daily5';
+import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, PERFECT_BONUS, TOPIC_NAME, daily5Coins, isPerfect, optionOrder, pickDaily5, quizLesson, quizStreak } from '../../lib/daily5';
+import { QUIZ_MILESTONES, nextMilestone, quizBest, readyRare } from '../../lib/quizRewards';
+import { QuizRewards } from './QuizRewards';
 import { Modal } from '../Modal';
 import { Icon } from '../Icon';
 import '../verify/verify.css';
@@ -24,6 +26,9 @@ export function Daily5Card() {
   const done = answers.length >= ids.length;
   const right = answers.filter((a) => a.right).length;
   const streak = quizStreak(state.quiz, day);
+  const ready = readyRare(state.quiz, day);
+  const next = nextMilestone(state.quiz, day);
+  const toNext = next ? next.days - quizBest(state.quiz, day) : 0;
   return (
     <>
       <button onClick={() => setOpen(true)} className="daily5-card w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-left" aria-label={L('Daily 5 quiz', 'Dienos 5 klausimai')}>
@@ -37,8 +42,17 @@ export function Daily5Card() {
               ? L(`${right} of ${ids.length} right · see you tomorrow`, `Teisingai ${right} iš ${ids.length} · iki rytojaus`)
               : answers.length
                 ? L(`${answers.length} of ${ids.length} answered`, `Atsakyta ${answers.length} iš ${ids.length}`)
-                : L(`${ids.length} quick questions · 2–4 min · up to ${ids.length * COINS_PER_RIGHT + COINS_FINISH} coins`, `${ids.length} trumpi klausimai · 2–4 min · iki ${ids.length * COINS_PER_RIGHT + COINS_FINISH} monetų`)}
+                : L(`${ids.length} quick questions · 2–4 min · up to ${ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS} coins`, `${ids.length} trumpi klausimai · 2–4 min · iki ${ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS} monetų`)}
           </span>
+          {ready.length > 0 ? (
+            <span className="block text-[11px] font-bold text-amber-300">🎁 {L('A rare streak prize is ready to collect!', 'Laukia retas serijos prizas!')}</span>
+          ) : (
+            next && (
+              <span className="block text-[11px] text-violet-200/80">
+                🎁 {L(`${toNext} more ${toNext === 1 ? 'day' : 'days'} to: ${next.name[0]}`, `Dar ${toNext} d. iki: ${next.name[1]}`)}
+              </span>
+            )
+          )}
         </span>
         {streak > 0 && (
           <span className="shrink-0 text-[11px] font-bold text-amber-200" title={L('Quiz days in a row (weekends never break it)', 'Klausimų dienos iš eilės (savaitgaliai serijos nenutraukia)')}>
@@ -77,6 +91,10 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
           <span className="verify-proven__badge"><Icon name="💡" size={22} /></span>
           <p className="font-display text-xl font-bold text-white">{L(`${right} of ${ids.length} right`, `Teisingai ${right} iš ${ids.length}`)}</p>
           <p className="text-sm text-slate-300">{L(`+${coins} coins`, `+${coins} monetų`)} · 🔥 {quizStreak(state.quiz, day)}</p>
+          {isPerfect(state.quiz?.days[day]) && <p className="text-xs font-bold text-amber-300">✨ {L(`Perfect 5! +${PERFECT_BONUS} bonus coins included`, `Visi 5 teisingai! +${PERFECT_BONUS} papildomų monetų`)}</p>}
+          {QUIZ_MILESTONES.filter((m) => !m.rare && state.quiz?.claimed?.[m.days] === day).map((m) => (
+            <p key={m.days} className="text-xs font-bold text-amber-300">🎁 {L(`${m.days}-day streak: +${m.coins} coins${m.item ? ' and ' + m.name[0] : ''}`, `${m.days} d. serija: +${m.coins} monetų${m.item ? ' ir ' + m.name[1] : ''}`)}</p>
+          ))}
         </div>
         <p className="text-xs text-slate-400">
           {L(
@@ -85,6 +103,7 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
           )}
           {tomorrow > 0 && ` ${L(`${tomorrow} to review tomorrow.`, `Rytoj kartosi: ${tomorrow}.`)}`}
         </p>
+        <QuizRewards />
         <button onClick={onClose} className="verify-primary">
           <Icon name="✓" size={18} /> {L('Done', 'Baigta')}
         </button>

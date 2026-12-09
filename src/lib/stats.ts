@@ -2,6 +2,8 @@ import { coinBreakdown } from './coins';
 import type { AppState, DayLog, DerivedStats } from './types';
 import { addDaysToKey, daysBetween, parseKey, todayKey, weekKey } from './date';
 import { levelFromTotalXp } from './xp';
+import { isFinished } from './daily5';
+import { quizBest } from './quizRewards';
 
 /** Coins for one streak shield, and how many you can hold at once. */
 export const SHIELD_PRICE = 250;
@@ -156,5 +158,8 @@ export function computeDerivedStats(state: AppState): DerivedStats {
     curiosFound: Object.keys(state.curios?.found ?? {}).length,
     cardsRead: Object.keys(state.knowledge?.read ?? {}).length,
     lessonsLearned: dayLogsArr.reduce((n, l) => n + Object.values(l.verified ?? {}).filter((v) => v?.kind === 'quiz').length, 0),
+    quizBest: quizBest(state.quiz, today),
+    quizDays: Math.max(state.quiz?.fin?.length ?? 0, Object.values(state.quiz?.days ?? {}).filter(isFinished).length),
+    quizPerfect: state.quiz?.perfect ?? 0,
   };
 }

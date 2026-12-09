@@ -36,6 +36,7 @@ https://github.com/noxonej/daily-achievment-app/security/advisories/new
 | Which quests the server accepted per day (quest id or built-in quest slug + XP, no titles) | `claims/{uid}/days/{day}` | Only you. Written only by the server | No |
 | Weekly competition score (number of valid quests this week + when) | `weekly/{week}/players/{uid}` | You and your friends. Written only by the server | No |
 | Your frozen weekly result (place, quests, top 3 uids) | `results/{uid}/weeks/{week}` | Only you. Written only by the server | No |
+| Daily 5 quiz streak count (finished quiz days, streak, best, perfect days; no answers or questions) | `quiz/{uid}` | Only you. Written only by the `claimQuizDay` function; a showcase can feature the 30/60/100-day quiz badges only when this count is high enough | No |
 
 Never sent anywhere: your money numbers, savings, crypto, week plan, diary and notes (except inside
 the encrypted backup).

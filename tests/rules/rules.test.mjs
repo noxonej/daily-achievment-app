@@ -134,6 +134,18 @@ await t('showcase stranger read when everyone ok', () => assertSucceeds(getDoc(d
 await t('showcase still hidden from blocked', () => assertFails(getDoc(doc(bob, 'showcase', 'me'))));
 await t('showcase delete own ok', () => assertSucceeds(deleteDoc(doc(me, 'showcase', 'me'))));
 
+// ---- Daily 5 quiz streak count (2026-12-09)
+await t('quiz: app write refused', () => assertFails(setDoc(doc(me, 'quiz/me'), { best: 100 })));
+await t('showcase: quiz-30 badge without server count refused', () => assertFails(setDoc(doc(me, 'showcase', 'me'), { ...show, featured: 'level-10,quiz-streak-30' })));
+await t('showcase: small quiz badge ok without count', () => assertSucceeds(setDoc(doc(me, 'showcase', 'me'), { ...show, featured: 'quiz-streak-7' })));
+await env.withSecurityRulesDisabled((c) => setDoc(doc(c.firestore(), 'quiz/me'), { best: 31, streak: 31, fin: [] }));
+await t('quiz: read own ok', () => assertSucceeds(getDoc(doc(me, 'quiz/me'))));
+await t('quiz: read other refused', () => assertFails(getDoc(doc(bob, 'quiz/me'))));
+await t('showcase: quiz-30 badge with server count ok', () => assertSucceeds(setDoc(doc(me, 'showcase', 'me'), { ...show, featured: 'quiz-streak-30' })));
+await t('showcase: quiz-60 badge with only 31 counted refused', () => assertFails(setDoc(doc(me, 'showcase', 'me'), { ...show, featured: 'quiz-streak-30,quiz-streak-60' })));
+await t('quiz: delete own ok (account erase)', () => assertSucceeds(deleteDoc(doc(me, 'quiz/me'))));
+await t('showcase delete own again ok', () => assertSucceeds(deleteDoc(doc(me, 'showcase', 'me'))));
+
 // ---- server check for quest rewards (2026-12-01)
 const WK = '2026-W49';
 const player = (weekXp) => ({ name: 'Jonas', level: 10, weekXp, at: now });

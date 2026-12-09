@@ -48,6 +48,8 @@ export async function deleteMyCloudData(accountId: string, opts: { stepsToken?: 
     ...recentWeeks().map((w) => `weekly/${w}/players/${uid}`),
     ...results.map((w) => `results/${uid}/weeks/${w}`),
     `push/${uid}`,
+    // Daily 5 streak count (2026-12-09).
+    `quiz/${uid}`,
     `profiles/${uid}`,
     `backups/${uid}`,
   ];

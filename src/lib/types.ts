@@ -800,6 +800,10 @@ export interface DerivedStats {
   curiosFound: number;
   cardsRead: number;
   lessonsLearned: number;
+  /** Daily 5 quiz (2026-12-09): best streak, finished quiz days, days with all five right. */
+  quizBest: number;
+  quizDays: number;
+  quizPerfect: number;
 }
 
 /** The stats that are plain numbers (what achievements can count). */

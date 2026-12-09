@@ -145,6 +145,8 @@ const HATS: Record<string, string[]> = {
   // 2026-12-07
   aviator: ['', '', '.....CCCCCC', '....CCCCCCCC', '...CCCCCCCCCC', '..cKBBKccKBBKc', '..cc........cc', '..cc........cc', '...c........c'],
   laurel: ['', '', '', '....G......G', '...GY......YG', '..G..........G', '..YG........GY', '...G........G'],
+  // 2026-12-09 Daily 5 streak rewards: a mortarboard in the main colour with a gold tassel and a book badge.
+  scholar: ['', '.......YY', '..CCCCCCCCCCCC', 'CCCCCCCYYCCCCCCC', '..ccCCCCCCCCcc.Y', '....cccccccc...Y', '....CCCCCCCC..YY'],
   suncrown: ['.......Y', '...Y...Y...Y', '....Y.YYY.Y', '.Y...YYOYY...Y', '..YYYYYYYYYYY', '....YRYBYRYY', '....YYYYYYYY'],
 };
 /**
@@ -155,7 +157,7 @@ const HATS: Record<string, string[]> = {
  */
 const HAT_PRESSES_HAIR = new Set([
   'cap', 'trucker', 'bandana', 'beanie', 'viking', 'wizard', 'crown', 'bucket', 'beret', 'chefhat', 'cowboy', 'tophat', 'propeller',
-  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown', 'aviator',
+  'piratehat', 'tam', 'duck', 'crystalcrown', 'snapback', 'hardhat', 'gradcap', 'kabuto', 'suncrown', 'aviator', 'scholar',
 ]);
 const HAT_PAL = (c1: string, c2: string): Record<string, string> => ({
   C: c1,
@@ -214,6 +216,8 @@ const GLASSES: Record<string, string[]> = {
   // 2026-12-07: a VR headset over the eyes, two little sensor lights.
   vr: ['.KKKKKKKKKK', 'KSCCCCCCCCSK', 'KSCBCCCCBCSK', '.KKKKKKKKKK'],
   diamond: ['.W........W', '..BWBBBBWB', '...BB..BB'],
+  // 2026-12-09 Daily 5 (14 days): round gold rims with a little violet shine.
+  thinker: ['..CCCC.CCCC', '.C.c.CCC.c.C', '.C...C.C...C', '..CCC...CCC'],
 };
 
 /* ------------------------------------------------------------------ pets */
@@ -236,6 +240,8 @@ const PETS: Record<string, string[]> = {
   // 2026-12-07
   owl: ['.C....C.', '.CCCCCC.', 'CWWCCWWC', 'CWKCCKWC', 'CCCYYCCC', '.CccccC.', '.CccccC.', '..Y..Y..'],
   turtle: ['........', '........', '..dCCd..', '.dCdCdd.', 'dCCdCCdc', 'ddddddcK', '.c..c.cc', '.c..c...'],
+  // 2026-12-09 Daily 5 (60 days): a wise owl in a tiny mortarboard and gold specs.
+  sageowl: ['.dddddd.', 'dddddddY', '.CCCCCCY', 'CYYCCYYC', 'CYKCCKYC', 'CCCOOCCC', '.CccccC.', '..O..O..'],
   flipphone: ['......K.', '.CCCCCK.', '.CBBBBC.', '.CBBBBC.', '.CCCCCC.', '.CWCWCd.', '.CWCWCd.', '.CCCCCd.'],
 };
 
