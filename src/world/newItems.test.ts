@@ -9,7 +9,8 @@ import { decorTier, vehiclePerk } from '../lib/perks';
 /** Quality update 2026-12-07: new items in every category. */
 const NEW_STYLE = ['skin-lavender', 'exp-lockedin', 'hair-wolfcut', 'hc-streak', 'out-trench', 'hw-aviator', 'hw-laurel', 'hands-wraps', 'shoes-cleats', 'shoes-hover', 'face-vr', 'bg-library', 'pet-owl', 'pet-turtle'];
 const NEW_DECOR = ['wall-subway', 'floor-checker', 'win-shutters', 'light-mirrorball', 'poster-sunrise', 'art-moss', 'shelf-cubby', 'bed-daybed', 'lamp-lava', 'seat-futon', 'table-chess', 'desk-workbench', 'tech-tablet', 'chair-mesh', 'plant-paradise', 'col-rocket', 'rug-sunburst'];
-const DREAM = ['car-aurelia', 'car-zenith'];
+// 2026-12-09: the Monolith and the Neon Arc 88 light cycle joined the dream list.
+const DREAM = ['car-aurelia', 'car-zenith', 'car-monolith', 'mc-arc'];
 
 describe('new items in every category', () => {
   it('every style slot got at least one new item, and each draws something new', () => {
@@ -42,7 +43,7 @@ describe('new items in every category', () => {
     const top = Math.max(...VEHICLES.filter((v) => !DREAM.includes(v.id)).map((v) => v.unlock.coins));
     for (const id of DREAM) {
       const v = VEHICLES.find((x) => x.id === id)!;
-      expect(SHAPES[v.art.type === 'car' ? v.art.shape : '']).toBeDefined();
+      if (v.art.type === 'car') expect(SHAPES[v.art.shape]).toBeDefined();
       expect(v.unlock.chest).toBeFalsy();
       expect(v.unlock.legendary).toBeFalsy();
       expect(v.unlock.milestone).toBeUndefined();

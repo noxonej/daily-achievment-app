@@ -642,6 +642,305 @@ export const TWO_WHEELERS: Record<string, Draw> = {
     });
     headlight(px, 52, 25);
   },
+
+  /* --------------------------- garage expansion (2026-12-09): new motorcycles */
+  /** Hyper superbike: longer and meaner than the sport bike, winglets, slim light, stubby can. */
+  hyper(px, { paint }) {
+    tuning.lamp = [59, 23];
+    motoWheel(px, 14, 8.5, 'forged', '#d4a63a');
+    motoWheel(px, 58, 8.5, 'forged', '#d4a63a');
+    tube(px, [14, 8.5], [31, 12], '#3b3e46', 3);
+    panel(px, [[27, 8], [25, 14], [29, 21], [40, 25], [50, 27.5], [57, 26.5], [62, 22], [60, 17], [53, 12], [46, 8]], paint, { gloss: true });
+    // winglets and side vents
+    px.poly([P(52, 21), P(58, 22.5), P(59, 20.5), P(53, 19.5)], '#16171c');
+    for (let k = 0; k < 3; k++) tube(px, [34 + k * 3, 12], [37 + k * 3, 17], '#16171c', 1);
+    // screen
+    px.poly([P(49, 28), P(55, 31.5), P(59, 27)], '#2f3a4c');
+    for (let i = 0; i < 5; i++) px.set(P(51 + i, 28.6 + i * 0.5)[0], P(51 + i, 28.6 + i * 0.5)[1], '#7d93b5');
+    panel(px, [[33, 23], [37, 29], [46, 29.5], [47, 25.5]], paint, { gloss: true, tank: true });
+    seat(px, [[20, 27.5], [32, 26.5], [32, 24.5], [21, 24.5]]);
+    panel(px, [[4, 32], [20, 29.5], [22, 23], [12, 24], [6, 28]], paint, { gloss: true });
+    px.rect(...P(5, 30), 3, 1, '#e11d48');
+    exhaust(px, [31, 8], [25, 9.5], [18, 12], false, false, () => {
+      px.poly([P(16, 13.5), P(26, 11.5), P(26, 8), P(18, 9)], '#3b3e46');
+      px.rect(...P(16, 13), 2, 3, '#7c6fd6');
+    });
+    tube(px, [54, 24], [58, 8.5], '#d4a63a', 2);
+    tube(px, [49, 27], [54, 26.5], '#2a2c33');
+    px.rect(...P(57, 23), 4, 1, '#f3efe0');
+    px.set(P(60, 23)[0], P(60, 23)[1], '#ffffff');
+    panel(px, [[53, 18], [58, 18.5], [62, 16], [54, 16]], paint);
+  },
+  /** Touring bike: big fairing with a tall screen, two-up seat with a backrest, side cases. */
+  tourer(px, { paint }) {
+    motoWheel(px, 15, 8.5, 'five', '#2a2c33');
+    motoWheel(px, 58, 8.5, 'five', '#2a2c33');
+    tube(px, [15, 8.5], [31, 12], '#2a2c33', 3);
+    motoEngine(px, 27, 44);
+    exhaust(px, [32, 7], [22, 9], [13, 10]);
+    // side case over the back wheel, and a top box
+    panel(px, [[6, 23], [7, 13], [20, 12], [21, 23]], paint, { gloss: true });
+    px.rect(...P(8, 19), 11, 1, ramp(paint)[1]);
+    panel(px, [[3, 35], [4, 29], [11, 29], [11, 35]], '#2a2c33');
+    seat(px, [[12, 28], [22, 28], [23, 26], [31, 26.5], [33, 23.5], [13, 24]], '#26201d');
+    panel(px, [[11, 33], [13, 34], [14, 28], [12, 28]], '#26201d');
+    panel(px, [[32, 23], [35, 29], [45, 30], [47, 25]], paint, { gloss: true, tank: true });
+    // big front fairing and tall screen
+    panel(px, [[44, 12], [42, 22], [46, 30], [53, 31.5], [60, 26], [61, 20], [57, 14], [50, 11]], paint, { gloss: true });
+    px.poly([P(48, 31), P(52, 39), P(55, 38.5), P(54, 30.5)], '#3a4a63');
+    for (let i = 0; i < 6; i++) px.set(P(50 + i * 0.6, 32 + i)[0], P(50 + i * 0.6, 32 + i)[1], '#9fb3d1');
+    tube(px, [53, 22], [58, 8.5], '#c9ced6', 2);
+    bars(px, [50, 31], [46, 32], () => tube(px, [46, 32], [51, 31], '#2a2c33'));
+    headlight(px, 59, 23, false);
+    headlight(px, 59, 20, false);
+    panel(px, [[53, 18], [58, 18.5], [62, 16], [54, 16]], paint);
+  },
+  /** Scrambler: dual-purpose street bike, high pipe, flat bench seat, block tyres, round light. */
+  scrambler(px, { paint }) {
+    motoWheel(px, 14, 9, 'wire', '#2a2c33', { tyre: 3, knobby: true });
+    motoWheel(px, 58, 9, 'wire', '#2a2c33', { tyre: 3, knobby: true });
+    tube(px, [14, 9], [30, 13], '#2a2c33', 3);
+    motoEngine(px, 27, 43, true);
+    tube(px, [28, 18], [48, 30], '#202228', 2);
+    exhaust(px, [31, 11], [24, 20], [10, 22]);
+    panel(px, [[30, 24], [32, 30], [38, 32], [46, 31], [49, 27], [46, 23], [33, 22]], paint, { gloss: true, tank: true });
+    seat(px, [[11, 28.5], [31, 27.5], [31, 25], [12, 25.5]], '#6b4a2e');
+    tube(px, [8, 26], [12, 28], '#202228');
+    px.rect(...P(8, 26), 2, 1, '#e11d48');
+    // side number board
+    px.disc(...P(21, 19), 3, '#f4f1ea');
+    px.disc(...P(21, 19), 2, '#e9e4d8');
+    tube(px, [49, 30], [58, 9], '#c9ced6', 3);
+    for (let h = 14; h < 20; h += 2) tube(px, [53, h + 0.5], [55, h], '#16171c', 1);
+    bars(px, [50, 32], [45, 35], () => tube(px, [45, 35], [54, 34], '#2a2c33'));
+    headlight(px, 54, 27);
+    panel(px, [[53, 22], [58, 23], [63, 21], [57, 20]], paint);
+  },
+  /** Bobber: low and stripped, fat tyres, floating sprung solo seat, springer fork, chopped fender. */
+  bobber(px, { paint }) {
+    motoWheel(px, 14, 9.5, 'multi', '#2a2c33', { tyre: 3.6 });
+    motoWheel(px, 60, 9.5, 'multi', '#2a2c33', { tyre: 3.6 });
+    tube(px, [14, 9.5], [28, 9], '#202228', 2);
+    tube(px, [14, 9.5], [24, 21], '#202228', 2);
+    panel(px, [[25, 5], [24, 12], [40, 13], [42, 6], [38, 4], [28, 4]], '#3b3e46');
+    panel(px, [[27, 12], [29, 20], [34, 20], [34, 12]], '#9aa0aa');
+    panel(px, [[35, 12], [38, 20], [43, 20], [41, 12]], '#9aa0aa');
+    for (let h = 13; h < 20; h += 2) {
+      tube(px, [27, h], [34, h], '#5d616b', 1);
+      tube(px, [35, h], [42, h], '#5d616b', 1);
+    }
+    exhaust(px, [30, 8], [18, 7], [8, 7], false, false, () => {
+      tube(px, [30, 8], [6, 6], '#c9ced6', 2);
+      tube(px, [37, 10], [6, 9], '#c9ced6', 2);
+    });
+    tube(px, [22, 21], [46, 26], '#202228', 2);
+    // chopped rear fender hugging the tyre
+    for (let k = 0; k < 10; k++) {
+      const a = Math.PI + 0.9 + (k / 9) * 1.4;
+      const [fx, fy] = [Math.round(14 + Math.cos(a) * 11), Math.round(GY - 9.5 + Math.sin(a) * 11)];
+      px.set(fx, fy, ramp(paint)[4]);
+      px.set(fx, fy + 1, ramp(paint)[2]);
+    }
+    panel(px, [[31, 22], [33, 28], [42, 29], [46, 26], [43, 22]], paint, { gloss: true, tank: true });
+    seat(px, [[18, 25], [28, 25], [27, 23], [19, 23.5]], '#6b4226');
+    for (const sx of [20, 26]) for (let k = 1; k <= 3; k++) px.set(P(sx + (k % 2), 23 - k)[0], P(sx + (k % 2), 23 - k)[1], '#c9ced6');
+    tube(px, [46, 27], [60, 9.5], '#c9ced6', 2);
+    tube(px, [48, 27], [61, 12], '#9aa0aa', 1);
+    bars(px, [47, 28], [43, 30], () => tube(px, [43, 30], [50, 30], '#202228'));
+    headlight(px, 51, 24);
+  },
+  /** Motocross: tall and light, long-travel forks, number boards, beak fender, high pipe. */
+  mx(px, { paint }) {
+    tuning.lamp = [56, 32];
+    motoWheel(px, 14, 10, 'wire', '#2a2c33', { tyre: 3, knobby: true });
+    motoWheel(px, 60, 10.5, 'wire', '#2a2c33', { tyre: 3, knobby: true });
+    tube(px, [14, 10], [31, 17], '#9aa0aa', 3);
+    motoEngine(px, 28, 41, false, 6);
+    tube(px, [30, 22], [48, 35], '#2a2c33', 2);
+    exhaust(px, [31, 17], [24, 25], [11, 29]);
+    panel(px, [[34, 25], [36, 33], [44, 34], [49, 31], [44, 25]], paint, { gloss: true, tank: true });
+    seat(px, [[12, 34], [37, 33], [37, 31], [13, 31.5]], '#1f2026');
+    panel(px, [[2, 37], [13, 34], [15, 32], [7, 32]], paint, { gloss: true });
+    // side number board with a race number
+    panel(px, [[15, 31], [16, 24], [25, 24.5], [25, 31]], '#f4f1ea');
+    digits(px, '7', ...P(19, 30), '#16171c');
+    tube(px, [50, 35], [60, 10.5], '#d4a63a', 3);
+    bars(px, [51, 37], [47, 39], () => tube(px, [47, 39], [56, 38], '#2a2c33'));
+    panel(px, [[51, 34], [55, 38], [58, 31], [54, 28]], '#f4f1ea');
+    panel(px, [[55, 26], [61, 27.5], [69, 24], [61, 23]], paint);
+  },
+  /**
+   * Neon Arc 88 (2026-12-09): an original light-cycle — one smooth shell over two hubless,
+   * glowing wheels, the rider tucked under a dark canopy. No other vehicle looks like it.
+   */
+  arc(px, { paint, glow }) {
+    const line = glow ?? '#22d3ee';
+    tuning.lamp = [72, 15];
+    const w = tuning.wheels ?? px;
+    for (const cx of [15, 59]) {
+      const r = 10;
+      const cy = GY - r;
+      for (let y = cy - r - 1; y <= cy + r + 1; y++)
+        for (let x = cx - r - 1; x <= cx + r + 1; x++) {
+          const d = Math.hypot(x + 0.5 - cx, y + 0.5 - cy);
+          if (d <= r && d > r - 2.2) w.set(x, y, d > r - 0.8 ? '#0d0e12' : '#1b1c21');
+          else if (d <= r - 2.2 && d > r - 3.4) w.set(x, y, line);
+          else if (d <= r - 3.4 && d > r - 4.6) w.set(x, y, line, 0.25);
+        }
+    }
+    // the shell: low at both ends, over the tops of both wheels, a hump for the rider
+    panel(px, [[1, 12], [2, 19], [8, 24], [20, 25], [30, 27], [44, 27.5], [56, 25], [66, 22], [74, 15], [74, 12], [69, 12], [66, 17], [59, 19.5], [52, 17], [44, 13], [26, 13], [20, 17], [15, 19.5], [9, 17], [6, 12]], paint, { gloss: true, tank: true });
+    // canopy
+    px.poly([P(27, 27), P(33, 32), P(44, 32.5), P(50, 28)], '#141a24');
+    for (let i = 0; i < 7; i++) px.set(P(33 + i, 31.6)[0], P(33 + i, 31.6)[1], '#3c5372');
+    // light lines along the body
+    tube(px, [4, 16], [24, 22], line, 1);
+    tube(px, [24, 22], [56, 22.5], line, 1);
+    tube(px, [56, 22.5], [70, 15], line, 1);
+    px.rect(...P(70, 15), 4, 1, '#f3efe0');
+    px.rect(...P(1, 15), 2, 2, '#e11d48');
+  },
+
+  /* ----------------------------- garage expansion (2026-12-09): new bicycles */
+  /** Full-suspension mountain bike: rear shock, suspension fork, riser bars, dropper post. */
+  mtbbike(px, { paint }) {
+    spokedWheel(px, 19, 9, { rim: '#202228', tyre: 2.2, spokes: 12 });
+    spokedWheel(px, 53, 9, { rim: '#202228', tyre: 2.2, spokes: 12 });
+    if (!tuning.tyre) for (const cx of [19, 53]) for (let k = 0; k < 22; k++) {
+      const a = (k / 22) * Math.PI * 2;
+      (tuning.wheels ?? px).set(Math.round(cx + Math.cos(a) * 9.6), Math.round(GY - 9 + Math.sin(a) * 9.6), '#1b1c21');
+    }
+    const bb: Pt = [34, 9];
+    tube(px, [19, 9], [32, 12], paint, 2); // swing arm
+    tube(px, [19, 9], [29, 18], '#202228');
+    tube(px, bb, [30, 23], paint, 2);
+    tube(px, bb, [46, 24], paint, 3);
+    tube(px, [30, 22], [46, 25.5], paint, 2);
+    // rear shock with a gold coil
+    tube(px, [30, 19], [38, 20], '#202228', 2);
+    for (let i = 0; i < 4; i++) px.set(P(32 + i * 1.5, 19.5)[0], P(32 + i * 1.5, 19.5)[1] - (i % 2), '#e5b80b');
+    tube(px, [46, 25], [53, 9], '#202228', 3);
+    tube(px, [47, 22], [49, 17], '#e5b80b', 1);
+    tube(px, [30, 24], [29, 27], '#202228');
+    seat(px, [[24, 29], [33, 29], [32, 27.5], [25, 27.5]]);
+    bars(px, [47, 28], [44, 30], () => {
+      tube(px, [46, 25], [47, 28], '#202228');
+      tube(px, [43, 29.5], [51, 29.5], '#202228');
+    });
+    for (const cx of [19, 53]) px.disc(...P(cx, 9), 2.6, '#9aa0aa');
+    px.disc(...P(34, 9), 2.2, '#3b3e46');
+  },
+  /** BMX: 20-inch wheels, tall riser bars, pegs, a small frame, made for tricks. */
+  bmxbike(px, { paint }) {
+    spokedWheel(px, 21, 6.5, { rim: '#c9ced6', tyre: 2.2, spokes: 12 });
+    spokedWheel(px, 49, 6.5, { rim: '#c9ced6', tyre: 2.2, spokes: 12 });
+    const bb: Pt = [34, 7];
+    tube(px, [21, 6.5], bb, paint);
+    tube(px, [21, 6.5], [31, 17], paint);
+    tube(px, bb, [31, 18], paint, 2);
+    tube(px, bb, [44, 17], paint, 3);
+    tube(px, [31, 17], [44, 18.5], paint, 2);
+    tube(px, [44, 16], [49, 6.5], '#c9ced6', 2);
+    seat(px, [[26, 21], [34, 21], [33, 19.5], [27, 19.5]]);
+    bars(px, [45, 21], [41, 27], () => {
+      tube(px, [44, 18], [45, 21], '#c9ced6');
+      tube(px, [45, 21], [42, 27], '#c9ced6');
+      tube(px, [45, 22], [43, 24], '#c9ced6', 1);
+      tube(px, [40, 27], [46, 27], '#26282f');
+    });
+    for (const cx of [21, 49]) px.rect(...P(cx - 2, 7.5), 4, 2, '#9aa0aa');
+    px.disc(...P(34, 7), 2.6, '#c9ced6');
+  },
+  /** Time-trial bike: rear disc wheel, deep front, aero tubes, tri-bars stretched forward. */
+  ttbike(px, { paint }) {
+    spokedWheel(px, 20, 8.5, { rim: '#202228', deep: true, spokes: 0, style: 'disc' });
+    spokedWheel(px, 52, 8.5, { rim: '#202228', deep: true, spokes: 0, style: 'tri' });
+    const bb: Pt = [35, 8.5];
+    tube(px, [20, 8.5], bb, paint);
+    tube(px, [20, 8.5], [29, 22], paint);
+    tube(px, bb, [29, 24], paint, 3);
+    tube(px, [29, 24], [47, 25], paint, 2);
+    tube(px, bb, [47, 22], paint, 3);
+    tube(px, [47, 21], [47.5, 26], paint, 2);
+    tube(px, [47.5, 23], [52, 8.5], '#202228', 3);
+    seat(px, [[25, 27.5], [33, 27.5], [32, 26], [26, 26]]);
+    tube(px, [29, 24], [29, 26], '#202228');
+    bars(px, [48, 26], [55, 27], () => {
+      tube(px, [48, 26], [56, 27], '#202228');
+      px.rect(...P(48, 27.5), 3, 1, '#3b3e46');
+    });
+    px.disc(...P(35, 8.5), 2.4, '#202228');
+    tube(px, [37, 13], [42, 17], '#f4f1ea', 1);
+  },
+  /** Fat bike: huge balloon tyres for snow and sand, a rack, a simple strong frame. */
+  fatbike(px, { paint }) {
+    spokedWheel(px, 19, 9.5, { rim: '#c9ced6', tyre: 3.8, spokes: 12 });
+    spokedWheel(px, 54, 9.5, { rim: '#c9ced6', tyre: 3.8, spokes: 12 });
+    const bb: Pt = [35, 9.5];
+    tube(px, [19, 9.5], bb, paint, 2);
+    tube(px, [19, 9.5], [29, 22], paint, 2);
+    tube(px, bb, [29, 24], paint, 3);
+    tube(px, bb, [47, 24], paint, 3);
+    tube(px, [29, 23], [47, 26], paint, 3);
+    tube(px, [47, 25], [54, 9.5], paint, 3);
+    tube(px, [10, 21], [26, 21], '#3b3e46');
+    tube(px, [12, 21], [17, 12], '#3b3e46', 1);
+    seat(px, [[23, 28], [32, 28], [31, 26.5], [24, 26.5]]);
+    tube(px, [29, 24], [28, 27], '#202228');
+    bars(px, [48, 29], [44, 30], () => {
+      tube(px, [47, 26], [48, 29], '#202228');
+      tube(px, [43, 29.5], [52, 29.5], '#202228');
+    });
+    px.disc(...P(35, 9.5), 2.2, '#3b3e46');
+  },
+  /** High-wheeler: a giant front wheel, a tiny one behind and a saddle way up top. */
+  highbike(px, { paint }) {
+    spokedWheel(px, 50, 19, { rim: '#202228', tyre: 1.6, spokes: 24 });
+    spokedWheel(px, 15, 5, { rim: '#202228', tyre: 1.4, spokes: 8 });
+    tube(px, [49, 38], [36, 36], paint, 2);
+    tube(px, [36, 36], [25, 28], paint, 2);
+    tube(px, [25, 28], [18, 16], paint, 2);
+    tube(px, [18, 16], [15, 5], paint, 2);
+    tube(px, [50, 38], [50, 19], '#3b3e46', 1);
+    seat(px, [[38, 40], [46, 40], [45, 38], [39, 38]], '#4a2f1d');
+    tube(px, [49, 38], [52, 41], '#3b3e46');
+    tube(px, [47, 42], [56, 42], '#3b3e46');
+    px.rect(...P(46, 42.5), 2, 2, '#a0723f');
+    px.rect(...P(55, 42.5), 2, 2, '#a0723f');
+    // cranks and pedals on the front hub
+    tube(px, [50, 19], [53, 15], '#3b3e46', 1);
+    px.rect(...P(52, 15), 3, 1, '#16171c');
+    px.disc(...P(50, 19), 1.8, '#9aa0aa');
+  },
+  /** Beach cruiser: balloon tyres, swooping double top tube, swept-back bars, sprung saddle. */
+  beachbike(px, { paint }) {
+    spokedWheel(px, 19, 9, { rim: '#c9ced6', tyre: 2.8, spokes: 14 });
+    spokedWheel(px, 52, 9, { rim: '#c9ced6', tyre: 2.8, spokes: 14 });
+    const bb: Pt = [33, 8];
+    tube(px, [19, 9], bb, paint);
+    tube(px, [19, 9], [27, 22], paint);
+    tube(px, bb, [27, 24], paint, 2);
+    tube(px, bb, [38, 13], paint, 3);
+    tube(px, [38, 13], [45, 22], paint, 3);
+    tube(px, [27, 22], [36, 19], paint, 2);
+    tube(px, [36, 19], [45, 24], paint, 2);
+    tube(px, [27, 20], [36, 17], paint, 1);
+    tube(px, [36, 17], [45, 21], paint, 1);
+    tube(px, [45, 22], [46, 26], paint, 2);
+    tube(px, [46, 23], [52, 9], '#c9ced6', 2);
+    for (const cx of [19, 52]) for (let k = 0; k < 30; k++) {
+      const a = Math.PI + 0.25 + (k / 29) * (Math.PI - 0.5);
+      px.set(Math.round(cx + Math.cos(a) * 10.6), Math.round(GY - 9 + Math.sin(a) * 10.6), ramp(paint)[3]);
+    }
+    seat(px, [[21, 27], [30, 27], [29, 25], [22, 25]], '#6b4226');
+    tube(px, [27, 24], [26, 25], '#3b3e46');
+    bars(px, [47, 29], [40, 29], () => {
+      tube(px, [46, 26], [47, 29], '#c9ced6');
+      tube(px, [47, 29], [40, 29.5], '#c9ced6');
+      px.rect(...P(39, 30), 3, 1, '#e4ded2');
+    });
+    px.disc(...P(33, 8), 2.4, '#c9ced6');
+  },
 };
 
 /** Pixels of a mask as a list, with its bounds. */
@@ -711,8 +1010,11 @@ function applyDecal(px: Px, kind: string, paint: string) {
     case 'arc':
       // Neon Arc: circuit lines that light up the bodywork
       for (const [x, y] of T.pts) {
-        const line = (x + y * 2) % 9 === 0 || (y % 4 === 0 && x % 6 < 4);
-        if (line) px.set(x, y, '#5eead4');
+        // sparse traces: a broken line every 5 rows, short risers between them, a pad at each end
+        const row = (y - T.y0) % 5 === 2 && (x + y * 3) % 14 < 9;
+        const riser = (x + y * 3) % 14 === 9 && (y - T.y0) % 5 < 3;
+        if (row || riser) px.set(x, y, '#5eead4');
+        else if ((x + y * 3) % 14 === 10 && (y - T.y0) % 5 === 2) px.set(x, y, '#ecfeff');
       }
       for (const [x, y] of T.pts) if (x === T.x1 - 2 && y % 2 === 0) px.set(x, y, '#ecfeff');
       break;
