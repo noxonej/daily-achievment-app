@@ -1,4 +1,5 @@
 import { Mask, Px, luma, mixHex, ramp, type Pt } from './raster';
+import { fromHsl, hasReflection, shade } from './finish';
 
 /**
  * Pixel-art cars, side view, facing right (2026-11-16).
@@ -639,24 +640,83 @@ export interface CarLook {
   accent?: string;
   /** Headlights and underglow on (night garage). */
   lights?: boolean;
+  /** Paint finish (px/finish.ts). Unset = gloss. */
+  finish?: string;
+  /** Rim material (RIM_FINISH). Unset = painted. */
+  rimMetal?: Metal;
 }
 
-export const RIM_STYLES = ['five', 'split', 'multi', 'mesh', 'dish', 'hubcap', 'offroad', 'beadlock', 'wire', 'turbine', 'aero', 'rays'] as const;
+export const RIM_STYLES = [
+  'five', 'split', 'multi', 'mesh', 'dish', 'hubcap', 'offroad', 'beadlock', 'wire', 'turbine', 'aero', 'rays',
+  // garage expansion (2026-12-09)
+  'deep', 'race5', 'forged', 'lux', 'track', 'blade', 'hex', 'crown', 'halo', 'dollar',
+] as const;
+
+/** Rim materials: how light sits on the metal, not only its colour. */
+export type Metal = 'paint' | 'chrome' | 'matte' | 'brushed' | 'polished';
+
+/**
+ * Rim finishes by name (garage expansion 2026-12-09). The first five are the original ones and
+ * look as before; the rest bring real materials: a mirror, a dead-flat black, brushed lines.
+ */
+export const RIM_FINISH: Record<string, { hex: string; metal: Metal }> = {
+  silver: { hex: '#c3c8d0', metal: 'paint' },
+  black: { hex: '#2a2c33', metal: 'paint' },
+  white: { hex: '#eceae4', metal: 'paint' },
+  bronze: { hex: '#a8784a', metal: 'paint' },
+  gold: { hex: '#d4a63a', metal: 'polished' },
+  chrome: { hex: '#dfe5ee', metal: 'chrome' },
+  matte: { hex: '#2e3036', metal: 'matte' },
+  brushed: { hex: '#a9afb8', metal: 'brushed' },
+  polished: { hex: '#e2e5ea', metal: 'polished' },
+  gunmetal: { hex: '#4d525d', metal: 'paint' },
+  candy: { hex: '#c8102e', metal: 'polished' },
+  cobalt: { hex: '#2f62d6', metal: 'polished' },
+  rose: { hex: '#c98d7e', metal: 'polished' },
+};
+
+/** Rims that come with low-profile tyres (a thinner tyre wall, so more rim shows). */
+const LOW_PROFILE = new Set(['deep', 'race5', 'forged', 'lux', 'track', 'blade', 'hex', 'crown', 'halo', 'dollar']);
+export const lowProfile = (style: string) => LOW_PROFILE.has(style);
 
 const TYRE = ['#111216', '#1b1c21', '#26272e', '#34363e'];
 const TRIM = '#16171c';
 const OUTLINE = '#0b0c10';
 
-function rimShade(base: string) {
+function rimShade(base: string, metal: Metal = 'paint') {
   const r = ramp(base);
-  return { hi: r[6], lt: r[5], mid: r[3], dk: r[1], deep: r[0] };
+  switch (metal) {
+    case 'chrome':
+      return { hi: '#ffffff', lt: '#f1f5fb', mid: '#6d7a91', dk: '#2f3644', deep: '#14171d' };
+    case 'matte':
+      return { hi: r[4], lt: r[4], mid: r[3], dk: r[2], deep: r[1] };
+    case 'polished':
+      return { hi: mixHex(r[6], '#ffffff', 0.6), lt: r[5], mid: r[3], dk: r[1], deep: r[0] };
+    case 'brushed':
+      return { hi: r[5], lt: r[4], mid: r[3], dk: r[2], deep: r[0] };
+    default:
+      return { hi: r[6], lt: r[5], mid: r[3], dk: r[1], deep: r[0] };
+  }
 }
 
+/** A tiny "$" for the dollar rim, 5 wide and 7 tall. */
+const DOLLAR = ['..#..', '.####', '#.#..', '.###.', '..#.#', '####.', '..#..'];
+
 /** One wheel: tyre, sidewall light, rim pattern, brake and caliper. */
-export function drawWheel(px: Px, cx: number, cy: number, r: number, style: string, rimColor: string, opts: { tyre?: number; caliper?: string; whitewall?: boolean } = {}) {
+export function drawWheel(
+  px: Px,
+  cx: number,
+  cy: number,
+  r: number,
+  style: string,
+  rimColor: string,
+  opts: { tyre?: number; caliper?: string; whitewall?: boolean; metal?: Metal } = {},
+) {
   const t = opts.tyre ?? 2.5;
   const rr = r - t;
-  const c = rimShade(rimColor);
+  const metal = opts.metal ?? 'paint';
+  const c = rimShade(rimColor, metal);
+  const gold = rimShade('#d4a63a', 'polished');
   for (let y = Math.floor(cy - r - 1); y <= Math.ceil(cy + r + 1); y++)
     for (let x = Math.floor(cx - r - 1); x <= Math.ceil(cx + r + 1); x++) {
       const dx = x + 0.5 - cx;
@@ -672,27 +732,60 @@ export function drawWheel(px: Px, cx: number, cy: number, r: number, style: stri
         px.set(x, y, col);
         continue;
       }
-      // rim
-      const lip = d > rr - 1;
-      if (lip) {
-        px.set(x, y, lightFace > 0 ? c.hi : lightFace > -rr * 0.6 ? c.lt : c.mid);
+      // rim lip: deep-dish and luxury rims get a wide polished lip whatever the finish
+      const wideLip = style === 'deep' || style === 'lux';
+      if (wideLip && d > rr - 2.2) {
+        const p = rimShade('#e2e5ea', 'polished');
+        px.set(x, y, d > rr - 1 ? (lightFace > 0 ? p.hi : p.lt) : lightFace > 0 ? p.lt : p.dk);
+        continue;
+      }
+      if (d > rr - 1) {
+        let col = lightFace > 0 ? c.hi : lightFace > -rr * 0.6 ? c.lt : c.mid;
+        if (metal === 'chrome') col = dy < 0 ? c.hi : dy < 1.5 ? c.dk : c.mid;
+        if (style === 'track' && a > 0.6 && a < 1.6) col = '#d7263d'; // a red stripe on the lip
+        if (style === 'halo') col = lightFace > 0 ? c.lt : c.mid;
+        px.set(x, y, col);
         continue;
       }
       // brake disc behind the spokes
       let col = d < rr * 0.5 ? '#23252c' : '#2e3139';
       if (opts.caliper && a > -1.5 && a < -0.5 && d > rr * 0.45 && d < rr - 1) col = opts.caliper;
       const spoke = rimSpoke(style, d, a, rr, dx, dy);
-      if (spoke === 2) col = lightFace > 0 ? c.lt : c.mid;
+      const shadeOf = (lit: boolean, s: typeof c) => (lit ? s.lt : s.mid);
+      if (spoke === 2) col = shadeOf(lightFace > 0, c);
       else if (spoke === 1) col = lightFace > 0 ? c.mid : c.dk;
       else if (spoke === 3) col = c.deep;
+      else if (spoke === 4) col = shadeOf(lightFace > 0, gold);
+      else if (spoke === 5) col = '#67e8f9';
+      else if (spoke === 6) col = '#f4f1ea';
+      if (spoke && spoke !== 5) {
+        // materials: a chrome horizon line, brushed streaks, matte stays flat
+        // chrome mirrors the world: bright sky above the axle, a dark horizon, darker ground below
+        if (metal === 'chrome' && spoke !== 4) col = Math.abs(dy) < 0.7 ? c.dk : dy < 0 ? (lightFace > 0 ? c.hi : c.lt) : spoke === 2 ? c.mid : c.dk;
+        // brushed: fine machined rings
+        if (metal === 'brushed' && spoke !== 4) col = Math.round(d * 1.6) % 2 === 0 ? (lightFace > 0 ? c.hi : c.lt) : c.mid;
+        if (metal === 'polished' && spoke === 2 && lightFace > rr * 0.5) col = c.hi;
+      }
       px.set(x, y, col);
     }
-  // centre cap
-  px.set(Math.floor(cx), Math.floor(cy), c.deep);
-  px.set(Math.floor(cx) - 1, Math.floor(cy) - 1, c.hi);
+  // centre: a $ sign, a centre-lock nut or a plain cap
+  if (style === 'dollar') {
+    const ink = metal === 'matte' || luma(rimColor) < 0.4 ? '#f3c94b' : '#1a1d24';
+    const x0 = Math.round(cx - 2.5);
+    const y0 = Math.round(cy - 3.5);
+    DOLLAR.forEach((row, j) => [...row].forEach((ch, i) => ch === '#' && px.set(x0 + i, y0 + j, ink)));
+    return;
+  }
+  if (style === 'race5' || style === 'track') {
+    px.rect(Math.floor(cx) - 1, Math.floor(cy) - 1, 2, 2, style === 'track' ? '#d7263d' : '#c9a227');
+    px.set(Math.floor(cx) - 1, Math.floor(cy) - 1, '#ffffff');
+    return;
+  }
+  px.set(Math.floor(cx), Math.floor(cy), style === 'crown' ? '#7c3aed' : c.deep);
+  px.set(Math.floor(cx) - 1, Math.floor(cy) - 1, style === 'crown' ? '#f5d76e' : c.hi);
 }
 
-/** 0 = gap, 1 = spoke in shade, 2 = spoke in light, 3 = dark detail. */
+/** 0 = gap, 1 = spoke in shade, 2 = spoke in light, 3 = dark detail, 4 = gold accent, 5 = light, 6 = white mark. */
 function rimSpoke(style: string, d: number, a: number, rr: number, dx: number, dy: number): number {
   const spokes = (n: number, w: number, off = 0) => {
     for (let k = 0; k < n; k++) {
@@ -743,6 +836,53 @@ function rimSpoke(style: string, d: number, a: number, rr: number, dx: number, d
     case 'aero':
       if (d < rr * 0.3) return 3;
       return d > rr * 0.55 && d < rr * 0.75 && spokes(4, 0.9, Math.PI / 4) ? 3 : 2;
+    // ---- garage expansion (2026-12-09)
+    case 'deep':
+      // the face sits far back inside the wide lip: small, dark, eight thin spokes
+      if (d > rr * 0.5) return 3;
+      return d < rr * 0.18 ? 2 : spokes(8, 0.45, -Math.PI / 2) ? 1 : 3;
+    case 'race5':
+      // five slim twin spokes reaching right out to the lip, a centre-lock nut
+      if (d < rr * 0.28) return 1;
+      return spokes(5, 0.42, -Math.PI / 2 - 0.16) || spokes(5, 0.42, -Math.PI / 2 + 0.16) ? 2 : 0;
+    case 'forged':
+      // ten thin directional spokes with a strong twist
+      if (hub) return 2;
+      return spokes(10, 0.42, -Math.PI / 2 + (d / rr) * 0.9) ? 2 : 0;
+    case 'lux':
+      // twenty fine spokes inside the wide lip, a polished cap
+      if (d < rr * 0.24) return 2;
+      return spokes(20, 0.3, -Math.PI / 2) ? 2 : 3;
+    case 'track':
+      // six forked Y spokes, aggressive and open
+      if (hub) return 1;
+      if (d < rr * 0.55) return spokes(6, 0.6, -Math.PI / 2) ? 2 : 0;
+      return spokes(6, 0.36, -Math.PI / 2 - 0.3) || spokes(6, 0.36, -Math.PI / 2 + 0.3) ? 2 : 0;
+    case 'blade':
+      // three wide curved blades, like a jet fan
+      if (d < rr * 0.22) return 3;
+      return spokes(3, 1.6, -Math.PI / 2 + (d / rr) * 1.6) ? 2 : spokes(3, 2.2, -Math.PI / 2 + (d / rr) * 1.6) ? 1 : 3;
+    case 'hex': {
+      // a solid disc with a hexagon centre and six round holes
+      if (d < rr * 0.32) return Math.abs(dx) + Math.abs(dy) * 0.6 < rr * 0.28 ? 2 : 1;
+      for (let k = 0; k < 6; k++) {
+        const th = -Math.PI / 2 + (k * Math.PI) / 3;
+        if (Math.hypot(dx - Math.cos(th) * rr * 0.6, dy - Math.sin(th) * rr * 0.6) < rr * 0.2) return 3;
+      }
+      return 2;
+    }
+    case 'crown':
+      // seven spokes with a gold inner ring and a jewel cap: a collector's wheel
+      if (d < rr * 0.2) return 4;
+      if (d > rr * 0.38 && d < rr * 0.52) return 4;
+      return spokes(7, 0.8, -Math.PI / 2) ? 2 : 0;
+    case 'halo':
+      // thin spokes and a glowing ring just inside the lip
+      if (d > rr * 0.72 && d < rr * 0.9) return 5;
+      return hub ? 2 : spokes(5, 0.5, -Math.PI / 2) ? 2 : 3;
+    case 'dollar':
+      // a solid face; the $ goes on top in drawWheel
+      return d > rr * 0.86 ? 1 : 2;
     default:
       return hub ? 2 : spokes(5, 1.1, -Math.PI / 2) ? 2 : 0;
   }
@@ -837,11 +977,11 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
         const t = (y - yBelt) / Math.max(1, bot - yBelt);
         i = t < 0.42 ? 3 : t < 0.72 ? 2 : t < 0.92 ? 1 : 0;
         // glossy reflection band along the flank
-        if (t >= 0.5 && t < 0.58 && x > wheels[0].x + 4 && x < wheels[1].x - 4) i = 3;
+        if (hasReflection(look.finish) && t >= 0.5 && t < 0.58 && x > wheels[0].x + 4 && x < wheels[1].x - 4) i = 3;
       }
       // round off the very front and rear
       if (!body.on(x + 1, y) || !body.on(x - 1, y)) i = Math.max(0, i - 1);
-      px.set(x, y, pr[i]);
+      px.set(x, y, look.finish && look.finish !== 'gloss' ? shade(look.finish, look.paint, i, x, y, (y - top) / Math.max(1, bot - top)) : pr[i]);
     }
   }
 
@@ -1011,7 +1151,7 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
       px.set(x + i * 3 + 2, t - 2, '#ffe28a');
     }
   }
-  if (extras.has('number') && livery !== 'racing') {
+  if (extras.has('number') && livery !== 'racing' && livery !== 'endurance') {
     const cx = X(Math.round((shape.wheels[0] + shape.wheels[1]) / 2));
     const cy = yBelt + 4;
     px.disc(cx, cy, 3.2, '#f4f1ea');
@@ -1130,7 +1270,13 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
   }
 
   // wheels on top
-  for (const w of wheels) drawWheel(px, w.x, wy(w.r), w.r, rim, rimColor, { tyre: shape.tyre ?? (w.r >= 11 ? 4 : 3), caliper: kit === 'stock' && rim !== 'hubcap' && rim !== 'wire' ? undefined : '#d7263d', whitewall: rim === 'wire' && shape.rimColor === '#e8edf2' });
+  for (const w of wheels)
+    drawWheel(px, w.x, wy(w.r), w.r, rim, rimColor, {
+      tyre: shape.tyre ?? (w.r >= 11 ? 4 : lowProfile(rim) ? 2 : 3),
+      caliper: kit === 'stock' && rim !== 'hubcap' && rim !== 'wire' ? undefined : '#d7263d',
+      whitewall: rim === 'wire' && shape.rimColor === '#e8edf2',
+      metal: look.rimMetal,
+    });
 
   px.outline(OUTLINE);
 
@@ -1315,5 +1461,238 @@ function applyLivery(
         }
       break;
     }
+    /* ---- wraps, garage expansion (2026-12-09) ---- */
+    case 'carbon': {
+      // carbon-fibre bonnet and sills: a 2x2 twill weave with a soft sheen
+      const front = wheels[1].x - 16;
+      for (let x = x0; x <= x1; x++) {
+        const top = body.top(x);
+        const bot = body.bottom(x);
+        for (let y = top; y <= bot; y++) {
+          if (!body.on(x, y)) continue;
+          const hood = x >= front && y <= top + 3 && y < yBelt;
+          const sill = y >= bot - 3 && x > wheels[0].x + wheels[0].r && x < wheels[1].x - wheels[1].r;
+          const tail = x <= x0 + 7 && y <= top + 3;
+          if (!hood && !sill && !tail) continue;
+          const weave = ((x >> 1) + (y >> 1)) % 2 === 0;
+          px.set(x, y, (x + y) % 5 === 0 ? '#4a4e58' : weave ? '#24262d' : '#15161b');
+        }
+      }
+      break;
+    }
+    case 'geo': {
+      // a lattice of triangles fading out toward the front
+      const light = mixHex(ramp(paint)[5], accent, 0.35);
+      const halfway = ramp(paint)[1];
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt + 1; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const u = (x - x0) / (x1 - x0);
+          if (u > 0.72) continue;
+          const k = y - yBelt;
+          const a = Math.floor((x + k) / 6);
+          const b = Math.floor((x - k) / 6);
+          const cell = (a + b * 2) % 3;
+          if (cell === 0) px.set(x, y, light);
+          else if (cell === 1 && u < 0.5) px.set(x, y, halfway);
+        }
+      break;
+    }
+    case 'retro': {
+      // three 70s stripes that sweep up over the rear wheel
+      const cols = ['#f59e0b', '#ea580c', '#7c2d12'];
+      for (let x = x0; x <= x1; x++) {
+        const kick = Math.max(0, wheels[0].x + 10 - x) * 0.45;
+        cols.forEach((c, j) => {
+          const yy = Math.round(yBelt + 3 + j * 2 - kick);
+          if (body.on(x, yy)) px.set(x, yy, c);
+          if (body.on(x, yy + 1) && j < 2) px.set(x, yy + 1, c);
+        });
+      }
+      break;
+    }
+    case 'lux': {
+      // minimal luxury: a double gold coachline and a tiny crest on the front fender
+      for (let x = x0 + 3; x <= x1 - 3; x++) {
+        if (body.on(x, yBelt + 2)) px.set(x, yBelt + 2, '#e3b94f');
+        if (body.on(x, yBelt + 4) && x > x0 + 8 && x < x1 - 8) px.set(x, yBelt + 4, '#a8852f');
+      }
+      const cx = Math.round(wheels[1].x - wheels[1].r - 5);
+      const cy = yBelt + 7;
+      [[0, 0], [1, 0], [2, 0], [0, 1], [1, 1], [2, 1], [1, 2]].forEach(([i, j]) => body.on(cx + i, cy + j) && px.set(cx + i, cy + j, j === 0 ? '#f6d77a' : '#c99a2e'));
+      break;
+    }
+    case 'shark': {
+      // shark mouth on the nose: a dark grin with white teeth, and an eye
+      // on the nose, above and ahead of the front wheel
+      const a = Math.round(wheels[1].x - 6);
+      const span = x1 - a;
+      for (let x = a; x <= x1; x++) {
+        const u = (x - a) / span;
+        const top = yBelt + 1 + Math.round(u * 1);
+        const bot = yBelt + 6 - Math.round(u * 2);
+        for (let y = top; y <= bot; y++) {
+          if (!body.on(x, y)) continue;
+          const tooth = (x % 3 === 0 && (y === top || y === top + 1)) || ((x + 1) % 3 === 0 && (y === bot || y === bot - 1));
+          px.set(x, y, tooth ? '#f4f1ea' : y === top || y === bot ? '#7f1d1d' : '#1a0b0b');
+        }
+      }
+      const ex = a - 6;
+      const ey = yBelt - 1;
+      if (body.on(ex, ey + 1)) {
+        px.rect(ex, ey, 4, 3, '#f4f1ea');
+        px.rect(ex + 1, ey + 1, 2, 2, '#16171c');
+        px.set(ex - 1, ey - 1, '#16171c');
+        px.set(ex + 4, ey - 1, '#16171c');
+      }
+      break;
+    }
+    case 'street': {
+      // street splash: two neon colours sprayed from the back, fading out
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const u = (x - x0) / (x1 - x0);
+          const n = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+          const blob = Math.sin(x * 0.45) + Math.cos(y * 0.9 + x * 0.12);
+          if (u < 0.6 && blob > 1.1 - u * 1.2) px.set(x, y, n % 3 ? '#a3e635' : '#22d3ee');
+          else if (u < 0.75 && n % 17 === 0) px.set(x, y, '#a3e635');
+        }
+      break;
+    }
+    case 'camo': {
+      // digital camo in tones of the paint
+      const tones = [mixHex(paint, '#1f2a1c', 0.55), mixHex(paint, '#6b705c', 0.5), mixHex(paint, '#c2b280', 0.4)];
+      for (let x = x0; x <= x1; x++)
+        for (let y = 0; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const n = ((Math.floor(x / 3) * 92837111) ^ (Math.floor(y / 3) * 689287499)) >>> 0;
+          const k = n % 5;
+          if (k < 3) px.set(x, y, tones[k]);
+        }
+      break;
+    }
+    case 'holo': {
+      // limited holographic wrap: rainbow bands sliding over the whole body
+      for (let x = x0; x <= x1; x++)
+        for (let y = 0; y < px.h; y++) {
+          if (!body.on(x, y) || y < body.top(x) + 1) continue;
+          const h = (x * 5 + y * 11) % 360;
+          px.set(x, y, fromHsl(h, 0.75, 0.68), 0.5);
+        }
+      break;
+    }
+    /* ---- exclusive wraps: each made for one car ---- */
+    case 'aurora': {
+      // Zenith E-1: northern lights flowing along the flank, a thin light line on top
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const u = (x - x0) / (x1 - x0);
+          const wave = yBelt + 5 + Math.sin(u * 9) * 2.4;
+          const d = y - wave;
+          if (Math.abs(d) < 3) px.set(x, y, fromHsl(150 + u * 140 + d * 12, 0.85, 0.55 + (1 - Math.abs(d) / 3) * 0.15));
+        }
+      for (let x = x0 + 4; x <= x1 - 4; x++) if (body.on(x, yBelt)) px.set(x, yBelt, '#e0fbff');
+      break;
+    }
+    case 'coach': {
+      // Aurelia Grand: a hand-painted two-tone, dark lower body under a gold coachline, and a crest
+      const dark = mixHex(paint, '#0d0906', 0.62);
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt + 4; y < px.h; y++) if (body.on(x, y)) px.set(x, y, ramp(dark)[y > yBelt + 8 ? 2 : 3]);
+      for (let x = x0 + 2; x <= x1 - 2; x++) if (body.on(x, yBelt + 3)) px.set(x, yBelt + 3, '#e8c25a');
+      const cx = Math.round(wheels[0].x + wheels[0].r + 4);
+      const crest = ['.###.', '#####', '##.##', '.###.', '..#..'];
+      crest.forEach((row, j) => [...row].forEach((ch, i) => ch === '#' && body.on(cx + i, yBelt - 4 + j + 6) && px.set(cx + i, yBelt + 2 + j, j === 0 ? '#fbe7a1' : '#d4a63a')));
+      break;
+    }
+    case 'apexline': {
+      // Apex V12: a black band with gold chevrons pointing forward
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt + 2; y <= yBelt + 6; y++) {
+          if (!body.on(x, y)) continue;
+          const k = Math.abs(y - (yBelt + 4));
+          const chevron = (x - k * 2 + 400) % 10 < 3;
+          px.set(x, y, chevron ? (y === yBelt + 4 ? '#ffe08a' : '#d4a63a') : '#121318');
+        }
+      break;
+    }
+    case 'void': {
+      // Monolith: deep black body with cyan light lines and a row of glowing dots
+      for (let x = x0; x <= x1; x++)
+        for (let y = 0; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const top = body.top(x);
+          px.set(x, y, y === top ? '#3a4150' : y - top < 2 ? '#1a1d26' : '#0b0d12');
+        }
+      for (let x = x0 + 3; x <= x1 - 3; x++) {
+        if (body.on(x, yBelt) && (x - x0) % 14 < 11) px.set(x, yBelt, '#5eead4');
+        const ry = body.bottom(x) - 2;
+        if (body.on(x, ry) && x > wheels[0].x + wheels[0].r && x < wheels[1].x - wheels[1].r) px.set(x, ry, '#22d3ee');
+      }
+      for (let x = Math.round(mid) - 8; x <= mid + 8; x += 4) if (body.on(x, yBelt + 4)) px.set(x, yBelt + 4, '#a5f3fc');
+      break;
+    }
+    case 'strike': {
+      // Vortex: a yellow lightning bolt down the whole flank, edged in black
+      const pts: Array<[number, number]> = [[x1 - 6, yBelt + 1], [mid + 14, yBelt + 5], [mid + 6, yBelt + 3], [x0 + 18, yBelt + 9]];
+      for (let x = x0; x <= x1; x++)
+        for (let y = yBelt; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          let best = 99;
+          for (let i = 0; i + 1 < pts.length; i++) {
+            const [ax, ay] = pts[i];
+            const [bx, by] = pts[i + 1];
+            if ((x - ax) * (x - bx) > 0) continue;
+            const line = ay + ((by - ay) * (x - ax)) / (bx - ax || 1);
+            best = Math.min(best, Math.abs(y - line));
+          }
+          if (best < 1.2) px.set(x, y, '#facc15');
+          else if (best < 2.1) px.set(x, y, '#111214');
+        }
+      break;
+    }
+    case 'endurance': {
+      // Volta LMP: front half white, a red split line, and the number 24 on a roundel
+      for (let x = x0; x <= x1; x++)
+        for (let y = 0; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const split = mid + (y - yBelt) * 1.4;
+          if (x > split + 1) px.set(x, y, ramp('#f4f1ea')[y < yBelt ? 4 : 3]);
+          else if (x > split - 1) px.set(x, y, '#e11d48');
+        }
+      const cx = Math.round(mid + 14);
+      const cy = yBelt + 4;
+      for (let y = cy - 4; y <= cy + 4; y++) for (let x = cx - 5; x <= cx + 5; x++) if (Math.hypot((x - cx) * 0.85, y - cy) < 4 && body.on(x, y)) px.set(x, y, '#16171c');
+      digits(px, '24', cx - 3, cy - 2, '#f4f1ea');
+      break;
+    }
+    case 'stealth': {
+      // Nocturne: matte charcoal plates with faceted panel lines
+      for (let x = x0; x <= x1; x++)
+        for (let y = 0; y < px.h; y++) {
+          if (!body.on(x, y)) continue;
+          const facet = (x + y * 2) % 19 === 0 || (x - y * 3 + 300) % 23 === 0;
+          px.set(x, y, facet ? '#4a4f5a' : y < yBelt ? '#2c2f36' : '#24262c');
+        }
+      break;
+    }
   }
+}
+
+/** A 3×5 pixel font for numbers on wraps and decals. */
+const DIGITS: Record<string, string[]> = {
+  '0': ['###', '#.#', '#.#', '#.#', '###'],
+  '1': ['.#.', '##.', '.#.', '.#.', '###'],
+  '2': ['###', '..#', '###', '#..', '###'],
+  '3': ['###', '..#', '.##', '..#', '###'],
+  '4': ['#.#', '#.#', '###', '..#', '..#'],
+  '5': ['###', '#..', '###', '..#', '###'],
+  '7': ['###', '..#', '.#.', '.#.', '.#.'],
+  '8': ['###', '#.#', '###', '#.#', '###'],
+  '9': ['###', '#.#', '###', '..#', '###'],
+};
+export function digits(px: Px, text: string, x: number, y: number, c: string) {
+  [...text].forEach((ch, k) => (DIGITS[ch] ?? []).forEach((row, j) => [...row].forEach((b, i) => b === '#' && px.set(x + k * 4 + i, y + j, c))));
 }

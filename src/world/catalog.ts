@@ -1,6 +1,6 @@
 import type { AppState, CarMods, DecorSlot, DerivedStats, NumericStat, WorldState } from '../lib/types';
 import { activeEvent } from '../lib/events';
-import { SHAPES } from './px/cars';
+import { RIM_FINISH, SHAPES } from './px/cars';
 import { tl } from '../lib/i18n';
 import { effortPrice } from '../lib/effortPrice';
 
@@ -90,7 +90,23 @@ export interface Paint {
   name: string;
   hex: string;
   unlock: Unlock;
+  /** Colour family, for the grouped paint picker (2026-12-09). */
+  family?: PaintFamily;
+  /** A special paint that comes with its own finish (chrome, flake...). A chosen finish still wins. */
+  finish?: string;
 }
+
+export type PaintFamily = 'dark' | 'light' | 'red' | 'warm' | 'green' | 'blue' | 'purple' | 'special';
+export const PAINT_FAMILIES: Array<{ id: PaintFamily; label: string; lt: string }> = [
+  { id: 'dark', label: 'Black & grey', lt: 'Juoda ir pilka' },
+  { id: 'light', label: 'White & silver', lt: 'Balta ir sidabrinė' },
+  { id: 'red', label: 'Red & pink', lt: 'Raudona ir rožinė' },
+  { id: 'warm', label: 'Orange, gold & bronze', lt: 'Oranžinė, auksinė ir bronzinė' },
+  { id: 'green', label: 'Green', lt: 'Žalia' },
+  { id: 'blue', label: 'Blue', lt: 'Mėlyna' },
+  { id: 'purple', label: 'Purple', lt: 'Violetinė' },
+  { id: 'special', label: 'Special paints', lt: 'Ypatingi dažai' },
+];
 
 const free: Unlock = { level: 1, coins: 0 };
 /** Chest-only: a rare drop from reward chests, never in the shop. */
@@ -517,9 +533,15 @@ export interface Part {
   value: string;
   name: string;
   unlock: Unlock;
+  /** Exclusive: made for these vehicles only (2026-12-09). */
+  only?: string[];
+  /** One line about it (exclusives and special parts). */
+  blurb?: string;
 }
 
-const part = (kind: keyof CarMods, value: string, name: string, unlock: Unlock): Part => ({ id: `part-${kind}-${value}`, kind, value, name, unlock });
+const part = (kind: keyof CarMods, value: string, name: string, unlock: Unlock, extra: Partial<Pick<Part, 'only' | 'blurb'>> = {}): Part => ({ id: `part-${kind}-${value}`, kind, value, name, unlock, ...extra });
+/** An exclusive part: only one vehicle can wear it, and you need to own that vehicle first. */
+const only = (vehicle: string, blurb: string) => ({ only: [vehicle], blurb });
 
 /** Swap-on parts. A car's own factory parts are always free for that car. */
 export const PARTS: Part[] = [
@@ -529,17 +551,38 @@ export const PARTS: Part[] = [
   part('rim', 'multi', 'Multi spoke', at(9, 400)),
   part('rim', 'offroad', 'Trail', at(10, 450)),
   part('rim', 'mesh', 'Mesh', at(12, 600)),
-  part('rim', 'dish', 'Deep dish', at(14, 700)),
+  part('rim', 'dish', 'Stepped dish', at(14, 700)),
   part('rim', 'rays', 'Six ray', at(16, 800)),
   part('rim', 'beadlock', 'Beadlock', at(20, 1100, km(50))),
   part('rim', 'wire', 'Wire', at(24, 1300)),
   part('rim', 'turbine', 'Turbine', at(30, 1800, streak(21))),
   part('rim', 'aero', 'Aero disc', at(36, 2400)),
+  // Rims, garage expansion (2026-12-09): each one a different shape, not a recolour.
+  part('rim', 'deep', 'Big-lip deep dish', at(18, 1000)),
+  part('rim', 'race5', 'Five-spoke racing', at(20, 1200)),
+  part('rim', 'forged', 'Forged twist', at(24, 1500)),
+  part('rim', 'track', 'Track Y-spoke', at(28, 2000, streak(14))),
+  part('rim', 'lux', 'Chrome lace', at(32, 2600)),
+  part('rim', 'hex', 'Hex disc', at(34, 2600)),
+  part('rim', 'blade', 'Blade', at(38, 3000)),
+  part('rim', 'halo', 'Halo ring', chest, { blurb: 'A glowing ring inside the lip. Only from chests.' }),
+  part('rim', 'crown', 'Crown', at(50, 8000, goals(3)), { blurb: 'Gold inner ring and a jewel cap. For people who finish big goals.' }),
+  part('rim', 'dollar', 'Dollar', at(60, 15000, saved(3)), { blurb: 'A $ on every wheel. Only for people who reached 3 real savings goals.' }),
+  part('rim', 'disc', 'Disc wheel', at(20, 1100)),
+  part('rim', 'tri', 'Tri-spoke', at(26, 1700)),
   part('rimColor', 'silver', 'Silver', free),
   part('rimColor', 'black', 'Gloss black', at(10, 300)),
   part('rimColor', 'white', 'Rally white', at(14, 500)),
   part('rimColor', 'bronze', 'Bronze', at(18, 800)),
   part('rimColor', 'gold', 'Gold', at(26, 1400, perfect(20))),
+  part('rimColor', 'gunmetal', 'Gunmetal', at(8, 400)),
+  part('rimColor', 'matte', 'Matte black', at(10, 500)),
+  part('rimColor', 'chrome', 'Chrome', at(12, 700)),
+  part('rimColor', 'polished', 'Polished silver', at(14, 800)),
+  part('rimColor', 'brushed', 'Brushed metal', at(16, 900)),
+  part('rimColor', 'candy', 'Candy red', at(22, 1400)),
+  part('rimColor', 'cobalt', 'Anodised blue', at(22, 1400)),
+  part('rimColor', 'rose', 'Rose gold', chest),
   part('spoiler', 'none', 'Clean', free),
   part('spoiler', 'lip', 'Lip spoiler', at(8, 300)),
   part('spoiler', 'duck', 'Ducktail', at(15, 800)),
@@ -574,21 +617,195 @@ export const PARTS: Part[] = [
   part('livery', 'flames', 'Flames', at(28, 1800)),
   part('livery', 'rally', 'Rally colours', at(36, 2600, km(100))),
   part('livery', 'vinyl', 'Night vinyl', at(44, 3400, perfect(50))),
+  // Wraps, garage expansion (2026-12-09)
+  part('livery', 'geo', 'Geometric', at(14, 800)),
+  part('livery', 'street', 'Street splash', at(16, 1000)),
+  part('livery', 'carbon', 'Carbon bonnet', at(18, 1100)),
+  part('livery', 'camo', 'Digital camo', at(20, 1300)),
+  part('livery', 'retro', 'Retro stripes', at(22, 1500)),
+  part('livery', 'shark', 'Shark mouth', at(26, 1900)),
+  part('livery', 'lux', 'Gold coachline', at(30, 2400)),
+  part('livery', 'holo', 'Holographic', chest, { blurb: 'A limited wrap that shifts through every colour. Only from chests.' }),
+  // Exclusive wraps: made for one car each.
+  part('livery', 'aurora', 'Aurora', at(40, 6000), only('car-zenith', 'Northern lights along the flank, made for the Zenith E-1.')),
+  part('livery', 'coach', 'Coachbuilt', at(25, 4000), only('car-aurelia', 'A hand-painted two-tone with a gold crest, made for the Aurelia Grand.')),
+  part('livery', 'apexline', 'Apex gold line', at(60, 5000), only('v-super', 'Gold chevrons on black, made for the Apex V12.')),
+  part('livery', 'endurance', 'Endurance 24', at(70, 6000), only('car-proto', 'The 24-hour race look, made for the Volta LMP.')),
+  part('livery', 'stealth', 'Stealth plates', at(1, 2500), only('lg-nocturne', 'Faceted charcoal armour for the Nocturne.')),
+  // Paint finishes: the same colour, a different surface.
+  part('finish', 'gloss', 'Gloss', free),
+  part('finish', 'satin', 'Satin', at(8, 350)),
+  part('finish', 'metallic', 'Metallic', at(10, 500)),
+  part('finish', 'matte', 'Matte', at(14, 800)),
+  part('finish', 'pearl', 'Pearl', at(20, 1300)),
+  part('finish', 'candy', 'Candy', at(26, 1900)),
+  part('finish', 'chrome', 'Chrome', at(36, 3200, streak(30))),
+  part('finish', 'shift', 'Colour shift', at(44, 4200, perfect(40))),
+  part('finish', 'flake', 'Gold flake', chest, { blurb: 'Big gold flakes under the clear coat. Only from chests.' }),
+  // Motorcycles (2026-12-09)
+  part('exhaust', 'stock', 'Factory exhaust', free),
+  part('exhaust', 'short', 'Short stubby', at(12, 500)),
+  part('exhaust', 'megaphone', 'Megaphone', at(14, 700)),
+  part('exhaust', 'twin', 'Twin upswept', at(16, 900)),
+  part('exhaust', 'fishtail', 'Fishtail', at(18, 1000)),
+  part('exhaust', 'carbon', 'Carbon can', at(22, 1500)),
+  part('exhaust', 'titanium', 'Titanium', at(26, 1800)),
+  part('bars', 'stock', 'Factory bars', free),
+  part('bars', 'flat', 'Flat bar', at(8, 300)),
+  part('bars', 'riser', 'Riser bar', at(8, 300)),
+  part('bars', 'cruiser', 'Swept-back bar', at(6, 250)),
+  part('bars', 'drop', 'Drop bar', at(10, 400)),
+  part('bars', 'clip', 'Clip-ons', at(14, 600)),
+  part('bars', 'bullhorn', 'Bullhorns', at(14, 600)),
+  part('bars', 'tracker', 'Tracker bar', at(16, 800)),
+  part('bars', 'ape', 'Ape hangers', at(20, 1200)),
+  part('seat', 'stock', 'Factory seat', free),
+  part('seat', 'gel', 'Gel saddle', at(4, 150)),
+  part('seat', 'leather', 'Leather saddle', at(6, 250)),
+  part('seat', 'tan', 'Tan leather', at(10, 400)),
+  part('seat', 'racesaddle', 'Race saddle', at(10, 450)),
+  part('seat', 'white', 'White leather', at(12, 500)),
+  part('seat', 'sprung', 'Sprung saddle', at(12, 500)),
+  part('seat', 'oxblood', 'Oxblood', at(14, 600)),
+  part('seat', 'racing', 'Racing seat', at(18, 900)),
+  part('seat', 'quilted', 'Diamond quilted', at(20, 1100)),
+  part('mirrors', 'none', 'No mirrors', free),
+  part('mirrors', 'barend', 'Bar-end mirrors', at(10, 350)),
+  part('mirrors', 'round', 'Round chrome', at(12, 450)),
+  part('mirrors', 'square', 'Square mirrors', at(16, 700)),
+  part('fairing', 'none', 'Naked', free),
+  part('fairing', 'bikini', 'Bikini cowl', at(14, 800)),
+  part('fairing', 'half', 'Half fairing', at(22, 1600)),
+  part('screen', 'none', 'No screen', free),
+  part('screen', 'fly', 'Flyscreen', at(10, 400)),
+  part('screen', 'smoke', 'Smoked screen', at(16, 900)),
+  part('screen', 'tour', 'Touring screen', at(20, 1200)),
+  part('decal', 'none', 'Clean paint', free),
+  part('decal', 'stripe', 'Twin stripes', at(8, 300)),
+  part('decal', 'pin', 'Gold pinstripe', at(12, 500)),
+  part('decal', 'number', 'Race number', at(14, 600)),
+  part('decal', 'race', 'Race band', at(16, 800)),
+  part('decal', 'checker', 'Checker', at(18, 900)),
+  part('decal', 'flame', 'Flames', at(22, 1300)),
+  part('decal', 'corsa', 'Corsa gold', at(32, 3000), only('mc-sport', 'Gold band and the number 1, made for the Veloce RR.')),
+  part('decal', 'bands', 'Frame bands', at(6, 250)),
+  part('decal', 'team', 'Team colours', at(10, 450)),
+  part('decal', 'fade', 'Pink fade', at(12, 500)),
+  part('decal', 'weave', 'Raw carbon', at(18, 1000)),
+  part('decal', 'rainbow', 'Champion bands', at(30, 2400, km(100)), { blurb: 'Five colour bands, earned by running 100 km.' }),
+  part('tyre', 'stock', 'Black tyres', free),
+  part('tyre', 'gum', 'Gum walls', at(6, 200)),
+  part('tyre', 'knobby', 'Knobby', at(8, 300)),
+  part('tyre', 'white', 'White walls', at(10, 400)),
+  part('tyre', 'neon', 'Neon tread', at(16, 800)),
 ];
 
-export const RIM_COLORS: Record<string, string> = { silver: '#c3c8d0', black: '#2a2c33', white: '#eceae4', bronze: '#a8784a', gold: '#d4a63a' };
+/** Rim finish name → colour (materials live in px/cars.ts RIM_FINISH). */
+export const RIM_COLORS: Record<string, string> = Object.fromEntries(Object.entries(RIM_FINISH).map(([k, v]) => [k, v.hex]));
 
 export const GLOW_COLORS: Record<string, string> = { teal: '#22d3ee', pink: '#f472b6', lime: '#a3e635', violet: '#a855f7', gold: '#f5c542' };
 
 /**
- * Tuning for every vehicle (2026-12-04). Cars take every part; motorcycles and e-scooters take
- * wheels, rim finish, lowering and underglow; bicycles take wheels, rim finish and underglow.
- * Works from the vehicle's class and drawing, so new vehicles get tuning without extra work.
+ * Tuning for every vehicle (2026-12-04, much bigger on 2026-12-09). Cars take every car part.
+ * Motorcycles and bicycles are not small cars: they get their own parts (exhaust, bars, seat,
+ * screen, fairing, mirrors and tank decals for motorcycles; bars, saddle, tyres and frame decals
+ * for bicycles), and only the ones that make sense for that kind of bike. Works from the vehicle's
+ * drawing, so new models only need a line in TWO_FAMILY.
  */
-const TWO_RIMS: Record<string, string[]> = {
-  motorcycle: ['five', 'split', 'multi', 'rays', 'mesh', 'wire', 'turbine', 'aero'],
-  escooter: ['five', 'split', 'multi', 'rays', 'turbine', 'aero'],
-  bicycle: ['wire', 'aero', 'rays', 'five'],
+type TwoFamily = 'street' | 'faired' | 'cruiser' | 'offroad' | 'scooter' | 'city' | 'road' | 'mtb' | 'bmx' | 'odd';
+
+/** What kind of rider each two-wheeler drawing is. */
+const TWO_FAMILY: Record<string, TwoFamily> = {
+  citybike: 'city',
+  racebike: 'road',
+  escooter: 'scooter',
+  escooterpro: 'scooter',
+  naked: 'street',
+  cafe: 'street',
+  sport: 'faired',
+  adventure: 'offroad',
+  cruiser: 'cruiser',
+};
+
+const MOTO_RIMS = ['five', 'split', 'multi', 'rays', 'mesh', 'wire', 'turbine', 'aero', 'deep', 'race5', 'forged', 'track', 'hex', 'blade', 'halo', 'crown', 'dollar'];
+const TWO_RIMS: Record<'motorcycle' | 'escooter' | 'bicycle', string[]> = {
+  motorcycle: MOTO_RIMS,
+  escooter: ['five', 'split', 'multi', 'rays', 'turbine', 'aero', 'race5', 'hex', 'blade', 'halo'],
+  bicycle: ['wire', 'aero', 'rays', 'five', 'deep', 'disc', 'tri'],
+};
+/** Wheels only a bicycle can wear. */
+const BIKE_ONLY_RIMS = new Set(['disc', 'tri']);
+
+/** Allowed values per part kind for each family (unlisted kind = not offered). */
+const FAMILY_PARTS: Record<TwoFamily, Partial<Record<keyof CarMods, string[]>>> = {
+  street: {
+    exhaust: ['stock', 'short', 'megaphone', 'twin', 'fishtail', 'carbon', 'titanium'],
+    bars: ['stock', 'clip', 'flat', 'tracker', 'riser'],
+    seat: ['stock', 'tan', 'oxblood', 'quilted', 'racing', 'white'],
+    mirrors: ['none', 'barend', 'round', 'square'],
+    fairing: ['none', 'bikini', 'half'],
+    screen: ['none', 'fly', 'smoke'],
+    decal: ['none', 'stripe', 'pin', 'number', 'race', 'checker', 'flame'],
+  },
+  faired: {
+    exhaust: ['stock', 'short', 'twin', 'carbon', 'titanium'],
+    seat: ['stock', 'racing', 'quilted', 'white'],
+    decal: ['none', 'stripe', 'pin', 'number', 'race', 'checker', 'flame'],
+  },
+  cruiser: {
+    exhaust: ['stock', 'fishtail', 'megaphone', 'twin', 'short'],
+    bars: ['stock', 'ape', 'flat', 'riser'],
+    seat: ['stock', 'tan', 'oxblood', 'quilted', 'white'],
+    mirrors: ['none', 'round', 'square', 'barend'],
+    fairing: ['none', 'bikini'],
+    screen: ['none', 'fly', 'smoke', 'tour'],
+    decal: ['none', 'stripe', 'pin', 'flame', 'checker'],
+  },
+  offroad: {
+    exhaust: ['stock', 'short', 'twin', 'carbon', 'titanium'],
+    bars: ['stock', 'tracker', 'flat', 'riser'],
+    seat: ['stock', 'racing', 'tan', 'white'],
+    mirrors: ['none', 'barend', 'square'],
+    fairing: ['none', 'bikini'],
+    screen: ['none', 'fly', 'smoke', 'tour'],
+    decal: ['none', 'stripe', 'number', 'race', 'checker'],
+  },
+  scooter: {},
+  city: {
+    bars: ['stock', 'cruiser', 'riser', 'flat'],
+    seat: ['stock', 'leather', 'gel', 'sprung'],
+    tyre: ['stock', 'gum', 'white', 'knobby', 'neon'],
+    decal: ['none', 'bands', 'team', 'fade'],
+  },
+  road: {
+    bars: ['stock', 'drop', 'bullhorn', 'flat'],
+    seat: ['stock', 'racesaddle', 'leather', 'gel'],
+    tyre: ['stock', 'gum', 'white', 'neon'],
+    decal: ['none', 'bands', 'team', 'fade', 'weave', 'rainbow'],
+  },
+  mtb: {
+    bars: ['stock', 'riser', 'flat'],
+    seat: ['stock', 'racesaddle', 'gel'],
+    tyre: ['stock', 'gum', 'knobby', 'neon'],
+    decal: ['none', 'bands', 'team', 'fade', 'weave'],
+  },
+  bmx: {
+    bars: ['stock', 'riser'],
+    seat: ['stock', 'gel', 'racesaddle'],
+    tyre: ['stock', 'gum', 'white', 'knobby', 'neon'],
+    decal: ['none', 'bands', 'team', 'fade'],
+  },
+  odd: {
+    seat: ['stock', 'leather', 'sprung'],
+    tyre: ['stock', 'white', 'gum'],
+    decal: ['none', 'bands', 'fade'],
+  },
+};
+
+/** Parts a model already has from the factory (offering them again would change nothing). */
+const TWO_ALREADY: Record<string, Partial<Record<keyof CarMods, string[]>>> = {
+  cafe: { exhaust: ['megaphone'], bars: ['clip'] },
+  cruiser: { exhaust: ['fishtail'] },
 };
 
 /** Which kind of rider a two-wheeler is, from its drawing. */
@@ -600,21 +817,50 @@ function twoKind(v: Vehicle): 'motorcycle' | 'escooter' | 'bicycle' {
   return 'motorcycle';
 }
 
+function twoFamily(v: Vehicle): TwoFamily {
+  if (v.art.type !== 'two') return 'street';
+  const kind = twoKind(v);
+  return TWO_FAMILY[v.art.model] ?? (kind === 'escooter' ? 'scooter' : kind === 'bicycle' ? 'city' : 'street');
+}
+
+/** The order of tabs follows how people think: colour first, then wheels, then parts, then lights. */
+const CAR_KINDS: Array<keyof CarMods> = ['finish', 'livery', 'rim', 'rimColor', 'tint', 'spoiler', 'kit', 'stance', 'glow'];
+const MOTO_KINDS: Array<keyof CarMods> = ['finish', 'decal', 'rim', 'rimColor', 'exhaust', 'bars', 'seat', 'fairing', 'screen', 'mirrors', 'stance', 'glow'];
+const BIKE_KINDS: Array<keyof CarMods> = ['finish', 'decal', 'rim', 'rimColor', 'tyre', 'bars', 'seat', 'glow'];
+const SCOOTER_KINDS: Array<keyof CarMods> = ['finish', 'rim', 'rimColor', 'stance', 'glow'];
+const SHARED_KINDS = new Set<keyof CarMods>(['finish', 'rim', 'rimColor', 'stance', 'glow']);
+
 export function partKinds(v: Vehicle): Array<keyof CarMods> {
-  if (isCar(v)) return ['livery', 'rim', 'rimColor', 'tint', 'spoiler', 'kit', 'stance', 'glow'];
-  return twoKind(v) === 'bicycle' ? ['rim', 'rimColor', 'glow'] : ['rim', 'rimColor', 'stance', 'glow'];
+  if (isCar(v)) return CAR_KINDS;
+  const kind = twoKind(v);
+  const fam = FAMILY_PARTS[twoFamily(v)];
+  const base = kind === 'bicycle' ? BIKE_KINDS : kind === 'escooter' ? SCOOTER_KINDS : MOTO_KINDS;
+  return base.filter((k) => SHARED_KINDS.has(k) || (fam[k]?.length ?? 0) > 1);
 }
 
 /** Does this part make sense on this vehicle at all (bought or not)? */
 export function fitsPart(v: Vehicle, p: Part): boolean {
+  if (p.only && !p.only.includes(v.id)) return false;
   if (!partKinds(v).includes(p.kind)) return false;
-  if (isCar(v)) return true;
+  if (isCar(v)) return !(p.kind === 'rim' && BIKE_ONLY_RIMS.has(p.value));
   if (p.kind === 'rim') return TWO_RIMS[twoKind(v)].includes(p.value);
   if (p.kind === 'stance') return p.value !== 'lifted';
-  return true;
+  if (SHARED_KINDS.has(p.kind)) return true;
+  const allowed = FAMILY_PARTS[twoFamily(v)][p.kind] ?? [];
+  if (v.art.type === 'two' && TWO_ALREADY[v.art.model]?.[p.kind]?.includes(p.value)) return false;
+  // Exclusive parts are checked above; they still need to be a kind this bike takes.
+  return allowed.includes(p.value) || !!p.only;
 }
 
-/** Wheels and rim finish each two-wheeler is drawn with. */
+/** How rare a part is, for its colour in the shop (exclusives are legendary). */
+export function partRarity(p: Part): Vehicle['rarity'] {
+  if (p.only || p.unlock.coins >= 8000) return 'legendary';
+  if (p.unlock.chest || p.unlock.coins >= 2400) return 'epic';
+  if (p.unlock.coins >= 900 || p.unlock.milestone) return 'rare';
+  return 'common';
+}
+
+/** Wheels and rim finish each two-wheeler is drawn with. New models need an entry here. */
 const TWO_FACTORY: Record<string, { rim: string; rimColor: string }> = {
   citybike: { rim: 'wire', rimColor: 'silver' },
   racebike: { rim: 'aero', rimColor: 'black' },
@@ -628,15 +874,18 @@ const TWO_FACTORY: Record<string, { rim: string; rimColor: string }> = {
 };
 
 /** Factory parts of a vehicle (from its drawing). */
+/** Stock values of the parts added in 2026-12-09 (nothing fitted). */
+const STOCK_EXTRA = { finish: 'gloss', exhaust: 'stock', screen: 'none', seat: 'stock', bars: 'stock', mirrors: 'none', decal: 'none', fairing: 'none', tyre: 'stock' } as const;
+
 export function factoryParts(v: Vehicle): Required<CarMods> {
   if (v.art.type === 'two') {
     const f = TWO_FACTORY[v.art.model] ?? { rim: 'factory', rimColor: 'factory' };
-    return { rim: f.rim, rimColor: f.rimColor, spoiler: 'none', kit: 'stock', stance: 'stock', livery: 'none', tint: 'none', glow: 'none' };
+    return { rim: f.rim, rimColor: f.rimColor, spoiler: 'none', kit: 'stock', stance: 'stock', livery: 'none', tint: 'none', glow: 'none', ...STOCK_EXTRA };
   }
   const s = v.art.type === 'car' ? SHAPES[v.art.shape] : undefined;
   const rc = s?.rimColor ? Object.entries(RIM_COLORS).find(([, hex]) => hex === s.rimColor)?.[0] ?? 'factory' : 'silver';
   const glow = !s?.extras?.includes('underglow') ? 'none' : (Object.entries(GLOW_COLORS).find(([, hex]) => hex === (s.glow ?? '#a855f7'))?.[0] ?? 'factory');
-  return { rim: s?.rim ?? 'five', spoiler: s?.spoiler ?? 'none', kit: s?.kit ?? 'stock', stance: 'stock', livery: s?.livery ?? 'none', rimColor: rc, tint: 'none', glow };
+  return { rim: s?.rim ?? 'five', spoiler: s?.spoiler ?? 'none', kit: s?.kit ?? 'stock', stance: 'stock', livery: s?.livery ?? 'none', rimColor: rc, tint: 'none', glow, ...STOCK_EXTRA };
 }
 
 export function partsOf(world: WorldState, v: Vehicle): Required<CarMods> {
@@ -651,37 +900,84 @@ export function partsOf(world: WorldState, v: Vehicle): Required<CarMods> {
     rimColor: m.rimColor ?? f.rimColor,
     tint: m.tint ?? f.tint,
     glow: m.glow ?? f.glow,
+    // A special paint (chrome, flake...) brings its own finish until you pick one yourself.
+    finish: m.finish ?? paintOf(world, v)?.finish ?? f.finish,
+    exhaust: m.exhaust ?? f.exhaust,
+    screen: m.screen ?? f.screen,
+    seat: m.seat ?? f.seat,
+    bars: m.bars ?? f.bars,
+    mirrors: m.mirrors ?? f.mirrors,
+    decal: m.decal ?? f.decal,
+    fairing: m.fairing ?? f.fairing,
+    tyre: m.tyre ?? f.tyre,
   };
+}
+
+/** The paint a vehicle wears now (chosen, else its factory paint), if it's a shop paint. */
+export function paintOf(world: WorldState, v: Vehicle): Paint | undefined {
+  return PAINTS.find((p) => p.id === (world.paints?.[v.id] ?? v.paint));
 }
 
 /** Can this vehicle wear this part? Its factory parts always; others once bought. */
 export function canFit(world: WorldState, v: Vehicle, p: Part): boolean {
   if (!fitsPart(v, p)) return false;
   if (factoryParts(v)[p.kind] === p.value) return true;
+  // A special paint's own finish comes with the paint.
+  if (p.kind === 'finish' && paintOf(world, v)?.finish === p.value) return true;
   return owns(world, p.id);
 }
 
 export const PAINTS: Paint[] = [
-  { id: 'p-mint', name: 'Mint', hex: '#5fd3a8', unlock: free },
-  { id: 'p-white', name: 'Pearl white', hex: '#f1eee9', unlock: free },
-  { id: 'p-black', name: 'Gloss black', hex: '#1d1e22', unlock: free },
-  { id: 'p-sky', name: 'Sky blue', hex: '#5aa9e6', unlock: free },
-  { id: 'p-red', name: 'Racing red', hex: '#d7263d', unlock: at(6, 300) },
-  { id: 'p-flame', name: 'Flame orange', hex: '#ff7a2e', unlock: at(10, 500) },
-  { id: 'p-cream', name: 'Vintage cream', hex: '#efe3c8', unlock: at(14, 700) },
-  { id: 'p-teal', name: 'Squzo teal', hex: '#2aa7bd', unlock: at(20, 1200, streak(21)) },
-  { id: 'p-violet', name: 'Midnight violet', hex: '#5b3fd6', unlock: at(25, 1500) },
-  { id: 'p-forest', name: 'Forest green', hex: '#2f6b4f', unlock: at(8, 400) },
-  { id: 'p-orange', name: 'Sunset orange', hex: '#f08a24', unlock: at(16, 900) },
-  { id: 'p-chrome', name: 'Chrome', hex: '#c8d0d9', unlock: chest },
-  { id: 'p-rose', name: 'Rose pink', hex: '#f472b6', unlock: chest },
-  { id: 'p-galaxy', name: 'Galaxy purple', hex: '#3b1d8f', unlock: chest },
-  { id: 'p-gold', name: 'Liquid gold', hex: '#d4a63a', unlock: at(40, 4000, perfect(50)) },
-  { id: 'p-navy', name: 'Deep navy', hex: '#26386e', unlock: at(9, 450) },
-  { id: 'p-sand', name: 'Desert sand', hex: '#c9a46a', unlock: at(10, 450) },
-  { id: 'p-yellow', name: 'Sunburst yellow', hex: '#f0b429', unlock: at(12, 600) },
-  { id: 'p-steel', name: 'Gunmetal', hex: '#5b616e', unlock: at(18, 800) },
-  { id: 'p-matte', name: 'Matte black', hex: '#2a2b30', unlock: at(22, 1000, streak(14)) },
+  { id: 'p-mint', name: 'Mint', hex: '#5fd3a8', unlock: free, family: 'green' },
+  { id: 'p-white', name: 'Pearl white', hex: '#f1eee9', unlock: free, family: 'light' },
+  { id: 'p-black', name: 'Gloss black', hex: '#1d1e22', unlock: free, family: 'dark' },
+  { id: 'p-sky', name: 'Sky blue', hex: '#5aa9e6', unlock: free, family: 'blue' },
+  { id: 'p-red', name: 'Racing red', hex: '#d7263d', unlock: at(6, 300), family: 'red' },
+  { id: 'p-flame', name: 'Flame orange', hex: '#ff7a2e', unlock: at(10, 500), family: 'warm' },
+  { id: 'p-cream', name: 'Vintage cream', hex: '#efe3c8', unlock: at(14, 700), family: 'light' },
+  { id: 'p-teal', name: 'Squzo teal', hex: '#2aa7bd', unlock: at(20, 1200, streak(21)), family: 'blue' },
+  { id: 'p-violet', name: 'Midnight violet', hex: '#5b3fd6', unlock: at(25, 1500), family: 'purple' },
+  { id: 'p-forest', name: 'Forest green', hex: '#2f6b4f', unlock: at(8, 400), family: 'green' },
+  { id: 'p-orange', name: 'Sunset orange', hex: '#f08a24', unlock: at(16, 900), family: 'warm' },
+  { id: 'p-chrome', name: 'Chrome', hex: '#c8d0d9', unlock: chest, family: 'special', finish: 'chrome' },
+  { id: 'p-rose', name: 'Rose pink', hex: '#f472b6', unlock: chest, family: 'red', finish: 'pearl' },
+  { id: 'p-galaxy', name: 'Galaxy purple', hex: '#3b1d8f', unlock: chest, family: 'special', finish: 'flake' },
+  { id: 'p-gold', name: 'Liquid gold', hex: '#d4a63a', unlock: at(40, 4000, perfect(50)), family: 'special', finish: 'chrome' },
+  { id: 'p-navy', name: 'Deep navy', hex: '#26386e', unlock: at(9, 450), family: 'blue' },
+  { id: 'p-sand', name: 'Desert sand', hex: '#c9a46a', unlock: at(10, 450), family: 'warm' },
+  { id: 'p-yellow', name: 'Sunburst yellow', hex: '#f0b429', unlock: at(12, 600), family: 'warm' },
+  { id: 'p-steel', name: 'Gunmetal', hex: '#5b616e', unlock: at(18, 800), family: 'dark' },
+  { id: 'p-matte', name: 'Matte black', hex: '#2a2b30', unlock: at(22, 1000, streak(14)), family: 'dark', finish: 'matte' },
+  // A wider palette (2026-12-09). Colours only: the finish (matte, pearl...) is its own choice.
+  { id: 'p-arctic', name: 'Arctic white', hex: '#f6f7f9', unlock: at(6, 300), family: 'light' },
+  { id: 'p-graphite', name: 'Graphite', hex: '#3d4048', unlock: at(10, 500), family: 'dark' },
+  { id: 'p-ceramic', name: 'Ceramic grey', hex: '#b6b9bc', unlock: at(12, 650), family: 'light' },
+  { id: 'p-ocean', name: 'Ocean blue', hex: '#1d4e89', unlock: at(12, 650), family: 'blue' },
+  { id: 'p-obsidian', name: 'Obsidian', hex: '#16181d', unlock: at(14, 800), family: 'dark' },
+  { id: 'p-ice', name: 'Ice blue', hex: '#a8d8f0', unlock: at(14, 750), family: 'blue' },
+  { id: 'p-burnt', name: 'Burnt orange', hex: '#c2541b', unlock: at(14, 800), family: 'warm' },
+  { id: 'p-crimson', name: 'Crimson', hex: '#9b1b30', unlock: at(15, 850), family: 'red' },
+  { id: 'p-silver', name: 'Liquid silver', hex: '#aeb4bd', unlock: at(16, 900), family: 'light' },
+  { id: 'p-lilac', name: 'Lilac', hex: '#b9a3e3', unlock: at(16, 900), family: 'purple' },
+  { id: 'p-racing', name: 'Racing green', hex: '#1e4d37', unlock: at(18, 1000), family: 'green' },
+  { id: 'p-papaya', name: 'Papaya', hex: '#ff8a1e', unlock: at(18, 1050), family: 'warm' },
+  { id: 'p-electric', name: 'Electric blue', hex: '#1f6fff', unlock: at(20, 1200), family: 'blue' },
+  { id: 'p-royal', name: 'Royal purple', hex: '#4c2a85', unlock: at(20, 1150), family: 'purple' },
+  { id: 'p-acid', name: 'Acid lime', hex: '#a3e635', unlock: at(22, 1300), family: 'green' },
+  { id: 'p-champagne', name: 'Champagne', hex: '#d8c49a', unlock: at(22, 1300), family: 'warm' },
+  { id: 'p-emerald', name: 'Emerald', hex: '#0f8a5f', unlock: at(24, 1400), family: 'green' },
+  { id: 'p-bronze', name: 'Bronze', hex: '#8c6239', unlock: at(24, 1450), family: 'warm' },
+  { id: 'p-candyred', name: 'Candy apple', hex: '#c40d1e', unlock: at(26, 1600), family: 'red' },
+  { id: 'p-copper', name: 'Copper', hex: '#b5652d', unlock: at(26, 1600), family: 'warm' },
+  { id: 'p-midnight', name: 'Midnight blue', hex: '#121a3a', unlock: at(28, 1900), family: 'blue' },
+  { id: 'p-rosegold', name: 'Rose gold', hex: '#d89a8a', unlock: at(30, 2200, perfect(20)), family: 'red' },
+  { id: 'p-oxblood', name: 'Oxblood', hex: '#4a1218', unlock: at(32, 2400), family: 'red' },
+  // Special paints that come with their own finish.
+  { id: 'p-pearlwhite', name: 'Opal pearl', hex: '#eef0f4', unlock: chest, family: 'special', finish: 'pearl' },
+  { id: 'p-oilslick', name: 'Oil slick', hex: '#3a2a6e', unlock: chest, family: 'special', finish: 'shift' },
+  { id: 'p-goldflake', name: 'Gold flake', hex: '#6b4a1a', unlock: chest, family: 'special', finish: 'flake' },
+  { id: 'p-mirror', name: 'Mirror chrome', hex: '#c9d1dc', unlock: at(45, 6000, streak(60)), family: 'special', finish: 'chrome' },
+  { id: 'p-blackchrome', name: 'Black chrome', hex: '#2b2f38', unlock: at(55, 9000, active(120)), family: 'special', finish: 'chrome' },
 ];
 
 /** Extra garage spots: you can own one vehicle per spot. */

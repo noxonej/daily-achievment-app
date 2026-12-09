@@ -35,6 +35,9 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       const vehicle = VEHICLES.find((v) => v.id === action.id);
       if (vehicle && garageUsed(world) >= garageSpots(world)) return state;
       if (!canUnlock(unlock, computeDerivedStats(state)).ok) return state;
+      // An exclusive part can only be bought by someone who owns the vehicle it was made for.
+      const exclusive = PARTS.find((p) => p.id === action.id)?.only;
+      if (exclusive && !exclusive.some((id) => owns(world, id))) return state;
       const next = { ...world, paid: { ...world.paid, [action.id]: unlock.coins } };
       if (PROPERTIES.some((p) => p.id === action.id)) {
         // A new home shows its own walls and floor (you can still repaint them).

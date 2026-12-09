@@ -34,7 +34,8 @@ describe('tuning for every vehicle', () => {
         expect(same(plain, tuned), `${v.id} ${p.id}`).toBe(false);
       }
     }
-  });
+    // draws every vehicle with every part: several seconds on a CI runner
+  }, 30000);
 
   it('cars get window tint, motorcycles get lowering, bicycles do not', () => {
     const car = VEHICLES.find((v) => v.art.type === 'car')!;

@@ -1474,6 +1474,11 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 :root[data-theme='light'] :is(.veh-tile, .part-tile).is-on { box-shadow: inset 0 0 0 2px var(--color-amber-500), 0 4px 14px -8px rgba(16, 24, 40, 0.12); }
 :root[data-theme='light'] .veh-tile.is-legend { background: linear-gradient(180deg, #fbf3df, #ffffff); box-shadow: inset 0 0 0 1px rgba(180, 136, 40, 0.4); }
 :root[data-theme='light'] :is(.veh-plinth, .part-thumb) { background: linear-gradient(180deg, transparent 0 72%, rgba(16, 24, 40, 0.08) 72%), #eef1f5; }
+/* Garage expansion (2026-12-09): legendary and exclusive parts stand out with a quiet gold edge. */
+.part-tile.is-legend { box-shadow: inset 0 0 0 1px color-mix(in oklab, #f0b93a 45%, transparent); background: linear-gradient(160deg, color-mix(in oklab, #f0b93a 9%, transparent), transparent 60%), rgba(255, 255, 255, 0.035); }
+.part-tile.is-legend.is-on { box-shadow: inset 0 0 0 2px var(--color-amber-400); }
+.part-excl { background: #f0b93a; color: #2a1c05; letter-spacing: 0.04em; }
+:root[data-theme='light'] .part-tile.is-legend { background: linear-gradient(160deg, #fff6df, #ffffff 60%); box-shadow: inset 0 0 0 1px #e9c977, 0 4px 14px -8px rgba(16, 24, 40, 0.12); }
 :root[data-theme='light'] .legend-info { background: linear-gradient(180deg, #fbf3df, #fffaf0); box-shadow: inset 0 0 0 1px rgba(180, 136, 40, 0.3); }
 :root[data-theme='light'] :is(.text-\[\#f3d27a\], .legend-info .px-label) { color: #946b12; }
 :root[data-theme='light'] .px-bar { background: rgba(16, 24, 40, 0.08); }

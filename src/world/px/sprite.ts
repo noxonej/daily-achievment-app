@@ -1,7 +1,8 @@
 import type { CarMods } from '../../lib/types';
 import type { Vehicle } from '../catalog';
 import { GLOW_COLORS, RIM_COLORS, factoryParts } from '../catalog';
-import { SHAPES, drawCar } from './cars';
+import { RIM_FINISH, SHAPES, drawCar, drawWheel } from './cars';
+import { finishSwatch } from './finish';
 import { Px } from './raster';
 import { drawTwoWheeler } from './twowheel';
 
@@ -33,6 +34,8 @@ export function vehiclePixels(v: Vehicle, hex: string, parts?: CarMods, lights =
       tint: parts?.tint,
       glow: parts?.glow === undefined || parts.glow === 'factory' ? undefined : GLOW_COLORS[parts.glow] ?? 'none',
       lights,
+      finish: parts?.finish,
+      rimMetal: parts?.rimColor ? RIM_FINISH[parts.rimColor]?.metal : undefined,
     });
   } else {
     // Only swap what differs from the drawing, so factory bikes keep their own mixed wheels.
@@ -43,6 +46,16 @@ export function vehiclePixels(v: Vehicle, hex: string, parts?: CarMods, lights =
       rimColor: parts?.rimColor && parts.rimColor !== f.rimColor ? RIM_COLORS[parts.rimColor] : undefined,
       stance: parts?.stance,
       glow: parts?.glow ? GLOW_COLORS[parts.glow] : undefined,
+      rimMetal: parts?.rimColor && parts.rimColor !== f.rimColor ? RIM_FINISH[parts.rimColor]?.metal : undefined,
+      finish: parts?.finish,
+      exhaust: parts?.exhaust,
+      screen: parts?.screen,
+      seat: parts?.seat,
+      bars: parts?.bars,
+      mirrors: parts?.mirrors,
+      decal: parts?.decal,
+      fairing: parts?.fairing,
+      tyre: parts?.tyre,
     });
   }
   if (pxCache.size > 400) pxCache.clear();
@@ -88,4 +101,40 @@ export function vehicleSprite(v: Vehicle, hex: string, parts?: CarMods, opts: { 
   if (cache.size > 400) cache.clear();
   cache.set(key, s);
   return s;
+}
+
+const thumbs = new Map<string, string>();
+function cached(key: string, make: () => Px): string {
+  let u = thumbs.get(key);
+  if (!u) {
+    u = make().toDataURL();
+    if (thumbs.size > 300) thumbs.clear();
+    thumbs.set(key, u);
+  }
+  return u;
+}
+
+/** A big close-up of one wheel, so rim shapes and finishes can be compared (2026-12-09). */
+export function rimThumb(style: string, finish: string): string {
+  return cached(`rim|${style}|${finish}`, () => {
+    const f = RIM_FINISH[finish] ?? RIM_FINISH.silver;
+    const px = new Px(28, 28);
+    drawWheel(px, 14, 14, 13, style, f.hex, { tyre: 3, metal: f.metal });
+    px.outline('#0b0c10');
+    return px;
+  });
+}
+
+/** A small curved slab of paint in a finish, light from the top left. */
+export function finishThumb(hex: string, finish: string): string {
+  return cached(`fin|${hex}|${finish}`, () => {
+    const s = finishSwatch(hex, finish, 30, 20);
+    const px = new Px(s.w, s.h);
+    for (let y = 0; y < s.h; y++)
+      for (let x = 0; x < s.w; x++) {
+        const c = s.at(x, y);
+        if (c) px.set(x, y, c);
+      }
+    return px;
+  });
 }
