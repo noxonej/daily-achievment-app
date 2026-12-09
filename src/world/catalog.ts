@@ -1233,6 +1233,9 @@ export const GARAGE_ENVS: GarageEnv[] = [
   { id: 'gx-showroom', name: 'Glass showroom', blurb: 'Spotlights, a turntable and the city outside.', unlock: at(30, 5000, streak(30)) },
   { id: 'gx-rooftop', name: 'Rooftop at night', blurb: 'Your own spot above the city lights.', unlock: at(50, 9000) },
   { id: 'gx-pitlane', name: 'Pit lane', blurb: 'Pit board, tyre stacks and a grandstand. For 100-day legends, missed days and all.', unlock: at(40, 8000, active(100)) },
+  // garage expansion (2026-12-09): from starter to pro to luxury
+  { id: 'gx-pro', name: 'Pro race workshop', blurb: 'A race team’s bay: team-stripe wall, epoxy floor, a lift and a telemetry screen. 400 quests.', unlock: at(35, 7000, quests(400)) },
+  { id: 'gx-luxury', name: 'Private gallery', blurb: 'Dark walnut, gold trim, warm lights and marble. For collectors who reached 2 savings goals.', unlock: at(45, 12000, saved(2)) },
 ];
 
 export function garageEnvOf(world: WorldState): GarageEnv {
@@ -1271,24 +1274,117 @@ export function trophiesEarned(stats: DerivedStats): Set<string> {
  * Garage upgrades (2026-11-27): things you build into your garage. Each one is drawn into the
  * garage picture itself (in every garage place you move to), so the space grows with you.
  */
+/**
+ * Garage decorations (rebuilt 2026-12-09). Every decoration has a slot, a fixed spot in the
+ * garage picture made for it, so things can never overlap, float or sit on the car again. One
+ * item shows per slot; you pick which. Not every place has every slot: a rooftop has no ceiling.
+ */
+export type GarageSlot = 'ceiling' | 'wall' | 'wallC' | 'wallR' | 'corner' | 'floor' | 'stage' | 'neon';
+
+export const GARAGE_SLOTS: Array<{ id: GarageSlot; name: string; lt: string }> = [
+  { id: 'stage', name: 'Stage', lt: 'Scena' },
+  { id: 'wallC', name: 'Main wall', lt: 'Pagrindinė siena' },
+  { id: 'wallR', name: 'Side wall', lt: 'Šoninė siena' },
+  { id: 'corner', name: 'Corner', lt: 'Kampas' },
+  { id: 'ceiling', name: 'Lighting', lt: 'Apšvietimas' },
+  { id: 'neon', name: 'Neon', lt: 'Neonas' },
+  { id: 'floor', name: 'Floor', lt: 'Grindys' },
+  { id: 'wall', name: 'Walls', lt: 'Sienos' },
+];
+
+/** Which slots each place has (indoor places have them all). */
+export const ENV_SLOTS: Record<string, GarageSlot[]> = {
+  'gx-lockup': ['ceiling', 'wall', 'wallC', 'wallR', 'corner', 'floor', 'stage', 'neon'],
+  'gx-workshop': ['ceiling', 'wall', 'wallC', 'wallR', 'corner', 'floor', 'stage', 'neon'],
+  'gx-pro': ['ceiling', 'wall', 'wallC', 'wallR', 'corner', 'floor', 'stage', 'neon'],
+  'gx-luxury': ['ceiling', 'wall', 'wallC', 'wallR', 'corner', 'floor', 'stage', 'neon'],
+  // big windows: nothing hangs on them, and the glossy floor is the showroom's own
+  'gx-showroom': ['ceiling', 'corner', 'stage', 'neon'],
+  // open air: no ceiling, no walls, a parking deck
+  'gx-rooftop': ['corner', 'stage', 'neon'],
+  'gx-pitlane': ['corner', 'stage', 'neon'],
+};
+
 export interface GarageUpgrade {
   id: string;
   name: string;
   blurb: string;
   unlock: Unlock;
+  slot: GarageSlot;
 }
 
 export const GARAGE_UPGRADES: GarageUpgrade[] = [
-  { id: 'gu-lights', name: 'LED ceiling', blurb: 'Bright strip lights over your ride.', unlock: at(6, 500) },
-  { id: 'gu-toolwall', name: 'Tool wall', blurb: 'Spanners, a drill and a clock on the wall.', unlock: at(8, 700) },
-  { id: 'gu-floor', name: 'Gloss floor', blurb: 'A shiny floor your car reflects in.', unlock: at(12, 1200) },
-  { id: 'gu-lounge', name: 'Lounge corner', blurb: 'A small sofa, a lamp and a coffee machine.', unlock: at(18, 1600) },
-  { id: 'gu-neon', name: 'Neon strip', blurb: 'A glowing line along the wall and on the floor.', unlock: at(22, 2200) },
-  { id: 'gu-plinth', name: 'Display stage', blurb: 'Your spotlight ride stands on a lit stage.', unlock: at(28, 3500, streak(14)) },
+  // lighting
+  { id: 'gu-lights', slot: 'ceiling', name: 'LED ceiling', blurb: 'Bright strip lights over your ride.', unlock: at(6, 500) },
+  { id: 'gu-spots', slot: 'ceiling', name: 'Track spotlights', blurb: 'Warm spots that point right at your ride.', unlock: at(10, 900) },
+  { id: 'gu-chandelier', slot: 'ceiling', name: 'Crystal chandelier', blurb: 'A garage that feels like a hotel lobby. For people who reached a savings goal.', unlock: at(40, 6000, saved(1)) },
+  // main wall
+  { id: 'gu-toolwall', slot: 'wallC', name: 'Tool wall', blurb: 'Spanners, a drill and a clock on the wall.', unlock: at(8, 700) },
+  { id: 'gu-posters', slot: 'wallC', name: 'Race posters', blurb: 'Two framed posters from races that never happened.', unlock: at(9, 700) },
+  { id: 'gu-neonsign', slot: 'wallC', name: 'Neon sign', blurb: 'A buzzing lightning bolt in pink and blue.', unlock: at(20, 2000) },
+  { id: 'gu-screen', slot: 'wallC', name: 'Telemetry screen', blurb: 'A big screen with laps, speed and a track map.', unlock: at(26, 2600) },
+  // side wall
+  { id: 'gu-shelves', slot: 'wallR', name: 'Storage shelves', blurb: 'Boxes, oil cans and spare parts, all in order.', unlock: at(8, 600) },
+  { id: 'gu-helmets', slot: 'wallR', name: 'Helmet shelf', blurb: 'Three helmets in three colours, ready to ride.', unlock: at(18, 1600) },
+  { id: 'gu-trophycase', slot: 'wallR', name: 'Trophy cabinet', blurb: 'A glass cabinet with gold cups. 40 perfect days.', unlock: at(35, 4000, perfect(40)) },
+  // corner
+  { id: 'gu-lounge', slot: 'corner', name: 'Lounge corner', blurb: 'A small sofa, a lamp and a coffee machine.', unlock: at(18, 1600) },
+  { id: 'gu-toolcab', slot: 'corner', name: 'Tool cabinet', blurb: 'A tall rolling cabinet, every drawer labelled.', unlock: at(10, 900) },
+  { id: 'gu-bench', slot: 'corner', name: 'Workbench', blurb: 'A solid bench with a vice and a lamp.', unlock: at(14, 1200) },
+  // floor
+  { id: 'gu-floor', slot: 'floor', name: 'Gloss floor', blurb: 'A shiny floor your car reflects in.', unlock: at(12, 1200) },
+  { id: 'gu-checker', slot: 'floor', name: 'Checker floor', blurb: 'Black and white tiles, like a finish line.', unlock: at(16, 1500) },
+  { id: 'gu-epoxy', slot: 'floor', name: 'Epoxy floor', blurb: 'Smooth grey floor with yellow work lines.', unlock: at(20, 1800) },
+  // walls
+  { id: 'gu-brick', slot: 'wall', name: 'Brick walls', blurb: 'Warm old brick, like a loft.', unlock: at(7, 600) },
+  { id: 'gu-wood', slot: 'wall', name: 'Wood panels', blurb: 'Light wood slats on every wall.', unlock: at(12, 1000) },
+  { id: 'gu-concrete', slot: 'wall', name: 'Polished concrete', blurb: 'Clean grey walls with neat panel lines.', unlock: at(16, 1300) },
+  { id: 'gu-carbonwall', slot: 'wall', name: 'Carbon walls', blurb: 'Dark carbon-fibre weave with a red line.', unlock: at(30, 3000) },
+  // stage
+  { id: 'gu-plinth', slot: 'stage', name: 'Display stage', blurb: 'Your spotlight ride stands on a lit stage.', unlock: at(28, 3500, streak(14)) },
+  { id: 'gu-lift', slot: 'stage', name: 'Two-post lift', blurb: 'Yellow lift posts on both sides of your ride.', unlock: at(16, 1600) },
+  { id: 'gu-turntable', slot: 'stage', name: 'Turntable', blurb: 'A round stage with a lit edge, like at a car show. 30-day streak.', unlock: at(38, 5000, streak(30)) },
+  // neon
+  { id: 'gu-neon', slot: 'neon', name: 'Neon strip', blurb: 'A pink glowing line along the wall and on the floor.', unlock: at(22, 2200) },
+  { id: 'gu-neonice', slot: 'neon', name: 'Ice neon', blurb: 'The same strip in cool ice blue.', unlock: at(24, 2400) },
 ];
 
 export function garageUpgradesOf(world: WorldState): Set<string> {
   return new Set(GARAGE_UPGRADES.filter((g) => g.id in world.paid).map((g) => g.id));
+}
+
+export const upgradeOf = (id: string) => GARAGE_UPGRADES.find((u) => u.id === id);
+
+/** Does this decoration have a spot in this place? */
+export function fitsGarage(env: string, id: string): boolean {
+  const u = upgradeOf(id);
+  return !!u && (ENV_SLOTS[env] ?? ENV_SLOTS['gx-lockup']).includes(u.slot);
+}
+
+/**
+ * The decorations showing in a place: one per slot. Your pick for the slot when you made one
+ * ('none' = keep it empty), otherwise the most valuable one you own, so saves from before slots
+ * keep every upgrade they bought (none of the old six shared a slot).
+ */
+export function garageDecorOf(world: WorldState, env = garageEnvOf(world).id, preview?: string): Set<string> {
+  const owned = garageUpgradesOf(world);
+  const on = new Set<string>();
+  const pv = preview ? upgradeOf(preview) : undefined;
+  for (const slot of ENV_SLOTS[env] ?? ENV_SLOTS['gx-lockup']) {
+    if (pv?.slot === slot) {
+      on.add(pv.id);
+      continue;
+    }
+    const pick = world.garageDecor?.[slot];
+    if (pick === 'none') continue;
+    if (pick && owned.has(pick) && upgradeOf(pick)?.slot === slot) {
+      on.add(pick);
+      continue;
+    }
+    const best = GARAGE_UPGRADES.filter((u) => u.slot === slot && owned.has(u.id)).sort((a, b) => b.unlock.coins - a.unlock.coins)[0];
+    if (best) on.add(best.id);
+  }
+  return on;
 }
 
 /**

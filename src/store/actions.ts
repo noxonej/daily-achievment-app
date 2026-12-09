@@ -62,6 +62,8 @@ export type Action =
   | { type: 'WORLD_MOD'; vehicleId: string; partId: string }
   /** Pick where your vehicles live (an owned GARAGE_ENVS place). */
   | { type: 'WORLD_GARAGE'; id: string }
+  /** Show one of your garage decorations in its slot, or 'none' to leave the slot empty. */
+  | { type: 'WORLD_GARAGE_DECOR'; slot: string; id: string }
   | { type: 'WORLD_TINT'; part: 'wall' | 'floor'; color: string | null }
   | { type: 'WORLD_SIZE'; slot: 'poster' | 'art'; size: 's' | 'm' | 'l' }
   /** Use a legendary milestone (level 100, 365-day streak...) to take one legendary vehicle. */

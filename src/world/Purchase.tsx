@@ -1,3 +1,4 @@
+import type { WorldState } from '../lib/types';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { L } from '../lib/lang';
 import { createPortal } from 'react-dom';
@@ -15,7 +16,7 @@ import { decorTier } from '../lib/perks';
 import { VehicleDraw } from './VehicleDraw';
 import { HomeThumb } from './room/Room';
 import { garageSceneUrl } from './px/garage';
-import { DECOR, GARAGE_ENVS, GARAGE_SPOTS, GARAGE_UPGRADES, PAINTS, PARTS, PROPERTIES, RARITY_COLOR, VEHICLES, garageEnvOf, garageUpgradesOf, partsOf, vehicleHex, worldOf, type Vehicle } from './catalog';
+import { DECOR, GARAGE_ENVS, GARAGE_SPOTS, GARAGE_UPGRADES, PAINTS, PARTS, PROPERTIES, RARITY_COLOR, VEHICLES, garageEnvOf, garageDecorOf, fitsGarage, partsOf, vehicleHex, worldOf, type Vehicle } from './catalog';
 
 /**
  * Buying, made fun (2026-11-17). A shop sheet that shows the thing on a lit plinth with what it
@@ -66,7 +67,7 @@ export function BuyArt({ item, decorThumb, big = false }: { item: Buyable; decor
   }
   if (kind === 'home') return <HomeThumb id={item.id} className={`${big ? 'w-[min(300px,80vw)]' : 'w-[240px]'} aspect-[16/10] rounded-2xl`} />;
   if (GARAGE_UPGRADES.some((g) => g.id === item.id))
-    return <img src={garageSceneUrl(garageEnvOf(world).id, new Set(), new Set([...garageUpgradesOf(world), item.id]))} alt="" className={`px-art ${big ? 'w-[min(300px,80vw)]' : 'w-[240px]'} rounded-2xl`} />;
+    return <img src={garageSceneUrl(previewEnv(world, item.id), new Set(), garageDecorOf(world, previewEnv(world, item.id), item.id))} alt="" className={`px-art ${big ? 'w-[min(300px,80vw)]' : 'w-[240px]'} rounded-2xl`} />;
   if (kind === 'garage' && GARAGE_ENVS.some((g) => g.id === item.id)) return <img src={garageSceneUrl(item.id, new Set())} alt="" className={`px-art ${big ? 'w-[min(300px,80vw)]' : 'w-[240px]'} rounded-2xl`} />;
   const d = DECOR.find((x) => x.id === item.id);
   if (d && decorThumb) return <div className={big ? 'w-[220px]' : 'w-[180px]'}>{decorThumb(d.id)}</div>;
@@ -321,4 +322,10 @@ export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key
     </div>,
     document.body,
   );
+}
+
+/** Show a new garage decoration where it fits: your place, or the workshop if yours has no spot for it. */
+function previewEnv(world: WorldState, id: string): string {
+  const here = garageEnvOf(world).id;
+  return fitsGarage(here, id) ? here : 'gx-workshop';
 }

@@ -555,6 +555,8 @@ export interface WorldState {
   picks?: string[];
   /** The garage place you chose (GARAGE_ENVS id). */
   garage?: string;
+  /** Which garage decoration shows in each slot (GarageSlot → upgrade id, or 'none'). Unset = the best one you own (2026-12-09). */
+  garageDecor?: Record<string, string>;
   /** Your own wall / floor colour, painted over whatever wall or floor you have (2026-11-16). */
   tints?: { wall?: string; floor?: string };
   /** Size of each wall art piece (2026-11-16). */
