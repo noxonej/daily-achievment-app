@@ -10,6 +10,7 @@ import { periodProgress } from '../../lib/questTrack';
 import { daysOfPeriod, monthKeyOf } from '../../store/genSlice';
 import { fieldOk } from '../../lib/proof';
 import { addDaysToKey, parseKey, todayKey, weekKey } from '../../lib/date';
+import { questStats, STATS } from '../../lib/irlStats';
 import './challenges.css';
 
 /**
@@ -98,6 +99,12 @@ function FavSheet({ onClose }: { onClose: () => void }) {
   );
 }
 
+/**
+ * Weekly and monthly cards use the colour of the stat they grow (the same colour as that stat's
+ * group on Today), so a money challenge is green like Daily Money. Only the icon and bar are tinted.
+ */
+const periodColor = (cat: QCat) => STATS[questStats({ category: cat, title: '' })[0]].color;
+
 /** This week's and this month's challenges, with real progress and a Collect button. */
 export const PeriodChallenges = memo(function PeriodChallenges({ compact = false }: { compact?: boolean }) {
   const { state, dispatch } = useApp();
@@ -123,7 +130,7 @@ export const PeriodChallenges = memo(function PeriodChallenges({ compact = false
         const late = key === prevWk;
         // Last week's only shows while it's ready to collect.
         if (late && (claimed || value < target)) continue;
-        out.push({ key, id: item.id, per: pq.per, title: tx(pq.title, lang, target), what: tx(pq.what, lang, target), icon: pq.icon, color: CAT_META[pq.cat].color, tier, target, value: Math.min(value, target), xp: periodXp(pq.per, tier), claimed, late });
+        out.push({ key, id: item.id, per: pq.per, title: tx(pq.title, lang, target), what: tx(pq.what, lang, target), icon: pq.icon, color: periodColor(pq.cat), tier, target, value: Math.min(value, target), xp: periodXp(pq.per, tier), claimed, late });
       }
     }
     return out;
