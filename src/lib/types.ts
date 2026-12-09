@@ -521,6 +521,20 @@ export interface CarMods {
   tint?: string;
   /** Neon light under the vehicle (added 2026-12-04): none or a colour name. */
   glow?: string;
+  /**
+   * Garage expansion (2026-12-09). All optional, so older saves keep working unchanged.
+   * finish: paint finish (gloss, matte, metallic, pearl, satin, chrome, shift, candy, flake).
+   * Two-wheelers only: exhaust, screen, seat (saddle on bicycles), bars, mirrors, decal, fairing, tyre.
+   */
+  finish?: string;
+  exhaust?: string;
+  screen?: string;
+  seat?: string;
+  bars?: string;
+  mirrors?: string;
+  decal?: string;
+  fairing?: string;
+  tyre?: string;
 }
 
 /** Your World: home, decor, vehicles. Item lists live in src/world/catalog.ts; only ids are saved. */

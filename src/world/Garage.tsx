@@ -18,7 +18,10 @@ import {
   LEGENDARY_BONUS_CAP,
   LEGENDARY_CHEST_CHANCE,
   PAINTS,
+  PAINT_FAMILIES,
   PARTS,
+  partRarity,
+  paintOf,
   RARITY_COLOR,
   TROPHIES,
   VEHICLES,
@@ -50,7 +53,7 @@ import {
 import { CAR_H, CAR_W, GY } from './px/cars';
 import { FLOOR, SCENE_H, SCENE_W, STAGE_LIFT, garageSceneUrl } from './px/garage';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from './char/CharacterSprite';
-import { vehicleSprite } from './px/sprite';
+import { finishThumb, rimThumb, vehicleSprite } from './px/sprite';
 import { TW_W } from './px/twowheel';
 import { BuyButton, Requirements } from './ui';
 import { CarFund } from './CarFund';
@@ -164,18 +167,48 @@ export function GarageScene({
 
 type Filter = 'all' | 'owned' | VehicleClass;
 const FILTERS: Filter[] = ['all', 'owned', 'car', 'special', 'legendary', 'motorcycle', 'escooter', 'bicycle'];
-const PART_TABS: Array<{ id: keyof CarMods | 'paint'; label: string; lt: string }> = [
-  { id: 'paint', label: 'Paint', lt: 'Dažai' },
-  { id: 'livery', label: 'Livery', lt: 'Lipdukai' },
-  { id: 'rim', label: 'Wheels', lt: 'Ratai' },
-  { id: 'rimColor', label: 'Rim finish', lt: 'Ratlankių apdaila' },
-  { id: 'spoiler', label: 'Spoiler', lt: 'Spoileris' },
-  { id: 'tint', label: 'Windows', lt: 'Langai' },
-  { id: 'kit', label: 'Body kit', lt: 'Kėbulo komplektas' },
-  { id: 'stance', label: 'Height', lt: 'Aukštis' },
-  { id: 'glow', label: 'Underglow', lt: 'Neonas apačioje' },
+type TabId = keyof CarMods | 'paint';
+/** Customise tabs in groups (2026-12-09): Paint, Wheels, Body or Parts, Lights. Labels depend on the vehicle. */
+const PART_GROUPS: Array<{ id: string; label: string; lt: string; tabs: TabId[] }> = [
+  { id: 'paint', label: 'Paint', lt: 'Dažai', tabs: ['paint', 'finish', 'livery', 'decal'] },
+  { id: 'wheels', label: 'Wheels', lt: 'Ratai', tabs: ['rim', 'rimColor', 'tyre'] },
+  { id: 'body', label: 'Body', lt: 'Kėbulas', tabs: ['spoiler', 'kit', 'stance', 'tint'] },
+  { id: 'parts', label: 'Parts', lt: 'Dalys', tabs: ['exhaust', 'bars', 'seat', 'fairing', 'screen', 'mirrors', 'stance'] },
+  { id: 'lights', label: 'Lights', lt: 'Šviesos', tabs: ['glow'] },
 ];
 
+function tabLabel(id: TabId, v: Vehicle): string {
+  const bike = v.cls === 'bicycle';
+  const labels: Record<TabId, [string, string]> = {
+    paint: ['Colour', 'Spalva'],
+    finish: bike ? ['Frame finish', 'Rėmo apdaila'] : ['Finish', 'Apdaila'],
+    livery: ['Wraps', 'Plėvelės'],
+    decal: bike ? ['Frame decals', 'Rėmo lipdukai'] : ['Tank decals', 'Bako lipdukai'],
+    rim: ['Rims', 'Ratlankiai'],
+    rimColor: ['Rim finish', 'Ratlankių apdaila'],
+    tyre: ['Tyres', 'Padangos'],
+    spoiler: ['Spoiler', 'Spoileris'],
+    kit: ['Body kit', 'Kėbulo komplektas'],
+    stance: ['Height', 'Aukštis'],
+    tint: ['Windows', 'Langai'],
+    exhaust: ['Exhaust', 'Duslintuvas'],
+    bars: ['Handlebars', 'Vairas'],
+    seat: bike ? ['Saddle', 'Balnelis'] : ['Seat', 'Sėdynė'],
+    fairing: ['Fairing', 'Apdangalas'],
+    screen: ['Windscreen', 'Stiklas'],
+    mirrors: ['Mirrors', 'Veidrodėliai'],
+    glow: ['Underglow', 'Neonas apačioje'],
+  };
+  return L(...labels[id]);
+}
+
+/** The groups and tabs this vehicle has. Height sits under Body on cars and under Parts on two-wheelers. */
+function groupsFor(v: Vehicle, kinds: Array<keyof CarMods>) {
+  const car = isCar(v);
+  return PART_GROUPS.filter((g) => (car ? g.id !== 'parts' : g.id !== 'body'))
+    .map((g) => ({ ...g, tabs: g.tabs.filter((t) => t === 'paint' || kinds.includes(t)) }))
+    .filter((g) => g.tabs.length > 0);
+}
 
 export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p: Pending) => void; bought: { id: string; key: number } | null }) {
   const { state, dispatch } = useApp();
@@ -185,7 +218,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
   const full = garageUsed(world) >= spots;
   const [inspectId, setInspectId] = useState<string | null>(null);
   const [filter, setFilter] = useState<Filter>('all');
-  const [tab, setTab] = useState<(typeof PART_TABS)[number]['id']>('paint');
+  const [tab, setTab] = useState<TabId>('paint');
   const [tryPart, setTryPart] = useState<Part | null>(null);
   const [tryPaint, setTryPaint] = useState<string | null>(null);
   const [tryEnv, setTryEnv] = useState<string | null>(null);
@@ -235,8 +268,10 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
 
   const nextSpot = GARAGE_SPOTS.find((g) => !(g.id in world.paid));
   const kinds = partKinds(stage);
-  const tabs = PART_TABS.filter((t) => t.id === 'paint' || kinds.includes(t.id));
+  const groups = groupsFor(stage, kinds);
+  const group = groups.find((g) => g.tabs.includes(tab)) ?? groups[0];
   const tabParts = tab === 'paint' ? [] : PARTS.filter((p) => p.kind === tab && fitsPart(stage, p));
+  const ownPaint = paintOf(world, stage);
   const silhouette = stage.cls === 'legendary' && !have;
 
   return (
@@ -427,72 +462,121 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               <span className="text-xs font-semibold text-slate-500">{L('In the spotlight', 'Centre')}</span>
             )}
           </div>
-          {tabs.length > 1 && (
-            <div className="-mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={L('Parts', 'Dalys')}>
-              {tabs.map((t) => (
+          {/* groups, then the tabs inside the group */}
+          <div className="-mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={L('Customise', 'Tobulink')}>
+            {groups.map((g) => (
+              <button
+                key={g.id}
+                role="tab"
+                aria-selected={group.id === g.id}
+                onClick={() => {
+                  setTab(g.tabs[0]);
+                  setTryPart(null);
+                  setTryPaint(null);
+                }}
+                className={`shrink-0 rounded-full px-4 py-2 text-[13px] font-semibold ${group.id === g.id ? 'seg-pill seg-on' : 'bg-white/[0.05] text-slate-300'}`}
+              >
+                {L(g.label, g.lt)}
+              </button>
+            ))}
+          </div>
+          {group.tabs.length > 1 && (
+            <div className="-mx-4 px-4 flex gap-4 overflow-x-auto no-scrollbar border-b border-white/[0.06]" role="tablist" aria-label={L(group.label, group.lt)}>
+              {group.tabs.map((t) => (
                 <button
-                  key={t.id}
+                  key={t}
                   role="tab"
-                  aria-selected={tab === t.id}
+                  aria-selected={tab === t}
                   onClick={() => {
-                    setTab(t.id);
+                    setTab(t);
                     setTryPart(null);
                     setTryPaint(null);
                   }}
-                  className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold ${tab === t.id ? 'seg-pill seg-on' : 'bg-white/[0.05] text-slate-300'}`}
+                  className={`shrink-0 pb-2 pt-1 text-[13px] font-semibold border-b-2 -mb-px transition-colors ${tab === t ? 'border-[var(--mood)] text-white' : 'border-transparent text-slate-400'}`}
                 >
-                  {L(t.label, t.lt)}
+                  {tabLabel(t, stage)}
                 </button>
               ))}
             </div>
           )}
           {tab === 'paint' || !kinds.includes(tab) ? (
-            <div className="grid grid-cols-6 gap-x-2 gap-y-2.5">
-              {PAINTS.map((p) => {
-                const mine = owns(world, p.id);
-                const on = p.hex === hex;
-                const g = canUnlock(p.unlock, stats);
+            <div className="space-y-3">
+              {PAINT_FAMILIES.map((fam) => {
+                const list = PAINTS.filter((p) => (p.family ?? 'special') === fam.id);
+                if (!list.length) return null;
                 return (
-                  <button
-                    key={p.id}
-                    onClick={() => (mine ? (setTryPaint(null), dispatch({ type: 'WORLD_PAINT', vehicleId: stage.id, paint: p.id })) : setTryPaint(tryPaint === p.hex ? null : p.hex))}
-                    aria-label={`${p.name}${mine ? '' : g.ok ? `, ${p.unlock.coins} coins` : `, locked: ${g.text}`}`}
-                    aria-pressed={on}
-                    className="flex flex-col items-center gap-1 min-w-0"
-                  >
-                    <span className={`paint-chip relative w-full aspect-square rounded-xl ${on ? 'is-on' : ''} ${!mine && !g.ok ? 'opacity-40' : ''}`} style={{ ['--chip' as string]: p.hex }}>
-                      {!mine && (
-                        <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-canvas flex items-center justify-center text-slate-300">
-                          <Icon name={g.ok ? 'coin' : '🔒'} size={11} />
-                        </span>
-                      )}
-                    </span>
-                    <span className="text-[10px] text-slate-400 leading-tight text-center truncate w-full">{mine ? p.name : p.unlock.chest ? 'Chest' : g.ok ? p.unlock.coins.toLocaleString() : `LV ${p.unlock.level}`}</span>
-                  </button>
+                  <div key={fam.id}>
+                    <p className="text-[11px] font-semibold text-slate-500 mb-1.5">{L(fam.label, fam.lt)}</p>
+                    <div className="grid grid-cols-6 gap-x-2 gap-y-2.5">
+                      {list.map((p) => {
+                        const mine = owns(world, p.id);
+                        const on = p.hex === hex;
+                        const g = canUnlock(p.unlock, stats);
+                        // The chip shows the paint in the finish it will have on this vehicle.
+                        const fin = (world.mods?.[stage.id]?.finish ?? p.finish ?? 'gloss') as string;
+                        return (
+                          <button
+                            key={p.id}
+                            onClick={() => (mine ? (setTryPaint(null), dispatch({ type: 'WORLD_PAINT', vehicleId: stage.id, paint: p.id })) : setTryPaint(tryPaint === p.hex ? null : p.hex))}
+                            aria-label={`${p.name}${mine ? '' : g.ok ? `, ${p.unlock.coins} coins` : `, locked: ${g.text}`}`}
+                            aria-pressed={on}
+                            className="flex flex-col items-center gap-1 min-w-0"
+                          >
+                            <span className={`paint-chip relative w-full aspect-square rounded-xl overflow-hidden ${on ? 'is-on' : ''} ${!mine && !g.ok ? 'opacity-40' : ''}`} style={{ ['--chip' as string]: p.hex }}>
+                              {fin !== 'gloss' && <img src={finishThumb(p.hex, fin)} alt="" className="px-art absolute inset-0 w-full h-full object-cover" draggable={false} />}
+                              {!mine && (
+                                <span className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-canvas flex items-center justify-center text-slate-300">
+                                  <Icon name={g.ok ? 'coin' : '🔒'} size={11} />
+                                </span>
+                              )}
+                            </span>
+                            <span className="text-[10px] text-slate-400 leading-tight text-center truncate w-full">{mine ? p.name : p.unlock.chest ? L('Chest', 'Skrynia') : g.ok ? p.unlock.coins.toLocaleString() : `LV ${p.unlock.level}`}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
                 );
               })}
             </div>
           ) : (
-            <div className="grid grid-cols-2 min-[420px]:grid-cols-3 gap-2">
+            <div className={`grid gap-2 ${tab === 'rim' || tab === 'rimColor' || tab === 'finish' ? 'grid-cols-3 min-[420px]:grid-cols-4' : 'grid-cols-2 min-[420px]:grid-cols-3'}`}>
               {tabParts.map((p) => {
                 const fits = canFit(world, stage, p);
                 const on = parts[p.kind] === p.value;
                 const g = canUnlock(p.unlock, stats);
-                const preview = vehicleSprite(stage, hex, { ...parts, [p.kind]: p.value }, { crop: true });
+                const rarity = partRarity(p);
+                // Close-ups where the vehicle is too small to tell options apart.
+                const bike = stage.cls === 'bicycle';
+                const thumb =
+                  p.kind === 'finish'
+                    ? finishThumb(hex, p.value)
+                    : (p.kind === 'rim' || p.kind === 'rimColor') && !bike
+                      ? rimThumb(p.kind === 'rim' ? p.value : parts.rim, p.kind === 'rimColor' ? p.value : parts.rimColor)
+                      : vehicleSprite(stage, hex, { ...parts, [p.kind]: p.value }, { crop: true }).url;
+                const close = thumb && (p.kind === 'finish' || ((p.kind === 'rim' || p.kind === 'rimColor') && !bike));
                 return (
                   <button
                     key={p.id}
                     onClick={() => (fits ? (setTryPart(null), dispatch({ type: 'WORLD_MOD', vehicleId: stage.id, partId: p.id })) : setTryPart(tryPart?.id === p.id ? null : p))}
                     aria-pressed={on}
-                    className={`part-tile rounded-2xl p-2 text-left transition ${on ? 'is-on' : ''}`}
+                    aria-label={`${p.name}${fits ? '' : g.ok ? `, ${p.unlock.coins} coins` : `, locked: ${g.text}`}`}
+                    className={`part-tile relative rounded-2xl p-2 text-left transition ${on ? 'is-on' : ''} ${rarity === 'legendary' ? 'is-legend' : ''}`}
+                    style={{ ['--rc' as string]: RARITY_COLOR[rarity] }}
                   >
-                    <span className="part-thumb flex items-end justify-center rounded-xl h-[54px] px-1.5 pb-1">
-                      <img src={preview.url} alt="" className={`px-art max-h-full w-auto max-w-full ${!fits && !g.ok ? 'opacity-45' : ''}`} draggable={false} />
+                    <span className={`part-thumb flex items-center justify-center rounded-xl ${close ? 'h-[64px]' : 'h-[54px] items-end pb-1'} px-1.5`}>
+                      <img src={thumb} alt="" className={`px-art ${close ? 'h-[52px] w-auto' : 'max-h-full w-auto max-w-full'} ${!fits && !g.ok ? 'opacity-45' : ''}`} draggable={false} />
                     </span>
-                    <span className={`mt-1.5 block text-[12px] font-semibold leading-tight truncate ${fits || g.ok ? 'text-white' : 'text-slate-500'}`}>{p.name}</span>
+                    {p.only && <span className="part-excl absolute top-1 left-1 px-label text-[7px] rounded-md px-1 py-0.5">{L('Exclusive', 'Išskirtinis')}</span>}
+                    <span className="mt-1.5 flex items-center gap-1">
+                      {rarity !== 'common' && <span className="w-1.5 h-1.5 rounded-[1px] shrink-0" style={{ background: RARITY_COLOR[rarity] }} aria-hidden="true" />}
+                      <span className={`block text-[12px] font-semibold leading-tight truncate ${fits || g.ok ? 'text-white' : 'text-slate-500'}`}>{p.name}</span>
+                    </span>
                     <span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-400 truncate">
                       {fits ? (
-                        on ? 'Fitted' : 'Yours'
+                        on ? L('Fitted', 'Uždėta') : L('Yours', 'Tavo')
+                      ) : p.unlock.chest ? (
+                        <span className="text-violet-300">{L('Chest only', 'Tik iš skrynios')}</span>
                       ) : g.ok ? (
                         <>
                           <Coin size={10} /> <span className="num-px text-[14px] text-slate-200">{p.unlock.coins.toLocaleString()}</span>
@@ -508,6 +592,12 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               })}
             </div>
           )}
+          {tab !== 'paint' && tabParts.some((p) => p.only) && (
+            <p className="text-[11px] text-slate-500">{L(`Exclusive parts are made for the ${stage.name} only. No other vehicle can wear them.`, `Išskirtinės dalys sukurtos tik ${stage.name}. Jų negali turėti jokia kita transporto priemonė.`)}</p>
+          )}
+          {tab === 'finish' && ownPaint?.finish && !world.mods?.[stage.id]?.finish && (
+            <p className="text-[11px] text-slate-500">{L(`${ownPaint.name} comes with its own ${ownPaint.finish} finish. Pick another finish to change it.`, `${ownPaint.name} turi savo apdailą. Pasirink kitą, jei nori pakeisti.`)}</p>
+          )}
           {(tryPart || tryPaint) &&
             (() => {
               const item = tryPart ?? PAINTS.find((p) => p.hex === tryPaint)!;
@@ -516,8 +606,13 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               return (
                 <div className="rounded-[20px] bg-white/[0.05] p-3 flex items-center gap-3 toast-in-up">
                   <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-white">Trying {name}</p>
-                    <Requirements unlock={item.unlock} stats={stats} compact />
+                    <p className="text-[13px] font-semibold text-white">{L(`Trying ${name}`, `Bandai: ${name}`)}</p>
+                    {tryPart?.blurb && <p className="text-[11px] text-slate-400 leading-snug">{tryPart.blurb}</p>}
+                    {item.unlock.chest ? (
+                      <p className="text-[11px] text-violet-300">{L('Only from chests and the daily box.', 'Tik iš skrynių ir dienos dėžutės.')}</p>
+                    ) : (
+                      <Requirements unlock={item.unlock} stats={stats} compact />
+                    )}
                   </div>
                   <div className="shrink-0 w-[112px]">
                     <BuyButton
