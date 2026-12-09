@@ -1,6 +1,6 @@
 /** Reducer slice: Wardrobe and World: cosmetics, chests, home, decor, garage and cars. Returns undefined for actions it doesn't handle. */
 import type { AppState } from '../../lib/types';
-import { DECOR, GARAGE_ENVS, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, fitsPart, MAX_EXTRAS, garageSpots, garageUsed, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
+import { DECOR, GARAGE_ENVS, GARAGE_SLOTS, GARAGE_UPGRADES, LEGENDARY_PICKS, PAINTS, PARTS, PROPERTIES, VEHICLES, canFit, worldChestPool, canUnlock, fitsPart, MAX_EXTRAS, garageSpots, garageUsed, legendaryPool, owns, ownsDecor, unlockOf, worldOf } from '../../world/catalog';
 import { MAX_PLACED, boxOf, clampSpot, freeSpot, isMovable, itemOf, layoutOf, tidyLayout } from '../../world/room/layout';
 import { buyXp as xpForBuy } from '../../lib/xp';
 import { applyGiveAway, applySale, soldBefore } from '../../world/sell';
@@ -61,6 +61,9 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
       const tidied = PROPERTIES.some((p) => p.id === action.id) ? tidyLayout(next) : next;
       if (tidied !== next) next.layout = tidied.layout;
       if (GARAGE_ENVS.some((g) => g.id === action.id)) next.garage = action.id;
+      // A new garage decoration goes up straight away, in its own slot.
+      const upgrade = GARAGE_UPGRADES.find((g) => g.id === action.id);
+      if (upgrade) next.garageDecor = { ...(world.garageDecor ?? {}), [upgrade.slot]: upgrade.id };
       if (PAINTS.some((p) => p.id === action.id) && action.vehicleId && owns(world, action.vehicleId)) {
         next.paints = { ...(world.paints ?? {}), [action.vehicleId]: action.id };
       }
@@ -192,6 +195,17 @@ export function worldSlice(state: AppState, action: Action): AppState | undefine
     case 'WORLD_SIZE': {
       const world = worldOf(state);
       return { ...state, world: { ...world, sizes: { ...world.sizes, [action.slot]: action.size } } };
+    }
+
+    case 'WORLD_GARAGE_DECOR': {
+      const world = worldOf(state);
+      if (!GARAGE_SLOTS.some((g) => g.id === action.slot)) return state;
+      if (action.id !== 'none') {
+        const u = GARAGE_UPGRADES.find((g) => g.id === action.id);
+        // Only something you own, and only in its own slot.
+        if (!u || u.slot !== action.slot || !owns(world, u.id)) return state;
+      }
+      return { ...state, world: { ...world, garageDecor: { ...(world.garageDecor ?? {}), [action.slot]: action.id } } };
     }
 
     case 'WORLD_GARAGE': {

@@ -30,6 +30,10 @@ import {
   garageEnvOf,
   GARAGE_UPGRADES,
   garageUpgradesOf,
+  garageDecorOf,
+  GARAGE_SLOTS,
+  ENV_SLOTS,
+  type GarageSlot,
   tunedStats,
   garageSpots,
   garageUsed,
@@ -51,7 +55,7 @@ import {
   type VehicleClass,
 } from './catalog';
 import { CAR_H, CAR_W, GY } from './px/cars';
-import { FLOOR, SCENE_H, SCENE_W, STAGE_LIFT, garageSceneUrl } from './px/garage';
+import { FLOOR, SCENE_H, SCENE_W, garageSceneUrl, stageLift } from './px/garage';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from './char/CharacterSprite';
 import { finishThumb, rimThumb, vehicleSprite } from './px/sprite';
 import { TW_W } from './px/twowheel';
@@ -102,14 +106,14 @@ export function GarageScene({
   const mine = useMemo(() => (stats ? trophiesEarned(stats) : new Set<string>()), [stats]);
   const earned = earnedProp ?? mine;
   const place = env ?? garageEnvOf(world).id;
-  const up = upgrades ?? garageUpgradesOf(world);
+  const up = upgrades ?? garageDecorOf(world, place);
   const vw = vehicle ? (isCar(vehicle) ? CAR_W : TW_W) : 0;
   // Vehicle: right of centre, wheels on the floor line. Character: to its left.
   const vx = vehicle ? (isCar(vehicle) ? 58 : 86) : 0;
   const stage = vehicle ? { x0: vx + 4, x1: vx + vw - 4 } : undefined;
   const bg = garageSceneUrl(place, earned, up, stage);
   const car = vehicle ? vehicleSprite(vehicle, hex ?? vehicleHex(world, vehicle), parts ?? partsOf(world, vehicle), { crop: false, lights: place === 'gx-rooftop' }) : null;
-  const lift = vehicle && up.has('gu-plinth') ? STAGE_LIFT : 0;
+  const lift = vehicle ? stageLift(up) : 0;
   const pct = (n: number, of: number) => `${(n / of) * 100}%`;
   const rarity = vehicle?.rarity ?? 'common';
   const shine = rarity === 'epic' || rarity === 'legendary';
@@ -223,6 +227,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
   const [tryPaint, setTryPaint] = useState<string | null>(null);
   const [tryEnv, setTryEnv] = useState<string | null>(null);
   const [tryUp, setTryUp] = useState<string | null>(null);
+  const [decorSlot, setDecorSlot] = useState<GarageSlot>('stage');
   const [picking, setPicking] = useState(false);
 
   const featured = VEHICLES.find((v) => v.id === world.vehicle && owns(world, v.id)) ?? owned[0] ?? VEHICLES[0];
@@ -237,6 +242,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
   const refunds = refundedVehicles(world);
   const refundSeen = (state.guide ?? []).includes('garage-refund-2026-11');
   const myUpgrades = garageUpgradesOf(world);
+  const here = garageEnvOf(world).id;
+  const shownEnv = tryEnv ?? here;
+  const showing = garageDecorOf(world, shownEnv);
   // Show the garage when something new arrives in it.
   useEffect(() => {
     if (bought && !GARAGE_SPOTS.some((g) => g.id === bought.id)) document.querySelector('.garage-card')?.scrollIntoView({ behavior: 'instant', block: 'center' });
@@ -299,7 +307,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           parts={parts}
           look={state.character}
           env={tryEnv ?? undefined}
-          upgrades={tryUp ? new Set([...myUpgrades, tryUp]) : undefined}
+          upgrades={tryUp ? garageDecorOf(world, shownEnv, tryUp) : undefined}
           arrive={bought && bought.id === stage.id ? bought.key : undefined}
           fit={
             !bought
@@ -633,37 +641,70 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         </div>
       )}
 
-      {/* upgrades you build into the garage itself */}
+      {/* decorations: one spot each in the garage picture, so nothing overlaps */}
       <div>
         <div className="flex items-baseline justify-between">
-          <p className="eyebrow">{L('Garage upgrades', 'Garažo patobulinimai')}</p>
+          <p className="eyebrow">{L('Garage decorations', 'Garažo dekoracijos')}</p>
           <p className="text-[12px] font-semibold text-slate-400">
             <span className="num-px text-[17px] text-slate-200">{myUpgrades.size}</span>/<span className="num-px text-[17px]">{GARAGE_UPGRADES.length}</span>
           </p>
         </div>
-        <p className="mt-1 text-[12px] text-slate-500">{L('Built into your garage picture, and they move with you to every place.', 'Įmontuoti į tavo garažo vaizdą ir keliauja su tavimi į kiekvieną vietą.')}</p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          {GARAGE_UPGRADES.map((u) => {
+        <p className="mt-1 text-[12px] text-slate-500">{L('Every piece has its own spot. Pick which one shows in each spot; they move with you to every place that has room.', 'Kiekvienas daiktas turi savo vietą. Pasirink, kuris rodomas; jie keliauja su tavimi.')}</p>
+        <div className="mt-2 -mx-4 px-4 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={L('Decoration spots', 'Dekoracijų vietos')}>
+          {GARAGE_SLOTS.map((sl) => {
+            const fits = (ENV_SLOTS[shownEnv] ?? []).includes(sl.id);
+            return (
+              <button
+                key={sl.id}
+                role="tab"
+                aria-selected={decorSlot === sl.id}
+                onClick={() => setDecorSlot(sl.id)}
+                className={`shrink-0 rounded-full px-3.5 py-2 text-[13px] font-semibold ${decorSlot === sl.id ? 'seg-pill seg-on' : 'bg-white/[0.05] text-slate-300'} ${fits ? '' : 'opacity-50'}`}
+              >
+                {L(sl.name, sl.lt)}
+              </button>
+            );
+          })}
+        </div>
+        {!(ENV_SLOTS[shownEnv] ?? []).includes(decorSlot) && (
+          <p className="mt-2 text-[12px] text-amber-300/90">
+            {GARAGE_ENVS.find((e) => e.id === shownEnv)?.name} {L('has no spot for this. What you own here shows up again in a place that has one.', 'neturi tam vietos. Tai, ką turi, vėl atsiras vietoje, kur yra vietos.')}
+          </p>
+        )}
+        <div className="mt-2 grid grid-cols-2 min-[520px]:grid-cols-3 gap-2">
+          {GARAGE_UPGRADES.filter((u) => u.slot === decorSlot).map((u) => {
             const mine = myUpgrades.has(u.id);
+            const on = showing.has(u.id);
             const g = canUnlock(u.unlock, stats);
             const trying = tryUp === u.id;
             return (
-              <div key={u.id} className={`part-tile rounded-2xl p-2.5 ${trying ? 'is-on' : ''}`}>
+              <div key={u.id} className={`part-tile rounded-2xl p-2.5 ${trying || on ? 'is-on' : ''}`}>
                 <button
                   className="block w-full text-left"
-                  disabled={mine}
                   onClick={() => {
                     setTryUp(trying ? null : u.id);
                     document.querySelector('.garage-scene')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
                   }}
-                  aria-label={mine ? `${u.name}, built` : `Preview ${u.name}`}
+                  aria-label={trying ? `Stop previewing ${u.name}` : `Preview ${u.name}`}
                 >
                   <span className="block text-[13px] font-semibold text-white leading-tight">{u.name}</span>
                   <span className="mt-0.5 block text-[11px] text-slate-400 leading-snug">{u.blurb}</span>
                 </button>
                 <div className="mt-2">
                   {mine ? (
-                    <span className="text-[11px] font-semibold text-emerald-300">{L('Built', 'Pastatyta')}</span>
+                    on ? (
+                      <button onClick={() => dispatch({ type: 'WORLD_GARAGE_DECOR', slot: u.slot, id: 'none' })} className="text-[11px] font-semibold text-emerald-300">
+                        {L('Showing · take down', 'Rodoma · nuimti')}
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => { dispatch({ type: 'WORLD_GARAGE_DECOR', slot: u.slot, id: u.id }); setTryUp(null); }}
+                        disabled={!(ENV_SLOTS[here] ?? []).includes(u.slot)}
+                        className="pill-light px-3 py-1.5 text-xs disabled:opacity-40"
+                      >
+                        {L('Put it up', 'Pakabinti')}
+                      </button>
+                    )
                   ) : trying ? (
                     <BuyButton gate={g} coins={u.unlock.coins} small onClick={() => { onBuy({ id: u.id, name: u.name, coins: u.unlock.coins }); setTryUp(null); }} verb="Build" />
                   ) : g.ok || g.reason === 'coins' ? (
@@ -672,7 +713,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                       <span className="ml-1 text-[var(--mood)]">{L('Try it', 'Išbandyk')}</span>
                     </button>
                   ) : (
-                    <button onClick={() => setTryUp(u.id)} className="flex items-center gap-1 text-[11px] text-slate-500">
+                    <button onClick={() => setTryUp(u.id)} className="flex items-center gap-1 text-[11px] text-slate-500 text-left">
                       <Icon name="🔒" size={9} /> {g.text} <span className="ml-1 font-semibold text-[var(--mood)]">{L('Try it', 'Išbandyk')}</span>
                     </button>
                   )}
@@ -763,7 +804,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                   onClick={() => setTryEnv(tryEnv === e.id ? null : e.id)}
                   aria-label={`Preview ${e.name}`}
                 >
-                  <img src={garageSceneUrl(e.id, trophiesEarned(stats), myUpgrades)} alt="" className={`px-art w-full ${!mine && !g.ok ? 'opacity-50' : ''}`} draggable={false} />
+                  <img src={garageSceneUrl(e.id, trophiesEarned(stats), garageDecorOf(world, e.id))} alt="" className={`px-art w-full ${!mine && !g.ok ? 'opacity-50' : ''}`} draggable={false} />
                 </button>
                 <p className="mt-1.5 text-[13px] font-semibold text-white leading-tight">{e.name}</p>
                 <p className="text-[11px] text-slate-400 leading-snug">{e.blurb}</p>
