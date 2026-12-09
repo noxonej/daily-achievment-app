@@ -10,7 +10,9 @@ describe('tuning for every vehicle', () => {
   it('every vehicle has wheels, rim finish and underglow to tune', () => {
     for (const v of VEHICLES) {
       const kinds = partKinds(v);
-      for (const k of ['rim', 'rimColor', 'glow'] as const) expect(kinds, v.id).toContain(k);
+      // The light cycle's hubless wheels are part of its shell: it tunes its glow instead.
+      const hubless = v.art.type === 'two' && v.art.model === 'arc';
+      for (const k of hubless ? (['glow'] as const) : (['rim', 'rimColor', 'glow'] as const)) expect(kinds, v.id).toContain(k);
       // Each tab has at least two choices.
       for (const k of kinds) expect(PARTS.filter((p) => p.kind === k && fitsPart(v, p)).length, `${v.id} ${k}`).toBeGreaterThan(1);
     }

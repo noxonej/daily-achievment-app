@@ -439,6 +439,13 @@ const two = (model: string): VehicleArtRef => ({ type: 'two', model });
 export const VEHICLES: Vehicle[] = [
   // bicycles
   { id: 'v-bike', name: 'Dutchie', maker: 'City bike', cls: 'bicycle', rarity: 'common', blurb: 'Free, healthy, and always parks right outside.', unlock: free, paint: 'p-mint', art: two('citybike') },
+  // garage expansion (2026-12-09): a bike for every kind of rider
+  { id: 'bk-bmx', name: 'Hop 20', maker: 'BMX', cls: 'bicycle', rarity: 'common', blurb: 'Small wheels, big jumps. Pegs for tricks.', unlock: at(3, 300), paint: 'p-candyred', art: two('bmxbike') },
+  { id: 'bk-beach', name: 'Boardwalk', maker: 'Beach cruiser', cls: 'bicycle', rarity: 'common', blurb: 'Balloon tyres, wide bars, no hurry at all.', unlock: at(5, 500), paint: 'p-ice', art: two('beachbike') },
+  { id: 'bk-mtb', name: 'Ridge Trail', maker: 'Full-suspension mountain bike', cls: 'bicycle', rarity: 'rare', blurb: 'Soaks up roots and rocks. Earned on the trail: run 40 km.', unlock: at(9, 1200, km(40)), paint: 'p-ocean', art: two('mtbbike') },
+  { id: 'bk-fat', name: 'Snowpaw', maker: 'Fat bike', cls: 'bicycle', rarity: 'rare', blurb: 'Tyres as wide as your hand. Snow, sand, anything.', unlock: at(12, 1600), paint: 'p-burnt', art: two('fatbike') },
+  { id: 'bk-tt', name: 'Chrono TT', maker: 'Time-trial racer', cls: 'bicycle', rarity: 'epic', blurb: 'Disc wheel, tri-bars, every gram counted. Run 200 km to earn it.', unlock: at(22, 4200, km(200)), paint: 'p-arctic', art: two('ttbike') },
+  { id: 'bk-high', name: 'Ordinary 1885', maker: 'High-wheeler', cls: 'bicycle', rarity: 'epic', blurb: 'A giant front wheel and a saddle up in the sky. Brave riders only: 400 quests.', unlock: at(30, 5000, quests(400)), paint: 'p-champagne', art: two('highbike') },
   { id: 'v-racebike', name: 'Carbon Arrow', maker: 'Road racer', cls: 'bicycle', rarity: 'rare', blurb: 'Earned with your own legs: 100 km of running.', unlock: at(8, 1000, km(100)), paint: 'p-flame', art: two('racebike') },
   // e-scooters
   { id: 'sc-commute', name: 'Glide Lite', maker: 'Second-hand e-scooter', cls: 'escooter', rarity: 'common', blurb: 'A scratched deck and a full battery. Gets you to school.', unlock: at(2, effortPrice('easy', 0.5)), paint: 'p-mint', art: two('escooter') },
@@ -449,6 +456,13 @@ export const VEHICLES: Vehicle[] = [
   { id: 'mc-cafe', name: 'Brass Café 500', maker: 'Café racer', cls: 'motorcycle', rarity: 'rare', blurb: 'Hand-built look, wire wheels, megaphone pipe.', unlock: at(16, 2400, quests(150)), paint: 'p-forest', art: two('cafe') },
   { id: 'mc-adv', name: 'Ridgeline 690', maker: 'Adventure bike', cls: 'motorcycle', rarity: 'epic', blurb: 'Goes where the road ends.', unlock: at(24, 4200, km(50)), paint: 'p-orange', art: two('adventure') },
   { id: 'mc-sport', name: 'Veloce RR', maker: 'Superbike', cls: 'motorcycle', rarity: 'epic', blurb: 'Tucked in, chin on the tank.', unlock: at(32, 6500, streak(30)), paint: 'p-red', art: two('sport') },
+  // garage expansion (2026-12-09)
+  { id: 'mc-mx', name: 'Dirt Kid 250', maker: 'Motocross', cls: 'motorcycle', rarity: 'rare', blurb: 'Light, loud and made for jumps. Run 30 km to earn it.', unlock: at(14, 2000, km(30)), paint: 'p-yellow', art: two('mx') },
+  { id: 'mc-scrambler', name: 'Dune 400', maker: 'Scrambler', cls: 'motorcycle', rarity: 'rare', blurb: 'Block tyres, a high pipe and a flat bench. Road or dirt, who cares.', unlock: at(18, 2800, km(25)), paint: 'p-sand', art: two('scrambler') },
+  { id: 'mc-bobber', name: 'Iron Bob', maker: 'Bobber', cls: 'motorcycle', rarity: 'rare', blurb: 'Stripped to the bone: fat tyres, a solo seat and a springer fork. 200 quests.', unlock: at(22, 3600, quests(200)), paint: 'p-oxblood', art: two('bobber') },
+  { id: 'mc-tourer', name: 'Atlas GT', maker: 'Touring bike', cls: 'motorcycle', rarity: 'epic', blurb: 'Tall screen, side cases, a seat with a backrest. Rides across countries. 90 active days.', unlock: at(36, 9000, active(90)), paint: 'p-graphite', art: two('tourer') },
+  { id: 'mc-hyper', name: 'Furia 1000R', maker: 'Hyper superbike', cls: 'motorcycle', rarity: 'epic', blurb: 'Winglets, gold forged wheels, 220 hp. A long-term goal: 60 perfect days.', unlock: at(46, 16000, perfect(60)), paint: 'p-electric', art: two('hyper') },
+  { id: 'mc-arc', name: 'Neon Arc 88', maker: 'Light cycle', cls: 'motorcycle', rarity: 'legendary', blurb: 'One smooth shell over two hubless wheels that glow. Looks like it rode out of a video game. The rarest bike to save for.', unlock: at(35, 90000), paint: '#101219', art: two('arc') },
   { id: 'v-nightrider', name: 'Night Rider', maker: 'Cruiser', cls: 'motorcycle', rarity: 'epic', blurb: 'A chest-only chopper in deep galaxy purple.', unlock: chest, paint: 'p-galaxy', art: two('cruiser') },
   // cars
   // First cars for everyone (2026-12-08): the cheapest car was 3,000 coins at level 16. These are
@@ -456,6 +470,7 @@ export const VEHICLES: Vehicle[] = [
   { id: 'car-used-kei', name: 'Bento Classic', maker: 'Used kei car', cls: 'car', rarity: 'common', blurb: 'High mileage, one dent, runs forever. Your first set of keys.', unlock: at(6, effortPrice('medium', 0)), paint: 'p-cream', art: car('kei'), stats: { hp: 52, zeroTo100: 16.8, top: 125 } },
   { id: 'car-used-hatch', name: 'Pip (used)', maker: 'Used hatchback', cls: 'car', rarity: 'common', blurb: 'Someone loved it before you. Now it’s yours.', unlock: at(9, effortPrice('medium', 1)), paint: 'p-steel', art: car('hatch'), stats: { hp: 90, zeroTo100: 12.6, top: 170 } },
   { id: 'car-used-wagon', name: 'Fjord (used)', maker: 'Old family wagon', cls: 'car', rarity: 'rare', blurb: 'Fits a bike, a dog and three friends. Earned with 100 finished quests.', unlock: at(12, effortPrice('hard', 0), quests(100)), paint: 'p-sand', art: car('wagon'), stats: { hp: 140, zeroTo100: 10.9, top: 195 } },
+  { id: 'car-micro', name: 'Pebble EV', maker: 'Micro electric car', cls: 'car', rarity: 'common', blurb: 'Two seats, big windows, plugs into any socket. The cheapest new car in town.', unlock: at(7, effortPrice('medium', 0.5)), paint: 'p-lilac', art: car('micro'), stats: { hp: 45, zeroTo100: 15.5, top: 110 } },
   { id: 'v-hatch', name: 'Pip', maker: 'City hatchback', cls: 'car', rarity: 'rare', blurb: 'Your first car. Paid with a savings goal you reached.', unlock: at(18, 3500, saved(1)), paint: 'p-sky', art: car('hatch'), stats: { hp: 110, zeroTo100: 9.8, top: 185 } },
   { id: 'car-kei', name: 'Bento', maker: 'Kei city car', cls: 'car', rarity: 'rare', blurb: 'Tiny, cheerful, parks anywhere.', unlock: at(16, 3000), paint: 'p-mint', art: car('kei'), stats: { hp: 64, zeroTo100: 13.5, top: 140 } },
   { id: 'car-van', name: 'Wanderer', maker: 'Camper van', cls: 'car', rarity: 'rare', blurb: 'Sleep anywhere. Earned with 30 perfect days.', unlock: at(21, 4400, perfect(30)), paint: 'p-sand', art: car('van'), stats: { hp: 150, zeroTo100: 12.4, top: 160 } },
@@ -468,6 +483,12 @@ export const VEHICLES: Vehicle[] = [
   { id: 'v-coupe', name: 'Vela Coupe', maker: 'Sports coupe', cls: 'car', rarity: 'epic', blurb: 'Low, fast and gleaming.', unlock: at(30, 7000, streak(30)), paint: 'p-red', art: car('coupe'), stats: { hp: 340, zeroTo100: 5.1, top: 260 } },
   { id: 'car-tuner', name: 'Kaze R', maker: 'Street tuner', cls: 'car', rarity: 'epic', blurb: 'Big wing, mesh wheels, built in a garage at night.', unlock: at(34, 8500, perfect(30)), paint: 'p-yellow', art: car('tuner'), stats: { hp: 320, zeroTo100: 4.9, top: 255 } },
   { id: 'car-muscle', name: 'Thunder 68', maker: 'Muscle car', cls: 'car', rarity: 'epic', blurb: 'Long hood, loud heart. 500 quests to earn it.', unlock: at(38, 9500, quests(500)), paint: 'p-navy', art: car('muscle'), stats: { hp: 425, zeroTo100: 5.4, top: 240 } },
+  // garage expansion (2026-12-09)
+  { id: 'car-targa', name: 'Corsa Targa', maker: 'Targa sports car', cls: 'car', rarity: 'epic', blurb: 'Lift the roof panel off and drive in the sun. 21-day streak.', unlock: at(26, 6000, streak(21)), paint: 'p-papaya', art: car('targa'), stats: { hp: 310, zeroTo100: 5.2, top: 255 } },
+  { id: 'car-suv', name: 'Summit Reserve', maker: 'Luxury SUV', cls: 'car', rarity: 'epic', blurb: 'Big, quiet and very comfy. For people who reached 2 savings goals.', unlock: at(36, 9500, saved(2)), paint: 'p-obsidian', art: car('suv'), stats: { hp: 550, zeroTo100: 4.6, top: 250 } },
+  { id: 'car-gullwing', name: 'Ala 300', maker: 'Gullwing classic', cls: 'car', rarity: 'epic', blurb: 'A 1950s racer whose doors open upwards like wings. 60 perfect days.', unlock: at(44, 12000, perfect(60)), paint: 'p-silver', art: car('gullwing'), stats: { hp: 215, zeroTo100: 8.8, top: 260 } },
+  { id: 'car-limo', name: 'Sovereign L', maker: 'Limousine', cls: 'car', rarity: 'epic', blurb: 'Four doors on each side, a driver up front. Finish 4 big goals.', unlock: at(48, 15000, goals(4)), paint: 'p-midnight', art: car('limo'), stats: { hp: 400, zeroTo100: 6.9, top: 230 } },
+  { id: 'car-vortex', name: 'Vortex X', maker: 'Wedge supercar', cls: 'car', rarity: 'epic', blurb: 'Lower and sharper than anything on the road. 120 active days.', unlock: at(65, 26000, active(120)), paint: 'p-royal', art: car('vortex'), stats: { hp: 830, zeroTo100: 2.7, top: 350 } },
   { id: 'v-classic', name: 'Riviera Spider', maker: 'Classic convertible', cls: 'car', rarity: 'epic', blurb: 'Chrome, whitewalls and summer drives.', unlock: at(45, 10000, goals(5)), paint: 'p-cream', art: car('classic'), stats: { hp: 180, zeroTo100: 8.9, top: 200 } },
   { id: 'car-gt', name: 'Aurora GT', maker: 'Grand tourer', cls: 'car', rarity: 'epic', blurb: 'Crosses a continent in one go.', unlock: at(50, 14000, active(60)), paint: 'p-steel', art: car('gt'), stats: { hp: 560, zeroTo100: 3.9, top: 305 } },
   { id: 'v-super', name: 'Apex V12', maker: 'Supercar', cls: 'car', rarity: 'epic', blurb: 'For people who never gave up: 100 active days.', unlock: at(60, 18000, active(100)), paint: 'p-gold', art: car('super'), stats: { hp: 780, zeroTo100: 2.9, top: 340 } },
@@ -480,6 +501,7 @@ export const VEHICLES: Vehicle[] = [
   // Dream cars (2026-12-07): the most expensive things in the shop, bought with coins only, no chest needed.
   { id: 'car-aurelia', name: 'Aurelia Grand', maker: 'Grand luxury coupe', cls: 'car', rarity: 'legendary', blurb: 'Hand-stitched leather, a bonnet that goes on forever and a V12 that only whispers. A car you save up for.', unlock: at(25, 60000), paint: '#1f3a33', art: car('grand'), stats: { hp: 720, zeroTo100: 3.4, top: 330 } },
   { id: 'car-zenith', name: 'Zenith E-1', maker: 'Electric hypercar', cls: 'car', rarity: 'legendary', blurb: 'Four motors, 1,900 hp and no sound at all. Light bars front and back, a glow underneath. The top of the shop.', unlock: at(40, 120000), paint: '#e9eef5', art: car('zenith'), stats: { hp: 1900, zeroTo100: 1.9, top: 412 } },
+  { id: 'car-monolith', name: 'Monolith', maker: 'Long-tail dream car', cls: 'car', rarity: 'legendary', blurb: 'Almost one solid piece, a tail that goes on and on, a violet glow underneath. The biggest goal in Squzo.', unlock: at(55, 250000), paint: '#0e0f13', art: car('monolith'), stats: { hp: 2000, zeroTo100: 1.8, top: 440 } },
   { id: 'lg-nocturne', name: 'Nocturne', maker: 'Legendary · night cruiser', cls: 'legendary', rarity: 'legendary', blurb: 'Armoured, silent, with a jet turbine and a tail fin. Rules the city after dark.', unlock: legendary, paint: '#1c1d23', art: car('nocturne'), stats: { hp: 900, zeroTo100: 2.6, top: 330 }, xpBonus: 1 },
   { id: 'lg-quarter', name: 'Quarter King', maker: 'Legendary · drag muscle', cls: 'legendary', rarity: 'legendary', blurb: 'A supercharger through the hood and a wheelie bar. Ten seconds or less.', unlock: legendary, paint: '#121318', art: car('quarter'), stats: { hp: 900, zeroTo100: 2.4, top: 290 }, xpBonus: 1 },
   { id: 'lg-kaze', name: 'Midnight Kaze', maker: 'Legendary · street racer', cls: 'legendary', rarity: 'legendary', blurb: 'Widebody, underglow and a wild vinyl. Born on the night highway.', unlock: legendary, paint: '#2c3e8f', art: car('kaze'), stats: { hp: 650, zeroTo100: 3.1, top: 315 }, xpBonus: 1 },
@@ -631,6 +653,8 @@ export const PARTS: Part[] = [
   part('livery', 'coach', 'Coachbuilt', at(25, 4000), only('car-aurelia', 'A hand-painted two-tone with a gold crest, made for the Aurelia Grand.')),
   part('livery', 'apexline', 'Apex gold line', at(60, 5000), only('v-super', 'Gold chevrons on black, made for the Apex V12.')),
   part('livery', 'endurance', 'Endurance 24', at(70, 6000), only('car-proto', 'The 24-hour race look, made for the Volta LMP.')),
+  part('livery', 'strike', 'Lightning strike', at(65, 6500), only('car-vortex', 'A yellow lightning bolt down the whole flank, made for the Vortex X.')),
+  part('livery', 'void', 'Void lines', at(55, 12000), only('car-monolith', 'Deep black with cyan light lines, made for the Monolith.')),
   part('livery', 'stealth', 'Stealth plates', at(1, 2500), only('lg-nocturne', 'Faceted charcoal armour for the Nocturne.')),
   // Paint finishes: the same colour, a different surface.
   part('finish', 'gloss', 'Gloss', free),
@@ -687,6 +711,7 @@ export const PARTS: Part[] = [
   part('decal', 'race', 'Race band', at(16, 800)),
   part('decal', 'checker', 'Checker', at(18, 900)),
   part('decal', 'flame', 'Flames', at(22, 1300)),
+  part('decal', 'arc', 'Arc circuit', at(35, 7000), only('mc-arc', 'Glowing circuit lines that light up the shell, made for the Neon Arc 88.')),
   part('decal', 'corsa', 'Corsa gold', at(32, 3000), only('mc-sport', 'Gold band and the number 1, made for the Veloce RR.')),
   part('decal', 'bands', 'Frame bands', at(6, 250)),
   part('decal', 'team', 'Team colours', at(10, 450)),
@@ -712,7 +737,7 @@ export const GLOW_COLORS: Record<string, string> = { teal: '#22d3ee', pink: '#f4
  * for bicycles), and only the ones that make sense for that kind of bike. Works from the vehicle's
  * drawing, so new models only need a line in TWO_FAMILY.
  */
-type TwoFamily = 'street' | 'faired' | 'cruiser' | 'offroad' | 'scooter' | 'city' | 'road' | 'mtb' | 'bmx' | 'odd';
+type TwoFamily = 'street' | 'faired' | 'cruiser' | 'offroad' | 'touring' | 'mx' | 'light' | 'scooter' | 'city' | 'road' | 'mtb' | 'bmx' | 'odd';
 
 /** What kind of rider each two-wheeler drawing is. */
 const TWO_FAMILY: Record<string, TwoFamily> = {
@@ -725,6 +750,19 @@ const TWO_FAMILY: Record<string, TwoFamily> = {
   sport: 'faired',
   adventure: 'offroad',
   cruiser: 'cruiser',
+  // garage expansion (2026-12-09)
+  hyper: 'faired',
+  tourer: 'touring',
+  scrambler: 'offroad',
+  bobber: 'cruiser',
+  mx: 'mx',
+  arc: 'light',
+  mtbbike: 'mtb',
+  fatbike: 'mtb',
+  bmxbike: 'bmx',
+  ttbike: 'road',
+  beachbike: 'city',
+  highbike: 'odd',
 };
 
 const MOTO_RIMS = ['five', 'split', 'multi', 'rays', 'mesh', 'wire', 'turbine', 'aero', 'deep', 'race5', 'forged', 'track', 'hex', 'blade', 'halo', 'crown', 'dollar'];
@@ -770,6 +808,22 @@ const FAMILY_PARTS: Record<TwoFamily, Partial<Record<keyof CarMods, string[]>>> 
     screen: ['none', 'fly', 'smoke', 'tour'],
     decal: ['none', 'stripe', 'number', 'race', 'checker'],
   },
+  touring: {
+    exhaust: ['stock', 'short', 'twin', 'carbon', 'titanium'],
+    seat: ['stock', 'tan', 'oxblood', 'quilted', 'white'],
+    mirrors: ['none', 'round', 'square'],
+    decal: ['none', 'stripe', 'pin', 'race', 'checker'],
+  },
+  mx: {
+    exhaust: ['stock', 'short', 'carbon', 'titanium'],
+    bars: ['stock', 'tracker', 'flat'],
+    seat: ['stock', 'racing', 'white'],
+    decal: ['none', 'number', 'race', 'stripe', 'checker'],
+  },
+  // The light cycle has hubless glowing wheels: no rims to swap, the glow colours its lines.
+  light: {
+    decal: ['none', 'stripe', 'race'],
+  },
   scooter: {},
   city: {
     bars: ['stock', 'cruiser', 'riser', 'flat'],
@@ -806,6 +860,12 @@ const FAMILY_PARTS: Record<TwoFamily, Partial<Record<keyof CarMods, string[]>>> 
 const TWO_ALREADY: Record<string, Partial<Record<keyof CarMods, string[]>>> = {
   cafe: { exhaust: ['megaphone'], bars: ['clip'] },
   cruiser: { exhaust: ['fishtail'] },
+  mtbbike: { tyre: ['knobby'] },
+};
+
+/** Shared kinds a family can't take (the light cycle has no rims). */
+const FAMILY_SKIP: Partial<Record<TwoFamily, Array<keyof CarMods>>> = {
+  light: ['rim', 'rimColor'],
 };
 
 /** Which kind of rider a two-wheeler is, from its drawing. */
@@ -835,7 +895,8 @@ export function partKinds(v: Vehicle): Array<keyof CarMods> {
   const kind = twoKind(v);
   const fam = FAMILY_PARTS[twoFamily(v)];
   const base = kind === 'bicycle' ? BIKE_KINDS : kind === 'escooter' ? SCOOTER_KINDS : MOTO_KINDS;
-  return base.filter((k) => SHARED_KINDS.has(k) || (fam[k]?.length ?? 0) > 1);
+  const skip = FAMILY_SKIP[twoFamily(v)] ?? [];
+  return base.filter((k) => !skip.includes(k) && (SHARED_KINDS.has(k) || (fam[k]?.length ?? 0) > 1));
 }
 
 /** Does this part make sense on this vehicle at all (bought or not)? */
@@ -871,6 +932,18 @@ const TWO_FACTORY: Record<string, { rim: string; rimColor: string }> = {
   sport: { rim: 'split', rimColor: 'black' },
   adventure: { rim: 'wire', rimColor: 'black' },
   cruiser: { rim: 'turbine', rimColor: 'silver' },
+  hyper: { rim: 'forged', rimColor: 'gold' },
+  tourer: { rim: 'five', rimColor: 'black' },
+  scrambler: { rim: 'wire', rimColor: 'black' },
+  bobber: { rim: 'multi', rimColor: 'black' },
+  mx: { rim: 'wire', rimColor: 'black' },
+  arc: { rim: 'hubless', rimColor: 'glow' },
+  mtbbike: { rim: 'wire', rimColor: 'black' },
+  bmxbike: { rim: 'wire', rimColor: 'silver' },
+  ttbike: { rim: 'disc', rimColor: 'black' },
+  fatbike: { rim: 'wire', rimColor: 'silver' },
+  highbike: { rim: 'wire', rimColor: 'black' },
+  beachbike: { rim: 'wire', rimColor: 'silver' },
 };
 
 /** Factory parts of a vehicle (from its drawing). */
