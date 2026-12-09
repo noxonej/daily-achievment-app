@@ -21,6 +21,10 @@ export const DAILY5_COUNT = 5;
 export const INTERVALS = [1, 3, 7, 14, 30] as const;
 export const COINS_PER_RIGHT = 3;
 export const COINS_FINISH = 10;
+/** Extra coins when all five are right (2026-12-09). */
+export const PERFECT_BONUS = 10;
+/** How many finished quiz days are remembered for streaks (the full day records only keep 60 days). */
+const FIN_KEEP = 400;
 
 export interface QuizCard {
   /** Right answers in a row (0 after a wrong one). */
@@ -47,6 +51,19 @@ export interface QuizDay {
 export interface QuizState {
   cards: Record<string, QuizCard>;
   days: Record<string, QuizDay>;
+  /**
+   * Every day a Daily 5 was finished (2026-12-09), sorted, the last 400. The full day records above
+   * are trimmed after 60 days, so without this a 60- or 100-day streak could never be counted.
+   */
+  fin?: string[];
+  /** Best quiz streak ever (it stays even if the streak breaks). */
+  best?: number;
+  /** Days with all five right. */
+  perfect?: number;
+  /** Streak rewards collected: milestone days → the day it was collected (see quizRewards.ts). */
+  claimed?: Record<string, string>;
+  /** What the server counted (functions/quiz.js), when signed in: its streak and best. */
+  server?: { streak: number; best: number; at: number };
 }
 
 export const LEARN: DiscoverQuest[] = DISCOVER.filter((d) => !!d.learn);
@@ -127,11 +144,15 @@ export function nextCard(card: QuizCard | undefined, right: boolean, day: string
   return { box, due: addDaysToKey(day, gap), right: (card?.right ?? 0) + (right ? 1 : 0), wrong: (card?.wrong ?? 0) + (right ? 0 : 1) };
 }
 
-/** Coins for a finished day: a few per right answer plus a finishing bonus. */
+/** Coins for a finished day: a few per right answer, a finishing bonus, and more if all are right. */
 export function daily5Coins(day: QuizDay | undefined): number {
   if (!day || day.answers.length < day.ids.length) return 0;
-  return day.answers.filter((a) => a.right).length * COINS_PER_RIGHT + COINS_FINISH;
+  const right = day.answers.filter((a) => a.right).length;
+  return right * COINS_PER_RIGHT + COINS_FINISH + (isPerfect(day) ? PERFECT_BONUS : 0);
 }
+
+export const isFinished = (day: QuizDay | undefined) => !!day && day.ids.length > 0 && day.answers.length >= day.ids.length;
+export const isPerfect = (day: QuizDay | undefined) => isFinished(day) && day!.answers.every((a) => a.right);
 
 /** Answer one of today's questions. Returns the same object when the answer doesn't count. */
 export function answerDaily5(quiz: QuizState | undefined, day: string, id: string, choice: number, sure?: boolean, seed = ''): QuizState | undefined {
@@ -142,10 +163,19 @@ export function answerDaily5(quiz: QuizState | undefined, day: string, id: strin
   if (!today.ids.includes(id) || today.answers.some((a) => a.id === id)) return quiz;
   const right = choice === lesson.answer;
   const answers = [...today.answers, { id, choice, right, ...(sure === undefined ? {} : { sure }) }];
-  return {
+  const rec = { ...today, answers };
+  const next: QuizState = {
+    ...base,
     cards: { ...base.cards, [id]: nextCard(base.cards[id], right, day) },
-    days: trimDays({ ...base.days, [day]: { ...today, answers } }, day),
+    days: trimDays({ ...base.days, [day]: rec }, day),
   };
+  // The day is done: remember it for streaks, and update the best streak and perfect days.
+  if (isFinished(rec) && !(base.fin ?? []).includes(day)) {
+    next.fin = [...(base.fin ?? []), day].sort().slice(-FIN_KEEP);
+    next.best = Math.max(base.best ?? 0, quizStreak(next, day));
+    if (isPerfect(rec)) next.perfect = (base.perfect ?? 0) + 1;
+  }
+  return next;
 }
 
 function trimDays(days: Record<string, QuizDay>, day: string): Record<string, QuizDay> {
@@ -154,12 +184,10 @@ function trimDays(days: Record<string, QuizDay>, day: string): Record<string, Qu
 
 /** Days in a row with a finished Daily 5. Weekends are shielded: a missed Saturday or Sunday doesn't break it. */
 export function quizStreak(quiz: QuizState | undefined, today: string): number {
-  const finished = (d: string) => {
-    const q = quiz?.days[d];
-    return !!q && q.answers.length >= q.ids.length;
-  };
+  const fin = new Set(quiz?.fin ?? []);
+  const finished = (d: string) => fin.has(d) || isFinished(quiz?.days[d]);
   let n = finished(today) ? 1 : 0;
-  for (let i = 1; i < 400; i++) {
+  for (let i = 1; i < 420; i++) {
     const d = addDaysToKey(today, -i);
     if (finished(d)) n++;
     else {

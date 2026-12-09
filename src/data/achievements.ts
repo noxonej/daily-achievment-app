@@ -79,4 +79,15 @@ export const ACHIEVEMENTS: Achievement[] = [
   threshold('mood-100', 'Know Yourself', 'Check in your mood on 100 days.', '😊', 'gold', 'Life', 'moodDays', 100),
   threshold('chest-10', 'Treasure Hunter', 'Open 10 chests.', '🎁', 'silver', 'Collection', 'chestsOpened', 10),
   threshold('chest-50', 'Loot Goblin', 'Open 50 chests.', '👑', 'gold', 'Collection', 'chestsOpened', 50),
+
+  // Daily 5 quiz (2026-12-09). Weekends never break a quiz streak. The 30, 60 and 100 day badges
+  // can only be shown to friends once the server counted those days too (firestore.rules).
+  threshold('quiz-first', 'Curious Mind', 'Finish your first Daily 5 quiz.', '💡', 'bronze', 'Quiz', 'quizDays', 1),
+  threshold('quiz-streak-7', 'Sharp Week', 'Do the Daily 5 seven days in a row.', '🧩', 'bronze', 'Quiz', 'quizBest', 7),
+  threshold('quiz-streak-14', 'Thinker', 'Do the Daily 5 fourteen days in a row.', '🤓', 'silver', 'Quiz', 'quizBest', 14),
+  threshold('quiz-perfect-10', 'Flawless Five', 'Get all five right on 10 days.', '✨', 'silver', 'Quiz', 'quizPerfect', 10),
+  threshold('quiz-streak-30', 'Scholar', 'Do the Daily 5 thirty days in a row.', '🎓', 'gold', 'Quiz', 'quizBest', 30),
+  threshold('quiz-days-50', 'Lifelong Learner', 'Finish 50 Daily 5 quizzes.', '📚', 'gold', 'Quiz', 'quizDays', 50),
+  threshold('quiz-streak-60', 'Sage', 'Do the Daily 5 sixty days in a row.', '🦉', 'platinum', 'Quiz', 'quizBest', 60),
+  threshold('quiz-streak-100', 'Mastermind', 'Do the Daily 5 a hundred days in a row.', '🧠', 'legend', 'Quiz', 'quizBest', 100),
 ];

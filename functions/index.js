@@ -69,3 +69,18 @@ exports.checkPhoto = onCall({ memory: '256MiB', maxInstances: 10, timeoutSeconds
   }
   return checkPhotoProof({ db: getFirestore(), client: key ? anthropic : null, uid, data: req.data, nowMs: Date.now() });
 });
+
+/**
+ * Daily 5 quiz streak count (2026-12-09, see quiz.js). Signed-in users only. The app calls it once a
+ * day after the fifth answer; the rare streak rewards and badges rely on this count.
+ */
+const { validateQuizDay, applyQuizDay } = require('./quiz');
+
+exports.claimQuizDay = onCall({ memory: '256MiB', maxInstances: 10, timeoutSeconds: 20 }, async (req) => {
+  const uid = req.auth && req.auth.uid;
+  if (!uid) throw new HttpsError('unauthenticated', 'Sign in first.');
+  require('firebase-functions/logger').info('claimQuizDay appcheck', { verified: !!req.app });
+  const v = validateQuizDay(req.data, Date.now());
+  if (!v.ok) return { ok: false, reason: v.reason };
+  return applyQuizDay(getFirestore(), uid, v.claim, FieldValue.serverTimestamp());
+});

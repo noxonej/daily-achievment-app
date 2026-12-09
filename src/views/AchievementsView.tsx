@@ -3,7 +3,7 @@ import { ACHIEVEMENTS } from '../data/achievements';
 import { AchievementBadge } from '../components/AchievementBadge';
 import { ProgressBar } from '../components/ProgressBar';
 
-const CATEGORY_ORDER = ['Quests', 'Streaks', 'Perfection', 'Levels', 'Goals', 'Consistency'];
+const CATEGORY_ORDER = ['Quests', 'Streaks', 'Quiz', 'Perfection', 'Levels', 'Goals', 'Consistency'];
 
 export function AchievementsView({ embedded = false }: { embedded?: boolean } = {}) {
   const { state, stats } = useApp();

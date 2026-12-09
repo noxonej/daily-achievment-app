@@ -123,7 +123,20 @@ service cloud.firestore {
         && optStr('look', 4000) && optStr('featured', 200) && optStr('room', 8000) && optStr('garage', 3000) && optStr('cars', 1500)
         && optNum('level', 0, 200) && optNum('xp', 0, 100000000) && optNum('streak', 0, 3650) && optNum('best', 0, 3650)
         && optNum('quests', 0, 1000000) && optNum('perfect', 0, 100000) && optNum('badges', 0, 500)
-        && optNum('at', 0, 4102444800000);
+        && optNum('at', 0, 4102444800000)
+        && quizBadgesCounted();
+    }
+    // The rare Daily 5 badges (30, 60, 100 days in a row) can be featured only when the server
+    // counted that streak (quiz/{uid}.best, written by claimQuizDay), so they can't be faked.
+    function quizBest() {
+      return exists(/databases/$(db)/documents/quiz/$(me())) ? get(/databases/$(db)/documents/quiz/$(me())).data.best : 0;
+    }
+    function quizBadgesCounted() {
+      return !('featured' in d()) || (
+        (!d().featured.matches('.*quiz-streak-30.*') || quizBest() >= 30)
+        && (!d().featured.matches('.*quiz-streak-60.*') || quizBest() >= 60)
+        && (!d().featured.matches('.*quiz-streak-100.*') || quizBest() >= 100)
+      );
     }
     match /showcase/{uid} {
       allow get: if signedIn() && (me() == uid || (!blocked(uid, me()) && (resource.data.who == 'everyone' || friendOf(uid))));
@@ -204,6 +217,11 @@ service cloud.firestore {
     }
     match /claims/{uid}/days/{day} {
       allow get: if signedIn() && me() == uid;
+    }
+    // Daily 5 quiz streak count (2026-12-09): written only by the claimQuizDay Cloud Function. You can
+    // read yours and delete it (account erase); nobody can write it from the app.
+    match /quiz/{uid} {
+      allow get, delete: if signedIn() && me() == uid;
     }
 
     // Weekly friends competition (task 7, functions/weekly.js). Only the server writes scores and

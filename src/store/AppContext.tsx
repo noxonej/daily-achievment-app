@@ -6,6 +6,7 @@ import { computeDerivedStats } from '../lib/stats';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { todayKey } from '../lib/date';
 import { giftsFor } from '../lib/gifts';
+import { syncQuiz } from '../lib/quizClaims';
 import { flushClaims, queueClaims } from '../lib/claims';
 import { listAccounts } from '../lib/accounts';
 import { rescueUnreadable, snapshotDaily, writeSave } from '../lib/safeStorage';
@@ -108,6 +109,25 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       window.removeEventListener('online', run);
     };
   }, [storageKey, todayLog]);
+
+  // Daily 5 streak server count (2026-12-09, lib/quizClaims.ts): a finished quiz day is sent once;
+  // the server's streak and best come back for the rare streak rewards and badges.
+  const quizToday = state.quiz?.days[todayKey()];
+  const quizDone = !!quizToday && quizToday.answers.length >= quizToday.ids.length;
+  useEffect(() => {
+    const accountId = listAccounts().find((a) => a.storageKey === storageKey)?.id;
+    if (!accountId) return;
+    const run = () =>
+      void syncQuiz(accountId, claimState.current.quiz).then((c) => {
+        if (c) dispatch({ type: 'QUIZ_SERVER', streak: c.streak, best: c.best });
+      });
+    const id = setTimeout(run, 1200);
+    window.addEventListener('online', run);
+    return () => {
+      clearTimeout(id);
+      window.removeEventListener('online', run);
+    };
+  }, [storageKey, quizDone]);
 
   const [saveFailed, setSaveFailed] = useState(false);
   // Saving (2026-11-25): turning the whole save into text and writing it to the phone's storage

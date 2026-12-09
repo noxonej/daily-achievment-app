@@ -13,7 +13,9 @@ export type Unlock =
   /** Only from the daily box, at a very small chance. */
   | { kind: 'box' }
   /** Only by inviting a friend who sticks around for 3 days (B6), or being invited. */
-  | { kind: 'invite' };
+  | { kind: 'invite' }
+  /** Only from Daily 5 quiz streaks (lib/quizRewards.ts): this many quiz days in a row. */
+  | { kind: 'quiz'; days: number };
 
 export interface AvatarItem {
   id: string;
@@ -371,6 +373,12 @@ export const AVATAR_ITEMS: AvatarItem[] = [
   { id: 'pet-goldphoenix', slot: 'pet', name: 'Golden phoenix', rarity: 'mythic', unlock: box, style: 'phoenix', c1: '#facc15' },
   { id: 'exp-cosmic', slot: 'expression', name: 'Cosmic eyes', rarity: 'mythic', unlock: box, style: 'cosmic' },
   { id: 'skin-prism', slot: 'skin', name: 'Prism', rarity: 'mythic', unlock: box, style: 'skin', c1: '#d8b4fe' },
+
+  // Daily 5 quiz streak exclusives (2026-12-09): never in the shop, chests or the box.
+  { id: 'face-thinker', slot: 'face', name: 'Thinker specs', rarity: 'rare', unlock: { kind: 'quiz', days: 14 }, style: 'thinker', c1: '#facc15', c2: '#7c3aed' },
+  { id: 'hw-scholar', slot: 'headwear', name: 'Scholar cap', rarity: 'epic', unlock: { kind: 'quiz', days: 30 }, style: 'scholar', c1: '#5b21b6', c2: '#3b0764' },
+  { id: 'pet-sageowl', slot: 'pet', name: 'Sage owl', rarity: 'legendary', unlock: { kind: 'quiz', days: 60 }, style: 'sageowl', c1: '#8b6cf0' },
+  { id: 'hw-goldscholar', slot: 'headwear', name: 'Golden scholar cap', rarity: 'mythic', unlock: { kind: 'quiz', days: 100 }, style: 'scholar', c1: '#facc15', c2: '#a16207' },
 ];
 
 export const AVATAR_SLOTS: Array<{ id: AvatarSlot; label: string; icon: string }> = [

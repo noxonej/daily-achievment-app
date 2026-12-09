@@ -1,6 +1,7 @@
 import type { AppState, CarMods, DerivedStats, PlacedDecor, ShowcasePrefs, WorldState } from './types';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { TIER_ORDER } from './achievementTiers';
+import { SERVER_BADGES } from './quizRewards';
 import {
   DECOR,
   GARAGE_ENVS,
@@ -82,8 +83,11 @@ export interface Showcase {
 const tierRank = (id: string) => TIER_ORDER.indexOf(ACHIEVEMENTS.find((a) => a.id === id)?.tier ?? 'bronze');
 
 /** Your featured badges: the ones you picked, else your three best (highest tier, newest first). */
-export function featuredBadges(state: Pick<AppState, 'showcase' | 'unlockedAchievements'>): string[] {
-  const earned = state.unlockedAchievements.filter((a) => ACHIEVEMENTS.some((x) => x.id === a.id));
+export function featuredBadges(state: Pick<AppState, 'showcase' | 'unlockedAchievements'> & { quiz?: AppState['quiz'] }): string[] {
+  // Rare quiz badges are shown to others only once the server counted the days (firestore.rules
+  // refuses them otherwise, which would stop the whole showcase from saving).
+  const serverBest = state.quiz?.server?.best ?? 0;
+  const earned = state.unlockedAchievements.filter((a) => ACHIEVEMENTS.some((x) => x.id === a.id) && !(SERVER_BADGES[a.id] > serverBest));
   const ids = new Set(earned.map((a) => a.id));
   const picked = (state.showcase?.featured ?? []).filter((id) => ids.has(id)).slice(0, 3);
   if (picked.length) return picked;
