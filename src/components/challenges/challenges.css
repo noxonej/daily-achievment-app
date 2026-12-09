@@ -45,32 +45,37 @@
 .fav-option.is-on { background: color-mix(in oklab, var(--cat) 22%, transparent); border-color: var(--cat); color: var(--color-white); }
 .fav-option svg, .fav-option img { color: var(--cat); }
 
-/* Weekly and monthly challenges */
+/* Weekly and monthly challenges.
+   Colour fix (2026-12-09): the cards were fully tinted in bright category colours (orange, yellow,
+   pink...), which clashed with Squzo's calm Dark/Light palette. Now they share the plain surface of
+   the Today stat groups, and only the icon tile and the progress bar carry the stat colour (--cat). */
 .period-challenges { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
-.period-card { min-width: 0; }
 .period-card {
-  border-radius: 1rem; padding: 0.85rem 0.95rem 0.75rem;
-  background: color-mix(in oklab, var(--cat) 6%, color-mix(in oklab, var(--color-white) 3%, transparent));
-  border: 1px solid color-mix(in oklab, var(--cat) 22%, transparent);
+  min-width: 0; border-radius: 18px; padding: 0.85rem 0.95rem 0.75rem;
+  background: color-mix(in oklab, var(--color-white) 3.5%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-white) 8%, transparent);
+  transition: border-color 0.2s ease;
 }
-.period-card.is-ready { border-color: color-mix(in oklab, var(--cat) 60%, transparent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--cat) 25%, transparent), 0 6px 24px -12px var(--cat); }
-.period-card.is-claimed { opacity: 0.75; }
+.period-card.is-ready { border-color: color-mix(in oklab, var(--color-amber-400) 55%, transparent); }
+.period-card.is-claimed { opacity: 0.7; }
 .period-card__icon {
-  flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 0.7rem;
+  flex-shrink: 0; width: 2.25rem; height: 2.25rem; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
   color: var(--cat); background: color-mix(in oklab, var(--cat) 14%, transparent);
 }
-.period-card__kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cat); }
+.period-card.is-claimed .period-card__icon { color: var(--color-emerald-300); background: color-mix(in oklab, var(--color-emerald-400) 16%, transparent); }
+.period-card__kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-slate-400); }
 .period-card__title { margin-top: 1px; font-weight: 700; font-size: 15px; line-height: 1.25; color: var(--color-white); }
 .period-card__what { margin-top: 2px; font-size: 12px; color: var(--color-slate-400); }
 .period-card__xp { flex-shrink: 0; font-size: 11px; font-weight: 800; color: var(--color-amber-300); }
 .period-card__bar { margin-top: 0.65rem; height: 6px; border-radius: 6px; overflow: hidden; background: color-mix(in oklab, var(--color-white) 8%, transparent); }
 .period-card__bar > span { display: block; height: 100%; border-radius: inherit; background: var(--cat); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.period-card.is-claimed .period-card__bar > span { background: var(--color-emerald-400); }
 .period-card__foot { margin-top: 0.45rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 12px; font-weight: 600; color: var(--color-slate-300); }
 .period-card__done { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--color-emerald-300); }
 .period-card__collect {
   border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 12px; font-weight: 800;
-  color: #0b1220; background: var(--cat);
+  color: #fff; background: var(--color-amber-600);
   animation: period-pulse 1.8s ease-in-out infinite;
 }
 .period-card__collect:active { transform: scale(0.96); }
@@ -81,6 +86,11 @@
 }
 .period-challenges.is-compact .period-card { padding: 0.7rem 0.85rem 0.6rem; }
 
-/* Light mode: darker category ink on pale cards. */
-:root[data-theme='light'] :is(.challenge__cat, .period-card__kicker, .challenge__favtag) { color: color-mix(in oklab, var(--cat) 70%, black); }
-:root[data-theme='light'] .period-card__icon { color: color-mix(in oklab, var(--cat) 70%, black); }
+/* Light mode: white cards like the stat groups, darker ink so small text stays readable. */
+:root[data-theme='light'] :is(.challenge__cat, .challenge__favtag) { color: color-mix(in oklab, var(--cat) 70%, black); }
+:root[data-theme='light'] .period-card { background: #ffffff; border-color: rgba(16, 24, 40, 0.08); }
+:root[data-theme='light'] .period-card.is-ready { border-color: color-mix(in oklab, var(--color-amber-500) 60%, transparent); }
+:root[data-theme='light'] .period-card__icon { color: color-mix(in oklab, var(--cat) 75%, black); background: color-mix(in oklab, var(--cat) 16%, transparent); }
+:root[data-theme='light'] .period-card__kicker { color: var(--color-slate-500); }
+:root[data-theme='light'] .period-card__title { color: #10161f; }
+:root[data-theme='light'] .period-card.is-claimed .period-card__icon { color: var(--color-emerald-600); background: color-mix(in oklab, var(--color-emerald-400) 16%, transparent); }

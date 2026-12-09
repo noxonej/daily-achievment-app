@@ -53,7 +53,14 @@ export const WEEKLY_XP: Record<Tier, number> = { 0: 40, 1: 60, 2: 80, 3: 100 };
 export const MONTHLY_XP: Record<Tier, number> = { 0: 100, 1: 140, 2: 170, 3: 200 };
 
 export const ix = (lang: string | undefined) => ((lang ?? '').toLowerCase().startsWith('lt') ? 1 : 0);
-export const tx = (t: T2, lang: string | undefined, n?: number) => t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US'));
+export const tx = (t: T2, lang: string | undefined, n?: number) => {
+  const out = t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US'));
+  if (n !== 1) return out;
+  // "on 1 days" reads wrong: use the singular when the number is one.
+  return ix(lang)
+    ? out.replace(/\b1 (dienas|dienų)/, '1 dieną').replace(/\b1 vakarus/, '1 vakarą')
+    : out.replace(/\b1 (day|night|page|minute)s\b/, '1 $1');
+};
 
 /** Small seeded random numbers (mulberry32). */
 export function seeded(seed: string): () => number {
