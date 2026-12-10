@@ -115,6 +115,36 @@ function lidOpen(px: Px, l: Look) {
   for (let i = x0 + 2; i <= x1 + 2; i++) px.set(i, top - 1, r[5]);
 }
 
+/**
+ * In-between frame (2026-12-10): the lid half way up on its hinge, tipped towards you. You see the
+ * front lip on top and the underside below it, lit by the glow inside. Shown for a few frames
+ * between the closed lid and the open one, so the lid really swings instead of popping.
+ */
+function lidMid(px: Px, l: Look) {
+  const r = ramp(l.body);
+  const g = ramp(l.trim);
+  const { x, w, dx, dy } = B;
+  const hy = B.y - dy; // hinge line
+  const x0 = x + dx - 1;
+  const x1 = x + w + dx + 1;
+  const top = hy - 8; // underside reaches up to here
+  const lean = -4; // the free edge comes forward (left/down in this 3/4 view)
+  // the underside, catching the light from the box (brightest near the opening)
+  face(px, [[x0, hy], [x1, hy], [x1 + lean, top], [x0 + lean, top]], (fx, fy) => {
+    const t = (hy - fy) / (hy - top);
+    const shift = Math.round(t * lean);
+    if (fx <= x0 + shift + 1 || fx >= x1 + shift - 1) return g[4];
+    return mixHex(r[2], '#ffe2a0', Math.max(0, 0.55 - t * 0.45));
+  });
+  // the front lip, now facing up: lacquer with its brass band
+  const lip = 4;
+  face(px, [[x0 + lean, top], [x1 + lean, top], [x1 + lean, top - lip], [x0 + lean, top - lip]], (_fx, fy) =>
+    fy === top - lip ? g[6] : fy === top - 1 ? g[3] : fy === top - 2 ? g[5] : r[4],
+  );
+  bracket(px, x0 + lean, top - lip, 1, 1, l.trim);
+  bracket(px, x1 + lean - 1, top - lip, -1, 1, l.trim);
+}
+
 function latch(px: Px, l: Look) {
   const g = ramp(l.trim);
   const cx = B.x + Math.floor(B.w / 2);
@@ -147,7 +177,7 @@ function single(draw: (px: Px) => void, outline = true): Px {
   return px;
 }
 
-export type GiftPart = 'base' | 'lid' | 'lidOpen' | 'latch' | 'seam' | 'plinth';
+export type GiftPart = 'base' | 'lid' | 'lidMid' | 'lidOpen' | 'latch' | 'seam' | 'plinth';
 
 export function giftPart(part: GiftPart, opts: { locked?: boolean; open?: boolean } = {}): Px {
   const l = look(opts.locked);
@@ -156,6 +186,8 @@ export function giftPart(part: GiftPart, opts: { locked?: boolean; open?: boolea
       return single((px) => body(px, l, !!opts.open));
     case 'lid':
       return single((px) => lid(px, l));
+    case 'lidMid':
+      return single((px) => lidMid(px, l));
     case 'lidOpen':
       return single((px) => lidOpen(px, l));
     case 'latch':

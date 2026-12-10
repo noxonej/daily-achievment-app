@@ -19,6 +19,7 @@ import { Icon } from './Icon';
 import { PARTS, boxParts, worldOf } from '../world/catalog';
 import { finishThumb, rimThumb } from '../world/px/sprite';
 import { Gift } from './fx/Gift';
+import { giftUrl } from './fx/GiftSprite';
 import { OpenBurst, PrizeHalo, StageLight } from './fx/RewardFx';
 
 /** The daily box art (kept for other screens): the pixel gift on its plinth. */
@@ -88,6 +89,11 @@ export function DailyBoxCard() {
 
 type Phase = 'charge' | 'burst' | 'reveal' | 'collect';
 
+/** When each knock of the build-up starts, as a share of the build-up (must match gift-knock-* in index.css). */
+const KNOCKS: Record<'everyday' | 'rare' | 'mythic', number[]> = { everyday: [0.18, 0.46], rare: [0.12, 0.34, 0.56], mythic: [0.08, 0.26, 0.44, 0.62] };
+/** The open moment: hit-frame, three lid frames and the debris, before the prize rises. */
+const BURST_MS = 460;
+
 const reduced = () => document.documentElement.dataset.motion === 'reduce' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -119,15 +125,29 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
       dispatch({ type: 'OPEN_DAILY_BOX', reward });
     }
     if (phase !== 'charge') return;
-    try {
-      navigator.vibrate?.(Array.from({ length: T.shakes }, (_, i) => [18 + i * 6, 70]).flat());
-    } catch {
-      // optional
+    // Draw and decode the open-crate frames now, so the burst itself never waits on them.
+    for (const u of [giftUrl('lidMid'), giftUrl('lidOpen'), giftUrl('base', { open: true })]) {
+      const img = new Image();
+      img.src = u;
+      img.decode?.().catch(() => {});
     }
+    const buzz = (ms: number, pattern: number | number[]) =>
+      timers.current.push(
+        window.setTimeout(() => {
+          try {
+            navigator.vibrate?.(pattern);
+          } catch {
+            // optional
+          }
+        }, ms),
+      );
+    // a tap on the phone each time the crate lands, then a thump when it bursts open
+    KNOCKS[tier].forEach((k, i) => buzz(charge * (k + 0.07), 16 + i * 8));
+    buzz(charge, tier === 'mythic' ? [50, 40, 80] : 45);
     const at = (ms: number, p: Phase) => timers.current.push(window.setTimeout(() => setPhase(p), ms));
     at(charge, 'burst');
-    at(charge + 380, 'reveal');
-    at(charge + 380 + (tier === 'mythic' ? 1300 : tier === 'rare' ? 700 : 450), 'collect');
+    at(charge + BURST_MS, 'reveal');
+    at(charge + BURST_MS + (tier === 'mythic' ? 1300 : tier === 'rare' ? 700 : 450), 'collect');
     return () => timers.current.forEach(clearTimeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -157,6 +177,7 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
     >
       <StageLight tint={T.hex} lit={phase !== 'charge'} />
       <span className="box-stage-floor" aria-hidden="true" />
+      <span className={`box-vignette ${phase === 'charge' ? 'on' : phase === 'burst' ? 'off' : ''}`} aria-hidden="true" />
       <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] inset-x-3 flex items-center justify-between">
         <button onClick={(e) => (e.stopPropagation(), setOdds(true))} aria-label={L('Box odds', 'Dėžutės tikimybės')} className="w-11 h-11 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
           <Icon name="ℹ" size={20} />
@@ -173,10 +194,15 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
       </div>
 
       {/* One cell: the crate stays, the prize rises out of it. */}
-      <div className="box-cell relative grid place-items-center" aria-live="polite">
+      <div className={`box-cell relative grid place-items-center ${phase === 'charge' ? 'cam-charge' : phase === 'burst' ? 'cam-burst' : ''}`} aria-live="polite">
         {shown && tier !== 'everyday' && <span className="box-rays [grid-area:1/1]" aria-hidden="true" />}
+        {!shown && <span className={`box-aura ${phase === 'charge' ? 'on' : 'flare'}`} aria-hidden="true" />}
         <div className={`box-gift [grid-area:1/1] ${shown ? 'is-done' : ''}`}>
           {phase === 'burst' && <OpenBurst color={T.hex} coins={coins ? 10 : 0} />}
+          {/* pixel debris thrown out of the crate's mouth the moment it opens */}
+          <span className="pointer-events-none absolute -inset-[140px]" aria-hidden="true">
+            <PixelBurst colors={[T.hex, '#ffffff', '#fff3c4']} count={tier === 'mythic' ? 48 : tier === 'rare' ? 32 : 20} y={0.47} fire={phase === 'charge' ? 0 : 1} />
+          </span>
           <Gift size={220} phase={phase === 'charge' ? 'charge' : shown ? 'opened' : 'open'} />
         </div>
         {shown && (
@@ -196,7 +222,7 @@ export function BoxOpening({ onClose }: { onClose: () => void }) {
         )}
       </div>
 
-      <div className={`mt-6 min-h-[168px] flex flex-col items-center text-center transition-opacity duration-200 ${shown ? 'opacity-100' : 'opacity-0'}`}>
+      <div className={`box-copy mt-6 min-h-[168px] flex flex-col items-center text-center ${shown ? 'on' : 'opacity-0'}`}>
         <p className="px-label text-[10px]" style={{ color: T.hex }}>{item ? L('Mythic · daily box exclusive', 'Mitinis · tik iš dienos dėžutės') : tierLabel(tier)}</p>
         <p className="font-display text-3xl font-semibold text-white mt-2">{item ? item.name : coins ? <CountUp to={coins} run={phase === 'collect'} /> : info.title}</p>
         <p className="text-sm text-slate-300 mt-1.5 max-w-xs">{info.text}</p>
