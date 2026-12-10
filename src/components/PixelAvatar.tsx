@@ -1684,6 +1684,97 @@ export function petPixels(itemId: string, step = 0): (string | null)[][] | null 
   return out;
 }
 
+/* -------------------------------------------------------- pet animation frames (2026-12-10) */
+
+/**
+ * Where each pet's eyes are, so it can blink, nap and smile: the sprite row, the eye colour
+ * letter and the letter a shut eye turns into. Pets without real eyes (butterfly, flip phone)
+ * just don't blink.
+ */
+const PET_EYES: Record<string, { row: number; eye: string; shut: string }> = {
+  cat: { row: 4, eye: 'K', shut: 'd' },
+  puppy: { row: 3, eye: 'K', shut: 'd' },
+  bird: { row: 2, eye: 'K', shut: 'd' },
+  robot: { row: 3, eye: 'B', shut: 'K' },
+  slime: { row: 5, eye: 'K', shut: 'd' },
+  dragon: { row: 3, eye: 'K', shut: 'd' },
+  frog: { row: 2, eye: 'K', shut: 'C' },
+  bunnypet: { row: 4, eye: 'K', shut: 'd' },
+  penguin: { row: 3, eye: 'W', shut: 'K' },
+  fox: { row: 4, eye: 'K', shut: 'd' },
+  ghost: { row: 3, eye: 'K', shut: 'S' },
+  phoenix: { row: 2, eye: 'K', shut: 'd' },
+  pixelpet: { row: 3, eye: 'K', shut: 'd' },
+  owl: { row: 3, eye: 'K', shut: 'C' },
+  turtle: { row: 5, eye: 'K', shut: 'd' },
+  sageowl: { row: 4, eye: 'K', shut: 'Y' },
+};
+
+/**
+ * The poses a pet can be drawn in.
+ * - stand / step1 / step2: standing, and the two trotting steps (feet shuffle).
+ * - tall: breathing in, the body one pixel taller (the row just above the feet is doubled).
+ * - blink: eyes shut for a moment.
+ * - sleep / sleepTall: eyes shut and the head sunk one pixel (a nap), breathing slowly.
+ * - happy: eyes squeezed shut and stretched up, for a hop of joy.
+ */
+export type PetPose = 'stand' | 'step1' | 'step2' | 'tall' | 'blink' | 'sleep' | 'sleepTall' | 'happy';
+
+function petRows(rows: string[], pose: PetPose, style: string): string[] {
+  const eyes = PET_EYES[style];
+  const shut = (r: string[]) => (eyes ? r.map((row, j) => (j === eyes.row ? row.split(eyes.eye).join(eyes.shut) : row)) : r);
+  // 8 rows in, 9 out: row 0 is spare headroom so a stretch never leaves the picture.
+  const pad = (r: string[]) => ['.'.repeat(r[0].length), ...r];
+  // Breathing in: everything above the feet moves up one pixel and the belly row is doubled.
+  const tall = (r: string[]) => [...r.slice(0, 7), r[6], r[7]];
+  // Napping: the head sinks one pixel onto the body (the belly row is tucked under it).
+  const low = (r: string[]) => pad(pad([...r.slice(0, 6), r[7]]));
+  switch (pose) {
+    case 'step1':
+    case 'step2':
+      return pad(petStep(rows, pose === 'step1' ? 1 : 2));
+    case 'tall':
+      return tall(rows);
+    case 'blink':
+      return pad(shut(rows));
+    case 'sleep':
+      return low(shut(rows));
+    case 'sleepTall':
+      return pad(shut(rows));
+    case 'happy':
+      return tall(shut(rows));
+    default:
+      return pad(rows);
+  }
+}
+
+/** True when this pet has eyes that can blink. */
+export function petCanBlink(itemId: string): boolean {
+  const pet = findItem(itemId);
+  return !!pet && !!PET_EYES[pet.style];
+}
+
+/**
+ * One pet in a pose as outlined pixels, 10 wide × 11 tall (one row more than `petPixels`, on
+ * top, for breathing in and hopping for joy). Feet sit on the same row as in `petPixels`.
+ */
+export function petPosePixels(itemId: string, pose: PetPose = 'stand'): (string | null)[][] | null {
+  const pet = findItem(itemId);
+  if (!pet || !PETS[pet.style]) return null;
+  const c = pet.c1 ?? (pet.style === 'robot' ? '#cbd5e1' : '#f1f5f9');
+  const pal: Record<string, string | undefined> = { C: c, c: shade(c, 0.3), d: shade(c, -0.25), K: '#1b1512', W: WHITE, P: '#f9a8d4', Y: '#facc15', R: '#ef4444', O: '#f97316', B: '#38bdf8', S: '#cbd5e1', G: '#bef264' };
+  const W = 10;
+  const H = 11;
+  const g: (string | null)[][] = Array.from({ length: H }, () => Array<string | null>(W).fill(null));
+  petRows(PETS[pet.style], pose, pet.style).forEach((row, j) => {
+    for (let i = 0; i < row.length; i++) if (pal[row[i]]) g[j + 1][i + 1] = pal[row[i]]!;
+  });
+  const out = g.map((r) => r.slice());
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) if (!g[y][x] && (g[y][x + 1] || g[y][x - 1] || g[y + 1]?.[x] || g[y - 1]?.[x])) out[y][x] = OUTLINE;
+  return out;
+}
+
 function PetFrame({ px, className = '' }: { px: (string | null)[][]; className?: string }) {
   return (
     <svg viewBox="0 0 10 10" className={className} shapeRendering="crispEdges" aria-hidden="true">
