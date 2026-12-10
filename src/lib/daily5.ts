@@ -1,4 +1,5 @@
 import { DISCOVER, type DiscoverCat, type DiscoverQuest } from '../data/discover';
+import { HARD } from '../data/quizHard';
 import { addDaysToKey, daysBetween, parseKey } from './date';
 import { hashString } from './hash';
 
@@ -41,11 +42,15 @@ export interface QuizAnswer {
   right: boolean;
   /** "Sure" or "Guessing", tapped before the reveal (optional). */
   sure?: boolean;
+  /** 2 = answered the harder 4-option question (2026-12-10); missing = the lesson's own easy one. */
+  v?: 2;
 }
 
 export interface QuizDay {
   ids: string[];
   answers: QuizAnswer[];
+  /** The lessons were read and the quiz started (2026-12-10): from then on the lessons stay hidden until the end. */
+  read?: boolean;
 }
 
 export interface QuizState {
@@ -69,6 +74,39 @@ export interface QuizState {
 export const LEARN: DiscoverQuest[] = DISCOVER.filter((d) => !!d.learn);
 const byId = new Map(LEARN.map((d) => [d.id, d]));
 export const quizLesson = (id: string) => byId.get(id);
+
+/** The question for a lesson: the harder one (quizHard.ts), or the old easy one when `answered` was an answer to it. */
+export interface QuizQuestion {
+  q: string;
+  options: string[];
+  answer: number;
+  why: string;
+  deeper?: string;
+  v?: 2;
+}
+export function quizQuestion(id: string, answered?: { v?: 2 }): QuizQuestion | undefined {
+  const lesson = byId.get(id)?.learn;
+  if (!lesson) return undefined;
+  const hard = HARD[id];
+  if (hard && (!answered || answered.v === 2)) return { ...hard, deeper: lesson.deeper, v: 2 };
+  return { q: lesson.q, options: lesson.options, answer: lesson.answer, why: lesson.why, deeper: lesson.deeper };
+}
+
+/** Today's questions that are new to you: these get a lesson card before the quiz starts. */
+export function newToday(quiz: QuizState | undefined, ids: string[]): string[] {
+  return ids.filter((id) => {
+    const c = quiz?.cards[id];
+    return !c || c.right + c.wrong === 0;
+  });
+}
+
+/** "Start the quiz" after reading the lessons: marks today's lessons as read so they stay hidden until the end. */
+export function startDaily5(quiz: QuizState | undefined, day: string, seed = ''): QuizState | undefined {
+  const base: QuizState = quiz ?? { cards: {}, days: {} };
+  const today = base.days[day] ?? { ids: pickDaily5(base, day, seed), answers: [] };
+  if (today.read || !today.ids.length) return quiz;
+  return { ...base, days: trimDays({ ...base.days, [day]: { ...today, read: true } }, day) };
+}
 
 /** Topics that go together, for the "related topic" question. */
 const RELATED: Partial<Record<DiscoverCat, DiscoverCat[]>> = {
@@ -156,13 +194,13 @@ export const isPerfect = (day: QuizDay | undefined) => isFinished(day) && day!.a
 
 /** Answer one of today's questions. Returns the same object when the answer doesn't count. */
 export function answerDaily5(quiz: QuizState | undefined, day: string, id: string, choice: number, sure?: boolean, seed = ''): QuizState | undefined {
-  const lesson = byId.get(id)?.learn;
-  if (!lesson || !Number.isInteger(choice) || choice < 0 || choice >= lesson.options.length) return quiz;
+  const question = quizQuestion(id);
+  if (!question || !Number.isInteger(choice) || choice < 0 || choice >= question.options.length) return quiz;
   const base: QuizState = quiz ?? { cards: {}, days: {} };
   const today = base.days[day] ?? { ids: pickDaily5(base, day, seed), answers: [] };
   if (!today.ids.includes(id) || today.answers.some((a) => a.id === id)) return quiz;
-  const right = choice === lesson.answer;
-  const answers = [...today.answers, { id, choice, right, ...(sure === undefined ? {} : { sure }) }];
+  const right = choice === question.answer;
+  const answers = [...today.answers, { id, choice, right, ...(sure === undefined ? {} : { sure }), ...(question.v ? { v: question.v } : {}) }];
   const rec = { ...today, answers };
   const next: QuizState = {
     ...base,

@@ -139,6 +139,7 @@ export type Action =
   | { type: 'CLAIM_PERIOD'; key: string; id: string; answer?: string }
   | { type: 'FIND_CURIO' }
   | { type: 'READ_KNOWLEDGE' }
+  | { type: 'START_DAILY5' }
   | { type: 'ANSWER_DAILY5'; id: string; choice: number; sure?: boolean }
   | { type: 'CLAIM_QUIZ_MILESTONE'; days: number }
   | { type: 'QUIZ_SERVER'; streak: number; best: number }

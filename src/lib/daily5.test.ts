@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, INTERVALS, LEARN, answerDaily5, nextCard, optionOrder, pickDaily5, quizLesson, quizStreak, topicAccuracy, type QuizState } from './daily5';
+import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, INTERVALS, LEARN, answerDaily5, nextCard, optionOrder, pickDaily5, quizLesson, quizQuestion, quizStreak, topicAccuracy, type QuizState } from './daily5';
 import { addDaysToKey } from './date';
 import { reducer } from '../store/reducer';
+import { HARD } from '../data/quizHard';
+import { newToday, startDaily5 } from './daily5';
 import { createInitialState } from '../store/state';
 import { todayKey } from './date';
 
@@ -16,8 +18,8 @@ function play(days: number, wrong: (id: string, i: number) => boolean = () => fa
     const ids = pickDaily5(q, day, 's');
     log.push(ids);
     for (const id of ids) {
-      const l = quizLesson(id)!.learn!;
-      q = answerDaily5(q, day, id, wrong(id, i) ? (l.answer + 1) % 3 : l.answer, undefined, 's');
+      const l = quizQuestion(id)!;
+      q = answerDaily5(q, day, id, wrong(id, i) ? (l.answer + 1) % l.options.length : l.answer, undefined, 's');
     }
   }
   return { q: q!, log };
@@ -58,7 +60,7 @@ describe('Daily 5', () => {
 
   it('an answer counts once, and only for today’s questions', () => {
     const ids = pickDaily5(undefined, DAY);
-    const l = quizLesson(ids[0])!.learn!;
+    const l = quizQuestion(ids[0])!;
     const a = answerDaily5(undefined, DAY, ids[0], l.answer);
     expect(answerDaily5(a, DAY, ids[0], l.answer)).toBe(a);
     const other = LEARN.find((d) => !ids.includes(d.id))!;
@@ -91,11 +93,54 @@ describe('Daily 5', () => {
     const ids = pickDaily5(undefined, todayKey(), s.createdAt ?? '');
     const start = s.bonusShards ?? 0;
     ids.forEach((id, i) => {
-      const l = quizLesson(id)!.learn!;
-      s = reducer(s, { type: 'ANSWER_DAILY5', id, choice: i === 0 ? (l.answer + 1) % 3 : l.answer, sure: true });
+      const l = quizQuestion(id)!;
+      s = reducer(s, { type: 'ANSWER_DAILY5', id, choice: i === 0 ? (l.answer + 1) % l.options.length : l.answer, sure: true });
       if (i < ids.length - 1) expect(s.bonusShards ?? 0).toBe(start);
     });
     expect((s.bonusShards ?? 0) - start).toBe(4 * COINS_PER_RIGHT + COINS_FINISH);
     expect(reducer(s, { type: 'ANSWER_DAILY5', id: ids[0], choice: 0 })).toBe(s);
+  });
+
+  it('every lesson has a harder 4-option question with a valid answer and no repeated options', () => {
+    for (const d of LEARN) {
+      const h = HARD[d.id];
+      expect(h, d.id).toBeTruthy();
+      expect(h.options).toHaveLength(4);
+      expect(new Set(h.options).size, d.id).toBe(4);
+      expect(h.answer).toBeGreaterThanOrEqual(0);
+      expect(h.answer).toBeLessThan(4);
+      expect(h.why.length).toBeGreaterThan(10);
+    }
+    expect(Object.keys(HARD).every((id) => !!quizLesson(id))).toBe(true);
+  });
+
+  it('asks the harder question and marks the answer as v2; an older easy answer still shows the easy question', () => {
+    const ids = pickDaily5(undefined, DAY);
+    const hard = quizQuestion(ids[0])!;
+    expect(hard.options).toHaveLength(4);
+    const a = answerDaily5(undefined, DAY, ids[0], hard.answer)!;
+    expect(a.days[DAY].answers[0]).toMatchObject({ right: true, v: 2 });
+    expect(quizQuestion(ids[0], a.days[DAY].answers[0])!.options).toHaveLength(4);
+    expect(quizQuestion(ids[0], { choice: 0 } as { v?: 2 })!.options).toHaveLength(3);
+  });
+
+  it('lessons first: start marks the day read once, and only unseen questions get a lesson', () => {
+    expect(newToday(undefined, pickDaily5(undefined, DAY))).toHaveLength(DAILY5_COUNT);
+    const s = startDaily5(undefined, DAY)!;
+    expect(s.days[DAY].read).toBe(true);
+    expect(s.days[DAY].ids).toEqual(pickDaily5(undefined, DAY));
+    expect(startDaily5(s, DAY)).toBe(s);
+    const { q } = play(1);
+    const tomorrow = addDaysToKey(DAY, 1);
+    const ids = pickDaily5(q, tomorrow, 's');
+    const reviews = ids.filter((id) => q.cards[id]);
+    expect(newToday(q, ids)).toEqual(ids.filter((id) => !reviews.includes(id)));
+  });
+
+  it('START_DAILY5 in the reducer starts today once', () => {
+    let s = createInitialState();
+    s = reducer(s, { type: 'START_DAILY5' });
+    expect(s.quiz?.days[todayKey()]?.read).toBe(true);
+    expect(reducer(s, { type: 'START_DAILY5' })).toBe(s);
   });
 });
