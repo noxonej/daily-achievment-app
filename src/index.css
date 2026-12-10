@@ -1802,3 +1802,129 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) { .box-prize-in { animation: none !important; } .box-gift { transition: none; } }
 @keyframes box-fade { from { opacity: 0; } to { opacity: 1; } }
 :root[data-motion='reduce'] .box-stage { animation: box-fade 0.2s ease both; }
+
+/* ===== Daily box opening, juicier (2026-12-10) =====
+   Build-up: the crate knocks (2/3/4 hops by rarity, each bigger), then rattles; the seam glows white,
+   then turns the prize's colour (the tease); pixel sparks leak out; a glow grows under it; the camera
+   pushes in and the edges darken. Open: a white hit-frame, the camera kicks back with a small shake,
+   and the lid swings in three pixel frames (lifts, half way, open) with a little bounce. Then pixel
+   debris flies out and the prize "develops" from a white silhouette. Transform/opacity only, except the
+   very short hit-frame and develop filters, which lite mode (slow Android) skips. */
+.box-stage .gift.is-charge .gift-box { animation: gift-knock-everyday var(--charge, 1.2s) linear both; transform-origin: 50% 86%; }
+.box-tier-rare .gift.is-charge .gift-box { animation-name: gift-knock-rare; }
+.box-tier-mythic .gift.is-charge .gift-box { animation-name: gift-knock-mythic; }
+@keyframes gift-knock-everyday {
+  0% { transform: none; }
+  18% { transform: none; } 21% { transform: translateY(-3.5%) scale(0.97, 1.04); } 25% { transform: scale(1.06, 0.93); } 28% { transform: none; }
+  46% { transform: none; } 49% { transform: translateY(-5.5%) scale(0.97, 1.04); } 53% { transform: scale(1.06, 0.93); } 56% { transform: none; }
+  58% { transform: none; }
+  61% { transform: translate(-0.8%, -0.5%) rotate(-1.0deg); }
+  64% { transform: translate(1.1%, -0.6%) rotate(1.3deg); }
+  67% { transform: translate(-1.3%, -0.8%) rotate(-1.6deg); }
+  70% { transform: translate(1.6%, -0.9%) rotate(1.9deg); }
+  73% { transform: translate(-1.8%, -1.1%) rotate(-2.2deg); }
+  76% { transform: translate(2.0%, -1.2%) rotate(2.5deg); }
+  79% { transform: translate(-2.3%, -1.4%) rotate(-2.8deg); }
+  82% { transform: translate(2.4%, -1.4%) rotate(2.9deg); }
+  85% { transform: translate(-2.4%, -1.4%) rotate(-2.9deg); }
+  88% { transform: translate(2.4%, -1.4%) rotate(2.9deg); }
+  91% { transform: translate(-2.4%, -1.4%) rotate(-2.9deg); }
+  94% { transform: translate(2.4%, -1.4%) rotate(2.9deg); }
+  97% { transform: translateY(-1.5%) scale(0.98, 1.03); }
+  100% { transform: scale(1.07, 0.92); }
+}
+@keyframes gift-knock-rare {
+  0% { transform: none; }
+  12% { transform: none; } 15% { transform: translateY(-2.5%) scale(0.97, 1.04); } 19% { transform: scale(1.06, 0.93); } 22% { transform: none; }
+  34% { transform: none; } 37% { transform: translateY(-4%) scale(0.97, 1.04); } 41% { transform: scale(1.06, 0.93); } 44% { transform: none; }
+  56% { transform: none; } 59% { transform: translateY(-6%) scale(0.97, 1.04); } 63% { transform: scale(1.06, 0.93); } 66% { transform: none; }
+  68% { transform: none; }
+  71% { transform: translate(-0.8%, -0.5%) rotate(-1.0deg); }
+  74% { transform: translate(1.1%, -0.6%) rotate(1.3deg); }
+  77% { transform: translate(-1.3%, -0.8%) rotate(-1.6deg); }
+  80% { transform: translate(1.6%, -0.9%) rotate(1.9deg); }
+  83% { transform: translate(-1.8%, -1.1%) rotate(-2.2deg); }
+  86% { transform: translate(2.0%, -1.2%) rotate(2.5deg); }
+  89% { transform: translate(-2.3%, -1.4%) rotate(-2.8deg); }
+  92% { transform: translate(2.4%, -1.4%) rotate(2.9deg); }
+  97% { transform: translateY(-1.5%) scale(0.98, 1.03); }
+  100% { transform: scale(1.07, 0.92); }
+}
+@keyframes gift-knock-mythic {
+  0% { transform: none; }
+  8% { transform: none; } 11% { transform: translateY(-2%) scale(0.97, 1.04); } 15% { transform: scale(1.06, 0.93); } 18% { transform: none; }
+  26% { transform: none; } 29% { transform: translateY(-3.5%) scale(0.97, 1.04); } 33% { transform: scale(1.06, 0.93); } 36% { transform: none; }
+  44% { transform: none; } 47% { transform: translateY(-5%) scale(0.97, 1.04); } 51% { transform: scale(1.06, 0.93); } 54% { transform: none; }
+  62% { transform: none; } 65% { transform: translateY(-7%) scale(0.97, 1.04); } 69% { transform: scale(1.06, 0.93); } 72% { transform: none; }
+  74% { transform: none; }
+  77% { transform: translate(-0.8%, -0.5%) rotate(-1.0deg); }
+  80% { transform: translate(1.1%, -0.6%) rotate(1.3deg); }
+  83% { transform: translate(-1.3%, -0.8%) rotate(-1.6deg); }
+  86% { transform: translate(1.6%, -0.9%) rotate(1.9deg); }
+  89% { transform: translate(-1.8%, -1.1%) rotate(-2.2deg); }
+  92% { transform: translate(2.0%, -1.2%) rotate(2.5deg); }
+  97% { transform: translateY(-1.5%) scale(0.98, 1.03); }
+  100% { transform: scale(1.07, 0.92); }
+}
+/* the seam: white first, then the prize colour from half way */
+.box-stage .gift.is-charge .gift-seam { animation: gift-seam-tint var(--charge, 1.2s) cubic-bezier(.5, 0, .9, .7) both; }
+@keyframes gift-seam-tint { 0%, 48% { opacity: 0; } 100% { opacity: 1; } }
+.gift-seam-w { opacity: 0; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff); }
+.gift.is-charge .gift-seam-w { animation: gift-seam-white var(--charge, 1.2s) ease-in both; }
+@keyframes gift-seam-white { 0%, 10% { opacity: 0; } 45% { opacity: 0.85; } 70% { opacity: 0.5; } 100% { opacity: 0; } }
+/* sparks leaking from the seam: 2×2 art pixels that hop up in pixel steps */
+.gift-spark { position: absolute; left: var(--x); top: 50%; width: 4.17%; height: 4.17%; background: var(--seam); opacity: 0;
+  animation: gift-spark 0.55s steps(7, end) calc(var(--charge, 1.2s) * var(--d)) both; }
+@keyframes gift-spark { 0% { transform: translate(0, 0); opacity: 0; } 1% { opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--dx), -420%); opacity: 0; } }
+/* open: three pixel frames for the lid (lifts, half way, open), with a hit-frame flash on the crate */
+.box-stage .gift.is-open .gift-lid { animation: gift-lid-lift 0.09s steps(2, end) both; transform-origin: 50% 50%; }
+@keyframes gift-lid-lift { 0% { transform: none; opacity: 1; } 99% { transform: translateY(-8.33%); opacity: 1; } 100% { transform: translateY(-8.33%); opacity: 0; } }
+.gift-lid-mid { opacity: 0; }
+.gift.is-open .gift-lid-mid { animation: gift-frame-on 0.08s linear 0.09s; }
+@keyframes gift-frame-on { 0%, 100% { opacity: 1; } }
+.box-stage .gift.is-open .gift-lid-open { animation: gift-lid-bounce 0.42s steps(6, end) 0.17s both, gift-frame-from 0.01s linear 0.17s both; transform-origin: 50% 44%; }
+@keyframes gift-frame-from { from { opacity: 0; } to { opacity: 1; } }
+@keyframes gift-lid-bounce { 0% { transform: translateY(-4.17%) scaleY(1.08); } 40% { transform: translateY(2.08%) scaleY(0.94); } 70% { transform: translateY(-1%); } 100% { transform: none; } }
+.box-stage .gift.is-open .gift-box { animation: gift-pop 0.45s cubic-bezier(.2, 1.5, .4, 1) both, gift-hit 0.12s steps(1, end) both; }
+@keyframes gift-hit { 0% { filter: brightness(2.6) saturate(0.4); } 50% { filter: brightness(1.5) saturate(0.8); } 100% { filter: none; } }
+/* camera: pushes in during the build-up, kicks back with a small shake when it opens */
+.box-cell.cam-charge { animation: box-push var(--charge, 1.2s) cubic-bezier(.6, 0, 1, 1) both; }
+@keyframes box-push { from { transform: none; } to { transform: scale(1.1); } }
+.box-cell.cam-burst { animation: box-kick 0.38s cubic-bezier(.2, .7, .3, 1) both; }
+@keyframes box-kick { 0% { transform: scale(1.1); } 12% { transform: translate(-6px, 4px) scale(1.03); } 26% { transform: translate(5px, -3px); } 42% { transform: translate(-3px, 2px); } 62% { transform: translate(2px, -1px); } 100% { transform: none; } }
+/* the glow under the crate and the darkening edges */
+.box-aura { position: absolute; left: 50%; top: 58%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tier) 55%, transparent), color-mix(in oklab, var(--tier) 16%, transparent) 55%, transparent); }
+.box-aura.on { animation: box-aura-grow var(--charge, 1.2s) cubic-bezier(.5, 0, .9, .6) both; }
+@keyframes box-aura-grow { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 0.75; } }
+.box-aura.flare { animation: box-aura-flare 0.7s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes box-aura-flare { from { transform: scale(1); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.box-vignette { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(75% 60% at 50% 45%, transparent 35%, rgba(0, 0, 0, 0.7)); }
+.box-vignette.on { animation: box-vig-in var(--charge, 1.2s) ease-in both; }
+.box-vignette.off { animation: box-vig-out 0.5s ease-out both; }
+@keyframes box-vig-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes box-vig-out { from { opacity: 1; } to { opacity: 0; } }
+/* the prize comes out as a white silhouette and "develops" into its colours */
+.box-prize-in .prize-card { animation: prize-develop 0.5s ease-out both; }
+@keyframes prize-develop { 0% { filter: brightness(3) saturate(0); } 100% { filter: brightness(1) saturate(1); } }
+/* the words come in one after another; the rarity label lands like a stamp */
+.box-copy.on > * { animation: box-copy-in 0.4s cubic-bezier(.2, .9, .3, 1) both; }
+.box-copy.on > :nth-child(1) { animation-name: box-stamp; animation-delay: 0.12s; }
+.box-copy.on > :nth-child(2) { animation-delay: 0.22s; }
+.box-copy.on > :nth-child(3) { animation-delay: 0.3s; }
+.box-copy.on > :nth-child(4) { animation-delay: 0.4s; }
+.box-copy.on > :nth-child(5) { animation-delay: 0.5s; }
+@keyframes box-copy-in { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes box-stamp { 0% { transform: scale(1.9); opacity: 0; } 55% { transform: scale(0.94); opacity: 1; } 100% { transform: none; opacity: 1; } }
+/* lite mode (slow Android): no filters, half the sparks */
+:root[data-lite] .box-stage .gift.is-open .gift-box { animation: gift-pop 0.45s cubic-bezier(.2, 1.5, .4, 1) both; }
+:root[data-lite] .box-prize-in .prize-card { animation: none; }
+:root[data-lite] .gift-spark:nth-of-type(odd) { display: none; }
+:root[data-lite] .gift-seam-w { filter: none; }
+/* reduced motion: none of it */
+:root[data-motion='reduce'] :is(.gift-spark, .gift-seam-w, .box-aura, .box-vignette, .box-cell, .box-copy.on > *, .box-prize-in .prize-card, .gift-lid-mid) { animation: none !important; }
+:root[data-motion='reduce'] :is(.gift-spark, .gift-seam-w, .box-aura, .box-vignette) { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.gift-spark, .gift-seam-w, .box-aura, .box-vignette, .box-cell, .box-copy.on > *, .box-prize-in .prize-card, .gift-lid-mid) { animation: none !important; }
+  :is(.gift-spark, .gift-seam-w, .box-aura, .box-vignette) { display: none; }
+}
