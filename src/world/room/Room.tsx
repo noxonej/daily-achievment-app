@@ -2,13 +2,14 @@ import { HomeShell } from './shells';
 import { EventLayer } from './EventLayer';
 import { activeEvent } from '../../lib/events';
 import { useDaylight } from '../../lib/daylight';
-import { PetSprite, PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
+import { PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
 import { CLIPS, DESK_IN_MS, EMOTES, getUpMs, isEmote, type Base, type ClipName, type Seat } from '../char/anim';
 import { DeskChair, SCOOT, type DeskChairApi } from './DeskChair';
 import { SwivelChairArt, hasSwivel } from './swivel';
 import { EmoteIcon, PixelStar } from './EmoteIcons';
 import type { Character } from '../../lib/types';
+import { RoomPets } from './RoomPets';
 import { isReduced, remember, restSpots, useLife, type Life, type Moment, type RestSpot } from './life';
 import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
 import './eggs.css';
@@ -551,8 +552,6 @@ function Materialise({ itemId, box, tier, phase }: { itemId: string; box: [numbe
 
 const CAMERA_EASE = 'transform 0.7s cubic-bezier(.22,.9,.24,1)';
 
-/** Where pets hang out on the floor (room x), and how far each one wanders. */
-const PET_SPOTS = [250, 820, 470, 1010, 140, 700, 380, 930, 560, 1090];
 
 const ORDER: DecorSlot[] = ['light', 'poster', 'art', 'shelf', 'rug', 'bed', 'lamp', 'seat', 'plant', 'table', 'desk', 'tech', 'chair', 'collectible'];
 
@@ -1386,26 +1385,17 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           </button>
         )}
 
-        {/* pets that live here: they wander about, tap one to take it along */}
-        {!focus &&
-          pets.map((p, i) => {
-            const x = PET_SPOTS[i % PET_SPOTS.length];
-            const y = 520 + ((i * 13) % 30);
-            return (
-              <button
-                key={p.id}
-                type="button"
-                onClick={() => onTapPet?.(p.id)}
-                aria-label={`${p.name}: take along`}
-                className="room-pet absolute"
-                style={{ left: `${(x / ROOM_W) * 100}%`, bottom: `${((ROOM_H - y) / ROOM_H) * 100}%`, width: `${(64 / ROOM_W) * 100}%`, zIndex: y, animationDuration: `${9 + (i % 4) * 2.5}s`, animationDelay: `${-i * 1.7}s` }}
-              >
-                <span className="room-pet-hop block" style={{ animationDelay: `${-i * 0.9}s` }}>
-                  <PetSprite itemId={p.id} walking className="block w-full h-auto" />
-                </span>
-              </button>
-            );
-          })}
+        {/* pets that live here (2026-12-10): each one wanders, naps, greets you and hops when tapped */}
+        {!focus && pets.length > 0 && (
+          <RoomPets
+            pets={pets}
+            getChar={() => (restRef.current || !walkable ? null : posRef.current)}
+            charAsleep={lifeState === 'sleep'}
+            night={night}
+            cheer={cheer}
+            onTakeAlong={onTapPet}
+          />
+        )}
 
         {/* extra items you placed: tap to move or take away */}
         {/* decorations: tap one to change it */}

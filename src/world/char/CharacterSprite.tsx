@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Character } from '../../lib/types';
-import { RIG_PAD, canBlink, petPixels, riggedPixels, type Pose } from '../../components/PixelAvatar';
+import { RIG_PAD, canBlink, petCanBlink, petPosePixels, riggedPixels, type PetPose, type Pose } from '../../components/PixelAvatar';
 import { useTodayMood } from '../../store/AppContext';
-import { Animator, FRAMES, petStepFor, type Base, type ClipName, type Frame, type FrameId, type Seat } from './anim';
+import { Animator, FRAMES, arc, petStepFor, type Base, type ClipName, type Frame, type FrameId, type Seat } from './anim';
 import { isReduced } from '../room/life';
 
 /**
@@ -19,7 +19,10 @@ export const SPRITE_H = 32 + HEADROOM;
 
 const cache = new Map<string, HTMLCanvasElement>();
 
-function frameCanvas(key: string, px: (string | null)[][]): HTMLCanvasElement {
+/** Clips that make the pet at your feet hop for joy. */
+const JOY = new Set<ClipName>(['celebrate', 'cheer', 'hop', 'dance', 'clap', 'jump', 'flex']);
+
+export function frameCanvas(key: string, px: (string | null)[][]): HTMLCanvasElement {
   const hit = cache.get(key);
   if (hit) return hit;
   const c = document.createElement('canvas');
@@ -108,6 +111,9 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
     // Blinks come at random, now and then twice in a row.
     let blinkAt = performance.now() + 1500 + Math.random() * 3000;
     let blinkEnd = 0;
+    let petBlinkAt = performance.now() + 900 + Math.random() * 2500;
+    let petBlinkEnd = 0;
+    const petT0 = performance.now();
     const tick = (now: number) => {
       raf = 0;
       const L = live.current;
@@ -131,7 +137,26 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       // itself stays on its pixel grid; only where the whole picture sits moves finely.
       const S0 = scaleRef.current;
       const liftPx = Math.round(s.lift * S0);
-      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}`;
+      // The pet at your feet (2026-12-10): it breathes, blinks on its own clock and hops for joy
+      // when you celebrate, instead of standing frozen between walking steps.
+      const petId = L.look?.pet;
+      const hasPet = !!petId && petId !== 'pet-none' && L.ground && pose === 'stand';
+      let petPose: PetPose = 'stand';
+      let petLiftPx = 0;
+      if (hasPet) {
+        if (now >= petBlinkAt) {
+          petBlinkEnd = now + 120;
+          petBlinkAt = now + 1800 + Math.random() * 3800;
+        }
+        const step = petStepFor(s.frame as FrameId);
+        if (step) petPose = step === 1 ? 'step1' : 'step2';
+        else if (s.clip && JOY.has(s.clip) && !a.reduced) {
+          petPose = 'happy';
+          petLiftPx = Math.round(arc(((now - petT0) % 440) / 440) * 2.5 * S0);
+        } else if (now < petBlinkEnd && petCanBlink(petId!)) petPose = 'blink';
+        else if (!a.reduced && Math.floor((now - petT0) / 760) % 2) petPose = 'tall';
+      }
+      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}|${petPose}|${petLiftPx}`;
       if (key !== last || L.dirty) {
         last = key;
         L.dirty = false;
@@ -154,11 +179,9 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
         if (s.flip) ctx.setTransform(-S, 0, 0, S, SPRITE_W * S, 0);
         ctx.drawImage(img, 0, HEADROOM - RIG_PAD - liftPx / S);
         ctx.setTransform(S, 0, 0, S, 0, 0);
-        const petId = L.look?.pet;
-        if (onFloor && petId && petId !== 'pet-none') {
-          const step = petStepFor(s.frame as FrameId);
-          const px = petPixels(petId, step);
-          if (px) ctx.drawImage(frameCanvas(`pet|${petId}|${step}`, px), 22, HEADROOM + 21);
+        if (onFloor && hasPet) {
+          const px = petPosePixels(petId!, petPose);
+          if (px) ctx.drawImage(frameCanvas(`pet2|${petId}|${petPose}`, px), 22, HEADROOM + 20 - petLiftPx / S);
         }
       }
       if (onScreen && !document.hidden) raf = requestAnimationFrame(tick);

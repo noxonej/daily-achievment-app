@@ -72,22 +72,12 @@
 @keyframes room-say { 0% { opacity: 0; transform: translate(-50%, -80%) scale(0.6); } 12%, 85% { opacity: 1; transform: translate(-50%, -100%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -110%); } }
 :root[data-motion='reduce'] :is(.room-walk, .room-gim-hop, .room-gim-spin, .room-gim-wiggle, .room-gim-wave, .room-bubble-say) { animation: none !important; }
 
-/* pets wander around your home (2026-11-17) */
-/* 2026-12-03: pets glide (was 40 steps over 11 s, under 4 moves a second) and hop smoothly. */
-.room-pet { transform: translateX(-50%); animation: room-pet-roam 11s ease-in-out infinite; }
-.room-pet-hop { animation: room-pet-hop 0.9s ease-in-out infinite; }
-@keyframes room-pet-roam {
-  0%, 12% { translate: 0 0; scale: 1 1; }
-  42%, 50% { translate: 160% 0; scale: 1 1; }
-  50.2%, 62% { translate: 160% 0; scale: -1 1; }
-  92%, 100% { translate: 0 0; scale: -1 1; }
-}
-@keyframes room-pet-hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8%); } }
+/* pets that live in your home: see room/pets.css (2026-12-10) */
 /* where an extra shelf / collectible can go */
 .room-place { background: rgba(0, 0, 0, 0.18); }
 .room-place-zone { border: 3px dashed rgba(255, 255, 255, 0.75); border-radius: 18px; background: rgba(255, 255, 255, 0.08); animation: room-place-pulse 1.2s ease-in-out infinite; }
 @keyframes room-place-pulse { 50% { background: rgba(255, 255, 255, 0.18); } }
-@media (prefers-reduced-motion: reduce) { .room-pet, .room-pet-hop, .room-place-zone { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .room-place-zone { animation: none; } }
 
 /* walking (2026-11-17): joystick + pet walk frames */
 .room-stick { background: radial-gradient(circle, rgba(0,0,0,.18) 0 55%, rgba(0,0,0,.38) 56% 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.28); transition: opacity .2s; opacity: .85; }
