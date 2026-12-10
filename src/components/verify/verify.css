@@ -185,3 +185,12 @@
   animation: claim-pop 520ms cubic-bezier(.34,1.56,.64,1) both;
 }
 @media (prefers-reduced-motion: reduce) { .quiz-step__claim, .quiz-got { animation: none; } }
+
+/* Daily 5 (2026-12-10): the lesson again, only after answering. */
+.quiz-peek { border-radius: 14px; padding: 8px 12px; background: color-mix(in oklab, var(--color-slate-400) 7%, transparent); }
+.quiz-peek > summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--color-amber-300); list-style: none; min-height: 28px; display: flex; align-items: center; gap: 6px; }
+.quiz-peek > summary::-webkit-details-marker { display: none; }
+.quiz-peek > summary::before { content: '›'; display: inline-block; transition: transform 160ms; }
+.quiz-peek[open] > summary::before { transform: rotate(90deg); }
+.quiz-peek[open] > .quiz-lesson { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .quiz-peek > summary::before { transition: none; } }

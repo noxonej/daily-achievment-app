@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { COINS_FINISH, COINS_PER_RIGHT, PERFECT_BONUS, answerDaily5, daily5Coins, pickDaily5, quizLesson, quizStreak, type QuizState } from './daily5';
+import { COINS_FINISH, COINS_PER_RIGHT, PERFECT_BONUS, answerDaily5, daily5Coins, pickDaily5, quizQuestion, quizStreak, type QuizState } from './daily5';
 import { QUIZ_MILESTONES, collectAuto, collectMilestone, milestoneState, nextMilestone, quizBest, rareCheck } from './quizRewards';
 import { addDaysToKey, parseKey } from './date';
 import { reducer } from '../store/reducer';
@@ -15,7 +15,7 @@ const START = '2026-12-07'; // a Monday
 /** Finishes the quiz on `day` (all right unless `wrong`). */
 function finish(q: QuizState | undefined, day: string, wrong = false): QuizState {
   for (const id of pickDaily5(q, day, 's')) {
-    const l = quizLesson(id)!.learn!;
+    const l = quizQuestion(id)!;
     q = answerDaily5(q, day, id, wrong ? (l.answer + 1) % l.options.length : l.answer, undefined, 's');
   }
   return q!;
@@ -97,7 +97,7 @@ describe('Daily 5 rewards', () => {
     const day = '2026-12-09'; // Wednesday, the 3rd weekday
     vi.setSystemTime(new Date(`${day}T12:00:00`));
     const before = s.bonusShards ?? 0;
-    for (const id of pickDaily5(s.quiz, day, s.createdAt ?? '')) s = reducer(s, { type: 'ANSWER_DAILY5', id, choice: quizLesson(id)!.learn!.answer });
+    for (const id of pickDaily5(s.quiz, day, s.createdAt ?? '')) s = reducer(s, { type: 'ANSWER_DAILY5', id, choice: quizQuestion(id)!.answer });
     expect(quizStreak(s.quiz, day)).toBe(3);
     expect((s.bonusShards ?? 0) - before).toBe(5 * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS + 30);
     expect(s.quiz?.claimed?.[3]).toBe(day);

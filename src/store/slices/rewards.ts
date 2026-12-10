@@ -7,7 +7,7 @@ import { WEEKLY_PRIZES, prizesOf } from '../../lib/weekly';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
-import { answerDaily5, daily5Coins } from '../../lib/daily5';
+import { answerDaily5, daily5Coins, startDaily5 } from '../../lib/daily5';
 import { collectAuto, collectMilestone } from '../../lib/quizRewards';
 import { activateBoost, grantBoost } from '../../lib/boosts';
 import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
@@ -94,6 +94,12 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       if (state.knowledge?.read?.[day]) return state;
       const read = trimDays({ ...(state.knowledge?.read ?? {}), [day]: cardFor(day).id });
       return { ...state, knowledge: { read }, bonusShards: (state.bonusShards ?? 0) + CARD_COINS };
+    }
+
+    case 'START_DAILY5': {
+      // Lessons read: the quiz starts and the lessons stay hidden until it's done.
+      const quiz = startDaily5(state.quiz, todayKey(), state.createdAt ?? '');
+      return quiz === state.quiz || !quiz ? state : { ...state, quiz };
     }
 
     case 'ANSWER_DAILY5': {
