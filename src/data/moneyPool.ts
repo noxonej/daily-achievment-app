@@ -76,4 +76,6 @@ export const MONEY_PERIOD: PeriodQuest[] = [
 export const MONEY_FAM_TAGS: Record<string, string[]> = {
   save: ['save'], 'cash-jar': ['save'], pocket: ['save'], 'goal-name': ['save'],
   sell: ['earn'], 'paid-help': ['earn'], 'paid-skills': ['earn'], 'paid-skill-learn': ['earn'], 'earned-sum': ['earn'], 'earn-ideas': ['earn'], negotiate: ['earn'],
+  autosave: ['save'], 'pay-first': ['save'], 'goal-math': ['save'], wishlist: ['save'],
+  'problem-spot': ['earn'], advertise: ['earn'], cv: ['earn'], 'job-search': ['earn'], interview: ['earn'], 'first-gig': ['earn'], referral: ['earn'], 'free-course': ['earn'], 'profit-math': ['earn'],
 };

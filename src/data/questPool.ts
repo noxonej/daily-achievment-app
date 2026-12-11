@@ -1,5 +1,7 @@
 import type { MeasureUnit } from '../lib/types';
 import { MONEY_PERIOD, MONEY_POOL } from './moneyPool';
+import { MONEY_MORE } from './moneyMore';
+import { SOCIAL_PERIOD, SOCIAL_POOL } from './socialPool';
 
 /**
  * Squzo's challenge pool (quest overhaul, 2026-12-06).
@@ -22,7 +24,7 @@ import { MONEY_PERIOD, MONEY_POOL } from './moneyPool';
  * Text is [English, Lithuanian]. "{n}" is the tier's amount.
  */
 export type T2 = readonly [string, string];
-export type QCat = 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health';
+export type QCat = 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health' | 'social';
 export type Tier = 0 | 1 | 2 | 3;
 
 export interface PoolAsk {
@@ -74,6 +76,7 @@ export const CAT_META: Record<QCat, { label: T2; icon: string; color: string }> 
   finance: { label: ['Finance', 'Finansai'], icon: '💰', color: '#facc15' },
   productivity: { label: ['Productivity', 'Produktyvumas'], icon: '🎯', color: '#34d399' },
   health: { label: ['Health', 'Sveikata'], icon: '🍏', color: '#f472b6' },
+  social: { label: ['Social', 'Bendravimas'], icon: '🤝', color: '#38bdf8' },
 };
 
 export const CATS = Object.keys(CAT_META) as QCat[];
@@ -233,7 +236,7 @@ const BASE_PERIOD: PeriodQuest[] = [
   { id: 'wk-discipline', per: 'week', cat: 'discipline', fam: 'w-disc', icon: '🛡', title: ['Finish discipline quests on {n} days this week', 'Šią savaitę atlik disciplinos užduotis {n} dienas'], what: ['Phone-free time, no snooze, first things first.', 'Laikas be telefono, kėlimasis be atidėjimo, svarbiausia pirmiausia.'], n: [2, 3, 4, 6], tiers: [0, 1, 2, 3], track: 'days:discipline' },
   { id: 'wk-sleep', per: 'week', cat: 'health', fam: 'w-sleep', icon: '😴', title: ['Go to bed on time {n} nights this week', 'Šią savaitę {n} vakarus eik miegoti laiku'], what: ['Bedtime quests count.', 'Tinka miego laiko užduotys.'], n: [2, 3, 4, 5], tiers: [0, 1, 2, 3], track: 'days:bedtime' },
   { id: 'wk-outdoor', per: 'week', cat: 'health', fam: 'w-out', icon: '🌳', title: ['Get outside on {n} days this week', 'Šią savaitę išeik į lauką {n} dienas'], what: ['Walks, outdoor time, daylight or 5,000+ steps.', 'Pasivaikščiojimai, laikas lauke, dienos šviesa ar 5 000+ žingsnių.'], n: [3, 4, 5, 6], tiers: [0, 1, 2, 3], track: 'days:outdoor' },
-  { id: 'wk-allround', per: 'week', cat: 'productivity', fam: 'w-all', icon: '🌈', title: ['Finish quests in {n} different categories this week', 'Šią savaitę atlik užduotis {n} skirtingose kategorijose'], what: ['Fitness, discipline, education, finance, productivity and health.', 'Sportas, disciplina, mokslas, finansai, produktyvumas ir sveikata.'], n: [3, 4, 5, 6], tiers: [0, 1, 2, 3], track: 'cats' },
+  { id: 'wk-allround', per: 'week', cat: 'productivity', fam: 'w-all', icon: '🌈', title: ['Finish quests in {n} different categories this week', 'Šią savaitę atlik užduotis {n} skirtingose kategorijose'], what: ['Fitness, discipline, education, finance, productivity, health and social.', 'Sportas, disciplina, mokslas, finansai, produktyvumas, sveikata ir bendravimas.'], n: [3, 4, 5, 6], tiers: [0, 1, 2, 3], track: 'cats' },
 
   // Monthly
   { id: 'mo-train', per: 'month', cat: 'fitness', fam: 'm-fit', icon: '🏆', title: ['Train on {n} days this month', 'Šį mėnesį sportuok {n} dienų'], what: ['Rest days are part of the plan. Steady beats extreme.', 'Poilsio dienos yra plano dalis. Pastovumas geriau nei kraštutinumai.'], n: [6, 8, 12, 16], tiers: [0, 1, 2, 3], track: 'days:workout' },
@@ -246,12 +249,12 @@ const BASE_PERIOD: PeriodQuest[] = [
   { id: 'mo-project', per: 'month', cat: 'productivity', fam: 'm-project', icon: '🚀', title: ['Work on your own project on {n} days this month', 'Šį mėnesį dirbk prie savo projekto {n} dienų'], what: ['Finish a small version of it by the end of the month.', 'Iki mėnesio pabaigos užbaik mažą jo versiją.'], n: [4, 6, 10, 14], tiers: [0, 1, 2, 3], track: 'days:project' },
   { id: 'mo-discipline', per: 'month', cat: 'discipline', fam: 'm-disc', icon: '🛡', title: ['Discipline quests on {n} days this month', 'Disciplinos užduotys {n} dienų šį mėnesį'], what: ['The person who keeps small promises wins big ones.', 'Kas tesi mažus pažadus, laimi didelius.'], n: [6, 10, 15, 20], tiers: [0, 1, 2, 3], track: 'days:discipline' },
   { id: 'mo-health', per: 'month', cat: 'health', fam: 'm-health', icon: '🍏', title: ['Health quests on {n} days this month', 'Sveikatos užduotys {n} dienų šį mėnesį'], what: ['Sleep, food, water, daylight, recovery.', 'Miegas, maistas, vanduo, dienos šviesa, atsigavimas.'], n: [8, 12, 16, 22], tiers: [0, 1, 2, 3], track: 'days:health' },
-  { id: 'mo-allround', per: 'month', cat: 'productivity', fam: 'm-all', icon: '🌈', title: ['Finish quests in all 6 categories this month', 'Šį mėnesį atlik užduotis visose 6 kategorijose'], what: ['A well-rounded month: body, mind, money and habits.', 'Visapusiškas mėnuo: kūnas, protas, pinigai ir įpročiai.'], n: [6, 6, 6, 6], tiers: [1], track: 'cats' },
+  { id: 'mo-allround', per: 'month', cat: 'productivity', fam: 'm-all', icon: '🌈', title: ['Finish quests in 6 of the 7 categories this month', 'Šį mėnesį atlik užduotis 6 iš 7 kategorijų'], what: ['A well-rounded month: body, mind, money, people and habits.', 'Visapusiškas mėnuo: kūnas, protas, pinigai, žmonės ir įpročiai.'], n: [6, 6, 6, 6], tiers: [1], track: 'cats' },
 ];
 
-/** Every daily challenge: the base pool plus the money pool (data/moneyPool.ts, 2026-12-08). */
-export const DAILY_POOL: PoolQuest[] = [...BASE_DAILY, ...MONEY_POOL];
-export const PERIOD_POOL: PeriodQuest[] = [...BASE_PERIOD, ...MONEY_PERIOD];
+/** Every daily challenge: the base pool plus the money pools (data/moneyPool.ts, moneyMore.ts) and social pool (data/socialPool.ts, 2026-12-11). */
+export const DAILY_POOL: PoolQuest[] = [...BASE_DAILY, ...MONEY_POOL, ...MONEY_MORE, ...SOCIAL_POOL];
+export const PERIOD_POOL: PeriodQuest[] = [...BASE_PERIOD, ...MONEY_PERIOD, ...SOCIAL_PERIOD];
 const byId = new Map(DAILY_POOL.map((q) => [q.id, q]));
 const periodById = new Map(PERIOD_POOL.map((q) => [q.id, q]));
 

@@ -134,7 +134,7 @@ export type Action =
   | { type: 'SWAP_DISCOVER' }
   /** Quest overhaul (2026-12-06): generated challenges. */
   | { type: 'REROLL_GEN'; questId: string }
-  | { type: 'SET_GEN_FAV'; fav: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health' | null }
+  | { type: 'SET_GEN_FAV'; fav: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health' | 'social' | null }
   | { type: 'ANSWER_QUEST'; questId: string; answers: string[] }
   | { type: 'CLAIM_PERIOD'; key: string; id: string; answer?: string }
   | { type: 'FIND_CURIO' }
