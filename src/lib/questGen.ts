@@ -290,7 +290,7 @@ export function pickPeriod(input: PeriodInput, count = input.per === 'week' ? WE
 /* ---------------------------------------------------------------- quests made from picks */
 
 export const GEN_CATEGORY: Record<QCat, string> = {
-  fitness: 'Fitness', discipline: 'Discipline', education: 'Education', finance: 'Finance', productivity: 'Productivity', health: 'Health',
+  fitness: 'Fitness', discipline: 'Discipline', education: 'Education', finance: 'Finance', productivity: 'Productivity', health: 'Health', social: 'Social',
 };
 
 /** A daily challenge as a quest for today. */

@@ -38,13 +38,14 @@ const TITLE_TAGS: Array<[RegExp, string[]]> = [
   [/\b(plan|tidy|clean|declutter|organi[sz]e|planuo|tvark)/, ['productivity']],
   [/\b(meditat|breath|water|vegetable|fruit|healthy|sleep|floss|vanden|daržov|vaisi|meditu|miega)/, ['health']],
   [/\b(bed before|bedtime|sleep by|in bed by|miegoti)/, ['bedtime']],
+  [/\b(call (mom|dad|grand|a friend)|friends?|family|compliment|volunteer|neighbou?r|kindness|draug|šeim|paskambink|savanor|kaimyn)/, ['social']],
   [/\b(no phone|without (your |the )?phone|social media|snooz|junk|no sugar|cold shower|be telefono|socialin)/, ['discipline']],
 ];
 
 /** Discover categories → challenge categories. */
 const DISCOVER_CAT: Record<string, QCat> = {
   finance: 'finance', business: 'finance', body: 'fitness', focus: 'productivity', home: 'productivity',
-  psychology: 'education', science: 'education', history: 'education', world: 'education', tech: 'education', skills: 'education',
+  social: 'social', psychology: 'education', science: 'education', history: 'education', world: 'education', tech: 'education', skills: 'education',
 };
 
 /** Pool id of a generated daily quest's id ("gen-2026-12-06-fit-pushups" → "fit-pushups"). */
@@ -55,7 +56,7 @@ export function genPoolId(questId: string): string | undefined {
 
 export function tagsOfQuest(q: Pick<Quest, 'title' | 'category' | 'gen' | 'discoverId'> | undefined, questId: string): string[] {
   const pq = poolQuest(q?.gen?.id ?? genPoolId(questId));
-  if (pq) return [pq.cat, pq.fam, ...(FAM_TAGS[pq.fam] ?? [])];
+  if (pq) return [pq.cat, pq.fam, ...(pq.stat && pq.stat !== pq.cat ? [pq.stat] : []), ...(FAM_TAGS[pq.fam] ?? [])];
   if (!q) return [];
   const out = new Set<string>();
   const d = discoverById(q.discoverId);

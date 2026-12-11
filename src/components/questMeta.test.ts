@@ -13,7 +13,7 @@ describe('every quest has one clear category (2026-12-07)', () => {
   });
 
   it('generated challenges map their category to the stat it grows', () => {
-    const want = { fitness: 'body', health: 'body', education: 'mind', finance: 'wealth', productivity: 'discipline', discipline: 'discipline' } as const;
+    const want = { fitness: 'body', health: 'body', education: 'mind', finance: 'wealth', productivity: 'discipline', discipline: 'discipline', social: 'social' } as const;
     for (const q of DAILY_POOL) expect(questCategory({ category: GEN_CATEGORY[q.cat], title: q.title[0] }).id, q.id).toBe(want[q.cat]);
   });
 

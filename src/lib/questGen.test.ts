@@ -167,7 +167,11 @@ describe('daily generation', () => {
     const days = simulate(60, { level: 30, finish: true });
     const late = days.slice(40).flatMap(({ picks }) => picks.slice(0, -1).map((p) => p.tier));
     expect(late.filter((t) => t >= 2).length).toBeGreaterThan(late.length / 3);
-    for (const { picks } of days) expect(picks[picks.length - 1].tier).toBe(0);
+    // The last slot is Easy or a recovery quest (a recovery quest may only come at Medium, e.g. hea-break).
+    for (const { picks } of days) {
+      const last = picks[picks.length - 1];
+      expect(last.tier === 0 || !!poolQuest(last.id)?.recovery, last.id).toBe(true);
+    }
     // A new player's first day is easy to medium.
     expect(simulate(1, { level: 30 })[0].picks.every((p) => p.tier <= 1)).toBe(true);
   });

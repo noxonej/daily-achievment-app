@@ -714,7 +714,7 @@ export interface AppState {
 /** Generated challenges: your favourite category, what was offered, and weekly/monthly sets. */
 export interface GenState {
   /** Favourite category: one challenge a day comes from it. */
-  fav?: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health';
+  fav?: 'fitness' | 'discipline' | 'education' | 'finance' | 'productivity' | 'health' | 'social';
   /** Pool ids offered per day (last 60 days), including ones rerolled away. */
   offers: Record<string, string[]>;
   /** The day the daily reroll was used. */
