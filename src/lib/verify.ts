@@ -87,7 +87,7 @@ function timerMinutes(text: string, kind: 'meditate' | 'read' | 'workout' | 'stu
 export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptForNote' | 'noteList' | 'measure' | 'verify'> & { discoverId?: string; gen?: Quest['gen'] }): VerifyRule {
   const gen = genRule(q);
   if (gen) return gen;
-  if (discoverById(q.discoverId)?.learn) return { kind: 'quiz', chip: L('Quick question', 'Greitas klausimas'), how: L('Read three short points, then answer one question. Right first time = full XP.', 'Perskaityk tris trumpus punktus ir atsakyk į vieną klausimą. Teisingai iš pirmo karto = visas XP.') };
+  if (discoverById(q.discoverId)?.learn) return { kind: 'quiz', chip: L('Quick question', 'Greitas klausimas'), how: L('Read three short points, then they hide and you answer one question from memory. Right first time = full XP.', 'Perskaityk tris trumpus punktus, tada jie pasislėps ir atsakysi į klausimą iš atminties. Teisingai iš pirmo karto = visas XP.') };
   if (q.measure?.unit === 'steps') return { kind: 'steps', chip: L('Real steps', 'Tikri žingsniai'), how: L('Counted by your phone. Steps can’t be typed in.', 'Skaičiuoja telefonas. Žingsnių įvesti negalima.') };
   if (q.promptForNote || q.noteList) return { kind: 'note', chip: L('Write', 'Rašyk'), how: L('Write it in the card, then tap Mark done.', 'Parašyk kortelėje ir paspausk „Atlikta“.') };
   if (q.measure) return { kind: 'count', chip: L('Log it', 'Žymėk'), how: L('Log the amount as you go. It completes at the goal.', 'Žymėk, kiek padarei. Užduotis baigiasi pasiekus tikslą.') };

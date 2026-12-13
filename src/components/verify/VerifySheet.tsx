@@ -315,16 +315,19 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
   const d = discoverById(quest.discoverId);
   const key = periodKeyOf(quest);
   const wrong = state.dayLogs[key]?.quizWrong?.[quest.id] ?? 0;
+  // Two steps (2026-12-13, Jonas: "first let it read then you should ask"): the lesson on its own,
+  // then the question with the lesson hidden, so you answer from memory (same idea as the Daily 5).
+  const [step, setStep] = useState<'read' | 'ask'>('read');
   // Already read it once today (a wrong try): no second wait.
   const [left, setLeft] = useState(wrong > 0 ? 0 : READ_SECONDS);
   const [picked, setPicked] = useState<number | null>(null);
   // The order is fixed while you look at it. It only reshuffles when you choose "Try again".
   const [seq, setSeq] = useState(() => order(`${quest.id}:${wrong}`));
   useEffect(() => {
-    if (left <= 0) return;
+    if (left <= 0 || step !== 'read') return;
     const id = setTimeout(() => setLeft((n) => n - 1), 1000);
     return () => clearTimeout(id);
-  }, [left]);
+  }, [left, step]);
   if (!d?.learn) return null;
   const lesson = d.learn;
   const right = picked === lesson.answer;
@@ -332,41 +335,71 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
   const tries = picked !== null && !right ? wrong - 1 : wrong;
   const reward = tries > 0 ? Math.max(1, Math.round(xp / 2)) : xp;
   function answer(i: number) {
-    if (picked !== null || left > 0) return;
+    if (picked !== null || step !== 'ask') return;
     setPicked(i);
     dispatch({ type: 'ANSWER_DISCOVER', questId: quest.id, choice: i });
   }
+  const points = (
+    <ol className="quiz-lesson">
+      {lesson.points.map((p, i) => (
+        <li key={i}>
+          <span className="quiz-lesson__n" aria-hidden="true">{i + 1}</span>
+          <span>{p}</span>
+        </li>
+      ))}
+    </ol>
+  );
+
+  if (step === 'read') {
+    return (
+      <div className="space-y-3">
+        <p className="text-[11px] font-bold">
+          <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-200">{L('Step 1 of 2 · Read', '1 žingsnis iš 2 · Skaityk')}</span>
+        </p>
+        {points}
+        <p className="text-[12px] text-slate-400">
+          {L('Read it well: the points hide when the question comes.', 'Įsidėmėk: kai ateis klausimas, punktai pasislėps.')}
+        </p>
+        <button onClick={() => setStep('ask')} disabled={left > 0} className="verify-primary disabled:opacity-60" aria-live="polite">
+          {left > 0 ? L(`Reading… ${left}`, `Skaitai… ${left}`) : L("I've read it: ask me", 'Perskaičiau: klausk')} {left <= 0 && <Icon name="›" size={18} />}
+        </button>
+        {lesson.deeper && (
+          <p className="text-center text-[11px] text-slate-400">
+            {L(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`)}
+          </p>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-3">
-      <ol className="quiz-lesson">
-        {lesson.points.map((p, i) => (
-          <li key={i}>
-            <span className="quiz-lesson__n" aria-hidden="true">{i + 1}</span>
-            <span>{p}</span>
-          </li>
-        ))}
-      </ol>
+      <p className="text-[11px] font-bold">
+        <span className="rounded-full bg-sky-500/15 px-2 py-0.5 text-sky-200">{L('Step 2 of 2 · From memory', '2 žingsnis iš 2 · Iš atminties')}</span>
+      </p>
       <p className="pt-1 text-[15px] font-semibold text-white leading-snug">{lesson.q}</p>
       <div className="grid gap-2" role="group" aria-label={L('Answers', 'Atsakymai')}>
         {seq.map((i) => {
           // After a wrong pick the right answer isn't shown (you get another go); after a right one it lights up.
           const look = picked === null ? '' : picked === i ? (right ? 'is-right' : 'is-wrong') : 'is-dim';
           return (
-            <button key={i} onClick={() => answer(i)} disabled={picked !== null || left > 0} className={`quiz-option ${look}`}>
+            <button key={i} onClick={() => answer(i)} disabled={picked !== null} className={`quiz-option ${look}`}>
               {lesson.options[i]}
             </button>
           );
         })}
       </div>
       {picked === null ? (
-        <p className="text-center text-[12px] text-slate-400" aria-live="polite">
-          {left > 0 ? L(`Read first… ${left}`, `Pirma perskaityk… ${left}`) : L(`Pick one · +${reward} XP`, `Pasirink · +${reward} XP`)}
-        </p>
+        <p className="text-center text-[12px] text-slate-400">{L(`Pick one · +${reward} XP`, `Pasirink · +${reward} XP`)}</p>
       ) : right ? (
         <div className="space-y-2">
           <div className="quiz-why is-right" role="status">
             <b>{L(`Right! +${reward} XP`, `Teisingai! +${reward} XP`)}</b> <span className="block mt-1"><b className="!text-white">{L('Why: ', 'Kodėl: ')}</b>{lesson.why}</span>
           </div>
+          <details className="quiz-peek">
+            <summary>{L('See the lesson again', 'Žiūrėti pamoką dar kartą')}</summary>
+            {points}
+          </details>
           <button onClick={verifyUi.close} className="verify-primary">
             <Icon name="✓" size={18} /> {L('Got it', 'Supratau')}
           </button>
@@ -374,20 +407,21 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
       ) : (
         <div className="space-y-2">
           <div className="quiz-why" role="status">
-            <b>{L('Not quite.', 'Ne visai.')}</b> {L('Read the points again and try once more (half XP).', 'Perskaityk punktus dar kartą ir bandyk vėl (pusė XP).')}
+            <b>{L('Not quite.', 'Ne visai.')}</b> {L('Read the points again, then try once more (half XP).', 'Perskaityk punktus dar kartą ir bandyk vėl (pusė XP).')}
           </div>
           <button
             onClick={() => {
               setPicked(null);
               setSeq(order(`${quest.id}:${wrong}`));
+              setStep('read');
             }}
             className="verify-secondary"
           >
-            <Icon name="↺" size={16} /> {L('Try again', 'Bandyk dar')}
+            <Icon name="↺" size={16} /> {L('Read again and retry', 'Skaityti dar kartą')}
           </button>
         </div>
       )}
-      {lesson.deeper && (picked === null || right) && (
+      {lesson.deeper && right && (
         <p className="text-center text-[11px] text-slate-400">
           {L(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`)}
         </p>
