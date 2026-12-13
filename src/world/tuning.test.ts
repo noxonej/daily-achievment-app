@@ -1,12 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_WORLD, PARTS, VEHICLES, canFit, factoryParts, fitsPart, partKinds, partsOf } from './catalog';
-import { vehiclePixels } from './px/sprite';
+import { vehiclePixels, vehicleWheelPixels } from './px/sprite';
 import type { AppState } from '../lib/types';
 import { worldSlice as worldReducer } from '../store/slices/world';
 
 const same = (a: { d: Uint8ClampedArray }, b: { d: Uint8ClampedArray }) => a.d.length === b.d.length && a.d.every((v, i) => v === b.d[i]);
 
 describe('tuning for every vehicle', () => {
+  it('rim and rim finish cards show the exact wheel the car wears (2026-12-13)', () => {
+    let checked = 0;
+    const bad: string[] = [];
+    for (const v of VEHICLES.filter((x) => x.art.type === 'car')) {
+      const base = partsOf(DEFAULT_WORLD, v);
+      for (const p of PARTS.filter((x) => (x.kind === 'rim' || x.kind === 'rimColor') && fitsPart(v, x))) {
+        const parts = { ...base, [p.kind]: p.value };
+        const car = vehiclePixels(v, '#3b1d8f', parts);
+        const { px, wheel, at } = vehicleWheelPixels(v, '#3b1d8f', parts);
+        expect(wheel, `${v.id} ${p.id}`).toBeTruthy();
+        const dx = Math.floor(wheel!.cx) - Math.floor(at[0]);
+        const dy = Math.floor(wheel!.cy) - Math.floor(at[1]);
+        for (let y = 0; y < px.h; y++)
+          for (let x = 0; x < px.w; x++) {
+            if (Math.hypot(x + 0.5 - at[0], y + 0.5 - at[1]) > wheel!.r - 0.5) continue;
+            const i = (y * px.w + x) * 4;
+            const j = ((y + dy) * car.w + (x + dx)) * 4;
+            for (let c = 0; c < 4; c++) if (px.d[i + c] !== car.d[j + c]) bad.push(`${v.id} ${p.id} @${x},${y}`);
+          }
+        checked++;
+      }
+    }
+    expect([...new Set(bad)].slice(0, 10)).toEqual([]);
+    expect(checked).toBeGreaterThan(100);
+  }, 30000);
+
   it('every vehicle has wheels, rim finish and underglow to tune', () => {
     for (const v of VEHICLES) {
       const kinds = partKinds(v);

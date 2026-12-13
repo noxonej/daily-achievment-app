@@ -1,7 +1,7 @@
 import type { CarMods } from '../../lib/types';
 import type { Vehicle } from '../catalog';
 import { GLOW_COLORS, RIM_COLORS, factoryParts } from '../catalog';
-import { RIM_FINISH, SHAPES, drawCar, drawWheel } from './cars';
+import { RIM_FINISH, SHAPES, drawCar, drawWheel, spyWheels, type WheelCall } from './cars';
 import { finishSwatch } from './finish';
 import { Px } from './raster';
 import { drawTwoWheeler } from './twowheel';
@@ -20,6 +20,14 @@ export function vehiclePixels(v: Vehicle, hex: string, parts?: CarMods, lights =
   const key = `${v.id}|${hex}|${JSON.stringify(parts ?? {})}|${lights}`;
   const hit = pxCache.get(key);
   if (hit) return hit;
+  const px = drawVehicle(v, hex, parts, lights);
+  if (pxCache.size > 400) pxCache.clear();
+  pxCache.set(key, px);
+  return px;
+}
+
+/** Draw a vehicle from scratch (no cache). */
+function drawVehicle(v: Vehicle, hex: string, parts?: CarMods, lights = false): Px {
   let px: Px;
   if (v.art.type === 'car') {
     const shape = SHAPES[v.art.shape] ?? SHAPES.hatch;
@@ -58,8 +66,6 @@ export function vehiclePixels(v: Vehicle, hex: string, parts?: CarMods, lights =
       tyre: parts?.tyre,
     });
   }
-  if (pxCache.size > 400) pxCache.clear();
-  pxCache.set(key, px);
   return px;
 }
 
@@ -137,4 +143,41 @@ export function finishThumb(hex: string, finish: string): string {
       }
     return px;
   });
+}
+
+/**
+ * A close-up of the wheel this vehicle really wears with these parts (2026-12-13): the same size,
+ * rim, finish and tyre as on the car, pixel for pixel, so a tuning card never shows a wheel
+ * the car doesn't have. Small wheels stay small (the card scales them up crisply).
+ */
+export function vehicleWheelThumb(v: Vehicle, hex: string, parts: CarMods): Sprite {
+  const key = `wheel|${v.id}|${hex}|${parts.rim}|${parts.rimColor}|${parts.stance}`;
+  const hit = cache.get(key);
+  if (hit) return hit;
+  const px = crop(vehicleWheelPixels(v, hex, parts).px);
+  const s = { url: px.toDataURL(), w: px.w, h: px.h };
+  if (cache.size > 400) cache.clear();
+  cache.set(key, s);
+  return s;
+}
+
+/** The wheel close-up as pixels, and where its centre sits on the car (for the tests). */
+export function vehicleWheelPixels(v: Vehicle, hex: string, parts: CarMods): { px: Px; wheel?: WheelCall; at: [number, number] } {
+  const calls = spyWheels(() => drawVehicle(v, hex, parts));
+  // the biggest wheel is a road wheel (a car's spare or a sidecar is smaller)
+  const w = calls.reduce<WheelCall | undefined>((best, c) => (!best || c.r > best.r ? c : best), undefined);
+  if (!w) {
+    const px = new Px(28, 28);
+    const f = RIM_FINISH[parts.rimColor ?? ''] ?? RIM_FINISH.silver;
+    drawWheel(px, 14, 14, 13, parts.rim ?? 'five', f.hex, { tyre: 3, metal: f.metal });
+    px.outline('#0b0c10');
+    return { px, at: [14, 14] };
+  }
+  // keep the centre's sub-pixel offset so every pixel lands exactly as on the car
+  const R = Math.ceil(w.r) + 1;
+  const at: [number, number] = [R + w.cx - Math.floor(w.cx), R + w.cy - Math.floor(w.cy)];
+  const px = new Px(2 * R + 2, 2 * R + 2);
+  drawWheel(px, at[0], at[1], w.r, w.style, w.rimColor, w.opts);
+  px.outline('#0b0c10');
+  return { px, wheel: w, at };
 }
