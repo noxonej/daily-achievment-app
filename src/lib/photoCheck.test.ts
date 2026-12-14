@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { BLUR_LIMIT, dHash, detail, sharpness } from './photoCheck';
-import { photoTarget, verdictOf } from './photoAi';
+import { photoTarget, pickSign, verdictOf, SIGNS } from './photoAi';
 
 function grid(w: number, h: number, f: (x: number, y: number) => number) {
   const g = new Float32Array(w * h);
@@ -27,13 +27,22 @@ describe('phone photo checks', () => {
 });
 
 describe('photo AI answers on the phone', () => {
-  it('only a clear yes passes and only a clear no fails; anything else is a skip', () => {
+  it('picks a new hand sign each try, never the same twice in a row', () => {
+    for (let i = 0; i < 50; i++) {
+      const a = pickSign();
+      expect(Object.keys(SIGNS)).toContain(a);
+      expect(pickSign(a)).not.toBe(a);
+    }
+    expect(pickSign('thumb', () => 0.999)).not.toBe('thumb');
+  });
+  it('only a clear yes passes; a no or no answer never does', () => {
     expect(verdictOf({ ok: true, match: true, problem: 'none', reason: 'Nice' })).toEqual({ state: 'match', reason: 'Nice' });
     expect(verdictOf({ ok: true, match: false, problem: 'screen', reason: 'That is a screen' })).toEqual({ state: 'no', reason: 'That is a screen', problem: 'screen' });
-    expect(verdictOf({ ok: false, reason: 'not-set-up' })).toEqual({ state: 'skip' });
-    expect(verdictOf({ ok: false, reason: 'limit' })).toEqual({ state: 'skip' });
-    expect(verdictOf(null)).toEqual({ state: 'skip' });
-    expect(verdictOf({ ok: true })).toEqual({ state: 'skip' });
+    expect(verdictOf({ ok: false, reason: 'not-set-up' })).toEqual({ state: 'skip', why: 'not-set-up' });
+    expect(verdictOf({ ok: false, reason: 'limit' })).toEqual({ state: 'skip', why: 'limit' });
+    expect(verdictOf({ ok: false, reason: 'bad-sign' })).toEqual({ state: 'skip', why: 'update' });
+    expect(verdictOf(null)).toEqual({ state: 'skip', why: 'busy' });
+    expect(verdictOf({ ok: true })).toEqual({ state: 'skip', why: 'busy' });
   });
   it('uses the quest’s own words, or the title for older photo quests', () => {
     expect(photoTarget({ title: 'Make your bed' }, 'a made bed')).toBe('a made bed');

@@ -8,7 +8,7 @@ import { L, isLt } from '../../lib/lang';
 import { fieldOk } from '../../lib/proof';
 import { genAsks } from '../../lib/questGen';
 import { checkPhoto, saveThumb, photoProblemText, type PhotoProblem } from '../../lib/photoCheck';
-import { askPhotoAi, photoTarget } from '../../lib/photoAi';
+import { askPhotoAi, photoTarget, pickSign, signText, skipText, SIGNS, type SignId } from '../../lib/photoAi';
 import { now, nowDate } from '../../lib/clock';
 import { questReward } from '../../lib/rewards';
 import { playChime } from '../../lib/focusTimer';
@@ -491,7 +491,8 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
   const [problem, setProblem] = useState<PhotoProblem | null>(null);
   const [thumb, setThumb] = useState<string | null>(null);
   const [note, setNote] = useState<string>('');
-  const [aiSeen, setAiSeen] = useState(false);
+  // A fresh random hand sign for every attempt: it must be in the photo, so old or internet pictures fail.
+  const [sign, setSign] = useState<SignId>(() => pickSign());
   const target = photoTarget(quest, see);
 
   async function onFile(f: File | undefined) {
@@ -507,14 +508,19 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
       const r = await checkPhoto(f, state.proofHashes);
       setThumb(r.thumb);
       setPhase('looking');
-      const v = await askPhotoAi(storageKey, { image: r.ai, see: target, title: quest.title, lang: isLt() ? 'lt' : 'en' });
-      if (v.state === 'no') {
+      const v = await askPhotoAi(storageKey, { image: r.ai, see: target, title: quest.title, sign, lang: isLt() ? 'lt' : 'en' });
+      if (v.state !== 'match') {
+        // Only a clear yes counts. A no, or no answer at all, gives no XP; the next try needs a new sign.
         setPhase('no');
-        setNote(v.reason || L(`This photo doesn’t seem to show ${target}. Try another one.`, `Panašu, kad nuotraukoje nesimato: ${target}. Bandyk kitą.`));
+        setSign((s) => pickSign(s));
+        setNote(
+          v.state === 'skip'
+            ? skipText(v.why)
+            : v.reason || L(`This photo doesn’t clearly show ${target} with your hand sign. Try again.`, `Nuotraukoje aiškiai nesimato: ${target} ir tavo rankos ženklo. Bandyk dar kartą.`),
+        );
         return;
       }
-      setAiSeen(v.state === 'match');
-      if (v.state === 'match' && v.reason) setNote(v.reason);
+      if (v.reason) setNote(v.reason);
       await new Promise((res) => setTimeout(res, Math.max(0, 600 - (now() - started))));
       setPhase('ok');
       void saveThumb(`${periodKeyOf(quest)}:${quest.id}`, r.thumb);
@@ -533,6 +539,13 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
         {L('Show: ', 'Parodyk: ')}
         <span className="font-semibold text-white">{see || quest.title}</span>
       </p>
+      <p className="verify-sign text-center text-[13px] text-slate-300" aria-live="polite">
+        <span className="text-2xl align-middle mr-1.5" aria-hidden="true">
+          {SIGNS[sign].emoji}
+        </span>
+        {L('and in the same photo, your hand showing ', 'ir toje pačioje nuotraukoje tavo ranka, rodanti ')}
+        <span className="font-semibold text-white">{signText(sign)}</span>
+      </p>
       <div className={`verify-photo ${busy ? 'is-checking' : ''} ${phase === 'ok' ? 'is-ok' : ''} ${phase === 'no' ? 'is-no' : ''}`}>
         {thumb ? <img src={thumb} alt={L('Your proof photo', 'Tavo įrodymo nuotrauka')} /> : <Icon name="📷" size={34} className="text-slate-500" />}
         {busy && <span className="verify-photo__scan" aria-hidden="true" />}
@@ -545,7 +558,7 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
       <p className="text-center text-[13px] min-h-[1.25rem]" aria-live="polite">
         {phase === 'checking' && <span className="text-slate-300">{L('Checking the photo on your phone…', 'Tikrinama nuotrauka telefone…')}</span>}
         {phase === 'looking' && <span className="text-slate-300">{L('Looking at what’s in the photo…', 'Žiūrime, kas nuotraukoje…')}</span>}
-        {phase === 'ok' && <span className="text-emerald-300">{note || (aiSeen ? L('Looks right. Counted!', 'Atrodo gerai. Įskaityta!') : L('Counted!', 'Įskaityta!'))}</span>}
+        {phase === 'ok' && <span className="text-emerald-300">{note || L('Looks right. Counted!', 'Atrodo gerai. Įskaityta!')}</span>}
         {phase === 'no' && <span role="alert" className="text-rose-300">{note}</span>}
       </p>
       {problem && <p role="alert" className="text-sm text-center text-rose-300">{photoProblemText(problem)}</p>}
@@ -557,8 +570,8 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
       )}
       <p className="text-[11px] text-center text-slate-500">
         {L(
-          'It must be new, sharp and not used before. A small copy is checked by image AI to see it shows the result, then thrown away. Your phone keeps the only thumbnail.',
-          'Ji turi būti nauja, ryški ir nenaudota anksčiau. Maža kopija patikrinama vaizdų DI, ar joje matyti rezultatas, ir ištrinama. Miniatiūra lieka tik tavo telefone.',
+          'Take it now with the camera. Image AI checks a small copy for the result and your hand sign, then throws it away. Only a clear yes gives XP. Your phone keeps the only thumbnail.',
+          'Fotografuok dabar kamera. Vaizdų DI patikrina mažą kopiją, ar matyti rezultatas ir tavo rankos ženklas, ir ją ištrina. XP gausi tik už aiškų „taip“. Miniatiūra lieka tik tavo telefone.',
         )}
       </p>
     </div>
