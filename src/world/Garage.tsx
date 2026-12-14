@@ -57,7 +57,7 @@ import {
 import { CAR_H, CAR_W, GY } from './px/cars';
 import { FLOOR, SCENE_H, SCENE_W, garageSceneUrl, stageLift } from './px/garage';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from './char/CharacterSprite';
-import { finishThumb, rimThumb, vehicleSprite } from './px/sprite';
+import { finishThumb, vehicleSprite, vehicleWheelThumb } from './px/sprite';
 import { TW_W } from './px/twowheel';
 import { BuyButton, Requirements } from './ui';
 import { CarFund } from './CarFund';
@@ -556,13 +556,12 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                 const rarity = partRarity(p);
                 // Close-ups where the vehicle is too small to tell options apart.
                 const bike = stage.cls === 'bicycle';
-                const thumb =
-                  p.kind === 'finish'
-                    ? finishThumb(hex, p.value)
-                    : (p.kind === 'rim' || p.kind === 'rimColor') && !bike
-                      ? rimThumb(p.kind === 'rim' ? p.value : parts.rim, p.kind === 'rimColor' ? p.value : parts.rimColor)
-                      : vehicleSprite(stage, hex, { ...parts, [p.kind]: p.value }, { crop: true }).url;
-                const close = thumb && (p.kind === 'finish' || ((p.kind === 'rim' || p.kind === 'rimColor') && !bike));
+                // Rims and finishes show the exact wheel this vehicle would wear (same size as on the car,
+                // scaled up by whole pixels), so the fitted card always matches the car above (2026-12-13).
+                const wheel = (p.kind === 'rim' || p.kind === 'rimColor') && !bike ? vehicleWheelThumb(stage, hex, { ...parts, [p.kind]: p.value }) : null;
+                const wheelH = wheel ? wheel.h * Math.max(1, Math.floor(60 / wheel.h)) : 0;
+                const thumb = p.kind === 'finish' ? finishThumb(hex, p.value) : wheel ? wheel.url : vehicleSprite(stage, hex, { ...parts, [p.kind]: p.value }, { crop: true }).url;
+                const close = thumb && (p.kind === 'finish' || !!wheel);
                 return (
                   <button
                     key={p.id}
@@ -573,7 +572,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                     style={{ ['--rc' as string]: RARITY_COLOR[rarity] }}
                   >
                     <span className={`part-thumb flex items-center justify-center rounded-xl ${close ? 'h-[64px]' : 'h-[54px] items-end pb-1'} px-1.5`}>
-                      <img src={thumb} alt="" className={`px-art ${close ? 'h-[52px] w-auto' : 'max-h-full w-auto max-w-full'} ${!fits && !g.ok ? 'opacity-45' : ''}`} draggable={false} />
+                      <img src={thumb} alt="" style={wheel ? { height: wheelH } : undefined} className={`px-art ${wheel ? 'w-auto' : close ? 'h-[52px] w-auto' : 'max-h-full w-auto max-w-full'} ${!fits && !g.ok ? 'opacity-45' : ''}`} draggable={false} />
                     </span>
                     {p.only && <span className="part-excl absolute top-1 left-1 px-label text-[7px] rounded-md px-1 py-0.5">{L('Exclusive', 'Išskirtinis')}</span>}
                     <span className="mt-1.5 flex items-center gap-1">

@@ -836,15 +836,39 @@ function rimShade(base: string, metal: Metal = 'paint') {
 const DOLLAR = ['..#..', '.####', '#.#..', '.###.', '..#.#', '####.', '..#..'];
 
 /** One wheel: tyre, sidewall light, rim pattern, brake and caliper. */
-export function drawWheel(
-  px: Px,
-  cx: number,
-  cy: number,
-  r: number,
-  style: string,
-  rimColor: string,
-  opts: { tyre?: number; caliper?: string; whitewall?: boolean; metal?: Metal } = {},
-) {
+export type WheelOpts = { tyre?: number; caliper?: string; whitewall?: boolean; metal?: Metal };
+/** One drawWheel call, as recorded by spyWheels. */
+export interface WheelCall {
+  cx: number;
+  cy: number;
+  r: number;
+  style: string;
+  rimColor: string;
+  opts: WheelOpts;
+}
+let wheelSpy: WheelCall[] | null = null;
+/**
+ * Run a drawing and record every wheel it draws (2026-12-13). The tuning cards use this to show
+ * the exact wheel the vehicle wears (same size, rim, finish), so the card always matches the car.
+ */
+export function spyWheels(draw: () => unknown): WheelCall[] {
+  const calls: WheelCall[] = [];
+  wheelSpy = calls;
+  try {
+    draw();
+  } finally {
+    wheelSpy = null;
+  }
+  return calls;
+}
+
+/** Tyre thickness on a car wheel. Small wheels get a thin tyre so the rim keeps enough pixels to read. */
+export function carTyre(shape: CarShape, r: number, rim: string): number {
+  return shape.tyre ?? (r >= 11 ? 4 : lowProfile(rim) || r < 9 ? 2 : 3);
+}
+
+export function drawWheel(px: Px, cx: number, cy: number, r: number, style: string, rimColor: string, opts: WheelOpts = {}) {
+  wheelSpy?.push({ cx, cy, r, style, rimColor, opts });
   const t = opts.tyre ?? 2.5;
   const rr = r - t;
   const metal = opts.metal ?? 'paint';
@@ -1405,7 +1429,7 @@ export function drawCar(shape: CarShape, look: CarLook, opts: { w?: number; h?: 
   // wheels on top
   for (const w of wheels)
     drawWheel(px, w.x, wy(w.r), w.r, rim, rimColor, {
-      tyre: shape.tyre ?? (w.r >= 11 ? 4 : lowProfile(rim) ? 2 : 3),
+      tyre: carTyre(shape, w.r, rim),
       caliper: kit === 'stock' && rim !== 'hubcap' && rim !== 'wire' ? undefined : '#d7263d',
       whitewall: rim === 'wire' && shape.rimColor === '#e8edf2',
       metal: look.rimMetal,
