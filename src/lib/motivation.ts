@@ -1,5 +1,6 @@
 import { addDaysToKey } from './date';
 import { hashString } from './hash';
+import { isLt } from './lang';
 
 /**
  * Three motivational notifications a day.
@@ -87,6 +88,73 @@ export const TOUGH: Line[] = [
   { title: 'Not for the weak.', body: 'Everyone wants results. Few open the app. Be one of the few.' },
   { title: 'I’ll wait.', body: 'Your future self is watching this one. Don’t embarrass them.' },
 ];
+
+/** The same lines in Lithuanian, by English title (2026-12-14 audit). Pushes are planned on the phone, so they go out in the app's language. */
+const LINE_LT: Record<string, [title: string, body: string]> = {
+  "It’s you vs. you.": ["Tu prieš save.", "Atsidaryk Squzo ir aplenk vakarykštį save."],
+  "Your future self is watching.": ["Būsimasis tu stebi.", "Tegul ši diena būna verta. Pradžiai užtenka vienos užduoties."],
+  "Small steps today.": ["Maži žingsniai šiandien.", "Dideli rezultatai rytoj. Pažymėk vieną užduotį dabar."],
+  "Don’t break the promises you made to yourself.": ["Nelaužyk sau duotų pažadų.", "Tavo užduotys laukia Squzo."],
+  "Discipline beats motivation.": ["Disciplina nugali motyvaciją.", "Nebūtina norėti. Tiesiog pradėk lengviausią užduotį."],
+  "Nobody is coming to do it for you.": ["Niekas už tave to nepadarys.", "Gera žinia: vadinasi, viską valdai tu. Atsidaryk Squzo."],
+  "One percent better.": ["Vienu procentu geriau.", "Tai visas šiandienos planas. Viena maža pergalė."],
+  "The hard thing first.": ["Pirma sunkiausia.", "Užduotis, kurios vengi, ir yra ta, kuri tave keičia."],
+  "Phone in your hand anyway?": ["Telefonas vis tiek rankoje?", "Kitas dvi minutes skirk užduočiai, ne naršymui."],
+  "Average is easy.": ["Būti vidutiniu lengva.", "Squzo atsisiuntei ne tam, kad būtum vidutinis."],
+  "Make it a day you’re proud of.": ["Tegul tai būna diena, kuria didžiuosiesi.", "Peržiūrėk užduotis ir vieną atlik dabar."],
+  "Progress, not perfection.": ["Progresas, ne tobulumas.", "Nebūtina puikiai. Būtina padaryti."],
+  "Feelings follow actions.": ["Jausmai seka veiksmus.", "Pirma judėk. Motyvacija ateis paskui."],
+  "Small wins add up.": ["Mažos pergalės susideda.", "Dešimt minučių per dieną yra šešiasdešimt valandų per metus. Pradėk."],
+  "Win the morning, win the day.": ["Laimėk rytą, laimėsi dieną.", "Atsidaryk Squzo ir nustatyk toną viena greita užduotimi."],
+  "Keep the streak alive.": ["Išlaikyk seriją.", "Užtenka vienos užduoties per dieną."],
+  "Build the life you want.": ["Kurk gyvenimą, kurio nori.", "Kiekviena atlikta užduotis kuria tavo Pasaulį Squzo."],
+  "Today is a good day to start.": ["Šiandien gera diena pradėti.", "Ne pirmadienį. Ne rytoj. Šiandien."],
+  "Champions are made when nobody watches.": ["Čempionai gimsta, kai niekas nemato.", "Dabar niekas nežiūri. Puikus metas."],
+  "Hard choices, easy life.": ["Sunkūs sprendimai, lengvas gyvenimas.", "Lengvi sprendimai, sunkus gyvenimas. Rinkis užduotį."],
+  "Ready is a myth.": ["Pasiruošimas yra mitas.", "Niekada nesijausi 100 % pasiruošęs. Vis tiek pradėk."],
+  "Your goals don’t take days off.": ["Tavo tikslai neatostogauja.", "Kaip ir tie, kurie savuosius pasiekia. Viena užduotis."],
+  "Earn your rest.": ["Užsidirbk poilsį.", "Atlik užduotį ir ilsėkis be kaltės jausmo."],
+  "Proof beats promises.": ["Įrodymai stipresni už pažadus.", "Parodyk sau, kad rimtai. Atsidaryk Squzo."],
+  "Don’t wait to be motivated.": ["Nelauk motyvacijos.", "Dvi minutės veiksmo pranoksta dvi valandas galvojimo."],
+  "Comfort is nice. Growth is better.": ["Patogu gerai. Augti geriau.", "Padaryk šiandien vieną dalyką, už kurį būsimasis tu padėkos."],
+  "Be the person you said you’d be.": ["Būk tuo, kuo žadėjai būti.", "Tavo užduotys yra planas. Atlik vieną."],
+  "You’ve done hard things before.": ["Sunkių dalykų jau esi daręs.", "Šis mažesnis. Atsidaryk Squzo."],
+  "The best time was yesterday.": ["Geriausias metas buvo vakar.", "Antras geriausias yra dabar."],
+  "Every rep counts.": ["Kiekvienas kartojimas svarbus.", "Kiekvienas puslapis, stiklinė vandens, žingsnis. Pažymėk."],
+  "Stay hungry.": ["Likęs alkanas.", "Kitas lygis arčiau nei manai."],
+  "Show up, even on boring days.": ["Ateik net nuobodžiomis dienomis.", "Būtent nuobodžiomis dienomis laimimos serijos."],
+  "Don’t trade what you want most": ["Neiškeisk to, ko labiausiai nori,", "į tai, ko nori dabar. Pirma viena užduotis."],
+  "Keep the promise.": ["Tesėk pažadą.", "Pasitikėjimas savimi kuriamas iš sau ištesėtų pažadų."],
+  "Less scrolling, more living.": ["Mažiau naršymo, daugiau gyvenimo.", "Po vienos užduoties padėk telefoną. Pajusk skirtumą."],
+  "You vs. yesterday.": ["Tu prieš vakarykštį save.", "Vakarykštis tu iškėlė kartelę. Pakelk ją truputį."],
+  "A quick check-in.": ["Greitas pasitikrinimas.", "Kaip sekasi užduotys? Atsidaryk Squzo ir pažiūrėk."],
+  "Little by little.": ["Po truputį.", "Truputis virsta daug. Tęsk."],
+  "Make your future self proud.": ["Tegul būsimasis tu didžiuojasi.", "Jis kuriamas iš to, ką darai šiandien."],
+  "No zero days.": ["Jokių nulinių dienų.", "Net maža užduotis daugiau nei nieko."],
+  "Your World is waiting.": ["Tavo Pasaulis laukia.", "Atlik užduotį, užsidirbk monetų, patobulink kambarį."],
+  "Consistency is a superpower.": ["Pastovumas yra supergalia.", "Dauguma pasiduoda. Būk tas, kuris ne."],
+  "Drink some water.": ["Atsigerk vandens.", "Tada grįžk ir sutriuškink vieną užduotį."],
+  "Remember why you started.": ["Prisimink, kodėl pradėjai.", "Ta priežastis vis dar yra. Atsidaryk Squzo."],
+  "Stack another win.": ["Pridėk dar vieną pergalę.", "Iki geresnės dienos tau trūksta vienos užduoties."],
+  "Focus on the next step.": ["Galvok apie kitą žingsnį.", "Ne apie visą kalną. Tik apie kitą žingsnį."],
+  "🔥 {n} days. Don’t let it end tonight.": ["🔥 {n} d. Neleisk jai baigtis šiąnakt.", "Viena užduotis išlaiko seriją. Tai užtruks dvi minutes."],
+  "Your {n}-day streak needs you.": ["Tavo {n} d. serijai reikia tavęs.", "Artėja vidurnaktis. Viena maža užduotis ją išgelbės."],
+  "{n} days of work.": ["{n} d. darbo.", "Apsaugok jas viena užduotimi prieš miegą."],
+  "Still time.": ["Dar yra laiko.", "Tavo {n} d. serija saugi, jei šiandien atliksi vieną užduotį."],
+  "Yeah, I knew you wouldn’t do it.": ["Taip ir žinojau, kad nepadarysi.", "Squzo ne silpniems. Įrodyk, kad klystu."],
+  "Thought so.": ["Taip ir maniau.", "Dauguma pasiduoda. Ar tu dauguma?"],
+  "Comfort zone: 1. You: 0.": ["Komforto zona: 1. Tu: 0.", "Atsidaryk Squzo ir išlygink rezultatą."],
+  "Your couch is winning today.": ["Šiandien laimi tavo sofa.", "Dvi minutės. Viena užduotis. Arba naršyk toliau, tavo sprendimas."],
+  "Still nothing?": ["Vis dar nieko?", "Tavo pasiteisinimai tampa stipresni už tave."],
+  "Not for the weak.": ["Ne silpniems.", "Visi nori rezultatų. Nedaugelis atsidaro programėlę. Būk vienas iš jų."],
+  "I’ll wait.": ["Aš palauksiu.", "Būsimasis tu stebi. Nenuvilk jo."],
+};
+
+/** A line in the app's language. */
+export function localLine(l: Line): Line {
+  const lt = isLt() ? LINE_LT[l.title] : undefined;
+  return lt ? { title: lt[0], body: lt[1] } : l;
+}
 
 export interface MotivationPrefs {
   on: boolean;
@@ -195,9 +263,9 @@ export function planMotivation(p: MotivationPrefs, today: string, opts: { days?:
       // nothing done yet, but something done the day before (so a streak is really on the line).
       const last = slot === mins.length - 1;
       const streak = opts.streak ?? 0;
-      const risk = last && streak > 0 ? fill(STREAK_RISK[hashString(`risk|${date}`) % STREAK_RISK.length], { n: streak + d }) : undefined;
-      const tough = slot === 2 ? TOUGH[hashString(`tough|${salt}|${date}`) % TOUGH.length] : undefined;
-      out.push({ ...lines[slot], at, tag: `squzo-${date}-${slot}`, date, slot, risk, tough });
+      const risk = last && streak > 0 ? fill(localLine(STREAK_RISK[hashString(`risk|${date}`) % STREAK_RISK.length]), { n: streak + d }) : undefined;
+      const tough = slot === 2 ? localLine(TOUGH[hashString(`tough|${salt}|${date}`) % TOUGH.length]) : undefined;
+      out.push({ ...localLine(lines[slot]), at, tag: `squzo-${date}-${slot}`, date, slot, risk, tough });
     });
   }
   return out;

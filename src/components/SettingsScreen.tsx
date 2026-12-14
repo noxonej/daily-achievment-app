@@ -21,7 +21,7 @@ import { AboutPage } from './AboutPage';
 import { InstallCard } from './InstallCard';
 import { ManageView } from '../views/ManageView';
 import { backgroundRemindersSupported, pushIsActive, todaysMoments } from '../lib/nudges';
-import { MOTIVATION } from '../lib/motivation';
+import { MOTIVATION, localLine } from '../lib/motivation';
 import { showSystemNotification } from '../lib/notify';
 import { someTabsLocked } from '../lib/unlocks';
 import { L, isLt } from '../lib/lang';
@@ -466,7 +466,7 @@ function NotificationsPage() {
   async function test() {
     const p = await ask();
     if (p !== 'granted') return;
-    const n = MOTIVATION[Math.floor(Math.random() * MOTIVATION.length)];
+    const n = localLine(MOTIVATION[Math.floor(Math.random() * MOTIVATION.length)]);
     showSystemNotification(n.title, n.body, 'nudge-test');
     setSent(true);
     setTimeout(() => setSent(false), 2000);
@@ -477,7 +477,7 @@ function NotificationsPage() {
       <Group title={L('Motivation', 'Motyvacija')}>
         <SwitchRow
           label={L('Daily motivation', 'Dienos motyvacija')}
-          hint={`Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. ${MOTIVATION.length} different messages, so they don't repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.`}
+          hint={L(`Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. ${MOTIVATION.length} different messages, so they don't repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.`, `Iki 3 trumpų žinučių per dieną, natūraliai išdėstytų tarp nurodytų laikų, kad prisimintum savo tikslus. ${MOTIVATION.length} skirtingos žinutės, todėl jos nesikartoja maždaug dvi savaites. Jei turi seriją ir dar nieko neatlikai, paskutinė primins ją išsaugoti.`)}
           on={prefs.nudges}
           onChange={toggleNudges}
         />
