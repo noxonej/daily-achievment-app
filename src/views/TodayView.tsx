@@ -9,7 +9,7 @@ import { useFlip } from '../lib/useFlip';
 import { t } from '../lib/prefs';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store/AppContext';
-import { todayKey, formatDisplayDate } from '../lib/date';
+import { todayKey, formatDisplayDate, parseKey } from '../lib/date';
 import { L } from '../lib/lang';
 import { Daily5Card } from '../components/today/Daily5';
 import { StatGroups, useGroupOpen, type GroupItem } from '../components/today/StatGroups';
@@ -55,6 +55,7 @@ import { RewardTiles } from '../components/today/RewardTiles';
 import { BoostChips } from '../components/today/Boosts';
 import { opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
+import { questTitle } from '../lib/contentText';
 
 function greeting(d: Date = new Date()): string {
   const h = d.getHours();
@@ -95,7 +96,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   // Every Monday, last week's recap sits at the top of Today until dismissed.
   const [showRecap, setShowRecap] = useState(() => {
     try {
-      return new Date().getDay() === 1 && localStorage.getItem(RECAP_KEY) !== todayKey() && Object.keys(state.dayLogs).length > 0;
+      return parseKey(todayKey()).getDay() === 1 && localStorage.getItem(RECAP_KEY) !== todayKey() && Object.keys(state.dayLogs).length > 0;
     } catch {
       return false;
     }
@@ -461,7 +462,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {!simple && (
         <div className="text-center text-xs text-slate-500 pt-1">
-          Level {stats.level} · {stats.totalQuestsCompleted} quests completed all-time
+          {L(`Level ${stats.level} · ${stats.totalQuestsCompleted} quests completed all-time`, `${stats.level} lygis · iš viso atlikta užduočių: ${stats.totalQuestsCompleted}`)}
         </div>
       )}
 
@@ -515,8 +516,8 @@ function SkippedQuest({ quest }: { quest: { title: string; icon: string } }) {
         <Icon name="⏭" size={18} />
       </span>
       <span className="flex-1 min-w-0">
-        <span className="block text-[15px] font-semibold text-slate-400 line-through truncate">{quest.title}</span>
-        <span className="block text-xs text-teal-300">Skipped with a Skip Pass · streak safe</span>
+        <span className="block text-[15px] font-semibold text-slate-400 line-through truncate">{questTitle(quest)}</span>
+        <span className="block text-xs text-teal-300">{L('Skipped with a Skip Pass · streak safe', 'Praleista su praleidimo bilietu · serija saugi')}</span>
       </span>
     </div>
   );

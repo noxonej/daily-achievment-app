@@ -7,6 +7,8 @@ import { formatEventDate, weekdayShort } from '../../lib/weekPlan';
 import { Icon } from '../Icon';
 import { modeInfo } from '../../lib/moneyModes';
 import { AmountInput, card, primaryBtn, secondaryBtn, useMoney } from './ui';
+import { L } from '../../lib/lang';
+import { contentText } from '../../lib/contentText';
 
 const KIND_ICON = { fun: '🎉', food: '🍔', transport: '🚌', gift: '🎁' } as const;
 
@@ -29,29 +31,29 @@ export function MoneyPlanCard({ onChangeMode }: { onChangeMode?: () => void } = 
         <div>
           <p className="text-sm font-semibold text-white">
             <Icon name="🧮" size="1.15em" className="icon-inline text-amber-300" />
-            Your money plan
+            {L('Your money plan', 'Tavo pinigų planas')}
           </p>
-          <p className="text-xs text-slate-400 mt-0.5">From {fmt(plan.monthlyIn, true)} a month and your week plan</p>
+          <p className="text-xs text-slate-400 mt-0.5">{L('From', 'Iš')} {fmt(plan.monthlyIn, true)} {L('a month and your week plan', 'per mėnesį ir tavo savaitės plano')}</p>
           {onChangeMode && (
             <button onClick={onChangeMode} className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-400/30 px-2 py-0.5 text-[11px] font-bold text-amber-200">
               <Icon name={modeInfo(money.mode).icon} size={11} />
-              {modeInfo(money.mode).label} mode · change
+              {contentText(modeInfo(money.mode).label)} {L('mode · change', 'režimas · keisti')}
             </button>
           )}
         </div>
         <button onClick={() => setEditing(true)} className={`${secondaryBtn} shrink-0 px-2.5 py-1.5 text-xs`}>
-          Edit
+          {L('Edit', 'Keisti')}
         </button>
       </div>
 
       <div className="grid grid-cols-3 gap-2 mt-4">
-        <Split label="Save" value={fmt(plan.saveMonthly, true)} sub={`${Math.round(plan.saveRate * 100)}% first`} tone="text-emerald-300" />
-        <Split label="Bills" value={fmt(plan.billsMonthly, true)} sub="a month" tone="text-sky-300" />
-        <Split label="Spend" value={fmt(plan.spendWeekly, true)} sub="a week" tone="text-amber-300" />
+        <Split label={L('Save', 'Taupyti')} value={fmt(plan.saveMonthly, true)} sub={`${Math.round(plan.saveRate * 100)}% first`} tone="text-emerald-300" />
+        <Split label={L('Bills', 'Sąskaitos')} value={fmt(plan.billsMonthly, true)} sub={L('a month', 'per mėnesį')} tone="text-sky-300" />
+        <Split label={L('Spend', 'Išleisti')} value={fmt(plan.spendWeekly, true)} sub={L('a week', 'per savaitę')} tone="text-amber-300" />
       </div>
 
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-5 mb-2">This week, day by day</p>
-      <div className="grid grid-cols-7 gap-1.5 items-end h-24" aria-label="Spending plan per day">
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mt-5 mb-2">{L('This week, day by day', 'Ši savaitė diena po dienos')}</p>
+      <div className="grid grid-cols-7 gap-1.5 items-end h-24" aria-label={L('Spending plan per day', 'Išlaidų planas per dieną')}>
         {plan.days.map((d) => (
           <div key={d.day} className="flex flex-col items-center justify-end h-full">
             <span className="text-[10px] font-bold text-slate-300 tabular-nums mb-1">{fmt(d.amount, true)}</span>
@@ -77,14 +79,14 @@ export function MoneyPlanCard({ onChangeMode }: { onChangeMode?: () => void } = 
 
       {todayPlan && (
         <p className="text-sm text-slate-300 mt-4">
-          <b className="text-white">Today: {fmt(todayPlan.amount)}</b>
-          {todayPlan.reasons.length > 0 ? ` (${todayPlan.reasons.map((r) => r.text).slice(0, 2).join(', ')})` : ': a quiet day, a good one to save on.'}
+          <b className="text-white">{L('Today:', 'Šiandien:')} {fmt(todayPlan.amount)}</b>
+          {todayPlan.reasons.length > 0 ? ` (${todayPlan.reasons.map((r) => r.text).slice(0, 2).join(', ')})` : L(': a quiet day, a good one to save on.', ': rami diena, gera taupyti.')}
         </p>
       )}
       {plan.gifts.map((g) => (
         <p key={g.text + g.date} className="text-sm text-amber-200 mt-2">
           <Icon name="🎁" size="1.1em" className="icon-inline" />
-          {g.text} {formatEventDate(g.date).toLowerCase() === 'today' ? 'today' : `on ${formatEventDate(g.date)}`}: put a little aside for a present.
+          {g.text} {formatEventDate(g.date).toLowerCase() === 'today' ? L('today', 'šiandien') : L(`on ${formatEventDate(g.date)}`, formatEventDate(g.date))}{L(': put a little aside for a present.', ': atidėk šiek tiek dovanai.')}
         </p>
       ))}
 
@@ -96,9 +98,9 @@ export function MoneyPlanCard({ onChangeMode }: { onChangeMode?: () => void } = 
         }}
         className={`${primaryBtn} w-full py-3 mt-4`}
       >
-        {applied ? 'Daily limit updated ✓' : `Use it: ${fmt(Math.round(plan.spendWeekly / 7))} a day limit`}
+        {applied ? L('Daily limit updated ✓', 'Dienos limitas atnaujintas ✓') : `Use it: ${fmt(Math.round(plan.spendWeekly / 7))} a day limit`}
       </button>
-      <p className="text-[11px] text-slate-500 mt-2 text-center">Move the "Save" part to savings the day you get your money.</p>
+      <p className="text-[11px] text-slate-500 mt-2 text-center">{L('Move the "Save" part to savings the day you get your money.', 'Dalį „Taupyti“ perkelk į santaupas tą dieną, kai gauni pinigus.')}</p>
     </div>
   );
 }
@@ -123,16 +125,16 @@ function IncomeSetup({ onDone }: { onDone: () => void }) {
     <div className={`${card} p-5`} id="money-plan">
       <p className="text-sm font-semibold text-white">
         <Icon name="🧮" size="1.15em" className="icon-inline text-amber-300" />
-        Plan my money
+        {L('Plan my money', 'Suplanuok mano pinigus')}
       </p>
-      <p className="text-xs text-slate-400 mt-0.5">Get a simple plan: what to save, and how much you can spend each day.</p>
+      <p className="text-xs text-slate-400 mt-0.5">{L('Get a simple plan: what to save, and how much you can spend each day.', 'Gauk paprastą planą: ką taupyti ir kiek gali išleisti kasdien.')}</p>
       <label className="block mt-4">
-        <span className="text-sm font-semibold text-slate-300">Money I get per month</span>
+        <span className="text-sm font-semibold text-slate-300">{L('Money I get per month', 'Pinigai, kuriuos gaunu per mėnesį')}</span>
         <div className="mt-1.5">
           <AmountInput value={amount} onChange={setAmount} invalid={amount !== '' && cents === null} />
         </div>
       </label>
-      <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1 mt-3" role="radiogroup" aria-label="Where it comes from">
+      <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1 mt-3" role="radiogroup" aria-label={L('Where it comes from', 'Iš kur jie')}>
         {(['allowance', 'salary'] as const).map((k) => (
           <button
             key={k}
@@ -144,14 +146,14 @@ function IncomeSetup({ onDone }: { onDone: () => void }) {
             }}
             className={`rounded-lg py-2 text-sm font-bold ${kind === k ? 'bg-amber-600 text-white' : 'text-slate-400'}`}
           >
-            {k === 'allowance' ? 'Pocket money' : 'Salary / job'}
+            {k === 'allowance' ? L('Pocket money', 'Kišenpinigiai') : L('Salary / job', 'Atlyginimas / darbas')}
           </button>
         ))}
       </div>
       <label className="block mt-4">
-        <span className="text-sm font-semibold text-slate-300">Save {rate}% of it</span>
-        <input type="range" min={0} max={60} step={5} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full mt-2 accent-[var(--color-amber-500)]" aria-label="Savings rate" />
-        <span className="block text-xs text-slate-500">{kind === 'allowance' ? 'With pocket money, saving 30% is a great habit.' : 'The 50/30/20 rule saves 20%.'}</span>
+        <span className="text-sm font-semibold text-slate-300">{L('Save', 'Taupyti')} {rate}{L('% of it', '% sumos')}</span>
+        <input type="range" min={0} max={60} step={5} value={rate} onChange={(e) => setRate(Number(e.target.value))} className="w-full mt-2 accent-[var(--color-amber-500)]" aria-label={L('Savings rate', 'Taupymo dalis')} />
+        <span className="block text-xs text-slate-500">{kind === 'allowance' ? L('With pocket money, saving 30% is a great habit.', 'Gaunant kišenpinigius, taupyti 30 % yra puikus įprotis.') : L('The 50/30/20 rule saves 20%.', 'Pagal 50/30/20 taisyklę taupoma 20 %.')}</span>
       </label>
       <button
         disabled={!cents}
@@ -162,7 +164,7 @@ function IncomeSetup({ onDone }: { onDone: () => void }) {
         }}
         className={`${primaryBtn} w-full py-3 mt-4`}
       >
-        Make my plan
+        {L('Make my plan', 'Sudaryk mano planą')}
       </button>
     </div>
   );

@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal } from '../Modal';
 import { Icon } from '../Icon';
 import { useMoney } from './ui';
+import { moneyName } from '../../lib/money';
+import { L } from '../../lib/lang';
 
 /** Notes and coins per currency, in cents. Other currencies use a general set. */
 const DENOMS: Record<string, { notes: number[]; coins: number[] }> = {
@@ -57,35 +59,35 @@ export function CashCounter({ open, onClose }: { open: boolean; onClose: () => v
   );
 
   return (
-    <Modal open={open} onClose={onClose} title="Count my cash">
+    <Modal open={open} onClose={onClose} title={L('Count my cash', 'Suskaičiuok mano grynuosius')}>
       <div className="space-y-4">
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Total</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{L('Total', 'Iš viso')}</p>
           <p key={total} className="font-display text-3xl font-extrabold text-white tabular-nums animate-num-pop">{fmt(total)}</p>
           {account && total > 0 && account.amount !== total && (
             <p className="text-xs text-slate-400 mt-1">
-              {account.name} says {fmt(account.amount)} ({total > account.amount ? '+' : '−'}
+              {moneyName(account.name)} {L('says', 'rodo')} {fmt(account.amount)} ({total > account.amount ? '+' : '−'}
               {fmt(Math.abs(total - account.amount))})
             </p>
           )}
         </div>
         <section>
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Notes</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">{L('Notes', 'Banknotai')}</p>
           {set.notes.map((v) => (
             <Row key={v} v={v} />
           ))}
         </section>
         <section>
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Coins</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">{L('Coins', 'Monetos')}</p>
           {set.coins.map((v) => (
             <Row key={v} v={v} coin />
           ))}
         </section>
         {spending.length > 1 && (
-          <select value={accountId} onChange={(e) => setAccountId(e.target.value)} aria-label="Save to" className="w-full rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-[15px] text-white">
+          <select value={accountId} onChange={(e) => setAccountId(e.target.value)} aria-label={L('Save to', 'Išsaugoti į')} className="w-full rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-[15px] text-white">
             {spending.map((a) => (
               <option key={a.id} value={a.id}>
-                {a.name}
+                {moneyName(a.name)}
               </option>
             ))}
           </select>
@@ -101,7 +103,7 @@ export function CashCounter({ open, onClose }: { open: boolean; onClose: () => v
           className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 flex items-center justify-center gap-2"
         >
           {saved ? <Icon name="✓" size={18} strokeWidth={3} className="animate-check" /> : null}
-          {saved ? 'Saved' : account ? `Set ${account.name} to ${fmt(total)}` : 'Add a spending account first'}
+          {saved ? 'Saved' : account ? `Set ${account.name} to ${fmt(total)}` : L('Add a spending account first', 'Pirma pridėk sąskaitą išlaidoms')}
         </button>
       </div>
     </Modal>

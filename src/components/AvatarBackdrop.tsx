@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { AvatarItem } from '../data/avatar';
+import { L } from '../lib/lang';
 
 /* Scene backgrounds behind the character (shared by every character style). */
 
@@ -450,7 +451,7 @@ export function Backdrop({ item, x, ground = false }: { item: AvatarItem; x: Ctx
           <rect x="76" y="68" width="2" height="22" fill="#64748b" />
           <rect x="86" y="68" width="2" height="22" fill="#64748b" />
           <text x="21" y="50" textAnchor="middle" fontSize="7" fontWeight="900" fill="#facc15" fontFamily="sans-serif">
-            GO!
+            {L('GO!', 'PIRMYN!')}
           </text>
         </>
       );

@@ -31,6 +31,7 @@ import { Modal } from '../components/Modal';
 import { ShowcaseEditor, VisitShowcase } from '../components/ShowcaseView';
 import { WeeklyBoard } from '../components/friends/WeeklyBoard';
 import type { Character, Sharing } from '../lib/types';
+import { L, Lp } from '../lib/lang';
 
 function lookOf(p: { look?: string } | undefined): Character {
   return parseLook(p?.look);
@@ -38,11 +39,11 @@ function lookOf(p: { look?: string } | undefined): Character {
 
 export function timeAgo(at: number): string {
   const m = Math.round((Date.now() - at) / 60000);
-  if (m < 1) return 'now';
-  if (m < 60) return `${m}m`;
+  if (m < 1) return L('now', 'dabar');
+  if (m < 60) return L(`${m}m`, `${m} min.`);
   const h = Math.round(m / 60);
-  if (h < 24) return `${h}h`;
-  return `${Math.round(h / 24)}d`;
+  if (h < 24) return L(`${h}h`, `${h} val.`);
+  return L(`${Math.round(h / 24)}d`, `${Math.round(h / 24)} d.`);
 }
 
 /** Friends: your code, requests, this week's leaderboard and what your friends got done. */
@@ -50,7 +51,7 @@ export function FriendsView() {
   const f = useFriends();
   if (!friendsConfigured()) return <Pitch soon />;
   if (f.status === 'off' || f.status === 'signed-out' || (f.status === 'error' && !f.me)) return <Pitch error={f.error} />;
-  if (!f.me) return <p className="text-center text-sm text-slate-400 py-10">Loading friends…</p>;
+  if (!f.me) return <p className="text-center text-sm text-slate-400 py-10">{L('Loading friends…', 'Įkeliami draugai…')}</p>;
   return <Connected />;
 }
 
@@ -70,7 +71,7 @@ function Pitch({ soon, error }: { soon?: boolean; error?: string }) {
         auth.update({ google: { ...p, auto: true } });
       }
     } catch (e) {
-      setErr(e instanceof Error ? e.message : 'Something went wrong.');
+      setErr(e instanceof Error ? e.message : L('Something went wrong.', 'Kažkas nepavyko.'));
     } finally {
       setBusy(false);
     }
@@ -85,19 +86,19 @@ function Pitch({ soon, error }: { soon?: boolean; error?: string }) {
           </span>
         ))}
       </div>
-      <p className="font-display text-xl font-extrabold text-white mt-4">Better with friends</p>
+      <p className="font-display text-xl font-extrabold text-white mt-4">{L('Better with friends', 'Su draugais smagiau')}</p>
       <p className="text-sm text-slate-400 mt-1.5 max-w-xs mx-auto">
-        See when friends finish quests, run or keep their streak, race them on the weekly leaderboard and cheer each other on.
+        {L('See when friends finish quests, run or keep their streak, race them on the weekly leaderboard and cheer each other on.', 'Matyk, kai draugai atlieka užduotis, bėga ar išlaiko seriją, lenktyniauk savaitės lentelėje ir palaikykite vieni kitus.')}
       </p>
       <p className="text-xs text-slate-500 mt-3">
         <Icon name="🔒" size="1.1em" className="icon-inline" />
-        Your money, plans, diary and notes are never shared.
+        {L('Your money, plans, diary and notes are never shared.', 'Tavo pinigai, planai, dienoraštis ir užrašai niekada nebendrinami.')}
       </p>
       <div className="mt-5" data-friends-connect>
         {soon ? (
-          <p className="rounded-xl bg-white/5 border border-white/10 py-3 text-sm font-semibold text-slate-300">Coming soon</p>
+          <p className="rounded-xl bg-white/5 border border-white/10 py-3 text-sm font-semibold text-slate-300">{L('Coming soon', 'Jau greitai')}</p>
         ) : (
-          <GoogleButton onClick={go} busy={busy} label="Connect with Google" />
+          <GoogleButton onClick={go} busy={busy} label={L('Connect with Google', 'Prisijungti su Google')} />
         )}
         {(err || error) && <p className="text-xs text-amber-300 mt-2">{err || error}</p>}
       </div>
@@ -129,7 +130,7 @@ function Connected() {
       setMsg({ ok: true, text: await addFriendByCode(code) });
       setCode('');
     } catch (e) {
-      setMsg({ ok: false, text: e instanceof Error ? e.message : 'Something went wrong.' });
+      setMsg({ ok: false, text: e instanceof Error ? e.message : L('Something went wrong.', 'Kažkas nepavyko.') });
     } finally {
       setBusy(false);
     }
@@ -163,7 +164,7 @@ function Connected() {
       <div className="rounded-2xl border border-amber-400/25 bg-gradient-to-br from-amber-500/[0.10] to-transparent p-4">
         <div className="flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Your friend code</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-amber-300">{L('Your friend code', 'Tavo draugo kodas')}</p>
             <p className="font-display text-2xl font-extrabold text-white tracking-wider mt-0.5">{me.code}</p>
           </div>
           <button onClick={invite} className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-sm font-bold px-4 py-2.5 flex items-center gap-1.5">
@@ -181,8 +182,8 @@ function Connected() {
           <input
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
-            placeholder="Friend's code, e.g. TOM-4821"
-            aria-label="Friend's code"
+            placeholder={L('Friend\'s code, e.g. TOM-4821', 'Draugo kodas, pvz. TOM-4821')}
+            aria-label={L('Friend\'s code', 'Draugo kodas')}
             autoCapitalize="characters"
             maxLength={9}
             className="flex-1 min-w-0 rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-[15px] text-white tracking-wide placeholder:text-slate-500 placeholder:tracking-normal focus:outline-none focus:border-amber-400/60"
@@ -197,7 +198,7 @@ function Connected() {
       {/* Requests */}
       {f.requests.length > 0 && (
         <section className="rounded-2xl border border-sky-400/30 bg-sky-500/[0.06] p-2">
-          <p className="px-2 pt-1.5 pb-1 text-xs font-bold uppercase tracking-wider text-sky-300">Friend requests</p>
+          <p className="px-2 pt-1.5 pb-1 text-xs font-bold uppercase tracking-wider text-sky-300">{L('Friend requests', 'Draugystės kvietimai')}</p>
           {f.requests.map((r) => (
             <div key={r.uid} className="flex items-center gap-3 px-2 py-2 animate-row-in">
               <span className="w-10 h-10 rounded-full bg-sky-500/20 text-sky-200 flex items-center justify-center font-display font-bold">{r.name.slice(0, 1).toUpperCase()}</span>
@@ -206,7 +207,7 @@ function Connected() {
                 <span className="block text-xs text-slate-400">{r.code}</span>
               </span>
               <button onClick={() => void acceptRequest(r.uid)} className="rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold px-3 py-2">
-                Accept
+                {L('Accept', 'Priimti')}
               </button>
               <button onClick={() => void declineRequest(r.uid)} aria-label={`Decline ${r.name}`} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-white/10">
                 <Icon name="✕" size={15} />
@@ -224,9 +225,9 @@ function Connected() {
         <section className="rounded-2xl border border-orange-400/25 bg-orange-500/[0.05] p-2">
           <p className="px-2 pt-1.5 text-sm font-bold text-white">
             <Icon name="🔥" size="1.1em" className="icon-inline text-orange-300" fill="currentColor" />
-            Duo streaks
+            {L('Duo streaks', 'Bendros serijos')}
           </p>
-          <p className="px-2 pb-1 text-xs text-slate-400">Both finish one quest a day to keep your streak together.</p>
+          <p className="px-2 pb-1 text-xs text-slate-400">{L('Both finish one quest a day to keep your streak together.', 'Abu kasdien atlikite po užduotį, kad išlaikytumėte bendrą seriją.')}</p>
           <ul className="rows-stagger">
             {f.friends
               .map((p) => ({ p, duo: duoStreak(mine, p.active) }))
@@ -237,17 +238,17 @@ function Connected() {
                     <Avatar look={lookOf(p)} size={36} />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block text-sm font-bold text-white truncate">You + {p.name}</span>
+                    <span className="block text-sm font-bold text-white truncate">{L('You', 'Tu')} + {p.name}</span>
                     <span className="block text-xs text-slate-400">
                       {p.active === undefined
                         ? `${p.name} needs to open the new Squzo once`
                         : duo.meToday && duo.themToday
-                          ? 'Both done today ✓'
+                          ? L('Both done today ✓', 'Abu šiandien atlikote ✓')
                           : duo.meToday
                             ? `Waiting for ${p.name}. Send a cheer!`
                             : duo.themToday
                               ? `${p.name} did theirs. Your turn!`
-                              : 'Nobody yet today'}
+                              : L('Nobody yet today', 'Šiandien dar niekas')}
                     </span>
                   </span>
                   <span className={`font-display font-bold tabular-nums ${duo.days > 0 ? 'text-orange-300' : 'text-slate-500'}`}>{duo.days}d</span>
@@ -270,22 +271,22 @@ function Connected() {
         <div className="px-4 pt-4 pb-1">
           <p className="text-sm font-bold text-white">
             <Icon name="🌍" size="1.1em" className="icon-inline text-sky-300" />
-            Everyone this week
+            {L('Everyone this week', 'Visi šią savaitę')}
           </p>
           {f.rarity && f.rarity.players >= 2 && (
             <p className="text-xs text-slate-400 mt-0.5">
-              {f.rarity.players} players on Squzo.{' '}
+              {L(`${f.rarity.players} players on Squzo.`, `${f.rarity.players} ${Lp(f.rarity.players, ['player', 'players'], ['žaidėjas', 'žaidėjai', 'žaidėjų'])} Squzo.`)}{' '}
               {f.rarity.players >= 20
-                ? `Your rank: top ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))}% (real numbers).`
-                : `${f.rarity.atOrAbove} of them are at your rank or higher.`}
+                ? L(`Your rank: top ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))}% (real numbers).`, `Tavo vieta: geriausi ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))} % (tikri skaičiai).`)
+                : L(`${f.rarity.atOrAbove} of them are at your rank or higher.`, `${f.rarity.atOrAbove} iš jų yra tavo vietoje arba aukščiau.`)}
             </p>
           )}
         </div>
         {!share.global && (
           <div className="px-4 py-2 flex items-center justify-between gap-3">
-            <p className="text-xs text-slate-400">Join to race everyone. Only your first name, level and weekly XP are shown.</p>
+            <p className="text-xs text-slate-400">{L('Join to race everyone. Only your first name, level and weekly XP are shown.', 'Prisijunk ir lenktyniauk su visais. Rodomas tik tavo vardas, lygis ir savaitės XP.')}</p>
             <button onClick={() => dispatch({ type: 'SET_SHARING', sharing: { global: true } })} className="shrink-0 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold px-3 py-2">
-              Join
+              {L('Join', 'Prisijungti')}
             </button>
           </div>
         )}
@@ -315,13 +316,13 @@ function Connected() {
             </li>
           ))}
         </ol>
-        {share.global && (f.global ?? []).length === 0 && <p className="px-4 pb-4 text-xs text-slate-400">You're on the board. It fills up as more people join.</p>}
+        {share.global && (f.global ?? []).length === 0 && <p className="px-4 pb-4 text-xs text-slate-400">{L('You\'re on the board. It fills up as more people join.', 'Tu esi lentelėje. Ji pildysis, kai prisijungs daugiau žmonių.')}</p>}
       </section>
 
       {/* Feed */}
       {f.feed.length > 0 && (
         <section className="rounded-2xl border border-white/10 bg-white/[0.03]">
-          <p className="px-4 pt-4 pb-1 text-sm font-bold text-white">What friends did</p>
+          <p className="px-4 pt-4 pb-1 text-sm font-bold text-white">{L('What friends did', 'Ką veikė draugai')}</p>
           <ul className="px-2 pb-2 rows-stagger">
             {f.feed.map((item) => (
               <FeedRow key={item.id} item={item} who={byUid.get(item.uid)} />
@@ -335,12 +336,12 @@ function Connected() {
         <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
           <p className="text-sm font-bold text-white mb-2">
             <Icon name="🙌" size="1.1em" className="icon-inline text-amber-300" />
-            Cheers for you
+            {L('Cheers for you', 'Palaikymas tau')}
           </p>
           <ul className="space-y-1.5">
             {f.cheers.slice(0, 6).map((c) => (
               <li key={c.id} className="text-sm text-slate-300">
-                <b className="text-white">{c.fromName}</b> cheered “{c.text.replace(/^Finished “|”$/g, '')}” <span className="text-slate-500 text-xs">· {timeAgo(c.at)}</span>
+                <b className="text-white">{c.fromName}</b> {L('cheered', 'palaikė')} “{c.text.replace(/^Finished “|”$/g, '')}” <span className="text-slate-500 text-xs">· {timeAgo(c.at)}</span>
               </li>
             ))}
           </ul>
@@ -351,7 +352,7 @@ function Connected() {
       <section className="rounded-2xl border border-white/10 bg-white/[0.03]">
         <button onClick={() => setPrivacyOpen((o) => !o)} aria-expanded={privacyOpen} className="w-full flex items-center gap-2 p-4 text-left">
           <Icon name="🔒" size={16} className="text-emerald-300" />
-          <span className="flex-1 text-sm font-bold text-white">What friends can see</span>
+          <span className="flex-1 text-sm font-bold text-white">{L('What friends can see', 'Ką mato draugai')}</span>
           <Icon name="›" size={18} className={`text-slate-500 transition-transform duration-300 ${privacyOpen ? 'rotate-90' : ''}`} />
         </button>
         <div className="reveal-rows" data-open={privacyOpen}>
@@ -359,12 +360,12 @@ function Connected() {
             <div className="px-4 pb-2 divide-y divide-white/[0.06]">
               {(
                 [
-                  ['quests', 'Finished quests and weekly XP'],
+                  ['quests', L('Finished quests and weekly XP', 'Atliktos užduotys ir savaitės XP')],
                   ['runs', 'Runs'],
                   ['streak', 'Streak'],
                   ['level', 'Level'],
-                  ['badges', 'New badges'],
-                  ['global', 'Public leaderboard (first name, level, weekly XP)'],
+                  ['badges', L('New badges', 'Nauji ženkleliai')],
+                  ['global', L('Public leaderboard (first name, level, weekly XP)', 'Vieša lentelė (vardas, lygis, savaitės XP)')],
                 ] as Array<[keyof Sharing, string]>
               ).map(([k, label]) => (
                 <label key={k} className="flex items-center justify-between gap-3 py-2.5 text-sm text-slate-200">
@@ -373,10 +374,10 @@ function Connected() {
                 </label>
               ))}
             </div>
-            <p className="px-4 pb-3 text-xs text-slate-500">Never shared: your money, savings, investments, crypto, week plan, diary and notes.</p>
+            <p className="px-4 pb-3 text-xs text-slate-500">{L('Never shared: your money, savings, investments, crypto, week plan, diary and notes.', 'Niekada nebendrinama: tavo pinigai, santaupos, investicijos, kriptovaliutos, savaitės planas, dienoraštis ir užrašai.')}</p>
             {auth && (
               <button onClick={() => disconnectFriends(auth.account.id)} className="w-full border-t border-white/[0.06] py-3 text-xs font-semibold text-slate-500 hover:text-red-300">
-                Disconnect from friends
+                {L('Disconnect from friends', 'Atsijungti nuo draugų')}
               </button>
             )}
           </div>
@@ -389,8 +390,8 @@ function Connected() {
       <ConfirmDialog
         open={!!reporting}
         title={`Report ${reporting?.name}?`}
-        message="If these numbers look fake, we'll hide this player on your phone right away and check the report. Fair play keeps the race fun."
-        confirmLabel="Report"
+        message={L('If these numbers look fake, we\'ll hide this player on your phone right away and check the report. Fair play keeps the race fun.', 'Jei šie skaičiai atrodo netikri, iškart paslėpsime šį žaidėją tavo telefone ir patikrinsime pranešimą. Sąžiningas žaidimas palaiko lenktynių smagumą.')}
+        confirmLabel={L('Report', 'Pranešti')}
         danger
         onCancel={() => setReporting(null)}
         onConfirm={() => {
@@ -401,9 +402,9 @@ function Connected() {
 
       <Modal open={!!removing} onClose={() => setRemoving(null)} title={removing?.name ?? ''}>
         <p className="text-sm text-slate-300 mb-4">
-          <b className="text-white">Remove</b>: you stop seeing each other's activity, and can add each other again with your codes.
+          <b className="text-white">{L('Remove', 'Pašalinti')}</b>{L(': you stop seeing each other\'s activity, and can add each other again with your codes.', ': nebematysite vienas kito veiklos, bet galėsite vėl pasidaryti draugais su kodais.')}
           <br />
-          <b className="text-white">Block</b>: also stops them from sending you requests or cheers.
+          <b className="text-white">{L('Block', 'Užblokuoti')}</b>{L(': also stops them from sending you requests or cheers.', ': be to, jis nebegalės siųsti tau kvietimų ar palaikymo.')}
         </p>
         <div className="flex flex-col gap-2">
           <button
@@ -413,7 +414,7 @@ function Connected() {
             }}
             className="rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold py-2.5"
           >
-            Remove friend
+            {L('Remove friend', 'Pašalinti draugą')}
           </button>
           <button
             onClick={() => {
@@ -422,10 +423,10 @@ function Connected() {
             }}
             className="rounded-xl bg-red-500/15 border border-red-400/40 hover:bg-red-500/25 text-red-200 font-semibold py-2.5"
           >
-            Block {removing?.name}
+            {L('Block', 'Užblokuoti')} {removing?.name}
           </button>
           <button onClick={() => setRemoving(null)} className="py-2 text-sm text-slate-400">
-            Cancel
+            {L('Cancel', 'Atšaukti')}
           </button>
         </div>
       </Modal>
@@ -449,7 +450,7 @@ export function FeedRow({ item, who, compact }: { item: ActivityItem; who?: Frie
         <span className={`block text-sm text-slate-200 ${compact ? 'truncate' : ''}`}>
           <b className="text-white">{who?.name ?? 'Friend'}</b> {item.text.charAt(0).toLowerCase() + item.text.slice(1)}
         </span>
-        <span className="block text-[11px] text-slate-500">{timeAgo(item.at)} ago</span>
+        <span className="block text-[11px] text-slate-500">{L(`${timeAgo(item.at)} ago`, `prieš ${timeAgo(item.at)}`)}</span>
       </span>
       {!compact && (
         <button

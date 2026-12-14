@@ -17,6 +17,7 @@ import { Confetti } from '../components/Confetti';
 import type { ViewId } from '../components/NavTabs';
 import { Icon } from '../components/Icon';
 import '../components/today/weekly.css';
+import { L } from '../lib/lang';
 
 export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => void; embedded?: boolean }) {
   const { state, dispatch } = useApp();
@@ -52,12 +53,12 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-5 stagger">
       {embedded ? (
-        <p className="text-sm text-slate-400">Bigger challenges. You've got until Sunday to finish these.</p>
+        <p className="text-sm text-slate-400">{L('Bigger challenges. You\'ve got until Sunday to finish these.', 'Didesni iššūkiai. Turi laiko iki sekmadienio.')}</p>
       ) : (
         <div>
-          <p className="eyebrow">This week</p>
-          <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1">Weekly Quests</h1>
-          <p className="text-sm text-slate-400 mt-1">Bigger challenges. You've got until Sunday to finish these.</p>
+          <p className="eyebrow">{L('This week', 'Šią savaitę')}</p>
+          <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1">{L('Weekly Quests', 'Savaitės užduotys')}</h1>
+          <p className="text-sm text-slate-400 mt-1">{L('Bigger challenges. You\'ve got until Sunday to finish these.', 'Didesni iššūkiai. Turi laiko iki sekmadienio.')}</p>
         </div>
       )}
 
@@ -69,13 +70,13 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
         <div className="relative -mt-2 flex items-center justify-between gap-2">
           {showConfetti && <Confetti count={36} />}
           <p className="flex items-center gap-2 text-[12px] text-slate-400">
-            <span className="weekly-tag px-label">Weekly</span>
+            <span className="weekly-tag px-label">{L('Weekly', 'Savaitės')}</span>
             <span className="tabular-nums">{doneCount}/{activeWeekly.length}</span>
             <span><Icon name="⏳" size="1.1em" className="icon-inline" />{t('today.newQuestsIn', { t: resetLabel })}</span>
           </p>
           {isPerfect && (
             <span className="text-xs font-bold text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-full px-2.5 py-1">
-              <Icon name="🛡" size="1.15em" className="icon-inline" />Perfect week
+              <Icon name="🛡" size="1.15em" className="icon-inline" />{L('Perfect week', 'Tobula savaitė')}
             </span>
           )}
         </div>
@@ -84,11 +85,11 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
         {showConfetti && <Confetti count={36} />}
         <div className="flex items-center justify-between mb-2">
           <span className="text-sm font-medium text-slate-300">
-            {doneCount} / {activeWeekly.length} complete
+            {doneCount} / {activeWeekly.length} {L('complete', 'atlikta')}
           </span>
           {isPerfect && (
             <span className="text-xs font-bold text-sky-300 bg-sky-500/10 border border-sky-500/30 rounded-full px-2.5 py-1">
-              <Icon name="🛡" size="1.15em" className="icon-inline" />Perfect week
+              <Icon name="🛡" size="1.15em" className="icon-inline" />{L('Perfect week', 'Tobula savaitė')}
             </span>
           )}
         </div>
@@ -109,14 +110,14 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
         />
       )}
 
-      {activeWeekly.length > 0 && <EditQuestsRow label="This week's quests" />}
+      {activeWeekly.length > 0 && <EditQuestsRow label={L('This week\'s quests', 'Šios savaitės užduotys')} />}
 
       {activeWeekly.length === 0 ? (
         <div className="text-center py-10 border border-dashed border-white/10 rounded-2xl">
           <div className="flex justify-center mb-2 text-slate-400"><Icon name="🏔" size={30} strokeWidth={1.8} /></div>
-          <p className="text-white font-semibold mb-1">No weekly quests yet</p>
+          <p className="text-white font-semibold mb-1">{L('No weekly quests yet', 'Savaitės užduočių dar nėra')}</p>
           <p className="text-slate-400 text-sm mb-4 px-6">
-            Add a bigger challenge you can chip away at all week.
+            {L('Add a bigger challenge you can chip away at all week.', 'Pridėk didesnį iššūkį, kurį galėsi daryti po truputį visą savaitę.')}
           </p>
           <button
             onClick={() => {
@@ -124,7 +125,7 @@ export function WeeklyView({ embedded = false }: { onNavigate?: (v: ViewId) => v
             }}
             className="rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-4 py-2 transition"
           >
-            Add a quest
+            {L('Add a quest', 'Pridėti užduotį')}
           </button>
         </div>
       ) : (

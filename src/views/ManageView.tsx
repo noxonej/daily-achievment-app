@@ -1,4 +1,4 @@
-import { L } from '../lib/lang';
+import { L, Lp } from '../lib/lang';
 import { GoogleCard } from '../components/GoogleConnect';
 import { exportBackupFile } from '../lib/backupFile';
 import { BackupStatus } from '../components/BackupStatus';
@@ -14,6 +14,7 @@ import { listSnapshots, readSnapshot, type Snapshot } from '../lib/safeStorage';
 import { formatDisplayDate } from '../lib/date';
 import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import { Icon } from '../components/Icon';
+import { questTitle } from '../lib/contentText';
 
 /** Quest lists (part="quests") or backups and sync (part="data"), shown inside Settings. */
 export function ManageView({ part }: { part: 'quests' | 'data' }) {
@@ -52,11 +53,11 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       try {
         const parsed = JSON.parse(String(reader.result));
         if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.quests) || !Array.isArray(parsed.goals)) {
-          throw new Error('This file does not look like a valid backup.');
+          throw new Error(L('This file does not look like a valid backup.', 'Šis failas neatrodo kaip tinkama atsarginė kopija.'));
         }
         dispatch({ type: 'IMPORT_STATE', state: parsed });
       } catch (e) {
-        setImportError(e instanceof Error ? e.message : 'Could not read that file.');
+        setImportError(e instanceof Error ? e.message : L('Could not read that file.', 'Nepavyko perskaityti šio failo.'));
       }
     };
     reader.readAsText(file);
@@ -67,17 +68,17 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       {part === 'quests' && (
       <>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-slate-400">Add, edit or pause the quests you do every day and week.</p>
+        <p className="text-sm text-slate-400">{L('Add, edit or pause the quests you do every day and week.', 'Pridėk, keisk arba pristabdyk kasdienes ir savaitės užduotis.')}</p>
         <button
           onClick={() => setLibraryOpen(true)}
           className="shrink-0 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold text-sm px-3.5 py-2 transition"
         >
-          <Icon name="📚" size="1.15em" className="icon-inline" />Library
+          <Icon name="📚" size="1.15em" className="icon-inline" />{L('Library', 'Biblioteka')}
         </button>
       </div>
 
       <QuestSection
-        title="Daily Quests"
+        title={L('Daily Quests', 'Dienos užduotys')}
         quests={daily}
         onAdd={() => openAdd('daily')}
         onEdit={openEdit}
@@ -86,7 +87,7 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       />
 
       <QuestSection
-        title="Weekly Quests"
+        title={L('Weekly Quests', 'Savaitės užduotys')}
         quests={weekly}
         onAdd={() => openAdd('weekly')}
         onEdit={openEdit}
@@ -112,12 +113,12 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
         <div className="flex items-center justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white"><Icon name="🔀" size="1.15em" className="icon-inline text-sky-300" />Daily twists</p>
+            <p className="text-sm font-semibold text-white"><Icon name="🔀" size="1.15em" className="icon-inline text-sky-300" />{L('Daily twists', 'Dienos staigmenos')}</p>
             <p className="text-xs text-slate-400 mt-0.5">
-              Some days a quest changes a little: 2.5 L of water instead of 2 L, or meditate 5 minutes, or twice for 5. Same XP.
+              {L('Some days a quest changes a little: 2.5 L of water instead of 2 L, or meditate 5 minutes, or twice for 5. Same XP.', 'Kai kuriomis dienomis užduotis šiek tiek pasikeičia: 2,5 l vandens vietoj 2 l arba meditacija 5 minutes, arba du kartus po 5. XP tiek pat.')}
             </p>
           </div>
-          <Switch on={state.prefs?.dailyTwists !== false} onChange={() => dispatch({ type: 'SET_PREFS', prefs: { dailyTwists: state.prefs?.dailyTwists === false } })} label="Daily twists" />
+          <Switch on={state.prefs?.dailyTwists !== false} onChange={() => dispatch({ type: 'SET_PREFS', prefs: { dailyTwists: state.prefs?.dailyTwists === false } })} label={L('Daily twists', 'Dienos staigmenos')} />
         </div>
       </div>
 
@@ -132,9 +133,9 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       <GoogleCard />
 
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-3">
-        <p className="text-sm font-semibold text-white">Your Data</p>
+        <p className="text-sm font-semibold text-white">{L('Your Data', 'Tavo duomenys')}</p>
         <p className="text-xs text-slate-400 -mt-2">
-          Saved on this phone. Once you continue with Google, it's also backed up by itself: an encrypted copy in Squzo's cloud, plus a copy in your own Google Drive. Nothing to press.
+          {L('Saved on this phone. Once you continue with Google, it\'s also backed up by itself: an encrypted copy in Squzo\'s cloud, plus a copy in your own Google Drive. Nothing to press.', 'Išsaugota šiame telefone. Kai prisijungi su Google, atsarginė kopija daroma savaime: užšifruota kopija Squzo debesyje ir kopija tavo Google Drive. Nieko spausti nereikia.')}
         </p>
         <BackupStatus />
         <AutoBackups />
@@ -143,34 +144,34 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
           onClick={() => setConfirmReset(true)}
           className="w-full rounded-xl bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 text-red-300 font-semibold text-sm py-2.5 transition mt-2"
         >
-          Reset All Progress
+          {L('Reset All Progress', 'Ištrinti visą progresą')}
         </button>
       </div>
 
       <details className="group rounded-2xl border border-white/10 bg-white/[0.03] [&_summary::-webkit-details-marker]:hidden">
         <summary className="flex items-center justify-between gap-3 cursor-pointer px-4 py-3.5">
           <span className="min-w-0">
-            <span className="block text-sm font-semibold text-white">Advanced</span>
-            <span className="block text-xs text-slate-400 mt-0.5">Backup files. Most people never need these.</span>
+            <span className="block text-sm font-semibold text-white">{L('Advanced', 'Išplėstiniai')}</span>
+            <span className="block text-xs text-slate-400 mt-0.5">{L('Backup files. Most people never need these.', 'Atsarginių kopijų failai. Daugumai jų niekada neprireikia.')}</span>
           </span>
           <Icon name="›" size={18} className="shrink-0 text-slate-500 transition-transform group-open:rotate-90" />
         </summary>
         <div className="px-2 pb-2 space-y-3">
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 space-y-2.5">
-            <p className="text-sm font-semibold text-white">Backup file</p>
-            <p className="text-xs text-slate-400 -mt-1">Save your progress as a file, or load one, for example to move it somewhere else.</p>
+            <p className="text-sm font-semibold text-white">{L('Backup file', 'Atsarginės kopijos failas')}</p>
+            <p className="text-xs text-slate-400 -mt-1">{L('Save your progress as a file, or load one, for example to move it somewhere else.', 'Išsaugok progresą faile arba įkelk jį, pavyzdžiui, norėdamas perkelti kitur.')}</p>
         <div className="flex flex-col sm:flex-row gap-2.5">
               <button
                 onClick={handleExport}
                 className="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold text-sm py-2.5 transition"
               >
-                <Icon name="⬇" size="1.15em" className="icon-inline" />Export Backup
+                <Icon name="⬇" size="1.15em" className="icon-inline" />{L('Export Backup', 'Eksportuoti kopiją')}
               </button>
               <button
                 onClick={() => fileInputRef.current?.click()}
                 className="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-white font-semibold text-sm py-2.5 transition"
               >
-                <Icon name="⬆" size="1.15em" className="icon-inline" />Import Backup
+                <Icon name="⬆" size="1.15em" className="icon-inline" />{L('Import Backup', 'Importuoti kopiją')}
               </button>
               <input
                 ref={fileInputRef}
@@ -209,22 +210,22 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
 
       <ConfirmDialog
         open={!!deleteTarget}
-        title="Delete Quest"
-        message={`Delete "${deleteTarget?.title}"? Its history stays in your stats, but you won't be able to complete it again.`}
-        confirmLabel="Delete"
+        title={L('Delete Quest', 'Ištrinti užduotį')}
+        message={L(`Delete "${deleteTarget ? questTitle(deleteTarget) : ''}"? Its history stays in your stats, but you won't be able to complete it again.`, `Ištrinti „${deleteTarget ? questTitle(deleteTarget) : ''}“? Jos istorija liks statistikoje, bet atlikti jos nebegalėsi.`)}
+        confirmLabel={L('Delete', 'Ištrinti')}
         danger
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => {
-          if (deleteTarget) undoable({ type: 'DELETE_QUEST', questId: deleteTarget.id }, `${deleteTarget.title} deleted`);
+          if (deleteTarget) undoable({ type: 'DELETE_QUEST', questId: deleteTarget.id }, L(`${questTitle(deleteTarget)} deleted`, `${questTitle(deleteTarget)} ištrinta`));
           setDeleteTarget(null);
         }}
       />
 
       <ConfirmDialog
         open={confirmReset}
-        title="Reset All Progress"
-        message="This wipes every quest, goal, streak, and achievement and starts fresh. This can't be undone unless you have a backup."
-        confirmLabel="Reset Everything"
+        title={L('Reset All Progress', 'Ištrinti visą progresą')}
+        message={L("This wipes every quest, goal, streak, and achievement and starts fresh. This can't be undone unless you have a backup.", 'Bus ištrintos visos užduotys, tikslai, serijos ir pasiekimai, ir pradėsi iš naujo. Be atsarginės kopijos to atšaukti negalima.')}
+        confirmLabel={L('Reset Everything', 'Ištrinti viską')}
         danger
         onCancel={() => setConfirmReset(false)}
         onConfirm={() => {
@@ -262,7 +263,7 @@ function QuestSection({
           onClick={onAdd}
           className="rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold px-3 py-1.5 transition"
         >
-          + Add
+          {L('+ Add', '+ Pridėti')}
         </button>
       </div>
       <div className="space-y-2">
@@ -270,13 +271,13 @@ function QuestSection({
           <QuestRow key={q.id} quest={q} onEdit={() => onEdit(q)} onArchiveToggle={() => onArchiveToggle(q)} onDelete={() => onDelete(q)} />
         ))}
         {activeQuests.length === 0 && (
-          <p className="text-xs text-slate-500 py-2">No active quests here yet.</p>
+          <p className="text-xs text-slate-500 py-2">{L('No active quests here yet.', 'Čia dar nėra aktyvių užduočių.')}</p>
         )}
       </div>
       {archivedQuests.length > 0 && (
         <details className="mt-2">
           <summary className="text-xs text-slate-500 cursor-pointer select-none">
-            {archivedQuests.length} archived
+            {archivedQuests.length} {L('archived', 'archyve')}
           </summary>
           <div className="space-y-2 mt-2">
             {archivedQuests.map((q) => (
@@ -308,7 +309,7 @@ function QuestRow({
     >
       <Icon name={quest.icon} size={19} className="shrink-0 text-slate-300" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white truncate">{quest.title}</p>
+        <p className="text-sm font-semibold text-white truncate">{questTitle(quest)}</p>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}>
             {DIFFICULTY_LABEL[quest.difficulty]}
@@ -317,18 +318,18 @@ function QuestRow({
         </div>
       </div>
       <div className="shrink-0 flex items-center gap-1">
-        <button onClick={onEdit} className="text-slate-500 hover:text-white text-sm p-1.5" aria-label="Edit">
+        <button onClick={onEdit} className="text-slate-500 hover:text-white text-sm p-1.5" aria-label={L('Edit', 'Redaguoti')}>
           <Icon name="✎" size={15} />
         </button>
         <button
           onClick={onArchiveToggle}
           className="text-slate-500 hover:text-white text-sm p-1.5"
-          aria-label={quest.archived ? 'Unarchive' : 'Archive'}
+          aria-label={quest.archived ? L('Unarchive', 'Grąžinti iš archyvo') : L('Archive', 'Archyvuoti')}
         >
           {quest.archived ? <Icon name="🔄" size={15} /> : <Icon name="📦" size={15} />}
         </button>
         {quest.custom && (
-          <button onClick={onDelete} className="text-slate-500 hover:text-red-400 text-sm p-1.5" aria-label="Delete">
+          <button onClick={onDelete} className="text-slate-500 hover:text-red-400 text-sm p-1.5" aria-label={L('Delete', 'Ištrinti')}>
             <Icon name="✕" size={15} />
           </button>
         )}
@@ -352,13 +353,13 @@ function AutoBackups() {
   if (!list.length) return null;
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
-      <p className="text-sm font-semibold text-white">Automatic backups</p>
-      <p className="text-xs text-slate-400 mt-0.5">A copy is kept each day for the last {list.length} {list.length === 1 ? 'day' : 'days'}, on this phone only.</p>
+      <p className="text-sm font-semibold text-white">{L('Automatic backups', 'Automatinės kopijos')}</p>
+      <p className="text-xs text-slate-400 mt-0.5">{L(`A copy is kept each day for the last ${list.length} ${list.length === 1 ? 'day' : 'days'}, on this phone only.`, `Kasdien saugoma kopija, paskutinių ${list.length} ${Lp(list.length, ['day', 'days'], ['dienos', 'dienų', 'dienų'])}, tik šiame telefone.`)}</p>
       <ul className="mt-2 space-y-1.5">
         {list.map((s) => (
           <li key={s.key} className="flex items-center justify-between gap-2 text-sm">
             <span className="text-slate-300">
-              {formatDisplayDate(s.date)} <span className="text-slate-500 text-xs">· start of day · {Math.max(1, Math.round(s.bytes / 1024))} KB</span>
+              {formatDisplayDate(s.date)} <span className="text-slate-500 text-xs">· {L('start of day', 'dienos pradžia')} · {Math.max(1, Math.round(s.bytes / 1024))} KB</span>
             </span>
             {confirm === s.key ? (
               <button
@@ -371,11 +372,11 @@ function AutoBackups() {
                 }}
                 className="shrink-0 rounded-lg bg-amber-600 text-white text-xs font-bold px-3 py-1.5"
               >
-                Yes, restore
+                {L('Yes, restore', 'Taip, atkurti')}
               </button>
             ) : (
               <button onClick={() => setConfirm(s.key)} className="shrink-0 rounded-lg border border-white/10 text-slate-200 text-xs font-semibold px-3 py-1.5">
-                Restore
+                {L('Restore', 'Atkurti')}
               </button>
             )}
           </li>
@@ -393,14 +394,14 @@ function ScrollLockSetting() {
     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-white"><Icon name="🔒" size="1.15em" className="icon-inline text-rose-300" />Scroll lock</p>
-          <p className="text-xs text-slate-400 mt-0.5">TikTok, Instagram and YouTube only after your quests. Today shows when you’ve earned them.</p>
+          <p className="text-sm font-semibold text-white"><Icon name="🔒" size="1.15em" className="icon-inline text-rose-300" />{L('Scroll lock', 'Slinkimo užraktas')}</p>
+          <p className="text-xs text-slate-400 mt-0.5">{L('TikTok, Instagram and YouTube only after your quests. Today shows when you’ve earned them.', 'TikTok, Instagram ir YouTube tik po užduočių. Šiandien skiltis parodys, kada juos užsidirbai.')}</p>
         </div>
-        <Switch on={n > 0} onChange={() => dispatch({ type: 'SET_PREFS', prefs: { scrollLock: n ? 0 : 3 } })} label="Scroll lock" />
+        <Switch on={n > 0} onChange={() => dispatch({ type: 'SET_PREFS', prefs: { scrollLock: n ? 0 : 3 } })} label={L('Scroll lock', 'Slinkimo užraktas')} />
       </div>
       {n > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-slate-400">Quests first:</span>
+          <span className="text-xs text-slate-400">{L('Quests first:', 'Pirma užduotys:')}</span>
           {[2, 3, 4, 5].map((k) => (
             <button
               key={k}
@@ -411,7 +412,7 @@ function ScrollLockSetting() {
             </button>
           ))}
           <button onClick={() => setGuide(true)} className="ml-auto text-xs font-semibold text-slate-300 underline underline-offset-2">
-            Set up on my phone
+            {L('Set up on my phone', 'Nustatyti telefone')}
           </button>
         </div>
       )}

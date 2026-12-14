@@ -21,6 +21,7 @@ import { locale } from '../lib/locale';
 import { cloudBackup, cloudRestore, friendsConfigured, friendsSignIn, mergePrivateText } from '../lib/firebase';
 import { ensureBackupKey, localBackupKey } from '../lib/backupCrypto';
 import { ConfirmDialog } from './ConfirmDialog';
+import { L } from '../lib/lang';
 
 /** Google's "G" mark, for the sign-in buttons. */
 export function GoogleG({ size = 18 }: { size?: number }) {
@@ -35,7 +36,7 @@ export function GoogleG({ size = 18 }: { size?: number }) {
 }
 
 /** White "Continue with Google" button (Google's sign-in button style). */
-export function GoogleButton({ onClick, busy, label = 'Continue with Google' }: { onClick: () => void; busy?: boolean; label?: string }) {
+export function GoogleButton({ onClick, busy, label = L('Continue with Google', 'Tęsti su Google') }: { onClick: () => void; busy?: boolean; label?: string }) {
   const ready = googleConfigured();
   // Load Google's script now, so the tap can open its window right away (phones block late windows).
   useEffect(() => preloadGoogle(), []);
@@ -79,7 +80,7 @@ export function GoogleCard() {
     try {
       await fn();
     } catch (e) {
-      setMsg({ ok: false, text: e instanceof Error ? e.message : 'Something went wrong.' });
+      setMsg({ ok: false, text: e instanceof Error ? e.message : L('Something went wrong.', 'Kažkas nepavyko.') });
     } finally {
       setBusy(null);
     }
@@ -117,17 +118,17 @@ export function GoogleCard() {
       const drive = await uploadBackup(state).catch(() => null);
       const when = (saved?.ok ? saved.savedAt : '') || drive?.modifiedTime || new Date().toISOString();
       auth.update({ google: { ...profile, lastBackup: when, auto: true } });
-      setMsg({ ok: true, text: 'Connected. Your progress now backs up by itself.' });
+      setMsg({ ok: true, text: L('Connected. Your progress now backs up by itself.', 'Prijungta. Dabar tavo progreso kopija daroma savaime.') });
     });
 
   const lock = () =>
     run('lock', async () => {
       await googleSignIn(linked?.email);
       const key = await ensureBackupKey(auth.account.id);
-      if (!key) throw new Error("Couldn't reach your Google Drive. Try again.");
+      if (!key) throw new Error(L('Couldn\'t reach your Google Drive. Try again.', 'Nepavyko pasiekti tavo Google Drive. Bandyk dar kartą.'));
       const saved = await cloudBackup(auth.account.id, state).catch(() => null);
       if (saved?.ok) auth.update({ google: { ...linked!, lastBackup: saved.savedAt } });
-      setMsg({ ok: true, text: 'Your cloud backup is now encrypted.' });
+      setMsg({ ok: true, text: L('Your cloud backup is now encrypted.', 'Tavo kopija debesyje dabar užšifruota.') });
     });
 
   const restore = () =>
@@ -145,9 +146,9 @@ export function GoogleCard() {
         const data = full ? mergePrivateText(cloud.data, full) : cloud.data;
         return setPending({ data: data as unknown as AppState, when: cloud.savedAt });
       }
-      if (!file) throw new Error('No backup on this Google account yet.');
+      if (!file) throw new Error(L('No backup on this Google account yet.', 'Šioje Google paskyroje kopijos dar nėra.'));
       const data = await downloadBackup(file.id);
-      if (!isBackup(data)) throw new Error("That backup couldn't be read.");
+      if (!isBackup(data)) throw new Error(L('That backup couldn\'t be read.', 'Tos kopijos perskaityti nepavyko.'));
       setPending({ data: data as unknown as AppState, when: file.modifiedTime });
     });
 
@@ -165,25 +166,25 @@ export function GoogleCard() {
             )}
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-white truncate flex items-center gap-1.5">
-                <GoogleG size={14} /> {linked.name || 'Google account'}
+                <GoogleG size={14} /> {linked.name || L('Google account', 'Google paskyra')}
               </p>
               <p className="text-xs text-slate-400 truncate">{linked.email}</p>
             </div>
           </div>
           <p className="flex items-center gap-1.5 text-xs text-emerald-300/90 mt-3">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-            Backs up by itself{linked.lastBackup ? ` · last ${ago(linked.lastBackup)}` : ''}
+            {L('Backs up by itself', 'Kopija daroma savaime')}{linked.lastBackup ? ` · last ${ago(linked.lastBackup)}` : ''}
           </p>
           {localBackupKey(auth.account.id) ? (
-            <p className="text-xs text-slate-400 mt-1">🔒 Encrypted on this phone before upload. Only you can read it.</p>
+            <p className="text-xs text-slate-400 mt-1">{L('🔒 Encrypted on this phone before upload. Only you can read it.', '🔒 Užšifruojama šiame telefone prieš įkeliant. Perskaityti gali tik tu.')}</p>
           ) : (
             <button onClick={lock} disabled={!!busy} className="block text-left text-xs font-semibold text-amber-300 hover:text-amber-200 mt-1 disabled:opacity-50">
-              {busy === 'lock' ? 'Setting up…' : '🔓 Lock my cloud backup (one Google tap). Until then your diary and notes stay out of it.'}
+              {busy === 'lock' ? L('Setting up…', 'Nustatoma…') : L('🔓 Lock my cloud backup (one Google tap). Until then your diary and notes stay out of it.', '🔓 Užrakinti mano kopiją debesyje (vienas Google bakstelėjimas). Iki tol dienoraštis ir užrašai į ją nepatenka.')}
             </button>
           )}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2">
             <button onClick={restore} disabled={!!busy} className="text-xs font-semibold text-slate-300 hover:text-white disabled:opacity-50">
-              {busy === 'restore' ? 'Loading…' : 'Get my backup back'}
+              {busy === 'restore' ? 'Loading…' : L('Get my backup back', 'Atgauti mano kopiją')}
             </button>
           <button
             onClick={() => {
@@ -193,28 +194,28 @@ export function GoogleCard() {
             }}
             className="text-xs font-semibold text-slate-500 hover:text-red-300"
           >
-            Disconnect Google
+            {L('Disconnect Google', 'Atjungti Google')}
           </button>
           </div>
         </>
       ) : (
         <>
-          <p className="text-sm font-bold text-white">Google account</p>
-          <p className="text-xs text-slate-400 mt-0.5 mb-3">Keep your progress safe and get it back on any phone.</p>
+          <p className="text-sm font-bold text-white">{L('Google account', 'Google paskyra')}</p>
+          <p className="text-xs text-slate-400 mt-0.5 mb-3">{L('Keep your progress safe and get it back on any phone.', 'Išsaugok progresą ir atgauk jį bet kuriame telefone.')}</p>
           <GoogleButton onClick={connect} busy={busy === 'connect'} />
         </>
       )}
       {msg && <p className={`text-xs mt-2.5 ${msg.ok ? 'text-emerald-300' : 'text-amber-300'}`}>{msg.text}</p>}
       <ConfirmDialog
         open={!!pending}
-        title="Restore from Google?"
+        title={L('Restore from Google?', 'Atkurti iš Google?')}
         message={`This replaces what's on this phone with your Google backup${pending?.when ? ` from ${new Date(pending.when).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}.`}
-        confirmLabel="Restore"
+        confirmLabel={L('Restore', 'Atkurti')}
         onCancel={() => setPending(null)}
         onConfirm={() => {
           if (pending) dispatch({ type: 'IMPORT_STATE', state: pending.data });
           setPending(null);
-          setMsg({ ok: true, text: 'Restored from Google.' });
+          setMsg({ ok: true, text: L('Restored from Google.', 'Atkurta iš Google.') });
         }}
       />
     </div>

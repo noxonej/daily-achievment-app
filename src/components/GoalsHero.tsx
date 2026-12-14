@@ -1,5 +1,6 @@
 import { useApp } from '../store/AppContext';
 import { weekKey } from '../lib/date';
+import { contentText } from '../lib/contentText';
 import { byPriority, goalPlan } from '../lib/goalCoach';
 import { shortNum } from '../lib/num';
 import { Icon } from './Icon';
@@ -117,11 +118,11 @@ export function GoalsHero({ onOpen }: { onOpen: (section: 'weekly' | 'goals') =>
         <div className="-mx-4 px-4 overflow-x-auto no-scrollbar" aria-label={t('goals.jump')}>
           <div className="flex gap-3 w-max pb-1">
             {plans.map(({ g, p }) => (
-              <button key={g.id} onClick={() => jump(g.id)} className="w-[76px] flex flex-col items-center gap-1.5 active:scale-95 transition-transform" aria-label={`${g.title}: ${Math.round(p.done * 100)}%`}>
+              <button key={g.id} onClick={() => jump(g.id)} className="w-[76px] flex flex-col items-center gap-1.5 active:scale-95 transition-transform" aria-label={`${contentText(g.title)}: ${Math.round(p.done * 100)}%`}>
                 <Ring frac={p.done} size={60} stroke={6} color={STATUS_COLOR[p.status]}>
                   <Icon name={g.icon} size={20} className="text-white" />
                 </Ring>
-                <span className="w-full text-center text-[11px] font-semibold text-slate-300 leading-tight line-clamp-2">{g.title}</span>
+                <span className="w-full text-center text-[11px] font-semibold text-slate-300 leading-tight line-clamp-2">{contentText(g.title)}</span>
                 <span className="num-px text-[13px] text-slate-400 -mt-1">
                   {shortNum(g.progress)}/{shortNum(g.target)}
                 </span>

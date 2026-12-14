@@ -5,6 +5,7 @@ import { swapOptions, type Replacement } from '../lib/questSwap';
 import { useApp } from '../store/AppContext';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
+import { questTitle } from '../lib/contentText';
 
 /** Pick one of today's daily quests to trade for a different simple quest (today only). */
 export function QuestSwapModal({
@@ -30,13 +31,18 @@ export function QuestSwapModal({
     setPicking(null);
     onClose();
   };
-  const WHY: Record<Replacement['why'], string> = { 'same-area': 'Same area, different goal', easier: 'A bit easier', fresh: 'Something new' };
+  const WHY: Record<Replacement['why'], string> = {
+    'same-area': L('Same area, different goal', 'Ta pati sritis, kitas tikslas'),
+    easier: L('A bit easier', 'Šiek tiek lengviau'),
+    fresh: L('Something new', 'Kažkas naujo'),
+  };
 
   if (picking && !skip) {
     return (
       <Modal open={open} onClose={close} title={L('Pick your new quest', 'Pasirink naują užduotį')}>
         <p className="text-sm text-slate-400 mb-4">
-          Instead of <b className="text-slate-200">{picking.quest.title}</b>. None of these are the same goal again, and none are harder. Same XP as the original.
+          {L('Instead of', 'Vietoj')} <b className="text-slate-200">{questTitle(picking.quest)}</b>.{' '}
+          {L('None of these are the same goal again, and none are harder. Same XP as the original.', 'Nė viena nekartoja to paties tikslo ir nėra sunkesnė. XP tiek pat, kiek už pradinę.')}
         </p>
         <div className="space-y-2">
           {picking.options.map((o) => (
@@ -67,14 +73,14 @@ export function QuestSwapModal({
   }
 
   return (
-    <Modal open={open} onClose={close} title={skip ? 'Skip a quest' : 'Swap a quest'}>
+    <Modal open={open} onClose={close} title={skip ? L('Skip a quest', 'Praleisti užduotį') : L('Swap a quest', 'Pakeisti užduotį')}>
       <p className="text-sm text-slate-400 mb-4">
         {skip
-          ? "Busy or sick? Skip one of today's quests. It counts as done for your streak and perfect day, but gives no XP. Save it for days you really need it."
-          : "Not feeling one of today's quests? Trade it for a different one. It's back to normal tomorrow, and finishing the new one counts just the same."}
+          ? L("Busy or sick? Skip one of today's quests. It counts as done for your streak and perfect day, but gives no XP. Save it for days you really need it.", 'Daug darbų ar sergi? Praleisk vieną šiandienos užduotį. Serijai ir tobulai dienai ji skaičiuojasi kaip atlikta, bet XP neduoda. Pasilik ją dienoms, kai tikrai reikia.')
+          : L("Not feeling one of today's quests? Trade it for a different one. It's back to normal tomorrow, and finishing the new one counts just the same.", 'Nenori daryti vienos iš šiandienos užduočių? Iškeisk ją į kitą. Rytoj viskas grįš kaip buvę, o atlikta nauja skaičiuojasi lygiai taip pat.')}
       </p>
       {candidates.length === 0 ? (
-        <p className="text-sm text-slate-300">{skip ? 'Nothing left to skip today. Every daily quest is already done.' : 'Nothing left to swap today. Every daily quest is done or already swapped.'}</p>
+        <p className="text-sm text-slate-300">{skip ? L('Nothing left to skip today. Every daily quest is already done.', 'Šiandien nebėra ką praleisti. Visos dienos užduotys jau atliktos.') : L('Nothing left to swap today. Every daily quest is done or already swapped.', 'Šiandien nebėra ką keisti. Visos dienos užduotys atliktos arba jau pakeistos.')}</p>
       ) : (
         <div className="space-y-2">
           {candidates.map((q) => (
@@ -87,7 +93,7 @@ export function QuestSwapModal({
                 <Icon name={q.icon} size={18} />
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block text-sm font-semibold text-white truncate">{q.title}</span>
+                <span className="block text-sm font-semibold text-white truncate">{questTitle(q)}</span>
                 <span className="block text-xs text-slate-500">+{q.xp} XP</span>
               </span>
               <span className={`flex items-center gap-1 text-xs font-bold ${skip ? 'text-teal-300' : 'text-sky-300'}`}>

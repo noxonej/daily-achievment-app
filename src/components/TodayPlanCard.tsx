@@ -1,6 +1,7 @@
 import { useApp } from '../store/AppContext';
-import { checkedPlanIds, formatPlanTime, planCategory, planItemsForDay, todayWeekday, weekdayLabel } from '../lib/weekPlan';
+import { checkedPlanIds, formatPlanTime, planCategory, planItemsForDay, todayWeekday, weekdayLabel, weekdayIn } from '../lib/weekPlan';
 import { Icon } from './Icon';
+import { L } from '../lib/lang';
 
 /** Today's slice of the Week Plan, so the routine is visible the moment the app opens. */
 export function TodayPlanCard({ onOpen }: { onOpen: () => void }) {
@@ -19,8 +20,8 @@ export function TodayPlanCard({ onOpen }: { onOpen: () => void }) {
         <span className="flex items-center gap-3">
           <span className="shrink-0 w-10 h-10 rounded-xl bg-white/5 text-amber-300 flex items-center justify-center"><Icon name="📅" size={20} /></span>
           <span>
-            <span className="block text-sm font-semibold text-white">Plan your {weekdayLabel(day)}</span>
-            <span className="block text-xs text-slate-400">Set up a Monday–Sunday routine in the Plan tab</span>
+            <span className="block text-sm font-semibold text-white">{L(`Plan your ${weekdayLabel(day)}`, `Suplanuok savo ${weekdayIn(day, 'acc')}`)}</span>
+            <span className="block text-xs text-slate-400">{L('Set up a Monday–Sunday routine in the Plan tab', 'Plano skiltyje susidėk dienotvarkę nuo pirmadienio iki sekmadienio')}</span>
           </span>
         </span>
         <span className="text-slate-400">→</span>
@@ -32,13 +33,13 @@ export function TodayPlanCard({ onOpen }: { onOpen: () => void }) {
     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
       <div className="flex items-center justify-between mb-2.5">
         <p className="text-sm font-semibold text-white">
-          <Icon name="📅" size="1.15em" className="icon-inline text-amber-300" />{weekdayLabel(day)} plan{' '}
+          <Icon name="📅" size="1.15em" className="icon-inline text-amber-300" />{L(`${weekdayLabel(day)} plan`, `${weekdayLabel(day).replace(/is$/, 'io')} planas`)}{' '}
           <span className="text-slate-500 font-medium">
             · {doneCount}/{items.length}
           </span>
         </p>
         <button onClick={onOpen} className="text-xs font-semibold text-amber-300 hover:text-amber-200">
-          Edit plan →
+          {L('Edit plan →', 'Keisti planą →')}
         </button>
       </div>
       <ul className="space-y-1 rows-stagger">

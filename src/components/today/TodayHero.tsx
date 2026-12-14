@@ -1,7 +1,7 @@
 import { useApp } from '../../store/AppContext';
 import { Fire } from '../fx/Fire';
 import { levelFromTotalXp } from '../../lib/xp';
-import { addDaysToKey, todayKey } from '../../lib/date';
+import { addDaysToKey, parseKey, todayKey } from '../../lib/date';
 import { useDailyResetLabel } from '../../lib/useResetCountdown';
 import { useCountUp } from '../../lib/useCountUp';
 import type { Quest } from '../../lib/types';
@@ -9,6 +9,7 @@ import { Icon } from '../Icon';
 import { Coin } from '../Coin';
 import { t, tn } from '../../lib/prefs';
 import { weekdayName } from '../../lib/locale';
+import { questTitle } from '../../lib/contentText';
 
 
 /**
@@ -43,7 +44,7 @@ export function TodayHero({
   const shownCoins = useCountUp(stats.availableShards, 900, 0);
   const next = quests.find((q) => !completed.includes(q.id));
   const today = todayKey();
-  const dow = (new Date().getDay() + 6) % 7;
+  const dow = (parseKey(today).getDay() + 6) % 7;
   const rest = new Set(stats.graceDates);
   const shielded = new Set(state.shieldedDates ?? []);
   const week = Array.from({ length: 7 }, (_, i) => {
@@ -185,7 +186,7 @@ export function TodayHero({
             </span>
             <span className="min-w-0">
               <span className="block text-[10px] font-bold uppercase tracking-[0.14em] opacity-75 leading-tight">{t('hero.upNext', { xp: Math.round(next.xp * boost) })}</span>
-              <span className="block text-[15px] font-bold truncate leading-tight">{next.title}</span>
+              <span className="block text-[15px] font-bold truncate leading-tight">{questTitle(next)}</span>
             </span>
           </button>
         ) : total > 0 ? (

@@ -10,6 +10,8 @@ import { GoalJournal } from '../components/GoalJournal';
 import { GoalPlanBox } from '../components/GoalPlanBox';
 import { byPriority } from '../lib/goalCoach';
 import { t } from '../lib/prefs';
+import { L } from '../lib/lang';
+import { contentText, goalUnit } from '../lib/contentText';
 
 const TIMEFRAME_LABEL: Record<string, string> = {
   get weekly() {
@@ -85,7 +87,7 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
             goal={g}
             onAdjust={(delta) => dispatch({ type: 'ADJUST_GOAL_PROGRESS', goalId: g.id, delta })}
             onEdit={() => openEdit(g)}
-            onDelete={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, `${g.title} deleted`)}
+            onDelete={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, L(`${g.title} deleted`, `Ištrinta: ${contentText(g.title)}`))}
           />
         ))}
       </div>
@@ -93,7 +95,7 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
       {completed.length > 0 && (
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2 mt-6">
-            Completed ({completed.length})
+            {L('Completed', 'Pasiekti')} ({completed.length})
           </p>
           <div className="space-y-2">
             {completed.map((g) => (
@@ -103,21 +105,21 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
               >
                 <Icon name={g.icon} size={20} className="shrink-0 text-emerald-300" />
                 <span className="flex-1 min-w-0">
-                  <span className="block text-sm font-semibold text-emerald-200 truncate">{g.title}</span>
+                  <span className="block text-sm font-semibold text-emerald-200 truncate">{contentText(g.title)}</span>
                   <span className="block text-xs text-slate-400">
-                    {g.target} {g.unit} · {t('goals.completed')}
+                    {g.target} {goalUnit(g.unit, g.target)} · {t('goals.completed')}
                   </span>
                 </span>
                 <Icon name="🏆" size={18} className="shrink-0 text-amber-300" />
                 <button
                   onClick={() => openEdit(g)}
                   className="shrink-0 text-slate-500 hover:text-white text-sm p-1"
-                  aria-label={t('goals.editX', { x: g.title })}
+                  aria-label={t('goals.editX', { x: contentText(g.title) })}
                 >
                   <Icon name="✎" size={15} />
                 </button>
                 <button
-                  onClick={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, `${g.title} deleted`)}
+                  onClick={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, L(`${g.title} deleted`, `Ištrinta: ${contentText(g.title)}`))}
                   className="shrink-0 text-slate-500 hover:text-red-400 text-sm p-1"
                   aria-label={t('goals.delete')}
                 >
@@ -164,12 +166,12 @@ function GoalCard({
         <span className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${goal.timeframe === 'yearly' ? 'bg-amber-400/15 text-amber-200' : 'bg-white/5 text-amber-300'}`}><Icon name={goal.icon} size={20} /></span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <p className="font-semibold text-white text-[15px]">{goal.title}</p>
+            <p className="font-semibold text-white text-[15px]">{contentText(goal.title)}</p>
             <span className="text-[10px] font-bold uppercase tracking-wide text-slate-400 bg-white/5 border border-white/10 rounded-full px-2 py-0.5">
               {TIMEFRAME_LABEL[goal.timeframe]}
             </span>
           </div>
-          {goal.description && <p className="text-xs text-slate-400 mt-0.5">{goal.description}</p>}
+          {goal.description && <p className="text-xs text-slate-400 mt-0.5">{contentText(goal.description)}</p>}
         </div>
         <div className="shrink-0 flex items-center gap-1">
           <button onClick={onEdit} className="text-slate-500 hover:text-white text-sm p-1" aria-label={t('goals.edit')}>
@@ -184,7 +186,7 @@ function GoalCard({
       <div className="mt-3">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-xs text-slate-400">
-            {goal.progress} / {goal.target} {goal.unit}
+            {goal.progress} / {goal.target} {goalUnit(goal.unit, goal.target)}
           </span>
           <span className="text-xs font-semibold text-amber-300">
             {Math.round((goal.progress / goal.target) * 100)}%
@@ -200,12 +202,12 @@ function GoalCard({
       <div className="mt-3 flex items-center justify-end gap-2">
         {/* Daily limit (overhaul stage 1): "Meditate 100 days" grows once a day. */}
         <span className="mr-auto text-[11px] text-slate-500">
-          {goal.progress >= goal.target ? '' : left <= 0 ? 'Done for today · more tomorrow' : `Up to ${fmtCap(cap)} a day`}
+          {goal.progress >= goal.target ? '' : left <= 0 ? L('Done for today · more tomorrow', 'Šiandien jau viskas · daugiau rytoj') : L(`Up to ${fmtCap(cap)} a day`, `Iki ${fmtCap(cap)} per dieną`)}
         </span>
         <button
           onClick={() => onAdjust(-1)}
           disabled={goal.progress <= 0}
-          aria-label={t('goals.less', { x: goal.title })}
+          aria-label={t('goals.less', { x: contentText(goal.title) })}
           className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-30 text-white font-bold transition"
         >
           −
@@ -213,7 +215,7 @@ function GoalCard({
         <button
           onClick={() => onAdjust(1)}
           disabled={left <= 0}
-          aria-label={t('goals.more', { x: goal.title })}
+          aria-label={t('goals.more', { x: contentText(goal.title) })}
           className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 hover:bg-amber-500/30 disabled:opacity-30 text-amber-200 font-bold transition active:scale-90"
         >
           +

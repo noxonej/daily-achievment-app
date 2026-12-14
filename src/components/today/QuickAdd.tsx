@@ -4,21 +4,23 @@ import { parseQuickAdd, type Parsed } from '../../lib/quickAdd';
 import { formatEventDate, formatPlanTime, weekdayOfDate, weekdayShort } from '../../lib/weekPlan';
 import { formatMoney } from '../../lib/money';
 import { Icon } from '../Icon';
+import { L } from '../../lib/lang';
 
 const EXAMPLES = ['Dentist tomorrow 15:00', 'Spent 4.50 on lunch', 'Every day: read 10 pages', 'Gym every monday 17:30', 'Call grandma', 'Exam on friday'];
+const EXAMPLES_LT = ['Odontologas rytoj 15:00', 'Išleidau 4,50 už pietus', 'Kasdien: perskaityti 10 puslapių', 'Sporto salė kiekvieną pirmadienį 17:30', 'Paskambinti močiutei', 'Egzaminas penktadienį'];
 
 function describe(p: Parsed, currency: string): { icon: string; label: string; tone: string } {
   switch (p.kind) {
     case 'event':
-      return { icon: '📅', label: `Plan · ${formatEventDate(p.date)}${p.time ? ` · ${formatPlanTime(p.time)}` : ''} · ${p.text}`, tone: 'text-violet-200 bg-violet-500/10 border-violet-400/30' };
+      return { icon: '📅', label: `${L('Plan', 'Planas')} · ${formatEventDate(p.date)}${p.time ? ` · ${formatPlanTime(p.time)}` : ''} · ${p.text}`, tone: 'text-violet-200 bg-violet-500/10 border-violet-400/30' };
     case 'weekly':
-      return { icon: '🔁', label: `Every ${p.days.map(weekdayShort).join(', ')}${p.time ? ` · ${formatPlanTime(p.time)}` : ''} · ${p.text}`, tone: 'text-violet-200 bg-violet-500/10 border-violet-400/30' };
+      return { icon: '🔁', label: `${L('Every', 'Kas')} ${p.days.map(weekdayShort).join(', ')}${p.time ? ` · ${formatPlanTime(p.time)}` : ''} · ${p.text}`, tone: 'text-violet-200 bg-violet-500/10 border-violet-400/30' };
     case 'expense':
-      return { icon: '💸', label: `Spent ${formatMoney(p.amount, currency)}${p.note ? ` · ${p.note}` : ''}`, tone: 'text-emerald-200 bg-emerald-500/10 border-emerald-400/30' };
+      return { icon: '💸', label: `${L('Spent', 'Išleista')} ${formatMoney(p.amount, currency)}${p.note ? ` · ${p.note}` : ''}`, tone: 'text-emerald-200 bg-emerald-500/10 border-emerald-400/30' };
     case 'quest':
-      return { icon: '🎯', label: `New daily quest · ${p.title}`, tone: 'text-amber-200 bg-amber-500/10 border-amber-400/30' };
+      return { icon: '🎯', label: `${L('New daily quest', 'Nauja dienos užduotis')} · ${p.title}`, tone: 'text-amber-200 bg-amber-500/10 border-amber-400/30' };
     default:
-      return { icon: '✅', label: `To-do for today · ${p.text}`, tone: 'text-sky-200 bg-sky-500/10 border-sky-400/30' };
+      return { icon: '✅', label: `${L('To-do for today', 'Šiandienos darbas')} · ${p.text}`, tone: 'text-sky-200 bg-sky-500/10 border-sky-400/30' };
   }
 }
 
@@ -72,7 +74,7 @@ export function QuickAdd() {
   }
 
   return (
-    <section aria-label="Quick add" className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+    <section aria-label={L('Quick add', 'Greitas pridėjimas')} className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -86,14 +88,15 @@ export function QuickAdd() {
             ref={inputRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={`Try “${EXAMPLES[hint]}”`}
-            aria-label="Quick add: type anything"
+            placeholder={L(`Try “${EXAMPLES[hint]}”`, `Pvz.: „${EXAMPLES_LT[hint]}“`)}
+            aria-label={L('Quick add: type anything', 'Greitas pridėjimas: rašyk bet ką')}
+            data-quick-add=""
             enterKeyHint="done"
             className="flex-1 min-w-0 h-11 bg-transparent text-base text-white placeholder:text-slate-500 focus:outline-none"
           />
         </label>
         <button type="submit" disabled={!parsed} className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold px-4">
-          Add
+          {L('Add', 'Pridėti')}
         </button>
       </form>
       {info && (
@@ -105,7 +108,7 @@ export function QuickAdd() {
       {!info && done && (
         <p className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-200 fade-up">
           <Icon name="✓" size={13} className="shrink-0" />
-          <span className="truncate">Added: {done}</span>
+          <span className="truncate">{L('Added', 'Pridėta')}: {done}</span>
         </p>
       )}
     </section>

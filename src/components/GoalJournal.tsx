@@ -5,7 +5,9 @@ import { Icon } from './Icon';
 import { useApp } from '../store/AppContext';
 import { todayKey } from '../lib/date';
 import type { LongTermGoal } from '../lib/types';
-import { LOG_SETUP, goalKind, goalTip, logUnit } from '../lib/goalCoach';
+import { LOG_SETUP, goalKind, goalTip, logText, logUnit, tagLabel } from '../lib/goalCoach';
+import { goalUnit } from '../lib/contentText';
+import { L } from '../lib/lang';
 
 /**
  * The journal under a long-term goal: log each book or session, see the last few,
@@ -17,7 +19,7 @@ export function GoalJournal({ goal }: { goal: LongTermGoal }) {
   const [showAll, setShowAll] = useState(false);
   const kind = goalKind(goal);
   if (!kind) return null;
-  const setup = LOG_SETUP[kind];
+  const words = logText(kind);
   const tip = goalTip(goal);
   const log = goal.log ?? [];
   const recent = [...log].reverse().slice(0, showAll ? 50 : 3);
@@ -39,16 +41,16 @@ export function GoalJournal({ goal }: { goal: LongTermGoal }) {
             <li key={e.id} className="flex items-center gap-2 text-xs text-slate-300">
               <span className="shrink-0 text-slate-500 tabular-nums w-11">{e.date.slice(5).replace('-', '/')}</span>
               <span className="min-w-0 flex-1 truncate">
-                {e.text || e.tag || setup.noun}
-                {e.text && e.tag ? <span className="text-slate-500"> · {e.tag}</span> : null}
-                {e.minutes ? <span className="text-slate-500"> · {e.minutes} min</span> : null}
-                {logUnit(goal) === 'km' ? <span className="text-slate-500"> · {e.amount} km</span> : null}
+                {e.text || (e.tag ? tagLabel(e.tag) : words.noun)}
+                {e.text && e.tag ? <span className="text-slate-500"> · {tagLabel(e.tag)}</span> : null}
+                {e.minutes ? <span className="text-slate-500"> · {e.minutes} {L('min', 'min')}</span> : null}
+                {logUnit(goal) === 'km' ? <span className="text-slate-500"> · {e.amount} {L('km', 'km')}</span> : null}
               </span>
               <button
                 type="button"
                 onClick={() => dispatch({ type: 'DELETE_GOAL_LOG', goalId: goal.id, entryId: e.id })}
                 className="shrink-0 p-1 text-slate-600 hover:text-red-400"
-                aria-label={`Remove ${e.text || e.tag || setup.noun}`}
+                aria-label={`Remove ${e.text || (e.tag ? tagLabel(e.tag) : words.noun)}`}
               >
                 <Icon name="✕" size={12} />
               </button>
@@ -57,7 +59,7 @@ export function GoalJournal({ goal }: { goal: LongTermGoal }) {
           {log.length > 3 && (
             <li>
               <button type="button" onClick={() => setShowAll((v) => !v)} className="text-xs font-semibold text-slate-400 hover:text-white">
-                {showAll ? 'Show less' : `Show all ${log.length}`}
+                {showAll ? L('Show less', 'Rodyti mažiau') : L(`Show all ${log.length}`, `Rodyti visus (${log.length})`)}
               </button>
             </li>
           )}
@@ -69,7 +71,7 @@ export function GoalJournal({ goal }: { goal: LongTermGoal }) {
         onClick={() => setOpen(true)}
         className="w-full rounded-xl border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-100 text-sm font-semibold py-2 transition"
       >
-        + Log a {setup.noun}
+        {L(`+ Log a ${words.noun}`, `+ Įrašyti ${words.noun}`)}
       </button>
       <LogSheet goal={goal} open={open} onClose={() => setOpen(false)} />
     </div>
@@ -80,6 +82,7 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
   const { dispatch } = useApp();
   const kind = goalKind(goal)!;
   const setup = LOG_SETUP[kind];
+  const words = logText(kind);
   const unit = logUnit(goal);
   const [text, setText] = useState('');
   const [tag, setTag] = useState<string | undefined>();
@@ -118,26 +121,26 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
     'w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400';
 
   return (
-    <Modal open={open} onClose={onClose} title={`Log a ${setup.noun}`}>
+    <Modal open={open} onClose={onClose} title={L(`Log a ${words.noun}`, `Įrašyti ${words.noun}`)}>
       <div className="space-y-4">
         {left <= 0 && goal.progress < goal.target && (
           <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-[13px] text-amber-100">
-            You’ve logged today’s amount for this goal. Come back tomorrow: steady days beat one big push.
+            {L('You’ve logged today’s amount for this goal. Come back tomorrow: steady days beat one big push.', 'Šiandienos kiekį šiam tikslui jau įrašei. Grįžk rytoj: pastovios dienos laimi prieš vieną didelį šuolį.')}
           </p>
         )}
         {setup.textLabel && (
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1.5">{setup.textLabel}</label>
+            <label className="block text-xs font-semibold text-slate-400 mb-1.5">{words.textLabel}</label>
             <input
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder={kind === 'books' ? 'Atomic Habits' : kind === 'art' ? 'A sketch of my dog' : 'Built a login page'}
+              placeholder={kind === 'books' ? 'Atomic Habits' : kind === 'art' ? L('A sketch of my dog', 'Mano šuns eskizas') : L('Built a login page', 'Sukūriau prisijungimo puslapį')}
               className={input}
             />
           </div>
         )}
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{setup.tagLabel}</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{words.tagLabel}</label>
           <div className="flex flex-wrap gap-2">
             {setup.tags.map((t) => (
               <button
@@ -148,20 +151,20 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
                   tag === t ? 'border-amber-400 bg-amber-500/20 text-amber-100' : 'border-white/10 bg-white/5 text-slate-300'
                 }`}
               >
-                {t}
+                {tagLabel(t)}
               </button>
             ))}
           </div>
         </div>
         {(setup.minutes || unit === 'hours') && (
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1.5">Minutes{unit === 'hours' ? '' : ' (optional)'}</label>
+            <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Minutes', 'Minutės')}{unit === 'hours' ? '' : L(' (optional)', ' (nebūtina)')}</label>
             <input type="number" inputMode="numeric" min={0} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="30" className={input} />
           </div>
         )}
         {unit === 'km' && (
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1.5">Kilometres</label>
+            <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Kilometres', 'Kilometrai')}</label>
             <input type="number" inputMode="decimal" min={0} step="0.1" value={km} onChange={(e) => setKm(e.target.value)} placeholder="5" className={input} />
           </div>
         )}
@@ -171,7 +174,7 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
           disabled={!valid}
           className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 transition"
         >
-          Save {unit === 'one' ? `(+1 ${goal.unit})` : `(+${amount} ${unit === 'km' ? 'km' : 'h'})`}
+          {L('Save', 'Išsaugoti')} {unit === 'one' ? `(+1 ${goalUnit(goal.unit, 1)})` : `(+${amount} ${unit === 'km' ? 'km' : L('h', 'val.')})`}
         </button>
       </div>
     </Modal>

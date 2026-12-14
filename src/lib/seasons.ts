@@ -1,6 +1,7 @@
 import { locale } from './locale';
 import type { AppState } from './types';
 import { todayKey } from './date';
+import { contentText } from './contentText';
 
 /**
  * Seasons: every calendar month is a season with its own name and a reward track. You earn
@@ -44,7 +45,8 @@ export const SEASON_TIERS: SeasonTier[] = [
 export const seasonKey = (date: string = todayKey()) => date.slice(0, 7);
 
 export function seasonTheme(key: string = seasonKey()): SeasonTheme {
-  return THEMES[Number(key.slice(5, 7)) - 1] ?? THEMES[0];
+  const theme = THEMES[Number(key.slice(5, 7)) - 1] ?? THEMES[0];
+  return { ...theme, name: contentText(theme.name) };
 }
 
 export function seasonLabel(key: string): string {

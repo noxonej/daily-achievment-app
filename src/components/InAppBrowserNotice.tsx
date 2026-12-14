@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { openInChromeUrl, platform } from '../lib/install';
 import { Icon } from './Icon';
+import { L } from '../lib/lang';
 
 /**
  * Shown above "Continue with Google" when Squzo was opened inside another app (Instagram, TikTok,
@@ -17,34 +18,34 @@ export function InAppBrowserNotice({ app }: { app: string }) {
       setCopied(true);
     } catch {
       // Clipboard blocked: select the address so it can be copied by hand.
-      window.prompt('Copy this link and open it in your browser:', location.href);
+      window.prompt(L('Copy this link and open it in your browser:', 'Nukopijuok šią nuorodą ir atidaryk ją naršyklėje:'), location.href);
     }
   }
 
   return (
     <div role="alert" className="mb-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-3.5 text-left">
-      <p className="text-sm font-bold text-white">Open Squzo in {os === 'ios' ? 'Safari' : 'Chrome'} to sign in</p>
+      <p className="text-sm font-bold text-white">{L(`Open Squzo in ${os === 'ios' ? 'Safari' : 'Chrome'} to sign in`, `Atidaryk Squzo per ${os === 'ios' ? 'Safari' : 'Chrome'}, kad prisijungtum`)}</p>
       <p className="mt-1 text-xs leading-relaxed text-slate-300">
-        You opened this link inside {app}. Google doesn't allow sign-in there, and you can't put the app on your home screen from it.
+        {L(`You opened this link inside ${app}. Google doesn't allow sign-in there, and you can't put the app on your home screen from it.`, `Šią nuorodą atidarei programėlėje ${app}. Google neleidžia ten prisijungti, o iš ten negalima pridėti programėlės prie pradžios ekrano.`)}
         {os === 'ios' ? (
           <>
-            {' '}Tap <b>•••</b> (or the compass) at the corner and choose <b>Open in Safari</b>, or copy the link and paste it in Safari.
+            {' '}{L('Tap', 'Bakstelėk')} <b>•••</b> {L('(or the compass) at the corner and choose', '(arba kompasą) kampe ir pasirink')} <b>{L('Open in Safari', 'Atidaryti per Safari')}</b>{L(', or copy the link and paste it in Safari.', ' arba nukopijuok nuorodą ir įklijuok ją į Safari.')}
           </>
         ) : (
           <>
-            {' '}Tap the button below, or use <b>⋮</b> → <b>Open in browser</b>.
+            {' '}{L('Tap the button below, or use', 'Bakstelėk mygtuką žemiau arba naudok')} <b>⋮</b> → <b>{L('Open in browser', 'Atidaryti naršyklėje')}</b>.
           </>
         )}
       </p>
       <div className="mt-2.5 flex flex-wrap gap-2">
         {os === 'android' && (
           <a href={openInChromeUrl()} className="inline-flex items-center gap-1.5 rounded-full bg-amber-400 px-3.5 py-2 text-xs font-bold text-[#1f1300]">
-            Open in Chrome
+            {L('Open in Chrome', 'Atidaryti per Chrome')}
           </a>
         )}
         <button onClick={copy} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-2 text-xs font-bold text-white">
           <Icon name="🔗" size={14} />
-          {copied ? 'Link copied' : 'Copy link'}
+          {copied ? L('Link copied', 'Nuoroda nukopijuota') : L('Copy link', 'Kopijuoti nuorodą')}
         </button>
       </div>
     </div>

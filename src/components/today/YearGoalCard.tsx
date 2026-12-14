@@ -4,6 +4,7 @@ import { STATUS_LABEL, byPriority, goalPlan, goalTips } from '../../lib/goalCoac
 import { Icon } from '../Icon';
 import type { ViewId } from '../NavTabs';
 import { t, tn } from '../../lib/prefs';
+import { contentText } from '../../lib/contentText';
 
 /**
  * "Your year" on Today: the biggest long-term goal, how you're doing against the calendar,
@@ -38,7 +39,7 @@ export function YearGoalCard({ onNavigate }: { onNavigate: (v: ViewId) => void }
   const r = 26;
   const c = 2 * Math.PI * r;
   return (
-    <button onClick={open} className="year-card w-full text-left rounded-2xl p-4" aria-label={t('year.aria', { x: g.title })}>
+    <button onClick={open} className="year-card w-full text-left rounded-2xl p-4" aria-label={t('year.aria', { x: contentText(g.title) })}>
       <div className="flex items-center gap-3">
         <span className="relative shrink-0 w-16 h-16">
           <svg viewBox="0 0 64 64" className="w-16 h-16 -rotate-90" aria-hidden="true">
@@ -58,7 +59,7 @@ export function YearGoalCard({ onNavigate }: { onNavigate: (v: ViewId) => void }
             <span className="text-[11px] font-bold uppercase tracking-wider text-amber-200/90">{t('year.title')}</span>
             <span className={`text-[10px] font-semibold whitespace-nowrap ${plan.status === 'behind' ? 'text-rose-300' : plan.status === 'ahead' ? 'text-emerald-300' : 'text-slate-400'}`}>· {STATUS_LABEL[plan.status]}</span>
           </span>
-          <span className="block font-display font-semibold text-white text-[17px] leading-snug truncate">{g.title}</span>
+          <span className="block font-display font-semibold text-white text-[17px] leading-snug truncate">{contentText(g.title)}</span>
           <span className="block text-xs text-slate-300 mt-0.5">
             <Icon name="🎯" size={12} className="icon-inline text-amber-300" />
             {plan.action}

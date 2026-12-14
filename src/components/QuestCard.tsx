@@ -9,6 +9,7 @@ import { CompleteBurst } from './fx/CompleteBurst';
 import { Burst } from './fx/Burst';
 import { useApp } from '../store/AppContext';
 import { questRate, questStreak } from '../lib/questStats';
+import { questTitle, questDesc, questDetails } from '../lib/contentText';
 
 interface QuestCardProps {
   quest: Quest;
@@ -51,10 +52,10 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
               completed ? 'text-emerald-300 line-through decoration-2' : 'text-white'
             }`}
           >
-            {quest.title}
+            {questTitle(quest)}
           </p>
           {quest.description && (
-            <p className="text-xs text-slate-400 mt-0.5 truncate">{quest.description}</p>
+            <p className="text-xs text-slate-400 mt-0.5 truncate">{questDesc(quest)}</p>
           )}
           <QuestMeta quest={quest} streak={streak} rate={rate} />
         </div>
@@ -62,7 +63,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
       </button>
       {quest.details && (
         <div className="pl-12 -mt-0.5">
-          <InfoDisclosure text={quest.details} />
+          <InfoDisclosure text={questDetails(quest)!} />
         </div>
       )}
       {justCompleted && (

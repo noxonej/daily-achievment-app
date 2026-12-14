@@ -1,18 +1,19 @@
 import { useEffect, useState } from 'react';
 import type { Bill } from '../../lib/types';
 import { addDaysToKey, parseKey, todayKey } from '../../lib/date';
-import { centsToInput, parseMoney } from '../../lib/money';
+import { centsToInput, moneyName, parseMoney } from '../../lib/money';
 import { billDue, billsPerMonth, monthStart, monthlyCost, spendByCategory } from '../../lib/moneyTips';
 import { locale } from '../../lib/locale';
 import { Icon, IconGrid } from '../Icon';
 import { Modal } from '../Modal';
 import { AmountInput, Field, card, inputClass, primaryBtn, secondaryBtn, useMoney } from './ui';
+import { L } from '../../lib/lang';
 
 function dueLabel(date: string, today: string): string {
-  if (date === today) return 'today';
-  if (date === addDaysToKey(today, 1)) return 'tomorrow';
+  if (date === today) return L('today', 'šiandien');
+  if (date === addDaysToKey(today, 1)) return L('tomorrow', 'rytoj');
   const days = Math.round((parseKey(date).getTime() - parseKey(today).getTime()) / 86400000);
-  if (days < 7) return `in ${days} days`;
+  if (days < 7) return L(`in ${days} days`, `po ${days} d.`);
   return parseKey(date).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
 }
 
@@ -32,10 +33,10 @@ function BillRow({ b, today, onEdit, share }: { b: Bill; today: string; onEdit: 
         <span className="flex-1 min-w-0">
           <span className="flex items-center gap-1.5">
             <span className="text-[15px] text-slate-200 truncate">{b.name}</span>
-            {b.used === 'rarely' && <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 text-[10px] font-bold text-amber-200">hardly used</span>}
+            {b.used === 'rarely' && <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 text-[10px] font-bold text-amber-200">{L('hardly used', 'beveik nenaudojama')}</span>}
           </span>
           <span className={`block text-xs ${soon ? 'text-amber-300 font-semibold' : 'text-slate-500'}`}>
-            {cycle === 'monthly' ? 'Monthly' : cycle === 'yearly' ? 'Yearly' : 'Weekly'} · next {dueLabel(due, today)}
+            {cycle === 'monthly' ? 'Monthly' : cycle === 'yearly' ? 'Yearly' : 'Weekly'} {L('· next', '· kitas')} {dueLabel(due, today)}
           </span>
           {share !== undefined && (
             <span className="mt-1.5 block h-1 rounded-full bg-white/[0.06] overflow-hidden">
@@ -45,7 +46,7 @@ function BillRow({ b, today, onEdit, share }: { b: Bill; today: string; onEdit: 
         </span>
         <span className="shrink-0 text-right">
           <span className="block font-bold text-white tabular-nums">{fmt(b.amount)}</span>
-          <span className="block text-[11px] text-slate-500">{CYCLE_LABEL[cycle]}</span>
+          <span className="block text-[11px] text-slate-500">{L(CYCLE_LABEL[cycle], { weekly: 'per savaitę', monthly: 'per mėnesį', yearly: 'per metus' }[cycle])}</span>
         </span>
       </button>
     </li>
@@ -73,7 +74,7 @@ export function SubscriptionCalculator() {
         <div className="min-w-[10rem] flex-1 [overflow-wrap:anywhere]">
           <p className="text-sm font-semibold text-white">
             <Icon name="🔁" size="1.15em" className="icon-inline text-sky-300" />
-            Subscription calculator
+            {L('Subscription calculator', 'Prenumeratų skaičiuoklė')}
           </p>
           <p className="text-xs text-slate-400 mt-0.5">{subs.length ? `${subs.length} ${subs.length === 1 ? 'subscription' : 'subscriptions'}` : 'Streaming, music, games, apps, gym…'}</p>
         </div>
@@ -81,11 +82,11 @@ export function SubscriptionCalculator() {
           {subs.length > 0 && (
             <button onClick={() => setCheckup(true)} className={`${secondaryBtn} px-2.5 py-1.5 text-xs`}>
               <Icon name="🔍" size="1.1em" className="icon-inline" />
-              Check-up
+              {L('Check-up', 'Patikra')}
             </button>
           )}
           <button onClick={() => setEditing('new')} className={`${secondaryBtn} px-2.5 py-1.5 text-xs`}>
-            + Add
+            {L('+ Add', '+ Pridėti')}
           </button>
         </div>
       </div>
@@ -94,9 +95,9 @@ export function SubscriptionCalculator() {
           <div className="grid grid-cols-3 gap-2 px-5 pt-3">
             {(
               [
-                ['Per month', monthly],
-                ['Per year', monthly * 12],
-                ['Per day', monthly / 30.44],
+                [L('Per month', 'Per mėnesį'), monthly],
+                [L('Per year', 'Per metus'), monthly * 12],
+                [L('Per day', 'Per dieną'), monthly / 30.44],
               ] as const
             ).map(([label, v], i) => (
               <div key={label} className={`rounded-xl border p-2.5 text-center ${i === 1 ? 'border-sky-400/40 bg-sky-500/10' : 'border-white/10 bg-black/20'}`}>
@@ -114,10 +115,10 @@ export function SubscriptionCalculator() {
             <Icon name="💡" size="1.1em" className="icon-inline text-yellow-300" />
             {unused.length ? (
               <>
-                You hardly use {unused.length === 1 ? unused[0].name : `${unused.length} of them`}. Cancel and save <b>{fmt(unusedYear, true)} a year</b>.
+                {L('You hardly use', 'Beveik nenaudoji')} {unused.length === 1 ? unused[0].name : `${unused.length} of them`}{L('. Cancel and save', '. Atšauk ir sutaupyk')} <b>{fmt(unusedYear, true)} {L('a year', 'per metus')}</b>.
               </>
             ) : subs.some((b) => !b.used) ? (
-              'Do a 30-second check-up: which ones do you really use?'
+              L('Do a 30-second check-up: which ones do you really use?', 'Atlik 30 sekundžių patikrą: kurias tikrai naudoji?')
             ) : (
               `In 10 years these cost ${fmt(Math.round(monthly * 120), true)}. Worth it? Keep checking every few months.`
             )}
@@ -125,7 +126,7 @@ export function SubscriptionCalculator() {
         </>
       ) : (
         <button onClick={() => setEditing('new')} className="m-5 mt-3 w-[calc(100%-2.5rem)] rounded-xl border border-dashed border-white/15 px-4 py-4 text-sm text-slate-400 hover:text-white">
-          Add your first subscription to see what they really cost
+          {L('Add your first subscription to see what they really cost', 'Pridėk pirmą prenumeratą ir pamatyk, kiek jos iš tikrųjų kainuoja')}
         </button>
       )}
       <CheckupModal open={checkup} onClose={() => setCheckup(false)} subs={subs} />
@@ -148,18 +149,18 @@ export function BillsCard() {
         <div>
           <p className="text-sm font-semibold text-white">
             <Icon name="🧾" size="1.15em" className="icon-inline text-sky-300" />
-            Bills
+            {L('Bills', 'Sąskaitos')}
           </p>
           {bills.length > 0 ? (
             <p className="text-xs text-slate-400 mt-0.5">
-              <b className="text-white">{fmt(monthly)}</b> a month · {fmt(monthly * 12, true)} a year
+              <b className="text-white">{fmt(monthly)}</b> {L('a month ·', 'per mėnesį ·')} {fmt(monthly * 12, true)} {L('a year', 'per metus')}
             </p>
           ) : (
-            <p className="text-xs text-slate-400 mt-0.5">Phone plan, bus pass, rent… things you have to pay.</p>
+            <p className="text-xs text-slate-400 mt-0.5">{L('Phone plan, bus pass, rent… things you have to pay.', 'Telefono planas, autobuso bilietas, nuoma… tai, ką privalai mokėti.')}</p>
           )}
         </div>
         <button onClick={() => setEditing('new')} className={`${secondaryBtn} shrink-0 px-2.5 py-1.5 text-xs`}>
-          + Add
+          {L('+ Add', '+ Pridėti')}
         </button>
       </div>
       {bills.length > 0 && (
@@ -219,7 +220,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
   }
 
   return (
-    <Modal open={!!bill} onClose={onClose} title={existing ? `Edit ${existing.name}` : kind === 'subscription' ? 'Add a subscription' : 'Add a bill'}>
+    <Modal open={!!bill} onClose={onClose} title={existing ? L(`Edit ${existing.name}`, `Keisti: ${existing.name}`) : kind === 'subscription' ? L('Add a subscription', 'Pridėti prenumeratą') : L('Add a bill', 'Pridėti sąskaitą')}>
       <div className="space-y-4">
         {!existing && (
           <div className="flex flex-wrap gap-1.5">
@@ -227,21 +228,21 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
               <button
                 key={i.name}
                 onClick={() => {
-                  setName(i.name);
+                  setName(moneyName(i.name));
                   setIcon(i.icon);
                   setKind(i.kind);
                 }}
                 className="rounded-full bg-white/5 border border-white/10 hover:border-white/25 px-2.5 py-1 text-xs font-semibold text-slate-300"
               >
-                {i.name}
+                {moneyName(i.name)}
               </button>
             ))}
           </div>
         )}
-        <Field label="Name">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Phone plan" maxLength={40} className={inputClass} />
+        <Field label={L('Name', 'Pavadinimas')}>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={L('e.g. Phone plan', 'pvz. Telefono planas')} maxLength={40} className={inputClass} />
         </Field>
-        <div className="grid grid-cols-3 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label="How often">
+        <div className="grid grid-cols-3 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label={L('How often', 'Kaip dažnai')}>
           {(['weekly', 'monthly', 'yearly'] as const).map((c) => (
             <button key={c} role="radio" aria-checked={cycle === c} onClick={() => setCycle(c)} className={`rounded-lg py-2 text-sm font-bold ${cycle === c ? 'bg-amber-600 text-white' : 'text-slate-400'}`}>
               {c === 'weekly' ? 'Weekly' : c === 'monthly' ? 'Monthly' : 'Yearly'}
@@ -249,11 +250,11 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
           ))}
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Field label={cycle === 'weekly' ? 'Each week' : cycle === 'yearly' ? 'Each year' : 'Each month'}>
+          <Field label={cycle === 'weekly' ? L('Each week', 'Kas savaitę') : cycle === 'yearly' ? L('Each year', 'Kas metus') : L('Each month', 'Kas mėnesį')}>
             <AmountInput value={amount} onChange={setAmount} invalid={amount !== '' && cents === null} />
           </Field>
           {cycle === 'weekly' ? (
-            <Field label="Paid on">
+            <Field label={L('Paid on', 'Mokama')}>
               <select value={Math.min(7, day)} onChange={(e) => setDay(Number(e.target.value))} className={inputClass}>
                 {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w, i) => (
                   <option key={w} value={i + 1}>
@@ -263,9 +264,9 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
               </select>
             </Field>
           ) : (
-            <Field label="Paid on day">
+            <Field label={L('Paid on day', 'Mokama dieną')}>
               <div className="flex gap-1.5">
-                <select value={day} onChange={(e) => setDay(Number(e.target.value))} className={inputClass} aria-label="Day">
+                <select value={day} onChange={(e) => setDay(Number(e.target.value))} className={inputClass} aria-label={L('Day', 'Diena')}>
                   {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
                     <option key={d} value={d}>
                       {d}
@@ -273,7 +274,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
                   ))}
                 </select>
                 {cycle === 'yearly' && (
-                  <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className={inputClass} aria-label="Month">
+                  <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className={inputClass} aria-label={L('Month', 'Mėnuo')}>
                     {Array.from({ length: 12 }, (_, i) => (
                       <option key={i} value={i + 1}>
                         {new Date(2026, i, 1).toLocaleDateString(locale(), { month: 'short' })}
@@ -285,7 +286,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
             </Field>
           )}
         </div>
-        <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label="Type">
+        <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label={L('Type', 'Tipas')}>
           {(['subscription', 'bill'] as const).map((k) => (
             <button
               key={k}
@@ -303,11 +304,11 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
           <p className="text-sm text-slate-400">
             {cycle === 'yearly' ? (
               <>
-                That's <b className="text-white">{fmt(Math.round(cents / 12))}</b> a month.
+                {L('That\'s', 'Tai')} <b className="text-white">{fmt(Math.round(cents / 12))}</b> {L('a month.', 'per mėnesį.')}
               </>
             ) : (
               <>
-                That's <b className="text-white">{fmt(Math.round(monthlyCost({ amount: cents, cycle }) * 12))}</b> a year.
+                {L('That\'s', 'Tai')} <b className="text-white">{fmt(Math.round(monthlyCost({ amount: cents, cycle }) * 12))}</b> {L('a year.', 'per metus.')}
               </>
             )}
           </p>
@@ -316,16 +317,16 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
           {existing && (
             <button
               onClick={() => {
-                undoable({ type: 'MONEY_DELETE_BILL', billId: existing.id }, `${existing.name} removed`);
+                undoable({ type: 'MONEY_DELETE_BILL', billId: existing.id }, L(`${existing.name} removed`, `${existing.name} pašalinta`));
                 onClose();
               }}
               className="rounded-xl px-4 text-sm font-semibold text-red-300 hover:bg-red-500/10"
             >
-              Delete
+              {L('Delete', 'Ištrinti')}
             </button>
           )}
           <button onClick={save} disabled={!valid} className={`${primaryBtn} flex-1 py-3`}>
-            {existing ? 'Save' : 'Add'}
+            {existing ? L('Save', 'Išsaugoti') : L('Add', 'Pridėti')}
           </button>
         </div>
       </div>
@@ -352,12 +353,12 @@ export function MonthCard() {
   return (
     <div className={`${card} p-5`}>
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-sm font-semibold text-white first-letter:uppercase">Spent in {monthName}</p>
+        <p className="text-sm font-semibold text-white first-letter:uppercase">{L('Spent in', 'Išleista')} {monthName}</p>
         <p className="font-display text-lg font-extrabold text-white tabular-nums">{fmt(total)}</p>
       </div>
       {lastTotal > 0 && (
         <p className={`text-xs mt-0.5 ${diff > 0 ? 'text-red-300' : 'text-emerald-300'}`}>
-          {diff > 0 ? '▲' : '▼'} {fmt(Math.abs(diff))} {diff > 0 ? 'more' : 'less'} than this time last month
+          {diff > 0 ? '▲' : '▼'} {fmt(Math.abs(diff))} {diff > 0 ? 'more' : 'less'} {L('than this time last month', 'nei tuo pačiu metu praėjusį mėnesį')}
         </p>
       )}
       <ul className="mt-4 space-y-2.5">
@@ -366,7 +367,7 @@ export function MonthCard() {
             <div className="flex items-baseline justify-between gap-2 text-sm">
               <span className="text-slate-200 font-semibold truncate">
                 <Icon name={r.category?.icon ?? '💸'} size="1.1em" className="icon-inline text-cyan-300" />
-                {r.category?.name ?? 'Other'}
+                {r.category?.name ?? L('Other', 'Kita')}
               </span>
               <span className="text-xs text-slate-400 tabular-nums shrink-0">
                 {fmt(r.amount)} · {Math.round((r.amount / total) * 100)}%
@@ -394,8 +395,8 @@ function CheckupModal({ open, onClose, subs }: { open: boolean; onClose: () => v
   let grown = 0;
   for (let i = 0; i < 10; i++) grown = (grown + yearly) * 1.07;
   return (
-    <Modal open={open} onClose={onClose} title="Subscription check-up">
-      <p className="text-sm text-slate-400 -mt-1 mb-3">Be honest: did you really use it in the last month?</p>
+    <Modal open={open} onClose={onClose} title={L('Subscription check-up', 'Prenumeratų patikra')}>
+      <p className="text-sm text-slate-400 -mt-1 mb-3">{L('Be honest: did you really use it in the last month?', 'Būk sąžiningas: ar tikrai naudojai ją per pastarąjį mėnesį?')}</p>
       <ul className="space-y-2">
         {subs.map((b) => (
           <li key={b.id} className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
@@ -406,15 +407,15 @@ function CheckupModal({ open, onClose, subs }: { open: boolean; onClose: () => v
               <span className="flex-1 min-w-0">
                 <span className="block text-[15px] font-semibold text-white truncate">{b.name}</span>
                 <span className="block text-xs text-slate-400">
-                  {fmt(Math.round(monthlyCost(b)))} a month · {fmt(Math.round(monthlyCost(b) * 12), true)} a year
+                  {fmt(Math.round(monthlyCost(b)))} {L('a month ·', 'per mėnesį ·')} {fmt(Math.round(monthlyCost(b) * 12), true)} {L('a year', 'per metus')}
                 </span>
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 mt-2.5" role="radiogroup" aria-label={`Do you use ${b.name}?`}>
+            <div className="grid grid-cols-2 gap-1.5 mt-2.5" role="radiogroup" aria-label={L(`Do you use ${b.name}?`, `Ar naudoji ${b.name}?`)}>
               {(
                 [
-                  ['yes', 'I use it'],
-                  ['rarely', 'Hardly ever'],
+                  ['yes', L('I use it', 'Naudoju')],
+                  ['rarely', L('Hardly ever', 'Beveik niekada')],
                 ] as const
               ).map(([v, label]) => (
                 <button
@@ -432,9 +433,9 @@ function CheckupModal({ open, onClose, subs }: { open: boolean; onClose: () => v
             </div>
             {b.used === 'rarely' && (
               <div className="mt-2 flex items-center justify-between gap-2">
-                <p className="text-[11px] text-slate-400">Cancel it where you pay (app store, website), then remove it here.</p>
+                <p className="text-[11px] text-slate-400">{L('Cancel it where you pay (app store, website), then remove it here.', 'Atšauk ją ten, kur moki (programėlių parduotuvėje, svetainėje), tada pašalink čia.')}</p>
                 <button onClick={() => dispatch({ type: 'MONEY_DELETE_BILL', billId: b.id })} className="shrink-0 rounded-lg border border-rose-400/40 text-rose-200 text-xs font-bold px-2.5 py-1.5">
-                  Cancelled
+                  {L('Cancelled', 'Atšaukta')}
                 </button>
               </div>
             )}
@@ -443,15 +444,15 @@ function CheckupModal({ open, onClose, subs }: { open: boolean; onClose: () => v
       </ul>
       {yearly > 0 ? (
         <div className="mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.08] p-4 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">You could save</p>
-          <p className="font-display text-3xl font-extrabold text-white tabular-nums">{fmt(yearly, true)} a year</p>
-          <p className="text-xs text-slate-300 mt-1">Invested instead, that grows to about <b className="text-white">{fmt(Math.round(grown), true)}</b> in 10 years.</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">{L('You could save', 'Galėtum sutaupyti')}</p>
+          <p className="font-display text-3xl font-extrabold text-white tabular-nums">{fmt(yearly, true)} {L('a year', 'per metus')}</p>
+          <p className="text-xs text-slate-300 mt-1">{L('Invested instead, that grows to about', 'Investavus vietoj to, tai išaugtų iki maždaug')} <b className="text-white">{fmt(Math.round(grown), true)}</b> {L('in 10 years.', 'per 10 metų.')}</p>
         </div>
       ) : (
-        <p className="mt-4 text-xs text-slate-500 text-center">Mark the ones you hardly use to see what you'd save.</p>
+        <p className="mt-4 text-xs text-slate-500 text-center">{L('Mark the ones you hardly use to see what you\'d save.', 'Pažymėk tas, kurių beveik nenaudoji, ir pamatysi, kiek sutaupytum.')}</p>
       )}
       <button onClick={onClose} className={`${primaryBtn} w-full py-3 mt-4`}>
-        Done
+        {L('Done', 'Baigta')}
       </button>
     </Modal>
   );

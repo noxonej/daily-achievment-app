@@ -10,14 +10,14 @@ import { Confetti } from './Confetti';
 import { Icon } from './Icon';
 import { Fire } from './fx/Fire';
 
-const MILESTONES: Record<number, string> = {
-  3: 'Three days in a row. A habit is starting!',
-  7: 'One full week! You beat most people who start.',
-  14: 'Two weeks strong. This is who you are now.',
-  30: 'A whole month. That is real discipline.',
-  50: '50 days. Legendary.',
-  100: '100 days! Almost nobody gets here.',
-  365: 'One year. Unbelievable.',
+const MILESTONES: Record<number, [string, string]> = {
+  3: ['Three days in a row. A habit is starting!', 'Trys dienos iš eilės. Gimsta įprotis!'],
+  7: ['One full week! You beat most people who start.', 'Visa savaitė! Aplenkei daugumą pradedančiųjų.'],
+  14: ['Two weeks strong. This is who you are now.', 'Dvi savaitės. Dabar tai jau tu.'],
+  30: ['A whole month. That is real discipline.', 'Visas mėnuo. Tai tikra disciplina.'],
+  50: ['50 days. Legendary.', '50 dienų. Legendinis rezultatas.'],
+  100: ['100 days! Almost nobody gets here.', '100 dienų! Čia beveik niekas nepasiekia.'],
+  365: ['One year. Unbelievable.', 'Metai. Neįtikėtina.'],
 };
 
 /**
@@ -115,10 +115,10 @@ function StreakScreen({ streak, best, closing, onClose }: { streak: number; best
     [],
   );
   const burst = useMemo(() => Array.from({ length: 16 }, (_, i) => ({ a: (i / 16) * 360 + Math.random() * 12, r: 90 + Math.random() * 70 })), []);
-  const title = streak === 1 ? 'Streak started!' : 'day streak!';
+  const title = streak === 1 ? L('Streak started!', 'Serija prasidėjo!') : L('day streak!', 'dienų serija!');
 
   return (
-    <div data-overlay className={`theme-dark fixed inset-0 z-[85] flex flex-col items-center justify-center px-6 bg-[#090604] overflow-hidden ${closing ? 'streak-out' : 'backdrop-in'}`} role="dialog" aria-label={`${streak} day streak`}>
+    <div data-overlay className={`theme-dark fixed inset-0 z-[85] flex flex-col items-center justify-center px-6 bg-[#090604] overflow-hidden ${closing ? 'streak-out' : 'backdrop-in'}`} role="dialog" aria-label={L(`${streak} day streak`, `Serija: ${streak} d.`)}>
       <div className={`absolute inset-0 pointer-events-none streak-warm ${lit ? 'on' : ''}`} />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {embers.map((e, i) => (
@@ -159,13 +159,13 @@ function StreakScreen({ streak, best, closing, onClose }: { streak: number; best
         ))}
       </p>
       <p className="relative text-sm text-orange-100/75 mt-2 text-center max-w-xs fade-up" style={{ animationDelay: '1.6s' }}>
-        {milestone ?? (streak === 1 ? 'Do one quest every day to keep the fire burning.' : 'You showed up again. Come back tomorrow to keep it going.')}
+        {(milestone && L(...milestone)) ?? (streak === 1 ? L('Do one quest every day to keep the fire burning.', 'Atlik bent vieną užduotį kasdien, kad ugnis neužgestų.') : L('You showed up again. Come back tomorrow to keep it going.', 'Vėl atėjai. Sugrįžk rytoj, kad serija tęstųsi.'))}
       </p>
 
       {best && (
         <span className="relative mt-3 rounded-full bg-orange-500/15 border border-orange-400/40 px-3 py-1 text-xs font-bold text-orange-200 streak-badge">
           <Icon name="🏆" size="1.1em" className="icon-inline" />
-          New personal best
+          {L('New personal best', 'Naujas asmeninis rekordas')}
         </span>
       )}
 
@@ -207,11 +207,11 @@ function StreakScreen({ streak, best, closing, onClose }: { streak: number; best
         className="relative mt-10 w-full max-w-xs overflow-hidden rounded-2xl bg-gradient-to-b from-orange-400 to-orange-600 text-[#fff] font-display text-lg font-bold py-4 shadow-[0_12px_30px_-10px_rgba(249,115,22,0.8)] fade-up btn-shine"
         style={{ animationDelay: '2.3s' }}
       >
-        Continue
+        {L('Continue', 'Tęsti')}
       </button>
       {milestone && [7, 14, 30, 50, 100, 365].includes(streak) && (
         <div className="relative mt-3 fade-up" style={{ animationDelay: '2.5s' }}>
-          <ShareButton kind="streak" days={streak} label={L('Share my streak', 'Dalintis ruožu')} />
+          <ShareButton kind="streak" days={streak} label={L('Share my streak', 'Dalintis serija')} />
         </div>
       )}
     </div>

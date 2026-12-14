@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useApp } from '../store/AppContext';
 import { Icon } from './Icon';
 import { useExit } from '../lib/useExit';
+import { L } from '../lib/lang';
 
 const VISIBLE_MS = 5000;
 
@@ -24,7 +25,7 @@ export function UndoToast() {
         <span className="flex-1 text-sm text-slate-200 truncate">{undoToast.message}</span>
         <button onClick={undo} className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold text-amber-300 hover:bg-white/5">
           <Icon name="↩" size={16} />
-          Undo
+          {L('Undo', 'Atšaukti')}
         </button>
         <span className="absolute left-0 bottom-0 h-0.5 bg-amber-400/70 toast-timer" style={{ animationDuration: `${VISIBLE_MS}ms` }} />
       </div>

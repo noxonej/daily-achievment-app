@@ -342,7 +342,7 @@ export async function shareStatsCard(state: AppState, s: IrlStats, level: number
   return shareImage(await drawStatsCard(state.profile?.name ?? '', s, level), 'squzo-stats.png', `${L('My IRL stats on Squzo', 'Mano IRL rodikliai Squzo')} ${APP_URL}`);
 }
 export async function shareStreakCard(days: number): Promise<ShareResult> {
-  return shareImage(await drawStreakCard(days), `squzo-streak-${days}.png`, `${days} ${L('day streak on Squzo', 'dienų ruožas Squzo')} 🔥 ${APP_URL}`);
+  return shareImage(await drawStreakCard(days), `squzo-streak-${days}.png`, `${days} ${L('day streak on Squzo', 'dienų serija Squzo')} 🔥 ${APP_URL}`);
 }
 export async function shareChallengeCard(ch: JoinedChallenge): Promise<ShareResult> {
   return shareImage(await drawChallengeCard(ch), 'squzo-challenge.png', `${L('I finished', 'Įveikiau')} “${ch.title}” ${APP_URL}`);

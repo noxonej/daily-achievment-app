@@ -2,6 +2,7 @@ import type { WorldState } from '../../lib/types';
 import { PROPERTIES, decorFor } from '../catalog';
 import { boxOf, itemOf, layoutOf } from './layout';
 import { remember } from './life';
+import { contentText } from '../../lib/contentText';
 
 /**
  * Everyday things you can do in your home (2026-12-01), kept apart from decorating and shopping.
@@ -117,5 +118,5 @@ const VIEW_LINE: Record<string, [string, string]> = {
 
 export function windowLine(view: string, dark: boolean): string {
   const v = VIEW_LINE[view] ?? VIEW_LINE.city;
-  return dark ? v[1] : v[0];
+  return contentText(dark ? v[1] : v[0]);
 }

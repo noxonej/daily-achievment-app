@@ -57,9 +57,9 @@ export function EventCard({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       <div className="relative flex items-center gap-3">
         <span className="event-icon"><Icon name="🎄" size={22} /></span>
         <div className="flex-1 min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-amber-200">{day ? `Day ${day} of ${cal.length}` : 'Merry Christmas'}</p>
-          <p className="font-display font-semibold text-white leading-tight">{day ? 'Christmas calendar' : 'Christmas in your World'}</p>
-          <p className="text-xs text-slate-300">Christmas items {owned}/{items.length} · back next year</p>
+          <p className="text-[11px] font-bold uppercase tracking-wider text-amber-200">{day ? `Day ${day} of ${cal.length}` : L('Merry Christmas', 'Linksmų Kalėdų')}</p>
+          <p className="font-display font-semibold text-white leading-tight">{day ? L('Christmas calendar', 'Kalėdinis kalendorius') : L('Christmas in your World', 'Kalėdos tavo Pasaulyje')}</p>
+          <p className="text-xs text-slate-300">{L('Christmas items', 'Kalėdiniai daiktai')} {owned}/{items.length} · {L('back next year', 'grįš kitais metais')}</p>
         </div>
       </div>
 
@@ -83,22 +83,22 @@ export function EventCard({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
                 <p className="text-xs text-slate-300">
                   {cal[day - 1]?.item ? (
                     <button className="underline decoration-dotted text-amber-200" onClick={() => onNavigate('world')}>
-                      It’s in your room: see it
+                      {L('It’s in your room: see it', 'Jis tavo kambaryje: pažiūrėk')}
                     </button>
                   ) : (
-                    'Next door opens tomorrow.'
+                    L('Next door opens tomorrow.', 'Kitos durelės atsidarys rytoj.')
                   )}
                 </p>
               </>
             ) : canOpen ? (
               <>
-                <p className="text-sm font-bold text-white">Today’s door is ready</p>
-                <p className="text-xs text-slate-300">Tap it to open.</p>
+                <p className="text-sm font-bold text-white">{L('Today’s door is ready', 'Šiandienos durelės paruoštos')}</p>
+                <p className="text-xs text-slate-300">{L('Tap it to open.', 'Bakstelėk, kad atidarytum.')}</p>
               </>
             ) : (
               <>
-                <p className="text-sm font-bold text-white">Finish a quest to open door {day}</p>
-                <p className="text-xs text-slate-300">One door a day. Proof quests need their proof.</p>
+                <p className="text-sm font-bold text-white">{L(`Finish a quest to open door ${day}`, `Atlik užduotį ir atidaryk ${day}-ąsias dureles`)}</p>
+                <p className="text-xs text-slate-300">{L('One door a day. Proof quests need their proof.', 'Vienos durelės per dieną. Užduotims su įrodymu reikia įrodymo.')}</p>
               </>
             )}
           </div>

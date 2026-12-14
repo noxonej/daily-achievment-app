@@ -34,3 +34,28 @@ describe('quick add', () => {
     expect(parse('   ')).toBeNull();
   });
 });
+
+describe('quick add in Lithuanian (2026-12-14 audit)', () => {
+  const s = createInitialState();
+  const today = '2026-12-14'; // a Monday
+  it('understands rytoj / poryt / weekdays and times', () => {
+    expect(parseQuickAdd('Odontologas rytoj 15:00', s, today)).toEqual({ kind: 'event', text: 'Odontologas', date: '2026-12-15', time: '15:00' });
+    expect(parseQuickAdd('Egzaminas penktadienį', s, today)).toMatchObject({ kind: 'event', text: 'Egzaminas', date: '2026-12-18' });
+    expect(parseQuickAdd('Treniruotė poryt 18 val.', s, today)).toMatchObject({ kind: 'event', text: 'Treniruotė', date: '2026-12-16', time: '18:00' });
+    expect(parseQuickAdd('Susitikimas kitą pirmadienį', s, today)).toMatchObject({ kind: 'event', date: '2026-12-21' });
+  });
+  it('understands weekly items and habits', () => {
+    expect(parseQuickAdd('Sporto salė kiekvieną pirmadienį ir ketvirtadienį 17:30', s, today)).toEqual({ kind: 'weekly', text: 'Sporto salė', days: ['mon', 'thu'], time: '17:30' });
+    expect(parseQuickAdd('Kasdien: perskaityti 10 puslapių', s, today)).toEqual({ kind: 'quest', title: 'Perskaityti 10 puslapių' });
+    expect(parseQuickAdd('Krepšinis kas šeštadienį', s, today)).toMatchObject({ kind: 'weekly', days: ['sat'] });
+  });
+  it('understands spending', () => {
+    expect(parseQuickAdd('Išleidau 4,50 už pietus', s, today)).toMatchObject({ kind: 'expense', amount: 450, note: 'Pietus', categoryId: 'food' });
+    expect(parseQuickAdd('Šokoladas 2€', s, today)).toMatchObject({ kind: 'expense', amount: 200, note: 'Šokoladas' });
+    expect(parseQuickAdd('Bilietas į kiną 7 eur', s, today)).toMatchObject({ kind: 'expense', amount: 700 });
+  });
+  it('keeps plain Lithuanian to-dos as to-dos', () => {
+    expect(parseQuickAdd('Paskambinti močiutei', s, today)).toEqual({ kind: 'task', text: 'Paskambinti močiutei' });
+    expect(parseQuickAdd('Irklavimas', s, today)).toEqual({ kind: 'task', text: 'Irklavimas' });
+  });
+});

@@ -68,8 +68,8 @@ export const MONEY_POOL: PoolQuest[] = [
 
 /** Weekly money challenges that track a kind of money habit, not just "any money quest". */
 export const MONEY_PERIOD: PeriodQuest[] = [
-  { id: 'wk-save', per: 'week', cat: 'finance', fam: 'w-save', icon: '🐷', title: ['Save something on {n} days this week', 'Šią savaitę ką nors atidėk {n} dienas'], what: ['Saving challenges count: put aside, round up, coins in the jar, the 52-week challenge.', 'Tinka taupymo iššūkiai: atidėti, suapvalinti, monetos į stiklainį, 52 savaičių iššūkis.'], n: [1, 2, 3, 4], tiers: [0, 1, 2, 3], track: 'days:save' },
-  { id: 'wk-sell', per: 'week', cat: 'finance', fam: 'w-earn', icon: '🏷', title: ['Work on earning on {n} days this week', 'Šią savaitę užsiimk uždarbiu {n} dienas'], what: ['Listing things to sell, pricing a service, asking for paid help, learning a paid skill.', 'Daiktų įkėlimas parduoti, paslaugos kainoraštis, mokamos pagalbos paieška, mokamo įgūdžio mokymasis.'], n: [1, 2, 3, 4], tiers: [0, 1, 2, 3], track: 'days:earn' },
+  { id: 'wk-save', per: 'week', cat: 'finance', fam: 'w-save', icon: '🐷', title: ['Save something on {n} days this week', 'Šią savaitę ką nors atidėk {n} {dieną|dienas|dienų}'], what: ['Saving challenges count: put aside, round up, coins in the jar, the 52-week challenge.', 'Tinka taupymo iššūkiai: atidėti, suapvalinti, monetos į stiklainį, 52 savaičių iššūkis.'], n: [1, 2, 3, 4], tiers: [0, 1, 2, 3], track: 'days:save' },
+  { id: 'wk-sell', per: 'week', cat: 'finance', fam: 'w-earn', icon: '🏷', title: ['Work on earning on {n} days this week', 'Šią savaitę užsiimk uždarbiu {n} {dieną|dienas|dienų}'], what: ['Listing things to sell, pricing a service, asking for paid help, learning a paid skill.', 'Daiktų įkėlimas parduoti, paslaugos kainoraštis, mokamos pagalbos paieška, mokamo įgūdžio mokymasis.'], n: [1, 2, 3, 4], tiers: [0, 1, 2, 3], track: 'days:earn' },
 ];
 
 /** Which money families count as saving or earning, for the weekly challenges above. */

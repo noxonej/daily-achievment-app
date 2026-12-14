@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Confetti } from '../Confetti';
 import { Icon } from '../Icon';
+import { L } from '../../lib/lang';
 
 /** Full-screen moment when the last daily quest is done: light rays, a slam-in title and confetti. */
 export function PerfectDayFx({ onDone }: { onDone: () => void }) {
@@ -39,7 +40,7 @@ export function PerfectDayFx({ onDone }: { onDone: () => void }) {
           DAY
         </p>
         <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 border border-white/20 px-3 py-1 text-sm font-bold text-amber-200">
-          <Icon name="df:chest" size={15} /> +1 reward chest
+          <Icon name="df:chest" size={15} /> {L('+1 reward chest', '+1 prizų skrynia')}
         </p>
       </div>
     </div>

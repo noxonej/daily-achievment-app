@@ -63,7 +63,7 @@ export function CoachCard({ onNavigate, max = 2 }: { onNavigate: (v: ViewId) => 
       </div>
       {added && (
         <p className="mb-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3 py-2 text-xs font-semibold text-emerald-200 fade-up">
-          <Icon name="✓" size={13} className="icon-inline" /> Added “{added}” to your quests
+          <Icon name="✓" size={13} className="icon-inline" /> {L(`Added “${added}” to your quests`, `„${added}“ pridėta prie tavo užduočių`)}
         </p>
       )}
       <div className="space-y-3">

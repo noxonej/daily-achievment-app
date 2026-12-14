@@ -17,6 +17,7 @@ import { VehicleDraw } from './VehicleDraw';
 import { HomeThumb } from './room/Room';
 import { garageSceneUrl } from './px/garage';
 import { DECOR, GARAGE_ENVS, GARAGE_SPOTS, GARAGE_UPGRADES, PAINTS, PARTS, PROPERTIES, RARITY_COLOR, VEHICLES, garageEnvOf, garageDecorOf, fitsGarage, partsOf, vehicleHex, worldOf, type Vehicle } from './catalog';
+import { contentText } from '../lib/contentText';
 
 /**
  * Buying, made fun (2026-11-17). A shop sheet that shows the thing on a lit plinth with what it
@@ -75,7 +76,7 @@ export function BuyArt({ item, decorThumb, big = false }: { item: Buyable; decor
   return (
     <div className={`${big ? 'w-[180px] h-[180px]' : 'w-[140px] h-[140px]'} rounded-[28%] flex flex-col items-center justify-center gap-1 bg-gradient-to-b from-[#26324a] to-[#141a28] ring-1 ring-white/15`}>
       <Icon name={kind === 'garage' ? '🚗' : '🎁'} size={big ? 72 : 56} strokeWidth={1.6} className="text-white" />
-      {kind === 'garage' && <span className="px-label text-[10px] text-violet-200">+ space</span>}
+      {kind === 'garage' && <span className="px-label text-[10px] text-violet-200">{L('+ space', '+ vieta')}</span>}
     </div>
   );
 }
@@ -138,7 +139,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
             <BuyArt item={item} decorThumb={decorThumb} />
           </div>
         </div>
-        <p className="mt-2 text-center px-label text-[10px]" style={{ color: label.color }}>{label.tag}</p>
+        <p className="mt-2 text-center px-label text-[10px]" style={{ color: label.color }}>{contentText(label.tag)}</p>
         <p className="text-center font-display text-[24px] font-semibold text-[#fff] leading-tight mt-1">{item.name}</p>
         <PerkLine id={item.id} className="mt-3" />
 
@@ -172,7 +173,7 @@ export function PurchaseSheet({ item, balance, onCancel, onBuy, decorThumb }: { 
         >
           <span className="relative z-[1] flex items-center justify-center gap-2">
             <Icon name="🛒" size={18} />
-            {holding ? 'Keep holding…' : 'Hold to buy'}
+            {holding ? L('Keep holding…', 'Laikyk toliau…') : L('Hold to buy', 'Laikyk, kad pirktum')}
           </span>
         </button>
         <button onClick={onCancel} className="mt-2 w-full py-2.5 text-[14px] font-semibold text-slate-400 hover:text-white">
@@ -288,7 +289,7 @@ export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key
       style={{ ['--ray' as string]: color, ['--charge-ms' as string]: `${CHARGE[lv]}ms`, ['--knocks' as string]: lv + 1 }}
       onClick={() => (phase === 'charge' ? pop() : close())}
       role="dialog"
-      aria-label={`${STAMP[kind]} ${item.name}`}
+      aria-label={`${contentText(STAMP[kind])} ${item.name}`}
     >
       <span className="br-vignette" aria-hidden="true" />
       {popped && lv >= 1 && <span className="pr-rays" aria-hidden="true" />}
@@ -303,11 +304,11 @@ export function BuyReveal({ item, onDone, decorThumb }: { item: (Buyable & { key
           </div>
         </div>
         <div className="pr-info mt-4 flex flex-col items-center text-center" data-on={popped ? '' : undefined}>
-          <p className="br-stamp px-label text-[22px] leading-none pr-i1">{STAMP[kind]}</p>
+          <p className="br-stamp px-label text-[22px] leading-none pr-i1">{contentText(STAMP[kind])}</p>
           <p className="pr-i2 mt-3 font-display text-[26px] font-semibold text-[#fff] leading-tight">{item.name}</p>
           <p className="pr-i3 mt-2 flex items-center gap-2">
             <span className="pr-rarity px-label text-[10px]" style={{ color, borderColor: color }}>{RARITY_LABEL[rarity]}</span>
-            <span className="text-[12px] text-slate-400">{LABEL[kind].done}</span>
+            <span className="text-[12px] text-slate-400">{contentText(LABEL[kind].done)}</span>
           </p>
           {xp > 0 && (
             <p className="pr-i4 mt-4">

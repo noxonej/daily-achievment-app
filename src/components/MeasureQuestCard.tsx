@@ -17,6 +17,8 @@ import { CompleteBurst } from './fx/CompleteBurst';
 import { locale } from '../lib/locale';
 import { HealthStepsSetup } from './HealthStepsSetup';
 import { todayKey } from '../lib/date';
+import { unitName } from '../lib/measure';
+import { questTitle, questDesc, questDetails } from '../lib/contentText';
 
 
 function fmt(n: number, decimals?: boolean) {
@@ -62,7 +64,7 @@ export function MeasureQuestCard({
     if (counting) {
       stepCounter.stop();
       setPrefs({ stepsAuto: false });
-      setMotionNote('Paused. Tap again to count by itself whenever the app is open.');
+      setMotionNote(L('Paused. Tap again to count by itself whenever the app is open.', 'Pristabdyta. Bakstelėk dar kartą, kad skaičiuotų pats, kai programėlė atidaryta.'));
       return;
     }
     setPrefs({ stepsAuto: true });
@@ -71,8 +73,8 @@ export function MeasureQuestCard({
       r === 'ok'
         ? ''
         : r === 'denied'
-          ? 'Motion access was blocked. Allow "Motion & Orientation" for this site in your browser settings, or type your total from your phone’s health app.'
-          : 'This device has no motion sensor here. Type your total from your phone’s health app instead.',
+          ? L('Motion access was blocked. Allow "Motion & Orientation" for this site in your browser settings, or type your total from your phone’s health app.', 'Prieiga prie judesio užblokuota. Naršyklės nustatymuose leisk šiai svetainei „Judesys ir orientacija“ arba įrašyk žingsnių skaičių iš telefono sveikatos programėlės.')
+          : L('This device has no motion sensor here. Type your total from your phone’s health app instead.', 'Šiame įrenginyje judesio jutiklio nėra. Įrašyk žingsnių skaičių iš telefono sveikatos programėlės.'),
     );
   };
 
@@ -83,12 +85,12 @@ export function MeasureQuestCard({
           {completed ? <Icon name="✅" size={20} className="text-emerald-300 animate-check" /> : <Icon name={quest.icon} size={19} style={{ color: questCategory(quest).color }} />}
         </div>
         <div className="min-w-0 flex-1">
-          <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>{quest.title}</p>
-          {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{quest.description}</p>}
+          <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>{questTitle(quest)}</p>
+          {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{questDesc(quest)}</p>}
           <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
-              <InfoDisclosure text={quest.details} />
+              <InfoDisclosure text={questDetails(quest)!} />
             </div>
           )}
         </div>
@@ -107,13 +109,13 @@ export function MeasureQuestCard({
           ) : (
             <span className="min-w-0 font-display font-bold text-white tabular-nums">
               {fmt(value, meta.decimals)}
-              <span className="text-slate-500 font-medium"> / {fmt(m.target, meta.decimals)} {meta.label}</span>
+              <span className="text-slate-500 font-medium"> / {fmt(m.target, meta.decimals)} {unitName(m.unit, m.target)}</span>
             </span>
           )}
           <span className="shrink-0 flex items-center gap-1.5">
             <span className={`text-xs font-bold tabular-nums ${completed ? 'text-emerald-300' : 'text-slate-400'}`}>{Math.floor(pct)}%</span>
             {/* Down here, the settings button no longer squeezes the quest's name on small phones. */}
-            {!quest.gen && <button onClick={() => setAdjusting(true)} aria-label={`Adjust ${quest.title}`} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
+            {!quest.gen && <button onClick={() => setAdjusting(true)} aria-label={L(`Adjust ${quest.title}`, `Keisti: ${questTitle(quest)}`)} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
               <Icon name="⚙" size={16} />
             </button>}
           </span>
@@ -124,7 +126,7 @@ export function MeasureQuestCard({
               <button
                 key={i}
                 onClick={() => onSet(i < value ? i : i + 1)}
-                aria-label={`${i + 1} ${i ? 'glasses' : 'glass'}`}
+                aria-label={`${i + 1} ${unitName('glasses', i + 1)}`}
                 className={`flex-1 h-8 rounded-lg flex items-center justify-center transition ${i < value ? 'bg-sky-500/80 text-white' : 'bg-white/5 text-slate-600 border border-white/10'}`}
               >
                 <Icon name="💧" size={14} fill={i < value ? 'currentColor' : 'none'} />
@@ -150,7 +152,7 @@ export function MeasureQuestCard({
               {counting ? (
                 <>
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" aria-hidden="true" />
-                  Counting{sessionSteps ? ` · +${fmt(sessionSteps)}` : ''}
+                  {L('Counting', 'Skaičiuoja')}{sessionSteps ? ` · +${fmt(sessionSteps)}` : ''}
                 </>
               ) : (
                 <>
@@ -186,12 +188,12 @@ export function MeasureQuestCard({
               inputMode={meta.decimals ? 'decimal' : 'numeric'}
               value={entry}
               onChange={(e) => setEntry(e.target.value)}
-              placeholder={m.unit === 'steps' ? "Today's total" : m.unit === 'km' ? 'Add km' : `Add ${meta.label}`}
-              aria-label={m.unit === 'steps' ? "Today's step total" : `Add ${meta.label}`}
+              placeholder={m.unit === 'steps' ? L("Today's total", 'Šiandien iš viso') : m.unit === 'km' ? L('Add km', 'Pridėk km') : L(`Add ${meta.label}`, `Pridėk (${unitName(m.unit)})`)}
+              aria-label={m.unit === 'steps' ? L("Today's step total", 'Šiandienos žingsnių skaičius') : L(`Add ${meta.label}`, `Pridėk (${unitName(m.unit)})`)}
               className="flex-1 min-w-0 rounded-lg bg-black/20 border border-white/10 px-3 h-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60"
             />
             <button type="submit" disabled={!entry || !(entryNum >= 0)} className="shrink-0 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-sm font-bold px-3">
-              {m.unit === 'steps' ? 'Set' : 'Add'}
+              {m.unit === 'steps' ? L('Set', 'Įrašyti') : L('Add', 'Pridėti')}
             </button>
           </form>}
           {value > 0 && (
@@ -206,19 +208,19 @@ export function MeasureQuestCard({
           <p className="flex-1 min-w-0 text-[11px] text-slate-400 leading-snug" aria-live="polite">
             {motionNote ||
               (synced
-                ? `Apple Health: ${fmt(synced.steps)} at ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}${counting ? ' · counting while open' : ''}`
+                ? L(`Apple Health: ${fmt(synced.steps)} at ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}${counting ? ' · counting while open' : ''}`, `Apple Health: ${fmt(synced.steps)}, ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}${counting ? ' · skaičiuoja, kol atidaryta' : ''}`)
                 : stepStatus === 'counting'
-                  ? 'Counting by itself while the app is open.'
+                  ? L('Counting by itself while the app is open.', 'Skaičiuoja pats, kol programėlė atidaryta.')
                   : stepStatus === 'needs-tap'
-                    ? 'Tap anywhere once to start counting (iPhone asks for Motion the first time).'
+                    ? L('Tap anywhere once to start counting (iPhone asks for Motion the first time).', 'Bakstelėk bet kur, kad pradėtų skaičiuoti (pirmą kartą iPhone paprašys leidimo judesiui).')
                     : stepStatus === 'denied'
-                      ? 'Motion access is off. Allow "Motion & Orientation" for this site in Settings → Safari.'
+                      ? L('Motion access is off. Allow "Motion & Orientation" for this site in Settings → Safari.', 'Prieiga prie judesio išjungta. Leisk šiai svetainei „Judesys ir orientacija“: Nustatymai → Safari.')
                       : stepStatus === 'no-sensor'
-                        ? 'No motion sensor here. Sync your steps from Apple Health to count them.'
-                        : 'Paused. Tap Count steps to count while the app is open.')}
+                        ? L('No motion sensor here. Sync your steps from Apple Health to count them.', 'Čia nėra judesio jutiklio. Sinchronizuok žingsnius iš Apple Health.')
+                        : L('Paused. Tap Count steps to count while the app is open.', 'Pristabdyta. Bakstelėk „Skaičiuoti žingsnius“, kad skaičiuotų, kol programėlė atidaryta.'))}
           </p>
           <button onClick={() => setHealthOpen(true)} className="shrink-0 rounded-full bg-white/[0.06] hover:bg-white/10 text-[11px] font-bold text-amber-300 px-2.5 py-1">
-            {state.stepsToken ? 'Health sync' : 'Sync all-day steps'}
+            {state.stepsToken ? L('Health sync', 'Sveikatos sinchr.') : L('Sync all-day steps', 'Visos dienos žingsniai')}
           </button>
         </div>
       )}
@@ -229,19 +231,19 @@ export function MeasureQuestCard({
         </span>
       )}
       {justCompleted && <FloatingReward xp={xp} crit={crit} />}
-      <AdjustMeasure open={adjusting} onClose={() => setAdjusting(false)} questId={quest.id} title={quest.title} measure={m} />
+      <AdjustMeasure open={adjusting} onClose={() => setAdjusting(false)} questId={quest.id} title={questTitle(quest)} measure={m} />
     </div>
   );
 }
 
-const SIZES: Array<{ ml: number; label: string }> = [
-  { ml: 150, label: 'Small cup' },
-  { ml: 200, label: 'Cup' },
-  { ml: 250, label: 'Glass' },
-  { ml: 330, label: 'Can' },
-  { ml: 500, label: 'Bottle' },
-  { ml: 750, label: 'Sport bottle' },
-  { ml: 1000, label: '1 L bottle' },
+const SIZES: Array<{ ml: number; label: [string, string] }> = [
+  { ml: 150, label: ['Small cup', 'Puodelis'] },
+  { ml: 200, label: ['Cup', 'Puodukas'] },
+  { ml: 250, label: ['Glass', 'Stiklinė'] },
+  { ml: 330, label: ['Can', 'Skardinė'] },
+  { ml: 500, label: ['Bottle', 'Butelis'] },
+  { ml: 750, label: ['Sport bottle', 'Sportinė gertuvė'] },
+  { ml: 1000, label: ['1 L bottle', '1 L butelis'] },
 ];
 const GOALS = [1.5, 2, 2.5, 3, 3.5];
 
@@ -292,7 +294,7 @@ function AdjustMeasure({ open, onClose, questId, title, measure }: { open: boole
               <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={L('Glass size', 'Stiklinės dydis')}>
                 {SIZES.map((g) => (
                   <button key={g.ml} role="radio" aria-checked={size === g.ml} onClick={() => setSize(g.ml)} className={chip(size === g.ml)}>
-                    <span className="block">{g.label}</span>
+                    <span className="block">{L(...g.label)}</span>
                     <span className="block text-[11px] text-slate-400 tabular-nums">{g.ml} ml</span>
                   </button>
                 ))}
@@ -307,16 +309,16 @@ function AdjustMeasure({ open, onClose, questId, title, measure }: { open: boole
                   </button>
                 ))}
               </div>
-              <p className="text-xs text-slate-500 mt-2">Most people need about 2–2.5 L a day, more when it's hot or you train.</p>
+              <p className="text-xs text-slate-500 mt-2">{L("Most people need about 2–2.5 L a day, more when it's hot or you train.", 'Daugumai žmonių reikia apie 2–2,5 L per dieną, daugiau, kai karšta ar sportuoji.')}</p>
             </section>
             <p className="text-sm text-slate-300">
-              That's <b className="text-white">{glasses}</b> × {size} ml a day.
+              {L("That's", 'Tai')} <b className="text-white">{glasses}</b> × {size} ml {L('a day.', 'per dieną.')}
             </p>
           </>
         ) : (
           <>
             <label className="block">
-              <span className="text-sm font-semibold text-slate-300">Goal ({meta.label})</span>
+              <span className="text-sm font-semibold text-slate-300">{L('Goal', 'Tikslas')} ({unitName(measure.unit)})</span>
               <input inputMode={meta.decimals ? 'decimal' : 'numeric'} value={target} onChange={(e) => setTarget(e.target.value)} className="mt-1.5 w-full rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-[15px] text-white focus:outline-none focus:border-amber-400/60" />
             </label>
             {measure.unit !== 'km' && (

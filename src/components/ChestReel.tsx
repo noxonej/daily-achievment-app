@@ -6,6 +6,7 @@ import { DECOR_SLOTS, type WorldDrop } from '../world/catalog';
 import { characterUrl } from '../world/px/garage';
 import { avatarPixels } from './PixelAvatar';
 import { Icon } from './Icon';
+import { L } from '../lib/lang';
 
 /**
  * The chest reel (2026-11-29): a strip of possible prizes slides past a marker, slows down and
@@ -211,7 +212,7 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
   }, [skip]);
 
   return (
-    <div className="chest-reel" ref={boxRef} role="img" aria-label="Prize reel">
+    <div className="chest-reel" ref={boxRef} role="img" aria-label={L('Prize reel', 'Prizų ratas')}>
       <div className="chest-reel-row" ref={rowRef}>
         {strip.map((t) => (
           <div key={t.key} className="chest-reel-tile" style={{ ['--r' as string]: rarityHex(t.rarity) }}>

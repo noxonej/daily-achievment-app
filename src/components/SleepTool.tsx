@@ -19,7 +19,10 @@ import {
   wakeTimesFor,
   type SleepOption,
 } from '../lib/sleep';
+import { locale } from '../lib/locale';
 import { SOUNDS, sleepSound, useSleepSound, type SoundId } from '../lib/sleepSounds';
+import { L, Lp } from '../lib/lang';
+import { contentText } from '../lib/contentText';
 
 /* Sleep: calculator, your sleep need, sleep sounds, a sleep log and tips, in one calm night screen. */
 let openTab: Tab | null = null;
@@ -62,7 +65,7 @@ function SleepScreen({ initial }: { initial: Tab }) {
     <div
       data-overlay
       role="dialog"
-      aria-label="Sleep"
+      aria-label={L('Sleep', 'Miegas')}
       className="theme-dark fixed inset-0 z-[75] overflow-y-auto overscroll-contain bg-[#070a1c] backdrop-in"
       style={{ '--color-amber-500': '#6366f1', '--color-amber-400': '#818cf8', '--color-amber-300': '#a5b4fc' } as CSSProperties}
     >
@@ -74,10 +77,10 @@ function SleepScreen({ initial }: { initial: Tab }) {
             <Icon name="🌙" size={22} className="moon-rock" />
           </span>
           <div className="flex-1 min-w-0">
-            <h1 className="font-display text-xl font-bold text-white">Sleep</h1>
-            <p className="text-xs text-indigo-200/70">Your ideal: {formatHours(need)} a night</p>
+            <h1 className="font-display text-xl font-bold text-white">{L('Sleep', 'Miegas')}</h1>
+            <p className="text-xs text-indigo-200/70">{L(`Your ideal: ${formatHours(need)} a night`, `Tau tinka: ${formatHours(need)} per naktį`)}</p>
           </div>
-          <button onClick={() => sleepTool.close()} aria-label="Close" className="w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
+          <button onClick={() => sleepTool.close()} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
             <Icon name="✕" size={20} />
           </button>
         </div>
@@ -147,25 +150,25 @@ function PlanTab() {
   return (
     <>
       <section className={box}>
-        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">Your ideal sleep</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">{L('Your ideal sleep', 'Tau tinkamas miegas')}</p>
         <div className="mt-2 flex items-center gap-3">
-          <button aria-label="Less sleep" onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: need - 0.25 } })} className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 text-white text-xl font-bold">
+          <button aria-label={L('Less sleep', 'Mažiau miego')} onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: need - 0.25 } })} className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 text-white text-xl font-bold">
             −
           </button>
           <p className="flex-1 text-center font-display text-4xl font-extrabold text-white tabular-nums">{formatHours(need)}</p>
-          <button aria-label="More sleep" onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: need + 0.25 } })} className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 text-white text-xl font-bold">
+          <button aria-label={L('More sleep', 'Daugiau miego')} onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: need + 0.25 } })} className="w-11 h-11 rounded-xl bg-white/[0.06] border border-white/10 text-white text-xl font-bold">
             +
           </button>
         </div>
         <p className="text-center text-xs text-slate-400 mt-1.5">
-          Experts recommend {band.min}–{band.max} hours for ages {band.ages}.
+          {L(`Experts recommend ${band.min}–${band.max} hours for ages ${band.ages}.`, `Ekspertai rekomenduoja ${band.min}–${band.max} val. ${band.ages} m. amžiui.`)}
           {state.sleep?.needHours !== undefined && state.sleep.needHours !== band.ideal && (
             <button onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: band.ideal } })} className="ml-1 font-semibold text-indigo-200 underline underline-offset-2">
-              Reset
+              {L('Reset', 'Atstatyti')}
             </button>
           )}
         </p>
-        <div className="mt-3 flex flex-wrap justify-center gap-1.5" role="radiogroup" aria-label="Age">
+        <div className="mt-3 flex flex-wrap justify-center gap-1.5" role="radiogroup" aria-label={L('Age', 'Amžius')}>
           {AGE_BANDS.map((b) => (
             <button
               key={b.id}
@@ -179,12 +182,12 @@ function PlanTab() {
           ))}
         </div>
         <div className="mt-3 flex items-center justify-between gap-2 text-sm text-slate-300 border-t border-white/[0.06] pt-3">
-          <span>Takes me about {fall} min to fall asleep</span>
+          <span>{L(`Takes me about ${fall} min to fall asleep`, `Užmiegu maždaug per ${fall} min.`)}</span>
           <span className="flex gap-1">
-            <button aria-label="Fall asleep faster" onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { fallAsleep: fall - 5 } })} className="w-8 h-8 rounded-lg bg-white/[0.06] text-white font-bold">
+            <button aria-label={L('Fall asleep faster', 'Užmiegu greičiau')} onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { fallAsleep: fall - 5 } })} className="w-8 h-8 rounded-lg bg-white/[0.06] text-white font-bold">
               −
             </button>
-            <button aria-label="Fall asleep slower" onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { fallAsleep: fall + 5 } })} className="w-8 h-8 rounded-lg bg-white/[0.06] text-white font-bold">
+            <button aria-label={L('Fall asleep slower', 'Užmiegu lėčiau')} onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { fallAsleep: fall + 5 } })} className="w-8 h-8 rounded-lg bg-white/[0.06] text-white font-bold">
               +
             </button>
           </span>
@@ -192,12 +195,12 @@ function PlanTab() {
       </section>
 
       <section className={box}>
-        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">Sleep calculator</p>
-        <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label="Calculator mode">
+        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">{L('Sleep calculator', 'Miego skaičiuoklė')}</p>
+        <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-white/[0.04] border border-white/10 p-1" role="radiogroup" aria-label={L('Calculator mode', 'Skaičiuoklės režimas')}>
           {(
             [
-              ['wake', 'I want to wake at'],
-              ['now', 'I go to bed now'],
+              ['wake', L('I want to wake at', 'Noriu keltis')],
+              ['now', L('I go to bed now', 'Einu miegoti dabar')],
             ] as const
           ).map(([id, label]) => (
             <button key={id} role="radio" aria-checked={mode === id} onClick={() => setMode(id)} className={`rounded-lg py-2 text-sm font-bold ${mode === id ? 'bg-indigo-500 text-white' : 'text-slate-400'}`}>
@@ -210,11 +213,11 @@ function PlanTab() {
             type="time"
             value={wake}
             onChange={(e) => e.target.value && setWake(e.target.value)}
-            aria-label="Wake-up time"
+            aria-label={L('Wake-up time', 'Kėlimosi laikas')}
             className="mt-3 block w-full rounded-xl bg-white/5 border border-white/10 px-3 h-12 text-lg font-bold text-white focus:outline-none focus:border-indigo-300/60"
           />
         )}
-        <p className="text-sm text-slate-300 mt-3">{mode === 'wake' ? 'Go to bed at one of these times:' : `Lights off now (${formatPlanTime(toTime(nowMin))}): set your alarm for`}</p>
+        <p className="text-sm text-slate-300 mt-3">{mode === 'wake' ? L('Go to bed at one of these times:', 'Eik miegoti vienu iš šių laikų:') : `Lights off now (${formatPlanTime(toTime(nowMin))}): set your alarm for`}</p>
         <ul className="mt-2 space-y-2">
           {options.map((o) => (
             <OptionRow key={o.cycles} o={o} />
@@ -222,8 +225,7 @@ function PlanTab() {
         </ul>
         {mode === 'wake' && (
           <p className="text-xs text-slate-400 mt-3">
-            For exactly {formatHours(need)}: in bed by <b className="text-white">{formatPlanTime(exact)}</b>. Waking at the end of a ~90-minute cycle usually feels easier
-            than in the middle of one.
+            {L(`For exactly ${formatHours(need)}: in bed by`, `Lygiai ${formatHours(need)}: lovoje iki`)} <b className="text-white">{formatPlanTime(exact)}</b>. {L('Waking at the end of a ~90-minute cycle usually feels easier than in the middle of one.', 'Pabusti ~90 minučių ciklo pabaigoje paprastai lengviau nei jo viduryje.')}
           </p>
         )}
         {mode === 'wake' && (
@@ -234,7 +236,7 @@ function PlanTab() {
             }}
             className="mt-3 w-full rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-3"
           >
-            {saved ? 'Saved as my sleep times ✓' : `Use ${formatPlanTime(best.time)} – ${formatPlanTime(wake)} as my sleep times`}
+            {saved ? L('Saved as my sleep times ✓', 'Išsaugota kaip mano miego laikas ✓') : `Use ${formatPlanTime(best.time)} – ${formatPlanTime(wake)} as my sleep times`}
           </button>
         )}
       </section>
@@ -251,12 +253,12 @@ function OptionRow({ o }: { o: SleepOption }) {
     <li className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 ${o.best ? 'border-indigo-300/70 bg-indigo-400/15' : 'border-white/10 bg-white/[0.03]'}`}>
       <span className="font-display text-xl min-[400px]:text-2xl font-extrabold text-white tabular-nums w-[5.6rem] min-[400px]:w-[6.5rem] shrink-0">{formatPlanTime(o.time)}</span>
       <span className="flex-1 min-w-0 text-xs text-slate-300">
-        <b className="text-slate-100">{formatHours(o.hours)}</b> · {o.cycles} cycles
+        <b className="text-slate-100">{formatHours(o.hours)}</b> · {o.cycles} {Lp(o.cycles, ['cycle', 'cycles'], ['ciklas', 'ciklai', 'ciklų'])}
       </span>
       {o.best ? (
-        <span className="shrink-0 rounded-full bg-indigo-400 text-[#0b1030] text-[10px] font-black uppercase px-2 py-0.5">Best for you</span>
+        <span className="shrink-0 rounded-full bg-indigo-400 text-[#0b1030] text-[10px] font-black uppercase px-2 py-0.5">{L('Best for you', 'Geriausia tau')}</span>
       ) : o.short ? (
-        <span className="shrink-0 rounded-full bg-orange-400/15 text-orange-200 text-[10px] font-bold uppercase px-2 py-0.5">Short</span>
+        <span className="shrink-0 rounded-full bg-orange-400/15 text-orange-200 text-[10px] font-bold uppercase px-2 py-0.5">{L('Short', 'Trumpa')}</span>
       ) : null}
     </li>
   );
@@ -271,7 +273,7 @@ function GoToSleepButton() {
       className="w-full rounded-2xl bg-gradient-to-b from-indigo-400 to-indigo-600 text-white font-display text-lg font-bold py-4 shadow-[0_12px_30px_-12px_rgba(129,140,248,0.8)]"
     >
       <Icon name="🌙" size="1.1em" className="icon-inline" />
-      Going to sleep now
+      {L('Going to sleep now', 'Einu miegoti')}
     </button>
   );
 }
@@ -286,17 +288,17 @@ function WakeUpCard({ since }: { since: string }) {
   const tooShort = Date.now() - start.getTime() < 30 * 60000;
   return (
     <section className="mt-2 rounded-2xl border border-indigo-300/40 bg-indigo-400/10 p-4 animate-pop-in">
-      <p className="font-display text-lg font-bold text-white">{tooShort ? 'Sleep tracking is on' : 'Good morning!'}</p>
+      <p className="font-display text-lg font-bold text-white">{tooShort ? L('Sleep tracking is on', 'Miego sekimas įjungtas') : L('Good morning!', 'Labas rytas!')}</p>
       <p className="text-sm text-slate-300 mt-0.5">
-        In bed since {formatPlanTime(toTime(start.getHours() * 60 + start.getMinutes()))}
-        {!tooShort && <> · about {formatHours(hours)} of sleep</>}
+        {L('In bed since', 'Lovoje nuo')} {formatPlanTime(toTime(start.getHours() * 60 + start.getMinutes()))}
+        {!tooShort && <> · {L(`about ${formatHours(hours)} of sleep`, `apie ${formatHours(hours)} miego`)}</>}
       </p>
       {tooShort ? (
-        <p className="text-xs text-slate-400 mt-2">Put the phone away. In the morning, open Sleep and tap “I’m awake”.</p>
+        <p className="text-xs text-slate-400 mt-2">{L('Put the phone away. In the morning, open Sleep and tap “I’m awake”.', 'Padėk telefoną. Ryte atidaryk Miegą ir bakstelėk „Pabudau“.')}</p>
       ) : (
         <>
-          <p className="text-sm font-semibold text-white mt-3">How do you feel?</p>
-          <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label="How do you feel">
+          <p className="text-sm font-semibold text-white mt-3">{L('How do you feel?', 'Kaip jautiesi?')}</p>
+          <div className="mt-2 grid grid-cols-3 gap-2" role="radiogroup" aria-label={L('How do you feel', 'Kaip jautiesi')}>
             {(
               [
                 [1, '😞', 'Tired'],
@@ -315,11 +317,11 @@ function WakeUpCard({ since }: { since: string }) {
       <div className="mt-3 flex gap-2">
         {!tooShort && (
           <button onClick={() => dispatch({ type: 'SLEEP_LOG', start: since, end: new Date().toISOString(), feel })} className="flex-1 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-3">
-            I’m awake
+            {L('I’m awake', 'Pabudau')}
           </button>
         )}
         <button onClick={() => dispatch({ type: 'SLEEP_CANCEL' })} className={`${tooShort ? 'flex-1' : ''} rounded-xl px-4 py-3 text-sm font-semibold text-slate-300 bg-white/[0.06]`}>
-          {tooShort ? 'Cancel' : 'Don’t save'}
+          {tooShort ? L('Cancel', 'Atšaukti') : 'Don’t save'}
         </button>
       </div>
     </section>
@@ -343,8 +345,8 @@ function SoundsTab() {
   return (
     <>
       <section className={box}>
-        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">Sleep sounds</p>
-        <p className="text-sm text-slate-300 mt-1">Steady sound covers noise from outside and gives your mind something calm to listen to.</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">{L('Sleep sounds', 'Miego garsai')}</p>
+        <p className="text-sm text-slate-300 mt-1">{L('Steady sound covers noise from outside and gives your mind something calm to listen to.', 'Tolygus garsas užgožia triukšmą iš lauko ir duoda protui ką nors ramaus paklausyti.')}</p>
         <div className="mt-3 grid grid-cols-2 min-[400px]:grid-cols-3 gap-2">
           {SOUNDS.map((s) => {
             const on = playing?.id === s.id;
@@ -358,15 +360,15 @@ function SoundsTab() {
                 <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${on ? 'bg-indigo-400 text-[#0b1030]' : 'bg-white/[0.06] text-indigo-200'}`}>
                   <Icon name={on ? '⏸' : s.icon} size={18} />
                 </span>
-                <span className="block text-sm font-bold text-white mt-2">{s.label}</span>
-                <span className="block text-[11px] text-slate-400">{s.hint}</span>
+                <span className="block text-sm font-bold text-white mt-2">{contentText(s.label)}</span>
+                <span className="block text-[11px] text-slate-400">{contentText(s.hint)}</span>
                 {on && <SoundBars />}
               </button>
             );
           })}
         </div>
-        <p className="text-sm font-semibold text-white mt-4">Stop after</p>
-        <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Stop after">
+        <p className="text-sm font-semibold text-white mt-4">{L('Stop after', 'Sustabdyti po')}</p>
+        <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label={L('Stop after', 'Sustabdyti po')}>
           {TIMERS.map((m) => (
             <button key={String(m)} role="radio" aria-checked={minutes === m} onClick={() => setMinutes(m)} className={chip(minutes === m)}>
               {m ? `${m} min` : 'Never'}
@@ -376,15 +378,15 @@ function SoundsTab() {
         {playing && (
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-indigo-400/10 border border-indigo-300/30 px-3.5 py-2.5">
             <span className="text-sm text-white">
-              Playing {SOUNDS.find((s) => s.id === playing.id)?.label.toLowerCase()}
-              {leftMin !== null && <span className="text-slate-400"> · stops in {leftMin} min</span>}
+              {L('Playing', 'Groja')} {SOUNDS.find((s) => s.id === playing.id)?.label.toLowerCase()}
+              {leftMin !== null && <span className="text-slate-400"> · {L(`stops in ${leftMin} min`, `sustos po ${leftMin} min.`)}</span>}
             </span>
             <button onClick={() => sleepSound.stop()} className="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-sm font-bold text-white">
-              Stop
+              {L('Stop', 'Stabdyti')}
             </button>
           </div>
         )}
-        <p className="text-xs text-slate-500 mt-3">Keeps playing when the screen locks. Use your phone’s volume buttons, and keep it quiet.</p>
+        <p className="text-xs text-slate-500 mt-3">{L('Keeps playing when the screen locks. Use your phone’s volume buttons, and keep it quiet.', 'Groja ir užsirakinus ekranui. Naudok telefono garso mygtukus ir laikyk tyliai.')}</p>
       </section>
       <GoToSleepButton />
     </>
@@ -421,10 +423,10 @@ function LogTab() {
       <GoToSleepButton />
       <section className={box}>
         <div className="flex items-baseline justify-between gap-2">
-          <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">Last 7 nights</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">{L('Last 7 nights', 'Paskutinės 7 naktys')}</p>
           {sum.avg !== null && (
             <p className="text-xs text-slate-400">
-              Average <b className="text-white">{formatHours(sum.avg)}</b> · {sum.enough}/{sum.nights.length} enough
+              {L('Average', 'Vidurkis')} <b className="text-white">{formatHours(sum.avg)}</b> · {sum.enough}/{sum.nights.length} {L('enough', 'pakankamai')}
             </p>
           )}
         </div>
@@ -451,7 +453,7 @@ function LogTab() {
             <div className="grid grid-cols-7 gap-1.5 mt-1">
               {week.map((d) => (
                 <span key={d.date} className={`text-center text-[10px] ${d.date === today ? 'text-indigo-200 font-bold' : 'text-slate-500'}`}>
-                  {new Date(d.date + 'T12:00').toLocaleDateString(undefined, { weekday: 'narrow' })}
+                  {new Date(d.date + 'T12:00').toLocaleDateString(locale(), { weekday: 'narrow' })}
                 </span>
               ))}
             </div>
@@ -462,14 +464,14 @@ function LogTab() {
 
       {tip && (
         <section className="rounded-2xl border border-indigo-300/30 bg-indigo-500/10 p-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">Tip from your nights</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-200/80">{L('Tip from your nights', 'Patarimas pagal tavo naktis')}</p>
           <p className="font-bold text-white mt-1">{tip.title}</p>
           <p className="text-sm text-slate-300 mt-1 leading-relaxed">{tip.text}</p>
           <button
             onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: tip.hours } })}
             className="mt-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-bold px-4 py-2.5"
           >
-            Set my need to {formatHours(tip.hours)}
+            {L(`Set my need to ${formatHours(tip.hours)}`, `Nustatyti ${formatHours(tip.hours)}`)}
           </button>
         </section>
       )}
@@ -478,7 +480,7 @@ function LogTab() {
         <AddNight onDone={() => setAdding(false)} />
       ) : (
         <button onClick={() => setAdding(true)} className="w-full rounded-xl border border-dashed border-white/20 py-3 text-sm font-semibold text-slate-300 hover:border-indigo-300/60">
-          + Add a night by hand
+          {L('+ Add a night by hand', '+ Pridėti naktį ranka')}
         </button>
       )}
 
@@ -487,14 +489,14 @@ function LogTab() {
           {[...sum.nights].reverse().map((n) => (
             <li key={n.id} className="flex items-center gap-3 px-4 py-2.5">
               <span className="flex-1 min-w-0">
-                <span className="block text-sm font-semibold text-white">{new Date(n.date + 'T12:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+                <span className="block text-sm font-semibold text-white">{new Date(n.date + 'T12:00').toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' })}</span>
                 <span className="block text-xs text-slate-400">
                   {formatPlanTime(isoToTime(n.start))} – {formatPlanTime(isoToTime(n.end))}
                   {n.feel && <> · {n.feel === 3 ? 'rested' : n.feel === 2 ? 'okay' : 'tired'}</>}
                 </span>
               </span>
               <span className={`font-display font-bold tabular-nums ${n.hours >= need - 0.25 ? 'text-indigo-200' : 'text-orange-200'}`}>{formatHours(n.hours)}</span>
-              <button onClick={() => dispatch({ type: 'SLEEP_DELETE', entryId: n.id })} aria-label="Delete night" className="p-1.5 text-slate-500 hover:text-red-300">
+              <button onClick={() => dispatch({ type: 'SLEEP_DELETE', entryId: n.id })} aria-label={L('Delete night', 'Ištrinti naktį')} className="p-1.5 text-slate-500 hover:text-red-300">
                 <Icon name="✕" size={14} />
               </button>
             </li>
@@ -526,16 +528,16 @@ function AddNight({ onDone }: { onDone: () => void }) {
   }
   return (
     <section className={box}>
-      <p className="text-sm font-bold text-white">Last night</p>
+      <p className="text-sm font-bold text-white">{L('Last night', 'Praėjusi naktis')}</p>
       <div className="time-grid mt-3">
-        <Labeled label="Went to bed">
+        <Labeled label={L('Went to bed', 'Atsiguliau')}>
           <input type="time" value={bed} onChange={(e) => e.target.value && setBed(e.target.value)} className="block w-full rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-base text-white" />
         </Labeled>
-        <Labeled label="Woke up">
+        <Labeled label={L('Woke up', 'Pabudau')}>
           <input type="time" value={wake} onChange={(e) => e.target.value && setWake(e.target.value)} className="block w-full rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-base text-white" />
         </Labeled>
       </div>
-      <div className="mt-3 flex gap-2" role="radiogroup" aria-label="How did you feel">
+      <div className="mt-3 flex gap-2" role="radiogroup" aria-label={L('How did you feel', 'Kaip jauteisi')}>
         {(
           [
             [1, 'Tired'],
@@ -550,10 +552,10 @@ function AddNight({ onDone }: { onDone: () => void }) {
       </div>
       <div className="mt-3 flex gap-2">
         <button onClick={save} className="flex-1 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-3">
-          Save night
+          {L('Save night', 'Išsaugoti naktį')}
         </button>
         <button onClick={onDone} className="rounded-xl px-4 text-sm font-semibold text-slate-300 bg-white/[0.06]">
-          Cancel
+          {L('Cancel', 'Atšaukti')}
         </button>
       </div>
     </section>
@@ -580,12 +582,12 @@ function TipsTab() {
             <Icon name={t.icon} size={19} />
           </span>
           <span className="min-w-0">
-            <span className="block text-[15px] font-bold text-white">{t.title}</span>
-            <span className="block text-[13px] text-slate-300 leading-relaxed mt-0.5">{t.text}</span>
+            <span className="block text-[15px] font-bold text-white">{contentText(t.title)}</span>
+            <span className="block text-[13px] text-slate-300 leading-relaxed mt-0.5">{contentText(t.text)}</span>
           </span>
         </li>
       ))}
-      <li className="text-xs text-slate-500 px-1">These are general tips, not medical advice.</li>
+      <li className="text-xs text-slate-500 px-1">{L('These are general tips, not medical advice.', 'Tai bendri patarimai, ne medicininė konsultacija.')}</li>
     </ul>
   );
 }

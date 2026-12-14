@@ -6,6 +6,7 @@ import { centsToInput, dailyLimit, parseMoney, totalByKind } from '../../lib/mon
 import { Icon, IconGrid } from '../Icon';
 import { Modal } from '../Modal';
 import { AmountInput, Field, card, inputClass, primaryBtn, secondaryBtn, useMoney } from './ui';
+import { L } from '../../lib/lang';
 
 const WISH_ICONS = ['🎁', '👟', '🎮', '📱', '🎧', '💻', '👕', '🚗', '🏍', '✈', '🎸', '⌚'];
 
@@ -34,11 +35,11 @@ export function WishlistCard() {
       const days = Math.ceil(price / perDay);
       return `As much as ${days} days of your daily limit`;
     }
-    return 'Set up a money plan to see how long it takes';
+    return L('Set up a money plan to see how long it takes', 'Susidaryk pinigų planą ir pamatysi, kiek tai užtruks');
   }
 
   async function share() {
-    const text = ['My wishlist 🎁', ...list.map((w) => `• ${w.name} (${fmt(w.price)})${w.link ? ` ${w.link}` : ''}`)].join('\n');
+    const text = [L('My wishlist 🎁', 'Mano norų sąrašas 🎁'), ...list.map((w) => `• ${w.name} (${fmt(w.price)})${w.link ? ` ${w.link}` : ''}`)].join('\n');
     try {
       if (navigator.share) await navigator.share({ text });
       else {
@@ -57,9 +58,9 @@ export function WishlistCard() {
         <div>
           <p className="text-sm font-semibold text-white">
             <Icon name="🎁" size="1.15em" className="icon-inline text-pink-300" />
-            Wishlist
+            {L('Wishlist', 'Norų sąrašas')}
           </p>
-          <p className="text-xs text-slate-400 mt-0.5">{list.length ? `${list.length} ${list.length === 1 ? 'thing' : 'things'} · ${fmt(list.reduce((n, w) => n + w.price, 0), true)} in total` : 'Things you want one day. Add them here instead of buying on impulse.'}</p>
+          <p className="text-xs text-slate-400 mt-0.5">{list.length ? `${list.length} ${list.length === 1 ? 'thing' : 'things'} · ${fmt(list.reduce((n, w) => n + w.price, 0), true)} in total` : L('Things you want one day. Add them here instead of buying on impulse.', 'Daiktai, kurių kada nors nori. Pridėk juos čia, užuot pirkęs impulsyviai.')}</p>
         </div>
         <div className="flex flex-wrap gap-1.5 [&>button]:whitespace-nowrap">
           {list.length > 0 && (
@@ -69,7 +70,7 @@ export function WishlistCard() {
             </button>
           )}
           <button onClick={() => setEditing('new')} className={`${secondaryBtn} px-2.5 py-1.5 text-xs`}>
-            + Add
+            {L('+ Add', '+ Pridėti')}
           </button>
         </div>
       </div>
@@ -80,7 +81,7 @@ export function WishlistCard() {
             return (
               <li key={w.id} className="rounded-xl px-3 py-2.5 hover:bg-white/[0.03]">
                 <div className="flex items-center gap-3">
-                  <button onClick={() => setEditing(w)} className="shrink-0 w-10 h-10 rounded-xl bg-pink-500/10 text-pink-300 flex items-center justify-center" aria-label={`Edit ${w.name}`}>
+                  <button onClick={() => setEditing(w)} className="shrink-0 w-10 h-10 rounded-xl bg-pink-500/10 text-pink-300 flex items-center justify-center" aria-label={L(`Edit ${w.name}`, `Keisti: ${w.name}`)}>
                     <Icon name={w.icon} size={19} />
                   </button>
                   <button onClick={() => setEditing(w)} className="flex-1 min-w-0 text-left">
@@ -93,7 +94,7 @@ export function WishlistCard() {
                   {fresh ? (
                     <span className="rounded-full bg-amber-500/10 border border-amber-400/30 px-2.5 py-1 text-[11px] font-semibold text-amber-200">
                       <Icon name="⏳" size={11} className="icon-inline" />
-                      Wait a day: still want it tomorrow?
+                      {L('Wait a day: still want it tomorrow?', 'Palauk dieną: ar rytoj vis dar norėsi?')}
                     </span>
                   ) : (
                     <button
@@ -104,12 +105,12 @@ export function WishlistCard() {
                       className="rounded-full bg-emerald-500/15 border border-emerald-400/40 px-2.5 py-1 text-[11px] font-bold text-emerald-200"
                     >
                       <Icon name="🐷" size={11} className="icon-inline" />
-                      Start saving for it
+                      {L('Start saving for it', 'Pradėk tam taupyti')}
                     </button>
                   )}
                   {safeLink(w.link) && (
                     <a href={safeLink(w.link)} target="_blank" rel="noopener noreferrer" className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] font-semibold text-slate-300">
-                      Open link
+                      {L('Open link', 'Atidaryti nuorodą')}
                     </a>
                   )}
                 </div>
@@ -144,20 +145,20 @@ function WishModal({ wish, onClose }: { wish: WishItem | 'new' | null; onClose: 
   const valid = name.trim().length > 0 && cents !== null && cents > 0;
 
   return (
-    <Modal open={!!wish} onClose={onClose} title={existing ? 'Edit wish' : 'Add to your wishlist'}>
+    <Modal open={!!wish} onClose={onClose} title={existing ? L('Edit wish', 'Keisti norą') : L('Add to your wishlist', 'Pridėk į norų sąrašą')}>
       <div className="space-y-4">
-        <Field label="What is it?">
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. New sneakers" maxLength={40} className={inputClass} />
+        <Field label={L('What is it?', 'Kas tai?')}>
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={L('e.g. New sneakers', 'pvz. Nauji sportbačiai')} maxLength={40} className={inputClass} />
         </Field>
-        <Field label="Price">
+        <Field label={L('Price', 'Kaina')}>
           <AmountInput value={amount} onChange={setAmount} invalid={amount !== '' && cents === null} />
         </Field>
-        <Field label="Link (optional)">
+        <Field label={L('Link (optional)', 'Nuoroda (nebūtina)')}>
           <input value={link} onChange={(e) => setLink(e.target.value)} placeholder="shop.com/…" inputMode="url" className={inputClass} />
-          {link.trim() !== '' && !safeLink(link) && <p className="mt-1 text-xs text-amber-300">That doesn't look like a web address, so it won't be saved.</p>}
+          {link.trim() !== '' && !safeLink(link) && <p className="mt-1 text-xs text-amber-300">{L('That doesn\'t look like a web address, so it won\'t be saved.', 'Tai neatrodo kaip interneto adresas, todėl nebus išsaugota.')}</p>}
         </Field>
         <IconGrid options={WISH_ICONS} value={icon} onChange={setIcon} size="sm" />
-        {cents !== null && cents > 0 && <p className="text-sm text-slate-400">Tip: wait a day before buying anything over {fmt(2000)}. Half the time, you won't want it any more.</p>}
+        {cents !== null && cents > 0 && <p className="text-sm text-slate-400">{L('Tip: wait a day before buying anything over', 'Patarimas: palauk dieną prieš pirkdamas bet ką brangesnį nei')} {fmt(2000)}{L('. Half the time, you won\'t want it any more.', '. Pusę atvejų to nebenorėsi.')}</p>}
         <div className="flex gap-2">
           {existing && (
             <button
@@ -167,7 +168,7 @@ function WishModal({ wish, onClose }: { wish: WishItem | 'new' | null; onClose: 
               }}
               className={`${secondaryBtn} px-4 py-3 text-rose-200`}
             >
-              Remove
+              {L('Remove', 'Pašalinti')}
             </button>
           )}
           <button
@@ -179,7 +180,7 @@ function WishModal({ wish, onClose }: { wish: WishItem | 'new' | null; onClose: 
             }}
             className={`${primaryBtn} flex-1 py-3`}
           >
-            {existing ? 'Save' : 'Add to wishlist'}
+            {existing ? L('Save', 'Išsaugoti') : L('Add to wishlist', 'Pridėti į norų sąrašą')}
           </button>
         </div>
       </div>

@@ -24,10 +24,40 @@ const DAY_WORDS: Record<string, WeekdayId> = {
 };
 
 const CATEGORY_WORDS: Array<[string, RegExp]> = [
-  ['food', /\b(lunch|dinner|breakfast|food|snack|coffee|pizza|burger|kebab|drink|drinks|cola|groceries|grocery|sweets|candy|cafe|restaurant|mcdonald|bubble tea|ice cream)\b/i],
-  ['transport', /\b(bus|train|taxi|uber|bolt|ticket|fuel|petrol|gas|metro|tram|scooter|parking)\b/i],
-  ['fun', /\b(cinema|movie|game|games|concert|party|bowling|skins|robux|v-?bucks|spotify|netflix|fun|club)\b/i],
+  ['food', /\b(lunch|dinner|breakfast|food|snack|coffee|pizza|burger|kebab|drink|drinks|cola|groceries|grocery|sweets|candy|cafe|restaurant|mcdonald|bubble tea|ice cream)\b|(?<![\p{L}])(piet|vakarien|pusry|maist|kav|pic|mėsain|kebab|led|užkand|saldain|gėrim|kavin|restoran|parduotuv)/iu],
+  ['transport', /\b(bus|train|taxi|uber|bolt|ticket|fuel|petrol|gas|metro|tram|scooter|parking)\b|(?<![\p{L}])(autobus|troleibus|traukin|taks|biliet|kur[aą]|benzin|paspirtuk|parkavim|stovėjim)/iu],
+  ['fun', /\b(cinema|movie|game|games|concert|party|bowling|skins|robux|v-?bucks|spotify|netflix|fun|club)\b|(?<![\p{L}])(kin[aąo]|film|žaidim|koncert|vakarėl|boulin|pramog)/iu],
 ];
+
+// Lithuanian (2026-12-14 audit): the box only understood English, so "Odontologas rytoj 15:00"
+// became a plain to-do. Lithuanian date, day, money and habit words are turned into the English
+// keywords below first; the parser then removes them and the rest of your words stay as typed.
+const W = (s: string) => new RegExp(`(?<![\\p{L}\\d])(?:${s})(?![\\p{L}])`, 'giu');
+const LT_DAYS: Array<[string, string]> = [
+  ['pirmadien\\p{L}*', 'monday'], ['antradien\\p{L}*', 'tuesday'], ['trečiadien\\p{L}*', 'wednesday'], ['ketvirtadien\\p{L}*', 'thursday'],
+  ['penktadien\\p{L}*', 'friday'], ['šeštadien\\p{L}*', 'saturday'], ['sekmadien\\p{L}*', 'sunday'],
+];
+export function fromLithuanian(text: string): string {
+  let s = text;
+  s = s.replace(W('(?:kiekvien[ąa]|kas)\\s+darbo\\s+dien[ąa]|darbo\\s+dienomis'), 'every weekday');
+  s = s.replace(W('(?:kiekvien[ąa]|kas)\\s+savaitgal[įi]|savaitgaliais'), 'every weekend');
+  s = s.replace(W('kiekvien[ąa]\\s+dien[ąa]|kasdien'), 'every day');
+  for (const [lt, en] of LT_DAYS) {
+    s = s.replace(W(`(?:kiekvien[ąa]|kas)\\s+${lt}`), `every ${en}`);
+    s = s.replace(W(`kit[ąa]\\s+${lt}`), `next ${en}`);
+    s = s.replace(W(lt), en);
+  }
+  s = s.replace(W('poryt'), 'day after tomorrow');
+  s = s.replace(W('rytoj'), 'tomorrow');
+  s = s.replace(W('šiandien|šiąnakt|šįvakar'), 'today');
+  s = s.replace(W('po\\s+(\\d{1,2})\\s+(?:dien\\p{L}*|d\\.)'), 'in $1 days');
+  s = s.replace(W('įprotis|užduotis'), 'habit');
+  s = s.replace(W('išleidau|išleidžiau|išleista|sumokėjau|nupirkau|pirkau'), 'spent');
+  s = s.replace(/(\d)\s*(?:€|eur)?\s+už(?![\p{L}])/giu, (m) => m.replace(/už$/i, 'for'));
+  s = s.replace(/(\d{1,2})(?:[:.](\d{2}))?\s*val\.?(?![\p{L}])/giu, (_m, h: string, mm?: string) => `${h}:${mm ?? '00'}`);
+  s = s.replace(W('ir'), 'and');
+  return s;
+}
 
 function cleanup(s: string): string {
   return s.replace(/\s{2,}/g, ' ').replace(/^[\s,:;.-]+|[\s,:;.-]+$/g, '').trim();
@@ -99,7 +129,7 @@ function takeDate(text: string, today: string): { rest: string; date?: string } 
 }
 
 export function parseQuickAdd(raw: string, state: AppState, today: string = todayKey()): Parsed | null {
-  const text = raw.trim();
+  const text = fromLithuanian(raw.trim());
   if (!text) return null;
 
   // Money: "spent 4.50 on lunch", "paid €12 for cinema", "4.5 lunch", "lunch 4,50€"
@@ -107,13 +137,13 @@ export function parseQuickAdd(raw: string, state: AppState, today: string = toda
     ?? (() => {
       // "4.5 lunch" / "€12 cinema": a number first only counts as money with a currency or a spending word,
       // so "2 hours homework" or "10 push-ups" stay to-dos.
-      const m = text.match(/^([€$£]\s*)?(\d+(?:[.,]\d{1,2})?)\s*(€|\$|£|eur|euro|euros|usd|dollars?|gbp|zł|pln)?\s+(?:on|for)?\s*([a-z].*)$/i);
+      const m = text.match(/^([€$£]\s*)?(\d+(?:[.,]\d{1,2})?)\s*(€|\$|£|eur|euro|euros|usd|dollars?|gbp|zł|pln)?\s+(?:on|for)?\s*(\p{L}.*)$/iu);
       if (!m) return null;
       const spendy = CATEGORY_WORDS.some(([, re]) => re.test(m[4])) || /\b(ticket|gift|present|clothes|shoes|book|snacks?)\b/i.test(m[4]);
       return m[1] || m[3] || spendy ? [m[0], m[2], m[4]] : null;
     })()
     ?? (() => {
-      const m = text.match(/^([a-z][a-z\s]*?)\s+(?:[€$£]\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|\$|£|eur|euro|euros|usd|dollars?)$/i);
+      const m = text.match(/^(\p{L}[\p{L}\s]*?)\s+(?:[€$£]\s*)?(\d+(?:[.,]\d{1,2})?)\s*(?:€|\$|£|eur|euro|euros|usd|dollars?)$/iu);
       return m ? [m[0], m[2], m[1]] : null;
     })();
   if (money) {

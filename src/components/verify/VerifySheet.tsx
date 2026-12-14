@@ -16,6 +16,7 @@ import { verifyUi, useVerifyOpen } from '../../lib/verifyUi';
 import type { Quest } from '../../lib/types';
 import { discoverById } from '../../data/discover';
 import './verify.css';
+import { questTitle, questDesc } from '../../lib/contentText';
 
 /** Ticks once a second while a timer runs (and stops when nothing needs it). */
 function useSecondTick(on: boolean) {
@@ -112,8 +113,8 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
           <Icon name={quest.icon} size={24} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="font-semibold text-white leading-tight">{quest.title}</p>
-          {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">{quest.description}</p>}
+          <p className="font-semibold text-white leading-tight">{questTitle(quest)}</p>
+          {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-2">{questDesc(quest)}</p>}
         </div>
         <span className="shrink-0 num-px text-amber-300 text-lg">+{xp}<span className="text-[10px] ml-0.5 font-sans font-bold">XP</span></span>
       </div>
@@ -537,7 +538,7 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
     <div className="space-y-3">
       <p className="text-center text-[13px] text-slate-300">
         {L('Show: ', 'Parodyk: ')}
-        <span className="font-semibold text-white">{see || quest.title}</span>
+        <span className="font-semibold text-white">{see || questTitle(quest)}</span>
       </p>
       <p className="verify-sign text-center text-[13px] text-slate-300" aria-live="polite">
         <span className="text-2xl align-middle mr-1.5" aria-hidden="true">
@@ -599,7 +600,7 @@ function TimerPill({ hidden }: { hidden: boolean }) {
   return (
     <button onClick={() => verifyUi.open(quest.id)} className={`timer-pill ${finished ? 'is-finished' : ''}`} aria-label={`Quest timer: ${quest.title}`}>
       <Icon name={finished ? '✓' : '⏱'} size={15} />
-      <span className="truncate max-w-[9.5rem]">{quest.title}</span>
+      <span className="truncate max-w-[9.5rem]">{questTitle(quest)}</span>
       <span className="num-px tabular-nums">{finished ? 'Claim' : t.runningSince ? mmss(left) : 'Paused'}</span>
     </button>
   );

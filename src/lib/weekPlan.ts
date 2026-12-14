@@ -1,6 +1,7 @@
 import type { AppState, PlanCategory, PlanItem, WeekdayId } from './types';
 import { addDaysToKey, parseKey, todayKey, weekKey } from './date';
 import { dateFormat, hour12, locale, weekdayName } from './locale';
+import { isLt } from './lang';
 
 export const WEEKDAYS: Array<{ id: WeekdayId; short: string; long: string }> = [
   { id: 'mon', short: 'Mon', long: 'Monday' },
@@ -339,3 +340,65 @@ export const STARTER_ROUTINES: Array<{ id: string; name: string; icon: string; b
     ),
   },
 ];
+
+/**
+ * A weekday inside a sentence (2026-12-14). English keeps "Monday". Lithuanian needs the case:
+ * 'acc' → "pirmadienį" (Suplanuok pirmadienį), 'gen' → "pirmadienio" (pirmadienio planas).
+ */
+export function weekdayIn(id: WeekdayId, c: 'acc' | 'gen'): string {
+  const name = weekdayLabel(id);
+  if (!isLt() || !/is$/i.test(name)) return name;
+  return name.toLowerCase().replace(/is$/, c === 'acc' ? 'į' : 'io');
+}
+
+/**
+ * Lithuanian for the starter routines and plan categories (2026-12-14 audit). A routine is
+ * copied into your plan in the language you use when you load it; after that it's your text.
+ */
+const PLAN_LT: Record<string, string> = {
+  'Breakfast + 10 pages of a business book': 'Pusryčiai + 10 puslapių verslo knygos', Breakfast: 'Pusryčiai', 'Breakfast, slowly': 'Neskubūs pusryčiai', Brunch: 'Vėlyvi pusryčiai',
+  'Call family or a friend': 'Paskambink šeimai ar draugui', 'Check spending + set money goal for the week': 'Peržiūrėk išlaidas + nusistatyk savaitės pinigų tikslą',
+  'Clean room + laundry': 'Susitvarkyk kambarį + skalbiniai', 'Deep focus block (90 min)': 'Gilaus susikaupimo blokas (90 min)', 'Dinner + family / friends': 'Vakarienė + šeima / draugai',
+  'Dinner with friends': 'Vakarienė su draugais', Dinner: 'Vakarienė', 'Free time': 'Laisvas laikas', 'Get ready for the week: homework check': 'Pasiruošk savaitei: patikrink namų darbus',
+  'Gym session': 'Treniruotė sporto salėje', 'High-protein breakfast': 'Baltymingi pusryčiai', 'Hobby time: draw, play, build': 'Hobio laikas: piešk, grok, kurk',
+  'Homework (focus timer)': 'Namų darbai (susikaupimo laikmatis)', "Journal + 3 things you're grateful for": 'Dienoraštis + 3 dalykai, už kuriuos esi dėkingas',
+  'Learn a money skill (20 min)': 'Mokykis pinigų įgūdžio (20 min)', 'Long run or sport': 'Ilgas bėgimas ar sportas', 'Long workout or sport': 'Ilga treniruotė ar sportas',
+  'Lunch away from screens': 'Pietūs be ekranų', 'Lunch with vegetables': 'Pietūs su daržovėmis', Lunch: 'Pietūs', 'Meal prep for the week': 'Maisto paruošimas savaitei',
+  'Meditation (10 min)': 'Meditacija (10 min)', 'Money check: earned, spent, saved': 'Pinigų patikra: uždirbta, išleista, sutaupyta', 'Nature: park, forest or beach': 'Gamta: parkas, miškas ar paplūdimys',
+  'Pack bag + plan tomorrow': 'Susikrauk kuprinę + suplanuok rytojų', 'Phone away, read': 'Telefonas į šalį, skaityk', "Plan next week's workouts": 'Suplanuok kitos savaitės treniruotes',
+  "Plan next week's project goals": 'Suplanuok kitos savaitės projekto tikslus', 'Plan the week': 'Suplanuok savaitę', 'Plan tomorrow + no screens': 'Suplanuok rytojų + jokių ekranų',
+  'Read 10 pages': 'Perskaityk 10 puslapių', 'Rest day: easy walk + mobility': 'Poilsio diena: ramus pasivaikščiojimas + mankšta', "Review today's lessons (25 min)": 'Pakartok šiandienos pamokas (25 min)',
+  'School / work': 'Mokykla / darbas', School: 'Mokykla', 'Screens off, read or stretch': 'Ekranai išjungti, skaityk ar tempkis', 'Side project / money skill (2 hours)': 'Savas projektas / pinigų įgūdis (2 valandos)',
+  'Side project sprint (3 hours)': 'Savo projekto sprintas (3 valandos)', 'Side project: deep work (1 hour)': 'Savas projektas: gilus darbas (1 valanda)', 'Skill practice (1 hour)': 'Įgūdžio praktika (1 valanda)',
+  'Sleep (8 hours)': 'Miegas (8 valandos)', Sleep: 'Miegas', 'Slow morning + meditation': 'Neskubus rytas + meditacija', 'Snack + 20 min break, no phone': 'Užkandis + 20 min pertrauka be telefono',
+  'Snack: fruit + protein': 'Užkandis: vaisiai + baltymai', 'Sport or training': 'Sportas ar treniruotė', 'Sport or walk outside': 'Sportas ar pasivaikščiojimas lauke', 'Sport or walk': 'Sportas ar pasivaikščiojimas',
+  'Sport with friends': 'Sportas su draugais', 'Stretch + foam roll (15 min)': 'Tempimas + masažinis volas (15 min)', 'Study block (1 hour)': 'Mokymosi blokas (1 valanda)', 'Tidy + laundry': 'Tvarka + skalbiniai',
+  'Tidy room': 'Susitvarkyk kambarį', 'Wake up + big glass of water': 'Kėlimasis + didelė stiklinė vandens', 'Wake up + breakfast': 'Kėlimasis + pusryčiai', 'Wake up + breathing (5 min)': 'Kėlimasis + kvėpavimas (5 min)',
+  'Wake up + brunch': 'Kėlimasis + vėlyvi pusryčiai', 'Wake up + glass of water': 'Kėlimasis + stiklinė vandens', 'Wake up + water + daylight': 'Kėlimasis + vanduo + dienos šviesa', 'Wake up + water': 'Kėlimasis + vanduo',
+  'Wake up, no phone for 30 min': 'Kėlimasis, 30 min be telefono', 'Walk 30 min': 'Pasivaikščiojimas 30 min', 'Walk outside (20 min)': 'Pasivaikščiojimas lauke (20 min)', 'Weekly reflection': 'Savaitės apmąstymas',
+  'Weekly review: what worked, what to change': 'Savaitės apžvalga: kas pavyko, ką keisti', 'Wind down, no screens': 'Nusiraminimas, jokių ekranų', 'Workout (30 min)': 'Treniruotė (30 min)', Workout: 'Treniruotė',
+  "Write tomorrow's top 3": 'Užsirašyk 3 svarbiausius rytojaus darbus',
+};
+
+const ROUTINE_LT: Record<string, [name: string, blurb: string]> = {
+  balanced: ['Subalansuota', 'Ankstyvi rytai, meditacija, skaitymas, valanda įgūdžiui, treniruotės, šeštadienio savas projektas ir sekmadienio apžvalga.'],
+  student: ['Moksleivis', 'Mokykla, pirmiausia namų darbai, trumpi mokymosi blokai su pertraukomis, sportas ir pakankamai miego augančioms smegenims.'],
+  athlete: ['Sporto salė ir forma', 'Rytinės treniruotės, baltymai kiekvieno valgio metu, mankšta ir rimtas miegas atsigavimui.'],
+  hustle: ['Šalutinis verslas', 'Kasdien valanda savam projektui, pinigų įgūdžio mokymasis ir savaitinė patikra, kiek uždirbai ir išleidai.'],
+  calm: ['Ramybė ir sąmoningumas', 'Neskubūs rytai, vakarai be ekranų, laikas lauke ir dienoraštis mažesniam stresui.'],
+  night: ['Naktinė pelėda', 'Vėlesnė pradžia, kuri vis tiek saugo 8 valandas miego, o susikaupimo darbas vakare, kai esi žvaliausias.'],
+};
+
+const CATEGORY_LT: Record<PlanCategory, string> = { health: 'Sveikata', eating: 'Mityba', mind: 'Protas', study: 'Mokslai', work: 'Darbas', money: 'Pinigai', personal: 'Asmeniniai' };
+
+export const planText = (en: string): string => (isLt() ? PLAN_LT[en] ?? en : en);
+export const routineName = (r: { id: string; name: string }): string => (isLt() ? ROUTINE_LT[r.id]?.[0] ?? r.name : r.name);
+export const routineBlurb = (r: { id: string; blurb: string }): string => (isLt() ? ROUTINE_LT[r.id]?.[1] ?? r.blurb : r.blurb);
+export const categoryLabel = (c: { id: PlanCategory; label: string }): string => (isLt() ? CATEGORY_LT[c.id] : c.label);
+
+/** A routine's days with every item in the app's language, ready to load into your plan. */
+export function localDays(days: Record<WeekdayId, StarterItem[]>): Record<WeekdayId, StarterItem[]> {
+  const out = {} as Record<WeekdayId, StarterItem[]>;
+  for (const [d, items] of Object.entries(days) as Array<[WeekdayId, StarterItem[]]>) out[d] = items.map((i) => ({ ...i, text: planText(i.text) }));
+  return out;
+}

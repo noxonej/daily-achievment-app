@@ -1,5 +1,5 @@
 import { useApp } from '../../store/AppContext';
-import { weekKey } from '../../lib/date';
+import { parseKey, todayKey, weekKey } from '../../lib/date';
 import { useWeeklyResetLabel } from '../../lib/useResetCountdown';
 import { setIntent } from '../../lib/intents';
 import { L, isLt } from '../../lib/lang';
@@ -7,6 +7,7 @@ import { Icon } from '../Icon';
 import { UNIT_META } from '../../lib/measure';
 import type { ViewId } from '../NavTabs';
 import './weekly.css';
+import { questTitle } from '../../lib/contentText';
 
 const DAYS_EN = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const DAYS_LT = ['P', 'A', 'T', 'K', 'P', 'Š', 'S'];
@@ -28,7 +29,7 @@ export function WeeklyStrip({ onNavigate }: { onNavigate: (v: ViewId) => void })
   const doneMain = main.filter((q) => done.includes(q.id)).length;
   const all = main.length > 0 && doneMain === main.length;
   // Today's place in the week, Monday first.
-  const dayIdx = (new Date().getDay() + 6) % 7;
+  const dayIdx = (parseKey(todayKey()).getDay() + 6) % 7;
   // The next one to work on: unfinished, number quests with progress first.
   const open = quests.filter((q) => !done.includes(q.id));
   const next = [...open].sort((a, b) => (log?.progress?.[b.id] ?? 0) / (b.measure?.target ?? 1) - (log?.progress?.[a.id] ?? 0) / (a.measure?.target ?? 1))[0];
@@ -77,7 +78,7 @@ export function WeeklyStrip({ onNavigate }: { onNavigate: (v: ViewId) => void })
             <span className="flex items-center gap-1.5 text-[12px] text-slate-300 min-w-0">
               <Icon name={next.icon} size={14} className="shrink-0 text-sky-300" />
               <span className="truncate">
-                {L('Next:', 'Toliau:')} <b className="font-semibold text-white">{next.title}</b>
+                {L('Next:', 'Toliau:')} <b className="font-semibold text-white">{questTitle(next)}</b>
               </span>
               {next.measure && (
                 <span className="shrink-0 tabular-nums text-sky-200/80">

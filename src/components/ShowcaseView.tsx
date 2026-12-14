@@ -19,6 +19,7 @@ import { BadgeCrest } from './BadgeCrest';
 import { Icon } from './Icon';
 import { RankBadge } from './RankBadge';
 import './showcase.css';
+import { contentText } from '../lib/contentText';
 
 /**
  * Profile showcase (2026-11-27): visiting another player. Their character, level and progress, the
@@ -85,10 +86,10 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
         )}
         {(sc.streak !== undefined || sc.quests !== undefined) && (
           <div className="mt-3 grid grid-cols-4 gap-1.5">
-            <Stat value={sc.streak} label="Streak" />
-            <Stat value={sc.best} label="Best" />
-            <Stat value={sc.quests} label="Quests" />
-            <Stat value={sc.perfect} label="Perfect" />
+            <Stat value={sc.streak} label={L('Streak', 'Serija')} />
+            <Stat value={sc.best} label={L('Best', 'Geriausia')} />
+            <Stat value={sc.quests} label={L('Quests', 'Užduotys')} />
+            <Stat value={sc.perfect} label={L('Perfect', 'Tobulos')} />
           </div>
         )}
       </section>
@@ -97,8 +98,8 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
       {sc.featured.length > 0 && (
         <section>
           <div className="flex items-baseline justify-between">
-            <p className="eyebrow">{own ? 'Your featured badges' : 'Featured badges'}</p>
-            {sc.badges !== undefined && <p className="text-[12px] text-slate-400">{sc.badges} earned</p>}
+            <p className="eyebrow">{own ? L('Your featured badges', 'Tavo rodomi ženkleliai') : L('Featured badges', 'Rodomi ženkleliai')}</p>
+            {sc.badges !== undefined && <p className="text-[12px] text-slate-400">{sc.badges} {L('earned', 'gauta')}</p>}
           </div>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {sc.featured.map((id) => {
@@ -106,7 +107,7 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
               return (
                 <div key={id} className="sc-badge rounded-2xl p-2 flex flex-col items-center text-center">
                   <BadgeCrest tier={a.tier} icon={a.icon} size={58} shine={a.tier === 'legend' || a.tier === 'platinum'} />
-                  <p className="mt-1 text-[12px] font-semibold text-white leading-tight">{a.title}</p>
+                  <p className="mt-1 text-[12px] font-semibold text-white leading-tight">{contentText(a.title)}</p>
                   <p className={`text-[10px] font-bold uppercase tracking-wider ${TIER_STYLES[a.tier].labelColor}`}>{TIER_STYLES[a.tier].label}</p>
                 </div>
               );
@@ -118,18 +119,18 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
       {/* their home */}
       {sc.room && (
         <section>
-          <p className="eyebrow">{own ? 'Your home' : `${sc.name}'s home`}</p>
+          <p className="eyebrow">{own ? L('Your home', 'Tavo namai') : `${sc.name}'s home`}</p>
           <div className="sc-room mt-2 relative h-[300px] rounded-[22px] overflow-hidden">
             <Room world={sc.room.world} trophies={sc.badges ?? 0} books={0} focus={null} character={{ look: look ?? {} }} />
           </div>
-          <p className="mt-1 text-[11px] text-slate-500">Drag to look around.</p>
+          <p className="mt-1 text-[11px] text-slate-500">{L('Drag to look around.', 'Tempk, kad apsidairytum.')}</p>
         </section>
       )}
 
       {/* their garage */}
       {sc.garage && (
         <section>
-          <p className="eyebrow">{own ? 'Your garage' : `${sc.name}'s garage`}</p>
+          <p className="eyebrow">{own ? L('Your garage', 'Tavo garažas') : `${sc.name}'s garage`}</p>
           <div className="garage-card theme-dark mt-2 relative overflow-hidden rounded-[22px]">
             <GarageScene world={sc.garage.world} earned={sc.garage.trophies} vehicle={garageVehicle} hex={sc.garage.hex} parts={sc.garage.parts} look={look} env={sc.garage.env} upgrades={sc.garage.upgrades} />
             {garageVehicle && (
@@ -148,9 +149,9 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
       {sc.cars && (
         <section>
           <div className="flex items-baseline justify-between">
-            <p className="eyebrow">Collection</p>
+            <p className="eyebrow">{L('Collection', 'Kolekcija')}</p>
             <p className="text-[12px] text-slate-400">
-              <span className="num-px text-[17px] text-slate-200">{cars.length}</span>/<span className="num-px text-[17px]">{VEHICLES.length}</span> vehicles
+              <span className="num-px text-[17px] text-slate-200">{cars.length}</span>/<span className="num-px text-[17px]">{VEHICLES.length}</span> {L('vehicles', 'transporto priemonių')}
             </p>
           </div>
           {cars.length ? (
@@ -171,7 +172,7 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
               })}
             </div>
           ) : (
-            <p className="mt-1 text-[12px] text-slate-500">No vehicles yet.</p>
+            <p className="mt-1 text-[12px] text-slate-500">{L('No vehicles yet.', 'Transporto priemonių dar nėra.')}</p>
           )}
         </section>
       )}
@@ -184,7 +185,7 @@ function Shell({ title, sub, onClose, children }: { title: string; sub: string; 
   return createPortal(
     <div data-overlay className="theme-dark fixed inset-0 z-[80] bg-[#07080c] backdrop-in flex flex-col">
       <div className="shrink-0 flex items-center gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
-        <button onClick={onClose} aria-label="Close" className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+        <button onClick={onClose} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
           <Icon name="✕" size={20} />
         </button>
         <div className="flex-1 min-w-0">
@@ -212,7 +213,7 @@ export function VisitShowcase({ uid, name, look, onClose }: { uid: string; name:
   }, [uid]);
   const basic = useMemo(() => lookOf(look), [look]);
   return (
-    <Shell title={name} sub="Visiting" onClose={onClose}>
+    <Shell title={name} sub={L('Visiting', 'Lankaisi')} onClose={onClose}>
       {sc === 'loading' ? (
         <div className="space-y-3" aria-busy="true">
           <div className="sc-skel h-[170px] rounded-[26px]" />
@@ -227,14 +228,14 @@ export function VisitShowcase({ uid, name, look, onClose }: { uid: string; name:
             <CharacterSprite look={basic} base="idle" title={name} />
           </span>
           <p className="mt-3 font-display text-lg font-semibold text-white">
-            {sc === 'hidden' ? `${name} keeps their profile private` : sc === 'error' ? "Couldn't load it right now" : `${name} hasn't shared a showcase yet`}
+            {sc === 'hidden' ? `${name} keeps their profile private` : sc === 'error' ? L('Couldn\'t load it right now', 'Dabar nepavyko įkelti') : `${name} hasn't shared a showcase yet`}
           </p>
           <p className="mt-1 max-w-[280px] text-[13px] text-slate-400">
             {sc === 'hidden'
-              ? 'Only people they chose can visit their home and garage.'
+              ? L('Only people they chose can visit their home and garage.', 'Jo namus ir garažą gali aplankyti tik jo pasirinkti žmonės.')
               : sc === 'error'
-                ? 'Check your connection and try again.'
-                : 'It appears after they open the newest Squzo.'}
+                ? L('Check your connection and try again.', 'Patikrink ryšį ir bandyk dar kartą.')
+                : L('It appears after they open the newest Squzo.', 'Tai atsiras, kai jis atsidarys naujausią Squzo.')}
           </p>
         </div>
       )}
@@ -265,11 +266,11 @@ export function ShowcaseEditor({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <Shell title="Your showcase" sub="Profile" onClose={onClose}>
+    <Shell title={L('Your showcase', 'Tavo vitrina')} sub={L('Profile', 'Profilis')} onClose={onClose}>
       <section className="sc-panel rounded-[22px] p-4 space-y-3">
         <div>
-          <p className="text-[13px] font-semibold text-white">Who can visit you</p>
-          <div className="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Who can visit you">
+          <p className="text-[13px] font-semibold text-white">{L('Who can visit you', 'Kas gali tave aplankyti')}</p>
+          <div className="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label={L('Who can visit you', 'Kas gali tave aplankyti')}>
             {(
               [
                 ['friends', 'Friends'],
@@ -284,20 +285,20 @@ export function ShowcaseEditor({ onClose }: { onClose: () => void }) {
           </div>
           <p className="mt-1.5 text-[11px] text-slate-500">
             {prefs.who === 'everyone'
-              ? 'Anyone signed in can open it, for example from the public board.'
+              ? L('Anyone signed in can open it, for example from the public board.', 'Atidaryti gali bet kuris prisijungęs, pavyzdžiui, iš viešos lentelės.')
               : prefs.who === 'friends'
-                ? 'Only the friends you added can open it.'
-                : 'Nobody can visit. Your character still shows next to your name.'}
+                ? L('Only the friends you added can open it.', 'Atidaryti gali tik tavo pridėti draugai.')
+                : L('Nobody can visit. Your character still shows next to your name.', 'Niekas negali aplankyti. Tavo personažas vis tiek rodomas šalia vardo.')}
           </p>
         </div>
         {prefs.who !== 'nobody' && (
           <div className="divide-y divide-white/[0.06]">
             {(
               [
-                ['stats', 'Streak, quests and perfect days'],
-                ['room', 'Your home'],
-                ['garage', 'Your garage'],
-                ['collection', 'Your vehicle collection'],
+                ['stats', L('Streak, quests and perfect days', 'Serija, užduotys ir tobulos dienos')],
+                ['room', L('Your home', 'Tavo namai')],
+                ['garage', L('Your garage', 'Tavo garažas')],
+                ['collection', L('Your vehicle collection', 'Tavo transporto priemonių kolekcija')],
               ] as const
             ).map(([k, label]) => (
               <label key={k} className="flex items-center justify-between gap-3 py-2.5 text-[13px] text-slate-200">
@@ -307,12 +308,12 @@ export function ShowcaseEditor({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         )}
-        <p className="text-[11px] text-slate-500">Always private: money, goals, diary, notes and your quest list. Badges come from real progress, never from the shop.</p>
+        <p className="text-[11px] text-slate-500">{L('Always private: money, goals, diary, notes and your quest list. Badges come from real progress, never from the shop.', 'Visada privatu: pinigai, tikslai, dienoraštis, užrašai ir užduočių sąrašas. Ženkleliai gaunami tik už tikrą progresą, ne parduotuvėje.')}</p>
       </section>
 
       <section className="mt-4">
         <div className="flex items-baseline justify-between">
-          <p className="eyebrow">Featured badges</p>
+          <p className="eyebrow">{L('Featured badges', 'Rodomi ženkleliai')}</p>
           <button onClick={() => setPicking((p) => !p)} className="text-xs font-semibold text-[var(--mood)]" aria-expanded={picking}>
             {picking ? 'Done' : earned.length ? 'Choose' : ''}
           </button>
@@ -324,18 +325,18 @@ export function ShowcaseEditor({ onClose }: { onClose: () => void }) {
               return (
                 <button key={a.id} onClick={() => toggle(a.id)} aria-pressed={on} className={`sc-badge rounded-2xl p-1.5 flex flex-col items-center ${on ? 'is-on' : ''}`}>
                   <BadgeCrest tier={a.tier} icon={a.icon} size={44} />
-                  <span className="mt-0.5 text-[10px] text-slate-300 leading-tight text-center line-clamp-2">{a.title}</span>
+                  <span className="mt-0.5 text-[10px] text-slate-300 leading-tight text-center line-clamp-2">{contentText(a.title)}</span>
                 </button>
               );
             })}
-            <p className="col-span-4 text-[11px] text-slate-500">Pick up to three. {(state.showcase?.featured ?? []).length === 0 && 'Until you pick, your best three are shown.'}</p>
+            <p className="col-span-4 text-[11px] text-slate-500">{L('Pick up to three.', 'Pasirink iki trijų.')} {(state.showcase?.featured ?? []).length === 0 && L('Until you pick, your best three are shown.', 'Kol nepasirinksi, rodomi trys geriausi.')}</p>
           </div>
         ) : (
-          !earned.length && <p className="mt-1 text-[12px] text-slate-500">Earn your first badge by finishing a quest.</p>
+          !earned.length && <p className="mt-1 text-[12px] text-slate-500">{L('Earn your first badge by finishing a quest.', 'Atlik užduotį ir gauk pirmą ženklelį.')}</p>
         )}
       </section>
 
-      <p className="mt-5 mb-2 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">This is what visitors see</p>
+      <p className="mt-5 mb-2 text-center text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">{L('This is what visitors see', 'Taip mato lankytojai')}</p>
       {preview && <ShowcaseBody sc={preview} own />}
     </Shell>
   );

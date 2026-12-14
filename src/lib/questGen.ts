@@ -53,8 +53,26 @@ export const WEEKLY_XP: Record<Tier, number> = { 0: 40, 1: 60, 2: 80, 3: 100 };
 export const MONTHLY_XP: Record<Tier, number> = { 0: 100, 1: 140, 2: 170, 3: 200 };
 
 export const ix = (lang: string | undefined) => ((lang ?? '').toLowerCase().startsWith('lt') ? 1 : 0);
+const LT_PLURAL = new Intl.PluralRules('lt-LT');
+/**
+ * Plural slots in pool texts (audit 2026-12-14): "{thing|things}" in English (one|other) and
+ * "{dieną|dienas|dienų}" in Lithuanian (one|few|many), picked by the quest's number. Without them
+ * "Do 1 small kind things" and "Tempkis 5 minučių" read wrong.
+ */
+export function plural(text: string, lang: string | undefined, n: number | undefined): string {
+  if (n === undefined || !text.includes('|')) return text;
+  return text.replace(/\{([^{}|]*(?:\|[^{}|]*)+)\}/g, (_, body: string) => {
+    const f = body.split('|');
+    if (ix(lang)) {
+      const k = LT_PLURAL.select(n);
+      return (k === 'one' ? f[0] : k === 'few' ? f[1] : f[2]) ?? f[f.length - 1];
+    }
+    return Math.abs(n) === 1 ? f[0] : f[1] ?? f[0];
+  });
+}
+
 export const tx = (t: T2, lang: string | undefined, n?: number) => {
-  const out = t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US'));
+  const out = plural(t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US')), lang, n);
   if (n !== 1) return out;
   // "on 1 days" reads wrong: use the singular when the number is one.
   return ix(lang)

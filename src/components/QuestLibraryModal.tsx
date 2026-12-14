@@ -7,16 +7,18 @@ import { QUEST_LIBRARY, type LibraryQuest } from '../data/questLibrary';
 import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import type { Frequency } from '../lib/types';
 import { Icon } from './Icon';
+import { contentText, questTitle, questDesc } from '../lib/contentText';
+import { L } from '../lib/lang';
 
 interface QuestLibraryModalProps {
   open: boolean;
   onClose: () => void;
 }
 
-const FILTERS: Array<{ id: Frequency | 'all'; label: string }> = [
-  { id: 'all', label: 'All' },
-  { id: 'daily', label: 'Daily' },
-  { id: 'weekly', label: 'Weekly' },
+const FILTERS: Array<{ id: Frequency | 'all'; label: string; lt: string }> = [
+  { id: 'all', label: 'All', lt: 'Visos' },
+  { id: 'daily', label: 'Daily', lt: 'Dienos' },
+  { id: 'weekly', label: 'Weekly', lt: 'Savaitės' },
 ];
 
 export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
@@ -37,7 +39,8 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
       (q) =>
         (filter === 'all' || q.frequency === filter) &&
         (!cat || q.category === cat) &&
-        (!words || `${q.title} ${q.description} ${q.category}`.toLowerCase().includes(words)),
+        // Search both languages, so a Lithuanian word finds the quest too (2026-12-14 audit).
+        (!words || `${q.title} ${q.description} ${q.category} ${questTitle(q)} ${questDesc(q)} ${contentText(q.category)}`.toLowerCase().includes(words)),
     );
     const byCategory = new Map<string, LibraryQuest[]>();
     for (const q of filtered) {
@@ -48,18 +51,18 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
   }, [filter, query, cat]);
 
   return (
-    <Modal open={open} onClose={onClose} title="Quest Library">
+    <Modal open={open} onClose={onClose} title={L('Quest Library', 'Užduočių biblioteka')}>
       <p className="text-xs text-slate-400 -mt-1 mb-3">
-        {QUEST_LIBRARY.length} quest ideas. Tap one to add it to your list.
+        {L(`${QUEST_LIBRARY.length} quest ideas. Tap one to add it to your list.`, `${QUEST_LIBRARY.length} užduočių idėjų. Bakstelėk, kad pridėtum į sąrašą.`)}
       </p>
       <input
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search, e.g. water, money, read"
-        aria-label="Search quests"
+        placeholder={L('Search, e.g. water, money, read', 'Ieškok, pvz. vanduo, pinigai, skaityti')}
+        aria-label={L('Search quests', 'Ieškoti užduočių')}
         className="w-full rounded-xl bg-white/5 border border-white/10 px-3 h-11 text-base text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60 mb-3"
       />
-      <div className="flex gap-1.5 overflow-x-auto no-scrollbar mb-3 -mx-1 px-1" aria-label="Categories">
+      <div className="flex gap-1.5 overflow-x-auto no-scrollbar mb-3 -mx-1 px-1" aria-label={L('Categories', 'Kategorijos')}>
         {[null, ...categories].map((c) => (
           <button
             key={c ?? 'all'}
@@ -69,7 +72,7 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
               cat === c ? 'bg-amber-600 border-amber-500 text-white' : 'border-white/10 bg-white/5 text-slate-300'
             }`}
           >
-            {c ?? 'Every topic'}
+            {c ? contentText(c) : L('Every topic', 'Visos temos')}
           </button>
         ))}
       </div>
@@ -85,16 +88,16 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
                 : 'bg-white/5 border border-white/10 text-slate-400 hover:border-white/20'
             }`}
           >
-            {f.label}
+            {L(f.label, f.lt)}
           </button>
         ))}
       </div>
 
       <div className="space-y-5 max-h-96 overflow-y-auto pr-0.5">
-        {grouped.length === 0 && <p className="text-sm text-slate-400 py-4 text-center">No quests match. Try another word, or make your own with + Add.</p>}
+        {grouped.length === 0 && <p className="text-sm text-slate-400 py-4 text-center">{L('No quests match. Try another word, or make your own with + Add.', 'Užduočių nerasta. Pabandyk kitą žodį arba susikurk savo per + Pridėti.')}</p>}
         {grouped.map(([category, items]) => (
           <div key={category}>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-2">{category}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-slate-500 mb-2">{contentText(category)}</p>
             <div className="space-y-2">
               {items.map((item) => {
                 const added = activeTitles.has(item.title.toLowerCase());
@@ -128,10 +131,10 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
                   >
                     <Icon name={item.icon} size={19} className="shrink-0 text-slate-300" />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-white truncate">{item.title}</span>
-                      <span className="block text-xs text-slate-400 truncate">{item.description}</span>
+                      <span className="block text-sm font-semibold text-white truncate">{questTitle(item)}</span>
+                      <span className="block text-xs text-slate-400 truncate">{questDesc(item)}</span>
                       <span className="block text-[10.5px] font-semibold text-violet-300/90">
-                        ~{rarityText(questRarity(item))} of people do this{proofFor(item) ? ' · asks for proof' : ''}
+                        ~{rarityText(questRarity(item))} {L('of people do this', 'žmonių tai daro')}{proofFor(item) ? L(' · asks for proof', ' · reikia įrodymo') : ''}
                       </span>
                     </span>
                     <span className="shrink-0 flex flex-col items-end gap-1">
@@ -141,7 +144,7 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
                         {DIFFICULTY_LABEL[item.difficulty]}
                       </span>
                       <span className="text-[10px] font-semibold text-slate-500">
-                        {added ? 'Added' : '+ Add'}
+                        {added ? L('Added', 'Pridėta') : L('+ Add', '+ Pridėti')}
                       </span>
                     </span>
                   </button>

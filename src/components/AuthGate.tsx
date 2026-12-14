@@ -30,6 +30,7 @@ import { ensureBackupKey } from '../lib/backupCrypto';
 import { settings } from '../lib/settingsNav';
 import { wardrobe } from '../lib/wardrobe';
 import { RecaptchaNotice } from './RecaptchaNotice';
+import { L } from '../lib/lang';
 
 function legacyData(): { name: string } | null {
   try {
@@ -93,7 +94,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
       setAdding(false);
       open(listAccounts().find((a) => a.id === acc.id) ?? acc);
     } catch (e) {
-      setGoogle({ busy: false, error: e instanceof Error ? e.message : 'Google sign-in failed.' });
+      setGoogle({ busy: false, error: e instanceof Error ? e.message : L('Google sign-in failed.', 'Prisijungti su Google nepavyko.') });
       return;
     }
     setGoogle({ busy: false, error: null });
@@ -233,7 +234,7 @@ function CreateAccount({
   return (
     <Shell>
       {canCancel && (
-        <button onClick={onCancel} aria-label="Back" className="w-10 h-10 -ml-2 mb-2 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+        <button onClick={onCancel} aria-label={L('Back', 'Atgal')} className="w-10 h-10 -ml-2 mb-2 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
           <Icon name="⬅" size={20} />
         </button>
       )}
@@ -241,25 +242,25 @@ function CreateAccount({
         <Logo size={72} animated className="drop-shadow-[0_12px_32px_rgba(34,211,238,0.3)]" />
         <Wordmark className="text-3xl mt-4" />
         <h1 className="font-display text-xl font-bold text-white mt-6">
-          {existing ? 'Save your progress to an account' : canCancel ? 'Add an account' : 'Create your account'}
+          {existing ? L('Save your progress to an account', 'Išsaugok progresą paskyroje') : canCancel ? L('Add an account', 'Pridėk paskyrą') : L('Create your account', 'Susikurk paskyrą')}
         </h1>
         <p className="text-sm text-slate-400 mt-1.5">
           {existing
-            ? 'Your quests, plan, money and character move into it. Nothing is lost.'
-            : 'Plan your week, build habits, grow your money and level up every day.'}
+            ? L('Your quests, plan, money and character move into it. Nothing is lost.', 'Tavo užduotys, planas, pinigai ir personažas persikels į ją. Niekas nedings.')
+            : L('Plan your week, build habits, grow your money and level up every day.', 'Planuok savaitę, kurk įpročius, augink pinigus ir kilk lygiais kasdien.')}
         </p>
       </div>
 
       <div className="mt-8 space-y-4">
         <label className="block">
-          <span className="text-sm font-semibold text-slate-300">Your name</span>
+          <span className="text-sm font-semibold text-slate-300">{L('Your name', 'Tavo vardas')}</span>
           <input
             autoFocus={!existing?.name}
             value={name}
             onChange={(e) => setName(e.target.value)}
             maxLength={24}
             autoComplete="given-name"
-            placeholder="First name or nickname"
+            placeholder={L('First name or nickname', 'Vardas arba slapyvardis')}
             className="mt-1.5 w-full rounded-2xl bg-white/5 border border-white/10 px-4 h-13 py-3 text-lg text-white placeholder:text-slate-600 focus:outline-none focus:border-amber-400/60"
           />
         </label>
@@ -269,21 +270,21 @@ function CreateAccount({
             <div>
               <p className="text-sm font-bold text-white">
                 <Icon name="🔒" size="1.1em" className="icon-inline text-amber-300" />
-                Lock with a PIN
+                {L('Lock with a PIN', 'Užrakinti PIN kodu')}
               </p>
-              <p className="text-xs text-slate-400">Keeps others from opening your account on this phone.</p>
+              <p className="text-xs text-slate-400">{L('Keeps others from opening your account on this phone.', 'Neleidžia kitiems šiame telefone atidaryti tavo paskyros.')}</p>
             </div>
-            <Toggle on={usePin} onChange={setUsePin} label="Lock with a PIN" />
+            <Toggle on={usePin} onChange={setUsePin} label={L('Lock with a PIN', 'Užrakinti PIN kodu')} />
           </div>
           {usePin && (
             <div className="mt-4 space-y-3">
               <div className="grid grid-cols-2 gap-2">
-                <PinInput label="4-digit PIN" value={pin} onChange={setPin} />
-                <PinInput label="Repeat PIN" value={pin2} onChange={setPin2} invalid={pin2.length === 4 && pin !== pin2} />
+                <PinInput label={L('4-digit PIN', '4 skaitmenų PIN')} value={pin} onChange={setPin} />
+                <PinInput label={L('Repeat PIN', 'Pakartok PIN')} value={pin2} onChange={setPin2} invalid={pin2.length === 4 && pin !== pin2} />
               </div>
               <label className="flex items-center gap-2.5 text-sm text-slate-300">
                 <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="w-4 h-4 accent-amber-500" />
-                Remember me on this device
+                {L('Remember me on this device', 'Prisiminti mane šiame įrenginyje')}
               </label>
             </div>
           )}
@@ -299,13 +300,13 @@ function CreateAccount({
         }}
         className="w-full rounded-2xl bg-amber-600 hover:bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-white text-base font-bold py-4"
       >
-        {existing ? 'Save & continue' : 'Create account'}
+        {existing ? 'Save & continue' : L('Create account', 'Sukurti paskyrą')}
       </button>
       {!existing && (
         <>
           <div className="flex items-center gap-3 my-3 text-xs text-slate-500">
             <span className="flex-1 h-px bg-white/10" />
-            or
+            {L('or', 'arba')}
             <span className="flex-1 h-px bg-white/10" />
           </div>
           <GoogleButton onClick={onGoogle} busy={google.busy} />
@@ -313,7 +314,7 @@ function CreateAccount({
         </>
       )}
       <p className="text-center text-[11px] text-slate-500 mt-3 leading-relaxed">
-        {existing ? 'Your account is saved on this device.' : 'Already have an account? Continue with Google to get it back.'}
+        {existing ? L('Your account is saved on this device.', 'Tavo paskyra išsaugota šiame įrenginyje.') : L('Already have an account? Continue with Google to get it back.', 'Jau turi paskyrą? Tęsk su Google ir ją atgausi.')}
       </p>
       <RecaptchaNotice className="text-center mt-2" />
     </Shell>
@@ -337,7 +338,7 @@ function AccountPicker({
     <Shell>
       <div className="flex flex-col items-center text-center">
         <Logo size={56} />
-        <h1 className="font-display text-2xl font-bold text-white mt-5">Who's using {APP_NAME}?</h1>
+        <h1 className="font-display text-2xl font-bold text-white mt-5">{L('Who\'s using', 'Kas naudoja')} {APP_NAME}?</h1>
       </div>
       <div className="grid grid-cols-2 gap-3 mt-8">
         {accounts.map((a) => (
@@ -354,7 +355,7 @@ function AccountPicker({
         ))}
         <button onClick={onAdd} className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 hover:border-amber-400/50 p-3 text-slate-400 hover:text-white transition min-h-[150px]">
           <span className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-2xl font-light">+</span>
-          <span className="mt-2 text-sm font-semibold">Add account</span>
+          <span className="mt-2 text-sm font-semibold">{L('Add account', 'Pridėti paskyrą')}</span>
         </button>
       </div>
       <div className="mt-6">
@@ -404,17 +405,16 @@ function PinScreen({ account, onUnlock, onSwitch, onForgotRemove }: { account: A
   if (forgot) {
     return (
       <Shell>
-        <h1 className="font-display text-2xl font-bold text-white">Forgot your PIN?</h1>
+        <h1 className="font-display text-2xl font-bold text-white">{L('Forgot your PIN?', 'Pamiršai PIN?')}</h1>
         <p className="text-sm text-slate-400 mt-2">
-          The PIN can't be recovered. You can remove this account from this phone and start again. If you exported a backup, you can
-          import it into a new account afterwards.
+          {L('The PIN can\'t be recovered. You can remove this account from this phone and start again. If you exported a backup, you can import it into a new account afterwards.', 'PIN atkurti neįmanoma. Gali pašalinti šią paskyrą iš telefono ir pradėti iš naujo. Jei esi eksportavęs atsarginę kopiją, vėliau galėsi ją importuoti į naują paskyrą.')}
         </p>
         <div className="flex-1" />
         <button onClick={onForgotRemove} className="w-full rounded-2xl bg-red-500 hover:bg-red-400 text-white font-bold py-3.5">
-          Remove {account.name}'s account from this phone
+          {L(`Remove ${account.name}'s account from this phone`, `Pašalinti paskyrą „${account.name}“ iš šio telefono`)}
         </button>
         <button onClick={() => setForgot(false)} className="mt-2 py-2.5 text-sm font-semibold text-slate-300">
-          Try again
+          {L('Try again', 'Bandyk dar kartą')}
         </button>
       </Shell>
     );
@@ -424,8 +424,8 @@ function PinScreen({ account, onUnlock, onSwitch, onForgotRemove }: { account: A
     <Shell>
       <div className="flex flex-col items-center text-center">
         <Avatar look={account.look} size={88} />
-        <h1 className="font-display text-xl font-bold text-white mt-4">Hi {account.name}</h1>
-        <p className="text-sm text-slate-400">{wait ? `Too many tries. Wait ${wait}s` : 'Enter your PIN'}</p>
+        <h1 className="font-display text-xl font-bold text-white mt-4">{L('Hi', 'Labas,')} {account.name}</h1>
+        <p className="text-sm text-slate-400">{wait ? `Too many tries. Wait ${wait}s` : L('Enter your PIN', 'Įvesk PIN')}</p>
         <div className={`flex gap-3 mt-5 ${shake ? 'animate-pin-shake' : ''}`} aria-label={`${pin.length} of 4 digits entered`}>
           {[0, 1, 2, 3].map((i) => (
             <span key={i} className={`w-3.5 h-3.5 rounded-full transition ${i < pin.length ? 'bg-amber-400 scale-110' : 'bg-white/15'}`} />
@@ -439,18 +439,18 @@ function PinScreen({ account, onUnlock, onSwitch, onForgotRemove }: { account: A
           </PadKey>
         ))}
         <button onClick={() => setForgot(true)} className="text-xs font-semibold text-slate-500 hover:text-slate-300">
-          Forgot?
+          {L('Forgot?', 'Pamiršai?')}
         </button>
         <PadKey onClick={() => void press('0')} disabled={!!wait}>
           0
         </PadKey>
-        <button onClick={() => setPin((p) => p.slice(0, -1))} aria-label="Delete digit" className="flex items-center justify-center text-slate-400 hover:text-white">
+        <button onClick={() => setPin((p) => p.slice(0, -1))} aria-label={L('Delete digit', 'Ištrinti skaitmenį')} className="flex items-center justify-center text-slate-400 hover:text-white">
           <Icon name="⬅" size={22} />
         </button>
       </div>
       <div className="flex-1" />
       <button onClick={onSwitch} className="py-2.5 text-sm font-semibold text-slate-400 hover:text-white">
-        Switch account
+        {L('Switch account', 'Keisti paskyrą')}
       </button>
     </Shell>
   );

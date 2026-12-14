@@ -10,6 +10,7 @@ import { addDaysToKey, todayKey } from '../lib/date';
 import { focusTimer } from '../lib/focusTimer';
 import { premiumLocked, TRIAL_DAYS } from '../lib/premium';
 import { paywall } from '../lib/paywall';
+import { L } from '../lib/lang';
 
 type Msg = { id: number; from: 'me' | 'coach'; text: string; reply?: CoachReply };
 
@@ -88,10 +89,10 @@ export function CoachView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-4 stagger">
       <div>
-        <p className="eyebrow">Your personal coach</p>
+        <p className="eyebrow">{L('Your personal coach', 'Tavo asmeninis treneris')}</p>
         <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1 flex items-center gap-1">
-          Coach
-          <InfoTip title="How your coach works" text="Your coach reads your own quests, streak, goals, money, sleep and focus, and answers from that. It runs on your phone, so nothing you ask is sent anywhere." />
+          {L('Coach', 'Treneris')}
+          <InfoTip title={L('How your coach works', 'Kaip veikia tavo treneris')} text={L('Your coach reads your own quests, streak, goals, money, sleep and focus, and answers from that. It runs on your phone, so nothing you ask is sent anywhere.', 'Treneris skaito tavo užduotis, seriją, tikslus, pinigus, miegą ir susikaupimą ir atsako pagal juos. Jis veikia tavo telefone, todėl niekas, ko klausi, niekur nesiunčiama.')} />
         </h1>
       </div>
 
@@ -113,12 +114,12 @@ export function CoachView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {/* ask */}
       <div className="rounded-[26px] bg-white/[0.035] p-4">
-        <p className="eyebrow">Ask your coach</p>
+        <p className="eyebrow">{L('Ask your coach', 'Paklausk trenerio')}</p>
         {locked ? (
           <div className="mt-3 text-center py-6">
             <Icon name="🔒" size={22} className="mx-auto text-slate-300" />
-            <p className="mt-2 font-semibold text-white">Part of Squzo Premium</p>
-            <p className="text-[13px] text-slate-400">Your tips above stay free.</p>
+            <p className="mt-2 font-semibold text-white">{L('Part of Squzo Premium', 'Squzo Premium dalis')}</p>
+            <p className="text-[13px] text-slate-400">{L('Your tips above stay free.', 'Patarimai viršuje lieka nemokami.')}</p>
             <button onClick={() => paywall.open('coach-chat')} className="mt-3 rounded-full bg-amber-400 text-slate-900 font-bold text-sm px-4 py-2">
               {`Try ${TRIAL_DAYS} days free`}
             </button>
@@ -154,7 +155,7 @@ export function CoachView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               ))}
               {typing && (
                 <Bubble from="coach">
-                  <span className="coach-dots" aria-label="Coach is typing">
+                  <span className="coach-dots" aria-label={L('Coach is typing', 'Treneris rašo')}>
                     <i />
                     <i />
                     <i />
@@ -182,18 +183,18 @@ export function CoachView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               <input
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
-                placeholder="Ask anything about your progress…"
+                placeholder={L('Ask anything about your progress…', 'Klausk bet ko apie savo progresą…')}
                 maxLength={200}
                 className="flex-1 min-w-0 rounded-full bg-white/[0.06] px-4 py-2.5 text-[14px] text-white placeholder:text-slate-500 outline-none focus:ring-2 focus:ring-[var(--mood)]"
-                aria-label="Ask your coach"
+                aria-label={L('Ask your coach', 'Paklausk trenerio')}
               />
-              <button type="submit" disabled={!draft.trim() || typing} className="shrink-0 w-10 h-10 rounded-full pill-light flex items-center justify-center disabled:opacity-40" aria-label="Send">
+              <button type="submit" disabled={!draft.trim() || typing} className="shrink-0 w-10 h-10 rounded-full pill-light flex items-center justify-center disabled:opacity-40" aria-label={L('Send', 'Siųsti')}>
                 <Icon name="📨" size={16} />
               </button>
             </form>
             {chat.length > 0 && (
               <button onClick={() => setChat([])} className="mt-2 text-[12px] font-semibold text-slate-500 hover:text-slate-300">
-                Clear chat
+                {L('Clear chat', 'Išvalyti pokalbį')}
               </button>
             )}
           </>
