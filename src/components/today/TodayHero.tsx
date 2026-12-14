@@ -9,6 +9,7 @@ import { Icon } from '../Icon';
 import { Coin } from '../Coin';
 import { t, tn } from '../../lib/prefs';
 import { weekdayName } from '../../lib/locale';
+import { questTitle } from '../../lib/contentText';
 
 
 /**
@@ -185,7 +186,7 @@ export function TodayHero({
             </span>
             <span className="min-w-0">
               <span className="block text-[10px] font-bold uppercase tracking-[0.14em] opacity-75 leading-tight">{t('hero.upNext', { xp: Math.round(next.xp * boost) })}</span>
-              <span className="block text-[15px] font-bold truncate leading-tight">{next.title}</span>
+              <span className="block text-[15px] font-bold truncate leading-tight">{questTitle(next)}</span>
             </span>
           </button>
         ) : total > 0 ? (

@@ -6,6 +6,7 @@ import { settings } from '../lib/settingsNav';
 import type { ViewId } from './NavTabs';
 import { Icon } from './Icon';
 import { t } from '../lib/prefs';
+import { questTitle } from '../lib/contentText';
 
 /**
  * A small ⓘ button. The explanation only shows when it's tapped (a bubble under it); tap
@@ -149,7 +150,7 @@ export function GettingStarted({ onNavigate }: { onNavigate: (v: ViewId) => void
           </span>
           <span className="flex-1 min-w-0">
             <span className="block text-sm font-bold text-white">{t('start.title')}</span>
-            <span className="block text-xs text-slate-400 truncate">{t('start.next', { x: next.title })}</span>
+            <span className="block text-xs text-slate-400 truncate">{t('start.next', { x: questTitle(next) })}</span>
           </span>
           <Icon name="›" size={18} className={`shrink-0 text-slate-500 transition-transform duration-300 ${open ? 'rotate-90' : ''}`} />
         </button>

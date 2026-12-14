@@ -4,6 +4,7 @@ import { useApp } from '../store/AppContext';
 import { Icon } from './Icon';
 import { LevelUpScreen } from './LevelUpScreen';
 import { useExit } from '../lib/useExit';
+import { contentText } from '../lib/contentText';
 
 export function CelebrationOverlay() {
   const { celebrations, dismissCelebration } = useApp();
@@ -33,7 +34,7 @@ export function CelebrationOverlay() {
           <p className="text-[10px] uppercase tracking-[0.14em] font-bold text-slate-400">
             {current.kind === 'goal' ? L('Goal Complete', 'Tikslas pasiektas') : L('Achievement Unlocked', 'Naujas pasiekimas')}
           </p>
-          <p className="text-sm font-semibold text-white truncate">{current.title}</p>
+          <p className="text-sm font-semibold text-white truncate">{contentText(current.title)}</p>
         </span>
       </button>
     </div>

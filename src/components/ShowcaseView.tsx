@@ -19,6 +19,7 @@ import { BadgeCrest } from './BadgeCrest';
 import { Icon } from './Icon';
 import { RankBadge } from './RankBadge';
 import './showcase.css';
+import { contentText } from '../lib/contentText';
 
 /**
  * Profile showcase (2026-11-27): visiting another player. Their character, level and progress, the
@@ -106,7 +107,7 @@ export function ShowcaseBody({ sc, own = false }: { sc: Showcase; own?: boolean 
               return (
                 <div key={id} className="sc-badge rounded-2xl p-2 flex flex-col items-center text-center">
                   <BadgeCrest tier={a.tier} icon={a.icon} size={58} shine={a.tier === 'legend' || a.tier === 'platinum'} />
-                  <p className="mt-1 text-[12px] font-semibold text-white leading-tight">{a.title}</p>
+                  <p className="mt-1 text-[12px] font-semibold text-white leading-tight">{contentText(a.title)}</p>
                   <p className={`text-[10px] font-bold uppercase tracking-wider ${TIER_STYLES[a.tier].labelColor}`}>{TIER_STYLES[a.tier].label}</p>
                 </div>
               );
@@ -324,7 +325,7 @@ export function ShowcaseEditor({ onClose }: { onClose: () => void }) {
               return (
                 <button key={a.id} onClick={() => toggle(a.id)} aria-pressed={on} className={`sc-badge rounded-2xl p-1.5 flex flex-col items-center ${on ? 'is-on' : ''}`}>
                   <BadgeCrest tier={a.tier} icon={a.icon} size={44} />
-                  <span className="mt-0.5 text-[10px] text-slate-300 leading-tight text-center line-clamp-2">{a.title}</span>
+                  <span className="mt-0.5 text-[10px] text-slate-300 leading-tight text-center line-clamp-2">{contentText(a.title)}</span>
                 </button>
               );
             })}

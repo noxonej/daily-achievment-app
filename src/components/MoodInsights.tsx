@@ -4,6 +4,7 @@ import { parseKey } from '../lib/date';
 import { MOODS } from '../lib/mood';
 import { Icon } from './Icon';
 import { locale } from '../lib/locale';
+import { L } from '../lib/lang';
 
 function avg(xs: number[]) {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
@@ -22,20 +23,20 @@ export function MoodInsights() {
     const perfect = entries.filter(([d]) => state.dayLogs[d]?.perfectDay).map(([, m]) => m);
     const notPerfect = entries.filter(([d]) => !state.dayLogs[d]?.perfectDay).map(([, m]) => m);
     if (perfect.length >= 2 && notPerfect.length >= 2 && avg(perfect) - avg(notPerfect) >= 0.4) {
-      findings.push('You feel better on days you finish all your daily quests.');
+      findings.push(L('You feel better on days you finish all your daily quests.', 'Geriau jautiesi tomis dienomis, kai atlieki visas dienos užduotis.'));
     }
     const focused = entries.filter(([d]) => (state.focusMinutes?.[d] ?? 0) >= 25).map(([, m]) => m);
     const unfocused = entries.filter(([d]) => (state.focusMinutes?.[d] ?? 0) < 25).map(([, m]) => m);
     if (focused.length >= 2 && unfocused.length >= 2 && avg(focused) - avg(unfocused) >= 0.4) {
-      findings.push('Days with at least 25 minutes of focus are your better days.');
+      findings.push(L('Days with at least 25 minutes of focus are your better days.', 'Dienos, kai bent 25 minutes dirbi susikaupęs, tau būna geresnės.'));
     }
   }
 
   return (
     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
       <div className="flex items-baseline justify-between mb-3">
-        <p className="text-sm font-semibold text-white">Mood this week</p>
-        <p className="text-xs text-slate-500">{entries.length} check-ins total</p>
+        <p className="text-sm font-semibold text-white">{L('Mood this week', 'Nuotaika šią savaitę')}</p>
+        <p className="text-xs text-slate-500">{L(`${entries.length} check-ins total`, `Iš viso įrašų: ${entries.length}`)}</p>
       </div>
       <div className="grid grid-cols-7 gap-1.5">
         {days.map((d, i) => {
@@ -46,7 +47,7 @@ export function MoodInsights() {
                 {m && <Icon name={m.icon} size={20} className={m.color} />}
               </span>
               <span className="text-[10px] font-semibold text-slate-500">
-                {i === 6 ? 'Today' : parseKey(d).toLocaleDateString(locale(), { weekday: 'short' })}
+                {i === 6 ? L('Today', 'Šiand.') : parseKey(d).toLocaleDateString(locale(), { weekday: 'short' })}
               </span>
             </div>
           );
@@ -62,7 +63,7 @@ export function MoodInsights() {
           ))}
         </ul>
       ) : (
-        <p className="text-xs text-slate-500 mt-3">Keep checking in. After a few days you'll see what actually lifts your mood.</p>
+        <p className="text-xs text-slate-500 mt-3">{L("Keep checking in. After a few days you'll see what actually lifts your mood.", 'Žymėk nuotaiką toliau. Po kelių dienų pamatysi, kas iš tikrųjų ją pakelia.')}</p>
       )}
     </div>
   );

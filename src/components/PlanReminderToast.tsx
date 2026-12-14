@@ -3,6 +3,7 @@ import { useLivePlanReminders } from '../lib/planReminders';
 import { formatPlanTime } from '../lib/weekPlan';
 import { Icon } from './Icon';
 import { useExit } from '../lib/useExit';
+import { L } from '../lib/lang';
 
 export function PlanReminderToast() {
   const { state, dispatch } = useApp();
@@ -18,7 +19,7 @@ export function PlanReminderToast() {
         <div className="flex items-start gap-3">
           <span className="shrink-0 w-10 h-10 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center"><Icon name="🔔" size={22} /></span>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold text-amber-300 tabular-nums">{formatPlanTime(reminder.time)} · Time for</p>
+            <p className="text-xs font-bold text-amber-300 tabular-nums">{formatPlanTime(reminder.time)} · {L('Time for', 'Laikas')}</p>
             <p className="text-white font-semibold break-words">{reminder.text}</p>
           </div>
         </div>
@@ -27,7 +28,7 @@ export function PlanReminderToast() {
             onClick={dismiss}
             className="flex-1 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 text-sm font-semibold text-slate-200 py-2 transition"
           >
-            Later
+            {L('Later', 'Vėliau')}
           </button>
           <button
             onClick={() => {
@@ -36,7 +37,7 @@ export function PlanReminderToast() {
             }}
             className="flex-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-sm font-bold text-white py-2 transition"
           >
-            <Icon name="✓" size="1.15em" className="icon-inline" />Done
+            <Icon name="✓" size="1.15em" className="icon-inline" />{L('Done', 'Atlikta')}
           </button>
         </div>
       </div>

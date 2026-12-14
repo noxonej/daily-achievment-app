@@ -402,8 +402,8 @@ function Squads({ pending }: { pending?: string }) {
       <h2 className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">{L('Squads', 'Komandos')}</h2>
       {!connected ? (
         <div className={card}>
-          <p className="text-sm font-bold text-white">{L(`Squads: up to ${MAX_SQUAD} friends, one streak`, `Komandos: iki ${MAX_SQUAD} draugų, vienas ugnelės ruožas`)}</p>
-          <p className="mt-1 text-xs text-slate-400">{L("The squad streak only grows when everyone does at least one quest. There's a weekly squad board and a squad feed.", 'Komandos ruožas auga tik tada, kai kiekvienas atlieka bent vieną užduotį. Yra savaitės lentelė ir komandos naujienos.')}</p>
+          <p className="text-sm font-bold text-white">{L(`Squads: up to ${MAX_SQUAD} friends, one streak`, `Komandos: iki ${MAX_SQUAD} draugų, viena bendra serija`)}</p>
+          <p className="mt-1 text-xs text-slate-400">{L("The squad streak only grows when everyone does at least one quest. There's a weekly squad board and a squad feed.", 'Komandos serija auga tik tada, kai kiekvienas atlieka bent vieną užduotį. Yra savaitės lentelė ir komandos naujienos.')}</p>
           {friendsConfigured() && auth && (
             <button className={`${primary} mt-3 w-full`} disabled={busy} onClick={() => void run(() => connectFriends(auth.account.id, auth.account.google?.email))}>
               {L('Connect with Google', 'Prisijungti su Google')}
@@ -503,7 +503,7 @@ function SquadCard({ code, onGone }: { code: string; onGone: () => void }) {
         <div className="flex-1 min-w-0">
           <p className="font-display text-lg font-bold text-white truncate">{s.name}</p>
           <p className="text-xs text-slate-400">
-            <b className="text-orange-300 tabular-nums">{s.streak.days}</b> {L('day squad streak', 'd. komandos ruožas')} · {s.streak.doneToday}/{s.streak.total} {L('done today', 'atliko šiandien')}
+            <b className="text-orange-300 tabular-nums">{s.streak.days}</b> {L('day squad streak', 'd. komandos serija')} · {s.streak.doneToday}/{s.streak.total} {L('done today', 'atliko šiandien')}
           </p>
         </div>
       </div>

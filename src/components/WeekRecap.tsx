@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { drawShareCard, shareImage } from '../lib/shareCard';
 import { rankForLevel } from '../lib/ranks';
 import { t } from '../lib/prefs';
+import { L } from '../lib/lang';
 
 /** Monday-based week keys: `offset` 0 = this week so far, -1 = last week. */
 function weekDays(offset: number): string[] {
@@ -46,25 +47,25 @@ export function WeekRecap({ offset = 0, dismissible, onDismiss }: { offset?: 0 |
     perfect >= 5 ? t('recap.great') : perfect >= 3 ? t('recap.solid') : questsDone > 0 ? t('recap.counts') : t('recap.fresh');
 
   async function share() {
-    setSharing('Making your image…');
+    setSharing(L('Making your image…', 'Kuriamas paveikslėlis…'));
     try {
       const blob = await drawShareCard({
-        title: offset === 0 ? 'My week so far' : 'My week',
+        title: offset === 0 ? L('My week so far', 'Mano savaitė iki šiol') : L('My week', 'Mano savaitė'),
         headline,
         stats: [
-          { label: 'quests done', value: String(questsDone) },
-          { label: 'perfect days', value: `${perfect}/${days.length}` },
-          { label: 'day streak', value: String(stats.currentStreak) },
-          { label: 'XP earned', value: String(xp) },
-          ...(focus > 0 ? [{ label: 'focus', value: focus >= 60 ? `${Math.round(focus / 6) / 10}h` : `${focus}m` }] : []),
-          ...(km > 0 ? [{ label: 'km run', value: String(Math.round(km * 10) / 10) }] : []),
+          { label: L('quests done', 'atlikta užduočių'), value: String(questsDone) },
+          { label: L('perfect days', 'tobulos dienos'), value: `${perfect}/${days.length}` },
+          { label: L('day streak', 'dienų serija'), value: String(stats.currentStreak) },
+          { label: L('XP earned', 'gauta XP'), value: String(xp) },
+          ...(focus > 0 ? [{ label: L('focus', 'susikaupimas'), value: focus >= 60 ? `${Math.round(focus / 6) / 10}${L('h', ' val.')}` : `${focus}${L('m', ' min.')}` }] : []),
+          ...(km > 0 ? [{ label: L('km run', 'nubėgta km'), value: String(Math.round(km * 10) / 10) }] : []),
         ],
-        footer: `Rank: ${rankForLevel(stats.level).name} · Level ${stats.level}`,
+        footer: L(`Rank: ${rankForLevel(stats.level).name} · Level ${stats.level}`, `Rangas: ${rankForLevel(stats.level).name} · ${stats.level} lygis`),
       });
-      const r = await shareImage(blob, 'squzo-week.png', 'My week on Squzo');
-      setSharing(r === 'downloaded' ? 'Saved the image. Post it to your story!' : null);
+      const r = await shareImage(blob, 'squzo-week.png', L('My week on Squzo', 'Mano savaitė su Squzo'));
+      setSharing(r === 'downloaded' ? L('Saved the image. Post it to your story!', 'Paveikslėlis išsaugotas. Įkelk jį į savo istoriją!') : null);
     } catch (e) {
-      setSharing(e instanceof Error ? e.message : 'Could not share.');
+      setSharing(e instanceof Error ? e.message : L('Could not share.', 'Nepavyko pasidalinti.'));
     }
   }
 

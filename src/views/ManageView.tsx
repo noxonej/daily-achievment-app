@@ -14,6 +14,7 @@ import { listSnapshots, readSnapshot, type Snapshot } from '../lib/safeStorage';
 import { formatDisplayDate } from '../lib/date';
 import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import { Icon } from '../components/Icon';
+import { questTitle } from '../lib/contentText';
 
 /** Quest lists (part="quests") or backups and sync (part="data"), shown inside Settings. */
 export function ManageView({ part }: { part: 'quests' | 'data' }) {
@@ -308,7 +309,7 @@ function QuestRow({
     >
       <Icon name={quest.icon} size={19} className="shrink-0 text-slate-300" />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-white truncate">{quest.title}</p>
+        <p className="text-sm font-semibold text-white truncate">{questTitle(quest)}</p>
         <div className="flex items-center gap-1.5 mt-0.5">
           <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full border ${DIFFICULTY_COLOR[quest.difficulty]}`}>
             {DIFFICULTY_LABEL[quest.difficulty]}

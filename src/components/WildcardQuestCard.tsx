@@ -8,6 +8,7 @@ import { CompleteBurst } from './fx/CompleteBurst';
 import { t } from '../lib/prefs';
 import { useApp } from '../store/AppContext';
 import { canSwapDiscover, discoverLabel } from '../lib/discover';
+import { questTitle, questDesc } from '../lib/contentText';
 
 interface WildcardQuestCardProps {
   quest: Quest;
@@ -64,9 +65,9 @@ export function WildcardQuestCard({ quest, completed, onToggle, periodKey }: Wil
               completed ? 'text-emerald-300 line-through decoration-2' : 'text-white'
             }`}
           >
-            {quest.title}
+            {questTitle(quest)}
           </p>
-          {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{quest.description}</p>}
+          {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{questDesc(quest)}</p>}
         </div>
         <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{xp} XP</span>
       </button>

@@ -1,6 +1,7 @@
 import type { AppState, PlanCategory, PlanItem, WeekdayId } from './types';
 import { addDaysToKey, parseKey, todayKey, weekKey } from './date';
 import { dateFormat, hour12, locale, weekdayName } from './locale';
+import { isLt } from './lang';
 
 export const WEEKDAYS: Array<{ id: WeekdayId; short: string; long: string }> = [
   { id: 'mon', short: 'Mon', long: 'Monday' },
@@ -339,3 +340,13 @@ export const STARTER_ROUTINES: Array<{ id: string; name: string; icon: string; b
     ),
   },
 ];
+
+/**
+ * A weekday inside a sentence (2026-12-14). English keeps "Monday". Lithuanian needs the case:
+ * 'acc' → "pirmadienį" (Suplanuok pirmadienį), 'gen' → "pirmadienio" (pirmadienio planas).
+ */
+export function weekdayIn(id: WeekdayId, c: 'acc' | 'gen'): string {
+  const name = weekdayLabel(id);
+  if (!isLt() || !/is$/i.test(name)) return name;
+  return name.toLowerCase().replace(/is$/, c === 'acc' ? 'į' : 'io');
+}

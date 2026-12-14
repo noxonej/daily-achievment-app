@@ -7,6 +7,7 @@ import { QUEST_LIBRARY, type LibraryQuest } from '../data/questLibrary';
 import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import type { Frequency } from '../lib/types';
 import { Icon } from './Icon';
+import { questTitle, questDesc } from '../lib/contentText';
 
 interface QuestLibraryModalProps {
   open: boolean;
@@ -128,8 +129,8 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
                   >
                     <Icon name={item.icon} size={19} className="shrink-0 text-slate-300" />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-white truncate">{item.title}</span>
-                      <span className="block text-xs text-slate-400 truncate">{item.description}</span>
+                      <span className="block text-sm font-semibold text-white truncate">{questTitle(item)}</span>
+                      <span className="block text-xs text-slate-400 truncate">{questDesc(item)}</span>
                       <span className="block text-[10.5px] font-semibold text-violet-300/90">
                         ~{rarityText(questRarity(item))} of people do this{proofFor(item) ? ' · asks for proof' : ''}
                       </span>

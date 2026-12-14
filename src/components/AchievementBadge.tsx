@@ -2,6 +2,7 @@ import type { Achievement } from '../lib/types';
 import { TIER_STYLES } from '../lib/achievementTiers';
 import { formatShortDate } from '../lib/date';
 import { BadgeCrest } from './BadgeCrest';
+import { contentText } from '../lib/contentText';
 
 interface AchievementBadgeProps {
   achievement: Achievement;
@@ -30,10 +31,10 @@ export function AchievementBadge({ achievement, unlockedAt, current, shineDelay 
         {tier.label}
       </p>
       <p className={`text-[13px] font-bold leading-tight mt-0.5 ${isUnlocked ? 'text-white' : 'text-slate-400'}`}>
-        {achievement.title}
+        {contentText(achievement.title)}
       </p>
       <p className={`text-[11px] mt-1 leading-snug ${isUnlocked ? 'text-slate-400' : 'text-slate-500'}`}>
-        {achievement.description}
+        {contentText(achievement.description)}
       </p>
 
       {isUnlocked && unlockedAt ? (

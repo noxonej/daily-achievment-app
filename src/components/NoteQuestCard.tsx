@@ -9,6 +9,7 @@ import { questReward } from '../lib/rewards';
 import { Icon } from './Icon';
 import { CompleteBurst } from './fx/CompleteBurst';
 import { checkNote, noteRule, splitEntries } from '../lib/questRules';
+import { questTitle, questDesc, questDetails } from '../lib/contentText';
 
 const LIST_PLACEHOLDERS = ['Something that made you smile', 'Someone who helped you', 'A small win today', 'Something you learned', 'Something you have'];
 
@@ -74,13 +75,13 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
         </div>
         <div className="min-w-0 flex-1">
           <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>
-            {quest.title}
+            {questTitle(quest)}
           </p>
-          {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{quest.description}</p>}
+          {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{questDesc(quest)}</p>}
           <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
-              <InfoDisclosure text={quest.details} />
+              <InfoDisclosure text={questDetails(quest)!} />
             </div>
           )}
         </div>

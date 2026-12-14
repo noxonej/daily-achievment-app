@@ -5,6 +5,7 @@ import type { Quest } from '../lib/types';
 import { PROOF_BONUS, fieldOk, joinAnswers, proofFor } from '../lib/proof';
 import { questRarity, rarityText } from '../lib/rarity';
 import { L } from '../lib/lang';
+import { questTitle } from '../lib/contentText';
 
 /**
  * Proof before (or right after) a quest counts: questions that match the quest ("What did you
@@ -40,7 +41,7 @@ export function ProofSheet({
               <Icon name={quest.icon} size={22} />
             </span>
             <div className="min-w-0">
-              <p className="font-semibold text-white truncate">{quest.title}</p>
+              <p className="font-semibold text-white truncate">{questTitle(quest)}</p>
               <p className="text-xs text-violet-200">
                 <Icon name="👥" size={11} className="icon-inline" />
                 {pct < 10

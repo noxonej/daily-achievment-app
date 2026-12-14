@@ -55,6 +55,7 @@ import { RewardTiles } from '../components/today/RewardTiles';
 import { BoostChips } from '../components/today/Boosts';
 import { opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
+import { questTitle } from '../lib/contentText';
 
 function greeting(d: Date = new Date()): string {
   const h = d.getHours();
@@ -461,7 +462,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {!simple && (
         <div className="text-center text-xs text-slate-500 pt-1">
-          Level {stats.level} · {stats.totalQuestsCompleted} quests completed all-time
+          {L(`Level ${stats.level} · ${stats.totalQuestsCompleted} quests completed all-time`, `${stats.level} lygis · iš viso atlikta užduočių: ${stats.totalQuestsCompleted}`)}
         </div>
       )}
 
@@ -515,8 +516,8 @@ function SkippedQuest({ quest }: { quest: { title: string; icon: string } }) {
         <Icon name="⏭" size={18} />
       </span>
       <span className="flex-1 min-w-0">
-        <span className="block text-[15px] font-semibold text-slate-400 line-through truncate">{quest.title}</span>
-        <span className="block text-xs text-teal-300">Skipped with a Skip Pass · streak safe</span>
+        <span className="block text-[15px] font-semibold text-slate-400 line-through truncate">{questTitle(quest)}</span>
+        <span className="block text-xs text-teal-300">{L('Skipped with a Skip Pass · streak safe', 'Praleista su praleidimo bilietu · serija saugi')}</span>
       </span>
     </div>
   );
