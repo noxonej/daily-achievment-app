@@ -84,9 +84,16 @@ export default function App() {
   useInviteEngine(auth?.account.id ?? null, state, dispatch);
   const wardrobeOpen = useWardrobeOpen();
   const settingsPage = useSettingsPage();
-  // Fetch the lazy screens in the background so they're cached for offline use.
+  // Fetch the lazy screens in the background so they're cached for offline use. Waits until the
+  // opening logo is gone and the phone is idle: loading them mid-intro made the logo stutter.
   useEffect(() => {
+    let idle = 0;
     const t = setTimeout(() => {
+      const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(load, { timeout: 2000 });
+      else load();
+    }, 3000);
+    const load = () => {
       void import('./views/PlanView');
       void import('./views/MoneyView');
       void import('./views/QuestsView');
@@ -96,8 +103,11 @@ export default function App() {
       void import('./components/SettingsScreen');
       void import('./components/Wardrobe');
       void import('./components/Onboarding');
-    }, 1200);
-    return () => clearTimeout(t);
+    };
+    return () => {
+      clearTimeout(t);
+      if (idle) (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(idle);
+    };
   }, []);
   // The launch animation is for returning users; someone finishing setup has just seen the logo.
   const [launchedOnboarded] = useState(() => state.onboarded);
