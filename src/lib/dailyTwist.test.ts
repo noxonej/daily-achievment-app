@@ -62,3 +62,27 @@ describe('Daily Money rotation', () => {
     expect(applyDailyTwists([own], '2026-12-14')[0]).toBe(own);
   });
 });
+
+describe('Weekly rotation', () => {
+  const wk = { id: 'w1', title: 'Deep clean your space', description: 'A proper clean.', frequency: 'weekly', difficulty: 'medium', icon: '🧽', category: 'Life', xp: 30 } as unknown as Quest;
+
+  it('stays the same all week', () => {
+    const week = ['2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20'];
+    let q = wk;
+    const titles = week.map((d) => (q = applyDailyTwists([q], d)[0]).title);
+    expect(new Set(titles).size).toBe(1);
+  });
+
+  it('changes every week and comes back to the usual title', () => {
+    const mondays = Array.from({ length: 8 }, (_, i) => { const d = new Date(Date.UTC(2026, 11, 14 + i * 7)); return d.toISOString().slice(0, 10); });
+    const titles = mondays.map((d) => applyDailyTwists([wk], d)[0].title);
+    for (let i = 1; i < titles.length; i++) expect(titles[i]).not.toBe(titles[i - 1]);
+    expect(titles).toContain('Deep clean your space');
+    for (const d of mondays) expect(untwisted(applyDailyTwists([wk], d)[0]).title).toBe('Deep clean your space');
+  });
+
+  it('leaves weekly quests without versions alone', () => {
+    const other = { ...wk, title: 'Change your bedsheets' } as Quest;
+    expect(applyDailyTwists([other], '2026-12-14')[0]).toBe(other);
+  });
+});

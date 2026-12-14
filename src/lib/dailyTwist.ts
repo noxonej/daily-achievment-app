@@ -1,5 +1,6 @@
 import type { Quest } from './types';
 import { hashString } from './hash';
+import { parseKey, weekKey } from './date';
 
 /**
  * Daily twists: some days a built-in daily quest asks for a little more, a little less, or
@@ -141,6 +142,90 @@ const ROTATE: Record<string, Twist[]> = {
   ],
 };
 
+/**
+ * Weekly quests get a new version every week (2026-12-14, Jonas: "weekly has to change a bit too").
+ * Same idea as ROTATE: in order, the usual title once per round, never the same two weeks running.
+ * The version is fixed for the whole week, so a weekly quest you're halfway through doesn't change.
+ */
+const WEEKLY_ROTATE: Record<string, Twist[]> = {
+  // Built-in weekly quests
+  'Finish a book chapter set': [
+    { title: 'Read 3 chapters of your book this week', description: 'A few pages every evening gets you there.' },
+    { title: 'Finish a book chapter set, then tell someone about it', description: 'Explaining what you read makes it stick.' },
+    { title: 'Read 3 chapters and write the best idea down', description: 'One line per chapter: what will you remember?' },
+  ],
+  'Deep clean your space': [
+    { title: 'Deep clean your room: under the bed too', description: 'The places you usually skip. Floors, corners, shelves.' },
+    { title: 'Deep clean and clear out 10 things', description: 'Clean properly, and give away or bin 10 things you never use.' },
+    { title: 'Deep clean your desk and your bag', description: 'Every drawer, every pocket. Start the next week fresh.' },
+  ],
+  'Connect with someone': [
+    { title: 'Meet a friend in person this week', description: 'Not just messages: a walk, a game, food together.' },
+    { title: 'Call a family member for 10 minutes', description: 'A grandparent, an aunt, a cousin. Ask about their week.' },
+    { title: 'Reconnect with someone you lost touch with', description: 'A friend from an old class or team. Just say hi.' },
+  ],
+  'Plan next week': [
+    { title: 'Plan next week: pick your 3 big wins', description: 'What would make next week a great one? Write them down.' },
+    { title: 'Plan next week: put workouts in the calendar', description: 'Pick the days and times now, so you don\'t have to decide later.' },
+    { title: 'Plan next week: look back first', description: 'What went well this week, what didn\'t, then plan the next one.' },
+  ],
+  'Workout 3 times': [
+    { title: 'Workout 3 times: try one new exercise', description: 'Three workouts, and one of them has something you have never done.' },
+    { title: 'Workout 3 times: one outside', description: 'A run, a park workout, a sport. Fresh air counts.' },
+    { title: 'Workout 3 times with a friend once', description: 'Training together is more fun and harder to skip.' },
+  ],
+  'Step outside your comfort zone': [
+    { title: 'Talk to someone you never talk to', description: 'At school, work or training. A question is enough.' },
+    { title: 'Try something you are bad at', description: 'A new sport, an instrument, a skill. Being a beginner is brave.' },
+    { title: 'Speak up once in front of a group', description: 'A question in class, an idea at practice, a short talk.' },
+  ],
+  'Run 5 km this week': [
+    { title: 'Run 5 km this week in 2 runs or more', description: 'Split it up. Every tracked run counts.' },
+    { title: 'Run 5 km this week: one run without stopping', description: 'Pick an easy pace you can hold the whole time.' },
+    { title: 'Run 5 km this week on a new route', description: 'A new park, a new street. Explore while you run.' },
+  ],
+  // Weekly quests from the library
+  'Review your budget': [
+    { title: 'Review your budget: find your biggest spend', description: 'What took the most money this week? Was it worth it?' },
+    { title: 'Review your budget: count the small buys', description: 'Snacks, drinks, apps. Add them up. Small buys add up fast.' },
+    { title: 'Review your budget and set next week\'s limit', description: 'Look back, then pick a number for next week.' },
+  ],
+  'Move money to savings': [
+    { title: 'Move 10% of this week\'s money to savings', description: 'Pay yourself first, before you spend.' },
+    { title: 'Move money to savings for your goal', description: 'Check how close your savings goal is after.' },
+    { title: 'Move money to savings, a bit more than last week', description: 'Even 50 cents more. Growing the habit counts.' },
+  ],
+  'Work out 4 times this week': [
+    { title: 'Work out 4 times: one of them a sport', description: 'Football, basketball, swimming, anything with a game in it.' },
+    { title: 'Work out 4 times: two mornings', description: 'Two of them before school or work.' },
+    { title: 'Work out 4 times: track every session', description: 'Log them in the app so you see your week.' },
+  ],
+  'Earn some money': [
+    { title: 'Earn some money: sell one thing you don\'t use', description: 'Clothes, games, gadgets. Ask a parent before posting it.' },
+    { title: 'Earn some money: offer a small job', description: 'Car wash, dog walk, help a neighbour. Ask, then do it well.' },
+    { title: 'Earn some money with a skill', description: 'Tutoring, editing, fixing a phone setting. Skills pay.' },
+  ],
+  'Weekly retrospective': [
+    { title: 'Weekly retrospective: 3 wins, 1 lesson', description: 'Write them down. Wins first.' },
+    { title: 'Weekly retrospective: what to stop doing', description: 'One thing that wasted your time this week.' },
+    { title: 'Weekly retrospective: rate your week 1 to 10', description: 'Then write what would make next week one point higher.' },
+  ],
+};
+
+/** Weeks counted from a fixed point, for a YYYY-MM-DD key. */
+function weekNumber(date: string): number {
+  return Math.floor((dayNumber(date) + 3) / 7); // 1970-01-01 was a Thursday: +3 starts weeks on Monday
+}
+
+/** This week's version of a weekly quest, or null for its usual title. */
+export function weeklyTwistFor(baseTitle: string, questId: string, date: string): Twist | null {
+  const turns = WEEKLY_ROTATE[baseTitle];
+  if (!turns) return null;
+  const n = turns.length + 1;
+  const slot = (weekNumber(date) + (hashString(`rotate-w|${questId}`) % n)) % n;
+  return slot < turns.length ? turns[slot] : null;
+}
+
 /** Days since 1970 for a YYYY-MM-DD key (the same everywhere). */
 function dayNumber(date: string): number {
   const [y, m, d] = date.split('-').map(Number);
@@ -204,14 +289,18 @@ function repaired(q: Quest): Quest {
 /** Puts today's twist on every built-in daily quest that has one, and takes yesterday's off. */
 export function applyDailyTwists(quests: Quest[], date: string): Quest[] {
   let changed = false;
+  const week = weekKey(parseKey(date));
   const next = quests.map((q) => {
-    if (q.twist?.date === date) return q;
+    // Daily twists are stamped with the day, weekly ones with the week.
+    const stamp = q.frequency === 'weekly' ? week : date;
+    if (q.twist?.date === stamp) return q;
     const base = repaired(untwisted(q));
-    if (base.custom || base.frequency !== 'daily' || base.wildcardDate) {
+    const weekly = base.frequency === 'weekly' && !!WEEKLY_ROTATE[base.title];
+    if (base.custom || (base.frequency !== 'daily' && !weekly) || base.wildcardDate || base.wildcardWeekKey || base.gen) {
       if (base !== q) changed = true;
       return base;
     }
-    const t = twistFor(base.title, base.id, date);
+    const t = weekly ? weeklyTwistFor(base.title, base.id, date) : twistFor(base.title, base.id, date);
     if (!t) {
       if (base !== q) changed = true;
       return base;
@@ -224,7 +313,7 @@ export function applyDailyTwists(quests: Quest[], date: string): Quest[] {
       measure: base.measure && t.target !== undefined ? { ...base.measure, target: t.target } : base.measure,
       noteList: t.noteList ?? base.noteList,
       twist: {
-        date,
+        date: weekly ? week : date,
         baseTitle: base.title,
         baseDescription: base.description,
         baseTarget: base.measure && t.target !== undefined ? base.measure.target : undefined,
