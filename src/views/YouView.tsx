@@ -20,7 +20,6 @@ import { DiaryView } from './DiaryView';
 import { FriendsView } from './FriendsView';
 import { ShowcaseEditor } from '../components/ShowcaseView';
 import { SquadsView } from './SquadsView';
-import { L } from '../lib/lang';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { useIntent } from '../lib/intents';
 import { useFriends } from '../lib/friends';
@@ -30,6 +29,7 @@ import { wardrobe } from '../lib/wardrobe';
 import { levelFromTotalXp, titleForLevel } from '../lib/xp';
 import { MAX_SHIELDS, SHIELD_PRICE } from '../lib/stats';
 import { seasonLabel, seasonTheme } from '../lib/seasons';
+import { L, Lp } from '../lib/lang';
 
 type Section = 'stats' | 'badges' | 'friends' | 'squads' | 'diary';
 
@@ -114,19 +114,19 @@ export function YouView() {
               {(state.streakShields ?? 0) > 0 && (
                 <span className="pc-pill flex items-center gap-1 rounded-full px-2.5 py-1">
                   <Icon name="🛡" size={12} />
-                  {state.streakShields} streak {state.streakShields === 1 ? 'shield' : 'shields'}
+                  {state.streakShields} {Lp(state.streakShields ?? 0, ['streak shield', 'streak shields'], ['serijos skydas', 'serijos skydai', 'serijos skydų'])}
                 </span>
               )}
               {(state.questSwaps ?? 0) > 0 && (
                 <span className="pc-pill flex items-center gap-1 rounded-full px-2.5 py-1">
                   <Icon name="🔁" size={12} />
-                  {state.questSwaps} quest {state.questSwaps === 1 ? 'swap' : 'swaps'}
+                  {state.questSwaps} {Lp(state.questSwaps ?? 0, ['quest swap', 'quest swaps'], ['užduoties keitimas', 'užduoties keitimai', 'užduoties keitimų'])}
                 </span>
               )}
               {(state.skipPasses ?? 0) > 0 && (
                 <span className="pc-pill flex items-center gap-1 rounded-full px-2.5 py-1">
                   <Icon name="⏭" size={12} />
-                  {state.skipPasses} skip {state.skipPasses === 1 ? 'pass' : 'passes'}
+                  {state.skipPasses} {Lp(state.skipPasses ?? 0, ['skip pass', 'skip passes'], ['praleidimo bilietas', 'praleidimo bilietai', 'praleidimo bilietų'])}
                 </span>
               )}
             </div>
@@ -150,8 +150,8 @@ export function YouView() {
               <span className="flex items-center gap-2">
                 <Icon name="🛡" size={16} />
                 <span>
-                  <span className="block font-bold">Protect your {stats.currentStreak}-day streak</span>
-                  <span className="block opacity-70">A shield saves it if you miss a day ({shields}/{MAX_SHIELDS})</span>
+                  <span className="block font-bold">{L(`Protect your ${stats.currentStreak}-day streak`, `Apsaugok savo ${stats.currentStreak} d. seriją`)}</span>
+                  <span className="block opacity-70">{L(`A shield saves it if you miss a day (${shields}/${MAX_SHIELDS})`, `Skydas ją išsaugos, jei praleisi dieną (${shields}/${MAX_SHIELDS})`)}</span>
                 </span>
               </span>
               <span className="flex items-center gap-1 font-bold whitespace-nowrap">

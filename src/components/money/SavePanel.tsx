@@ -4,6 +4,7 @@ import { suggestedSaveRate } from '../../lib/moneyPlan';
 import { billsPerMonth } from '../../lib/moneyTips';
 import { Icon } from '../Icon';
 import { card, primaryBtn, useMoney } from './ui';
+import { L } from '../../lib/lang';
 
 type Target = 'money-plan' | 'budget' | 'bills' | 'wishlist';
 
@@ -14,7 +15,7 @@ export function SavePanel({ onGo }: { onGo: (target: Target) => void }) {
       <ModePicker onGo={onGo} />
       <Methods onGo={onGo} />
       <ScamCard />
-      <p className="text-[11px] text-slate-500 px-1">General money education, not financial advice for your situation.</p>
+      <p className="text-[11px] text-slate-500 px-1">{L('General money education, not financial advice for your situation.', 'Bendras finansinis švietimas, ne finansinis patarimas tavo situacijai.')}</p>
     </div>
   );
 }
@@ -33,10 +34,10 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
     <section className={`${card} p-5`}>
       <p className="text-sm font-semibold text-white">
         <Icon name="🧭" size="1.15em" className="icon-inline text-amber-300" />
-        Your money mode
+        {L('Your money mode', 'Tavo pinigų režimas')}
       </p>
-      <p className="text-xs text-slate-400 mt-0.5">What should your money focus on right now? You can change it any time.</p>
-      <div className="mt-3 grid grid-cols-2 min-[400px]:grid-cols-3 gap-2" role="radiogroup" aria-label="Money mode">
+      <p className="text-xs text-slate-400 mt-0.5">{L('What should your money focus on right now? You can change it any time.', 'Kam dabar turėtų būti skirti tavo pinigai? Gali pakeisti bet kada.')}</p>
+      <div className="mt-3 grid grid-cols-2 min-[400px]:grid-cols-3 gap-2" role="radiogroup" aria-label={L('Money mode', 'Pinigų režimas')}>
         {MONEY_MODES.map((m) => {
           const on = picked === m.id;
           return (
@@ -49,7 +50,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
             >
               <Icon name={m.icon} size={18} className={on ? 'text-amber-300' : 'text-slate-300'} />
               <span className="block text-sm font-bold text-white mt-1 leading-tight">{m.label}</span>
-              {current === m.id && <span className="absolute top-1.5 right-1.5 text-[9px] font-black uppercase text-emerald-300">Now</span>}
+              {current === m.id && <span className="absolute top-1.5 right-1.5 text-[9px] font-black uppercase text-emerald-300">{L('Now', 'Dabar')}</span>}
             </button>
           );
         })}
@@ -58,7 +59,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
       <div key={picked} className="mt-4 rounded-xl bg-black/20 border border-white/[0.06] p-4 animate-view-in">
         <p className="font-display font-bold text-white">{info.tagline}</p>
         <p className="text-sm text-emerald-300 font-semibold mt-1">
-          Save {Math.round(rate * 100)}% first{monthly ? ` = ${fmt(Math.round(monthly * rate))} a month` : ''}
+          {L('Save', 'Pirma atidėk')} {Math.round(rate * 100)}{L('% first', '%')}{monthly ? ` = ${fmt(Math.round(monthly * rate))} a month` : ''}
         </p>
         <ul className="mt-2.5 space-y-1.5">
           {info.focus.map((f) => (
@@ -78,7 +79,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
       </button>
       {!monthly && (
         <button onClick={() => onGo('money-plan')} className="mt-2 w-full text-center text-xs font-semibold text-amber-300">
-          Add your monthly money to see amounts →
+          {L('Add your monthly money to see amounts →', 'Pridėk mėnesio pinigus, kad matytum sumas →')}
         </button>
       )}
     </section>
@@ -114,9 +115,9 @@ function Methods({ onGo }: { onGo: (t: Target) => void }) {
       <div className="px-5 pt-4 pb-2">
         <p className="text-sm font-semibold text-white">
           <Icon name="🐷" size="1.15em" className="icon-inline text-emerald-300" />
-          Proven ways to save
+          {L('Proven ways to save', 'Patikrinti taupymo būdai')}
         </p>
-        <p className="text-xs text-slate-400 mt-0.5">Simple methods that really work. Tap one to read more.</p>
+        <p className="text-xs text-slate-400 mt-0.5">{L('Simple methods that really work. Tap one to read more.', 'Paprasti būdai, kurie tikrai veikia. Bakstelėk ir skaityk daugiau.')}</p>
       </div>
       <ul className="divide-y divide-white/[0.06]">
         {SAVING_METHODS.map((m) => {
@@ -144,7 +145,7 @@ function Methods({ onGo }: { onGo: (t: Target) => void }) {
                       disabled={already}
                       className="mt-2.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 disabled:opacity-60 px-3 py-1.5 text-sm font-bold text-emerald-200"
                     >
-                      {already ? (goalName ? 'Added to your goals ✓' : 'Done ✓') : m.actionLabel}
+                      {already ? (goalName ? L('Added to your goals ✓', 'Pridėta prie tavo tikslų ✓') : 'Done ✓') : m.actionLabel}
                     </button>
                   )}
                 </div>
@@ -162,9 +163,9 @@ function ScamCard() {
     <section className="rounded-2xl border border-red-400/30 bg-red-500/[0.06] p-5">
       <p className="text-sm font-semibold text-white">
         <Icon name="⚠" size="1.15em" className="icon-inline text-red-300" />
-        Scam red flags
+        {L('Scam red flags', 'Sukčiavimo požymiai')}
       </p>
-      <p className="text-xs text-slate-400 mt-0.5">See one of these? Stop, and ask someone you trust before you pay anything.</p>
+      <p className="text-xs text-slate-400 mt-0.5">{L('See one of these? Stop, and ask someone you trust before you pay anything.', 'Pastebėjai kurį nors? Sustok ir pasitark su žmogumi, kuriuo pasitiki, prieš ką nors mokėdamas.')}</p>
       <ul className="mt-3 space-y-1.5">
         {SCAM_FLAGS.map((f) => (
           <li key={f} className="flex gap-2 text-[13px] text-slate-300 leading-relaxed">

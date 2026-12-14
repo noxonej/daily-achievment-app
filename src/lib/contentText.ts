@@ -39,6 +39,12 @@ const UNIT_LT: Record<string, [string, string, string]> = {
   workouts: ['treniruotė', 'treniruotės', 'treniruočių'],
   lessons: ['pamoka', 'pamokos', 'pamokų'],
   steps: ['žingsnis', 'žingsniai', 'žingsnių'],
+  words: ['žodis', 'žodžiai', 'žodžių'],
+  practices: ['repeticija', 'repeticijos', 'repeticijų'],
+  meals: ['patiekalas', 'patiekalai', 'patiekalų'],
+  friends: ['draugas', 'draugai', 'draugų'],
+  places: ['vieta', 'vietos', 'vietų'],
+  'x 10 saved': ['× 10 sutaupyta', '× 10 sutaupyta', '× 10 sutaupyta'],
 };
 
 /** A goal's unit in the app's language, in the right form for `n` ("12 books" / "12 knygų"). */

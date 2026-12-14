@@ -19,6 +19,12 @@ import {
   weekdayLabel,
   weekdayOfDate,
   weekdayShort,
+  categoryLabel,
+  localDays,
+  planText,
+  routineBlurb,
+  routineName,
+  weekdayIn,
 } from '../lib/weekPlan';
 import { addDaysToKey, parseKey, todayKey } from '../lib/date';
 import { locale } from '../lib/locale';
@@ -32,6 +38,7 @@ import {
 import { Modal } from '../components/Modal';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon } from '../components/Icon';
+import { L, Lp } from '../lib/lang';
 
 type Mode = 'day' | 'week';
 
@@ -62,9 +69,9 @@ export function PlanView({ onBack }: { onBack?: () => void } = {}) {
         <div className="min-w-0">
           <PageHeader
             back={onBack ? { label: t('nav.today'), onClick: onBack } : undefined}
-            eyebrow="Your routine"
+            eyebrow={L('Your routine', 'Tavo dienotvarkė')}
             title={t('plan.title')}
-            info={{ title: 'Your week, Monday to Sunday', text: 'Add what you do each day, like 7:00 Wake up. It repeats every week, and you tick things off as you do them. For a one-time thing, like the dentist, choose Only once: it disappears after that day.' }}
+            info={{ title: L('Your week, Monday to Sunday', 'Tavo savaitė nuo pirmadienio iki sekmadienio'), text: L('Add what you do each day, like 7:00 Wake up. It repeats every week, and you tick things off as you do them. For a one-time thing, like the dentist, choose Only once: it disappears after that day.', 'Pridėk, ką darai kiekvieną dieną, pvz. 7:00 Keltis. Tai kartojasi kas savaitę, o atlikus pasižymi. Vienkartiniam dalykui, pvz. odontologui, pasirink „Tik kartą“: jis dings po tos dienos.') }}
           />
         </div>
         <div className="seg shrink-0 grid grid-cols-2 rounded-full bg-white/[0.05] p-1 text-sm font-semibold">
@@ -88,18 +95,18 @@ export function PlanView({ onBack }: { onBack?: () => void } = {}) {
           className="plan-feature relative overflow-hidden w-full rounded-[28px] p-5 text-left transition active:scale-[0.99]"
         >
           <span className="absolute -right-6 -top-8 w-40 h-40 rounded-full bg-[#f3d9b5]/20 blur-2xl" aria-hidden="true" />
-          <span className="relative block text-[11px] font-bold uppercase tracking-[0.14em] text-[#f3e2cc]/70">Start here</span>
-          <span className="relative block mt-1 font-display text-[24px] leading-tight font-medium text-[#fbf3e8] max-w-[16rem]">Pick a ready-made routine</span>
+          <span className="relative block text-[11px] font-bold uppercase tracking-[0.14em] text-[#f3e2cc]/70">{L('Start here', 'Pradėk čia')}</span>
+          <span className="relative block mt-1 font-display text-[24px] leading-tight font-medium text-[#fbf3e8] max-w-[16rem]">{L('Pick a ready-made routine', 'Pasirink paruoštą dienotvarkę')}</span>
           <span className="relative mt-3 flex items-end justify-between gap-3">
-            <span className="text-[13px] text-[#f3e2cc]/75 max-w-[15rem]">Student, gym, side hustle, calm and more. Change anything you like.</span>
+            <span className="text-[13px] text-[#f3e2cc]/75 max-w-[15rem]">{L('Student, gym, side hustle, calm and more. Change anything you like.', 'Moksleivis, sporto salė, šalutinis verslas, ramybė ir kt. Keisk ką tik nori.')}</span>
             <span className="shrink-0 w-10 h-10 rounded-full bg-[#f3e2cc] text-[#2a1d12] flex items-center justify-center"><Icon name="›" size={20} /></span>
           </span>
         </button>
       ) : (
         <div className="flex flex-wrap gap-2">
-          <ToolbarButton onClick={() => setEventOpen(true)}><Icon name="📆" size="1.15em" className="icon-inline" />One-time event</ToolbarButton>
-          <ToolbarButton onClick={() => setRemindersOpen(true)}><Icon name="🔔" size="1.15em" className="icon-inline" />Reminders</ToolbarButton>
-          <ToolbarButton onClick={() => setStarterOpen(true)}><Icon name="✨" size="1.15em" className="icon-inline" />Routines</ToolbarButton>
+          <ToolbarButton onClick={() => setEventOpen(true)}><Icon name="📆" size="1.15em" className="icon-inline" />{L('One-time event', 'Vienkartinis įvykis')}</ToolbarButton>
+          <ToolbarButton onClick={() => setRemindersOpen(true)}><Icon name="🔔" size="1.15em" className="icon-inline" />{L('Reminders', 'Priminimai')}</ToolbarButton>
+          <ToolbarButton onClick={() => setStarterOpen(true)}><Icon name="✨" size="1.15em" className="icon-inline" />{L('Routines', 'Dienotvarkės')}</ToolbarButton>
           <CategoryLegend />
         </div>
       )}
@@ -139,7 +146,7 @@ function CategoryLegend() {
       {PLAN_CATEGORIES.map((c) => (
         <span key={c.id} className="flex items-center gap-1.5">
           <span className={`w-2 h-2 rounded-full ${c.dot}`} />
-          {c.label}
+          {categoryLabel(c)}
         </span>
       ))}
     </div>
@@ -148,7 +155,7 @@ function CategoryLegend() {
 
 function CategoryPicker({ value, onChange }: { value?: PlanCategory; onChange: (c?: PlanCategory) => void }) {
   return (
-    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Category">
+    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={L('Category', 'Kategorija')}>
       {PLAN_CATEGORIES.map((c) => {
         const on = value === c.id;
         return (
@@ -163,7 +170,7 @@ function CategoryPicker({ value, onChange }: { value?: PlanCategory; onChange: (
             }`}
           >
             <span className={`w-2 h-2 rounded-full ${c.dot}`} />
-            {c.label}
+            {categoryLabel(c)}
           </button>
         );
       })}
@@ -177,8 +184,8 @@ function StarterModal({ open, emptyDays, onClose }: { open: boolean; emptyDays: 
   const [pick, setPick] = useState(STARTER_ROUTINES[0].id);
   const routine = STARTER_ROUTINES.find((r) => r.id === pick) ?? STARTER_ROUTINES[0];
   return (
-    <Modal open={open} onClose={onClose} title="Starter routines">
-      <p className="text-sm text-slate-300 mb-3">Pick the week that sounds most like you.</p>
+    <Modal open={open} onClose={onClose} title={L('Starter routines', 'Paruoštos dienotvarkės')}>
+      <p className="text-sm text-slate-300 mb-3">{L('Pick the week that sounds most like you.', 'Pasirink savaitę, kuri labiausiai tinka tau.')}</p>
       <div className="flex flex-wrap gap-2 mb-3">
         {STARTER_ROUTINES.map((r) => (
           <button
@@ -190,46 +197,46 @@ function StarterModal({ open, emptyDays, onClose }: { open: boolean; emptyDays: 
             }`}
           >
             <Icon name={r.icon} size={14} className="shrink-0" />
-            {r.name}
+            {routineName(r)}
           </button>
         ))}
       </div>
       <p className="text-sm text-slate-300 mb-3">
-        {routine.blurb}
-        {!all && emptyDays.length > 0 && ` "Fill empty days" adds it only to ${emptyDays.map(weekdayLabel).join(', ')}; days you've planned stay as they are.`}
+        {routineBlurb(routine)}
+        {!all && emptyDays.length > 0 && L(` "Fill empty days" adds it only to ${emptyDays.map(weekdayLabel).join(', ')}; days you've planned stay as they are.`, ` „Užpildyti tuščias dienas“ prideda ją tik ${emptyDays.map(weekdayLabel).join(', ')}; suplanuotos dienos lieka kaip buvo.`)}
       </p>
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 mb-5 space-y-1.5 max-h-56 overflow-y-auto">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Monday–Friday sample</p>
+        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{L('Monday–Friday sample', 'Pirmadienio–penktadienio pavyzdys')}</p>
         {routine.days.mon.map((i) => (
           <div key={i.text} className="flex items-center gap-2.5 text-sm">
             <span className={`w-2 h-2 rounded-full shrink-0 ${planCategory(i.category)?.dot ?? 'bg-slate-600'}`} />
             <span className="w-16 shrink-0 text-xs font-bold tabular-nums text-amber-300">{formatPlanTime(i.time!)}</span>
-            <span className="min-w-0 text-slate-200">{i.text}</span>
+            <span className="min-w-0 text-slate-200">{planText(i.text)}</span>
           </div>
         ))}
       </div>
-      <p className="text-xs text-slate-500 mb-4">You can edit, delete, or add to anything afterwards. It's just a starting point.</p>
+      <p className="text-xs text-slate-500 mb-4">{L('You can edit, delete, or add to anything afterwards. It\'s just a starting point.', 'Vėliau viską gali keisti, trinti ar papildyti. Tai tik pradžia.')}</p>
       <div className="space-y-2">
         {(all || emptyDays.length > 0) && (
           <button
             onClick={() => {
-              dispatch({ type: 'PLAN_LOAD_STARTER', days: routine.days });
+              dispatch({ type: 'PLAN_LOAD_STARTER', days: localDays(routine.days) });
               onClose();
             }}
             className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 transition active:scale-[0.98]"
           >
-            {all ? `Use the ${routine.name} week` : `Fill ${emptyDays.length} empty ${emptyDays.length === 1 ? 'day' : 'days'}`}
+            {all ? L(`Use the ${routine.name} week`, `Naudoti „${routineName(routine)}“ savaitę`) : L(`Fill ${emptyDays.length} empty ${emptyDays.length === 1 ? 'day' : 'days'}`, `Užpildyti ${emptyDays.length} ${Lp(emptyDays.length, ['day', 'days'], ['tuščią dieną', 'tuščias dienas', 'tuščių dienų'])}`)}
           </button>
         )}
         {!all && (
           <button
             onClick={() => {
-              undoable({ type: 'PLAN_LOAD_STARTER', days: routine.days, replace: true }, `Your week is now ${routine.name}`);
+              undoable({ type: 'PLAN_LOAD_STARTER', days: localDays(routine.days), replace: true }, L(`Your week is now ${routine.name}`, `Tavo savaitė dabar „${routineName(routine)}“`));
               onClose();
             }}
             className="w-full rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold py-3 transition active:scale-[0.98]"
           >
-            Replace my whole week with {routine.name}
+            {L(`Replace my whole week with ${routine.name}`, `Pakeisti visą savaitę į „${routineName(routine)}“`)}
           </button>
         )}
       </div>
@@ -258,17 +265,16 @@ function RemindersModal({ open, onClose }: { open: boolean; onClose: () => void 
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Reminders">
+    <Modal open={open} onClose={onClose} title={L('Reminders', 'Priminimai')}>
       <div className="space-y-5">
         <section>
-          <p className="text-sm font-bold text-white">Phone alarms (recommended)</p>
+          <p className="text-sm font-bold text-white">{L('Phone alarms (recommended)', 'Telefono priminimai (rekomenduojama)')}</p>
           <p className="text-sm text-slate-400 mt-1">
-            Adds every timed item to your phone's calendar as a weekly repeating event with an alert, so your phone reminds
-            you even when this app is closed.
+            {L('Adds every timed item to your phone\'s calendar as a weekly repeating event with an alert, so your phone reminds you even when this app is closed.', 'Kiekvieną įrašą su laiku prideda į telefono kalendorių kaip kas savaitę pasikartojantį įvykį su priminimu, todėl telefonas primins net uždarius programėlę.')}
           </p>
           <div className="flex items-center gap-2 mt-3">
             <label htmlFor="remind-before" className="text-sm text-slate-300">
-              Remind me
+              {L('Remind me', 'Priminti')}
             </label>
             <select
               id="remind-before"
@@ -276,11 +282,11 @@ function RemindersModal({ open, onClose }: { open: boolean; onClose: () => void 
               onChange={(e) => setBefore(Number(e.target.value))}
               className="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-sm text-white focus:outline-none focus:border-amber-400/60"
             >
-              <option value={0}>at the time</option>
-              <option value={5}>5 min before</option>
-              <option value={10}>10 min before</option>
-              <option value={15}>15 min before</option>
-              <option value={30}>30 min before</option>
+              <option value={0}>{L('at the time', 'tuo metu')}</option>
+              <option value={5}>{L('5 min before', 'prieš 5 min')}</option>
+              <option value={10}>{L('10 min before', 'prieš 10 min')}</option>
+              <option value={15}>{L('15 min before', 'prieš 15 min')}</option>
+              <option value={30}>{L('30 min before', 'prieš 30 min')}</option>
             </select>
           </div>
           <button
@@ -288,29 +294,29 @@ function RemindersModal({ open, onClose }: { open: boolean; onClose: () => void 
             onClick={() => downloadPlanIcs(state, before)}
             className="mt-3 w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
           >
-            {timed === 0 ? 'Add times to your items first' : `Add ${timed} reminders to my calendar`}
+            {timed === 0 ? L('Add times to your items first', 'Pirma pridėk įrašams laiką') : `Add ${timed} reminders to my calendar`}
           </button>
           <ul className="text-xs text-slate-500 mt-2.5 space-y-1 list-disc pl-4">
-            <li>iPhone: tap “Add All” when Calendar opens.</li>
-            <li>Android: open the downloaded file with Google Calendar, or import it at calendar.google.com → Settings → Import.</li>
-            <li>Changed your plan? Delete the old “Week Plan” events and add them again, so you don't get double alerts.</li>
+            <li>{L('iPhone: tap “Add All” when Calendar opens.', 'iPhone: atsidarius Kalendoriui bakstelėk „Pridėti visus“.')}</li>
+            <li>{L('Android: open the downloaded file with Google Calendar, or import it at calendar.google.com → Settings → Import.', 'Android: atidaryk atsisiųstą failą su Google Calendar arba importuok jį calendar.google.com → Nustatymai → Importuoti.')}</li>
+            <li>{L('Changed your plan? Delete the old “Week Plan” events and add them again, so you don\'t get double alerts.', 'Pakeitei planą? Ištrink senus „Week Plan“ įvykius ir pridėk iš naujo, kad negautum dvigubų priminimų.')}</li>
           </ul>
         </section>
 
         <section className="border-t border-white/10 pt-5">
           <div className="flex items-start gap-3">
             <div className="flex-1">
-              <p className="text-sm font-bold text-white">Alerts while the app is open</p>
+              <p className="text-sm font-bold text-white">{L('Alerts while the app is open', 'Priminimai, kol programėlė atidaryta')}</p>
               <p className="text-sm text-slate-400 mt-1">
-                Pops up a reminder (and buzzes) when an item's time comes, while this app is open on your screen.
+                {L('Pops up a reminder (and buzzes) when an item\'s time comes, while this app is open on your screen.', 'Atėjus įrašo laikui parodo priminimą (ir suvibruoja), kol programėlė atidaryta ekrane.')}
               </p>
               {live && permission === 'denied' && (
                 <p className="text-xs text-amber-300 mt-1.5">
-                  Notifications are blocked in your browser settings, so you'll only see the in-app pop-up.
+                  {L('Notifications are blocked in your browser settings, so you\'ll only see the in-app pop-up.', 'Naršyklės nustatymuose pranešimai užblokuoti, todėl matysi tik iššokantį langą programėlėje.')}
                 </p>
               )}
             </div>
-            <Switch on={live} onChange={() => toggleLive()} label="Alerts while the app is open" color="bg-emerald-500" className="mt-0.5" />
+            <Switch on={live} onChange={() => toggleLive()} label={L('Alerts while the app is open', 'Priminimai, kol programėlė atidaryta')} color="bg-emerald-500" className="mt-0.5" />
           </div>
         </section>
       </div>
@@ -351,12 +357,12 @@ function DayPicker({
               {count > 0 ? count : '–'}
             </span>
             {hasEvent && (
-              <span className={`absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full ${active ? 'bg-[#2a1d12]' : 'bg-rose-400'}`} aria-label="One-time event" />
+              <span className={`absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full ${active ? 'bg-[#2a1d12]' : 'bg-rose-400'}`} aria-label={L('One-time event', 'Vienkartinis įvykis')} />
             )}
             {w.id === today && (
               <span
                 className={`absolute top-1 right-1 w-1.5 h-1.5 rounded-full ${active ? 'bg-[#2a1d12]' : 'bg-[var(--mood)]'}`}
-                aria-label="Today"
+                aria-label={L('Today', 'Šiandien')}
               />
             )}
           </button>
@@ -385,13 +391,13 @@ function DayPanel({ day, isToday, checked }: { day: WeekdayId; isToday: boolean;
             </span>
             {isToday && (
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-full px-2 py-0.5">
-                Today
+                {L('Today', 'Šiandien')}
               </span>
             )}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
             {items.length === 0
-              ? 'Nothing planned yet'
+              ? L('Nothing planned yet', 'Dar nieko nesuplanuota')
               : `${items.length} ${items.length === 1 ? 'item' : 'items'} · ${doneCount} done this week`}
           </p>
         </div>
@@ -401,13 +407,13 @@ function DayPanel({ day, isToday, checked }: { day: WeekdayId; isToday: boolean;
               onClick={() => setCopyOpen(true)}
               className="rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold text-slate-200 px-2.5 py-1.5 transition"
             >
-              Copy to…
+              {L('Copy to…', 'Kopijuoti į…')}
             </button>
             <button
               onClick={() => setClearOpen(true)}
               className="rounded-lg bg-white/5 border border-white/10 hover:bg-red-500/15 hover:border-red-500/30 text-xs font-semibold text-slate-400 hover:text-red-300 px-2.5 py-1.5 transition"
             >
-              Clear
+              {L('Clear', 'Išvalyti')}
             </button>
           </div>
         )}
@@ -416,10 +422,10 @@ function DayPanel({ day, isToday, checked }: { day: WeekdayId; isToday: boolean;
       {items.length === 0 ? (
         <div className="px-4 py-8 text-center">
           <div className="flex justify-center mb-2 text-slate-500"><Icon name="🗓" size={30} strokeWidth={1.8} /></div>
-          <p className="text-sm text-slate-300 font-semibold">Plan your {weekdayLabel(day)}</p>
+          <p className="text-sm text-slate-300 font-semibold">{L(`Plan your ${weekdayLabel(day)}`, `Suplanuok savo ${weekdayIn(day, 'acc')}`)}</p>
           <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
-            Add a time and what you'll do — like <span className="text-slate-300">7:00 Wake up</span>, then{' '}
-            <span className="text-slate-300">7:15 Meditation</span>.
+            {L('Add a time and what you\'ll do — like', 'Pridėk laiką ir ką darysi, pvz.')} <span className="text-slate-300">{L('7:00 Wake up', '7:00 Keltis')}</span>, {L('then', 'tada')}{' '}
+            <span className="text-slate-300">{L('7:15 Meditation', '7:15 Meditacija')}</span>.
           </p>
         </div>
       ) : (
@@ -447,7 +453,7 @@ function DayPanel({ day, isToday, checked }: { day: WeekdayId; isToday: boolean;
         open={clearOpen}
         title={`Clear ${weekdayLabel(day)}?`}
         message={`This removes all ${items.length} items from ${weekdayLabel(day)}. Other days stay as they are.`}
-        confirmLabel="Clear day"
+        confirmLabel={L('Clear day', 'Išvalyti dieną')}
         danger
         onCancel={() => setClearOpen(false)}
         onConfirm={() => {
@@ -463,7 +469,7 @@ function Checkbox({ done, onToggle, small }: { done: boolean; onToggle: () => vo
   return (
     <button
       onClick={onToggle}
-      aria-label={done ? 'Mark as not done' : 'Mark as done'}
+      aria-label={done ? L('Mark as not done', 'Pažymėti kaip neatliktą') : L('Mark as done', 'Pažymėti kaip atliktą')}
       aria-pressed={done}
       className={`shrink-0 flex items-center justify-center ${small ? 'w-7 h-7 -m-1' : 'w-10 h-10 -m-2'}`}
     >
@@ -494,15 +500,15 @@ function ItemRow({
       {planCategory(item.category) && (
         <span
           className={`absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full ${planCategory(item.category)!.bar} ${done ? 'opacity-30' : ''}`}
-          aria-label={planCategory(item.category)!.label}
+          aria-label={categoryLabel(planCategory(item.category)!)}
         />
       )}
       <Checkbox done={done} onToggle={onToggle} />
-      <button onClick={onEdit} className="flex-1 min-w-0 flex items-baseline gap-3 text-left py-1" title="Tap to edit">
+      <button onClick={onEdit} className="flex-1 min-w-0 flex items-baseline gap-3 text-left py-1" title={L('Tap to edit', 'Bakstelėk, kad redaguotum')}>
         <span
           className={`shrink-0 w-[4.5rem] text-sm font-bold tabular-nums ${done ? 'text-slate-600' : 'text-amber-300'}`}
         >
-          {item.time ? formatPlanTime(item.time) : <span className="text-slate-600 font-medium">Any time</span>}
+          {item.time ? formatPlanTime(item.time) : <span className="text-slate-600 font-medium">{L('Any time', 'Bet kada')}</span>}
         </span>
         <span className="flex-1 min-w-0">
           <span className={`block text-[15px] break-words ${done ? 'text-slate-500 line-through' : 'text-slate-100'}`}>{item.text}</span>
@@ -511,7 +517,7 @@ function ItemRow({
               {item.date && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/10 border border-rose-400/30 px-1.5 py-px font-bold text-rose-300">
                   <Icon name="📆" size={11} />
-                  Only once
+                  {L('Only once', 'Tik kartą')}
                 </span>
               )}
               {item.note && <span className="text-slate-400 break-words">{item.note}</span>}
@@ -521,7 +527,7 @@ function ItemRow({
       </button>
       <button
         onClick={onEdit}
-        aria-label="Edit"
+        aria-label={L('Edit', 'Redaguoti')}
         className="shrink-0 w-8 h-8 -mr-1.5 flex items-center justify-center rounded-lg text-slate-500 hover:text-white hover:bg-white/10 transition sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
       >
         <Icon name="✎" size={15} />
@@ -561,25 +567,25 @@ function EditRow({ day, item, onDone }: { day: WeekdayId; item: PlanItem; onDone
             type="time"
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            aria-label="Time"
+            aria-label={L('Time', 'Laikas')}
             className={`${inputClass} w-[7.5rem] shrink-0`}
           />
           <input
             autoFocus
             value={text}
             onChange={(e) => setText(e.target.value)}
-            aria-label="What"
+            aria-label={L('What', 'Kas')}
             className={`${inputClass} flex-1 min-w-0`}
           />
         </div>
         {item.date && (
           <label className="flex items-center gap-2 text-sm text-slate-300">
             <Icon name="📆" size={15} className="text-rose-300" />
-            Only on
+            {L('Only on', 'Tik')}
             <input type="date" value={date} min={todayKey()} onChange={(e) => setDate(e.target.value)} className={`${inputClass} flex-1 min-w-0`} />
           </label>
         )}
-        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional), e.g. address or what to bring" aria-label="Note" maxLength={120} className={`${inputClass} w-full`} />
+        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={L('Note (optional), e.g. address or what to bring', 'Pastaba (nebūtina), pvz. adresas ar ką pasiimti')} aria-label={L('Note', 'Pastaba')} maxLength={120} className={`${inputClass} w-full`} />
         <CategoryPicker value={category} onChange={setCategory} />
         <div className="flex items-center gap-2">
           <button
@@ -590,7 +596,7 @@ function EditRow({ day, item, onDone }: { day: WeekdayId; item: PlanItem; onDone
             }}
             className="rounded-lg text-sm font-semibold text-red-300 hover:bg-red-500/15 px-3 py-2 transition"
           >
-            Delete
+            {L('Delete', 'Ištrinti')}
           </button>
           {time && (
             <button
@@ -598,7 +604,7 @@ function EditRow({ day, item, onDone }: { day: WeekdayId; item: PlanItem; onDone
               onClick={() => setTime('')}
               className="rounded-lg text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/10 px-3 py-2 transition"
             >
-              No time
+              {L('No time', 'Be laiko')}
             </button>
           )}
           <span className="flex-1" />
@@ -607,14 +613,14 @@ function EditRow({ day, item, onDone }: { day: WeekdayId; item: PlanItem; onDone
             onClick={onDone}
             className="rounded-lg text-sm font-semibold text-slate-300 hover:bg-white/10 px-3 py-2 transition"
           >
-            Cancel
+            {L('Cancel', 'Atšaukti')}
           </button>
           <button
             type="submit"
             disabled={!text.trim()}
             className="rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-sm font-bold px-4 py-2 transition"
           >
-            Save
+            {L('Save', 'Išsaugoti')}
           </button>
         </div>
       </form>
@@ -666,29 +672,29 @@ function AddRow({ day }: { day: WeekdayId }) {
           type="time"
           value={time}
           onChange={(e) => setTime(e.target.value)}
-          aria-label="Time (optional)"
+          aria-label={L('Time (optional)', 'Laikas (nebūtina)')}
           className={`${inputClass} w-[7.5rem] shrink-0`}
         />
         <input
           ref={textRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Add something…"
-          aria-label="What"
+          placeholder={L('Add something…', 'Pridėk ką nors…')}
+          aria-label={L('What', 'Kas')}
           enterKeyHint="done"
           className={`${inputClass} flex-1 min-w-0`}
         />
         <button
           type="submit"
           disabled={!text.trim()}
-          aria-label="Add"
+          aria-label={L('Add', 'Pridėti')}
           className="shrink-0 w-11 h-11 rounded-xl bg-amber-600 hover:bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-white text-xl font-bold transition active:scale-95"
         >
           +
         </button>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        <div className="grid grid-cols-2 rounded-lg bg-white/5 border border-white/10 p-0.5 text-xs font-bold" role="radiogroup" aria-label="Repeat">
+        <div className="grid grid-cols-2 rounded-lg bg-white/5 border border-white/10 p-0.5 text-xs font-bold" role="radiogroup" aria-label={L('Repeat', 'Kartoti')}>
           {([false, true] as const).map((v) => (
             <button
               key={String(v)}
@@ -699,13 +705,13 @@ function AddRow({ day }: { day: WeekdayId }) {
               className={`flex items-center justify-center gap-1 rounded-md px-2.5 py-1.5 transition ${once === v ? 'bg-amber-600 text-white' : 'text-slate-400 hover:text-slate-200'}`}
             >
               <Icon name={v ? '📆' : '🔁'} size={13} />
-              {v ? 'Only once' : 'Every week'}
+              {v ? L('Only once', 'Tik kartą') : L('Every week', 'Kas savaitę')}
             </button>
           ))}
         </div>
         {simple && !showCat && (
           <button type="button" onClick={() => setShowCat(true)} className="rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200">
-            + Colour
+            {L('+ Colour', '+ Spalva')}
           </button>
         )}
         {once && (
@@ -714,7 +720,7 @@ function AddRow({ day }: { day: WeekdayId }) {
             value={date}
             min={todayKey()}
             onChange={(e) => e.target.value && setDate(e.target.value)}
-            aria-label="Date"
+            aria-label={L('Date', 'Data')}
             className="rounded-lg bg-white/5 border border-white/10 px-2.5 h-9 text-sm text-white focus:outline-none focus:border-amber-400/60"
           />
         )}
@@ -735,9 +741,9 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
 
   const weekdays: WeekdayId[] = ['mon', 'tue', 'wed', 'thu', 'fri'];
   const presets: Array<{ label: string; days: WeekdayId[] }> = [
-    { label: 'Weekdays', days: weekdays.filter((d) => d !== from) },
-    { label: 'Weekend', days: (['sat', 'sun'] as WeekdayId[]).filter((d) => d !== from) },
-    { label: 'Every day', days: others.map((w) => w.id) },
+    { label: L('Weekdays', 'Darbo dienos'), days: weekdays.filter((d) => d !== from) },
+    { label: L('Weekend', 'Savaitgalis'), days: (['sat', 'sun'] as WeekdayId[]).filter((d) => d !== from) },
+    { label: L('Every day', 'Kasdien'), days: others.map((w) => w.id) },
   ];
 
   function toggle(d: WeekdayId) {
@@ -745,10 +751,9 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={`Copy ${weekdayLabel(from)} to…`}>
+    <Modal open={open} onClose={onClose} title={L(`Copy ${weekdayLabel(from)} to…`, `Kopijuoti ${weekdayIn(from, 'acc')} į…`)}>
       <p className="text-sm text-slate-400 mb-4">
-        Adds {weekdayLabel(from)}'s items to the days you pick. Anything already there is kept, and exact duplicates are
-        skipped.
+        {L(`Adds ${weekdayLabel(from)}'s items to the days you pick. Anything already there is kept, and exact duplicates are skipped.`, `Prideda ${weekdayIn(from, 'gen')} įrašus į pasirinktas dienas. Tai, kas ten jau yra, lieka, o visiški dublikatai praleidžiami.`)}
       </p>
       <div className="flex flex-wrap gap-2 mb-3">
         {presets.map((p) => (
@@ -793,7 +798,7 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
         }}
         className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
       >
-        {selected.length === 0 ? 'Pick at least one day' : `Copy to ${selected.length} ${selected.length === 1 ? 'day' : 'days'}`}
+        {selected.length === 0 ? L('Pick at least one day', 'Pasirink bent vieną dieną') : L(`Copy to ${selected.length} ${selected.length === 1 ? 'day' : 'days'}`, `Kopijuoti į ${selected.length} ${Lp(selected.length, ['day', 'days'], ['dieną', 'dienas', 'dienų'])}`)}
       </button>
     </Modal>
   );
@@ -827,9 +832,9 @@ function WeekOverview({
             >
               <span className="flex items-center gap-2">
                 <span className="font-display font-bold text-white">{weekdayLabel(w.id)}</span>
-                {isToday && <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-label="Today" />}
+                {isToday && <span className="w-1.5 h-1.5 rounded-full bg-amber-400" aria-label={L('Today', 'Šiandien')} />}
               </span>
-              <span className="text-xs font-semibold text-slate-500">Edit →</span>
+              <span className="text-xs font-semibold text-slate-500">{L('Edit →', 'Redaguoti →')}</span>
             </button>
             {items.length === 0 ? (
               <button
@@ -857,7 +862,7 @@ function WeekOverview({
                           />
                         )}
                         {item.text}
-                        {item.date && <Icon name="📆" size={12} className="inline ml-1 -mt-0.5 text-rose-300" aria-label="Only once" />}
+                        {item.date && <Icon name="📆" size={12} className="inline ml-1 -mt-0.5 text-rose-300" aria-label={L('Only once', 'Tik kartą')} />}
                       </span>
                     </li>
                   );
@@ -884,16 +889,16 @@ function UpcomingCard({ onAdd, onOpenDay }: { onAdd: () => void; onOpenDay: (d: 
         <div>
           <p className="text-sm font-bold text-white">
             <Icon name="📆" size="1.1em" className="icon-inline text-rose-300" />
-            Coming up
+            {L('Coming up', 'Artėja')}
           </p>
         </div>
         <button onClick={onAdd} className="shrink-0 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-xs font-semibold text-slate-200 px-2.5 py-1.5">
-          + Add
+          {L('+ Add', '+ Pridėti')}
         </button>
       </div>
       {events.length === 0 ? (
         <p className="px-4 pb-4 text-sm text-slate-400">
-          Nothing yet. Add things like <span className="text-slate-200">Dentist, Thu 15:30</span> or a test at school.
+          {L('Nothing yet. Add things like', 'Dar nieko. Pridėk, pvz.')} <span className="text-slate-200">{L('Dentist, Thu 15:30', 'Odontologas, ketv. 15:30')}</span> {L('or a test at school.', 'arba kontrolinį mokykloje.')}
         </p>
       ) : (
         <ul className="px-2 pb-2">
@@ -936,7 +941,7 @@ function UpcomingCard({ onAdd, onOpenDay }: { onAdd: () => void; onOpenDay: (d: 
   );
 }
 
-const EVENT_IDEAS = ['Dentist', 'Doctor', 'Haircut', 'Test at school', 'Birthday party', 'Job interview', 'Driving lesson', 'Pay a bill'];
+const EVENT_IDEAS: Array<[string, string]> = [['Dentist', 'Odontologas'], ['Doctor', 'Gydytojas'], ['Haircut', 'Kirpykla'], ['Test at school', 'Kontrolinis mokykloje'], ['Birthday party', 'Gimtadienis'], ['Job interview', 'Darbo pokalbis'], ['Driving lesson', 'Vairavimo pamoka'], ['Pay a bill', 'Apmokėti sąskaitą']];
 
 function EventModal({ open, onClose, defaultDate }: { open: boolean; onClose: () => void; defaultDate: string }) {
   const { dispatch } = useApp();
@@ -963,7 +968,7 @@ function EventModal({ open, onClose, defaultDate }: { open: boolean; onClose: ()
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="One-time event">
+    <Modal open={open} onClose={onClose} title={L('One-time event', 'Vienkartinis įvykis')}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -971,28 +976,28 @@ function EventModal({ open, onClose, defaultDate }: { open: boolean; onClose: ()
         }}
         className="space-y-3"
       >
-        <input autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder="What is it?" aria-label="What" maxLength={80} className={`${inputClass} w-full`} />
+        <input autoFocus value={text} onChange={(e) => setText(e.target.value)} placeholder={L('What is it?', 'Kas tai?')} aria-label={L('What', 'Kas')} maxLength={80} className={`${inputClass} w-full`} />
         <div className="flex flex-wrap gap-1.5">
-          {EVENT_IDEAS.map((idea) => (
-            <button key={idea} type="button" onClick={() => setText(idea)} className="rounded-full bg-white/5 border border-white/10 hover:border-white/25 px-2.5 py-1 text-xs font-semibold text-slate-300">
-              {idea}
+          {EVENT_IDEAS.map(([en, lt]) => (
+            <button key={en} type="button" onClick={() => setText(L(en, lt))} className="rounded-full bg-white/5 border border-white/10 hover:border-white/25 px-2.5 py-1 text-xs font-semibold text-slate-300">
+              {L(en, lt)}
             </button>
           ))}
         </div>
         <div className="grid grid-cols-2 gap-2">
           <label className="block">
-            <span className="text-xs font-semibold text-slate-400">Date</span>
+            <span className="text-xs font-semibold text-slate-400">{L('Date', 'Data')}</span>
             <input type="date" value={date} min={todayKey()} onChange={(e) => e.target.value && setDate(e.target.value)} className={`${inputClass} w-full mt-1`} />
           </label>
           <label className="block">
-            <span className="text-xs font-semibold text-slate-400">Time (optional)</span>
+            <span className="text-xs font-semibold text-slate-400">{L('Time (optional)', 'Laikas (nebūtina)')}</span>
             <input type="time" value={time} onChange={(e) => setTime(e.target.value)} className={`${inputClass} w-full mt-1`} />
           </label>
         </div>
-        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional): address, what to bring…" aria-label="Note" maxLength={120} className={`${inputClass} w-full`} />
+        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={L('Note (optional): address, what to bring…', 'Pastaba (nebūtina): adresas, ką pasiimti…')} aria-label={L('Note', 'Pastaba')} maxLength={120} className={`${inputClass} w-full`} />
         <CategoryPicker value={category} onChange={setCategory} />
         <button type="submit" disabled={!text.trim()} className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3">
-          Add for {formatEventDate(date)}
+          {L('Add for', 'Pridėti')} {formatEventDate(date)}
         </button>
       </form>
     </Modal>

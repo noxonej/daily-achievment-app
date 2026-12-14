@@ -16,11 +16,12 @@ export type GoalKind = 'books' | 'sport' | 'meditation' | 'skill' | 'art';
 export function goalKind(g: Pick<LongTermGoal, 'title' | 'unit' | 'kind'>): GoalKind | null {
   if (g.kind) return g.kind;
   const t = `${g.title} ${g.unit}`.toLowerCase();
-  if (/\bbooks?\b|\bread/.test(t)) return 'books';
-  if (/meditat/.test(t)) return 'meditation';
-  if (/draw|paint|music|guitar|piano|\bsing|photo|\bart\b|animation|design/.test(t)) return 'art';
-  if (/skill|course|lesson|code|coding|side project/.test(t)) return 'skill';
-  if (/sport|gym|\brun|\bkm\b|workout|cycl|swim|football|basketball|training/.test(t)) return 'sport';
+  // English words plus Lithuanian stems, so goals typed in Lithuanian get a journal too (2026-12-14).
+  if (/\bbooks?\b|\bread|knyg|skaity/.test(t)) return 'books';
+  if (/meditat|medituo/.test(t)) return 'meditation';
+  if (/draw|paint|music|guitar|piano|\bsing|photo|\bart\b|animation|design|piešt|piešim|tapy|muzik|gitar|pianin|dainuo|fotograf|animacij|dizain/.test(t)) return 'art';
+  if (/skill|course|lesson|code|coding|side project|įgūd|kurs|pamok|programuo|programav/.test(t)) return 'skill';
+  if (/sport|gym|\brun|\bkm\b|workout|cycl|swim|football|basketball|training|treniruot|bėg|dvirat|plauk|futbol|krepš/.test(t)) return 'sport';
   return null;
 }
 
@@ -46,13 +47,19 @@ export function tagLabel(tag: string): string {
 }
 
 /** What the log asks for, per kind. */
-export const LOG_SETUP: Record<GoalKind, { noun: string; textLabel?: string; tags: readonly string[]; tagLabel: string; minutes?: boolean }> = {
-  books: { noun: 'book', textLabel: 'Book title', tags: GENRES, tagLabel: 'Genre' },
-  sport: { noun: 'session', tags: SPORTS, tagLabel: 'Sport', minutes: true },
-  meditation: { noun: 'session', tags: MEDITATIONS, tagLabel: 'Type', minutes: true },
-  skill: { noun: 'session', textLabel: 'What did you learn?', tags: ['Coding', 'AI tools', 'Video editing', 'Design', 'Sales', 'Copywriting', 'Data', 'Language', 'Other'], tagLabel: 'Skill', minutes: true },
-  art: { noun: 'session', textLabel: 'What did you make?', tags: ['Drawing', 'Music', 'Photography', 'Animation', 'Writing', 'Painting', 'Other'], tagLabel: 'Art', minutes: true },
+export const LOG_SETUP: Record<GoalKind, { noun: string; textLabel?: string; tags: readonly string[]; tagLabel: string; minutes?: boolean; lt: { noun: string; textLabel?: string; tagLabel: string } }> = {
+  books: { noun: 'book', textLabel: 'Book title', tags: GENRES, tagLabel: 'Genre', lt: { noun: 'knygą', textLabel: 'Knygos pavadinimas', tagLabel: 'Žanras' } },
+  sport: { noun: 'session', tags: SPORTS, tagLabel: 'Sport', minutes: true, lt: { noun: 'treniruotę', tagLabel: 'Sportas' } },
+  meditation: { noun: 'session', tags: MEDITATIONS, tagLabel: 'Type', minutes: true, lt: { noun: 'meditaciją', tagLabel: 'Rūšis' } },
+  skill: { noun: 'session', textLabel: 'What did you learn?', tags: ['Coding', 'AI tools', 'Video editing', 'Design', 'Sales', 'Copywriting', 'Data', 'Language', 'Other'], tagLabel: 'Skill', minutes: true, lt: { noun: 'užsiėmimą', textLabel: 'Ką išmokai?', tagLabel: 'Įgūdis' } },
+  art: { noun: 'session', textLabel: 'What did you make?', tags: ['Drawing', 'Music', 'Photography', 'Animation', 'Writing', 'Painting', 'Other'], tagLabel: 'Art', minutes: true, lt: { noun: 'užsiėmimą', textLabel: 'Ką sukūrei?', tagLabel: 'Menas' } },
 };
+
+/** The journal's labels for a goal kind in the app's language (2026-12-14). */
+export function logText(kind: GoalKind): { noun: string; textLabel?: string; tagLabel: string } {
+  const s = LOG_SETUP[kind];
+  return isLt() ? s.lt : s;
+}
 
 const NEXT_BOOKS: Record<string, string[]> = {
   'Self-help': ['Atomic Habits (James Clear)', 'The 7 Habits of Highly Effective Teens (Sean Covey)', 'Mindset (Carol Dweck)', "Can't Hurt Me (David Goggins)", 'Deep Work (Cal Newport)'],

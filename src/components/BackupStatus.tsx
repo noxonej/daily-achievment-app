@@ -3,6 +3,7 @@ import { usePersistState } from '../lib/persist';
 import { lastExport } from '../lib/backupFile';
 import { locale } from '../lib/locale';
 import { backupProblem } from '../lib/firebase';
+import { L } from '../lib/lang';
 
 function when(iso: string): string {
   const d = new Date(iso);
@@ -25,25 +26,25 @@ export function BackupStatus() {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3 space-y-1.5 text-sm">
       <p className="flex justify-between gap-3">
-        <span className="text-slate-300">Last backup</span>
+        <span className="text-slate-300">{L('Last backup', 'Paskutinė kopija')}</span>
         <b className={latest ? 'text-white' : 'text-amber-300'}>{latest ? when(latest) : 'Never'}</b>
       </p>
-      {cloud && <p className="text-xs text-slate-400">Cloud (Google): {when(cloud)}</p>}
-      {file && <p className="text-xs text-slate-400">Backup file: {when(file)}</p>}
+      {cloud && <p className="text-xs text-slate-400">{L('Cloud (Google):', 'Debesis (Google):')} {when(cloud)}</p>}
+      {file && <p className="text-xs text-slate-400">{L('Backup file:', 'Kopijos failas:')} {when(file)}</p>}
       {problem && (
         <p role="alert" className="text-xs text-amber-300">
-          ⚠ The cloud backup stopped {when(problem.at)}: your data is too big for it ({problem.kb} KB, the limit is about 880 KB).
+          {L(`⚠ The cloud backup stopped ${when(problem.at)}: your data is too big for it (${problem.kb} KB, the limit is about 880 KB).`, `⚠ Kopijavimas į debesį sustojo ${when(problem.at)}: tavo duomenys per dideli (${problem.kb} KB, riba apie 880 KB).`)}
           Save a backup file in Advanced below. Deleting old diary pages or notes makes it smaller.
         </p>
       )}
       <p className="text-xs text-slate-400">
         {persist === 'persisted'
-          ? '✓ This phone keeps Squzo’s data even when space runs low.'
+          ? L('✓ This phone keeps Squzo’s data even when space runs low.', '✓ Šis telefonas išsaugo Squzo duomenis net trūkstant vietos.')
           : persist === 'not-persisted'
             ? '⚠ This browser may delete Squzo’s data if you don’t open it for a while. Keep a backup (add Squzo to your home screen to help).'
             : persist === 'unsupported'
-              ? 'This browser can’t promise to keep the data for good. Keep a backup.'
-              : 'Checking whether this phone keeps Squzo’s data…'}
+              ? L('This browser can’t promise to keep the data for good. Keep a backup.', 'Ši naršyklė negali pažadėti, kad duomenys išliks visam laikui. Turėk atsarginę kopiją.')
+              : L('Checking whether this phone keeps Squzo’s data…', 'Tikrinama, ar šis telefonas išsaugo Squzo duomenis…')}
       </p>
     </div>
   );

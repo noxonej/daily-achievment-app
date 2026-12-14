@@ -19,6 +19,7 @@ import {
   wakeTimesFor,
   type SleepOption,
 } from '../lib/sleep';
+import { locale } from '../lib/locale';
 import { SOUNDS, sleepSound, useSleepSound, type SoundId } from '../lib/sleepSounds';
 
 /* Sleep: calculator, your sleep need, sleep sounds, a sleep log and tips, in one calm night screen. */
@@ -451,7 +452,7 @@ function LogTab() {
             <div className="grid grid-cols-7 gap-1.5 mt-1">
               {week.map((d) => (
                 <span key={d.date} className={`text-center text-[10px] ${d.date === today ? 'text-indigo-200 font-bold' : 'text-slate-500'}`}>
-                  {new Date(d.date + 'T12:00').toLocaleDateString(undefined, { weekday: 'narrow' })}
+                  {new Date(d.date + 'T12:00').toLocaleDateString(locale(), { weekday: 'narrow' })}
                 </span>
               ))}
             </div>
@@ -487,7 +488,7 @@ function LogTab() {
           {[...sum.nights].reverse().map((n) => (
             <li key={n.id} className="flex items-center gap-3 px-4 py-2.5">
               <span className="flex-1 min-w-0">
-                <span className="block text-sm font-semibold text-white">{new Date(n.date + 'T12:00').toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })}</span>
+                <span className="block text-sm font-semibold text-white">{new Date(n.date + 'T12:00').toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' })}</span>
                 <span className="block text-xs text-slate-400">
                   {formatPlanTime(isoToTime(n.start))} – {formatPlanTime(isoToTime(n.end))}
                   {n.feel && <> · {n.feel === 3 ? 'rested' : n.feel === 2 ? 'okay' : 'tired'}</>}

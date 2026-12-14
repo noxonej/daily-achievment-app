@@ -163,18 +163,18 @@ export function Wardrobe() {
     }
   }
   const hint = (i: AvatarItem) =>
-    i.unlock.kind === 'chest' ? 'Win it from a chest' : i.unlock.kind === 'box' ? 'Daily box prize' : i.unlock.kind === 'invite' ? 'Invite a friend who stays 3 days' : i.unlock.kind === 'quiz' ? `Do the Daily 5 quiz ${i.unlock.days} days in a row` : unlockLabel(i);
+    i.unlock.kind === 'chest' ? L('Win it from a chest', 'Laimėk iš skrynios') : i.unlock.kind === 'box' ? L('Daily box prize', 'Dienos dėžės prizas') : i.unlock.kind === 'invite' ? L('Invite a friend who stays 3 days', 'Pakviesk draugą, kuris liks 3 dienas') : i.unlock.kind === 'quiz' ? `Do the Daily 5 quiz ${i.unlock.days} days in a row` : unlockLabel(i);
 
   return (
     <div data-overlay className="fixed inset-0 z-[75] bg-canvas flex flex-col backdrop-in">
       {/* top bar */}
       <div className="shrink-0 flex items-center gap-2 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1">
-        <button onClick={() => wardrobe.close()} aria-label="Close" className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+        <button onClick={() => wardrobe.close()} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
           <Icon name="⬅" size={20} />
         </button>
         <div className="flex-1 min-w-0">
-          <h2 className="font-display text-[19px] font-semibold text-white leading-tight">Style</h2>
-          <p className="text-[11px] text-slate-400 leading-tight truncate">Swap your look, collect rare gear</p>
+          <h2 className="font-display text-[19px] font-semibold text-white leading-tight">{L('Style', 'Stilius')}</h2>
+          <p className="text-[11px] text-slate-400 leading-tight truncate">{L('Swap your look, collect rare gear', 'Keisk išvaizdą, rink retus daiktus')}</p>
         </div>
         <span className="flex items-center gap-1.5 rounded-full bg-white/[0.06] px-3 py-1.5 text-white" aria-label={`${stats.availableShards} coins`}>
           <Icon name="💎" size={15} />
@@ -204,7 +204,7 @@ export function Wardrobe() {
             onPointerLeave={() => setComparing(false)}
             onPointerCancel={() => setComparing(false)}
             onContextMenu={(e) => e.preventDefault()}
-            aria-label={trying.length ? 'Hold to compare with your current look' : 'Your character'}
+            aria-label={trying.length ? L('Hold to compare with your current look', 'Palaikyk, kad palygintum su dabartine išvaizda') : L('Your character', 'Tavo personažas')}
           >
             {slot === 'backdrop' ? (
               <Avatar key={JSON.stringify(shown)} look={shown} size={168} alive className="avatar-swap" />
@@ -213,7 +213,7 @@ export function Wardrobe() {
             )}
             {trying.length > 0 && (
               <span key={comparing ? 'now' : 'try'} className="tryon-tag absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full px-2.5 py-0.5 text-[10px] font-bold whitespace-nowrap">
-                {comparing ? 'Your look now' : 'Trying on'}
+                {comparing ? L('Your look now', 'Tavo išvaizda dabar') : L('Trying on', 'Matuojiesi')}
               </span>
             )}
           </button>
@@ -225,7 +225,7 @@ export function Wardrobe() {
         </div>
 
         {/* categories, each with its own collected count */}
-        <div className="-mx-4 px-4 mt-2 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Categories">
+        <div className="-mx-4 px-4 mt-2 flex gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label={L('Categories', 'Kategorijos')}>
           {AVATAR_SLOTS.map((s) => {
             const on = slot === s.id;
             const c = counts[s.id];
@@ -245,7 +245,7 @@ export function Wardrobe() {
                 <span className={`num-px text-[12px] leading-none ${on ? 'opacity-80' : 'text-slate-500'}`}>
                   {c.have}/{c.total}
                 </span>
-                {tryOn[s.id] && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-[1px] bg-current" aria-label="trying one on" />}
+                {tryOn[s.id] && <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-[1px] bg-current" aria-label={L('trying one on', 'matuojiesi')} />}
               </button>
             );
           })}
@@ -256,14 +256,14 @@ export function Wardrobe() {
             <b className="text-white font-semibold">{slotInfo.label}</b>
             <span className="tabular-nums">
               {' '}
-              · {here.have} / {here.total} collected
+              · {here.have} / {here.total} {L('collected', 'surinkta')}
             </span>
           </p>
           <span className="px-bar flex-1" style={{ ['--p' as string]: `${(here.have / Math.max(1, here.total)) * 100}%` }} />
-          {here.have === here.total && <span className="text-[11px] font-bold text-emerald-300">Complete</span>}
+          {here.have === here.total && <span className="text-[11px] font-bold text-emerald-300">{L('Complete', 'Surinkta')}</span>}
         </div>
         {raritiesHere.length > 1 && (
-          <div className="-mx-4 px-4 mb-2 flex gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label="Rarity">
+          <div className="-mx-4 px-4 mb-2 flex gap-1.5 overflow-x-auto no-scrollbar" role="group" aria-label={L('Rarity', 'Retumas')}>
             {(['all', ...raritiesHere] as const).map((r) => (
               <button
                 key={r}
@@ -333,7 +333,7 @@ export function Wardrobe() {
                   <span className="mt-0.5 px-0.5 text-[12px] font-semibold text-white leading-tight line-clamp-1">{item.name}</span>
                   <span className="flex items-center gap-1 min-w-0">
                     <span className={`px-0.5 mt-0.5 flex items-center gap-1 min-w-0 overflow-hidden whitespace-nowrap text-[10px] font-semibold ${equipped ? 'text-amber-300' : isTrying ? 'text-white' : isOwnedItem ? 'text-emerald-300' : 'text-slate-400'}`}>
-                      {equipped ? 'Wearing' : isTrying ? 'Trying on' : isOwnedItem ? 'Owned' : item.unlock.kind === 'shop' ? (
+                      {equipped ? 'Wearing' : isTrying ? L('Trying on', 'Matuojiesi') : isOwnedItem ? 'Owned' : item.unlock.kind === 'shop' ? (
                         <>
                           <Icon name="💎" size={10} />
                           <span className="num-px text-[14px] text-slate-200">{item.unlock.cost}</span>
@@ -347,21 +347,21 @@ export function Wardrobe() {
           </div>
 
           <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-xs text-slate-400 space-y-1.5">
-            <p className="text-sm font-bold text-white mb-1">How to earn more</p>
+            <p className="text-sm font-bold text-white mb-1">{L('How to earn more', 'Kaip uždirbti daugiau')}</p>
             <p>
               <Icon name="💎" size="1.1em" className="icon-inline text-amber-300" />
-              <b className="text-slate-200">Coins:</b> every XP you earn from quests is a coin to spend.
+              <b className="text-slate-200">{L('Coins:', 'Monetos:')}</b> {L('every XP you earn from quests is a coin to spend.', 'kiekvienas iš užduočių uždirbtas XP yra moneta, kurią gali išleisti.')}
             </p>
             <p>
               <Icon name="df:chest" size="1.1em" className="icon-inline text-violet-300" />
-              <b className="text-slate-200">Chests:</b> one for each perfect day, perfect week and new level.
+              <b className="text-slate-200">{L('Chests:', 'Skrynios:')}</b> {L('one for each perfect day, perfect week and new level.', 'po vieną už kiekvieną tobulą dieną, tobulą savaitę ir naują lygį.')}
             </p>
             <p>
               <Icon name="🔥" size="1.1em" className="icon-inline text-orange-400" />
-              <b className="text-slate-200">Milestones:</b> streaks and levels unlock exclusive gear automatically.
+              <b className="text-slate-200">{L('Milestones:', 'Etapai:')}</b> {L('streaks and levels unlock exclusive gear automatically.', 'serijos ir lygiai automatiškai atrakina išskirtinius daiktus.')}
             </p>
             <p className="pt-1 text-slate-500 tabular-nums">
-              All categories: {AVATAR_SLOTS.reduce((s, x) => s + counts[x.id].have, 0)} / {AVATAR_ITEMS.length} collected
+              {L('All categories:', 'Visos kategorijos:')} {AVATAR_SLOTS.reduce((s, x) => s + counts[x.id].have, 0)} / {AVATAR_ITEMS.length} collected
             </p>
           </div>
         </div>
@@ -390,7 +390,7 @@ export function Wardrobe() {
             <div className="mt-2.5 flex items-center gap-2">
               <p className="flex-1 min-w-0 text-[11px] text-slate-400 leading-snug">
                 {buyable.length === 0
-                  ? 'These can only be won, not bought. Open chests to get them.'
+                  ? L('These can only be won, not bought. Open chests to get them.', 'Šių daiktų nusipirkti negalima, tik laimėti. Atidaryk skrynias.')
                   : canBuy
                     ? lockedOther
                       ? `Buys ${buyable.length} now. ${lockedOther} more can only be won.`
@@ -398,7 +398,7 @@ export function Wardrobe() {
                     : `You need ${total - stats.availableShards} more coins. Every XP is a coin.`}
               </p>
               <button onClick={() => setTryOn({})} className="shrink-0 rounded-xl bg-white/[0.06] text-sm font-semibold text-slate-200 px-3.5 py-2.5">
-                Take off
+                {L('Take off', 'Nusiimti')}
               </button>
               {buyable.length > 0 && (
                 <button
@@ -445,14 +445,14 @@ function NewLook({ look, items, coins, onDone }: { look: Character; items: Avata
           </div>
         </div>
         <div className="pr-info mt-6 flex flex-col items-center text-center" data-on="">
-          <p className="br-stamp px-label text-[22px] leading-none">New look!</p>
+          <p className="br-stamp px-label text-[22px] leading-none">{L('New look!', 'Nauja išvaizda!')}</p>
           <p className="pr-i2 mt-3 font-display text-[26px] font-semibold text-[#fff] text-center">{items.length === 1 ? items[0].name : `${items.length} new items`}</p>
           {xp > 0 && (
             <p className="pr-i4 mt-4">
               <span className="pr-owned num-px text-[20px]">+{xp} XP</span>
             </p>
           )}
-          <p className="pr-i5 mt-8 text-[12px] text-slate-500">Tap to continue</p>
+          <p className="pr-i5 mt-8 text-[12px] text-slate-500">{L('Tap to continue', 'Bakstelėk, kad tęstum')}</p>
         </div>
       </div>
       <span className="br-flash" aria-hidden="true" />
@@ -548,7 +548,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
       : boostWon
         ? { ...RARITY.epic, hex: boostWon === 'xp' ? '#a78bfa' : '#f59e0b', text: boostWon === 'xp' ? 'text-violet-300' : 'text-amber-300', label: 'Boost' }
         : prize === 'skip'
-          ? { ...RARITY.epic, hex: '#14b8a6', text: 'text-teal-300', label: 'Rare drop' }
+          ? { ...RARITY.epic, hex: '#14b8a6', text: 'text-teal-300', label: L('Rare drop', 'Retas laimikis') }
           : RARITY.legendary;
   const remaining = stats.chestsAvailable;
   const reelPrize = useMemo<ReelPrize | null>(
@@ -562,21 +562,21 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
     <div className="theme-dark box-stage fixed inset-0 z-[80] flex flex-col items-center justify-center px-6 backdrop-in" style={{ ['--ray' as string]: r.hex }}>
       <StageLight lit={phase === 'opening' || phase === 'reveal'} />
       {phase === 'opening' && <span className="chest-flash" aria-hidden="true" />}
-      <button onClick={onClose} aria-label="Close" className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
+      <button onClick={onClose} aria-label={L('Close', 'Uždaryti')} className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10">
         <Icon name="✕" size={20} />
       </button>
 
       {phase === 'reel' && reelPrize ? (
-        <button type="button" onClick={() => setSkipReel((n) => n + 1)} className="w-full flex flex-col items-center" aria-label="Skip">
+        <button type="button" onClick={() => setSkipReel((n) => n + 1)} className="w-full flex flex-col items-center" aria-label={L('Skip', 'Praleisti')}>
           <ChestArt size={120} open glow={r.hex} />
           <div className="w-full flex justify-center mt-5">
             <ChestReel prize={reelPrize} look={state.character} skip={skipReel} onDone={() => setPhase('reveal')} />
           </div>
-          <p className="mt-6 font-display text-xl font-extrabold text-white">Rolling…</p>
-          <p className="text-sm text-slate-400 mt-1">Tap to skip</p>
+          <p className="mt-6 font-display text-xl font-extrabold text-white">{L('Rolling…', 'Sukasi…')}</p>
+          <p className="text-sm text-slate-400 mt-1">{L('Tap to skip', 'Bakstelėk, kad praleistum')}</p>
         </button>
       ) : phase !== 'reveal' ? (
-        <button onClick={openIt} className="flex flex-col items-center" aria-label={phase === 'closed' ? 'Open chest' : 'Skip'}>
+        <button onClick={openIt} className="flex flex-col items-center" aria-label={phase === 'closed' ? L('Open chest', 'Atidaryti skrynią') : L('Skip', 'Praleisti')}>
           <div className="relative" style={{ ['--charge' as string]: String(beats ? beat / beats : 0) }}>
             {phase === 'charge' && <span className="chest-leak is-charging" style={{ ['--ray' as string]: r.hex }} aria-hidden="true" />}
             {phase === 'opening' && <OpenBurst color={r.hex} />}
@@ -584,15 +584,15 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
               <ChestArt size={230} open={phase === 'opening'} glow={r.hex} shine={phase === 'closed'} />
             </div>
           </div>
-          <p className="mt-6 font-display text-2xl font-extrabold text-white">{phase === 'closed' ? 'Tap to open' : phase === 'charge' ? 'Something is glowing…' : 'Opening…'}</p>
+          <p className="mt-6 font-display text-2xl font-extrabold text-white">{phase === 'closed' ? L('Tap to open', 'Bakstelėk, kad atidarytum') : phase === 'charge' ? L('Something is glowing…', 'Kažkas švyti…') : 'Opening…'}</p>
           <p className="text-sm text-slate-400 mt-1">
             {phase === 'charge'
-              ? 'Tap to skip'
+              ? L('Tap to skip', 'Bakstelėk, kad praleistum')
               : phase === 'opening'
                 ? '\u00a0'
                 : (state.chestsOpened ?? 0) === 0
-                ? 'Your first chest is a lucky one: epic or better!'
-                : 'Common 62% · Rare 26% · Epic 9.5% · Legendary 2.5% · World items · boosts ~18% · legendary vehicle 0.3%'}
+                ? L('Your first chest is a lucky one: epic or better!', 'Tavo pirma skrynia laiminga: epinis ar dar geresnis daiktas!')
+                : L('Common 62% · Rare 26% · Epic 9.5% · Legendary 2.5% · World items · boosts ~18% · legendary vehicle 0.3%', 'Įprastas 62 % · Retas 26 % · Epinis 9,5 % · Legendinis 2,5 % · Pasaulio daiktai · stiprintuvai ~18 % · legendinė transporto priemonė 0,3 %')}
           </p>
         </button>
       ) : (
@@ -624,19 +624,19 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
               </div>
             )}
           </div>
-          <p className={`chest-stamp mt-7 text-xs font-black uppercase tracking-[0.25em] ${r.text}`}>{legendDrop ? 'Legendary vehicle · 0.3%' : drop ? `${r.label} · World` : item ? r.label : boostWon ? L('Boost', 'Stiprintuvas') : prize === 'skip' ? 'Rare drop' : 'Bonus'}</p>
+          <p className={`chest-stamp mt-7 text-xs font-black uppercase tracking-[0.25em] ${r.text}`}>{legendDrop ? L('Legendary vehicle · 0.3%', 'Legendinė transporto priemonė · 0,3 %') : drop ? `${r.label} · World` : item ? r.label : boostWon ? L('Boost', 'Stiprintuvas') : prize === 'skip' ? L('Rare drop', 'Retas laimikis') : 'Bonus'}</p>
           <p className="font-display text-3xl font-extrabold text-white mt-1 fade-up [animation-delay:.1s]">
-            {drop ? drop.name : item ? item.name : boostWon === 'xp' ? L('XP boost ×2', 'XP stiprintuvas ×2') : boostWon === 'coin' ? L('Coin boost ×2', 'Monetų stiprintuvas ×2') : prize === 'skip' ? 'Skip Pass' : `+${CHEST_DUPLICATE_SHARDS} coins`}
+            {drop ? drop.name : item ? item.name : boostWon === 'xp' ? L('XP boost ×2', 'XP stiprintuvas ×2') : boostWon === 'coin' ? L('Coin boost ×2', 'Monetų stiprintuvas ×2') : prize === 'skip' ? L('Skip Pass', 'Praleidimo bilietas') : `+${CHEST_DUPLICATE_SHARDS} coins`}
           </p>
           <p className="text-sm text-slate-400 mt-1 fade-up [animation-delay:.15s] max-w-xs">
             {drop
               ? drop.kind === 'vehicle'
                 ? legendDrop
                   ? `One of the five rarest things in Squzo. It adds +${legendDrop.xpBonus ?? 1}% XP to everything you do, for good.`
-                  : 'A chest-only vehicle! Find it in your garage on the World tab.'
+                  : L('A chest-only vehicle! Find it in your garage on the World tab.', 'Transporto priemonė tik iš skrynios! Rasi ją garaže, Pasaulio skiltyje.')
                 : drop.kind === 'paint'
-                  ? 'A chest-only paint for your vehicles. Use it in the garage.'
-                  : 'A chest-only item for your home. Nobody can buy this one.'
+                  ? L('A chest-only paint for your vehicles. Use it in the garage.', 'Dažai tik iš skrynios tavo transporto priemonėms. Naudok garaže.')
+                  : L('A chest-only item for your home. Nobody can buy this one.', 'Daiktas tik iš skrynios tavo namams. Niekas jo nenusipirks.')
               : item
               ? `New ${AVATAR_SLOTS.find((s) => s.id === item.slot)?.label.toLowerCase()} added to your wardrobe`
               : boostWon
@@ -645,8 +645,8 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                     `Išsaugota tavo stiprintuvuose. Įjunk jį Šiandien skiltyje, kai norėsi ${boostWon === 'xp' ? 'dvigubos XP' : 'dvigubų monetų'} 24 valandoms.`,
                   )
               : prize === 'skip'
-                ? 'Skip one daily quest on a busy day without losing your streak. Use it from the Today screen.'
-                : "You've collected everything a chest can give!"}
+                ? L('Skip one daily quest on a busy day without losing your streak. Use it from the Today screen.', 'Užimtą dieną praleisk vieną dienos užduotį neprarasdamas serijos. Naudok Šiandien ekrane.')
+                : L('You\'ve collected everything a chest can give!', 'Surinkai viską, ką gali duoti skrynia!')}
           </p>
           <div className="flex gap-2.5 mt-7 fade-up [animation-delay:.2s]">
             {drop?.kind === 'decor' && drop.slot && (
@@ -657,7 +657,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                 }}
                 className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
               >
-                Put it in my home
+                {L('Put it in my home', 'Pastatyti namuose')}
               </button>
             )}
             {item && (
@@ -668,7 +668,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                 }}
                 className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
               >
-                Wear it
+                {L('Wear it', 'Apsivilkti')}
               </button>
             )}
             {remaining > 0 ? (
@@ -685,7 +685,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
               </button>
             ) : (
               <button onClick={onClose} className="rounded-2xl bg-white/10 border border-white/10 text-white font-semibold px-5 py-3">
-                Nice!
+                {L('Nice!', 'Puiku!')}
               </button>
             )}
           </div>

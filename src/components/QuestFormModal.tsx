@@ -97,55 +97,55 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={initial ? 'Edit Quest' : 'New Quest'}>
+    <Modal open={open} onClose={onClose} title={initial ? L('Edit Quest', 'Keisti užduotį') : L('New Quest', 'Nauja užduotis')}>
       <div className="space-y-4">
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">Icon</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Icon', 'Ikona')}</label>
           <div className="flex flex-wrap gap-2">
             <IconGrid options={icons} value={icon} onChange={setIcon} size="sm" />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">Title</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Title', 'Pavadinimas')}</label>
           <input
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Read 15 pages"
+            placeholder={L('Read 15 pages', 'Perskaityti 15 puslapių')}
             className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">Description (optional)</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Description (optional)', 'Aprašymas (nebūtina)')}</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={2}
-            placeholder="A little reminder of what this means"
+            placeholder={L('A little reminder of what this means', 'Trumpas priminimas, ką tai reiškia')}
             className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 resize-none"
           />
         </div>
 
         <div>
           <label className="block text-xs font-semibold text-slate-400 mb-1.5">
-            More info (optional)
+            {L('More info (optional)', 'Daugiau informacijos (nebūtina)')}
           </label>
           <textarea
             value={details}
             onChange={(e) => setDetails(e.target.value)}
             rows={2}
-            placeholder="A longer explanation, hidden behind a tap — useful for clearing up anything that could be read differently by different people"
+            placeholder={L('A longer explanation, hidden behind a tap — useful for clearing up anything that could be read differently by different people', 'Ilgesnis paaiškinimas, atsiveriantis bakstelėjus. Naudinga, kai ką nors skirtingi žmonės gali suprasti skirtingai')}
             className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 resize-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">Category</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Category', 'Kategorija')}</label>
           <input
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            placeholder="Mind, Body, Life..."
+            placeholder={L('Mind, Body, Life...', 'Protas, Kūnas, Gyvenimas...')}
             className="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400"
           />
         </div>
@@ -180,7 +180,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
 
         {kind === 'check' && (
           <div>
-            <label className="block text-xs font-semibold text-slate-400 mb-1.5">How you finish it</label>
+            <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('How you finish it', 'Kaip ją užbaigi')}</label>
             <div className="grid grid-cols-4 gap-1.5">
               {(['auto', 'timer', 'photo', 'check'] as const).map((p) => (
                 <button
@@ -191,19 +191,19 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
                   onClick={() => setProof(p)}
                   className={`rounded-lg border py-2 text-xs font-bold transition ${proof === p ? 'border-amber-400/60 bg-amber-500/15 text-amber-200' : 'border-white/10 bg-white/5 text-slate-400'} disabled:opacity-35`}
                 >
-                  {{ auto: 'Auto', timer: 'Rate it', photo: 'Photo', check: 'Tick' }[p]}
+                  {isLt() ? { auto: 'Auto', timer: 'Įvertink', photo: 'Nuotrauka', check: 'Pažymėk' }[p] : { auto: 'Auto', timer: 'Rate it', photo: 'Photo', check: 'Tick' }[p]}
                 </button>
               ))}
             </div>
             <p className="mt-1 text-[11px] text-slate-500">
               {verifyRuleFor({ title, description, verify: proof === 'auto' ? undefined : proof }).how}
-              {needsProof({ title, description, verify: proof === 'auto' ? undefined : proof }) ? ' XP needs this proof.' : ''}
+              {needsProof({ title, description, verify: proof === 'auto' ? undefined : proof }) ? L(' XP needs this proof.', ' XP gausi tik su šiuo įrodymu.') : ''}
             </p>
           </div>
         )}
 
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">Frequency</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('Frequency', 'Dažnumas')}</label>
           <div className="grid grid-cols-2 gap-2">
             {(['daily', 'weekly'] as Frequency[]).map((f) => (
               <button
@@ -215,7 +215,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
                     : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/20'
                 }`}
               >
-                {f === 'daily' ? 'Daily quest' : 'Weekly quest'}
+                {f === 'daily' ? L('Daily quest', 'Dienos užduotis') : L('Weekly quest', 'Savaitės užduotis')}
               </button>
             ))}
           </div>
@@ -231,13 +231,13 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
         </p>
 
         <div>
-          <label className="block text-xs font-semibold text-slate-400 mb-1.5">How is it completed?</label>
+          <label className="block text-xs font-semibold text-slate-400 mb-1.5">{L('How is it completed?', 'Kaip ji įvykdoma?')}</label>
           <div className="grid grid-cols-3 gap-2">
             {(
               [
-                ['check', '✓', 'Tick it off'],
-                ['note', '📝', 'Write something'],
-                ['number', '📊', 'Reach a number'],
+                ['check', '✓', L('Tick it off', 'Pažymėti')],
+                ['note', '📝', L('Write something', 'Parašyti')],
+                ['number', '📊', L('Reach a number', 'Pasiekti skaičių')],
               ] as const
             ).map(([k, ic, label]) => (
               <button
@@ -254,18 +254,18 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
               </button>
             ))}
           </div>
-          {kind === 'note' && <p className="text-[11px] text-slate-500 mt-1.5">Needs real words to count. Put a number in the title like "x3" or "top 3" to ask for that many separate answers.</p>}
+          {kind === 'note' && <p className="text-[11px] text-slate-500 mt-1.5">{L('Needs real words to count. Put a number in the title like "x3" or "top 3" to ask for that many separate answers.', 'Įskaitoma tik parašius tikrų žodžių. Įrašyk skaičių pavadinime, pvz. „x3“ arba „top 3“, kad reikėtų tiek atskirų atsakymų.')}</p>}
           {kind === 'number' && (
             <div className="flex gap-2 mt-2">
               <input
                 inputMode="decimal"
                 value={target}
                 onChange={(e) => setTarget(e.target.value)}
-                placeholder="Target, e.g. 50"
-                aria-label="Target"
+                placeholder={L('Target, e.g. 50', 'Tikslas, pvz. 50')}
+                aria-label={L('Target', 'Tikslas')}
                 className={`flex-1 min-w-0 rounded-lg bg-white/5 border px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60 ${target && numberInvalid ? 'border-red-400/60' : 'border-white/10'}`}
               />
-              <select value={unit} onChange={(e) => setUnit(e.target.value as MeasureUnit)} aria-label="Unit" className="rounded-lg bg-white/5 border border-white/10 px-2 py-2 text-sm text-white focus:outline-none">
+              <select value={unit} onChange={(e) => setUnit(e.target.value as MeasureUnit)} aria-label={L('Unit', 'Vienetas')} className="rounded-lg bg-white/5 border border-white/10 px-2 py-2 text-sm text-white focus:outline-none">
                 {(Object.keys(UNIT_META) as MeasureUnit[]).map((u) => (
                   <option key={u} value={u}>
                     {UNIT_META[u].label}
@@ -281,7 +281,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
           disabled={!title.trim() || numberInvalid}
           className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold py-2.5 active:scale-95 transition-all"
         >
-          {initial ? 'Save Changes' : 'Create Quest'}
+          {initial ? L('Save Changes', 'Išsaugoti') : L('Create Quest', 'Sukurti užduotį')}
         </button>
       </div>
     </Modal>

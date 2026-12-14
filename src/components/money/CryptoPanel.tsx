@@ -19,6 +19,7 @@ import { Icon } from '../Icon';
 import { Modal } from '../Modal';
 import { AmountInput, Field, card, inputClass, primaryBtn, useMoney } from './ui';
 import { t as tr } from '../../lib/prefs';
+import { L } from '../../lib/lang';
 
 
 /** Dark text on bright coin colours (like Bitcoin orange), white on dark ones, so it's always readable. */
@@ -70,7 +71,7 @@ export function CryptoPanel() {
       <div className={`${card} p-5`}>
         <p className="text-sm font-semibold text-slate-300">
           <Icon name="📈" size="1.15em" className="icon-inline text-sky-300" />
-          Your assets
+          {L('Your assets', 'Tavo turtas')}
         </p>
         <p className="font-display text-3xl font-extrabold text-white tabular-nums mt-1">{fmt(total)}</p>
         {holdings.length > 0 && (
@@ -78,15 +79,15 @@ export function CryptoPanel() {
             {invested > 0 && (
               <span className={pnl >= 0 ? 'text-emerald-300' : 'text-red-300'}>
                 {pnl >= 0 ? '+' : '−'}
-                {fmt(Math.abs(pnl))} ({Math.round((pnl / invested) * 100)}%) since you bought
+                {fmt(Math.abs(pnl))} ({Math.round((pnl / invested) * 100)}{L('%) since you bought', '%) nuo pirkimo')}
               </span>
             )}
-            {share > 0 && <span className="text-slate-400">{share}% of all your money</span>}
+            {share > 0 && <span className="text-slate-400">{share}{L('% of all your money', '% visų tavo pinigų')}</span>}
           </p>
         )}
         {byType.length > 1 && (
           <div className="mt-3">
-            <div className="flex h-2 rounded-full overflow-hidden gap-0.5" aria-label="How your assets are split">
+            <div className="flex h-2 rounded-full overflow-hidden gap-0.5" aria-label={L('How your assets are split', 'Kaip pasiskirstęs tavo turtas')}>
               {byType.map((t) => (
                 <span key={t.id} style={{ width: `${(t.value / total) * 100}%`, background: t.color }} />
               ))}
@@ -103,12 +104,12 @@ export function CryptoPanel() {
         )}
         {holdings.length > 0 && (
           <p className={`text-[11px] mt-2 ${stale ? 'text-amber-300' : 'text-slate-500'}`}>
-            Prices you entered{oldest ? ` · oldest from ${new Date(oldest).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}` : ''}
-            {stale ? ' · tap one to update its price' : ''}
+            {L('Prices you entered', 'Tavo įvestos kainos')}{oldest ? ` · oldest from ${new Date(oldest).toLocaleDateString(locale(), { day: 'numeric', month: 'short' })}` : ''}
+            {stale ? L(' · tap one to update its price', ' · bakstelėk, kad atnaujintum kainą') : ''}
           </p>
         )}
         <button onClick={() => setEditing('new')} className={`${primaryBtn} w-full py-3 mt-4`}>
-          + Add an asset
+          {L('+ Add an asset', '+ Pridėti turtą')}
         </button>
       </div>
 
@@ -147,7 +148,7 @@ export function CryptoPanel() {
           </ul>
           {total > 0 && sorted.length > 1 && (
             <div className="px-4 pb-4 pt-1">
-              <div className="flex h-2 rounded-full overflow-hidden gap-0.5" aria-label="How your crypto is split">
+              <div className="flex h-2 rounded-full overflow-hidden gap-0.5" aria-label={L('How your crypto is split', 'Kaip pasiskirsčiusios tavo kriptovaliutos')}>
                 {sorted.map((h) => {
                   const v = holdingValue(money, h);
                   return v > 0 ? <span key={h.id} style={{ width: `${(v / total) * 100}%`, background: coinMeta(h).color }} title={coinMeta(h).symbol} /> : null;
@@ -172,7 +173,7 @@ export function CryptoPanel() {
       <div className={card}>
         <button onClick={() => setLessonsOpen((o) => !o)} aria-expanded={lessonsOpen} className="w-full flex items-center gap-2 p-4 text-left">
           <Icon name="💡" size={17} className="text-yellow-300" />
-          <span className="flex-1 text-sm font-bold text-white">Know this before you invest</span>
+          <span className="flex-1 text-sm font-bold text-white">{L('Know this before you invest', 'Žinok tai prieš investuodamas')}</span>
           <Icon name="›" size={18} className={`text-slate-500 transition-transform duration-300 ${lessonsOpen ? 'rotate-90' : ''}`} />
         </button>
         <div className="reveal-rows" data-open={lessonsOpen}>
@@ -263,10 +264,10 @@ function CoinModal({ holding, onClose }: { holding: CryptoHolding | 'new' | null
   }
 
   return (
-    <Modal open={!!holding} onClose={onClose} title={existing ? `Edit ${existing.name}` : 'Add an asset'}>
+    <Modal open={!!holding} onClose={onClose} title={existing ? `Edit ${existing.name}` : L('Add an asset', 'Pridėti turtą')}>
       <div className="space-y-4">
         {!existing && (
-          <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Asset type">
+          <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label={L('Asset type', 'Turto tipas')}>
             {ASSET_TYPES.map((t) => (
               <button
                 key={t.id}
@@ -286,8 +287,8 @@ function CoinModal({ holding, onClose }: { holding: CryptoHolding | 'new' | null
         )}
         {!existing && type === 'crypto' && (
           <div>
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search coins" type="search" className={inputClass} />
-            <div className="grid grid-cols-4 gap-2 mt-2 max-h-44 overflow-y-auto p-0.5" role="radiogroup" aria-label="Coin">
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={L('Search coins', 'Ieškoti monetų')} type="search" className={inputClass} />
+            <div className="grid grid-cols-4 gap-2 mt-2 max-h-44 overflow-y-auto p-0.5" role="radiogroup" aria-label={L('Coin', 'Moneta')}>
               {filtered.map((c) => (
                 <button
                   key={c.id}
@@ -307,18 +308,18 @@ function CoinModal({ holding, onClose }: { holding: CryptoHolding | 'new' | null
                 className={`flex flex-col items-center gap-1 rounded-xl border py-2 transition ${coinId === 'custom' ? 'border-amber-400 bg-amber-500/10' : 'border-white/10 hover:border-white/25'}`}
               >
                 <CoinBadge symbol="?" color="#64748b" size={30} />
-                <span className="text-[11px] font-bold text-white">Other</span>
+                <span className="text-[11px] font-bold text-white">{L('Other', 'Kita')}</span>
               </button>
             </div>
           </div>
         )}
         {!pickCoin && (
           <div className="grid grid-cols-[1fr_6.5rem] gap-2">
-            <Field label="Name">
+            <Field label={L('Name', 'Pavadinimas')}>
               <input
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                placeholder={type === 'stock' ? 'e.g. the fund or company name' : type === 'metal' ? 'e.g. Gold coin' : type === 'crypto' ? 'e.g. the coin name' : 'e.g. Pokémon cards'}
+                placeholder={type === 'stock' ? L('e.g. the fund or company name', 'pvz. fondo ar įmonės pavadinimas') : type === 'metal' ? L('e.g. Gold coin', 'pvz. Auksinė moneta') : type === 'crypto' ? L('e.g. the coin name', 'pvz. monetos pavadinimas') : L('e.g. Pokémon cards', 'pvz. Pokémon kortelės')}
                 maxLength={30}
                 className={inputClass}
               />
@@ -328,19 +329,19 @@ function CoinModal({ holding, onClose }: { holding: CryptoHolding | 'new' | null
             </Field>
           </div>
         )}
-        <Field label={`How many ${unit} do you have?`} hint="Fractions are fine, e.g. 0.0025">
+        <Field label={`How many ${unit} do you have?`} hint={L('Fractions are fine, e.g. 0.0025', 'Galima ir dalis, pvz. 0,0025')}>
           <input autoFocus={!!existing} inputMode="decimal" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className={`${inputClass} ${amount && amt === null ? '!border-red-400/60' : ''}`} />
         </Field>
-        <Field label={`Price of 1 ${unit} now (${money.currency})`} hint="Check it in your banking or exchange app, then update it here now and then.">
+        <Field label={`Price of 1 ${unit} now (${money.currency})`} hint={L('Check it in your banking or exchange app, then update it here now and then.', 'Pasitikrink banko ar biržos programėlėje ir kartkartėmis atnaujink čia.')}>
           <input inputMode="decimal" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="0.00" className={`${inputClass} ${manual && manualNum === null ? '!border-red-400/60' : ''}`} />
         </Field>
-        <Field label="What you paid in total (optional)" hint="Used to show your profit or loss">
+        <Field label={L('What you paid in total (optional)', 'Kiek iš viso sumokėjai (nebūtina)')} hint={L('Used to show your profit or loss', 'Naudojama pelnui ar nuostoliui parodyti')}>
           <AmountInput value={invested} onChange={setInvested} invalid={investedCents === null} />
         </Field>
         {amt !== null && amt > 0 && price !== undefined && (
           <p className="text-sm text-slate-300">
-            Worth about <b className="text-white">{fmt(Math.round(price * amt))}</b>
-            {STABLECOINS.has(coinId) && type === 'crypto' && <span className="block text-xs text-slate-500 mt-0.5">A stablecoin: meant to stay at about 1 US dollar.</span>}
+            {L('Worth about', 'Vertė apie')} <b className="text-white">{fmt(Math.round(price * amt))}</b>
+            {STABLECOINS.has(coinId) && type === 'crypto' && <span className="block text-xs text-slate-500 mt-0.5">{L('A stablecoin: meant to stay at about 1 US dollar.', 'Stabilioji moneta: jos vertė turėtų likti apie 1 JAV dolerį.')}</span>}
           </p>
         )}
         <div className="flex gap-2">
@@ -352,11 +353,11 @@ function CoinModal({ holding, onClose }: { holding: CryptoHolding | 'new' | null
               }}
               className="rounded-xl px-4 text-sm font-semibold text-red-300 hover:bg-red-500/10"
             >
-              Delete
+              {L('Delete', 'Ištrinti')}
             </button>
           )}
           <button onClick={save} disabled={!valid} className={`${primaryBtn} flex-1 py-3`}>
-            {existing ? 'Save' : 'Add'}
+            {existing ? L('Save', 'Išsaugoti') : L('Add', 'Pridėti')}
           </button>
         </div>
       </div>

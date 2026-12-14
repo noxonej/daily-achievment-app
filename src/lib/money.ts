@@ -2,6 +2,7 @@ import type { Expense, MoneyAccount, MoneyKind, MoneyState, SpendCategory } from
 import { addDaysToKey, todayKey } from './date';
 import { locale } from './locale';
 import { tl } from './i18n';
+import { Lp, isLt } from './lang';
 
 export const MONEY_KINDS: Array<{ id: MoneyKind; label: string; short: string; color: string; hint: string }> = [
   // Getters: the words follow the chosen language.
@@ -184,10 +185,23 @@ export function goalProgress(saved: number, target: number, weekly: number | und
 }
 
 export function formatWeeks(weeks: number): string {
-  if (weeks < 9) return `${weeks} ${weeks === 1 ? 'week' : 'weeks'}`;
+  const w = (n: number) => `${n} ${Lp(n, ['week', 'weeks'], ['savaitės', 'savaičių', 'savaičių'])}`;
+  const mo = (n: number) => `${n} ${Lp(n, ['month', 'months'], ['mėnesio', 'mėnesių', 'mėnesių'])}`;
+  const y = (n: number) => `${n} ${Lp(n, ['year', 'years'], ['metų', 'metų', 'metų'])}`;
+  if (weeks < 9) return w(weeks);
   const months = Math.round(weeks / 4.345);
-  if (months < 24) return `${months} months`;
+  if (months < 24) return mo(months);
   const years = Math.floor(months / 12);
   const rest = months % 12;
-  return rest ? `${years} years ${rest} months` : `${years} years`;
+  return rest ? `${y(years)} ${mo(rest)}` : y(years);
 }
+
+/**
+ * The app's own default names (starter categories, accounts, goal ideas) in the app's language.
+ * They're saved in English; names you typed yourself are shown as you wrote them (2026-12-14 audit).
+ */
+const MONEY_NAMES_LT: Record<string, string> = {
+  'Food & drinks': 'Maistas ir gėrimai', Transport: 'Transportas', Fun: 'Pramogos', Other: 'Kita', Wallet: 'Piniginė', Savings: 'Santaupos', Investments: 'Investicijos',
+  Car: 'Automobilis', 'Emergency fund': 'Rezervinis fondas', Phone: 'Telefonas', Laptop: 'Nešiojamas kompiuteris', Trip: 'Kelionė', Cash: 'Grynieji', '52-week challenge': '52 savaičių iššūkis', 'Phone plan': 'Telefono planas', 'Game pass': 'Žaidimų prenumerata', 'Bus pass': 'Autobuso bilietas', 'Cloud storage': 'Debesų saugykla', Gym: 'Sporto salė',
+};
+export const moneyName = (name: string): string => (isLt() ? MONEY_NAMES_LT[name] ?? name : name);

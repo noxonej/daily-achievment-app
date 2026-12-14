@@ -1,4 +1,3 @@
-import { L } from '../lib/lang';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useBackToClose } from '../lib/backstack';
 import { useApp } from '../store/AppContext';
@@ -25,6 +24,7 @@ import { backgroundRemindersSupported, pushIsActive, todaysMoments } from '../li
 import { MOTIVATION } from '../lib/motivation';
 import { showSystemNotification } from '../lib/notify';
 import { someTabsLocked } from '../lib/unlocks';
+import { L, isLt } from '../lib/lang';
 
 const TITLES: Record<SettingsPage, TKey> = {
   home: 'settings.title',
@@ -158,8 +158,8 @@ function Home() {
             <GoogleG size={20} />
           </span>
           <span className="flex-1 min-w-0">
-            <span className="block text-sm font-bold text-white">Save your progress</span>
-            <span className="block text-xs text-slate-400">Connect Google to keep it safe and use it on any phone.</span>
+            <span className="block text-sm font-bold text-white">{L('Save your progress', 'Išsaugok savo progresą')}</span>
+            <span className="block text-xs text-slate-400">{L('Connect Google to keep it safe and use it on any phone.', 'Prisijunk su Google, kad jis būtų saugus ir pasiekiamas bet kuriame telefone.')}</span>
           </span>
           <Icon name="›" size={18} className="text-slate-500" />
         </button>
@@ -179,11 +179,11 @@ function Home() {
         <Row icon="💡" tint="bg-yellow-500" label={t('settings.help')} to="help" />
       </Group>
 
-      <Group title="Daily boost">
+      <Group title={L('Daily boost', 'Dienos įkvėpimas')}>
         <div className="px-4 py-3.5">
-          <p className="text-[15px] font-semibold text-white">On the Today screen, show</p>
-          <p className="text-xs text-slate-400 mt-0.5">A new one every day, from over 1,000 quotes with a few famous Bible verses mixed in. Tap Skip for another one.</p>
-          <div className="mt-3 grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="Daily boost">
+          <p className="text-[15px] font-semibold text-white">{L('On the Today screen, show', 'Šiandien ekrane rodyti')}</p>
+          <p className="text-xs text-slate-400 mt-0.5">{L('A new one every day, from over 1,000 quotes with a few famous Bible verses mixed in. Tap Skip for another one.', 'Kasdien naujas, iš daugiau nei 1 000 citatų su keliomis žinomomis Biblijos eilutėmis. Bakstelėk Praleisti, kad gautum kitą.')}</p>
+          <div className="mt-3 grid grid-cols-2 gap-1.5" role="radiogroup" aria-label={L('Daily boost', 'Dienos įkvėpimas')}>
             {(
               [
                 ['quotes', 'Quotes'],
@@ -278,9 +278,9 @@ function AppearancePage() {
       </section>
 
       <section>
-        <p className="px-1 mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Easy reading</p>
+        <p className="px-1 mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">{L('Easy reading', 'Lengvas skaitymas')}</p>
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Easy reading">
+          <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={L('Easy reading', 'Lengvas skaitymas')}>
             {(
               [
                 ['normal', 'Normal', 'Aa'],
@@ -304,7 +304,7 @@ function AppearancePage() {
             })}
           </div>
           <p className="text-xs text-slate-400 mt-3 leading-relaxed">
-            Bigger gaps, bigger text and more space between lines. Good if busy screens are hard to read, or for dyslexia.
+            {L('Bigger gaps, bigger text and more space between lines. Good if busy screens are hard to read, or for dyslexia.', 'Didesni tarpai, didesnis tekstas ir daugiau vietos tarp eilučių. Naudinga, jei perkrautus ekranus sunku skaityti, arba esant disleksijai.')}
           </p>
         </div>
       </section>
@@ -474,9 +474,9 @@ function NotificationsPage() {
 
   return (
     <div className="space-y-4">
-      <Group title="Motivation">
+      <Group title={L('Motivation', 'Motyvacija')}>
         <SwitchRow
-          label="Daily motivation"
+          label={L('Daily motivation', 'Dienos motyvacija')}
           hint={`Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. ${MOTIVATION.length} different messages, so they don't repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.`}
           on={prefs.nudges}
           onChange={toggleNudges}
@@ -484,8 +484,8 @@ function NotificationsPage() {
         {prefs.nudges && (
           <>
             <div className="flex items-center gap-3 px-4 py-3.5">
-              <span className="flex-1 text-[15px] font-semibold text-white">How many a day</span>
-              <div className="flex rounded-full bg-white/[0.06] p-0.5" role="radiogroup" aria-label="Messages a day">
+              <span className="flex-1 text-[15px] font-semibold text-white">{L('How many a day', 'Kiek per dieną')}</span>
+              <div className="flex rounded-full bg-white/[0.06] p-0.5" role="radiogroup" aria-label={L('Messages a day', 'Žinučių per dieną')}>
                 {[1, 2, 3, 4].map((n) => {
                   const on = (prefs.nudgesPerDay ?? 4) === n;
                   return (
@@ -504,8 +504,8 @@ function NotificationsPage() {
             </div>
             <label className="flex items-center gap-3 px-4 py-3.5">
               <span className="flex-1">
-                <span className="block text-[15px] font-semibold text-white">Not before</span>
-                <span className="block text-xs text-slate-500">and never earlier than 30 minutes after you wake up</span>
+                <span className="block text-[15px] font-semibold text-white">{L('Not before', 'Ne anksčiau nei')}</span>
+                <span className="block text-xs text-slate-500">{L('and never earlier than 30 minutes after you wake up', 'ir niekada ne anksčiau nei 30 minučių po pabudimo')}</span>
               </span>
               <input
                 type="time"
@@ -515,7 +515,7 @@ function NotificationsPage() {
               />
             </label>
             <label className="flex items-center gap-3 px-4 py-3.5">
-              <span className="flex-1 text-[15px] font-semibold text-white">Not after</span>
+              <span className="flex-1 text-[15px] font-semibold text-white">{L('Not after', 'Ne vėliau nei')}</span>
               <input
                 type="time"
                 value={prefs.nudgeTo ?? '21:00'}
@@ -525,52 +525,51 @@ function NotificationsPage() {
             </label>
             <div className="px-4 py-3 flex flex-wrap items-center gap-2">
               <span className="text-xs text-slate-400 mr-auto">
-                Today: {todaysMoments(state).map((at) => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })).join(' · ')}
+                {L('Today:', 'Šiandien:')} {todaysMoments(state).map((at) => new Date(at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })).join(' · ')}
               </span>
               <button onClick={test} className="rounded-full bg-white/[0.06] border border-white/10 hover:bg-white/10 px-3.5 py-2 text-sm font-semibold text-white">
                 <Icon name={sent ? '✓' : '🛎'} size={15} className="icon-inline" />
-                {sent ? 'Sent' : 'Send me one now'}
+                {sent ? 'Sent' : L('Send me one now', 'Atsiųsk vieną dabar')}
               </button>
             </div>
           </>
         )}
       </Group>
       {prefs.nudges && permission === 'denied' && (
-        <p className="px-1 text-xs text-amber-300">Notifications are blocked for Squzo in your phone's settings. Allow them there to get your messages.</p>
+        <p className="px-1 text-xs text-amber-300">{L('Notifications are blocked for Squzo in your phone\'s settings. Allow them there to get your messages.', 'Telefono nustatymuose Squzo pranešimai užblokuoti. Leisk juos ten, kad gautum žinutes.')}</p>
       )}
       {prefs.nudges && permission === 'default' && (
         <button onClick={() => void ask()} className="w-full rounded-2xl bg-amber-500 text-[#fff] font-bold py-3">
-          Allow notifications
+          {L('Allow notifications', 'Leisti pranešimus')}
         </button>
       )}
       {prefs.nudges && permission !== 'denied' && (
         <p className="px-1 text-xs text-slate-400">
           {pushIsActive()
-            ? 'Delivered by Squzo’s server, so they arrive even when the app is closed.'
+            ? L('Delivered by Squzo’s server, so they arrive even when the app is closed.', 'Siunčia Squzo serveris, todėl jos ateina net uždarius programėlę.')
             : /iphone|ipad|ipod/i.test(navigator.userAgent) && !isStandalone()
-              ? 'On iPhone, add Squzo to your home screen (Share → Add to Home Screen) and open it from there, so messages can arrive when it’s closed.'
+              ? L('On iPhone, add Squzo to your home screen (Share → Add to Home Screen) and open it from there, so messages can arrive when it’s closed.', 'iPhone telefone pridėk Squzo prie pradžios ekrano (Bendrinti → Pridėti prie pradžios ekrano) ir atidaryk iš ten, kad žinutės ateitų ir uždarius programėlę.')
               : background && isStandalone()
-                ? 'Your phone can show them with the app closed. Android picks the exact moment, so one may come a little late.'
-                : 'Right now they arrive while Squzo is open or in the background. Once Squzo’s push server is switched on, they also arrive when it’s closed.'}
+                ? L('Your phone can show them with the app closed. Android picks the exact moment, so one may come a little late.', 'Telefonas gali jas rodyti uždarius programėlę. Tikslų momentą parenka Android, tad kartais žinutė ateina šiek tiek vėliau.')
+                : L('Right now they arrive while Squzo is open or in the background. Once Squzo’s push server is switched on, they also arrive when it’s closed.', 'Kol kas jos ateina, kai Squzo atidaryta arba veikia fone. Įjungus Squzo pranešimų serverį, jos ateis ir uždarius programėlę.')}
         </p>
       )}
 
-      <Group title="Week plan">
+      <Group title={L('Week plan', 'Savaitės planas')}>
         <SwitchRow
-          label="Plan reminders"
-          hint="A pop-up and a buzz when something in your week plan starts, while the app is open."
+          label={L('Plan reminders', 'Plano priminimai')}
+          hint={L('A pop-up and a buzz when something in your week plan starts, while the app is open.', 'Iššokantis langas ir vibracija, kai prasideda kas nors iš savaitės plano, kol programėlė atidaryta.')}
           on={live}
           onChange={toggle}
         />
       </Group>
       {live && permission === 'denied' && (
-        <p className="px-1 text-xs text-amber-300">Notifications are blocked in your phone's settings, so you'll only see the in-app pop-up.</p>
+        <p className="px-1 text-xs text-amber-300">{L('Notifications are blocked in your phone\'s settings, so you\'ll only see the in-app pop-up.', 'Telefono nustatymuose pranešimai užblokuoti, todėl matysi tik iššokantį langą programėlėje.')}</p>
       )}
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 flex gap-3">
         <Icon name="📅" size={20} className="shrink-0 text-amber-300 mt-0.5" />
         <p className="text-sm text-slate-300">
-          <b className="text-white">Want alarms even when the app is closed?</b> Open the Plan tab, tap the bell, and add your plan to your
-          phone's calendar. Your phone then reminds you at every time you set.
+          <b className="text-white">{L('Want alarms even when the app is closed?', 'Nori priminimų net uždarius programėlę?')}</b> {L('Open the Plan tab, tap the bell, and add your plan to your phone\'s calendar. Your phone then reminds you at every time you set.', 'Atidaryk Plano skiltį, bakstelėk varpelį ir pridėk planą į telefono kalendorių. Tada telefonas primins kiekvienu nustatytu laiku.')}
         </p>
       </div>
     </div>
@@ -581,10 +580,10 @@ function SoundsPage() {
   const [prefs, setPrefs] = usePrefs();
   return (
     <Group>
-      <SwitchRow label={t('prefs.sounds')} hint="A pling when you tick a quest, and a chime when a focus session ends." on={prefs.sounds} onChange={(v) => setPrefs({ sounds: v })} />
+      <SwitchRow label={t('prefs.sounds')} hint={L('A pling when you tick a quest, and a chime when a focus session ends.', 'Skambtelėjimas pažymėjus užduotį ir varpelis pasibaigus susikaupimo sesijai.')} on={prefs.sounds} onChange={(v) => setPrefs({ sounds: v })} />
       <SwitchRow
         label={t('prefs.haptics')}
-        hint="Little buzzes when you finish quests and open boxes (Android)."
+        hint={L('Little buzzes when you finish quests and open boxes (Android).', 'Trumpos vibracijos atlikus užduotis ir atidarius dėžes (Android).')}
         on={prefs.haptics}
         onChange={(v) => setPrefs({ haptics: v })}
       />
@@ -615,12 +614,36 @@ const HELP: Array<{ icon: string; title: string; text: string }> = [
   { icon: '🔐', title: 'Your data', text: 'Saved on your phone. Continue with Google for an encrypted backup. Settings → About → Your privacy lists everything that leaves your phone.' },
 ];
 
+/** The same help in Lithuanian, in the same order (2026-12-14 audit). */
+const HELP_LT: Array<{ icon: string; title: string; text: string }> = [
+  { icon: '🎯', title: 'Užduotys', text: 'Maži darbai kiekvienai dienai (dienos užduotys) arba savaitei (savaitės užduotys). Bakstelėk, kai padarysi. Dienos užduotys prasideda iš naujo kas vidurnaktį, savaitės kas pirmadienį.' },
+  { icon: '⚡', title: 'XP ir lygiai', text: 'Kiekviena užduotis duoda XP (taškų). Sunkesnės duoda daugiau. Surink pakankamai XP ir pasieksi kitą lygį.' },
+  { icon: '🔥', title: 'Serija', text: 'Kiek dienų iš eilės atlikai bent vieną užduotį. Kasdien atlik bent vieną, kad ugnis degtų. Atlik visas ir turėsi tobulą dieną, už kurią dar gausi skrynią.' },
+  { icon: '🌙', title: 'Poilsio diena', text: 'Visko būna. Praleisk vieną dieną per savaitę ir serija tęsiasi: ta diena tampa poilsio diena. Praleisk dvi dienas iš eilės ir serija prasidės iš naujo, nebent ją išgelbės serijos skydas.' },
+  { icon: 'df:chest', title: 'Skrynios', text: 'Skrynią laimi už kiekvieną tobulą dieną, tobulą savaitę ir naują lygį. Atidaryk jas spintoje (bakstelėk savo personažą) ir laimėk drabužių, veidų ir kitko.' },
+  { icon: 'df:chest', title: 'Prizai', text: 'Užduotys → Prizai yra tavo parduotuvė. Pridėk tikrų malonumų (pvz. 30 minučių žaidimų) su kaina monetomis ir nusipirk, kai užsidirbsi. Užsidirbti malonumai džiugina labiau.' },
+  { icon: '🧮', title: 'Mėnesio biudžetas', text: 'Skiltyje Pinigai kiekvienam eurui duok darbą: šio mėnesio pinigus (po sąskaitų ir taupymo) padalink į vokus, pvz. Maistas ir Pramogos, ir matyk, kiek kiekviename liko.' },
+  { icon: 'coin', title: 'Monetos', text: 'Programėlės pinigai. Monetų gauni už užduotis, skrynias ir dienos dėžę, o išleidi spintoje, savo Pasaulyje ir savo prizų parduotuvėje.' },
+  { icon: '📦', title: 'Dienos dėžė', text: 'Atlik vieną užduotį ir Šiandien skiltyje atsirakins dienos dėžė. Atidaryk ją kartą per dieną ir gauk prizą. Labai retai joje būna mitinis daiktas, kurio niekur kitur negausi.' },
+  { icon: '🌙', title: 'Miegas', text: 'Šiandien skiltyje bakstelėk Miegas. Planas: tavo amžiui tinkamas miego kiekis (keisk − ir +) ir skaičiuoklė, kada eiti miegoti pagal kėlimosi laiką, 90 minučių miego ciklais. Garsai: lietus, bangos, ventiliatorius ar triukšmas su laikmačiu. Žurnalas: bakstelėk „Einu miegoti“, o ryte „Pabudau“ ir matyk savo savaitę. Patarimai: įpročiai, kurie tikrai padeda.' },
+  { icon: '🐷', title: 'Pinigų režimai ir taupymas', text: 'Pinigai → Taupyti: pasirink, kam skiri dėmesį (Subalansuota, Taupyti stipriai, Didelis tikslas, Saugumo pagalvė, Grąžinti skolas, Auginti, Mėgautis dabar). Tai nustato, kiek pirmiausia atidedi. Žemiau rasi patikrintų taupymo būdų su mygtukais jiems nustatyti ir sukčiavimo požymius.' },
+  { icon: '🎁', title: 'Dienos prizai', text: 'Kasdien atsidaryk programėlę ir Šiandien skiltyje bakstelėk „Atsiimti“. Septyni prizai iš eilės: monetos, užduoties keitimas, serijos skydas ir prizų skrynia 7-ą dieną. Praleidai dieną? Progresas išlieka. Visos 7 dienos iš eilės prideda 50 papildomų monetų.' },
+  { icon: '🔤', title: 'Lengvas skaitymas', text: 'Nustatymai → Išvaizda → Lengvas skaitymas padidina tarpus, tekstą ir eilučių aukštį ir rodo pilnus pavadinimus jų nenukirpdamas. Naudinga, jei perkrautus ekranus sunku skaityti.' },
+  { icon: '🔁', title: 'Užduoties keitimas', text: 'Iškeisk vieną šiandienos užduotį į kitą. Rytoj viskas grįš į įprastą.' },
+  { icon: '🛡', title: 'Serijos skydas', text: 'Automatiškai išsaugo seriją, jei praleidi dieną.' },
+  { icon: '⏭', title: 'Praleidimo bilietas', text: 'Retas prizas. Praleisk vieną užduotį užimtą ar ligos dieną: ji įskaitoma kaip atlikta (ir serijai), bet XP neduoda.' },
+  { icon: '📅', title: 'Savaitės planas', text: 'Tavo dienotvarkė nuo pirmadienio iki sekmadienio, pvz. 7:00 Keltis. Ji kartojasi kas savaitę. Vienkartiniams dalykams, pvz. vizitui pas odontologą, pasirink „Tik kartą“: jie dingsta po tos dienos.' },
+  { icon: '💰', title: 'Pinigai', text: 'Įvesk, kiek turi. Kai ką nors perki, bakstelėk „Išleidau pinigų“. Dienos limitas parodo, kiek šiandien dar gali išleisti. Pridėk tikslų (pvz. automobilį), kuriems taupai.' },
+  { icon: '📕', title: 'Dienoraštis', text: 'Skiltyje Tu. Privatus puslapis kiekvienai dienai ir užrašai. Niekas kitas jų nemato.' },
+  { icon: '🔐', title: 'Tavo duomenys', text: 'Saugomi tavo telefone. Prisijunk su Google ir turėsi užšifruotą atsarginę kopiją. Nustatymai → Apie → Tavo privatumas parodo viską, kas palieka tavo telefoną.' },
+];
+
 function HelpPage() {
   return (
     <div className="space-y-4">
-      <p className="text-sm text-slate-400 px-1">Everything in the app, in plain words.</p>
+      <p className="text-sm text-slate-400 px-1">{L('Everything in the app, in plain words.', 'Viskas apie programėlę paprastais žodžiais.')}</p>
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] divide-y divide-white/[0.06]">
-        {HELP.map((h) => (
+        {(isLt() ? HELP_LT : HELP).map((h) => (
           <div key={h.title} className="flex gap-3 px-4 py-3.5">
             <span className="shrink-0 w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
               <Icon name={h.icon} size={18} />
