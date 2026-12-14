@@ -1,7 +1,7 @@
 /**
  * Photo proof checks that run on the phone (overhaul stage 1, faster + sharper in stage 4, 2026-12-06).
  *
- * 1. Fresh: the photo file must be from the last few hours (taking one with the camera always is).
+ * 1. Fresh: the photo file must be from the last 15 minutes (taking one with the camera always is).
  * 2. Real: not a blank, black or covered-lens picture (it needs some detail), and not a heavy blur.
  * 3. New: its fingerprint (a tiny 9×8 "difference hash") must not match a photo already used as
  *    proof, so one picture of a clean desk can't be used every day.

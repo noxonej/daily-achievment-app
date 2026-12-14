@@ -186,7 +186,7 @@ export function timerFinished(t: NonNullable<AppState['questTimer']> | undefined
 // ---------- Photos ----------
 
 /** A photo older than this (by its file date) doesn't count as "just taken". */
-export const PHOTO_MAX_AGE_MS = 3 * 60 * 60_000;
+export const PHOTO_MAX_AGE_MS = 15 * 60_000;
 /** Two photos whose fingerprints differ by this many bits or fewer are the same picture. */
 export const SAME_PHOTO_BITS = 6;
 /** How many past photo fingerprints are kept to stop re-using a photo. */
