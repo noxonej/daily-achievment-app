@@ -29,3 +29,36 @@ describe('Gratitude twist list size', () => {
     }
   });
 });
+
+describe('Daily Money rotation', () => {
+  const money = { id: 'm1', title: 'Spend nothing today', description: 'A no-spend day. Use what you already have.', frequency: 'daily', difficulty: 'hard', icon: '🐷', category: 'Finance', xp: 50 } as unknown as Quest;
+  const days = Array.from({ length: 14 }, (_, i) => `2026-12-${String(i + 1).padStart(2, '0')}`);
+
+  it('changes every day and never repeats two days in a row', () => {
+    const titles = days.map((d) => applyDailyTwists([money], d)[0].title);
+    for (let i = 1; i < titles.length; i++) expect(titles[i]).not.toBe(titles[i - 1]);
+    expect(new Set(titles).size).toBe(6); // 5 versions + the usual title
+    expect(titles).toContain('Spend nothing today');
+  });
+
+  it('keeps the same quest underneath (id, XP, usual title)', () => {
+    for (const d of days) {
+      const q = applyDailyTwists([money], d)[0];
+      expect(q.id).toBe('m1');
+      expect(q.xp).toBe(50);
+      expect(untwisted(q).title).toBe('Spend nothing today');
+      expect(untwisted(q).description).toBe(money.description);
+    }
+  });
+
+  it('moves from yesterday to today without leftovers', () => {
+    const y = applyDailyTwists([money], '2026-12-13')[0];
+    const t = applyDailyTwists([y], '2026-12-14')[0];
+    expect(t).toEqual(applyDailyTwists([money], '2026-12-14')[0]);
+  });
+
+  it('leaves custom quests alone', () => {
+    const own = { ...money, custom: true } as Quest;
+    expect(applyDailyTwists([own], '2026-12-14')[0]).toBe(own);
+  });
+});
