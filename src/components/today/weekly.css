@@ -33,7 +33,6 @@
 :root[data-theme='light'] .weekly-day { background: #e2e8f0; color: #64748b; }
 :root[data-theme='light'] .weekly-day.past { background: #bae6fd; color: #0369a1; }
 :root[data-theme='light'] .weekly-seg { background: #cbd5e1; }
-/* Weekly quest cards (Goals → This week) carry the same sky rail. */
-.weekly-list > * { position: relative; }
-.weekly-list > *::before { content: ''; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 0 3px 3px 0; background: #38bdf8; z-index: 1; pointer-events: none; }
+/* Weekly quest cards (Goals → This week) use only their own stat-colour edge (categoryEdge).
+   A sky rail used to sit on top of it and showed two colours on one edge (2026-12-14). */
 :root[data-theme='light'] .weekly-day.now { background: #0284c7; color: #fff; }
