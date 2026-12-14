@@ -27,7 +27,7 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
   const categories = useMemo(() => Array.from(new Set(QUEST_LIBRARY.map((q) => q.category))), []);
 
   const activeTitles = useMemo(
-    () => new Set(state.quests.filter((q) => !q.archived).map((q) => q.title.toLowerCase())),
+    () => new Set(state.quests.filter((q) => !q.archived).map((q) => (q.twist?.baseTitle ?? q.title).toLowerCase())),
     [state.quests],
   );
 

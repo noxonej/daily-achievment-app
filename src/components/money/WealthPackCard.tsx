@@ -11,7 +11,7 @@ export function WealthPackCard() {
   const { state, dispatch } = useApp();
   const wealth = useIrlStats().wealth;
   const pack = wealthPack();
-  const have = new Set(state.quests.filter((q) => !q.archived).map((q) => q.title));
+  const have = new Set(state.quests.filter((q) => !q.archived).map((q) => q.twist?.baseTitle ?? q.title));
   const missing = pack.filter((q) => !have.has(q.title));
   const lt = isLt();
   return (

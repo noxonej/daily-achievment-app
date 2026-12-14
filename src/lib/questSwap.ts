@@ -204,7 +204,7 @@ export function swapOptions(state: Pick<AppState, 'dayLogs' | 'quests'>, quest: 
   const pool = QUEST_LIBRARY.filter(fits).filter((l) => !avoid.some((a) => sameObjective(a, l)));
   // No two options may be the same as each other either.
   const shuffled = pool.map((l) => [rand(), l] as const).sort((a, b) => a[0] - b[0]).map(([, l]) => l);
-  const category = QUEST_LIBRARY.find((l) => l.title === quest.title)?.category;
+  const category = QUEST_LIBRARY.find((l) => l.title === (quest.twist?.baseTitle ?? quest.title))?.category;
   const out: Replacement[] = [];
   const add = (l: LibraryQuest, why: Replacement['why']) => {
     if (out.length >= n || out.some((o) => sameObjective(o, l))) return;
