@@ -127,7 +127,7 @@ export default function App() {
     if (params.get('breathe') === '1') breathe.open();
     if (params.get('sleep') === '1') sleepTool.open();
     // "Quick add" shortcut on the app icon: jump into the quick-add box.
-    if (params.get('add') === '1') setTimeout(() => document.querySelector<HTMLInputElement>('input[aria-label^="Quick add"]')?.focus(), 500);
+    if (params.get('add') === '1') setTimeout(() => document.querySelector<HTMLInputElement>('input[data-quick-add]')?.focus(), 500);
     // Opened from a friend's invite link: remember their code and show Friends.
     const invite = params.get('invite');
     if (invite) {
