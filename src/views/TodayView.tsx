@@ -9,7 +9,7 @@ import { useFlip } from '../lib/useFlip';
 import { t } from '../lib/prefs';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store/AppContext';
-import { todayKey, formatDisplayDate } from '../lib/date';
+import { todayKey, formatDisplayDate, parseKey } from '../lib/date';
 import { L } from '../lib/lang';
 import { Daily5Card } from '../components/today/Daily5';
 import { StatGroups, useGroupOpen, type GroupItem } from '../components/today/StatGroups';
@@ -96,7 +96,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   // Every Monday, last week's recap sits at the top of Today until dismissed.
   const [showRecap, setShowRecap] = useState(() => {
     try {
-      return new Date().getDay() === 1 && localStorage.getItem(RECAP_KEY) !== todayKey() && Object.keys(state.dayLogs).length > 0;
+      return parseKey(todayKey()).getDay() === 1 && localStorage.getItem(RECAP_KEY) !== todayKey() && Object.keys(state.dayLogs).length > 0;
     } catch {
       return false;
     }

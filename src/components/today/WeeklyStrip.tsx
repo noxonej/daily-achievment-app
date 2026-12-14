@@ -1,5 +1,5 @@
 import { useApp } from '../../store/AppContext';
-import { weekKey } from '../../lib/date';
+import { parseKey, todayKey, weekKey } from '../../lib/date';
 import { useWeeklyResetLabel } from '../../lib/useResetCountdown';
 import { setIntent } from '../../lib/intents';
 import { L, isLt } from '../../lib/lang';
@@ -29,7 +29,7 @@ export function WeeklyStrip({ onNavigate }: { onNavigate: (v: ViewId) => void })
   const doneMain = main.filter((q) => done.includes(q.id)).length;
   const all = main.length > 0 && doneMain === main.length;
   // Today's place in the week, Monday first.
-  const dayIdx = (new Date().getDay() + 6) % 7;
+  const dayIdx = (parseKey(todayKey()).getDay() + 6) % 7;
   // The next one to work on: unfinished, number quests with progress first.
   const open = quests.filter((q) => !done.includes(q.id));
   const next = [...open].sort((a, b) => (log?.progress?.[b.id] ?? 0) / (b.measure?.target ?? 1) - (log?.progress?.[a.id] ?? 0) / (a.measure?.target ?? 1))[0];

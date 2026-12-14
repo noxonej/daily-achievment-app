@@ -126,7 +126,7 @@ export function computeDerivedStats(state: AppState): DerivedStats {
   const { current, longest } = computeStreaks(state.dayLogs, shielded, grace);
   // Consistency this week (Monday to today), shown instead of only the all-or-nothing streak.
   const today = todayKey();
-  const dow = (new Date().getDay() + 6) % 7;
+  const dow = (parseKey(today).getDay() + 6) % 7; // same clock as `today`, not raw device time
   let activeThisWeek = 0;
   for (let i = 0; i <= dow; i++) if (dayCountsForStreak(state.dayLogs[addDaysToKey(today, -i)]) || shielded.has(addDaysToKey(today, -i))) activeThisWeek += 1;
   const availableShards = coinBreakdown(state, totalXp).balance;

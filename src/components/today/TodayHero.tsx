@@ -1,7 +1,7 @@
 import { useApp } from '../../store/AppContext';
 import { Fire } from '../fx/Fire';
 import { levelFromTotalXp } from '../../lib/xp';
-import { addDaysToKey, todayKey } from '../../lib/date';
+import { addDaysToKey, parseKey, todayKey } from '../../lib/date';
 import { useDailyResetLabel } from '../../lib/useResetCountdown';
 import { useCountUp } from '../../lib/useCountUp';
 import type { Quest } from '../../lib/types';
@@ -44,7 +44,7 @@ export function TodayHero({
   const shownCoins = useCountUp(stats.availableShards, 900, 0);
   const next = quests.find((q) => !completed.includes(q.id));
   const today = todayKey();
-  const dow = (new Date().getDay() + 6) % 7;
+  const dow = (parseKey(today).getDay() + 6) % 7;
   const rest = new Set(stats.graceDates);
   const shielded = new Set(state.shieldedDates ?? []);
   const week = Array.from({ length: 7 }, (_, i) => {
