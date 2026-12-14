@@ -4,6 +4,7 @@ import { FOCUS_AREAS } from '../lib/routine';
 import type { FocusArea } from '../lib/types';
 import { Icon } from './Icon';
 import { L } from '../lib/lang';
+import { contentText } from '../lib/contentText';
 
 /** Name and the areas you're working on (the starter plan was built from these). */
 export function ProfileCard() {
@@ -70,7 +71,7 @@ export function ProfileCard() {
                 }`}
               >
                 <Icon name={a.icon} size={14} />
-                {a.label}
+                {contentText(a.label)}
               </button>
             );
           })}

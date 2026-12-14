@@ -20,6 +20,7 @@ import { Modal } from '../Modal';
 import { AmountInput, Field, card, inputClass, primaryBtn, useMoney } from './ui';
 import { t as tr } from '../../lib/prefs';
 import { L } from '../../lib/lang';
+import { contentText } from '../../lib/contentText';
 
 
 /** Dark text on bright coin colours (like Bitcoin orange), white on dark ones, so it's always readable. */
@@ -185,8 +186,8 @@ export function CryptoPanel() {
                 <Icon name={l.icon} size={16} />
               </span>
               <span>
-                <span className="block text-sm font-semibold text-white">{l.title}</span>
-                <span className="block text-xs text-slate-400 leading-relaxed">{l.text}</span>
+                <span className="block text-sm font-semibold text-white">{contentText(l.title)}</span>
+                <span className="block text-xs text-slate-400 leading-relaxed">{contentText(l.text)}</span>
               </span>
             </li>
           ))}

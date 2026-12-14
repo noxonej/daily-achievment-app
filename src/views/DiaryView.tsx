@@ -7,6 +7,7 @@ import { MOODS } from '../lib/mood';
 import type { NoteEntry } from '../lib/types';
 import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
+import { L } from '../lib/lang';
 
 type Tab = 'diary' | 'notes';
 
@@ -370,7 +371,7 @@ function NoteEditor({ note, onClose }: { note: NoteEntry | 'new' | null; onClose
           className="w-full resize-none rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-[15px] leading-relaxed text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60"
         />
         <div className="flex items-center gap-2">
-          <div className="flex gap-1.5 flex-1" role="radiogroup" aria-label="Colour">
+          <div className="flex gap-1.5 flex-1" role="radiogroup" aria-label={L('Colour', 'Spalva')}>
             {NOTE_COLORS.map((c) => (
               <button
                 key={c.id}

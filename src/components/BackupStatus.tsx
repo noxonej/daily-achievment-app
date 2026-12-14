@@ -34,7 +34,7 @@ export function BackupStatus() {
       {problem && (
         <p role="alert" className="text-xs text-amber-300">
           {L(`⚠ The cloud backup stopped ${when(problem.at)}: your data is too big for it (${problem.kb} KB, the limit is about 880 KB).`, `⚠ Kopijavimas į debesį sustojo ${when(problem.at)}: tavo duomenys per dideli (${problem.kb} KB, riba apie 880 KB).`)}
-          Save a backup file in Advanced below. Deleting old diary pages or notes makes it smaller.
+          {L('Save a backup file in Advanced below. Deleting old diary pages or notes makes it smaller.', 'Išsaugok atsarginės kopijos failą skiltyje Išplėstiniai žemiau. Ištrynus senus dienoraščio puslapius ar užrašus, ji sumažės.')}
         </p>
       )}
       <p className="text-xs text-slate-400">

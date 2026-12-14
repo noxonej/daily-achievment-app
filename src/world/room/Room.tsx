@@ -29,6 +29,7 @@ import { fullPrefs, t } from '../../lib/prefs';
 import { BAND_BOTTOM, BAND_TOP, moveWithCollision, nearestFree, solidsOf, steer } from './collision';
 import { CHAIR_SEAT_BOX, hotspots, isLit, lightKeys, loadSwitches, saveSwitches, water, windowLine, type Hotspot } from './interact';
 import { useApp } from '../../store/AppContext';
+import { contentText } from '../../lib/contentText';
 
 /**
  * Your room (2026-11-14 World rebuild): a wide, lit room you look into like a stage set.
@@ -750,7 +751,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     } else if (time === 'day' && new Date().getHours() < 11 && remember('local', 'squzo-room-morning') !== day && !rest) {
       id = setTimeout(() => {
         remember('local', 'squzo-room-morning', day);
-        play({ kind: 'stretch', face: 'sleepy', say: 'Good morning!', ms: 2200 });
+        play({ kind: 'stretch', face: 'sleepy', say: L('Good morning!', 'Labas rytas!'), ms: 2200 });
       }, 1100);
     }
     return () => clearTimeout(id);
@@ -824,7 +825,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         if (combo(`light:${h.key}`) === 6) {
           setDisco(Date.now());
           egg('disco', { kind: 'dance', face: 'grin', say: L('Disco mode! 🪩', 'Disko režimas! 🪩'), ms: 3000 });
-        } else play({ kind: 'nod', face: on ? 'grin' : 'calm', say: on ? 'Light on' : 'Light off', ms: 1300 });
+        } else play({ kind: 'nod', face: on ? 'grin' : 'calm', say: on ? L('Light on', 'Šviesa įjungta') : L('Light off', 'Šviesa išjungta'), ms: 1300 });
       } else if (h.kind === 'plant') {
         setJump({ name: 'reach', key: Date.now() });
         const first = water(day, h.key);
@@ -833,7 +834,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           poke();
           return;
         }
-        play(first ? { kind: 'nod', face: 'grin', say: '💧 Watered!', ms: 1600 } : { kind: 'look', face: 'calm', say: 'Watered today already', ms: 1600 });
+        play(first ? { kind: 'nod', face: 'grin', say: '💧 Watered!', ms: 1600 } : { kind: 'look', face: 'calm', say: L('Watered today already', 'Šiandien jau palaistyta'), ms: 1600 });
       } else if (h.kind === 'window') {
         setFacing(1);
         if (dark && combo('window') === 5) {
@@ -1306,7 +1307,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
                   else if (combo('char') === 7) egg('dance', { kind: 'dance', face: 'grin', say: L('Okay, okay! Dance break! 🕺', 'Gerai, gerai! Šokių pertrauka! 🕺'), ms: 2600 });
                   else tap(myEmote);
                 }}
-                aria-label={lifeState === 'sleep' ? L('Wake up', 'Keltis') : rest ? L('Get up', 'Atsistoti') : 'Say hi to your character'}
+                aria-label={lifeState === 'sleep' ? L('Wake up', 'Keltis') : rest ? L('Get up', 'Atsistoti') : L('Say hi to your character', 'Pasisveikink su savo personažu')}
                 className={`room-char-tap absolute pointer-events-auto ${character ? 'room-char-tap-big' : ''}`}
               />
             )}
@@ -1361,7 +1362,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
               <button
                 key={`hot-${h.key}`}
                 type="button"
-                aria-label={h.label}
+                aria-label={contentText(h.label)}
                 className={`room-hot room-hot-${h.kind} absolute`}
                 style={{ left: `${(x / ROOM_W) * 100}%`, top: `${(y / ROOM_H) * 100}%`, width: `${(w / ROOM_W) * 100}%`, height: `${(hh / ROOM_H) * 100}%`, zIndex: h.kind === 'window' ? 2 : 3 }}
                 onClick={() => doThing(h)}

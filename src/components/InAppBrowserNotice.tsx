@@ -24,16 +24,16 @@ export function InAppBrowserNotice({ app }: { app: string }) {
 
   return (
     <div role="alert" className="mb-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-3.5 text-left">
-      <p className="text-sm font-bold text-white">Open Squzo in {os === 'ios' ? 'Safari' : 'Chrome'} to sign in</p>
+      <p className="text-sm font-bold text-white">{L(`Open Squzo in ${os === 'ios' ? 'Safari' : 'Chrome'} to sign in`, `Atidaryk Squzo per ${os === 'ios' ? 'Safari' : 'Chrome'}, kad prisijungtum`)}</p>
       <p className="mt-1 text-xs leading-relaxed text-slate-300">
-        You opened this link inside {app}. Google doesn't allow sign-in there, and you can't put the app on your home screen from it.
+        {L(`You opened this link inside ${app}. Google doesn't allow sign-in there, and you can't put the app on your home screen from it.`, `Šią nuorodą atidarei programėlėje ${app}. Google neleidžia ten prisijungti, o iš ten negalima pridėti programėlės prie pradžios ekrano.`)}
         {os === 'ios' ? (
           <>
-            {' '}Tap <b>•••</b> (or the compass) at the corner and choose <b>{L('Open in Safari', 'Atidaryti per Safari')}</b>, or copy the link and paste it in Safari.
+            {' '}{L('Tap', 'Bakstelėk')} <b>•••</b> {L('(or the compass) at the corner and choose', '(arba kompasą) kampe ir pasirink')} <b>{L('Open in Safari', 'Atidaryti per Safari')}</b>{L(', or copy the link and paste it in Safari.', ' arba nukopijuok nuorodą ir įklijuok ją į Safari.')}
           </>
         ) : (
           <>
-            {' '}Tap the button below, or use <b>⋮</b> → <b>{L('Open in browser', 'Atidaryti naršyklėje')}</b>.
+            {' '}{L('Tap the button below, or use', 'Bakstelėk mygtuką žemiau arba naudok')} <b>⋮</b> → <b>{L('Open in browser', 'Atidaryti naršyklėje')}</b>.
           </>
         )}
       </p>

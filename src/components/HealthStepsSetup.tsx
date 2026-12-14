@@ -4,6 +4,8 @@ import { useApp } from '../store/AppContext';
 import { Modal } from './Modal';
 import { Check, Copy } from 'lucide-react';
 import { inboxUrl, newStepsToken, readInbox } from '../lib/healthSteps';
+import { L } from '../lib/lang';
+import { locale } from '../lib/locale';
 
 /**
  * Step-by-step guide for the iPhone Shortcut that sends Apple Health steps to Squzo, plus a test button.
@@ -38,58 +40,57 @@ export function HealthStepsSetup({ open, onClose }: { open: boolean; onClose: ()
   const synced = state.stepSync;
 
   return (
-    <Modal open={open} onClose={onClose} title="Steps from Apple Health">
+    <Modal open={open} onClose={onClose} title={L('Steps from Apple Health', 'Žingsniai iš Apple Health')}>
       <div className="space-y-4 text-sm text-slate-300 leading-relaxed">
         <p>
-          Squzo counts steps while it's open. To get <b className="text-white">every step from your whole day</b>, even with Squzo closed, let your
-          iPhone send the number from Apple Health. You set this up once (about 3 minutes).
+          {L('Squzo counts steps while it\'s open. To get', 'Squzo skaičiuoja žingsnius, kol yra atidaryta. Kad gautum')} <b className="text-white">{L('every step from your whole day', 'kiekvieną visos dienos žingsnį')}</b>{L(', even with Squzo closed, let your iPhone send the number from Apple Health. You set this up once (about 3 minutes).', ', net uždarius Squzo, leisk iPhone siųsti skaičių iš Apple Health. Nustatysi vieną kartą (apie 3 minutes).')}
         </p>
 
         <ol className="space-y-3">
           <Step n={1}>
-            Open the <b className="text-white">Shortcuts</b> app, tap <b className="text-white">+</b> and name it <i>Squzo steps</i>.
+            {L('Open the', 'Atidaryk')} <b className="text-white">Shortcuts</b> {L('app, tap', 'programėlę, bakstelėk')} <b className="text-white">+</b> {L('and name it', 'ir pavadink')} <i>Squzo steps</i>.
           </Step>
           <Step n={2}>
-            Add <b className="text-white">Find Health Samples</b>: Type <i>Steps</i>, Start Date <i>is today</i>, Group By <i>Day</i>.
+            {L('Add', 'Pridėk')} <b className="text-white">Find Health Samples</b>{L(': Type', ': tipas')} <i>Steps</i>{L(', Start Date', ', pradžios data')} <i>is today</i>{L(', Group By', ', grupuoti pagal')} <i>Day</i>.
           </Step>
           <Step n={3}>
-            Add <b className="text-white">Calculate Statistics</b>: <i>Sum</i> of Health Samples.
+            {L('Add', 'Pridėk')} <b className="text-white">Calculate Statistics</b>: <i>Sum</i> {L('of Health Samples.', 'iš Health Samples.')}
           </Step>
           <Step n={4}>
-            Add <b className="text-white">Get Contents of URL</b> and paste your link:
+            {L('Add', 'Pridėk')} <b className="text-white">Get Contents of URL</b> {L('and paste your link:', 'ir įklijuok savo nuorodą:')}
             <button onClick={copy} className="mt-2 w-full flex items-center gap-2 rounded-xl bg-amber-600 text-white font-bold px-3 py-2.5 justify-center">
               {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-              {copied ? 'Link copied' : 'Copy my link'}
+              {copied ? L('Link copied', 'Nuoroda nukopijuota') : L('Copy my link', 'Kopijuoti mano nuorodą')}
             </button>
             <span className="mt-1.5 block text-[11px] text-slate-500 break-all select-all">{url}</span>
-            Then tap <i>Show More</i>: Method <b className="text-white">PATCH</b> (not GET, or nothing is sent), Request Body <b className="text-white">JSON</b>. Add a field <code className="text-white">fields</code> (Dictionary), inside it{' '}
-            <code className="text-white">steps</code> (Dictionary), inside that <code className="text-white">doubleValue</code> (Number) and pick <i>Statistics</i>.
-            {' '}Under <i>Headers</i> add <code className="text-white">Referer</code> with the value <code className="text-white break-all">{SITE_ORIGIN}/</code> (Squzo's database only answers its own website).
+            {L('Then tap', 'Tada bakstelėk')} <i>Show More</i>{L(': Method', ': metodas')} <b className="text-white">PATCH</b> {L('(not GET, or nothing is sent), Request Body', '(ne GET, kitaip nieko nebus išsiųsta), užklausos turinys')} <b className="text-white">JSON</b>{L('. Add a field', '. Pridėk lauką')} <code className="text-white">fields</code> {L('(Dictionary), inside it', '(Dictionary), jame')}{' '}
+            <code className="text-white">steps</code> {L('(Dictionary), inside that', '(Dictionary), o jame')} <code className="text-white">doubleValue</code> {L('(Number) and pick', '(Number) ir pasirink')} <i>Statistics</i>.
+            {' '}{L('Under', 'Skiltyje')} <i>Headers</i> {L('add', 'pridėk')} <code className="text-white">Referer</code> {L('with the value', 'su reikšme')} <code className="text-white break-all">{SITE_ORIGIN}/</code> {L('(Squzo\'s database only answers its own website).', '(Squzo duomenų bazė atsako tik savo svetainei).')}
           </Step>
-          <Step n={5}>Tap ▶ once. Allow Health when iPhone asks, then come back and test it below.</Step>
+          <Step n={5}>{L('Tap ▶ once. Allow Health when iPhone asks, then come back and test it below.', 'Vieną kartą bakstelėk ▶. Kai iPhone paklaus, leisk Health, tada grįžk ir išbandyk žemiau.')}</Step>
           <Step n={6}>
-            Make it automatic: <b className="text-white">Automation</b> tab → <b className="text-white">+</b> → <i>Time of Day</i>, pick a time, choose{' '}
-            <i>Run Immediately</i> and your shortcut. Add a few (for example 12:00, 17:00 and 21:00).
+            {L('Make it automatic:', 'Padaryk tai automatiškai:')} <b className="text-white">Automation</b> {L('tab →', 'skirtukas →')} <b className="text-white">+</b> → <i>Time of Day</i>{L(', pick a time, choose', ', pasirink laiką, pasirink')}{' '}
+            <i>Run Immediately</i> {L('and your shortcut. Add a few (for example 12:00, 17:00 and 21:00).', 'ir savo trumpinį. Pridėk kelis (pavyzdžiui, 12:00, 17:00 ir 21:00).')}
           </Step>
         </ol>
 
         <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
           <button onClick={check} disabled={test === 'checking'} className="w-full rounded-lg bg-white/[0.08] hover:bg-white/[0.12] text-white font-bold py-2 disabled:opacity-60">
-            {test === 'checking' ? 'Checking…' : 'Test: get my steps now'}
+            {test === 'checking' ? 'Checking…' : L('Test: get my steps now', 'Testas: gauti mano žingsnius dabar')}
           </button>
           <p className="mt-2 text-xs text-slate-400" aria-live="polite">
             {typeof test === 'number'
-              ? `It works: ${test.toLocaleString()} steps today.`
+              ? L(`It works: ${test.toLocaleString()} steps today.`, `Veikia: šiandien ${test.toLocaleString()} žingsn.`)
               : test === 'none'
-                ? 'Nothing from today yet. In the shortcut, open Get Contents of URL → Show More and check that Method is PATCH and Request Body is JSON. Run it once, then test again.'
+                ? L('Nothing from today yet. In the shortcut, open Get Contents of URL → Show More and check that Method is PATCH and Request Body is JSON. Run it once, then test again.', 'Šiandien dar nieko negauta. Trumpinyje atidaryk Get Contents of URL → Show More ir patikrink, kad metodas būtų PATCH, o užklausos turinys JSON. Paleisk kartą ir išbandyk dar kartą.')
                 : synced
-                  ? `Last synced ${new Date(synced.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} steps.`
-                  : 'Not connected yet.'}
+                  ? L(`Last synced ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} steps.`, `Paskutinį kartą sinchronizuota ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} žingsn.`)
+                  : L('Not connected yet.', 'Dar neprijungta.')}
           </p>
         </div>
 
         <p className="text-xs text-slate-500">
-          On Android, Squzo counts while it's open. For the full day, type the total from Google Fit or Samsung Health into the box on the quest.
+          {L('On Android, Squzo counts while it\'s open. For the full day, type the total from Google Fit or Samsung Health into the box on the quest.', 'Android telefone Squzo skaičiuoja, kol yra atidaryta. Visos dienos sumą įvesk iš Google Fit ar Samsung Health į laukelį užduotyje.')}
         </p>
       </div>
     </Modal>

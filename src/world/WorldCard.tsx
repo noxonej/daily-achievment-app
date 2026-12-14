@@ -35,7 +35,7 @@ export function YourWorldCard({ onOpen }: { onOpen: () => void }) {
     >
       <div className="theme-dark relative">
         <GarageScene world={world} stats={stats} vehicle={ride} look={state.character} />
-        <span className="absolute left-3 top-3 px-label text-[9px] text-amber-200 bg-black/55 rounded px-1.5 py-1">Your world</span>
+        <span className="absolute left-3 top-3 px-label text-[9px] text-amber-200 bg-black/55 rounded px-1.5 py-1">{L('Your world', 'Tavo pasaulis')}</span>
       </div>
       <div className="px-4 py-3 flex items-center gap-3">
         <div className="flex-1 min-w-0">
@@ -45,7 +45,7 @@ export function YourWorldCard({ onOpen }: { onOpen: () => void }) {
           {next ? (
             <>
               <p className="mt-0.5 text-[12px] text-slate-400 truncate">
-                Next trophy: {next.t.label.toLowerCase()} <span className="num-px text-[14px] text-slate-200">{Math.floor(next.v)}/{next.t.target}</span>
+                {L('Next trophy:', 'Kitas trofėjus:')} {next.t.label.toLowerCase()} <span className="num-px text-[14px] text-slate-200">{Math.floor(next.v)}/{next.t.target}</span>
               </p>
               <span className="px-bar mt-1.5 block" style={{ ['--p' as string]: `${(next.v / next.t.target) * 100}%` }} />
             </>

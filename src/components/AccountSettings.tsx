@@ -79,7 +79,7 @@ export function AccountSettings() {
       <ConfirmDialog
         open={confirmCloud}
         title={L('Delete your cloud data?', 'Ištrinti tavo duomenis debesyje?')}
-        message="This deletes everything Squzo saved in its cloud: your backup, friend profile and code, friends, requests, shared activity, cheers, leaderboard entries, notification plan and steps inbox, and your Squzo cloud sign-in. Friends will no longer see you. If daily motivation stays on, this phone saves a new notification plan (turn it off in Settings → Notifications). What's on this phone stays. Your Google Drive copy stays too (delete it in Google Drive → Settings → Manage apps). This can't be undone."
+        message={L('This deletes everything Squzo saved in its cloud: your backup, friend profile and code, friends, requests, shared activity, cheers, leaderboard entries, notification plan and steps inbox, and your Squzo cloud sign-in. Friends will no longer see you. If daily motivation stays on, this phone saves a new notification plan (turn it off in Settings → Notifications). What\'s on this phone stays. Your Google Drive copy stays too (delete it in Google Drive → Settings → Manage apps). This can\'t be undone.', 'Bus ištrinta viskas, ką Squzo išsaugojo debesyje: atsarginė kopija, draugo profilis ir kodas, draugai, kvietimai, bendrinama veikla, palaikymai, lentelės įrašai, pranešimų planas, žingsnių dėžutė ir tavo Squzo prisijungimas debesyje. Draugai tavęs nebematys. Jei dienos motyvacija liks įjungta, šis telefonas išsaugos naują pranešimų planą (išjunk tai Nustatymai → Pranešimai). Tai, kas yra šiame telefone, lieka. Tavo Google Drive kopija taip pat lieka (ištrink ją Google Drive → Nustatymai → Tvarkyti programas). To atšaukti negalima.')}
         confirmLabel={L('Delete cloud data', 'Ištrinti duomenis debesyje')}
         danger
         onCancel={() => setConfirmCloud(false)}
@@ -106,7 +106,7 @@ export function AccountSettings() {
       <ConfirmDialog
         open={confirmDelete}
         title={`Delete ${account.name}'s account?`}
-        message="This removes the account and all its quests, plan, money and character from this phone. Export a backup first if you might want it back. This can't be undone."
+        message={L('This removes the account and all its quests, plan, money and character from this phone. Export a backup first if you might want it back. This can\'t be undone.', 'Iš šio telefono bus pašalinta paskyra ir visos jos užduotys, planas, pinigai ir personažas. Jei gali prireikti, pirma eksportuok atsarginę kopiją. To atšaukti negalima.')}
         confirmLabel={L('Delete forever', 'Ištrinti visam laikui')}
         danger
         onCancel={() => setConfirmDelete(false)}

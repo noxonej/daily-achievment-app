@@ -5,6 +5,7 @@ import { Icon } from '../Icon';
 import { AmountInput, Field, card, useMoney } from './ui';
 import { t as tr } from '../../lib/prefs';
 import { L } from '../../lib/lang';
+import { contentText } from '../../lib/contentText';
 
 const TONE: Record<MoneyTip['tone'], { box: string; icon: string }> = {
   good: { box: 'border-emerald-400/30 bg-emerald-500/[0.06]', icon: 'bg-emerald-500/15 text-emerald-300' },
@@ -62,8 +63,8 @@ export function TipsPanel() {
             <Icon name={lesson.icon} size={19} />
           </span>
           <span>
-            <span className="block font-display text-base font-bold text-white">{lesson.title}</span>
-            <span className="block text-[13px] text-slate-300 leading-relaxed mt-0.5">{lesson.text}</span>
+            <span className="block font-display text-base font-bold text-white">{contentText(lesson.title)}</span>
+            <span className="block text-[13px] text-slate-300 leading-relaxed mt-0.5">{contentText(lesson.text)}</span>
           </span>
         </div>
         <button onClick={() => setAllOpen(!allOpen)} aria-expanded={allOpen} className="mt-3 text-sm font-semibold text-amber-300 hover:text-amber-200">
@@ -77,8 +78,8 @@ export function TipsPanel() {
                   <Icon name={l.icon} size={16} />
                 </span>
                 <span>
-                  <span className="block text-sm font-semibold text-white">{l.title}</span>
-                  <span className="block text-xs text-slate-400 leading-relaxed">{l.text}</span>
+                  <span className="block text-sm font-semibold text-white">{contentText(l.title)}</span>
+                  <span className="block text-xs text-slate-400 leading-relaxed">{contentText(l.text)}</span>
                 </span>
               </li>
             ))}

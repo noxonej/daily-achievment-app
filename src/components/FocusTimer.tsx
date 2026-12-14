@@ -5,6 +5,7 @@ import { todayKey } from '../lib/date';
 import { focusTimer, formatClock, playChime, useFocusState, useTimeLeft } from '../lib/focusTimer';
 import { showSystemNotification } from '../lib/notify';
 import { Icon } from './Icon';
+import { L } from '../lib/lang';
 
 const PRESETS = [15, 25, 45, 60];
 const R = 118;
@@ -35,7 +36,7 @@ export function FocusTimer() {
     } catch {
       // no vibration support
     }
-    showSystemNotification('Focus session complete', `${s.durationMin} minutes${s.label ? ` · ${s.label}` : ''}. Take a short break.`);
+    showSystemNotification(L('Focus session complete', 'Susikaupimo sesija baigta'), `${s.durationMin} minutes${s.label ? ` · ${s.label}` : ''}. Take a short break.`);
     setTimeout(() => (finishing.current = false), 500);
   }, [running, left, s.durationMin, s.label, dispatch]);
 
@@ -60,8 +61,8 @@ export function FocusTimer() {
     <div data-overlay className="fixed inset-0 z-[70] bg-canvas flex flex-col backdrop-in">
       <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Focus</p>
-          <p className="text-xs text-slate-500">{todayMinutes} min focused today</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">{L('Focus', 'Susikaupimas')}</p>
+          <p className="text-xs text-slate-500">{L(`${todayMinutes} min focused today`, `Šiandien susikaupta ${todayMinutes} min.`)}</p>
         </div>
         <button
           onClick={() => focusTimer.close()}
@@ -78,9 +79,9 @@ export function FocusTimer() {
             <div className="w-24 h-24 mx-auto rounded-full bg-emerald-500/15 text-emerald-300 flex items-center justify-center animate-pop-in">
               <Icon name="✅" size={48} />
             </div>
-            <h2 className="font-display text-3xl font-extrabold text-white mt-5">Nice work!</h2>
+            <h2 className="font-display text-3xl font-extrabold text-white mt-5">{L('Nice work!', 'Puikus darbas!')}</h2>
             <p className="text-slate-400 mt-2">
-              {s.durationMin} minutes of focus{s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.
+              {L(`${s.durationMin} minutes of focus${s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.`, `${s.durationMin} min. susikaupimo${s.label ? ` („${s.label}“)` : ''}. Atsistok, atsigerk vandens, 5 minutes pailsink akis.`)}
             </p>
             <div className="flex gap-2.5 mt-8 justify-center">
               <button
@@ -90,7 +91,7 @@ export function FocusTimer() {
                 }}
                 className="rounded-2xl bg-white/5 border border-white/10 text-white font-semibold px-5 py-3"
               >
-                Done
+                {L('Done', 'Baigta')}
               </button>
               <button
                 onClick={() => {
@@ -99,7 +100,7 @@ export function FocusTimer() {
                 }}
                 className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
               >
-                Another round
+                {L('Another round', 'Dar vienas ratas')}
               </button>
             </div>
           </div>
@@ -108,7 +109,7 @@ export function FocusTimer() {
             <input
               value={s.label}
               onChange={(e) => focusTimer.setLabel(e.target.value)}
-              placeholder="What are you focusing on?"
+              placeholder={L('What are you focusing on?', 'Į ką susikaupi?')}
               maxLength={60}
               className="w-full max-w-xs text-center bg-transparent border-b border-white/10 focus:border-amber-400/60 text-lg text-white placeholder:text-slate-600 py-2 mb-8 focus:outline-none"
             />
@@ -136,7 +137,7 @@ export function FocusTimer() {
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <span className="font-display text-6xl font-extrabold text-white tabular-nums tracking-tight">{formatClock(left)}</span>
-                <span className="text-sm text-slate-400 mt-1">{running ? 'Stay with it' : paused ? 'Paused' : `${s.durationMin} min session`}</span>
+                <span className="text-sm text-slate-400 mt-1">{running ? L('Stay with it', 'Neatsitrauk') : paused ? 'Paused' : `${s.durationMin} min session`}</span>
               </div>
             </div>
 
@@ -164,7 +165,7 @@ export function FocusTimer() {
                     const mins = focusTimer.stop();
                     if (mins > 0) dispatch({ type: 'ADD_FOCUS_MINUTES', date: todayKey(), minutes: mins });
                   }}
-                  aria-label="Stop"
+                  aria-label={L('Stop', 'Stabdyti')}
                   className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center"
                 >
                   <Icon name="↺" size={22} />
@@ -179,7 +180,7 @@ export function FocusTimer() {
               </button>
             </div>
             <p className="text-xs text-slate-500 mt-6 text-center max-w-xs">
-              {idle ? 'Put your phone face down. You can leave the app; the timer keeps going.' : 'Stopping early still counts the minutes you did.'}
+              {idle ? 'Put your phone face down. You can leave the app; the timer keeps going.' : L('Stopping early still counts the minutes you did.', 'Sustojus anksčiau padarytos minutės vis tiek įskaitomos.')}
             </p>
           </>
         )}

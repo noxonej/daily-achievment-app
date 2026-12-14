@@ -14,10 +14,10 @@ function toMin(t: string) {
   return h * 60 + m;
 }
 function inLabel(mins: number) {
-  if (mins < 60) return `in ${mins} min`;
+  if (mins < 60) return L(`in ${mins} min`, `po ${mins} min.`);
   const h = Math.floor(mins / 60);
   const m = mins % 60;
-  return m ? `in ${h}h ${m}m` : `in ${h}h`;
+  return m ? L(`in ${h}h ${m}m`, `po ${h} val. ${m} min.`) : L(`in ${h}h`, `po ${h} val.`);
 }
 
 /** What you should be doing right now, and what's next, from today's plan. */
@@ -50,7 +50,7 @@ export function NowNextCard({ onOpenPlan }: { onOpenPlan: () => void }) {
           {dayOver ? t('now.dayComplete') : t('now.rightNow')}
         </p>
         <button onClick={onOpenPlan} className="text-xs font-semibold text-slate-400 hover:text-white tabular-nums">
-          {doneCount}/{items.length} done →
+          {doneCount}/{items.length} {L('done →', 'atlikta →')}
         </button>
       </div>
 
@@ -61,11 +61,11 @@ export function NowNextCard({ onOpenPlan }: { onOpenPlan: () => void }) {
             <p className={`font-display text-xl font-bold leading-tight ${checked.has(current.id) ? 'text-slate-500 line-through' : 'text-white'}`}>
               {current.text}
             </p>
-            <p className="text-xs text-slate-400 mt-0.5 tabular-nums">Since {formatPlanTime(current.time!)}</p>
+            <p className="text-xs text-slate-400 mt-0.5 tabular-nums">{L('Since', 'Nuo')} {formatPlanTime(current.time!)}</p>
           </div>
         </div>
       ) : !current ? (
-        <p className="font-display text-xl font-bold text-white">Your day starts {inLabel(toMin(items[0].time!) - nowMin)}</p>
+        <p className="font-display text-xl font-bold text-white">{L('Your day starts', 'Tavo diena prasideda')} {inLabel(toMin(items[0].time!) - nowMin)}</p>
       ) : (
         <p className="font-display text-xl font-bold text-white">{L('You did it. Rest well tonight.', 'Padarei. Gerai pailsėk šiąnakt.')}</p>
       )}

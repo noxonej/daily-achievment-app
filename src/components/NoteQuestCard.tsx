@@ -140,7 +140,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
           className="note-done-btn mt-2.5 w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#03140c] font-bold text-sm py-2.5 flex items-center justify-center gap-1.5 transition"
         >
           <Icon name="✓" size={16} strokeWidth={3} />
-          Mark done · +{quest.xp} XP
+          {L('Mark done', 'Atlikta')} · +{quest.xp} XP
         </button>
       )}
       {completed && (

@@ -338,7 +338,7 @@ function AccountPicker({
     <Shell>
       <div className="flex flex-col items-center text-center">
         <Logo size={56} />
-        <h1 className="font-display text-2xl font-bold text-white mt-5">Who's using {APP_NAME}?</h1>
+        <h1 className="font-display text-2xl font-bold text-white mt-5">{L('Who\'s using', 'Kas naudoja')} {APP_NAME}?</h1>
       </div>
       <div className="grid grid-cols-2 gap-3 mt-8">
         {accounts.map((a) => (

@@ -99,7 +99,7 @@ export function QuickTaskList() {
           disabled={!text.trim()}
           className="shrink-0 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-30 text-white text-sm font-semibold px-3.5 transition"
         >
-          Add
+          {L('Add', 'Pridėti')}
         </button>
       </div>
     </div>

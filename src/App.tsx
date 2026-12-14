@@ -32,6 +32,7 @@ import { FriendToasts } from './components/FriendToasts';
 import { setIntent } from './lib/intents';
 import { useSettingsPage } from './lib/settingsNav';
 import { useBackToClose } from './lib/backstack';
+import { L } from './lib/lang';
 
 // Loaded only when needed, so the app opens faster (Today is in the first download; the rest
 // is fetched quietly right after, so switching tabs is still instant).
@@ -204,7 +205,7 @@ export default function App() {
       <UndoToast />
       {saveFailed && (
         <div role="alert" className="fixed z-[90] left-3 right-3 top-[max(0.75rem,env(safe-area-inset-top))] rounded-2xl border border-red-400/50 bg-red-950/95 px-4 py-3 text-sm text-red-100 shadow-xl">
-          <b>Couldn't save on this phone.</b> Its storage is full. Your changes work for now, but export a backup in Settings → Data and free some space.
+          <b>{L('Couldn\'t save on this phone.', 'Nepavyko išsaugoti šiame telefone.')}</b> {L('Its storage is full. Your changes work for now, but export a backup in Settings → Data and free some space.', 'Atmintis pilna. Pakeitimai kol kas veikia, bet eksportuok atsarginę kopiją (Nustatymai → Duomenys) ir atlaisvink vietos.')}
         </div>
       )}
       <Paywall />

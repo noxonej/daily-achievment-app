@@ -288,8 +288,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         <div className="rounded-[20px] bg-amber-500/10 p-3.5 flex items-start gap-3 text-[13px]">
           <Icon name="🚗" size={18} className="shrink-0 mt-0.5 text-amber-300" />
           <p className="flex-1 text-slate-300">
-            <b className="text-white">New collection.</b> The old 300 generated cars were replaced by hand-made pixel vehicles. The {refunds.length === 1 ? 'car' : `${refunds.length} cars`} you bought went back as{' '}
-            <b className="text-white">{refunds.reduce((n, r) => n + r.coins, 0).toLocaleString()} coins</b>, so you can pick again.
+            <b className="text-white">{L('New collection.', 'Nauja kolekcija.')}</b> {L(`The old 300 generated cars were replaced by hand-made pixel vehicles. The ${refunds.length === 1 ? 'car' : `${refunds.length} cars`} you bought went back as`, 'Senieji 300 sugeneruotų automobilių pakeisti rankomis pieštomis pikselių transporto priemonėmis. Už nupirktus automobilius grąžinta')}{' '}
+            <b className="text-white">{refunds.reduce((n, r) => n + r.coins, 0).toLocaleString()} {L('coins', 'monetų')}</b>{L(', so you can pick again.', ', todėl gali rinktis iš naujo.')}
           </p>
           <button onClick={() => dispatch({ type: 'GUIDE_MARK', key: 'garage-refund-2026-11' })} className="shrink-0 text-xs font-semibold text-slate-400" aria-label={L('Got it', 'Supratau')}>
             <Icon name="✕" size={14} />
@@ -331,7 +331,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           </div>
           <span className="theme-dark shrink-0 rounded-full bg-black/55 backdrop-blur-sm px-2.5 py-1 num-px text-[17px] text-[#fff]">
             {garageUsed(world)}/{spots === Infinity ? '∞' : Math.max(spots, garageUsed(world))}
-            <span className="ml-1 font-sans text-[10px] font-semibold text-white/60">spots</span>
+            <span className="ml-1 font-sans text-[10px] font-semibold text-white/60">{L('spots', 'vietos')}</span>
           </span>
         </div>
       </div>
@@ -402,7 +402,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           <span className="flex-1 min-w-0">
             <span className="px-label block text-[9px] text-[#f3d27a]">{L('Legendary pick unlocked', 'Atrakintas legendinis pasirinkimas')}</span>
             <span className="block font-display text-[17px] font-semibold text-[#fff]">{L('Choose your legendary vehicle', 'Pasirink legendinę transporto priemonę')}</span>
-            <span className="block text-[12px] text-white/70">You earned it: {picks[0].label.toLowerCase()}.</span>
+            <span className="block text-[12px] text-white/70">{L(`You earned it: ${picks[0].label.toLowerCase()}.`, `Užsitarnavai: ${picks[0].label.toLowerCase()}.`)}</span>
           </span>
           <Icon name="›" size={20} className="text-[#fff]" />
         </button>
@@ -419,9 +419,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               <p className="text-[13px] text-slate-300 leading-snug">{stage.blurb}</p>
               {stage.cls === 'legendary' ? (
                 <ul className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                  <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">{(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance in any chest</li>
-                  <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">Or pick it at level 100</li>
-                  <li className="rounded-full px-2 py-0.5 font-semibold bg-white/[0.06] text-slate-300">+{stage.xpBonus}% XP forever</li>
+                  <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">{L(`${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance in any chest`, `${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1).replace('.', ',')} % tikimybė bet kurioje skrynioje`)}</li>
+                  <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">{L('Or pick it at level 100', 'Arba pasirink pasiekęs 100 lygį')}</li>
+                  <li className="rounded-full px-2 py-0.5 font-semibold bg-white/[0.06] text-slate-300">{L(`+${stage.xpBonus}% XP forever`, `+${stage.xpBonus} % XP visam laikui`)}</li>
                 </ul>
               ) : (
                 <Requirements unlock={stage.unlock} stats={stats} />
@@ -436,7 +436,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               {full && gate.ok ? (
                 <p className="text-[12px] text-slate-400">{L('Your garage is full. Build more space below.', 'Garažas pilnas. Žemiau pasistatyk daugiau vietos.')}</p>
               ) : (
-                <BuyButton gate={gate} coins={stage.unlock.coins} onClick={() => onBuy({ id: stage.id, name: stage.name, coins: stage.unlock.coins })} verb={car ? 'Get this car' : 'Get it'} />
+                <BuyButton gate={gate} coins={stage.unlock.coins} onClick={() => onBuy({ id: stage.id, name: stage.name, coins: stage.unlock.coins })} verb={car ? L('Get this car', 'Gauti šį automobilį') : L('Get it', 'Gauti')} />
               )}
             </div>
           )}
@@ -721,7 +721,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             );
           })}
         </div>
-        {tryUp && <p className="mt-1.5 text-[11px] text-slate-400">Previewing the {GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name.toLowerCase()} above. Tap it again to stop.</p>}
+        {tryUp && <p className="mt-1.5 text-[11px] text-slate-400">{L(`Previewing the ${GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name.toLowerCase()} above. Tap it again to stop.`, `Viršuje rodoma peržiūra: ${GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name}. Bakstelėk dar kartą, kad sustabdytum.`)}</p>}
       </div>
 
       {/* the collection */}
@@ -768,7 +768,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                   {mine ? (
                     <span className="text-emerald-300">{L('Yours', 'Tavo')}</span>
                   ) : legend ? (
-                    <span className="text-[#f3d27a]">0.3% chest · level 100</span>
+                    <span className="text-[#f3d27a]">{L('0.3% chest · level 100', '0,3 % skrynia · 100 lygis')}</span>
                   ) : v.unlock.chest ? (
                     <span className="text-violet-300">{L('Chest only', 'Tik iš skrynios')}</span>
                   ) : g.ok ? (
@@ -776,7 +776,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
                       <Coin size={10} /> <span className="num-px text-[15px] text-slate-200">{v.unlock.coins.toLocaleString()}</span>
                     </>
                   ) : (
-                    <span className="text-slate-500">Level {v.unlock.level}</span>
+                    <span className="text-slate-500">{L('Level', 'Lygis')} {v.unlock.level}</span>
                   )}
                 </span>
               </button>
@@ -824,7 +824,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             );
           })}
         </div>
-        {tryEnv && <p className="mt-1 text-[11px] text-slate-400">Previewing {GARAGE_ENVS.find((e) => e.id === tryEnv)?.name} above. Tap it again to go back.</p>}
+        {tryEnv && <p className="mt-1 text-[11px] text-slate-400">{L(`Previewing ${GARAGE_ENVS.find((e) => e.id === tryEnv)?.name} above. Tap it again to go back.`, `Viršuje rodoma peržiūra: ${GARAGE_ENVS.find((e) => e.id === tryEnv)?.name}. Bakstelėk dar kartą, kad grįžtum.`)}</p>}
       </div>
 
       {/* trophies: earned by living, never bought */}
@@ -861,10 +861,10 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         <p className="px-label text-[9px] text-[#f3d27a]">{L('Legendary collection', 'Legendinė kolekcija')}</p>
         <p className="mt-1 font-display text-[17px] font-semibold text-white">{L('The five rarest things in Squzo', 'Penki rečiausi daiktai Squzo')}</p>
         <p className="mt-1 text-[12.5px] text-slate-400 leading-relaxed">
-          Each chest has a {(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance to hold one. Level 100, a 365-day streak and 2,000 finished quests each let you pick one. Every legendary adds +1% XP for good, up to +{LEGENDARY_BONUS_CAP}%.
+          {L(`Each chest has a ${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance to hold one. Level 100, a 365-day streak and 2,000 finished quests each let you pick one. Every legendary adds +1% XP for good, up to +${LEGENDARY_BONUS_CAP}%.`, `Kiekvienoje skrynioje yra ${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1).replace('.', ',')} % tikimybė rasti legendinę. 100 lygis, 365 dienų serija ir 2 000 atliktų užduočių kiekvienas leidžia pasirinkti vieną. Kiekviena legendinė visam laikui prideda +1 % XP, iki +${LEGENDARY_BONUS_CAP} %.`)}
         </p>
         <p className="mt-2 text-[12px] text-slate-300">
-          You own <span className="num-px text-[17px] text-white">{VEHICLES.filter((v) => v.cls === 'legendary' && owns(world, v.id)).length}</span> of 5 · bonus{' '}
+          {L('You own', 'Turi')} <span className="num-px text-[17px] text-white">{VEHICLES.filter((v) => v.cls === 'legendary' && owns(world, v.id)).length}</span> {L('of 5 · bonus', 'iš 5 · premija')}{' '}
           <span className="num-px text-[17px] text-[#f3d27a]">+{bonus}%</span>
         </p>
       </div>
@@ -875,8 +875,8 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             <Icon name="＋" size={20} />
           </span>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-white">{nextSpot.label ?? 'Bigger garage'}</p>
-            <p className="text-[13px] text-slate-400">{nextSpot.label ? 'More room for your collection.' : `Room for one more vehicle (${spots + 1} spots).`}</p>
+            <p className="font-semibold text-white">{nextSpot.label ?? L('Bigger garage', 'Didesnis garažas')}</p>
+            <p className="text-[13px] text-slate-400">{nextSpot.label ? L('More room for your collection.', 'Daugiau vietos tavo kolekcijai.') : L(`Room for one more vehicle (${spots + 1} spots).`, `Vieta dar vienai transporto priemonei (${spots + 1} vietos).`)}</p>
             <Requirements unlock={nextSpot.unlock} stats={stats} />
           </div>
           <div className="shrink-0 w-[96px]">
@@ -953,7 +953,7 @@ function LegendaryPick({ onClose }: { onClose: () => void }) {
           <Icon name="✕" size={20} />
         </button>
         <div className="flex-1 min-w-0">
-          <p className="px-label text-[9px] text-[#f3d27a]">{pick?.label ?? 'Legendary pick'}</p>
+          <p className="px-label text-[9px] text-[#f3d27a]">{pick?.label ?? L('Legendary pick', 'Legendinis pasirinkimas')}</p>
           <p className="font-display text-lg font-semibold text-white">{L('Choose one legendary', 'Pasirink vieną legendinį')}</p>
         </div>
       </div>
@@ -984,9 +984,9 @@ function LegendaryPick({ onClose }: { onClose: () => void }) {
           }}
           className="w-full rounded-2xl bg-[#d4a63a] text-[#2a1c05] font-bold py-3.5 disabled:opacity-40"
         >
-          {chosen ? `Take the ${chosen.name}` : 'Pick one'}
+          {chosen ? `Take the ${chosen.name}` : L('Pick one', 'Pasirink vieną')}
         </button>
-        <p className="mt-2 text-center text-[11px] text-slate-500">This can't be changed later. It adds +1% XP for good.</p>
+        <p className="mt-2 text-center text-[11px] text-slate-500">{L('This can\'t be changed later. It adds +1% XP for good.', 'Vėliau to pakeisti negalima. Tai visam laikui prideda +1 % XP.')}</p>
       </div>
     </div>
   );

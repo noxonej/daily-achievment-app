@@ -210,7 +210,7 @@ export function GoogleCard() {
         open={!!pending}
         title={L('Restore from Google?', 'Atkurti iš Google?')}
         message={`This replaces what's on this phone with your Google backup${pending?.when ? ` from ${new Date(pending.when).toLocaleString(locale(), { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}.`}
-        confirmLabel="Restore"
+        confirmLabel={L('Restore', 'Atkurti')}
         onCancel={() => setPending(null)}
         onConfirm={() => {
           if (pending) dispatch({ type: 'IMPORT_STATE', state: pending.data });

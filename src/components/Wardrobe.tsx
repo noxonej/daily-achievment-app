@@ -361,7 +361,7 @@ export function Wardrobe() {
               <b className="text-slate-200">{L('Milestones:', 'Etapai:')}</b> {L('streaks and levels unlock exclusive gear automatically.', 'serijos ir lygiai automatiškai atrakina išskirtinius daiktus.')}
             </p>
             <p className="pt-1 text-slate-500 tabular-nums">
-              {L('All categories:', 'Visos kategorijos:')} {AVATAR_SLOTS.reduce((s, x) => s + counts[x.id].have, 0)} / {AVATAR_ITEMS.length} collected
+              {L('All categories:', 'Visos kategorijos:')} {AVATAR_SLOTS.reduce((s, x) => s + counts[x.id].have, 0)} / {AVATAR_ITEMS.length} {L('collected', 'surinkta')}
             </p>
           </div>
         </div>
@@ -681,7 +681,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                 }}
                 className="rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-bold px-5 py-3"
               >
-                Open next ({remaining})
+                {L(`Open next (${remaining})`, `Atidaryti kitą (${remaining})`)}
               </button>
             ) : (
               <button onClick={onClose} className="rounded-2xl bg-white/10 border border-white/10 text-white font-semibold px-5 py-3">

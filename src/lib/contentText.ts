@@ -1,5 +1,6 @@
 import { CONTENT_LT } from '../data/contentLt';
 import { LIBRARY_LT } from '../data/libraryLt';
+import { UI_LT } from '../data/uiLt';
 import { Lp, isLt } from './lang';
 import type { Quest } from './types';
 
@@ -13,12 +14,12 @@ export function contentText(en: string): string;
 export function contentText(en: string | undefined): string | undefined;
 export function contentText(en: string | undefined): string | undefined {
   if (!en || !isLt()) return en;
-  return CONTENT_LT[en] ?? LIBRARY_LT[en] ?? en;
+  return CONTENT_LT[en] ?? LIBRARY_LT[en] ?? UI_LT[en] ?? en;
 }
 
 /** True when this English text has a Lithuanian version (tests and coverage checks). */
 export function hasContentLt(en: string): boolean {
-  return en in CONTENT_LT || en in LIBRARY_LT;
+  return en in CONTENT_LT || en in LIBRARY_LT || en in UI_LT;
 }
 
 export const questTitle = (q: Pick<Quest, 'title'>): string => contentText(q.title);

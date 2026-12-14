@@ -8,6 +8,7 @@ import { Icon } from '../Icon';
 import { modeInfo } from '../../lib/moneyModes';
 import { AmountInput, card, primaryBtn, secondaryBtn, useMoney } from './ui';
 import { L } from '../../lib/lang';
+import { contentText } from '../../lib/contentText';
 
 const KIND_ICON = { fun: '🎉', food: '🍔', transport: '🚌', gift: '🎁' } as const;
 
@@ -36,7 +37,7 @@ export function MoneyPlanCard({ onChangeMode }: { onChangeMode?: () => void } = 
           {onChangeMode && (
             <button onClick={onChangeMode} className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-400/30 px-2 py-0.5 text-[11px] font-bold text-amber-200">
               <Icon name={modeInfo(money.mode).icon} size={11} />
-              {modeInfo(money.mode).label} {L('mode · change', 'režimas · keisti')}
+              {contentText(modeInfo(money.mode).label)} {L('mode · change', 'režimas · keisti')}
             </button>
           )}
         </div>
@@ -85,7 +86,7 @@ export function MoneyPlanCard({ onChangeMode }: { onChangeMode?: () => void } = 
       {plan.gifts.map((g) => (
         <p key={g.text + g.date} className="text-sm text-amber-200 mt-2">
           <Icon name="🎁" size="1.1em" className="icon-inline" />
-          {g.text} {formatEventDate(g.date).toLowerCase() === 'today' ? 'today' : `on ${formatEventDate(g.date)}`}{L(': put a little aside for a present.', ': atidėk šiek tiek dovanai.')}
+          {g.text} {formatEventDate(g.date).toLowerCase() === 'today' ? L('today', 'šiandien') : L(`on ${formatEventDate(g.date)}`, formatEventDate(g.date))}{L(': put a little aside for a present.', ': atidėk šiek tiek dovanai.')}
         </p>
       ))}
 

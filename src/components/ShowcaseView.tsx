@@ -213,7 +213,7 @@ export function VisitShowcase({ uid, name, look, onClose }: { uid: string; name:
   }, [uid]);
   const basic = useMemo(() => lookOf(look), [look]);
   return (
-    <Shell title={name} sub="Visiting" onClose={onClose}>
+    <Shell title={name} sub={L('Visiting', 'Lankaisi')} onClose={onClose}>
       {sc === 'loading' ? (
         <div className="space-y-3" aria-busy="true">
           <div className="sc-skel h-[170px] rounded-[26px]" />
@@ -266,7 +266,7 @@ export function ShowcaseEditor({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <Shell title={L('Your showcase', 'Tavo vitrina')} sub="Profile" onClose={onClose}>
+    <Shell title={L('Your showcase', 'Tavo vitrina')} sub={L('Profile', 'Profilis')} onClose={onClose}>
       <section className="sc-panel rounded-[22px] p-4 space-y-3">
         <div>
           <p className="text-[13px] font-semibold text-white">{L('Who can visit you', 'Kas gali tave aplankyti')}</p>

@@ -170,7 +170,7 @@ function CollectionStrip({ onOpen }: { onOpen: (s: 'room' | 'garage' | 'homes') 
             key={c.id}
             onClick={() => onOpen(go[c.id])}
             className={`collect-chip shrink-0 min-w-[92px] rounded-2xl px-3 py-2 text-left ${c.id === 'event' ? 'collect-chip-event' : 'bg-white/[0.045]'}`}
-            aria-label={`${c.label}: ${c.owned} of ${c.total} owned`}
+            aria-label={L(`${c.label}: ${c.owned} of ${c.total} owned`, `${c.label}: turima ${c.owned} iš ${c.total}`)}
           >
             <span className="block text-[11px] font-semibold text-slate-400 leading-none">{c.label}</span>
             <span className="mt-1 flex items-baseline gap-0.5">
@@ -332,7 +332,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
           pets={pets}
           cheer={(state.dayLogs[todayKey()]?.completedQuestIds.length ?? 0)}
           onTapPet={(id) => {
-            const name = pets.find((p) => p.id === id)?.name ?? 'Your pet';
+            const name = pets.find((p) => p.id === id)?.name ?? L('Your pet', 'Tavo augintinis');
             dispatch({ type: 'EQUIP_COSMETIC', slot: 'pet', itemId: id });
             say(`${name} is walking with you now`);
           }}
@@ -389,7 +389,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-white truncate">{draftItem.name}</p>
-                  <p className={`text-[12px] ${blocked ? 'text-red-300' : 'text-emerald-300'}`}>{blocked ? `Overlaps ${blocked}. Drag it somewhere free.` : draft.buy ? 'Preview: drag it where you want it.' : 'Fits here. Drag to move.'}</p>
+                  <p className={`text-[12px] ${blocked ? 'text-red-300' : 'text-emerald-300'}`}>{blocked ? `Overlaps ${blocked}. Drag it somewhere free.` : draft.buy ? L('Preview: drag it where you want it.', 'Peržiūra: nutempk ten, kur nori.') : L('Fits here. Drag to move.', 'Čia telpa. Tempk, kad perkeltum.')}</p>
                 </div>
                 {(draftItem.slot === 'poster' || draftItem.slot === 'art') && (
                   <div className="flex gap-1 shrink-0" role="radiogroup" aria-label={L('Size', 'Dydis')}>
@@ -419,16 +419,16 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
                   </div>
                 ) : (
                   <button onClick={saveDraft} disabled={!!blocked} className="ml-auto rounded-full bg-amber-500 disabled:opacity-40 px-5 py-2 text-[13px] font-bold text-[#fff]">
-                    {draft.isNew ? 'Place here' : 'Save'}
+                    {draft.isNew ? L('Place here', 'Padėti čia') : 'Save'}
                   </button>
                 )}
               </div>
             </>
           ) : (
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[13px] text-slate-300 leading-snug">Tap a decoration to move it. Add more from the list below ({layout.length}/{MAX_PLACED}).</p>
+              <p className="text-[13px] text-slate-300 leading-snug">{L(`Tap a decoration to move it. Add more from the list below (${layout.length}/${MAX_PLACED}).`, `Bakstelėk dekoraciją, kad ją perkeltum. Daugiau pridėk iš sąrašo žemiau (${layout.length}/${MAX_PLACED}).`)}</p>
               <button onClick={() => setDecorating(false)} className="shrink-0 rounded-full bg-amber-500 px-4 py-2 text-[13px] font-bold text-[#fff]">
-                Done
+                {L('Done', 'Baigta')}
               </button>
             </div>
           )}
@@ -486,9 +486,9 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
       {editMode && slot && slotInfo && (
         <div key={slot} className="sheet-up">
           <div className="flex items-baseline justify-between">
-            <p className="eyebrow">{slotInfo.label} · {items.filter((i) => ownsDecor(world, i)).length}/{items.length} owned</p>
+            <p className="eyebrow">{slotInfo.label} · {items.filter((i) => ownsDecor(world, i)).length}/{items.length} {L('owned', 'turima')}</p>
             <button onClick={() => pick(null)} className="text-xs font-semibold text-slate-400 hover:text-white">
-              Done
+              {L('Done', 'Baigta')}
             </button>
           </div>
           {(slot === 'wall' || slot === 'floor') && <TintPicker part={slot} />}
@@ -526,9 +526,9 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
                   <div className="mt-2 flex gap-1.5">
                     {movable && have ? (
                       <>
-                        {count > 0 && <span className="self-center text-xs font-bold text-[var(--mood)]">{count} in room</span>}
+                        {count > 0 && <span className="self-center text-xs font-bold text-[var(--mood)]">{count} {L('in room', 'kambaryje')}</span>}
                         <button disabled={full} onClick={() => startNew(item)} className="flex-1 rounded-full bg-white/10 hover:bg-white/15 disabled:opacity-40 px-3 py-1.5 text-xs font-semibold text-white">
-                          {count > 0 ? '+ Add another' : 'Place'}
+                          {count > 0 ? L('+ Add another', '+ Pridėti dar') : 'Place'}
                         </button>
                       </>
                     ) : on ? (
@@ -542,7 +542,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
                       <>
                         {!trying && !item.unlock.chest && (
                           <button onClick={() => (movable ? startNew(item, true) : setPreviewId(item.id))} className="shrink-0 rounded-full bg-white/[0.08] px-3 py-1.5 text-xs font-semibold text-slate-200">
-                            Try
+                            {L('Try', 'Išbandyti')}
                           </button>
                         )}
                         <BuyButton gate={gate} coins={item.unlock.coins} small onClick={() => onBuy({ id: item.id, name: item.name, coins: item.unlock.coins })} verb="Get" />
@@ -581,7 +581,7 @@ function TintPicker({ part }: { part: 'wall' | 'floor' }) {
   return (
     <div className="mt-2 rounded-2xl bg-white/[0.035] p-3">
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-semibold text-white">{part === 'wall' ? 'Paint the walls' : 'Floor colour'}</span>
+        <span className="text-[13px] font-semibold text-white">{part === 'wall' ? L('Paint the walls', 'Nudažyk sienas') : L('Floor colour', 'Grindų spalva')}</span>
         {current && (
           <button onClick={() => set(null)} className="text-[12px] font-semibold text-slate-400 hover:text-white">
             {L('Reset', 'Atstatyti')}
@@ -592,7 +592,7 @@ function TintPicker({ part }: { part: 'wall' | 'floor' }) {
         {TINTS[part].map((c) => (
           <button key={c} onClick={() => set(c)} aria-label={`Colour ${c}`} aria-pressed={current === c} className={`aspect-square rounded-lg ring-1 ring-black/20 ${current === c ? 'outline outline-2 outline-offset-2 outline-[var(--mood)]' : ''}`} style={{ background: c }} />
         ))}
-        <label className="aspect-square rounded-lg flex items-center justify-center cursor-pointer" style={{ background: 'conic-gradient(#f87171,#fbbf24,#a3e635,#22d3ee,#818cf8,#e879f9,#f87171)' }} aria-label="Pick any colour">
+        <label className="aspect-square rounded-lg flex items-center justify-center cursor-pointer" style={{ background: 'conic-gradient(#f87171,#fbbf24,#a3e635,#22d3ee,#818cf8,#e879f9,#f87171)' }} aria-label={L('Pick any colour', 'Pasirink bet kokią spalvą')}>
           <input type="color" value={current ?? '#ffffff'} onChange={(e) => set(e.target.value)} className="opacity-0 w-0 h-0" />
           <span className="w-4 h-4 rounded-full bg-white/90 text-[11px] leading-4 text-center font-bold text-slate-700">+</span>
         </label>
@@ -659,9 +659,9 @@ function HomesSection({ stats, onBuy }: { stats: DerivedStats; onBuy: (p: Pendin
     <div>
       <div className="flex items-baseline justify-between gap-3">
         <p className="eyebrow">{L('Homes', 'Namai')}</p>
-        <p className="text-[13px] font-semibold text-slate-400"><span className="text-white">{PROPERTIES.filter((p) => owns(world, p.id)).length}</span>/{PROPERTIES.length} owned</p>
+        <p className="text-[13px] font-semibold text-slate-400"><span className="text-white">{PROPERTIES.filter((p) => owns(world, p.id)).length}</span>/{PROPERTIES.length} {L('owned', 'turima')}</p>
       </div>
-      <p className="mt-1 text-[13px] text-slate-400">Every home is a different place: its own walls, view and style. Tap one to look inside before you move.</p>
+      <p className="mt-1 text-[13px] text-slate-400">{L('Every home is a different place: its own walls, view and style. Tap one to look inside before you move.', 'Kiekvieni namai skirtingi: savos sienos, vaizdas ir stilius. Bakstelėk ir pažiūrėk vidun prieš persikeldamas.')}</p>
       <div className="mt-3 grid grid-cols-2 gap-2.5 rows-stagger">
         {PROPERTIES.map((p) => {
           const owned = owns(world, p.id);
@@ -736,7 +736,7 @@ function HomePreview({ id, onClose, action }: { id: string; onClose: () => void;
     <div data-overlay className="theme-dark fixed inset-0 z-[80] bg-[#07080c] backdrop-in flex flex-col">
       <div className="flex items-center justify-between px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
         <div>
-          <p className="px-label text-[9px] text-amber-200">{owns(world, id) ? 'Your home' : 'Preview'}</p>
+          <p className="px-label text-[9px] text-amber-200">{owns(world, id) ? L('Your home', 'Tavo namai') : 'Preview'}</p>
           <p className="font-display text-xl font-semibold text-white">{property.name}</p>
         </div>
         <button onClick={onClose} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
@@ -752,7 +752,7 @@ function HomePreview({ id, onClose, action }: { id: string; onClose: () => void;
         <p className="text-[13px] text-slate-400">{property.blurb}</p>
         {!owns(world, id) && <Requirements unlock={property.unlock} stats={stats} />}
         <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-[12px] text-slate-500">{gate.ok || owns(world, id) ? 'Drag to look around.' : 'Keep going to unlock it.'}</span>
+          <span className="text-[12px] text-slate-500">{gate.ok || owns(world, id) ? L('Drag to look around.', 'Tempk, kad apsidairytum.') : L('Keep going to unlock it.', 'Tęsk ir atrakinsi.')}</span>
           {action}
         </div>
       </div>

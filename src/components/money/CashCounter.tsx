@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Modal } from '../Modal';
 import { Icon } from '../Icon';
 import { useMoney } from './ui';
-import { L } from '../../lib/lang';
 import { moneyName } from '../../lib/money';
+import { L } from '../../lib/lang';
 
 /** Notes and coins per currency, in cents. Other currencies use a general set. */
 const DENOMS: Record<string, { notes: number[]; coins: number[] }> = {
@@ -66,7 +66,7 @@ export function CashCounter({ open, onClose }: { open: boolean; onClose: () => v
           <p key={total} className="font-display text-3xl font-extrabold text-white tabular-nums animate-num-pop">{fmt(total)}</p>
           {account && total > 0 && account.amount !== total && (
             <p className="text-xs text-slate-400 mt-1">
-              {account.name} says {fmt(account.amount)} ({total > account.amount ? '+' : '−'}
+              {moneyName(account.name)} {L('says', 'rodo')} {fmt(account.amount)} ({total > account.amount ? '+' : '−'}
               {fmt(Math.abs(total - account.amount))})
             </p>
           )}

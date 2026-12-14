@@ -96,7 +96,7 @@ export function DecorateOverlay({ world, draft, onSelect, onDraft }: { world: Wo
               <ItemArt itemId={shown.itemId} tier={tier} />
               {blocked && (
                 <span className="deco-why absolute left-1/2 -top-1 -translate-x-1/2 -translate-y-full px-label" aria-live="polite">
-                  Overlaps {blocked}
+                  {L('Overlaps', 'Persidengia')} {blocked}
                 </span>
               )}
             </div>

@@ -4,7 +4,8 @@ import { suggestedSaveRate } from '../../lib/moneyPlan';
 import { billsPerMonth } from '../../lib/moneyTips';
 import { Icon } from '../Icon';
 import { card, primaryBtn, useMoney } from './ui';
-import { L } from '../../lib/lang';
+import { L, isLt } from '../../lib/lang';
+import { contentText } from '../../lib/contentText';
 
 type Target = 'money-plan' | 'budget' | 'bills' | 'wishlist';
 
@@ -49,7 +50,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
               className={`relative rounded-xl border-2 px-2.5 py-2.5 text-left transition active:scale-[0.97] ${on ? 'border-amber-400 bg-amber-500/10' : 'border-white/10 hover:border-white/25'}`}
             >
               <Icon name={m.icon} size={18} className={on ? 'text-amber-300' : 'text-slate-300'} />
-              <span className="block text-sm font-bold text-white mt-1 leading-tight">{m.label}</span>
+              <span className="block text-sm font-bold text-white mt-1 leading-tight">{contentText(m.label)}</span>
               {current === m.id && <span className="absolute top-1.5 right-1.5 text-[9px] font-black uppercase text-emerald-300">{L('Now', 'Dabar')}</span>}
             </button>
           );
@@ -57,7 +58,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
       </div>
 
       <div key={picked} className="mt-4 rounded-xl bg-black/20 border border-white/[0.06] p-4 animate-view-in">
-        <p className="font-display font-bold text-white">{info.tagline}</p>
+        <p className="font-display font-bold text-white">{contentText(info.tagline)}</p>
         <p className="text-sm text-emerald-300 font-semibold mt-1">
           {L('Save', 'Pirma atidėk')} {Math.round(rate * 100)}{L('% first', '%')}{monthly ? ` = ${fmt(Math.round(monthly * rate))} a month` : ''}
         </p>
@@ -65,7 +66,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
           {info.focus.map((f) => (
             <li key={f} className="flex gap-2 text-[13px] text-slate-300 leading-relaxed">
               <Icon name="✓" size={14} strokeWidth={3} className="shrink-0 mt-1 text-emerald-300" />
-              <span>{f}</span>
+              <span>{contentText(f)}</span>
             </li>
           ))}
         </ul>
@@ -75,7 +76,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
         disabled={isOn}
         className={`${primaryBtn} w-full py-3 mt-4 disabled:opacity-60`}
       >
-        {isOn ? `${info.label} mode is on ✓` : `Use ${info.label} mode`}
+        {isOn ? L(`${info.label} mode is on ✓`, `Režimas „${contentText(info.label)}“ įjungtas ✓`) : L(`Use ${info.label} mode`, `Naudoti režimą „${contentText(info.label)}“`)}
       </button>
       {!monthly && (
         <button onClick={() => onGo('money-plan')} className="mt-2 w-full text-center text-xs font-semibold text-amber-300">
@@ -131,13 +132,13 @@ function Methods({ onGo }: { onGo: (t: Target) => void }) {
                 <span className="shrink-0 w-9 h-9 rounded-xl bg-emerald-500/10 text-emerald-300 flex items-center justify-center">
                   <Icon name={m.icon} size={17} />
                 </span>
-                <span className="flex-1 min-w-0 text-[15px] font-semibold text-white">{m.title}</span>
+                <span className="flex-1 min-w-0 text-[15px] font-semibold text-white">{contentText(m.title)}</span>
                 <Icon name="▾" size={16} className={`text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
               </button>
               {isOpen && (
                 <div className="px-5 pb-4 -mt-1 animate-view-in">
                   <p className="text-[13px] text-slate-300 leading-relaxed">
-                    {m.id === '52' ? m.text.replace('1,378', fmt(1378 * unit, true)) : m.text}
+                    {m.id === '52' ? contentText(m.text).replace(isLt() ? '1 378' : '1,378', fmt(1378 * unit, true)) : contentText(m.text)}
                   </p>
                   {m.action && (
                     <button
@@ -145,7 +146,7 @@ function Methods({ onGo }: { onGo: (t: Target) => void }) {
                       disabled={already}
                       className="mt-2.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 hover:bg-emerald-500/25 disabled:opacity-60 px-3 py-1.5 text-sm font-bold text-emerald-200"
                     >
-                      {already ? (goalName ? L('Added to your goals ✓', 'Pridėta prie tavo tikslų ✓') : 'Done ✓') : m.actionLabel}
+                      {already ? (goalName ? L('Added to your goals ✓', 'Pridėta prie tavo tikslų ✓') : L('Done ✓', 'Atlikta ✓')) : contentText(m.actionLabel)}
                     </button>
                   )}
                 </div>
@@ -170,7 +171,7 @@ function ScamCard() {
         {SCAM_FLAGS.map((f) => (
           <li key={f} className="flex gap-2 text-[13px] text-slate-300 leading-relaxed">
             <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-red-300" />
-            <span>{f}</span>
+            <span>{contentText(f)}</span>
           </li>
         ))}
       </ul>

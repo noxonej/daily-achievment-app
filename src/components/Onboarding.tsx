@@ -14,6 +14,7 @@ import { useIrlStats } from './stats/useIrlStats';
 import { StatsRadar } from './stats/StatsRadar';
 import { Burst } from './fx/Burst';
 import { PixelAvatar } from './PixelAvatar';
+import { contentText } from '../lib/contentText';
 
 // Round 2 (B5): three screens, and you finish a real quest before the app even opens.
 // 1. what you want to level up, 2. pick 3 daily quests, 3. do your first quest right now.
@@ -105,7 +106,7 @@ export function Onboarding() {
         <div className="flex items-center gap-3 mb-6">
           <button
             onClick={() => go(STEPS[Math.max(0, index - 1)])}
-            aria-label="Back"
+            aria-label={L('Back', 'Atgal')}
             disabled={index === 0 || won}
             className="w-10 h-10 -ml-2 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10 disabled:opacity-0"
           >
@@ -152,8 +153,8 @@ export function Onboarding() {
                       <span className={`w-10 h-10 rounded-xl flex items-center justify-center mb-2 transition ${on ? 'bg-amber-600 text-white' : 'bg-white/5 text-amber-300'}`}>
                         <Icon name={a.icon} size={20} />
                       </span>
-                      <span className="block text-sm font-bold text-white leading-tight">{a.label}</span>
-                      <span className="block text-xs text-slate-400 mt-0.5">{a.hint}</span>
+                      <span className="block text-sm font-bold text-white leading-tight">{contentText(a.label)}</span>
+                      <span className="block text-xs text-slate-400 mt-0.5">{contentText(a.hint)}</span>
                       {on && (
                         <span className="absolute top-3 right-3 w-5 h-5 rounded-full bg-amber-600 text-white flex items-center justify-center">
                           <Icon name="✓" size={12} strokeWidth={3} className="animate-check" />

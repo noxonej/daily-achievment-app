@@ -4,6 +4,7 @@ import { frameCanvas } from '../char/CharacterSprite';
 import { isReduced } from './life';
 import { newMind, petCheer, petTapped, poseOf, think, type PetMind, type PetMode } from './petLife';
 import './pets.css';
+import { L } from '../../lib/lang';
 
 /**
  * Pets that live in your home (2026-12-10 rework). Each pet has its own little mind (petLife.ts)
@@ -258,7 +259,7 @@ export function RoomPets({ pets, getChar, charAsleep, night, cheer = 0, onTakeAl
                   onTakeAlong(p.id);
                 }}
               >
-                Take along
+                {L('Take along', 'Pasiimti')}
               </button>
             )}
           </div>

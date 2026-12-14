@@ -390,8 +390,8 @@ function Connected() {
       <ConfirmDialog
         open={!!reporting}
         title={`Report ${reporting?.name}?`}
-        message="If these numbers look fake, we'll hide this player on your phone right away and check the report. Fair play keeps the race fun."
-        confirmLabel="Report"
+        message={L('If these numbers look fake, we\'ll hide this player on your phone right away and check the report. Fair play keeps the race fun.', 'Jei šie skaičiai atrodo netikri, iškart paslėpsime šį žaidėją tavo telefone ir patikrinsime pranešimą. Sąžiningas žaidimas palaiko lenktynių smagumą.')}
+        confirmLabel={L('Report', 'Pranešti')}
         danger
         onCancel={() => setReporting(null)}
         onConfirm={() => {
@@ -450,7 +450,7 @@ export function FeedRow({ item, who, compact }: { item: ActivityItem; who?: Frie
         <span className={`block text-sm text-slate-200 ${compact ? 'truncate' : ''}`}>
           <b className="text-white">{who?.name ?? 'Friend'}</b> {item.text.charAt(0).toLowerCase() + item.text.slice(1)}
         </span>
-        <span className="block text-[11px] text-slate-500">{timeAgo(item.at)} ago</span>
+        <span className="block text-[11px] text-slate-500">{L(`${timeAgo(item.at)} ago`, `prieš ${timeAgo(item.at)}`)}</span>
       </span>
       {!compact && (
         <button

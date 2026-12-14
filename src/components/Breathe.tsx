@@ -4,6 +4,8 @@ import { useApp } from '../store/AppContext';
 import { verifyRuleFor } from '../lib/verify';
 import { todayKey } from '../lib/date';
 import { Icon } from './Icon';
+import { L, Lp } from '../lib/lang';
+import { contentText } from '../lib/contentText';
 
 /* A short guided breathing session (like the calm apps): breathe in 4s, hold 4s, out 6s. */
 let isOpen = false;
@@ -102,9 +104,9 @@ function Session() {
   const dur = start === null ? 0.6 : phase.secs;
 
   return (
-    <div data-overlay role="dialog" aria-label="Breathe" className="theme-dark fixed inset-0 z-[75] flex flex-col items-center justify-center bg-[#06121a] px-6 backdrop-in">
+    <div data-overlay role="dialog" aria-label={L('Breathe', 'Kvėpuok')} className="theme-dark fixed inset-0 z-[75] flex flex-col items-center justify-center bg-[#06121a] px-6 backdrop-in">
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(60%_45%_at_50%_45%,rgba(45,212,191,0.18),transparent_70%)]" />
-      <button onClick={() => breathe.close()} aria-label="Close" className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
+      <button onClick={() => breathe.close()} aria-label={L('Close', 'Uždaryti')} className="absolute top-[max(1rem,env(safe-area-inset-top))] right-4 w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
         <Icon name="✕" size={20} />
       </button>
 
@@ -119,13 +121,13 @@ function Session() {
           {finished ? (
             <>
               <Icon name="✓" size={40} strokeWidth={3} className="mx-auto text-white" />
-              <p className="font-display text-xl font-bold text-white mt-1">Well done</p>
+              <p className="font-display text-xl font-bold text-white mt-1">{L('Well done', 'Puikiai')}</p>
             </>
           ) : start === null ? (
-            <p className="font-display text-2xl font-bold text-white">Ready?</p>
+            <p className="font-display text-2xl font-bold text-white">{L('Ready?', 'Pasiruošęs?')}</p>
           ) : (
             <>
-              <p className="font-display text-2xl font-bold text-white">{phase.label}</p>
+              <p className="font-display text-2xl font-bold text-white">{contentText(phase.label)}</p>
               <p className="num-px text-[44px] text-white/90 mt-1">{left}</p>
             </>
           )}
@@ -134,8 +136,8 @@ function Session() {
 
       {start === null && !finished && (
         <>
-          <p className="relative mt-8 text-center text-sm text-teal-100/70 max-w-xs">In for 4, hold for 4, out for 6. Slow breathing calms your body down in about a minute.</p>
-          <div className="relative mt-5 flex gap-2" role="radiogroup" aria-label="Length">
+          <p className="relative mt-8 text-center text-sm text-teal-100/70 max-w-xs">{L('In for 4, hold for 4, out for 6. Slow breathing calms your body down in about a minute.', 'Įkvėpk per 4, sulaikyk 4, iškvėpk per 6. Lėtas kvėpavimas nuramina kūną maždaug per minutę.')}</p>
+          <div className="relative mt-5 flex gap-2" role="radiogroup" aria-label={L('Length', 'Trukmė')}>
             {LENGTHS.map((m) => (
               <button
                 key={m}
@@ -144,7 +146,7 @@ function Session() {
                 onClick={() => setMinutes(m)}
                 className={`rounded-full px-4 py-2 text-sm font-bold border ${minutes === m ? 'bg-teal-400/20 border-teal-300 text-white' : 'border-white/15 text-slate-300'}`}
               >
-                {m} min
+                {m} {L('min', 'min')}
               </button>
             ))}
           </div>
@@ -157,7 +159,7 @@ function Session() {
             }}
             className="relative mt-6 w-full max-w-xs rounded-2xl bg-gradient-to-b from-teal-400 to-teal-600 text-white font-display text-lg font-bold py-4"
           >
-            Start
+            {L('Start', 'Pradėti')}
           </button>
         </>
       )}
@@ -168,7 +170,7 @@ function Session() {
             <div className="h-full bg-teal-300 transition-[width] duration-200" style={{ width: `${Math.min(100, (elapsed / total) * 100)}%` }} />
           </div>
           <button onClick={() => breathe.close()} className="relative mt-6 text-sm font-semibold text-slate-400">
-            Stop
+            {L('Stop', 'Stabdyti')}
           </button>
         </>
       )}
@@ -176,10 +178,10 @@ function Session() {
       {finished && (
         <>
           <p className="relative mt-8 text-center text-sm text-teal-100/80 max-w-xs">
-            {minutes} calm {minutes === 1 ? 'minute' : 'minutes'} added to your focus time. Use this before tests, sleep, or when you feel stressed.
+            {L(`${minutes} calm ${minutes === 1 ? 'minute' : 'minutes'} added to your focus time. Use this before tests, sleep, or when you feel stressed.`, `${minutes} ${Lp(minutes, ['minute', 'minutes'], ['rami minutė pridėta', 'ramios minutės pridėtos', 'ramių minučių pridėta'])} prie susikaupimo laiko. Naudok prieš kontrolinius, miegą ar kai jautiesi įsitempęs.`)}
           </p>
           <button onClick={() => breathe.close()} className="relative mt-6 w-full max-w-xs rounded-2xl bg-white/10 border border-white/15 text-white font-bold py-3.5">
-            Done
+            {L('Done', 'Baigta')}
           </button>
         </>
       )}

@@ -1,6 +1,7 @@
 import type { Bill, MoneyState } from './types';
 import { addDaysToKey, parseKey, todayKey } from './date';
-import { dailyLimit, formatMoney, lastNDays, spentOn, totalByKind } from './money';
+import { dailyLimit, formatMoney, lastNDays, moneyName, spentOn, totalByKind } from './money';
+import { L } from './lang';
 import { cryptoTotal } from './crypto';
 import { hashString } from './hash';
 
@@ -81,8 +82,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'track',
       icon: '✍',
-      title: 'Write down every spend for a week',
-      text: "Tap \"I spent money\" each time you buy something, even small things. After a week you'll see exactly where your money goes. Most people are surprised.",
+      title: L('Write down every spend for a week', 'Savaitę užrašinėk kiekvieną išlaidą'),
+      text: L("Tap \"I spent money\" each time you buy something, even small things. After a week you'll see exactly where your money goes. Most people are surprised.", 'Kaskart ką nors pirkdamas, net smulkmeną, bakstelėk „Išleidau pinigų“. Po savaitės tiksliai matysi, kur dingsta pinigai. Dauguma nustemba.'),
       tone: 'idea',
     });
   }
@@ -91,16 +92,16 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'over',
       icon: '⚠',
-      title: `Over your limit ${overDays} of the last 7 days`,
-      text: 'Either the limit is too tight or spending crept up. Pick one: lower one category you can live without, or raise the limit to something honest you can actually stick to.',
+      title: L(`Over your limit ${overDays} of the last 7 days`, `Viršijai limitą ${overDays} iš paskutinių 7 dienų`),
+      text: L('Either the limit is too tight or spending crept up. Pick one: lower one category you can live without, or raise the limit to something honest you can actually stick to.', 'Arba limitas per griežtas, arba išlaidos pamažu išaugo. Pasirink: sumažink kategoriją, be kurios gali apsieiti, arba pakelk limitą iki sąžiningo, kurio tikrai laikysiesi.'),
       tone: 'warn',
     });
   } else if (limit > 0 && weekSpent > 0 && overDays === 0) {
     tips.push({
       id: 'under',
       icon: '🏆',
-      title: 'Under your limit all week',
-      text: `Nice discipline. You could save the difference: at this pace that's about ${fmt(Math.max(0, limit * 7 - weekSpent))} a week you didn't need.`,
+      title: L('Under your limit all week', 'Visą savaitę neviršijai limito'),
+      text: L(`Nice discipline. You could save the difference: at this pace that's about ${fmt(Math.max(0, limit * 7 - weekSpent))} a week you didn't need.`, `Puiki disciplina. Skirtumą galėtum sutaupyti: tokiu tempu tai apie ${fmt(Math.max(0, limit * 7 - weekSpent))} per savaitę, kurių tau nereikėjo.`),
       tone: 'good',
     });
   }
@@ -111,8 +112,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'top',
       icon: top.category?.icon ?? '💸',
-      title: `${share}% of your spending is ${top.category?.name ?? 'one category'}`,
-      text: `That's ${fmt(top.amount)} in 30 days. Cutting it by a quarter would free up about ${fmt(Math.round(top.amount / 4))} a month, or ${fmt(Math.round((top.amount / 4) * 12))} a year.`,
+      title: L(`${share}% of your spending is ${top.category?.name ?? 'one category'}`, `${share} % tavo išlaidų sudaro „${top.category ? moneyName(top.category.name) : 'viena kategorija'}“`),
+      text: L(`That's ${fmt(top.amount)} in 30 days. Cutting it by a quarter would free up about ${fmt(Math.round(top.amount / 4))} a month, or ${fmt(Math.round((top.amount / 4) * 12))} a year.`, `Tai ${fmt(top.amount)} per 30 dienų. Sumažinus ketvirtadaliu, atsilaisvintų apie ${fmt(Math.round(top.amount / 4))} per mėnesį arba ${fmt(Math.round((top.amount / 4) * 12))} per metus.`),
       tone: 'idea',
     });
   }
@@ -124,8 +125,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'small',
       icon: '☕',
-      title: `${small.length} small buys this week added up to ${fmt(sum)}`,
-      text: 'Little things (snacks, drinks, apps) are the easiest to cut because you barely notice them. Try a "no small buys" day twice a week.',
+      title: L(`${small.length} small buys this week added up to ${fmt(sum)}`, `${small.length} smulkūs pirkiniai šią savaitę sudarė ${fmt(sum)}`),
+      text: L('Little things (snacks, drinks, apps) are the easiest to cut because you barely notice them. Try a "no small buys" day twice a week.', 'Smulkmenas (užkandžius, gėrimus, programėles) lengviausia atsisakyti, nes jų beveik nepastebi. Du kartus per savaitę pabandyk dieną be smulkių pirkinių.'),
       tone: 'idea',
     });
   }
@@ -134,8 +135,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'bills',
       icon: '🧾',
-      title: `Bills & subscriptions: ${fmt(bills)} a month`,
-      text: `That's ${fmt(bills * 12)} a year. Go through them once: cancel anything you didn't use in the last month. You can always sign up again.`,
+      title: L(`Bills & subscriptions: ${fmt(bills)} a month`, `Sąskaitos ir prenumeratos: ${fmt(bills)} per mėnesį`),
+      text: L(`That's ${fmt(bills * 12)} a year. Go through them once: cancel anything you didn't use in the last month. You can always sign up again.`, `Tai ${fmt(bills * 12)} per metus. Peržiūrėk jas kartą: atšauk viską, ko nenaudojai per pastarąjį mėnesį. Užsiregistruoti iš naujo visada galėsi.`),
       tone: 'idea',
     });
   }
@@ -144,8 +145,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'pay-yourself',
       icon: '🐷',
-      title: 'Pay yourself first',
-      text: `Every time money comes in, move 10–20% to savings before you spend anything. With ${fmt(spending)} now, 10% is ${fmt(Math.round(spending / 10))}.`,
+      title: L('Pay yourself first', 'Pirma sumokėk sau'),
+      text: L(`Every time money comes in, move 10–20% to savings before you spend anything. With ${fmt(spending)} now, 10% is ${fmt(Math.round(spending / 10))}.`, `Kaskart gavęs pinigų, prieš ką nors išleisdamas perkelk 10–20 % į santaupas. Dabar turi ${fmt(spending)}, tad 10 % yra ${fmt(Math.round(spending / 10))}.`),
       tone: 'warn',
     });
   }
@@ -155,8 +156,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'emergency',
       icon: '🛟',
-      title: 'Build a safety cushion',
-      text: `Aim for about 3 months of spending in savings (${fmt(monthlySpend * 3)} for you). It turns emergencies into small problems instead of big ones.`,
+      title: L('Build a safety cushion', 'Susikurk saugumo pagalvę'),
+      text: L(`Aim for about 3 months of spending in savings (${fmt(monthlySpend * 3)} for you). It turns emergencies into small problems instead of big ones.`, `Siek turėti santaupų maždaug 3 mėnesių išlaidoms (tau tai ${fmt(monthlySpend * 3)}). Tada netikėtumai tampa mažomis, o ne didelėmis problemomis.`),
       tone: 'idea',
     });
   }
@@ -165,8 +166,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'goal',
       icon: '🎯',
-      title: 'Give your savings a job',
-      text: 'Money saved "for nothing" gets spent. Add a goal (a car, a laptop, a trip) and you will save faster because you can see it growing.',
+      title: L('Give your savings a job', 'Duok santaupoms tikslą'),
+      text: L('Money saved "for nothing" gets spent. Add a goal (a car, a laptop, a trip) and you will save faster because you can see it growing.', 'Pinigai, taupomi „šiaip sau“, išleidžiami. Pridėk tikslą (automobilį, kompiuterį, kelionę) ir taupysi greičiau, nes matysi, kaip jis auga.'),
       tone: 'idea',
     });
   }
@@ -179,8 +180,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
       tips.push({
         id: `due-${b.id}`,
         icon: '🧾',
-        title: `${b.name} (${fmt(b.amount)}) comes out ${days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`}`,
-        text: 'Keep that much in your spending money so it does not catch you by surprise.',
+        title: L(`${b.name} (${fmt(b.amount)}) comes out ${days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`}`, `${b.name} (${fmt(b.amount)}) bus nuskaičiuota ${days === 0 ? 'šiandien' : days === 1 ? 'rytoj' : `po ${days} d.`}`),
+        text: L('Keep that much in your spending money so it does not catch you by surprise.', 'Laikyk tiek pinigų išlaidoms, kad tai tavęs neužkluptų netikėtai.'),
         tone: 'warn',
       });
     }
@@ -197,8 +198,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
       tips.push({
         id: `pace-${g.id}`,
         icon: g.icon,
-        title: `${g.name}: about ${weeks >= 104 ? `${Math.round(weeks / 52)} years` : `${weeks} weeks`} at ${fmt(g.weekly)} a week`,
-        text: `Saving ${fmt(Math.round(g.weekly * 0.5))} more a week gets you there ${weeks - faster} weeks sooner. Small extra jobs or skipping one buy a week does it.`,
+        title: L(`${g.name}: about ${weeks >= 104 ? `${Math.round(weeks / 52)} years` : `${weeks} weeks`} at ${fmt(g.weekly)} a week`, `${moneyName(g.name)}: apie ${weeks >= 104 ? `${Math.round(weeks / 52)} m.` : `${weeks} sav.`} taupant ${fmt(g.weekly)} per savaitę`),
+        text: L(`Saving ${fmt(Math.round(g.weekly * 0.5))} more a week gets you there ${weeks - faster} weeks sooner. Small extra jobs or skipping one buy a week does it.`, `Taupydamas ${fmt(Math.round(g.weekly * 0.5))} daugiau per savaitę, tikslą pasieksi ${weeks - faster} sav. anksčiau. Užtenka mažų papildomų darbelių ar vieno praleisto pirkinio per savaitę.`),
         tone: 'idea',
       });
     }
@@ -208,8 +209,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'plan',
       icon: '🧮',
-      title: 'Make a money plan',
-      text: 'Tell the app how much you get each month (Overview → Plan my money). It works out what to save and how much you can spend each day, based on your week.',
+      title: L('Make a money plan', 'Susidaryk pinigų planą'),
+      text: L('Tell the app how much you get each month (Overview → Plan my money). It works out what to save and how much you can spend each day, based on your week.', 'Nurodyk programėlei, kiek gauni per mėnesį (Apžvalga → Suplanuok mano pinigus). Ji apskaičiuos, kiek taupyti ir kiek kasdien gali išleisti pagal tavo savaitę.'),
       tone: 'idea',
     });
   }
@@ -218,8 +219,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'crypto-risk',
       icon: '₿',
-      title: `${Math.round((crypto / total) * 100)}% of your money is in crypto`,
-      text: 'Crypto can drop 50% or more in a few months. A common rule: keep it to a small slice (5–10%) of what you have, and only money you could lose without it hurting.',
+      title: L(`${Math.round((crypto / total) * 100)}% of your money is in crypto`, `${Math.round((crypto / total) * 100)} % tavo pinigų yra kriptovaliutose`),
+      text: L('Crypto can drop 50% or more in a few months. A common rule: keep it to a small slice (5–10%) of what you have, and only money you could lose without it hurting.', 'Kriptovaliutos per kelis mėnesius gali nukristi 50 % ar daugiau. Įprasta taisyklė: laikyk jose tik nedidelę dalį (5–10 %) to, ką turi, ir tik tokius pinigus, kuriuos galėtum prarasti be skausmo.'),
       tone: 'warn',
     });
   }
@@ -228,8 +229,8 @@ export function smartTips(money: MoneyState, today: string = todayKey()): MoneyT
     tips.push({
       id: 'invest',
       icon: '📈',
-      title: 'Your savings could be working',
-      text: "Once your safety cushion is done, money for 5+ years can go into a low-cost index fund. Time is your biggest advantage when you're young.",
+      title: L('Your savings could be working', 'Tavo santaupos galėtų dirbti'),
+      text: L("Once your safety cushion is done, money for 5+ years can go into a low-cost index fund. Time is your biggest advantage when you're young.", 'Kai saugumo pagalvė jau sukaupta, pinigus 5+ metams galima dėti į pigų indeksų fondą. Kol esi jaunas, laikas yra tavo didžiausias pranašumas.'),
       tone: 'idea',
     });
   }

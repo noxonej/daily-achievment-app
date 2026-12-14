@@ -1,4 +1,5 @@
 import type { AppState, SleepEntry, SleepState } from './types';
+import { L, isLt } from './lang';
 
 /**
  * Sleep: how much you need, bedtime maths, your log and tips.
@@ -91,7 +92,7 @@ export function formatHours(h: number): string {
   const total = Math.round(h * 60);
   const hh = Math.floor(total / 60);
   const mm = total % 60;
-  return mm ? `${hh}h ${mm}m` : `${hh}h`;
+  return isLt() ? (mm ? `${hh} val. ${mm} min.` : `${hh} val.`) : mm ? `${hh}h ${mm}m` : `${hh}h`;
 }
 
 /** Hours slept between going to bed and waking, minus the time it took to fall asleep. */
@@ -113,7 +114,7 @@ export function sleepSummary(state: Pick<AppState, 'sleep'>): SleepSummary {
   const need = sleepNeed(state.sleep);
   const nights = [...(state.sleep?.log ?? [])].sort((a, b) => a.date.localeCompare(b.date)).slice(-7);
   if (!nights.length) {
-    return { nights, avg: null, enough: 0, tiredWhenShort: false, advice: 'Log a few nights and you will see how much you really sleep and how it makes you feel.' };
+    return { nights, avg: null, enough: 0, tiredWhenShort: false, advice: L('Log a few nights and you will see how much you really sleep and how it makes you feel.', 'Įrašyk kelias naktis ir pamatysi, kiek iš tikrųjų miegi ir kaip jautiesi.') };
   }
   const avg = nights.reduce((n, e) => n + e.hours, 0) / nights.length;
   const enough = nights.filter((e) => e.hours >= need - 0.25).length;
@@ -123,11 +124,11 @@ export function sleepSummary(state: Pick<AppState, 'sleep'>): SleepSummary {
   const tiredWhenShort = short.length >= 2 && long.length >= 1 && avgFeel(short) < avgFeel(long);
   const tiredAnyway = long.length >= 3 && avgFeel(long) < 1.7;
   let advice: string;
-  if (tiredAnyway) advice = 'You sleep enough but still wake up tired. Try 30 minutes more, a steadier bedtime, or less screen time late. If it lasts for weeks, talk to a doctor.';
-  else if (tiredWhenShort) advice = `You feel better on nights with ${formatHours(need)} or more. That's your body telling you your need is real.`;
-  else if (avg < need - 0.75) advice = `You average ${formatHours(avg)}, about ${formatHours(need - avg)} less than you need. Try going to bed 15 minutes earlier each week.`;
-  else if (avg > need + 1.5) advice = 'You sleep a lot more than usual. That can be fine (growing, sport, catching up), but if you are always tired, mention it to a doctor.';
-  else advice = 'Nice: you are close to what you need. Keep the same bed and wake times, even on weekends.';
+  if (tiredAnyway) advice = L('You sleep enough but still wake up tired. Try 30 minutes more, a steadier bedtime, or less screen time late. If it lasts for weeks, talk to a doctor.', 'Miegi pakankamai, bet vis tiek keliesi pavargęs. Pabandyk 30 minučių daugiau, pastovesnį miego laiką ar mažiau ekranų vakare. Jei tai tęsiasi savaites, pasitark su gydytoju.');
+  else if (tiredWhenShort) advice = L(`You feel better on nights with ${formatHours(need)} or more. That's your body telling you your need is real.`, `Geriau jautiesi po naktų, kai miegi ${formatHours(need)} ar daugiau. Taip kūnas sako, kad tau tikrai tiek reikia.`);
+  else if (avg < need - 0.75) advice = L(`You average ${formatHours(avg)}, about ${formatHours(need - avg)} less than you need. Try going to bed 15 minutes earlier each week.`, `Vidutiniškai miegi ${formatHours(avg)}, apie ${formatHours(need - avg)} mažiau nei reikia. Kas savaitę pabandyk eiti miegoti 15 minučių anksčiau.`);
+  else if (avg > need + 1.5) advice = L('You sleep a lot more than usual. That can be fine (growing, sport, catching up), but if you are always tired, mention it to a doctor.', 'Miegi daug daugiau nei įprasta. Tai gali būti normalu (augimas, sportas, miego atsigavimas), bet jei nuolat pavargęs, pasakyk gydytojui.');
+  else advice = L('Nice: you are close to what you need. Keep the same bed and wake times, even on weekends.', 'Puiku: miegi beveik tiek, kiek reikia. Laikykis to paties miego ir kėlimosi laiko, net savaitgaliais.');
   return { nights, avg, enough, tiredWhenShort, advice };
 }
 
@@ -195,8 +196,8 @@ export function needSuggestion(state: Pick<AppState, 'sleep'>): NeedSuggestion |
     if (hours > need) {
       return {
         hours,
-        title: `Try ${formatHours(hours)} instead of ${formatHours(need)}`,
-        text: `You got your ${formatHours(need)} on ${enough.length} nights but still woke up tired. Your body might need a bit more. Test it for a week.`,
+        title: L(`Try ${formatHours(hours)} instead of ${formatHours(need)}`, `Pabandyk ${formatHours(hours)} vietoj ${formatHours(need)}`),
+        text: L(`You got your ${formatHours(need)} on ${enough.length} nights but still woke up tired. Your body might need a bit more. Test it for a week.`, `${enough.length} naktis išmiegojai ${formatHours(need)}, bet vis tiek pabudai pavargęs. Gal kūnui reikia šiek tiek daugiau. Išbandyk savaitę.`),
       };
     }
   }
@@ -208,8 +209,8 @@ export function needSuggestion(state: Pick<AppState, 'sleep'>): NeedSuggestion |
     if (hours < need) {
       return {
         hours,
-        title: `Maybe ${formatHours(hours)} is enough for you`,
-        text: `You woke up rested ${rested.length} times after less than ${formatHours(need)}. Setting your need to ${formatHours(hours)} makes your bedtime fit you better.`,
+        title: L(`Maybe ${formatHours(hours)} is enough for you`, `Gal tau užtenka ${formatHours(hours)}`),
+        text: L(`You woke up rested ${rested.length} times after less than ${formatHours(need)}. Setting your need to ${formatHours(hours)} makes your bedtime fit you better.`, `${rested.length} kartus pabudai pailsėjęs, miegojęs mažiau nei ${formatHours(need)}. Nustačius ${formatHours(hours)}, miego laikas tau tiks geriau.`),
       };
     }
   }

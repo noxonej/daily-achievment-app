@@ -198,7 +198,7 @@ function LevelPopover({ onClose, into, need, level }: { onClose: () => void; int
           <p className="text-[11px] text-slate-400 tabular-nums">
             {rank.nextLevel ? t('rank.next', { level: rank.nextLevel }) : t('rank.top')}
           </p>
-          <p className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-violet-500/15 border border-violet-400/30 px-2 py-px text-[10.5px] font-bold text-violet-200" title="Estimated share of players who reach this rank">
+          <p className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-violet-500/15 border border-violet-400/30 px-2 py-px text-[10.5px] font-bold text-violet-200" title={L('Estimated share of players who reach this rank', 'Apytikslė žaidėjų, pasiekiančių šį rangą, dalis')}>
             {rarityLabel(rank.index)}{rank.index > 0 ? ' of players' : ''}
           </p>
         </div>
