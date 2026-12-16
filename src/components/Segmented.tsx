@@ -34,7 +34,7 @@ export function Segmented<T extends string>({
         >
           {o.icon && <Icon name={o.icon} size={15} className={`shrink-0 ${iconClass}`} />}
           {/* Long Lithuanian words ("Dienoraštis") may break instead of spilling into the next tab. */}
-          <span className="min-w-0 leading-tight text-center [overflow-wrap:anywhere] hyphens-auto">{o.label}</span>
+          <span className={`min-w-0 leading-tight text-center [overflow-wrap:anywhere] hyphens-auto ${options.length >= 5 && o.label.length >= 7 ? 'text-[10.5px] min-[400px]:text-[12px]' : ''}`}>{o.label}</span>
           {!!o.badge && (
             <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-[10px] font-black text-white flex items-center justify-center">{o.badge}</span>
           )}

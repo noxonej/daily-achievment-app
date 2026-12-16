@@ -8,6 +8,7 @@ import { drawShareCard, shareImage } from '../lib/shareCard';
 import { rankForLevel } from '../lib/ranks';
 import { t } from '../lib/prefs';
 import { L, Lf } from '../lib/lang';
+import { shortUnit } from '../lib/locale';
 
 /** Monday-based week keys: `offset` 0 = this week so far, -1 = last week. */
 function weekDays(offset: number): string[] {
@@ -38,7 +39,7 @@ export function WeekRecap({ offset = 0, dismissible, onDismiss }: { offset?: 0 |
   const tiles = [
     { icon: '✅', label: t('recap.questsDone'), value: String(questsDone), color: 'text-emerald-300' },
     { icon: '✨', label: t('recap.perfectDays'), value: `${perfect}/${days.length}`, color: 'text-amber-300' },
-    { icon: '⏱', label: t('recap.focus'), value: focus >= 60 ? `${Math.round(focus / 6) / 10}h` : `${focus}m`, color: 'text-sky-300' },
+    { icon: '⏱', label: t('recap.focus'), value: focus >= 60 ? shortUnit(Math.round(focus / 6) / 10, 'hour') : shortUnit(focus, 'minute'), color: 'text-sky-300' },
     { icon: '🏃', label: t('recap.ran'), value: `${Math.round(km * 10) / 10} km`, color: 'text-emerald-300' },
     { icon: '💸', label: t('recap.spent'), value: state.money?.setupDone ? formatMoney(spent, state.money.currency, { compact: true }) : '–', color: 'text-cyan-300' },
     { icon: mood?.icon ?? '😐', label: t('recap.mood'), value: mood?.label ?? '–', color: mood?.color ?? 'text-slate-400' },

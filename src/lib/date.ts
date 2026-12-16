@@ -1,4 +1,4 @@
-import { dateFormat } from './locale';
+import { dateFormat, shortUnit } from './locale';
 import { nowDate } from './clock';
 
 // All date helpers work in the user's local timezone using YYYY-MM-DD keys.
@@ -72,7 +72,7 @@ export function formatCountdown(ms: number): string {
   const days = Math.floor(totalMinutes / (60 * 24));
   const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
   const minutes = totalMinutes % 60;
-  if (days > 0) return `${days}d ${hours}h`;
-  if (hours > 0) return `${hours}h ${minutes}m`;
-  return `${minutes}m`;
+  if (days > 0) return `${shortUnit(days, 'day')} ${shortUnit(hours, 'hour')}`;
+  if (hours > 0) return `${shortUnit(hours, 'hour')} ${shortUnit(minutes, 'minute')}`;
+  return shortUnit(minutes, 'minute');
 }

@@ -31,7 +31,7 @@ const out = new Map();
 const LT_CHARS = /[ąčęėįšųūžĄČĘĖĮŠŲŪŽ„“]/;
 const add = (key, lt, file) => {
   if (typeof key !== 'string' || !/[A-Za-z]/.test(key)) return;
-  if (LT_CHARS.test(key)) return; // a Lithuanian text, not an English one
+  if (!key.startsWith('#plural ') && LT_CHARS.test(key)) return; // a Lithuanian text, not an English one (plural keys hold the Lithuanian forms on purpose)
   if (!out.has(key)) out.set(key, [key, lt ?? '', path.relative(ROOT, file)]);
 };
 const str = (n) => (n && ts.isStringLiteralLike(n) ? n.text : undefined);
@@ -58,7 +58,7 @@ for (const file of files) {
     // ['English', 'Lietuviškai'] pairs
     if (ts.isArrayLiteralExpression(n) && n.elements.length === 2 && n.elements.every((e) => ts.isStringLiteralLike(e))) {
       const [en, lt] = n.elements.map(str);
-      const ids = /^[a-z][A-Za-z0-9]*$/.test(en) && /^[a-z][A-Za-z0-9]*$/.test(lt); // ['bentF', 'bentB'] frame names
+      const ids = (/^[a-z][A-Za-z0-9]*$/.test(en) && /^[a-z][A-Za-z0-9]*$/.test(lt)) || /\\/.test(en); // ['bentF', 'bentB'] frame names, quickAdd regex pairs
       if (!ids && en !== lt && !LT_CHARS.test(en) && /[A-Za-z]/.test(en) && /\s|[A-Z]/.test(en + lt)) add(en, lt, file);
     }
     if (ts.isObjectLiteralExpression(n)) {

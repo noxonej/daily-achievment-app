@@ -29,32 +29,35 @@ export const questTitle = (q: Pick<Quest, 'title'>): string => contentText(q.tit
 export const questDesc = (q: Pick<Quest, 'description'>): string | undefined => contentText(q.description);
 export const questDetails = (q: Pick<Quest, 'details'>): string | undefined => contentText(q.details);
 
-/** Units of the starter goals and the goal form, with Lithuanian forms for 1 / 2–9 / 10+. */
-export const UNIT_LT: Record<string, [string, string, string]> = {
-  books: ['knyga', 'knygos', 'knygų'],
-  book: ['knyga', 'knygos', 'knygų'],
-  sessions: ['kartas', 'kartai', 'kartų'],
-  times: ['kartas', 'kartai', 'kartų'],
-  days: ['diena', 'dienos', 'dienų'],
-  weeks: ['savaitė', 'savaitės', 'savaičių'],
-  hours: ['valanda', 'valandos', 'valandų'],
-  minutes: ['minutė', 'minutės', 'minučių'],
-  pages: ['puslapis', 'puslapiai', 'puslapių'],
-  workouts: ['treniruotė', 'treniruotės', 'treniruočių'],
-  lessons: ['pamoka', 'pamokos', 'pamokų'],
-  steps: ['žingsnis', 'žingsniai', 'žingsnių'],
-  words: ['žodis', 'žodžiai', 'žodžių'],
-  practices: ['repeticija', 'repeticijos', 'repeticijų'],
-  meals: ['patiekalas', 'patiekalai', 'patiekalų'],
-  friends: ['draugas', 'draugai', 'draugų'],
-  places: ['vieta', 'vietos', 'vietų'],
-  'x 10 saved': ['× 10 sutaupyta', '× 10 sutaupyta', '× 10 sutaupyta'],
+/**
+ * Goal units in the app's language, in the right form for the number. Written as literal Lp() calls
+ * so scripts/i18n-extract.cjs lists them and every dictionary language translates them too.
+ */
+const UNITS: Record<string, (n: number) => string> = {
+  books: (n) => Lp(n, ['book', 'books'], ['knyga', 'knygos', 'knygų']),
+  book: (n) => Lp(n, ['book', 'books'], ['knyga', 'knygos', 'knygų']),
+  sessions: (n) => Lp(n, ['session', 'sessions'], ['kartas', 'kartai', 'kartų']),
+  times: (n) => Lp(n, ['time', 'times'], ['kartas', 'kartai', 'kartų']),
+  days: (n) => Lp(n, ['day', 'days'], ['diena', 'dienos', 'dienų']),
+  weeks: (n) => Lp(n, ['week', 'weeks'], ['savaitė', 'savaitės', 'savaičių']),
+  hours: (n) => Lp(n, ['hour', 'hours'], ['valanda', 'valandos', 'valandų']),
+  minutes: (n) => Lp(n, ['minute', 'minutes'], ['minutė', 'minutės', 'minučių']),
+  pages: (n) => Lp(n, ['page', 'pages'], ['puslapis', 'puslapiai', 'puslapių']),
+  workouts: (n) => Lp(n, ['workout', 'workouts'], ['treniruotė', 'treniruotės', 'treniruočių']),
+  lessons: (n) => Lp(n, ['lesson', 'lessons'], ['pamoka', 'pamokos', 'pamokų']),
+  steps: (n) => Lp(n, ['step', 'steps'], ['žingsnis', 'žingsniai', 'žingsnių']),
+  words: (n) => Lp(n, ['word', 'words'], ['žodis', 'žodžiai', 'žodžių']),
+  practices: (n) => Lp(n, ['practice', 'practices'], ['repeticija', 'repeticijos', 'repeticijų']),
+  meals: (n) => Lp(n, ['meal', 'meals'], ['patiekalas', 'patiekalai', 'patiekalų']),
+  friends: (n) => Lp(n, ['friend', 'friends'], ['draugas', 'draugai', 'draugų']),
+  places: (n) => Lp(n, ['place', 'places'], ['vieta', 'vietos', 'vietų']),
+  'x 10 saved': (n) => Lp(n, ['x 10 saved', 'x 10 saved'], ['× 10 sutaupyta', '× 10 sutaupyta', '× 10 sutaupyta']),
 };
 
 /** A goal's unit in the app's language, in the right form for `n` ("12 books" / "12 knygų"). */
 export function goalUnit(unit: string | undefined, n: number): string {
   if (!unit) return '';
   if (!isLt() && !dictActive()) return unit;
-  const forms = UNIT_LT[unit.trim().toLowerCase()];
-  return forms ? Lp(n, [unit, unit], forms) : contentText(unit);
+  const word = UNITS[unit.trim().toLowerCase()];
+  return word ? word(n) : contentText(unit);
 }

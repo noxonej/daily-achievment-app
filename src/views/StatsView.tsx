@@ -7,6 +7,7 @@ import { MoodInsights } from '../components/MoodInsights';
 import { WeekRecap } from '../components/WeekRecap';
 import { todayKey } from '../lib/date';
 import { t } from '../lib/prefs';
+import { shortUnit } from '../lib/locale';
 
 export function StatsView({ embedded = false }: { embedded?: boolean } = {}) {
   const { state, stats } = useApp();
@@ -16,14 +17,14 @@ export function StatsView({ embedded = false }: { embedded?: boolean } = {}) {
   const tiles: Array<{ label: string; value: string | number; icon: string }> = [
     { label: t('stats.totalXp'), value: stats.totalXp, icon: '⚡' },
     { label: t('stats.level'), value: stats.level, icon: '⭐' },
-    { label: t('stats.streak'), value: `${stats.currentStreak}d`, icon: '🔥' },
-    { label: t('stats.longest'), value: `${stats.longestStreak}d`, icon: '🏅' },
+    { label: t('stats.streak'), value: shortUnit(stats.currentStreak, 'day'), icon: '🔥' },
+    { label: t('stats.longest'), value: shortUnit(stats.longestStreak, 'day'), icon: '🏅' },
     { label: t('stats.perfect'), value: stats.totalPerfectDays, icon: '✨' },
     { label: t('stats.quests'), value: stats.totalQuestsCompleted, icon: '⚔️' },
     { label: t('stats.active'), value: stats.daysActive, icon: '🗓️' },
     { label: t('stats.goals'), value: stats.goalsCompleted, icon: '🏆' },
-    { label: t('stats.focusToday'), value: `${focusToday}m`, icon: '⏱' },
-    { label: t('stats.focusTotal'), value: focusTotal >= 120 ? `${Math.round(focusTotal / 6) / 10}h` : `${focusTotal}m`, icon: '⏳' },
+    { label: t('stats.focusToday'), value: shortUnit(focusToday, 'minute'), icon: '⏱' },
+    { label: t('stats.focusTotal'), value: focusTotal >= 120 ? shortUnit(Math.round(focusTotal / 6) / 10, 'hour') : shortUnit(focusTotal, 'minute'), icon: '⏳' },
   ];
 
   return (

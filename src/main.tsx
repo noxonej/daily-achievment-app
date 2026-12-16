@@ -23,7 +23,7 @@ import './lib/install'
 import { startClockGuard } from './lib/clock'
 import { requestPersistentStorage } from './lib/persist'
 import { guessLanguage } from './lib/i18n'
-import { hasDict, loadDict } from './lib/tr'
+import { hasDict, loadDict, selectDict } from './lib/tr'
 import App from './App.tsx'
 import { AuthGate } from './components/AuthGate.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
@@ -70,6 +70,8 @@ const render = () =>
 // The words of the language you use (beyond English and Lithuanian) are their own small file: fetch it
 // before the first screen so the app doesn't flash English. Never wait more than 4 s (bad network).
 const lang = guessLanguage()
+// Before an account exists (sign-up screen) no Settings apply the language, so pick its words here.
+selectDict(lang)
 if (hasDict(lang)) void Promise.race([loadDict(lang), new Promise((r) => setTimeout(r, 4000))]).catch(() => undefined).finally(render)
 else render()
 

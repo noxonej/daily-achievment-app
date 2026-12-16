@@ -122,7 +122,7 @@ export function GoalsHero({ onOpen }: { onOpen: (section: 'weekly' | 'goals') =>
                 <Ring frac={p.done} size={60} stroke={6} color={STATUS_COLOR[p.status]}>
                   <Icon name={g.icon} size={20} className="text-white" />
                 </Ring>
-                <span className="w-full text-center text-[11px] font-semibold text-slate-300 leading-tight line-clamp-2">{contentText(g.title)}</span>
+                <span className="w-full text-center text-[11px] font-semibold text-slate-300 leading-tight line-clamp-2 hyphens-auto [overflow-wrap:break-word]">{contentText(g.title)}</span>
                 <span className="num-px text-[13px] text-slate-400 -mt-1">
                   {shortNum(g.progress)}/{shortNum(g.target)}
                 </span>
