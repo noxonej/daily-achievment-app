@@ -1,0 +1,200 @@
+3600§Común: solo estética, sin bonus.
+3601§en misiones de {0}
+3602§+{0} % de XP {1} mientras lo lleves puesto.
+3603§+{0} % de XP {1} mientras sea tu vehículo principal.
+3604§+{0} % de XP {1} mientras esté en tu habitación.
+3605§un pulgar arriba
+3606§dos dedos (señal de paz)
+3607§la mano abierta, cinco dedos
+3608§un dedo apuntando arriba
+3609§tres dedos arriba
+3610§el puño cerrado
+3611§la señal de OK
+3612§Estás sin conexión. La prueba con foto necesita internet. Vuelve a intentarlo cuando tengas conexión.
+3613§Inicia sesión con Google para usar la prueba con foto.
+3614§La comprobación de fotos aún no está activada, así que las fotos no dan XP por ahora.
+3615§Ya no quedan comprobaciones de fotos por hoy. Inténtalo mañana.
+3616§Recarga la app para tener la versión más nueva y vuelve a intentarlo.
+3617§No se pudo comprobar la foto ahora. Inténtalo en un minuto.
+3618§Eso no es una foto. Inténtalo otra vez con la cámara.
+3619§Esa foto es demasiado antigua. Haz una nueva ahora.
+3620§Esa foto está demasiado oscura o vacía. Haz una que muestre el resultado.
+3621§Esa foto está demasiado borrosa. Quédate quieto e inténtalo de nuevo.
+3622§Ya has usado esta foto. Haz una nueva.
+3623§No se pudo leer esa foto. Inténtalo de nuevo.
+3624§Lectura
+3625§Palabras nuevas
+3626§Lección de dinero
+3627§Ejercicio
+3628§Entrenamiento
+3629§Tarea
+3630§¿Qué has leído?
+3631§Título del libro o artículo
+3632§¿Cuántas páginas has leído?
+3633§Una cosa que recuerdes
+3634§Basta con una frase.
+3635§¿Qué palabras has aprendido?
+3636§palabra = significado, palabra = significado…
+3637§¿Qué idea de dinero has aprendido?
+3638§p. ej., interés compuesto
+3639§Tu idea principal
+3640§En una frase, con tus palabras.
+3641§Asignatura o tema
+3642§Explica una cosa que hayas aprendido
+3643§Como se lo contarías a un amigo.
+3644§p. ej., sentadillas, flexiones, plancha
+3645§¿Cuántos minutos?
+3646§¿Qué terminaste o en qué trabajaste?
+3647§p. ej., terminé mi trabajo de historia
+3648§¿Qué hiciste y qué pasó?
+3649§¿Con quién hablaste o qué publicaste?
+3650§pirmadien\p{L}*
+3651§antradien\p{L}*
+3652§ketvirtadien\p{L}*
+3653§penktadien\p{L}*
+3654§sekmadien\p{L}*
+3655§Calentamiento
+3656§Una semana fina
+3657§Gafas de pensador
+3658§Birrete de estudiante
+3659§Búho sabio
+3660§Birrete dorado
+3661§Toda leyenda empieza aquí
+3662§Afilado por el hábito
+3663§La constancia da frutos
+3664§Enfoque frío y sereno
+3665§La presión te forjó
+3666§Disciplina dominada
+3667§Pocos llegan aquí
+3668§Tú eres Squzo
+3669§Recompensa diaria
+3670§Día {0} reclamado
+3671§Día {0} listo
+3672§Abierto
+3673§Listo para abrir
+3674§Completa 1 misión
+3675§Calendario
+3676§Ver tu colección
+3677§Puerta {0} abierta
+3678§Puerta {0} lista
+3679§Agrégame
+3680§Gratis en Squzo
+3681§MIS STATS REALES · SEMANA {0}
+3682§GENERAL
+3683§HITO DE RACHA
+3684§DÍAS SEGUIDOS
+3685§Casi nadie llega aquí.
+3686§Un mes entero sin fallar.
+3687§Creando el hábito, día a día.
+3688§RETO COMPLETADO
+3689§DÍAS
+3690§organizado por
+3691§META DE DINERO
+3692§de mi meta ahorrado
+3693§ahorrado
+3694§para
+3695§Squzo también lleva el dinero. Información general, no asesoramiento financiero.
+3696§Mis stats reales en Squzo
+3697§días de racha en Squzo
+3698§He completado
+3699§Ahorrando con Squzo
+3700§Registra unas cuantas noches y verás cuánto duermes de verdad y cómo te sienta.
+3701§Duermes lo suficiente pero te despiertas cansado. Prueba 30 minutos más, una hora de dormir más estable o menos pantalla por la noche. Si dura semanas, habla con un médico.
+3702§Te sientes mejor las noches de {0} o más. Es tu cuerpo diciéndote que esa necesidad es real.
+3703§Tu media es {0}, unos {1} menos de lo que necesitas. Prueba a acostarte 15 minutos antes cada semana.
+3704§Duermes mucho más de lo normal. Puede estar bien (crecer, deporte, recuperar sueño), pero si siempre estás cansado, coméntalo con un médico.
+3705§Bien: estás cerca de lo que necesitas. Mantén las mismas horas de acostarte y levantarte, también el fin de semana.
+3706§Prueba {0} en vez de {1}
+3707§Dormiste tus {0} en {1} noches pero aun así te despertaste cansado. Puede que tu cuerpo necesite un poco más. Pruébalo una semana.
+3708§Quizá {0} te basta
+3709§Te despertaste descansado {0} veces tras dormir menos de {1}. Fijar tu necesidad en {2} ajusta mejor tu hora de dormir.
+3710§Diario
+3711§Pregunta rápida
+3712§Lee tres puntos cortos, luego se ocultan y respondes una pregunta de memoria. Bien a la primera = XP completo.
+3713§Pasos reales
+3714§Los cuenta tu móvil. Los pasos no se pueden escribir a mano.
+3715§Escribe
+3716§Escríbelo en la tarjeta y toca Marcar hecho.
+3717§Regístralo
+3718§Registra la cantidad sobre la marcha. Se completa al llegar a la meta.
+3719§Confirmar
+3720§Toca cuando lo hayas hecho. Sé honesto contigo.
+3721§Desde las {0}:00
+3722§Sabrás si lo hiciste al final del día. Márcalo desde las {0}:00.
+3723§Unos {0} minutos. Cuando termines, marca cómo fue. Hay un temporizador si lo quieres.
+3724§Responder
+3725§Cuando termines, responde unas preguntas cortas. Esa es tu prueba.
+3726§Cuando termines, responde una pregunta corta. Esa es tu prueba.
+3727§Lo sabrás al final del día. Márcalo desde las {0}:00.
+3728§Haz una foto del resultado.
+3729§{0} a tu manera, unos {1} minutos. Cuando termines, marca cómo fue. ¿Quieres un temporizador? Está, pero no hace falta.
+3730§Desayuno + 10 páginas de un libro de negocios
+3731§Desayuno
+3732§Desayuno sin prisa
+3733§Brunch
+3734§Llamar a la familia o a un amigo
+3735§Revisar gastos + fijar meta de dinero semanal
+3736§Limpiar la habitación + colada
+3737§Bloque de concentración (90 min)
+3738§Cena + familia / amigos
+3739§Cena con amigos
+3740§Cena
+3741§Tiempo libre
+3742§Preparar la semana: revisar deberes
+3743§Sesión de gimnasio
+3744§Desayuno alto en proteína
+3745§Tiempo de hobby: dibujar, jugar, construir
+3746§Deberes (temporizador de enfoque)
+3747§Diario + 3 cosas por las que das las gracias
+3748§Aprender una habilidad de dinero (20 min)
+3749§Carrera larga o deporte
+3750§Entreno largo o deporte
+3751§Comida lejos de pantallas
+3752§Comida con verduras
+3753§Comida
+3754§Meditación (10 min)
+3755§Repaso de dinero: ganado, gastado, ahorrado
+3756§Naturaleza: parque, bosque o playa
+3757§Preparar la mochila + planear mañana
+3758§Móvil fuera, leer
+3759§Planear los entrenos de la próxima semana
+3760§Planear los objetivos del proyecto de la próxima semana
+3761§Planear la semana
+3762§Planear mañana + sin pantallas
+3763§Día de descanso: paseo suave + movilidad
+3764§Repasar las lecciones de hoy (25 min)
+3765§Clase / trabajo
+3766§Clase
+3767§Pantallas fuera, leer o estirar
+3768§Proyecto propio / habilidad de dinero (2 horas)
+3769§Sprint del proyecto propio (3 horas)
+3770§Proyecto propio: trabajo profundo (1 hora)
+3771§Practicar una habilidad (1 hora)
+3772§Dormir (8 horas)
+3773§Mañana tranquila + meditación
+3774§Merienda + 20 min de descanso sin móvil
+3775§Merienda: fruta + proteína
+3776§Deporte o entrenamiento
+3777§Deporte o paseo al aire libre
+3778§Deporte o paseo
+3779§Deporte con amigos
+3780§Estiramientos + rodillo (15 min)
+3781§Bloque de estudio (1 hora)
+3782§Ordenar + colada
+3783§Ordenar la habitación
+3784§Despertar + vaso grande de agua
+3785§Despertar + desayuno
+3786§Despertar + respiración (5 min)
+3787§Despertar + brunch
+3788§Despertar + vaso de agua
+3789§Despertar + agua + luz del día
+3790§Despertar + agua
+3791§Despertar, 30 min sin móvil
+3792§Caminar 30 min
+3793§Caminar al aire libre (20 min)
+3794§Reflexión semanal
+3795§Repaso semanal: qué funcionó, qué cambiar
+3796§Relajarse, sin pantallas
+3797§Entreno (30 min)
+3798§Escribir el top 3 de mañana
+3799§Equilibrada

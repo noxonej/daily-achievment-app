@@ -1,0 +1,186 @@
+3814§Deine Trophäenvitrine
+3815§Erfolge
+3816§freigeschaltet
+3817§Dein persönlicher Coach
+3818§So funktioniert dein Coach
+3819§Dein Coach liest deine eigenen Quests, Serie, Ziele, Geld, Schlaf und Fokus und antwortet darauf. Er läuft auf deinem Handy, also wird nichts, was du fragst, irgendwohin geschickt.
+3820§Frag deinen Coach
+3821§Teil von Squzo Premium
+3822§Deine Tipps oben bleiben kostenlos.
+3823§Coach schreibt
+3824§Frag alles über deinen Fortschritt…
+3825§Senden
+3826§Chat leeren
+3827§Farbe
+3828§jetzt
+3829§{0} Min
+3830§{0} Std
+3831§{0} T
+3832§Freunde werden geladen…
+3833§Mit Freunden besser
+3834§Sieh, wann Freunde Quests schaffen, laufen oder ihre Serie halten, tritt in der Wochenrangliste gegen sie an und feuert euch gegenseitig an.
+3835§Dein Geld, deine Pläne, dein Tagebuch und deine Notizen werden nie geteilt.
+3836§Bald verfügbar
+3837§Mit Google verbinden
+3838§Dein Freundescode
+3839§Code des Freundes, z. B. TOM-4821
+3840§Code des Freundes
+3841§Freundschaftsanfragen
+3842§Annehmen
+3843§Duo-Serien
+3844§Schafft beide eine Quest am Tag, um eure gemeinsame Serie zu halten.
+3845§Heute beide fertig ✓
+3846§Heute noch niemand
+3847§Alle diese Woche
+3848§{0} Spieler auf Squzo.
+3849§Dein Rang: Top {0} % (echte Zahlen).
+3850§{0} davon sind auf deinem Rang oder höher.
+3851§Mach mit, um gegen alle anzutreten. Nur dein Vorname, Level und Wochen-XP werden gezeigt.
+3852§Mitmachen
+3853§Du bist auf der Rangliste. Sie füllt sich, je mehr Leute mitmachen.
+3854§Was Freunde gemacht haben
+3855§Anfeuerungen für dich
+3856§hat angefeuert
+3857§Was Freunde sehen können
+3858§Geschaffte Quests und Wochen-XP
+3859§Läufe
+3860§Serie
+3861§Level
+3862§Neue Abzeichen
+3863§Öffentliche Rangliste (Vorname, Level, Wochen-XP)
+3864§Nie geteilt: dein Geld, Erspartes, Investments, Krypto, Wochenplan, Tagebuch und Notizen.
+3865§Von Freunden trennen
+3866§Wenn diese Zahlen gefälscht aussehen, blenden wir den Spieler sofort auf deinem Handy aus und prüfen die Meldung. Fair Play hält das Rennen spaßig.
+3867§Melden
+3868§: Ihr seht die Aktivität des anderen nicht mehr und könnt euch mit euren Codes wieder hinzufügen.
+3869§Blockieren
+3870§: verhindert außerdem, dass er dir Anfragen oder Anfeuerungen schickt.
+3871§Freund entfernen
+3872§vor {0}
+3873§„{0}“ gelöscht
+3874§Erledigt
+3875§Für heute fertig · morgen mehr
+3876§Bis zu {0} am Tag
+3877§Diese Datei sieht nicht wie ein gültiges Backup aus.
+3878§Die Datei konnte nicht gelesen werden.
+3879§Füg die Quests hinzu, die du jeden Tag und jede Woche machst, bearbeite oder pausiere sie.
+3880§Bibliothek
+3881§Tägliche Quests
+3882§Wöchentliche Quests
+3883§Tägliche Entdecken-Quest
+3884§Eine Bonus-Quest am Tag, um etwas Neues zu lernen oder auszuprobieren. Zählt nicht für deine Serie. Tägliche Challenges bleiben so oder so.
+3885§Tägliche Twists
+3886§An manchen Tagen ändert sich eine Quest ein bisschen: 2,5 l Wasser statt 2 l oder 5 Minuten meditieren oder zweimal 5. Gleiche XP.
+3887§Deine Daten
+3888§Auf diesem Handy gespeichert. Sobald du mit Google weitermachst, wird es auch automatisch gesichert: eine verschlüsselte Kopie in der Squzo-Cloud und eine Kopie in deinem eigenen Google Drive. Nichts zu drücken.
+3889§Gesamten Fortschritt zurücksetzen
+3890§Backup-Dateien. Die meisten brauchen sie nie.
+3891§Backup-Datei
+3892§Speicher deinen Fortschritt als Datei oder lade eine, z. B. um ihn woanders hin zu übertragen.
+3893§Backup exportieren
+3894§Backup importieren
+3895§Quest löschen
+3896§„{0}“ löschen? Der Verlauf bleibt in deinen Stats, aber du kannst sie nicht mehr erledigen.
+3897§Das löscht alle Quests, Ziele, Serien und Erfolge und fängt neu an. Ohne Backup kann man das nicht rückgängig machen.
+3898§Alles zurücksetzen
+3899§Hier gibt es noch keine aktiven Quests.
+3900§archiviert
+3901§Wiederherstellen
+3902§Archivieren
+3903§Automatische Backups
+3904§Für die letzten {0} {0|Tag|Tage} wird jeden Tag eine Kopie behalten, nur auf diesem Handy.
+3905§Tagesbeginn
+3906§Ja, wiederherstellen
+3907§TikTok, Instagram und YouTube erst nach deinen Quests. „Heute“ zeigt, wann du sie dir verdient hast.
+3908§Erst die Quests:
+3909§Auf meinem Handy einrichten
+3910§Alle Tools
+3911§Mehr Geld-Tools
+3912§Budget, Rechnungen, Wunschliste, Konten, Monatsbericht, Investieren
+3913§Rein, raus und was übrig ist
+3914§Geldplan
+3915§Wie viel du jeden Monat sparst
+3916§Budget
+3917§Limits pro Kategorie
+3918§Rechnungen & Abos
+3919§Was du jeden Monat zahlst
+3920§Warten vor dem Kauf
+3921§Mehr sparen
+3922§Bewährte Spar-Methoden
+3923§Taupyk daugiau
+3924§Konten
+3925§Bargeld, Bank, Ersparnisse
+3926§Investieren
+3927§Aktien und Krypto
+3928§Investavimas
+3929§Einnahmen
+3930§im Geldplan festgelegt
+3931§Fixkosten
+3932§Übrig
+3933§Ausgaben gesamt
+3934§{0} auf einen Blick
+3935§+ Füg dein Monatseinkommen hinzu (Gehalt oder Taschengeld)
+3936§Kannst ausgeben
+3937§Alles, was du hast
+3938§Geldtipps öffnen
+3939§Limit für heute
+3940§Setz ein Tageslimit, damit du weißt, wie viel du jeden Tag ausgeben kannst.
+3941§heute noch übrig, von {0}
+3942§über dem heutigen Limit. Versuch morgen weniger auszugeben.
+3943§Limit setzen
+3944§Limit ändern
+3945§Bei diesem Limit reicht dein Ausgabengeld etwa
+3946§Wo du es ausgeben kannst
+3947§+ Ich habe Geld ausgegeben
+3948§Tagesende? Schieb den heutigen Rest von {0} aufs Sparkonto →
+3949§Ausgabe entfernen (Geld kommt zurück)
+3950§Entfernen (Geld kommt zurück)
+3951§Sparst du auf etwas?
+3952§Füg ein Ziel hinzu, z. B. ein Auto, und sieh zu, wie es sich beim Sparen füllt
+3953§Sparziele
+3954§+ Ziel
+3955§Geschafft! Du hast genug für {0} gespart.
+3956§fehlen noch
+3957§mit {0}/Woche schaffst du es in etwa
+3958§leg fest, wie viel du pro Woche sparst, um zu sehen, wann du es schaffst
+3959§+ Geld hinzufügen
+3960§Abheben
+3961§Unter dem Limit
+3962§Limit
+3963§Wo dein Geld ist
+3964§Bargeld zählen
+3965§⇄ Geld verschieben
+3966§Ich habe Geld ausgegeben
+3967§Wie viel?
+3968§Wofür?
+3969§Damit bist du heute {0} über deinem Limit für {1}
+3970§ und über deinem ganzen Tageslimit
+3971§Brauchst du das wirklich?
+3972§Bezahlt von
+3973§Notiz (optional)
+3974§z. B. Mittagessen mit Freunden
+3975§Gib einen Betrag ein
+3976§Das wird abgezogen von
+3977§deinem Ausgabengeld
+3978§Ziel {0} bearbeiten
+3979§Neues Sparziel
+3980§Name des Ziels
+3981§Wofür sparst du?
+3982§Wie viel kostet es?
+3983§Rechne bei einem Auto etwas extra für Versicherung, Steuer und die ersten Reparaturen ein.
+3984§Wo bewahrst du das Geld auf?
+3985§Ein eigener Topf ist am besten: Du siehst genau, wie viel für {0} ist.
+3986§Ziel
+3987§Jetzt etwas Erspartes hineinschieben (optional)
+3988§Schon dafür gespart (optional)
+3989§Von {0} ({1}) abgezogen, damit nichts doppelt zählt.
+3990§Bisher gespart
+3991§Das ist das Geld auf {0}. Ändere es, wenn du außerhalb der App gespart oder ausgegeben hast.
+3992§Das ist alles auf {0}, das kann auch anderes Geld enthalten.
+3993§Wie viel kannst du pro Woche sparen? (optional)
+3994§Damit wird berechnet, wann du dein Ziel erreichst.
+3995§Du hast es in etwa
+3996§etwa am
+3997§Ziel speichern
+3998§Ziel erstellen
+3999§Ziel löschen

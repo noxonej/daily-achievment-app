@@ -1,0 +1,186 @@
+3814§Ta vitrine de trophées
+3815§Succès
+3816§débloqués
+3817§Ton coach perso
+3818§Comment marche ton coach
+3819§Ton coach lit tes propres quêtes, ta série, tes objectifs, ton argent, ton sommeil et ta concentration, et répond à partir de ça. Il tourne sur ton téléphone, donc rien de ce que tu demandes n’est envoyé nulle part.
+3820§Demande à ton coach
+3821§Inclus dans Squzo Premium
+3822§Tes conseils ci-dessus restent gratuits.
+3823§Le coach écrit
+3824§Demande n’importe quoi sur tes progrès…
+3825§Envoyer
+3826§Effacer le chat
+3827§Couleur
+3828§maintenant
+3829§{0} min
+3830§{0} h
+3831§{0} j
+3832§Chargement des amis…
+3833§Mieux entre amis
+3834§Vois quand tes amis terminent des quêtes, courent ou gardent leur série, affronte-les dans le classement de la semaine et encouragez-vous.
+3835§Ton argent, tes plans, ton journal et tes notes ne sont jamais partagés.
+3836§Bientôt
+3837§Se connecter avec Google
+3838§Ton code ami
+3839§Code de ton ami, ex. TOM-4821
+3840§Code de ton ami
+3841§Demandes d’amis
+3842§Accepter
+3843§Séries en duo
+3844§Terminez chacun une quête par jour pour garder votre série ensemble.
+3845§Tous les deux aujourd’hui ✓
+3846§Personne encore aujourd’hui
+3847§Tout le monde cette semaine
+3848§{0} joueurs sur Squzo.
+3849§Ton rang : top {0} % (vrais chiffres).
+3850§{0} d’entre eux sont à ton rang ou au-dessus.
+3851§Rejoins pour affronter tout le monde. Seuls ton prénom, ton niveau et ton XP de la semaine sont affichés.
+3852§Rejoindre
+3853§Tu es dans le classement. Il se remplit à mesure que des gens rejoignent.
+3854§Ce que tes amis ont fait
+3855§Encouragements pour toi
+3856§a encouragé
+3857§Ce que tes amis peuvent voir
+3858§Quêtes terminées et XP de la semaine
+3859§courses
+3860§série
+3861§niveau
+3862§Nouveaux badges
+3863§Classement public (prénom, niveau, XP de la semaine)
+3864§Jamais partagé : ton argent, ton épargne, tes investissements, ta crypto, ton planning, ton journal et tes notes.
+3865§Se déconnecter des amis
+3866§Si ces chiffres ont l’air faux, on masque tout de suite ce joueur sur ton téléphone et on vérifie le signalement. Le fair-play garde la course amusante.
+3867§Signaler
+3868§ : vous ne voyez plus l’activité de l’autre et pouvez vous rajouter avec vos codes.
+3869§Bloquer
+3870§ : l’empêche aussi de t’envoyer des demandes ou des encouragements.
+3871§Retirer l’ami
+3872§il y a {0}
+3873§« {0} » supprimé
+3874§Terminé
+3875§Fini pour aujourd’hui · encore demain
+3876§Jusqu’à {0} par jour
+3877§Ce fichier ne ressemble pas à une sauvegarde valide.
+3878§Impossible de lire ce fichier.
+3879§Ajoute, modifie ou mets en pause les quêtes que tu fais chaque jour et chaque semaine.
+3880§Bibliothèque
+3881§Quêtes du jour
+3882§Quêtes de la semaine
+3883§Quête Découverte du jour
+3884§Une quête bonus par jour pour apprendre ou essayer quelque chose de nouveau. Elle ne compte pas pour ta série. Les défis du jour restent dans tous les cas.
+3885§Variantes du jour
+3886§Certains jours, une quête change un peu : 2,5 L d’eau au lieu de 2 L, ou méditer 5 minutes, ou deux fois 5. Même XP.
+3887§Tes données
+3888§Enregistrées sur ce téléphone. Dès que tu continues avec Google, elles sont aussi sauvegardées toutes seules : une copie chiffrée dans le cloud de Squzo, plus une copie dans ton propre Google Drive. Rien à faire.
+3889§Réinitialiser toute la progression
+3890§Fichiers de sauvegarde. La plupart des gens n’en ont jamais besoin.
+3891§Fichier de sauvegarde
+3892§Enregistre ta progression dans un fichier, ou charges-en un, par exemple pour la déplacer ailleurs.
+3893§Exporter la sauvegarde
+3894§Importer une sauvegarde
+3895§Supprimer la quête
+3896§Supprimer « {0} » ? Son historique reste dans tes stats, mais tu ne pourras plus la terminer.
+3897§Ça efface toutes les quêtes, objectifs, séries et succès et repart de zéro. Impossible d’annuler sans sauvegarde.
+3898§Tout réinitialiser
+3899§Pas encore de quêtes actives ici.
+3900§archivée
+3901§Désarchiver
+3902§Archiver
+3903§Sauvegardes automatiques
+3904§Une copie est gardée chaque jour pour les {0} {0|dernier jour|derniers jours}, sur ce téléphone uniquement.
+3905§début de journée
+3906§Oui, restaurer
+3907§TikTok, Instagram et YouTube seulement après tes quêtes. Aujourd’hui montre quand tu les as mérités.
+3908§D’abord les quêtes :
+3909§Configurer sur mon téléphone
+3910§Tous les outils
+3911§Plus d’outils d’argent
+3912§Budget, factures, liste d’envies, comptes, bilan du mois, investissement
+3913§Entrées, sorties et ce qui reste
+3914§Plan d’argent
+3915§Combien épargner chaque mois
+3916§Budget
+3917§Limites par catégorie
+3918§Factures et abonnements
+3919§Ce que tu paies chaque mois
+3920§Attendre avant d’acheter
+3921§Épargner plus
+3922§Méthodes d’épargne éprouvées
+3923§Taupyk daugiau
+3924§Comptes
+3925§Espèces, banque, épargne
+3926§Investissement
+3927§Actions et crypto
+3928§Investavimas
+3929§Entrées
+3930§défini dans le plan d’argent
+3931§Charges fixes
+3932§Reste
+3933§Sorties totales
+3934§{0} en bref
+3935§+ Ajoute ton revenu mensuel (salaire ou argent de poche)
+3936§Tu peux dépenser
+3937§Tout ce que tu as
+3938§Ouvrir les conseils d’argent
+3939§Limite du jour
+3940§Fixe une limite par jour pour savoir combien tu peux dépenser chaque jour.
+3941§reste à dépenser aujourd’hui, sur {0}
+3942§au-dessus de la limite du jour. Essaie de dépenser moins demain.
+3943§Fixer la limite
+3944§Modifier la limite
+3945§Avec cette limite, ton argent de dépenses dure environ
+3946§Où tu peux le dépenser
+3947§+ J’ai dépensé de l’argent
+3948§Fin de journée ? Mets le reste du jour, {0}, de côté →
+3949§Supprimer la dépense (l’argent revient)
+3950§Supprimer (l’argent revient)
+3951§Tu économises pour quelque chose ?
+3952§Ajoute un objectif, comme une voiture, et regarde-le se remplir à mesure que tu épargnes
+3953§Objectifs d’épargne
+3954§+ Objectif
+3955§Tu l’as fait ! Tu as assez épargné pour : {0}.
+3956§restant
+3957§en épargnant {0}/semaine, tu y es dans environ
+3958§indique combien tu épargneras par semaine pour voir quand tu y arriveras
+3959§+ Ajouter de l’argent
+3960§Retirer
+3961§Sous la limite
+3962§limite
+3963§Où est ton argent
+3964§Compter les espèces
+3965§⇄ Déplacer de l’argent
+3966§J’ai dépensé de l’argent
+3967§Combien ?
+3968§Pour quoi ?
+3969§Ça dépasse de {0} ta limite {1} du jour
+3970§ et toute ta limite du jour
+3971§Tu en as vraiment besoin ?
+3972§Payé depuis
+3973§Note (facultatif)
+3974§ex. déjeuner entre amis
+3975§Entre un montant
+3976§C’est retiré de
+3977§ton argent de dépenses
+3978§Modifier l’objectif : {0}
+3979§Nouvel objectif d’épargne
+3980§Nom de l’objectif
+3981§Pour quoi épargnes-tu ?
+3982§Combien ça coûte ?
+3983§Pour une voiture, ajoute un peu pour l’assurance, les taxes et les premières réparations.
+3984§Où vas-tu garder cet argent ?
+3985§Un fonds à part, c’est mieux : tu vois exactement combien est prévu pour : {0}.
+3986§objectif
+3987§Y mettre une partie de l’épargne maintenant (facultatif)
+3988§Déjà épargné pour ça (facultatif)
+3989§Pris sur {0} ({1}), pour que rien ne compte deux fois.
+3990§Épargné jusqu’ici
+3991§C’est l’argent sur {0}. Modifie-le si tu as épargné ou dépensé en dehors de l’appli.
+3992§C’est tout ce qu’il y a sur {0}, qui peut contenir d’autre argent.
+3993§Combien peux-tu épargner par semaine ? (facultatif)
+3994§Sert à calculer quand tu atteindras ton objectif.
+3995§Tu l’auras dans environ
+3996§vers le
+3997§Enregistrer l’objectif
+3998§Créer l’objectif
+3999§Supprimer l’objectif

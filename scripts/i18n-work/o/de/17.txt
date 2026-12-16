@@ -1,0 +1,122 @@
+3478§3 Tage dabei! Du hast die exklusive Squad-Cap freigeschaltet.
+3479§{0} ist 3 Tage geblieben: +{1} Münzen für dich!
+3480§Wohlstand
+3481§Bronze
+3482§Silber
+3483§Gold
+3484§Platin
+3485§Diamant
+3486§Legende
+3487§Schreib eine Woche lang jede Ausgabe auf
+3488§Tipp jedes Mal auf „Ich habe Geld ausgegeben“, wenn du etwas kaufst, auch Kleinigkeiten. Nach einer Woche siehst du genau, wohin dein Geld geht. Die meisten sind überrascht.
+3489§Über deinem Limit an {0} der letzten 7 Tage
+3490§Entweder ist das Limit zu knapp oder die Ausgaben sind gestiegen. Wähl eins: Kürz eine Kategorie, auf die du verzichten kannst, oder setz das Limit ehrlich so, dass du es wirklich einhältst.
+3491§Die ganze Woche unter deinem Limit
+3492§Starke Disziplin. Du könntest die Differenz sparen: In diesem Tempo sind das etwa {0} pro Woche, die du nicht gebraucht hast.
+3493§{0} % deiner Ausgaben sind {1}
+3494§eine Kategorie
+3495§Das sind {0} in 30 Tagen. Um ein Viertel gekürzt, wären etwa {1} pro Monat frei, oder {2} pro Jahr.
+3496§Kleine Käufe diese Woche ({0}) ergaben zusammen {1}
+3497§Kleinigkeiten (Snacks, Getränke, Apps) lassen sich am leichtesten kürzen, weil du sie kaum bemerkst. Probier zweimal pro Woche einen Tag „ohne kleine Käufe“.
+3498§Rechnungen und Abos: {0} pro Monat
+3499§Das sind {0} pro Jahr. Geh sie einmal durch: Kündige alles, was du im letzten Monat nicht genutzt hast. Neu anmelden kannst du dich immer.
+3500§Jedes Mal, wenn Geld reinkommt, schieb 10–20 % aufs Sparkonto, bevor du etwas ausgibst. Bei {0} jetzt sind 10 % {1}.
+3501§Bau dir ein Sicherheitspolster
+3502§Ziel: etwa 3 Monate Ausgaben auf dem Sparkonto ({0} für dich). So werden Notfälle zu kleinen Problemen statt zu großen.
+3503§Gib deinem Ersparten eine Aufgabe
+3504§Geld, das „für nichts“ gespart wird, wird ausgegeben. Füg ein Ziel hinzu (ein Auto, ein Laptop, eine Reise), und du sparst schneller, weil du es wachsen siehst.
+3505§{0} ({1}) wird heute abgebucht
+3506§{0} ({1}) wird morgen abgebucht
+3507§{0} ({1}) wird in {2} {2|Tag|Tagen} abgebucht
+3508§Behalte so viel in deinem Ausgabengeld, damit es dich nicht überrascht.
+3509§{0}: etwa {1} bei {2} pro Woche
+3510§Wenn du {0} mehr pro Woche sparst, bist du {1} Wochen früher am Ziel. Kleine Nebenjobs oder ein ausgelassener Kauf pro Woche reichen.
+3511§Mach einen Geldplan
+3512§Sag der App, wie viel du pro Monat bekommst (Übersicht → Mein Geld planen). Sie rechnet aus, was du sparen und wie viel du pro Tag ausgeben kannst, passend zu deiner Woche.
+3513§{0} % deines Geldes sind in Krypto
+3514§Krypto kann in wenigen Monaten um 50 % oder mehr fallen. Eine gängige Regel: Halt es bei einem kleinen Anteil (5–10 %) von dem, was du hast, und nur Geld, dessen Verlust nicht wehtut.
+3515§Dein Erspartes könnte arbeiten
+3516§Sobald dein Sicherheitspolster steht, kann Geld für 5+ Jahre in einen günstigen Indexfonds. Zeit ist dein größter Vorteil, wenn du jung bist.
+3517§Es heißt du gegen dich.
+3518§Dein zukünftiges Ich schaut zu.
+3519§Kleine Schritte heute.
+3520§Brich nicht die Versprechen, die du dir gegeben hast.
+3521§Disziplin schlägt Motivation.
+3522§Niemand kommt und macht es für dich.
+3523§Ein Prozent besser.
+3524§Das Schwere zuerst.
+3525§Handy sowieso in der Hand?
+3526§Durchschnitt ist leicht.
+3527§Mach heute zu einem Tag, auf den du stolz bist.
+3528§Fortschritt, nicht Perfektion.
+3529§Gefühle folgen Taten.
+3530§Kleine Siege summieren sich.
+3531§Gewinn den Morgen, gewinn den Tag.
+3532§Halt die Serie am Leben.
+3533§Bau das Leben, das du willst.
+3534§Heute ist ein guter Tag zum Anfangen.
+3535§Champions entstehen, wenn keiner zuschaut.
+3536§Harte Entscheidungen, leichtes Leben.
+3537§Bereit sein ist ein Mythos.
+3538§Deine Ziele machen keinen Urlaub.
+3539§Verdien dir deine Pause.
+3540§Beweise schlagen Versprechen.
+3541§Warte nicht auf Motivation.
+3542§Komfort ist schön. Wachstum ist besser.
+3543§Sei die Person, die du sein wolltest.
+3544§Du hast schon schwere Dinge geschafft.
+3545§Der beste Zeitpunkt war gestern.
+3546§Jede Wiederholung zählt.
+3547§Bleib hungrig.
+3548§Sei da, auch an langweiligen Tagen.
+3549§Tausch nicht das, was du am meisten willst,
+3550§Halt dein Versprechen.
+3551§Weniger scrollen, mehr leben.
+3552§Du gegen gestern.
+3553§Ein kurzer Check-in.
+3554§Stück für Stück.
+3555§Mach dein zukünftiges Ich stolz.
+3556§Keine Null-Tage.
+3557§Deine Welt wartet.
+3558§Beständigkeit ist eine Superkraft.
+3559§Trink etwas Wasser.
+3560§Denk daran, warum du angefangen hast.
+3561§Hol dir noch einen Sieg.
+3562§Konzentrier dich auf den nächsten Schritt.
+3563§🔥 {n} Tage. Lass es heute Nacht nicht enden.
+3564§Deine Serie von {n} Tagen braucht dich.
+3565§{n} Tage Arbeit.
+3566§Noch ist Zeit.
+3567§Ja, ich wusste, dass du es nicht machst.
+3568§Dachte ich mir.
+3569§Komfortzone: 1. Du: 0.
+3570§Dein Sofa gewinnt heute.
+3571§Immer noch nichts?
+3572§Nichts für Schwache.
+3573§Ich warte.
+3574§Vienu procentu geriau.
+3575§Pirma sunkiausia.
+3576§Telefonas vis tiek rankoje?
+3577§Progresas, ne tobulumas.
+3578§Jausmai seka veiksmus.
+3579§Tavo tikslai neatostogauja.
+3580§Nelauk motyvacijos.
+3581§Patogu gerai. Augti geriau.
+3582§Geriausias metas buvo vakar.
+3583§Kiekvienas kartojimas svarbus.
+3584§Greitas pasitikrinimas.
+3585§Tavo Pasaulis laukia.
+3586§Pastovumas yra supergalia.
+3587§Atsigerk vandens.
+3588§{n} d. darbo.
+3589§Dar yra laiko.
+3590§Taip ir maniau.
+3591§Komforto zona: 1. Tu: 0.
+3592§Vis dar nieko?
+3593§Ne silpniems.
+3594§Gewöhnlich
+3595§Ungewöhnlich
+3596§Selten
+3597§Episch
+3598§Legendär
+3599§Mythisch

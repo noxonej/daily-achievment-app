@@ -1,0 +1,186 @@
+3814§Tu vitrina de trofeos
+3815§Logros
+3816§desbloqueados
+3817§Tu coach personal
+3818§Cómo funciona tu coach
+3819§Tu coach lee tus propias misiones, racha, metas, dinero, sueño y enfoque, y responde a partir de eso. Funciona en tu móvil, así que nada de lo que preguntas se envía a ningún sitio.
+3820§Pregunta a tu coach
+3821§Parte de Squzo Premium
+3822§Tus consejos de arriba siguen siendo gratis.
+3823§El coach está escribiendo
+3824§Pregunta lo que quieras sobre tu progreso…
+3825§Enviar
+3826§Borrar chat
+3827§Color
+3828§ahora
+3829§{0} min
+3830§{0} h
+3831§{0} d
+3832§Cargando amigos…
+3833§Mejor con amigos
+3834§Mira cuándo tus amigos terminan misiones, corren o mantienen su racha, compite con ellos en la clasificación semanal y animaos unos a otros.
+3835§Tu dinero, planes, diario y notas nunca se comparten.
+3836§Próximamente
+3837§Conectar con Google
+3838§Tu código de amigo
+3839§Código de tu amigo, p. ej. TOM-4821
+3840§Código de tu amigo
+3841§Solicitudes de amistad
+3842§Aceptar
+3843§Rachas en pareja
+3844§Completad los dos una misión al día para mantener vuestra racha juntos.
+3845§Los dos hoy ✓
+3846§Nadie todavía hoy
+3847§Todos esta semana
+3848§{0} jugadores en Squzo.
+3849§Tu puesto: top {0} % (números reales).
+3850§{0} de ellos están en tu puesto o más arriba.
+3851§Únete para competir con todos. Solo se muestran tu nombre, nivel y XP semanal.
+3852§Unirme
+3853§Ya estás en la clasificación. Se irá llenando a medida que se una más gente.
+3854§Lo que hicieron tus amigos
+3855§Ánimos para ti
+3856§animó
+3857§Lo que tus amigos pueden ver
+3858§Misiones completadas y XP semanal
+3859§carreras
+3860§racha
+3861§nivel
+3862§Insignias nuevas
+3863§Clasificación pública (nombre, nivel, XP semanal)
+3864§Nunca se comparte: tu dinero, ahorros, inversiones, cripto, plan semanal, diario y notas.
+3865§Desconectarte de amigos
+3866§Si estos números parecen falsos, ocultaremos a este jugador en tu móvil al instante y revisaremos el aviso. El juego limpio mantiene la carrera divertida.
+3867§Denunciar
+3868§: dejáis de ver la actividad del otro y podéis volver a agregaros con vuestros códigos.
+3869§Bloquear
+3870§: además le impide enviarte solicitudes o ánimos.
+3871§Eliminar amigo
+3872§hace {0}
+3873§«{0}» eliminado
+3874§Completado
+3875§Listo por hoy · más mañana
+3876§Hasta {0} al día
+3877§Este archivo no parece una copia de seguridad válida.
+3878§No se pudo leer ese archivo.
+3879§Añade, edita o pausa las misiones que haces cada día y cada semana.
+3880§Biblioteca
+3881§Misiones diarias
+3882§Misiones semanales
+3883§Misión diaria de Descubrir
+3884§Una misión extra al día para aprender o probar algo nuevo. No cuenta para tu racha. Los retos diarios siguen igual.
+3885§Giros diarios
+3886§Algunos días una misión cambia un poco: 2,5 L de agua en vez de 2 L, o meditar 5 minutos, o dos veces 5. Mismo XP.
+3887§Tus datos
+3888§Guardados en este móvil. Cuando continúes con Google, también se hace copia sola: una copia cifrada en la nube de Squzo y otra en tu propio Google Drive. No hay que pulsar nada.
+3889§Reiniciar todo el progreso
+3890§Archivos de copia de seguridad. La mayoría nunca los necesita.
+3891§Archivo de copia
+3892§Guarda tu progreso como archivo o carga uno, por ejemplo para moverlo a otro sitio.
+3893§Exportar copia
+3894§Importar copia
+3895§Eliminar misión
+3896§¿Eliminar «{0}»? Su historial queda en tus estadísticas, pero no podrás volver a completarla.
+3897§Esto borra todas las misiones, metas, rachas y logros y empieza de cero. No se puede deshacer sin una copia de seguridad.
+3898§Reiniciar todo
+3899§Aún no hay misiones activas aquí.
+3900§archivada
+3901§Desarchivar
+3902§Archivar
+3903§Copias automáticas
+3904§Se guarda una copia cada día durante los últimos {0} {0|día|días}, solo en este móvil.
+3905§inicio del día
+3906§Sí, restaurar
+3907§TikTok, Instagram y YouTube solo después de tus misiones. Hoy muestra cuándo te los has ganado.
+3908§Primero las misiones:
+3909§Configurar en mi móvil
+3910§Todas las herramientas
+3911§Más herramientas de dinero
+3912§Presupuesto, facturas, lista de deseos, cuentas, informe del mes, inversión
+3913§Entradas, salidas y lo que queda
+3914§Plan de dinero
+3915§Cuánto ahorrar cada mes
+3916§Presupuesto
+3917§Límites por categoría
+3918§Facturas y suscripciones
+3919§Lo que pagas cada mes
+3920§Espera antes de comprar
+3921§Ahorra más
+3922§Métodos de ahorro probados
+3923§Taupyk daugiau
+3924§Cuentas
+3925§Efectivo, banco, ahorros
+3926§Inversión
+3927§Acciones y cripto
+3928§Investavimas
+3929§Entradas
+3930§se fija en el plan de dinero
+3931§Gastos fijos
+3932§Sobrante
+3933§Salidas totales
+3934§{0} de un vistazo
+3935§+ Añade tus ingresos mensuales (sueldo o paga)
+3936§Puedes gastar
+3937§Todo lo que tienes
+3938§Abrir consejos de dinero
+3939§Límite de hoy
+3940§Pon un límite diario para saber cuánto puedes gastar cada día.
+3941§te queda por gastar hoy, de {0}
+3942§por encima del límite de hoy. Intenta gastar menos mañana.
+3943§Poner límite
+3944§Editar límite
+3945§Con este límite, tu dinero para gastos dura unos
+3946§Dónde puedes gastarlo
+3947§+ He gastado dinero
+3948§¿Fin del día? Pasa el sobrante de hoy, {0}, al ahorro →
+3949§Quitar gasto (devuelve el dinero)
+3950§Quitar (devuelve el dinero)
+3951§¿Ahorras para algo?
+3952§Añade una meta, como un coche, y mira cómo se llena mientras ahorras
+3953§Metas de ahorro
+3954§+ Meta
+3955§¡Lo lograste! Has ahorrado suficiente para: {0}.
+3956§faltan
+3957§ahorrando {0}/semana lo consigues en unos
+3958§indica cuánto ahorrarás por semana para ver cuándo llegarás
+3959§+ Añadir dinero
+3960§Sacar
+3961§Dentro del límite
+3962§límite
+3963§Dónde está tu dinero
+3964§Contar efectivo
+3965§⇄ Mover dinero
+3966§He gastado dinero
+3967§¿Cuánto?
+3968§¿En qué?
+3969§Esto supera en {0} tu límite de {1} de hoy
+3970§ y todo tu límite diario
+3971§¿De verdad lo necesitas?
+3972§Pagado desde
+3973§Nota (opcional)
+3974§p. ej. comida con amigos
+3975§Introduce una cantidad
+3976§Esto se descuenta de
+3977§tu dinero para gastos
+3978§Editar meta: {0}
+3979§Nueva meta de ahorro
+3980§Nombre de la meta
+3981§¿Para qué ahorras?
+3982§¿Cuánto cuesta?
+3983§Para un coche, añade un poco más para seguro, impuestos y las primeras reparaciones.
+3984§¿Dónde guardarás este dinero?
+3985§Lo mejor es un fondo aparte: verás exactamente cuánto es para: {0}.
+3986§meta
+3987§Pasar algo de ahorro ahora (opcional)
+3988§Ya ahorrado para esto (opcional)
+3989§Se saca de {0} ({1}), así nada se cuenta dos veces.
+3990§Ahorrado hasta ahora
+3991§Este es el dinero en {0}. Cámbialo si ahorraste o gastaste algo fuera de la app.
+3992§Esto es todo lo que hay en {0}, que puede compartir con otro dinero.
+3993§¿Cuánto puedes ahorrar por semana? (opcional)
+3994§Sirve para calcular cuándo llegarás a tu meta.
+3995§Lo tendrás en unos
+3996§hacia el
+3997§Guardar meta
+3998§Crear meta
+3999§Eliminar meta
