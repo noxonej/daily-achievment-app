@@ -1,0 +1,200 @@
+2000§Pide una vez lo que quieres
+2001§Un descuento, ayuda, un sitio mejor. La peor respuesta es no.
+2002§Levántate sin posponer la alarma
+2003§Pies en el suelo con la primera alarma.
+2004§Levántate antes de las 6:30
+2005§Una hora tranquila antes de que el mundo despierte.
+2006§Sin móvil en la cama
+2007§Esta noche cárgalo al otro lado de la habitación.
+2008§Termina hoy lo que empieces
+2009§Una tarea, de principio a fin, sin cambiar.
+2010§Nada de juegos ni vídeos hasta terminar el trabajo
+2011§Primero trabajo, luego juego. Y disfrútalo sin culpa.
+2012§2 horas de trabajo profundo
+2013§Móvil fuera, una cosa, temporizador en marcha.
+2014§Una semana entera sin comida basura
+2015§Siete días limpios. Notarás la diferencia.
+2016§Tiempo de pantalla por debajo de 3 horas
+2017§Revisa esta noche el tiempo de pantalla del móvil.
+2018§Haz 20 dominadas
+2019§Repartidas en series. Usa una banda o saltos si hace falta.
+2020§Haz 100 flexiones
+2021§Series de 10 durante el día suman rápido.
+2022§Corre 5 km
+2023§Lento está bien. Terminar es la victoria.
+2024§Camina 12.000 pasos
+2025§Habla por teléfono caminando, ve a la tienda a pie, pasea después de cenar.
+2026§Come 3 raciones de proteína
+2027§Huevos, pollo, legumbres, yogur, pescado.
+2028§Movilidad: 10 minutos
+2029§Caderas, hombros, tobillos. Tus rodillas del futuro te lo agradecen.
+2030§Entrena 3 veces esta semana
+2031§Gimnasio, deporte o entreno en casa. Registra cada uno.
+2032§Corre 25 km esta semana
+2033§Casi todo suave, una carrera algo más rápida.
+2034§Lee 30 páginas
+2035§Unos 45 minutos. Un libro cada 10 días.
+2036§Lee 50 páginas
+2037§Para lectores de verdad. Un libro a la semana.
+2038§Lee 200 páginas esta semana
+2039§Más o menos un libro a la semana.
+2040§Estudia 90 minutos
+2041§Dos bloques de 45 con un descanso en medio.
+2042§Resume lo que estudiaste en 3 líneas
+2043§Si puedes explicarlo corto, de verdad lo entiendes.
+2044§Mira un documental
+2045§Historia, ciencia, negocios. Aprende mientras descansas.
+2046§Resuelve 3 problemas difíciles
+2047§Matemáticas, problemas de ajedrez, retos de programación.
+2048§Aprende 20 palabras de un idioma
+2049§Tarjetas por la mañana, repaso por la noche.
+2050§Revisa el saldo de tu cuenta
+2051§Conoce tus números. 30 segundos.
+2052§Espera 48 horas antes de comprar algo
+2053§Ponlo en tu lista de deseos. ¿Lo sigues queriendo en 2 días?
+2054§Una semana sin gastos
+2055§Solo lo esencial durante 7 días.
+2056§Calcula tus gastos mensuales
+2057§Móvil, suscripciones, comida, transporte. Escribe el total.
+2058§Haz reír a alguien
+2059§Un chiste, un meme, una voz tonta. La buena energía se contagia.
+2060§Hoy escucha más de lo que hablas
+2061§Haz preguntas de seguimiento. A la gente le encantará hablar contigo.
+2062§Retoma el contacto con un viejo amigo
+2063§Un mensaje inesperado a menudo le alegra la semana a alguien.
+2064§ Educación, no asesoramiento financiero.
+2065§Detecta {n} {problema|problemas} a tu alrededor que la gente pagaría por resolver
+2066§Jardines descuidados, portátiles lentos, perros que nadie tiene tiempo de pasear. Todo negocio empieza con un problema.
+2067§Tus problemas
+2068§p. ej. nieve en las entradas, móviles viejos, ...
+2069§Haz un anuncio sencillo de un servicio que podrías ofrecer
+2070§Qué haces, el precio, cómo contactarte. Enséñaselo a tus padres antes de publicarlo en ningún sitio.
+2071§Tu anuncio en una línea
+2072§p. ej. Paseo perros, 5 € por paseo, pregunta en el n.º 12
+2073§Escribe o actualiza tu CV
+2074§Estudios, habilidades, idiomas, cualquier trabajo o voluntariado. Una página basta.
+2075§La línea más fuerte
+2076§p. ej. Creé mi propia app que usan 20 personas
+2077§Encuentra {n} {trabajo|trabajos} para estudiantes o de verano a los que podrías aplicar
+2078§Webs de empleo, escaparates, preguntando. Apunta el sueldo y la edad mínima.
+2079§Los trabajos y su sueldo
+2080§p. ej. Cafetería 5 €/h, ...
+2081§Practica 3 respuestas de entrevista en voz alta
+2082§«Háblame de ti», «¿Por qué este trabajo?», «Una vez que resolviste un problema».
+2083§Tu mejor respuesta, corta
+2084§Una frase.
+2085§Estudia un pequeño negocio cerca de ti
+2086§¿Qué vende, a cuánto, y cuánto crees que les cuesta? Adivinar costes entrena el olfato para los negocios.
+2087§Negocio, precio, tu estimación de coste
+2088§p. ej. Puesto de kebab: 7 €, cuesta quizá 2,50 €
+2089§Calcula el beneficio de una mini idea de negocio
+2090§Precio menos costes, por cuántos podrías vender en una semana. Lo que te quedas es el beneficio, no las ventas.
+2091§Idea y beneficio semanal
+2092§p. ej. Lavado de coches: (10 € − 2 €) × 5 = 40 €
+2093§Encuentra un curso gratis de una habilidad que paga
+2094§Programación, diseño, edición de vídeo, idiomas, ventas. Hay cursos gratis por todas partes.
+2095§¿Qué curso y habilidad?
+2096§p. ej. Curso gratis de edición de vídeo
+2097§Haz un pequeño trabajo pagado, aunque sea por 2 €
+2098§Lava un coche, configura un móvil, da clase a un niño más pequeño. El primer euro que ganas tú mismo se siente distinto.
+2099§¿Qué hiciste y por cuánto?
+2100§p. ej. Lavé el coche del vecino, 8 €
+2101§Pide a un cliente contento o a alguien que ayudaste que te recomiende
+2102§«Si conoces a alguien más que lo necesite, díselo». El boca a boca es marketing gratis.
+2103§Configura una transferencia automática a ahorros
+2104§El día que entra el dinero, una pequeña parte se mueve sola. No puedes gastar lo que no ves.
+2105§Págate primero: ahorra el 10 % de cualquier dinero que recibas
+2106§Paga semanal, un regalo, un sueldo. Ahorra primero y gasta lo que quede.
+2107§¿Cuánto ahorraste?
+2108§Ahorra {n} € hoy
+2109§Pásalo a ahorros o a un bote ahora, antes de que el día se complique.
+2110§Calcula cuántas semanas faltan para tu meta de ahorro
+2111§(Precio − ahorrado) ÷ lo que ahorras por semana. ¿Demasiado? Ahorra un poco más o busca una versión más barata.
+2112§Meta y semanas restantes
+2113§p. ej. Bici: 18 semanas
+2114§Empieza una lista de deseos de 30 días en vez de comprar
+2115§Escribe la cosa y la fecha de hoy. ¿La sigues queriendo en 30 días? Entonces decide.
+2116§¿Qué entró en la lista?
+2117§p. ej. Zapatillas nuevas, 90 €
+2118§Cambia hoy una cosa de pago por una gratis
+2119§Entreno en casa en vez de clase de pago, agua en vez de refresco, la biblioteca en vez de comprar.
+2120§¿Qué cambiaste y cuánto ahorraste?
+2121§p. ej. Agua en vez de cola, 2 €
+2122§Arregla algo en vez de comprar nuevo
+2123§Un botón, la rueda de la bici, un tornillo suelto, una funda de móvil. Busca un vídeo tutorial.
+2124§algo reparado, o herramientas y un objeto que se está arreglando
+2125§Revisa un ticket línea por línea
+2126§Las tiendas también se equivocan: precio mal, doble escaneo, descuento olvidado.
+2127§Elige la marca blanca para un producto y apunta el ahorro
+2128§A menudo se fabrican en las mismas fábricas, por menos.
+2129§Producto y ahorro
+2130§p. ej. Pasta, 0,80 €
+2131§Detecta {n} {truco|trucos} que usan las tiendas para que gastes más
+2132§Chucherías en la caja, precios en ,99, «2x1», música, la leche al fondo.
+2133§Tus trucos
+2134§p. ej. Chucherías en la caja, ...
+2135§Cuenta los anuncios que ves en {n} min de scroll
+2136§Las publicaciones patrocinadas y los acuerdos con influencers cuentan. Notarlos les quita fuerza.
+2137§¿Cuántos anuncios?
+2138§Calcula el coste por uso de algo que tienes
+2139§Precio ÷ veces usado. Unas zapatillas de 100 € usadas 200 veces cuestan 50 céntimos por uso.
+2140§Objeto y coste por uso
+2141§p. ej. Sudadera 40 € ÷ 80 = 0,50 €
+2142§Suma lo que gastaste en juegos y compras en apps este año
+2143§Tu tienda de apps tiene un historial de compras. Sin culpa, solo el número real.
+2144§Total en euros
+2145§Ahorra energía en casa hoy
+2146§Luces apagadas al salir, ducha de 5 minutos, cargadores desenchufados. Las facturas son dinero real.
+2147§Comprueba si tu tarifa móvil encaja con los datos que usas
+2148§Los ajustes muestran tus datos mensuales. Pagar 50 GB y usar 6 es dinero perdido.
+2149§Tarifa vs lo que usas
+2150§p. ej. Tarifa de 30 GB, uso 8 GB
+2151§Compra con lista y no compres nada que no esté en ella
+2152§Ayuda con la compra familiar o con la tuya. Las listas ganan a las compras impulsivas.
+2153§una lista de la compra, en papel o en el móvil
+2154§Pregunta a tu padre o madre una cosa sobre cómo maneja el dinero
+2155§«¿Cuál es nuestra mayor factura mensual?» o «¿Qué error con el dinero te enseñó más?»
+2156§¿Qué aprendiste?
+2157§Averigua cuánto cuesta mantener tu casa un mes
+2158§Alquiler o hipoteca, calefacción, luz, internet, comida. Pregunta con educación: es el mejor adelanto de la vida adulta.
+2159§Total mensual aproximado
+2160§p. ej. Unos 1.400 €
+2161§Calcula un reparto justo de una cuenta compartida
+2162§Real o imaginado: 4 amigos, un pedido de pizza, uno tomó bebidas extra. Los repartos justos mantienen amistades.
+2163§Tu reparto
+2164§p. ej. 8 € cada uno, Tom 11 €
+2165§Aprende la diferencia entre un activo y un pasivo
+2166§Un activo y un pasivo
+2167§p. ej. Ahorros, contrato del móvil
+2168§Calcula tu patrimonio neto
+2169§Lo que tienes (dinero, cosas que podrías vender) menos lo que debes. Revísalo cada pocos meses.
+2170§Tu patrimonio neto
+2171§p. ej. 340 €
+2172§Aprende qué significa tener una acción de una empresa
+2173§Explícalo con tus palabras
+2174§Aprende qué significa «no pongas todos los huevos en la misma cesta» con el dinero
+2175§Un ejemplo en una frase
+2176§Calcula cuánto cuesta en un año un préstamo de 1.000 € al 20 %
+2177§¿Cuánto de más?
+2178§Calcula en qué se convierten 50 € al mes en 40 años
+2179§Tu resultado al 7 %
+2180§p. ej. Unos 130.000 €
+2181§Aprende por qué las ofertas de «hazte rico rápido» suelen ser trampas
+2182§Una señal de alarma
+2183§p. ej. Beneficios «garantizados»
+2184§Lee cómo un fundador empezó con muy poco dinero
+2185§Un artículo o vídeo. ¿Cuál fue su primer producto y quiénes sus primeros clientes?
+2186§Quién, y su primer paso
+2187§Aprende qué son el IBAN, el número de tarjeta y el CVV, y cuáles nunca compartes
+2188§El IBAN se puede compartir para que te paguen. Número de tarjeta con CVV, PIN y códigos de acceso: nunca, ni siquiera «al banco».
+2189§¿Cuál se puede compartir?
+2190§Una palabra.
+2191§Encuentra el IVA en un ticket
+2192§Total del ticket e IVA
+2193§p. ej. 12,10 €, IVA 2,10 €
+2194§Averigua cuánto costaba algo hace 10 o 20 años
+2195§Pregunta a un adulto o busca: pan, una entrada de cine, un café. Eso es inflación que se ve.
+2196§Objeto, antes y ahora
+2197§p. ej. Pan: 0,50 € antes, 1,50 € ahora
+2198§Lee {n} páginas de un libro de dinero o negocios
+2199§Los libros de biblioteca cuentan. Escribe una idea que vayas a usar.

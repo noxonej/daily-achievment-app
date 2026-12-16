@@ -1,0 +1,200 @@
+2000§Demande une fois ce que tu veux
+2001§Une réduction, de l’aide, une meilleure place. La pire réponse, c’est non.
+2002§Se lever sans répéter l’alarme
+2003§Pieds par terre à la première sonnerie.
+2004§Se lever avant 6:30
+2005§Une heure calme avant que le monde se réveille.
+2006§Pas de téléphone au lit
+2007§Charge-le à l’autre bout de la pièce ce soir.
+2008§Finir aujourd’hui ce que tu commences
+2009§Une tâche, du début à la fin, sans changer.
+2010§Pas de jeux ni de vidéos avant d’avoir fini le travail
+2011§Le travail d’abord, le jeu après. Et profites-en sans culpabiliser.
+2012§2 heures de travail profond
+2013§Téléphone rangé, une seule chose, minuteur lancé.
+2014§Une semaine entière sans malbouffe
+2015§Sept jours clean. Tu sentiras la différence.
+2016§Temps d’écran sous 3 heures
+2017§Vérifie le temps d’écran de ton téléphone ce soir.
+2018§Faire 20 tractions
+2019§Réparties en séries. Utilise un élastique ou des sauts si besoin.
+2020§Faire 100 pompes
+2021§Des séries de 10 dans la journée, ça monte vite.
+2022§Courir 5 km
+2023§Lentement, c’est bien. Finir, c’est la victoire.
+2024§Marcher 12 000 pas
+2025§Téléphone en marchant, va au magasin à pied, marche après le dîner.
+2026§Manger 3 portions de protéines
+2027§Œufs, poulet, haricots, yaourt, poisson.
+2028§Mobilité : 10 minutes
+2029§Hanches, épaules, chevilles. Tes genoux du futur te remercient.
+2030§S’entraîner 3 fois cette semaine
+2031§Salle, sport ou à la maison. Note chaque séance.
+2032§Courir 25 km cette semaine
+2033§Surtout tranquille, une course un peu plus rapide.
+2034§Lire 30 pages
+2035§Environ 45 minutes. Un livre tous les 10 jours.
+2036§Lire 50 pages
+2037§Pour les vrais lecteurs. Un livre par semaine.
+2038§Lire 200 pages cette semaine
+2039§À peu près un livre par semaine.
+2040§Étudier 90 minutes
+2041§Deux blocs de 45 avec une pause au milieu.
+2042§Résume ce que tu as étudié en 3 lignes
+2043§Si tu peux l’expliquer en bref, tu l’as vraiment compris.
+2044§Regarder un documentaire
+2045§Histoire, science, business. Apprends en te détendant.
+2046§Résoudre 3 problèmes difficiles
+2047§Maths, problèmes d’échecs, défis de code.
+2048§Apprendre 20 mots d’une langue
+2049§Cartes mémoire le matin, révision le soir.
+2050§Vérifier le solde de ton compte
+2051§Connais tes chiffres. 30 secondes.
+2052§Attendre 48 heures avant d’acheter quelque chose
+2053§Mets-le sur ta liste d’envies. Tu le veux encore dans 2 jours ?
+2054§Une semaine sans dépense
+2055§Seulement l’essentiel pendant 7 jours.
+2056§Calculer tes dépenses mensuelles
+2057§Téléphone, abonnements, nourriture, transport. Écris le total.
+2058§Faire rire quelqu’un
+2059§Une blague, un mème, une voix bizarre. La bonne énergie est contagieuse.
+2060§Écouter plus que tu ne parles aujourd’hui
+2061§Pose des questions de relance. Les gens adoreront te parler.
+2062§Reprendre contact avec un vieil ami
+2063§Un message surprise illumine souvent la semaine de quelqu’un.
+2064§ Éducation, pas un conseil financier.
+2065§Repère {n} {problème|problèmes} autour de toi que les gens paieraient pour régler
+2066§Jardins en friche, ordis lents, chiens que personne n’a le temps de promener. Chaque business commence par un problème.
+2067§Tes problèmes
+2068§ex. Neige devant les garages, vieux téléphones, ...
+2069§Fais une petite annonce pour un service que tu pourrais proposer
+2070§Ce que tu fais, le prix, comment te joindre. Montre-la à un parent avant de la publier.
+2071§Ton annonce en une ligne
+2072§ex. Promenade de chiens, 5 € la sortie, demander au n° 12
+2073§Écrire ou mettre à jour ton CV
+2074§École, compétences, langues, tout job ou bénévolat. Une page suffit.
+2075§La ligne la plus forte
+2076§ex. J’ai créé ma propre app utilisée par 20 personnes
+2077§Trouve {n} {job|jobs} étudiants ou d’été où tu pourrais postuler
+2078§Sites d’emploi, vitrines, en demandant autour de toi. Note le salaire et l’âge minimum.
+2079§Les jobs et leur salaire
+2080§ex. Café 5 €/h, ...
+2081§Répète 3 réponses d’entretien à voix haute
+2082§« Parle-moi de toi », « Pourquoi ce job ? », « Une fois où tu as résolu un problème ».
+2083§Ta meilleure réponse, courte
+2084§Une phrase.
+2085§Étudier un petit commerce près de chez toi
+2086§Que vend-il, à quel prix, et combien ça lui coûte selon toi ? Deviner les coûts entraîne le sens des affaires.
+2087§Commerce, prix, ton estimation des coûts
+2088§ex. Kebab : 7 €, coûte peut-être 2,50 €
+2089§Calcule le bénéfice d’une mini idée de business
+2090§Prix moins coûts, fois combien tu pourrais en vendre en une semaine. Ce que tu gardes, c’est le bénéfice, pas les ventes.
+2091§Idée et bénéfice par semaine
+2092§ex. Lavage auto : (10 € − 2 €) × 5 = 40 €
+2093§Trouver un cours gratuit pour une compétence qui paie
+2094§Code, design, montage vidéo, langues, vente. Les cours gratuits sont partout.
+2095§Quel cours et quelle compétence ?
+2096§ex. Cours gratuit de montage vidéo
+2097§Faire un petit job payé, même pour 2 €
+2098§Laver une voiture, régler un téléphone, aider un plus jeune à réviser. Le premier euro gagné par toi-même a un goût différent.
+2099§Qu’as-tu fait, et pour combien ?
+2100§ex. Lavé la voiture du voisin, 8 €
+2101§Demande à un client content ou à quelqu’un que tu as aidé de te recommander
+2102§« Si tu connais quelqu’un d’autre qui en a besoin, parle-lui de moi. » Le bouche-à-oreille, c’est du marketing gratuit.
+2103§Mettre en place un virement automatique vers l’épargne
+2104§Le jour où l’argent arrive, une petite part part toute seule. Tu ne peux pas dépenser ce que tu ne vois pas.
+2105§Paie-toi d’abord : épargne 10 % de tout l’argent reçu
+2106§Argent de poche, cadeau, salaire. Épargne d’abord, dépense le reste.
+2107§Combien as-tu épargné ?
+2108§Épargne {n} € aujourd’hui
+2109§Mets-le de côté ou dans un pot maintenant, avant que la journée se remplisse.
+2110§Calcule combien de semaines avant ton objectif d’épargne
+2111§(Prix − épargné) ÷ ce que tu épargnes par semaine. Trop long ? Épargne un peu plus ou trouve une version moins chère.
+2112§Objectif et semaines restantes
+2113§ex. Vélo : 18 semaines
+2114§Commencer une liste d’envies de 30 jours au lieu d’acheter
+2115§Écris l’objet et la date du jour. Tu le veux encore dans 30 jours ? Alors décide.
+2116§Qu’est-ce qui est sur la liste ?
+2117§ex. Nouvelles baskets, 90 €
+2118§Remplacer aujourd’hui un truc payant par un gratuit
+2119§Sport à la maison au lieu d’un cours payant, eau au lieu d’une boisson, la bibliothèque au lieu d’acheter.
+2120§Qu’as-tu remplacé, et combien as-tu économisé ?
+2121§ex. Eau au lieu de cola, 2 €
+2122§Réparer quelque chose au lieu d’en racheter
+2123§Un bouton, un pneu de vélo, une vis desserrée, une coque de téléphone. Cherche un tuto vidéo.
+2124§un objet réparé, ou des outils et l’objet en réparation
+2125§Vérifier un ticket ligne par ligne
+2126§Les magasins se trompent aussi : mauvais prix, article scanné deux fois, réduction oubliée.
+2127§Choisis la marque du magasin pour un article et note l’économie
+2128§Souvent fabriqué dans les mêmes usines, pour moins cher.
+2129§Article et économie
+2130§ex. Pâtes, 0,80 €
+2131§Repère {n} {astuce|astuces} des magasins pour te faire dépenser plus
+2132§Bonbons à la caisse, prix en ,99, « 2 pour 1 », musique, lait tout au fond.
+2133§Tes astuces repérées
+2134§ex. Bonbons à la caisse, ...
+2135§Compte les pubs que tu vois en {n} min de scroll
+2136§Les posts sponsorisés et partenariats d’influenceurs comptent. Les remarquer les rend plus faibles.
+2137§Combien de pubs ?
+2138§Calcule le coût par utilisation d’un truc que tu possèdes
+2139§Prix ÷ nombre d’utilisations. Des chaussures à 100 € portées 200 fois coûtent 50 centimes par port.
+2140§Objet et coût par utilisation
+2141§ex. Sweat 40 € ÷ 80 = 0,50 €
+2142§Additionne ce que tu as dépensé en jeux et achats in-app cette année
+2143§Ton store a un historique d’achats. Pas de culpabilité, juste le vrai chiffre.
+2144§Total en euros
+2145§Économiser l’énergie à la maison aujourd’hui
+2146§Lumière éteinte en sortant, douche de 5 minutes, chargeurs débranchés. Les factures, c’est de l’argent réel.
+2147§Vérifie si ton forfait colle à ta conso de data
+2148§Les réglages montrent ta data mensuelle. Payer 50 Go et en utiliser 6, c’est de l’argent perdu.
+2149§Forfait vs conso
+2150§ex. Forfait 30 Go, j’utilise 8 Go
+2151§Faire les courses avec une liste et rien acheter d’autre
+2152§Aide aux courses familiales ou fais les tiennes. Les listes battent les achats impulsifs.
+2153§une liste de courses, sur papier ou téléphone
+2154§Poser à un parent une question sur sa gestion de l’argent
+2155§« Quelle est notre plus grosse facture du mois ? » ou « Quelle erreur d’argent t’a le plus appris ? »
+2156§Qu’as-tu appris ?
+2157§Découvre combien coûte ton foyer par mois
+2158§Loyer ou crédit, chauffage, électricité, internet, nourriture. Demande poliment : c’est le meilleur aperçu de la vie d’adulte.
+2159§Total mensuel approximatif
+2160§ex. Environ 1 400 €
+2161§Calculer un partage juste d’une addition commune
+2162§Réel ou imaginaire : 4 amis, une commande de pizza, un a pris des boissons en plus. Un partage juste préserve les amitiés.
+2163§Ton partage
+2164§ex. 8 € chacun, Tom 11 €
+2165§Apprendre la différence entre un actif et un passif
+2166§Un actif et un passif
+2167§ex. Épargne, forfait téléphone
+2168§Calculer ton patrimoine net
+2169§Ce que tu possèdes (argent, objets que tu pourrais vendre) moins ce que tu dois. Suis-le tous les quelques mois.
+2170§Ton patrimoine net
+2171§ex. 340 €
+2172§Apprendre ce que veut dire posséder une action d’une entreprise
+2173§Explique-le avec tes mots
+2174§Apprendre ce que « ne pas mettre tous ses œufs dans le même panier » veut dire pour l’argent
+2175§Un exemple en une phrase
+2176§Calcule ce que coûte en un an un prêt de 1 000 € à 20 %
+2177§Combien en plus ?
+2178§Calcule ce que deviennent 50 € par mois en 40 ans
+2179§Ton résultat à 7 %
+2180§ex. Environ 130 000 €
+2181§Apprendre pourquoi les offres « devenir riche vite » sont souvent des pièges
+2182§Un signal d’alarme
+2183§ex. Des gains « garantis »
+2184§Lire comment un fondateur a démarré avec très peu d’argent
+2185§Un article ou une vidéo. Quel a été son premier produit, et qui étaient ses premiers clients ?
+2186§Qui, et son premier pas
+2187§Apprendre IBAN, numéro de carte et CVV, et lesquels ne jamais partager
+2188§L’IBAN peut se partager pour être payé. Numéro de carte avec CVV, codes PIN et codes de connexion : jamais, même pas à « la banque ».
+2189§Lequel peut-on partager ?
+2190§Un mot.
+2191§Trouver la TVA sur un ticket
+2192§Total du ticket et TVA
+2193§ex. 12,10 €, TVA 2,10 €
+2194§Découvre ce que coûtait quelque chose il y a 10 ou 20 ans
+2195§Demande à un adulte ou cherche : pain, place de ciné, café. C’est l’inflation qu’on peut voir.
+2196§Objet, avant et maintenant
+2197§ex. Pain : 0,50 € avant, 1,50 € maintenant
+2198§Lire {n} pages d’un livre sur l’argent ou le business
+2199§Les livres de bibliothèque comptent. Écris une idée que tu vas utiliser.

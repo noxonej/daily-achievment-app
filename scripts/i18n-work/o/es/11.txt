@@ -1,0 +1,200 @@
+2200§Una idea que vayas a usar
+2201§Escucha un pódcast de dinero o negocios {n} min
+2202§En un paseo o en el bus. Apunta una cosa para probar.
+2203§Una cosa para probar
+2204§Encuentra tus 3 mayores gastos de la semana pasada
+2205§Abre la app de tu banco y mira. Sin juzgar, solo observa.
+2206§Tus 3 mayores gastos
+2207§p. ej. Comida 30 €, juegos 15 €, bus 10 €
+2208§Clasifica los gastos de la semana pasada en necesidades, caprichos y ahorro
+2209§Un reparto aproximado basta, como 50 / 30 / 20.
+2210§p. ej. 60 / 35 / 5
+2211§Pon un límite semanal para comida, ocio o ropa
+2212§Una categoría, una cifra. Escríbela donde la veas.
+2213§Categoría y límite
+2214§p. ej. Snacks: 10 € a la semana
+2215§Haz un presupuesto de 1 semana para tu próxima paga o sueldo
+2216§Lo que entra, lo que tiene que salir, lo que queda para ahorrar o gastar.
+2217§Entra, sale, queda
+2218§p. ej. Entran 40 €, salen 25 €, quedan 15 €
+2219§Revisa tu saldo y apunta el número
+2220§Solo el número. Conocerlo es el hábito.
+2221§Encuentra una pequeña compra repetida y multiplícala por 52
+2222§Una bebida energética semanal de 2 € son 104 € al año.
+2223§La compra y su coste anual
+2224§p. ej. Patatas fritas 1,5 € × 52 = 78 €
+2225§Haz una lista de todas tus fuentes de ingresos
+2226§Trabajo, paga, regalos, encargos, vender cosas. Incluso las pequeñas.
+2227§Tus fuentes de ingresos
+2228§p. ej. Paga, cuidar niños
+2229§Compara el precio por kg o litro de 2 productos
+2230§Está en la etiqueta del estante. El paquete grande no siempre es más barato.
+2231§¿Cuál salió más barato por kg o litro?
+2232§p. ej. Avena de marca blanca
+2233§Trae comida de casa en vez de comprar la comida
+2234§Luego calcula lo que ahorraste.
+2235§comida traída de casa, una fiambrera o un táper
+2236§Date de baja de 3 correos de tiendas
+2237§Menos «¡REBAJAS!» en tu correo significa menos compras no planeadas.
+2238§Desactiva las notificaciones de una app de compras
+2239§Las apps las envían para que compres. Tú decides cuándo comprar.
+2240§Antes de comprar, escribe: ¿necesidad, capricho o me convenció un anuncio?
+2241§Una palabra sincera antes de pagar.
+2242§La cosa y tu palabra
+2243§p. ej. Sudadera: capricho
+2244§Nombra una meta de ahorro y su precio
+2245§El carné de conducir, una bici, un viaje. Una meta con precio es más fácil de alcanzar.
+2246§Meta y precio
+2247§p. ej. Carné de conducir 600 €
+2248§Crea un apartado de ahorro en la app de tu banco
+2249§Muchos bancos lo llaman hucha, bóveda o meta. El dinero ahí está fuera de la vista.
+2250§Reto de 52 semanas: ahorra el número de la semana en euros
+2251§La semana 1 es 1 €, la semana 10 son 10 €. Empieza cualquier semana. Un año entero suma 1,378 €.
+2252§¿Cuánto apartaste?
+2253§Redondea las compras de hoy y ahorra la diferencia
+2254§3,40 € se convierte en 4 €: los 60 céntimos van a ahorros.
+2255§Guarda hoy todas las monedas y billetes que tengas
+2256§En un bote o en una hucha. El cambio suelto suma.
+2257§Calcula cuántas horas de trabajo cuesta tu próxima gran compra
+2258§Precio ÷ lo que ganas por hora. ¿Aún sin trabajo? Usa 5 € la hora.
+2259§La compra y las horas
+2260§p. ej. Auriculares 120 € = 24 horas
+2261§Haz una lista de 5 cosas sin usar que podrías vender
+2262§Ropa, juegos, libros, gadgets. Alguien las quiere.
+2263§Tus 5 cosas
+2264§p. ej. Móvil viejo, 2 juegos, chaqueta, patines
+2265§Fotografía y pon a la venta 1 artículo
+2266§Vinted o cualquier marketplace. Buena luz, fondo liso, título honesto. Pregunta a tus padres si eres menor de 18.
+2267§un artículo fotografiado para vender, o un anuncio en pantalla
+2268§Reescribe el título y la descripción de un anuncio
+2269§Marca, talla, estado, por qué está bien. Los anuncios claros se venden antes.
+2270§Tu nuevo título
+2271§p. ej. Sudadera Nike, talla M, usada dos veces
+2272§Pregunta a un vecino o familiar si necesita ayuda pagada
+2273§Mascotas, jardín, compras, ayuda con la tecnología. Acordad el precio antes.
+2274§¿A quién preguntaste y qué te dijo?
+2275§p. ej. Tía: quiere ayuda con su móvil
+2276§Escribe 3 habilidades por las que podrían pagarte
+2277§Edición, clases particulares, arreglar bicis, explicar móviles a los abuelos.
+2278§Tus 3 habilidades
+2279§p. ej. Edición de vídeo, mates, dibujo
+2280§Haz una lista de precios sencilla para un servicio
+2281§Qué haces, cuánto tardas, cuánto cuesta. Mira lo que cobran otros.
+2282§Servicio y precio
+2283§p. ej. Paseo de perro 30 min: 5 €
+2284§Dedica {n} min a aprender una habilidad que se paga
+2285§Diseño, edición de vídeo, programación, un idioma. Para empezar bastan los vídeos gratis.
+2286§Suma todo lo que ganaste este mes
+2287§Sueldo, encargos, ventas, regalos por trabajos hechos. Cero es un buen número para empezar.
+2288§Fija tu precio límite y luego pide un precio mejor
+2289§Compras de segunda mano, mercadillos y servicios valen. Educado y breve.
+2290§¿Qué pasó?
+2291§p. ej. Pedí 20 en vez de 25, conseguí 22
+2292§Busca el sueldo típico de un trabajo que te gustaría
+2293§Las ofertas de empleo de tu país suelen mostrar rangos de sueldo. Apunta bruto y neto si aparece.
+2294§Trabajo y rango de sueldo
+2295§p. ej. Diseñador junior 1.200–1.600 € brutos
+2296§Aprende la regla del 72
+2297§Al 8 % anual, ¿en cuántos años se duplica, más o menos?
+2298§Explica un fondo indexado en una frase
+2299§Tu frase
+2300§Un fondo indexado es…
+2301§Aprende la diferencia entre ahorrar e invertir
+2302§¿Cuándo ahorrarías en vez de invertir?
+2303§p. ej. Dinero que necesito el año que viene
+2304§Aprende qué es la inflación
+2305§Con tus palabras, ¿qué es la inflación?
+2306§Los precios…
+2307§Aprende por qué «compra ahora, paga después» puede hacer daño
+2308§Un riesgo con tus palabras
+2309§p. ej. Es fácil comprar más de lo que puedo pagar
+2310§Aprende la diversificación: no pongas todos los huevos en la misma cesta
+2311§Un ejemplo de la vida real
+2312§p. ej. Tener 2 habilidades, no 1
+2313§Aprende sueldo bruto vs neto
+2314§¿Cuál llega a tu cuenta?
+2315§Neto
+2316§Aprende por qué una comisión anual del 1 % importa en 30 años
+2317§¿Qué descubriste?
+2318§p. ej. El 1 % me costó miles
+2319§Aprende 3 señales de alerta de una estafa de inversión
+2320§Las 3 señales
+2321§Garantizado…, prisa…, mensajes privados…
+2322§Aprende cómo funcionan las pensiones del Pilar II en Lituania
+2323§Desde 2026, ¿se inscribe a los nuevos trabajadores automáticamente?
+2324§Sí / No
+2325§Comprueba si tu banco tiene un apartado de ahorro, y su interés
+2326§p. ej. Sí, 1,5 % al año
+2327§Activa el inicio de sesión en 2 pasos y las alertas de tarjeta en la app de tu banco
+2328§Las alertas muestran cada pago con tarjeta, así una compra ajena no puede esconderse.
+2329§Ahorra algo {n} {día|días} esta semana
+2330§Los retos de ahorro cuentan: apartar, redondear, monedas al bote, el reto de 52 semanas.
+2331§Trabaja en ganar dinero {n} {día|días} esta semana
+2332§Poner cosas a la venta, poner precio a un servicio, pedir trabajo pagado, aprender una habilidad que se paga.
+2333§Fitness
+2334§Educación
+2335§Productividad
+2336§Salud
+2337§Medio
+2338§Difícil
+2339§Avanzado
+2340§Haz {n} {flexión|flexiones}
+2341§Divídelas en series. Las flexiones de rodillas o contra una mesa también cuentan.
+2342§Haz {n} {sentadilla|sentadillas}
+2343§Pies a la anchura de los hombros, espalda recta, tan abajo como te resulte cómodo. Por series vale.
+2344§Haz {n} {zancada|zancadas}
+2345§Cada pierna cuenta como una. Lento y controlado gana a rápido.
+2346§Haz {n} {salto de tijera|saltos de tijera}
+2347§Una forma rápida de activar el corazón. Descansa cuando lo necesites.
+2348§Aguanta una plancha {n} s
+2349§Suma varias si hace falta. Para si te duele la espalda.
+2350§¿Cuántos segundos aguantaste en total?
+2351§Haz un entreno de {n} min
+2352§Gimnasio, entreno en casa, entrenamiento deportivo: cualquier cosa que te haga esforzarte. Calienta antes.
+2353§Entrena un grupo muscular {n} min
+2354§Elige piernas, espalda, pecho, brazos o core y dale una buena sesión.
+2355§¿Qué grupo muscular entrenaste?
+2356§p. ej. piernas
+2357§¿Qué ejercicios hiciste?
+2358§p. ej. sentadillas, zancadas, elevaciones de gemelos
+2359§Haz {n} min de cardio
+2360§Correr, bici, comba, nadar, bailar. Deberías respirar fuerte pero poder hablar.
+2361§Sal a caminar {n} min
+2362§A paso rápido, sin destino. Genial también en días de descanso.
+2363§Estira {n} min
+2364§Mantén cada estiramiento 20 a 30 segundos y respira. Debe sentirse bien, nunca agudo.
+2365§Movilidad: {n} min para caderas, espalda y hombros
+2366§Círculos lentos, gato-vaca, aperturas de cadera, giros de hombros. Movimientos para cada día.
+2367§Bate uno de tus récords personales, con seguridad
+2368§Más flexiones, una plancha más larga o un kilómetro más rápido. Primero la técnica: una repetición más es una victoria.
+2369§¿Qué ejercicio?
+2370§p. ej. flexiones
+2371§Tu récord anterior
+2372§Tu nuevo récord
+2373§Sube {n} {tramo|tramos} de escaleras
+2374§Hoy sin ascensor. Repártelos durante el día.
+2375§¿Cuántos tramos subiste?
+2376§Ponte a la pata coja un minuto, con cada pierna
+2377§Cerca de una pared por seguridad. El equilibrio protege rodillas y tobillos.
+2378§Monta en bici {n} min
+2379§Con casco. Fuera o en bici estática.
+2380§Corrige tu postura 3 veces hoy
+2381§Hombros atrás, barbilla dentro, pantalla a la altura de los ojos. Levántate y gira los hombros.
+2382§Nada de picoteo innecesario después de las 19:00
+2383§La cena está bien, y si de verdad tienes hambre come algo de verdad. Se trata del picoteo sin pensar.
+2384§Pasa {n} min sin móvil
+2385§Déjalo en otra habitación. Lee, entrena, habla, piensa.
+2386§Primera alarma, pies en el suelo. Deja el móvil al otro lado de la habitación si ayuda.
+2387§Haz tu tarea más importante antes de cualquier entretenimiento
+2388§Nada de juegos, vídeos ni scroll hasta terminarla.
+2389§¿Cuál fue tu tarea más importante?
+2390§p. ej. Deberes de mates
+2391§Mantén tu cuarto limpio hoy
+2392§Límpialo una vez y luego devuelve las cosas a su sitio. Foto por la noche.
+2393§un dormitorio ordenado
+2394§Vete a dormir a la hora planeada
+2395§Elige la hora ahora. Márcalo cuando estés en la cama, luz apagada.
+2396§Sin redes sociales durante {n} {hora|horas}
+2397§Cierra sesión o quita las apps de la pantalla de inicio un rato.
+2398§Haz una cosa que llevas tiempo posponiendo
+2399§El correo, la llamada, el formulario, la limpieza. Empieza por los dos primeros minutos.

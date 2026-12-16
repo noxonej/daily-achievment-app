@@ -1,0 +1,200 @@
+2200§Une idée que tu vas utiliser
+2201§Écouter un podcast argent ou business {n} min
+2202§En marchant ou dans le bus. Note une chose à essayer.
+2203§Une chose à essayer
+2204§Trouve tes 3 plus grosses dépenses de la semaine dernière
+2205§Ouvre ton app bancaire et regarde. Sans juger, juste constater.
+2206§Tes 3 plus grosses dépenses
+2207§ex. Nourriture 30 €, jeux 15 €, bus 10 €
+2208§Classe les dépenses de la semaine dernière en besoins, envies et épargne
+2209§Une répartition approximative suffit, comme 50 / 30 / 20.
+2210§ex. 60 / 35 / 5
+2211§Fixe une limite hebdo pour la nourriture, les sorties ou les vêtements
+2212§Une catégorie, un montant. Écris-le là où tu le verras.
+2213§Catégorie et limite
+2214§ex. Snacks : 10 € par semaine
+2215§Écris un budget d’1 semaine pour ton prochain argent de poche ou salaire
+2216§Ce qui rentre, ce qui doit sortir, ce qui reste à épargner ou dépenser.
+2217§Entrées, sorties, reste
+2218§ex. 40 € entrés, 25 € sortis, 15 € restants
+2219§Vérifie ton solde et note le chiffre
+2220§Juste le chiffre. Le connaître, c’est l’habitude.
+2221§Trouve un petit achat répété et multiplie-le par 52
+2222§Une boisson énergisante par semaine à 2 €, c’est 104 € par an.
+2223§L’achat et son coût annuel
+2224§ex. Chips 1,5 € × 52 = 78 €
+2225§Liste toutes tes sources de revenus
+2226§Job, argent de poche, cadeaux, petits boulots, ventes. Même les petites.
+2227§Tes sources de revenus
+2228§ex. Argent de poche, baby-sitting
+2229§Compare le prix au kg ou au litre de 2 produits
+2230§Il est sur l’étiquette du rayon. Le grand paquet n’est pas toujours moins cher.
+2231§Lequel était moins cher au kg ou au litre ?
+2232§ex. Flocons d’avoine de marque distributeur
+2233§Apporter à manger au lieu d’acheter ton déjeuner
+2234§Puis calcule ce que tu as économisé.
+2235§repas apporté de la maison, une boîte à lunch ou un panier-repas
+2236§Se désabonner de 3 newsletters de magasins
+2237§Moins de « SOLDES ! » dans ta boîte, c’est moins d’achats imprévus.
+2238§Couper les notifications d’une app d’achat
+2239§Les apps les envoient pour te faire acheter. C’est toi qui décides quand acheter.
+2240§Avant un achat, écris : besoin, envie, ou une pub m’a eu ?
+2241§Un mot honnête avant de payer.
+2242§L’objet et ton mot
+2243§ex. Sweat : envie
+2244§Nomme un objectif d’épargne et son prix
+2245§Le permis, un vélo, un voyage. Un objectif avec un prix est plus facile à atteindre.
+2246§Objectif et prix
+2247§ex. Permis de conduire 600 €
+2248§Créer une poche d’épargne dans ton app bancaire
+2249§La plupart des banques appellent ça une cagnotte, un coffre ou un objectif. L’argent y est hors de vue.
+2250§Défi 52 semaines : épargne le numéro de la semaine en euros
+2251§Semaine 1, c’est 1 €, semaine 10, c’est 10 €. Commence n’importe quelle semaine. Une année entière fait 1,378 €.
+2252§Combien as-tu mis de côté ?
+2253§Arrondis les achats du jour et épargne la différence
+2254§3,40 € devient 4 € : les 60 centimes vont à l’épargne.
+2255§Range aujourd’hui toutes tes pièces et ton liquide
+2256§Dans un pot ou une poche d’épargne. La petite monnaie s’accumule.
+2257§Calcule combien d’heures de travail coûte ton prochain gros achat
+2258§Prix ÷ ce que tu gagnes de l’heure. Pas encore de job ? Prends 5 € de l’heure.
+2259§L’achat et les heures
+2260§ex. Casque 120 € = 24 heures
+2261§Lister 5 objets inutilisés que tu pourrais vendre
+2262§Vêtements, jeux, livres, gadgets. Quelqu’un les veut.
+2263§Tes 5 objets
+2264§ex. Vieux téléphone, 2 jeux, veste, rollers
+2265§Photographier et mettre en vente 1 objet
+2266§Vinted ou n’importe quelle plateforme. Bonne lumière, fond uni, titre honnête. Demande à un parent si tu as moins de 18 ans.
+2267§un objet photographié pour la vente, ou une annonce à l’écran
+2268§Réécrire le titre et la description d’une annonce
+2269§Marque, taille, état, pourquoi c’est bien. Les annonces claires se vendent plus vite.
+2270§Ton nouveau titre
+2271§ex. Sweat Nike, taille M, porté deux fois
+2272§Demande à un voisin ou un proche s’il a besoin d’aide payée
+2273§Animaux, jardin, courses, aide informatique. Mettez-vous d’accord sur le prix avant.
+2274§À qui as-tu demandé, et qu’a-t-il répondu ?
+2275§ex. Tante : veut de l’aide avec son téléphone
+2276§Écris 3 compétences pour lesquelles on pourrait te payer
+2277§Montage, cours particuliers, réparer des vélos, expliquer les téléphones aux grands-parents.
+2278§Tes 3 compétences
+2279§ex. Montage vidéo, maths, dessin
+2280§Faire une grille de prix simple pour un service
+2281§Ce que tu fais, combien de temps ça prend, combien ça coûte. Regarde ce que les autres facturent.
+2282§Service et prix
+2283§ex. Promenade de chien 30 min : 5 €
+2284§Passer {n} min à apprendre une compétence qui paie
+2285§Design, montage vidéo, code, une langue. Des vidéos gratuites suffisent pour commencer.
+2286§Additionne tout ce que tu as gagné ce mois-ci
+2287§Salaire, petits boulots, ventes, cadeaux pour un travail fait. Zéro, c’est un bon point de départ.
+2288§Fixe ton prix maximum, puis demande un meilleur prix
+2289§Occasion, marchés et services, c’est permis. Poli et court.
+2290§Que s’est-il passé ?
+2291§ex. Demandé 20 au lieu de 25, obtenu 22
+2292§Cherche le salaire habituel d’un métier qui te plairait
+2293§Les offres d’emploi de ton pays affichent souvent des fourchettes. Note brut et net si indiqué.
+2294§Métier et fourchette de salaire
+2295§ex. Designer junior 1 200–1 600 € brut
+2296§Apprendre la règle de 72
+2297§À 8 % par an, en combien d’années environ ça double ?
+2298§Explique un fonds indiciel en une phrase
+2299§Ta phrase
+2300§Un fonds indiciel, c’est…
+2301§Apprendre la différence entre épargner et investir
+2302§Quand épargnerais-tu plutôt qu’investir ?
+2303§ex. L’argent dont j’ai besoin l’an prochain
+2304§Apprendre ce qu’est l’inflation
+2305§Avec tes mots, c’est quoi l’inflation ?
+2306§Les prix…
+2307§Apprendre pourquoi « achète maintenant, paie plus tard » peut faire mal
+2308§Un risque avec tes mots
+2309§ex. Facile d’acheter plus que ce que je peux payer
+2310§Apprendre la diversification : ne pas mettre tous ses œufs dans le même panier
+2311§Un exemple de la vraie vie
+2312§ex. Avoir 2 compétences, pas 1
+2313§Apprendre salaire brut vs net
+2314§Lequel arrive sur ton compte ?
+2315§Net
+2316§Apprendre pourquoi 1 % de frais par an compte sur 30 ans
+2317§Qu’as-tu découvert ?
+2318§ex. 1 % m’a coûté des milliers
+2319§Apprendre 3 signes d’une arnaque à l’investissement
+2320§Les 3 signes
+2321§Garanti…, vite…, messages privés…
+2322§Apprendre comment marchent les retraites du 2e pilier en Lituanie
+2323§Depuis 2026, les nouveaux salariés sont-ils inscrits automatiquement ?
+2324§Oui / Non
+2325§Vérifie si ta banque a une poche d’épargne, et son taux
+2326§ex. Oui, 1,5 % par an
+2327§Activer la connexion à 2 facteurs et les alertes carte dans ton app bancaire
+2328§Les alertes montrent chaque paiement par carte, donc l’achat d’un inconnu ne peut pas se cacher.
+2329§Épargne quelque chose {n} {jour|jours} cette semaine
+2330§Les défis d’épargne comptent : mettre de côté, arrondir, pièces dans le pot, le défi 52 semaines.
+2331§Bosse sur tes revenus {n} {jour|jours} cette semaine
+2332§Mettre des objets en vente, fixer le prix d’un service, demander un job payé, apprendre une compétence qui paie.
+2333§Fitness
+2334§Éducation
+2335§Productivité
+2336§Santé
+2337§Moyen
+2338§Difficile
+2339§Avancé
+2340§Fais {n} {pompe|pompes}
+2341§Divise-les en séries. Les pompes sur les genoux ou contre une table comptent aussi.
+2342§Fais {n} {squat|squats}
+2343§Pieds largeur d’épaules, dos droit, aussi bas que c’est confortable. Les séries, c’est bien.
+2344§Fais {n} {fente|fentes}
+2345§Chaque jambe compte pour une. Lent et contrôlé vaut mieux que rapide.
+2346§Fais {n} {jumping jack|jumping jacks}
+2347§Un moyen rapide de lancer ton cœur. Fais des pauses quand tu veux.
+2348§Tiens une planche {n} s
+2349§Additionne plusieurs tenues si besoin. Arrête si ton dos fait mal.
+2350§Combien de secondes as-tu tenu au total ?
+2351§Fais une séance de {n} min
+2352§Salle, séance à la maison, entraînement de sport : tout ce qui te fait travailler. Échauffe-toi d’abord.
+2353§Travaille un groupe musculaire {n} min
+2354§Choisis jambes, dos, pecs, bras ou gainage et fais une vraie séance.
+2355§Quel groupe musculaire as-tu travaillé ?
+2356§ex. jambes
+2357§Quels exercices as-tu faits ?
+2358§ex. squats, fentes, extensions mollets
+2359§Fais {n} min de cardio
+2360§Course, vélo, corde à sauter, natation, danse. Tu dois respirer fort mais pouvoir parler.
+2361§Va marcher {n} min
+2362§D’un bon pas, pas besoin de destination. Top aussi les jours de repos.
+2363§Étire-toi {n} min
+2364§Tiens chaque étirement 20 à 30 secondes et respire. Ça doit faire du bien, jamais mal.
+2365§Mobilité : {n} min pour hanches, dos et épaules
+2366§Cercles lents, chat-vache, ouvertures de hanches, rotations d’épaules. Des mouvements pour tous les jours.
+2367§Bats un de tes records perso, en sécurité
+2368§Plus de pompes, une planche plus longue ou un kilomètre plus rapide. La technique d’abord : une répétition de plus, c’est gagné.
+2369§Quel exercice ?
+2370§ex. pompes
+2371§Ton ancien record
+2372§Ton nouveau record
+2373§Monte {n} {étage|étages} à pied
+2374§Pas d’ascenseur aujourd’hui. Répartis-les dans la journée.
+2375§Combien d’étages as-tu montés ?
+2376§Tiens sur une jambe une minute, chaque jambe
+2377§Près d’un mur par sécurité. L’équilibre protège genoux et chevilles.
+2378§Fais du vélo {n} min
+2379§Casque sur la tête. Dehors ou sur un vélo d’appartement.
+2380§Corrige ta posture 3 fois aujourd’hui
+2381§Épaules en arrière, menton rentré, écran à hauteur des yeux. Lève-toi et fais rouler tes épaules.
+2382§Pas de grignotage inutile après 19:00
+2383§Le dîner, c’est bien, et si tu as vraiment faim, mange quelque chose de vrai. Il s’agit du grignotage machinal.
+2384§Passe {n} min sans téléphone
+2385§Mets-le dans une autre pièce. Lis, entraîne-toi, parle, réfléchis.
+2386§Première alarme, pieds par terre. Mets le téléphone à l’autre bout de la pièce si ça aide.
+2387§Fais ta tâche la plus importante avant tout divertissement
+2388§Pas de jeux, vidéos ni scroll tant que ce n’est pas fait.
+2389§Quelle était ta tâche la plus importante ?
+2390§ex. Devoirs de maths
+2391§Garde ta chambre propre aujourd’hui
+2392§Range-la une fois, puis remets les choses en place au fur et à mesure. Photo le soir.
+2393§une chambre bien rangée
+2394§Va dormir à l’heure prévue
+2395§Choisis l’heure maintenant. Coche quand tu es au lit, lumière éteinte.
+2396§Pas de réseaux sociaux pendant {n} {heure|heures}
+2397§Déconnecte-toi ou retire les apps de ton écran d’accueil un moment.
+2398§Faire une chose que tu repousses
+2399§Le mail, l’appel, le formulaire, le rangement. Commence par les deux premières minutes.

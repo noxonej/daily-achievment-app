@@ -1,0 +1,200 @@
+1400§As lojas colocam eles ali de propósito.
+1401§Sem compras por impulso: feche o app de compras
+1402§Hoje sem navegar, sem "só dando uma olhada".
+1403§Sem celular até depois do café da manhã
+1404§Lave-se, vista-se e coma antes de olhar uma tela.
+1405§Manhã sem celular: sem feeds até a escola ou o trabalho
+1406§Mensagens se precisar, sem rolar o feed.
+1407§O celular fica fora da mesa no café da manhã
+1408§Coma e acorde sem tela.
+1409§Planeje amanhã hoje à noite: escreva seu top 3
+1410§Três coisas que fariam de amanhã um bom dia.
+1411§Planeje amanhã hoje à noite: o mais difícil primeiro
+1412§Decida agora com o que vai começar.
+1413§Planeje amanhã hoje à noite: arrume a mochila
+1414§Mochila, roupas, o que precisar, tudo pronto na porta.
+1415§No máximo 45 minutos de redes sociais
+1416§Um pouco menos hoje. Confira seu tempo de tela à noite.
+1417§Redes sociais só depois das suas tarefas
+1418§Primeiro o trabalho, depois o feed, no máximo 1 hora.
+1419§No máximo 1 hora de redes sociais, nada na cama
+1420§O tempo de feed acaba antes de dormir.
+1421§Mande mensagem para um amigo com quem não fala há tempo
+1422§Um simples "como você está?" basta.
+1423§Mande algo gentil para alguém da família
+1424§Um obrigado, uma lembrança, um "tenho orgulho de você".
+1425§Mande uma mensagem de voz para alguém
+1426§Sua voz parece mais próxima que um texto.
+1427§Agradeça alguém e diga exatamente por quê
+1428§"Obrigado por me ajudar com..." vale mais que "obrigado".
+1429§Agradeça alguém que quase nunca recebe agradecimentos
+1430§Alguém da limpeza, um motorista de ônibus, um cozinheiro, um professor.
+1431§Escreva uma mensagem curta de agradecimento
+1432§Uma mensagem ou um bilhete para alguém que te ajudou.
+1433§Mais ou menos um livro por mês.
+1434§Cerca de 3 sessões por semana. Registre cada uma: academia, futebol, corrida, qualquer coisa.
+1435§Crie um hábito real de meditação este ano.
+1436§Programação, IA, edição de vídeo, vendas... 50 sessões de prática este ano.
+1437§Primeiros passos
+1438§Conclua sua primeira missão.
+1439§Começando
+1440§Conclua 25 missões.
+1441§Centurião
+1442§Conclua 100 missões.
+1443§Implacável
+1444§Conclua 500 missões.
+1445§Imparável
+1446§Conclua 1000 missões.
+1447§Lenda viva
+1448§Conclua 2500 missões.
+1449§Aquecendo
+1450§Chegue a uma sequência de 3 dias.
+1451§Uma semana forte
+1452§Chegue a uma sequência de 7 dias.
+1453§Hábito formado
+1454§Chegue a uma sequência de 30 dias.
+1455§Vontade de ferro
+1456§Chegue a uma sequência de 100 dias.
+1457§Chama de duas semanas
+1458§Chegue a uma sequência de 14 dias.
+1459§Pegando fogo
+1460§Chegue a uma sequência de 60 dias.
+1461§Chama eterna
+1462§Chegue a uma sequência de 200 dias.
+1463§Um ano inteiro
+1464§Chegue a uma sequência de 365 dias.
+1465§Dia perfeito
+1466§Conclua todas as missões diárias em um dia.
+1467§Semana impecável
+1468§Acumule 7 dias perfeitos.
+1469§Mês impecável
+1470§Acumule 30 dias perfeitos.
+1471§Perfeccionista
+1472§Acumule 100 dias perfeitos.
+1473§Limpou tudo
+1474§Termine todas as missões semanais em uma semana.
+1475§Máquina semanal
+1476§Tenha 10 semanas perfeitas.
+1477§Nível 5
+1478§Chegue ao nível 5.
+1479§Nível 10
+1480§Chegue ao nível 10.
+1481§Nível 25
+1482§Chegue ao nível 25.
+1483§Nível 50
+1484§Chegue ao nível 50.
+1485§Nível 100
+1486§Chegue ao nível 100.
+1487§Caçador de sonhos
+1488§Conclua sua primeira meta de longo prazo.
+1489§Realizador de sonhos
+1490§Conclua 5 metas de longo prazo.
+1491§Frequente
+1492§Apareça em 30 dias diferentes.
+1493§Comprometido
+1494§Apareça em 100 dias diferentes.
+1495§Um ano inteiro aqui
+1496§Apareça em 365 dias diferentes.
+1497§Focado
+1498§Foque por 60 minutos no total.
+1499§Trabalho profundo
+1500§Foque por 10 horas no total.
+1501§Estado de flow
+1502§Foque por 50 horas no total.
+1503§Mestre do foco
+1504§Foque por 166 horas no total.
+1505§Primeiros 5 km
+1506§Corra 5 km no total.
+1507§Pernas de maratona
+1508§Corra 42 km no total.
+1509§Guerreiro da estrada
+1510§Corra 250 km no total.
+1511§Clube dos mil
+1512§Corra 1000 km no total.
+1513§Poupador
+1514§Alcance uma meta de poupança.
+1515§Fazedor de dinheiro
+1516§Alcance 3 metas de poupança.
+1517§Rastreador de sono
+1518§Registre 7 noites de sono.
+1519§Bem descansado
+1520§Registre 30 noites de sono.
+1521§Autoconsciente
+1522§Registre seu humor em 14 dias.
+1523§Conheça a si mesmo
+1524§Registre seu humor em 100 dias.
+1525§Caçador de tesouros
+1526§Abra 10 baús.
+1527§Goblin do saque
+1528§Abra 50 baús.
+1529§Mente curiosa
+1530§Termine seu primeiro quiz Diário 5.
+1531§Semana afiada
+1532§Faça o Diário 5 sete dias seguidos.
+1533§Pensador
+1534§Faça o Diário 5 catorze dias seguidos.
+1535§Cinco perfeitos
+1536§Acerte todas as cinco em 10 dias.
+1537§Estudioso
+1538§Faça o Diário 5 trinta dias seguidos.
+1539§Aprendiz para a vida
+1540§Termine 50 quizzes Diário 5.
+1541§Sábio
+1542§Faça o Diário 5 sessenta dias seguidos.
+1543§Mente brilhante
+1544§Faça o Diário 5 cem dias seguidos.
+1545§Sequências
+1546§Quiz
+1547§Perfeição
+1548§Níveis
+1549§Metas
+1550§Constância
+1551§Vida
+1552§Mente
+1553§Social
+1554§Aprendizado
+1555§Finanças
+1556§Criatividade
+1557§Correria
+1558§Disciplina
+1559§Confiança
+1560§Carreira
+1561§Personalizadas
+1562§Autocuidado
+1563§Leia 3 capítulos do seu livro nesta semana
+1564§Algumas páginas toda noite te levam lá.
+1565§Leia vários capítulos e conte para alguém
+1566§Explicar o que você leu faz fixar.
+1567§Leia 3 capítulos e anote a melhor ideia
+1568§Uma linha por capítulo: do que você vai lembrar?
+1569§Faxina no quarto: embaixo da cama também
+1570§Os lugares que você costuma pular. Chão, cantos, prateleiras.
+1571§Faxina completa e se livre de 10 coisas
+1572§Limpe direito e doe ou jogue fora 10 coisas que nunca usa.
+1573§Faxina na mesa e na mochila
+1574§Cada gaveta, cada bolso. Comece a próxima semana renovado.
+1575§Encontre um amigo pessoalmente nesta semana
+1576§Não só mensagens: uma caminhada, um jogo, comer juntos.
+1577§Ligue para alguém da família por 10 minutos
+1578§Um avô, uma tia, um primo. Pergunte sobre a semana deles.
+1579§Reconecte-se com alguém com quem perdeu contato
+1580§Um amigo de uma turma ou time antigo. Só diga oi.
+1581§Planeje a próxima semana: escolha suas 3 grandes vitórias
+1582§O que faria a próxima semana ser ótima? Anote.
+1583§Planeje a próxima semana: coloque os treinos na agenda
+1584§Escolha dias e horários agora, para não ter que decidir depois.
+1585§Planeje a próxima semana: primeiro olhe para trás
+1586§O que deu certo nesta semana, o que não deu, e então planeje a próxima.
+1587§Treinar 3 vezes: experimente um exercício novo
+1588§Três treinos, e um deles com algo que você nunca fez.
+1589§Treinar 3 vezes: um ao ar livre
+1590§Uma corrida, um treino no parque, um esporte. Ar fresco conta.
+1591§Treinar 3 vezes, uma com um amigo
+1592§Treinar junto é mais divertido e mais difícil de faltar.
+1593§Converse com alguém com quem nunca fala
+1594§Na escola, no trabalho ou no treino. Uma pergunta basta.
+1595§Tente algo em que você é ruim
+1596§Um esporte novo, um instrumento, uma habilidade. Ser iniciante é coragem.
+1597§Fale uma vez na frente de um grupo
+1598§Uma pergunta na aula, uma ideia no treino, uma fala curta.
+1599§Corra 5 km nesta semana em 2 corridas ou mais

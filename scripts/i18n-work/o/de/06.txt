@@ -1,0 +1,200 @@
+1200§M
+1201§T
+1202§W
+1203§F
+1204§S
+1205§Du hast diese Aktivität heute schon in einer anderen Quest gemacht: Sie zählt nur einmal.
+1206§Heute schon erledigt · 0 XP
+1207§Per Foto bewiesen
+1208§{0} Min geschafft
+1209§Gelernt
+1210§Beantwortet
+1211§Ohne Beweis abgehakt: zählt für deine Serie, keine XP.
+1212§Kein Beweis · 0 XP
+1213§Timer läuft
+1214§Leicht
+1215§Gut
+1216§Hart
+1217§Quest abschließen
+1218§Beweis nötig: {0}
+1219§Kurzer Check-in
+1220§Check-in: {0}
+1221§Deine Schritte füllen diese Quest von selbst. Schalte das Schrittzählen auf der Questkarte ein oder verbinde Apple Health.
+1222§Haken entfernen
+1223§Ohne Beweis geschafft? Hak es ab (Serie bleibt, keine XP)
+1224§Etwas Neues gelernt
+1225§Die XP gehören dir, einmal heute. Morgen kommt die nächste.
+1226§{0} Minuten geschafft.
+1227§Foto geprüft.
+1228§Antworten gespeichert.
+1229§Harte zählen gefühlt doppelt. Gut gemacht.
+1230§Gute Arbeit.
+1231§Erledigt.
+1232§Die XP gehören dir, einmal heute.
+1233§Fertig? Wie lief's?
+1234§Wie lief's?
+1235§Tippe zum Abschließen · +{0} XP
+1236§Einen {0}-Min-Timer?
+1237§Haken weg
+1238§Öffnet um {0}:00
+1239§Geschafft
+1240§Zeit ist um
+1241§Weiter so
+1242§Pausiert
+1243§{0} Minuten
+1244§Timer starten
+1245§Pause
+1246§Fortsetzen
+1247§Du kannst das schließen oder dein Handy sperren. Der Timer läuft weiter.
+1248§Fertig!
+1249§Abschließen · +{0} XP
+1250§Schritt 1 von 2 · Lesen
+1251§Lies gut: Die Punkte verschwinden, wenn die Frage kommt.
+1252§Lesen… {0}
+1253§Gelesen: frag mich
+1254§Schritt 2 von 2 · Aus dem Gedächtnis
+1255§Wähle eine · +{0} XP
+1256§Richtig! +{0} XP
+1257§Lektion nochmal ansehen
+1258§Lies die Punkte nochmal und versuch es erneut (halbe XP).
+1259§Nochmal lesen und wiederholen
+1260§Ziel: {0}
+1261§Dieses Foto zeigt {0} nicht deutlich mit deinem Handzeichen. Versuch es nochmal.
+1262§Zeige: 
+1263§und auf demselben Foto deine Hand, die zeigt: 
+1264§Dein Beweisfoto
+1265§Foto wird auf deinem Handy geprüft…
+1266§Wir schauen, was auf dem Foto ist…
+1267§Sieht gut aus. Gezählt!
+1268§Neues Foto machen
+1269§Foto machen
+1270§Mach es jetzt mit der Kamera. Die Bild-KI prüft eine kleine Kopie auf das Ergebnis und dein Handzeichen und löscht sie dann. Nur ein klares Ja gibt XP. Das einzige Vorschaubild bleibt auf deinem Handy.
+1271§Schlag ein Buch auf und tauche eine Weile darin ein.
+1272§Tagebuch
+1273§Schreib ein paar Zeilen über deinen Tag, deine Gedanken oder Pläne.
+1274§10 Minuten meditieren
+1275§Sitz ruhig und atme. Mach den Kopf frei.
+1276§Beweg dich
+1277§Training, Spaziergang, Dehnen — 20 Minuten Bewegung.
+1278§2 l Wasser trinken
+1279§Trink über den Tag verteilt genug.
+1280§Dankbarkeit x3
+1281§Schreib drei Dinge auf, für die du heute dankbar bist.
+1282§Kein Junkfood
+1283§Heute kein Junk — gib deinem Körper guten Treibstoff.
+1284§Räum deinen Platz auf
+1285§Nimm dir 10 Minuten, um Zimmer oder Schreibtisch aufzuräumen.
+1286§Mehrere Buchkapitel lesen
+1287§Komm in einem Buch richtig voran — mehrere Kapitel tief.
+1288§Gründlich putzen
+1289§Richtig putzen, nicht nur aufräumen — Böden, Flächen, alles.
+1290§Melde dich bei jemandem
+1291§Ruf einen Freund oder ein Familienmitglied an, das dir wichtig ist, oder triff dich.
+1292§Nächste Woche planen
+1293§Schau, wie diese Woche lief, und setz deine Ziele für die nächste.
+1294§3-mal trainieren
+1295§Schaff diese Woche drei richtige Trainings.
+1296§Raus aus der Komfortzone
+1297§Tu etwas Neues oder Gruseliges — groß oder klein.
+1298§8.000 Schritte gehen
+1299§Zählt von selbst, solange Squzo offen ist. Synchronisiere Apple Health für jeden Schritt deines Tages.
+1300§Diese Woche 5 km laufen
+1301§Zeichne Läufe per GPS in der App auf oder trage einen Laufbandlauf von Hand ein.
+1302§Jeder Stil zählt — geführte App, stilles Atmen, ein Body-Scan, sogar ein langsamer achtsamer Spaziergang. Es gibt hier keine „richtige“ Technik, nur dass du wirklich innegehalten hast und 10 Minuten präsent warst.
+1303§Das ist absichtlich breit: Fitnessstudio, Spaziergang, Yoga, Tanzen in der Küche, ein Sport — alles, was dich etwa 20 Minuten bewegt. Pass es an deine eigene Fitness und an das an, was dein Körper kann, nicht an fremde Maßstäbe.
+1304§2 l sind ein grober Richtwert, keine ärztliche Vorgabe — passe ihn an deine Körpergröße, Aktivität und das Klima an. Andere ungesüßte Getränke (Tee, Sprudel) können ruhig mitzählen, wenn du es so festhältst.
+1305§Bewusst offen gelassen, denn „Junk“ bedeutet je nach Ernährung etwas anderes — Keto, vegan, Carnivore, ganz ohne Regeln oder etwas ärztlich Verordnetes. Leg es selbst fest: Meist heißt das, die Dinge wegzulassen, die DU für stark verarbeitet, bequem oder nicht im Plan hältst, keine universelle Liste. Passt das nicht zu deiner Ernährung, bearbeite die Quest oder schalte sie unter Verwalten aus — sie soll helfen, nicht kontrollieren.
+1306§2,5 l Wasser trinken
+1307§Heute etwas mehr als sonst. Halt eine Flasche griffbereit.
+1308§3 l Wasser trinken
+1309§Großer Wassertag. Fang morgens mit zwei Gläsern an.
+1310§5 Minuten meditieren
+1311§Heute eine kurze. Fünf ruhige Minuten zählen auch.
+1312§2 × 5 Minuten meditieren
+1313§Einmal morgens, einmal abends.
+1314§15 Minuten meditieren
+1315§Heute länger sitzen. Nutz das Atem-Tool, wenn es hilft.
+1316§10 Seiten lesen
+1317§Ein leichter Lesetag. Zehn gute Seiten.
+1318§25 Seiten lesen
+1319§Tauch heute richtig in dein Buch ein.
+1320§20 Minuten lesen
+1321§Stell einen Timer und lies, bis er klingelt.
+1322§30 Minuten bewegen
+1323§Eine längere Einheit: Fitnessstudio, Sport, ein langer Spaziergang oder eine Radtour.
+1324§Dehnen und Mobilität, 15 Minuten
+1325§Leichter Tag: lockere Hüften, Rücken und Schultern.
+1326§25 Minuten draußen spazieren
+1327§Frische Luft und Tageslicht, kein Laufen nötig.
+1328§7.000 Schritte gehen
+1329§Ein etwas leichterer Schritttag. Trag die heutigen Schritte von deinem Handy ein.
+1330§10.000 Schritte gehen
+1331§Ein großer Gehtag. Nimm überall den längeren Weg.
+1332§Eine Schublade oder ein Regal aufräumen
+1333§Kleiner Platz, echter Unterschied.
+1334§Schreibtisch komplett freiräumen
+1335§Nur was du brauchst, bleibt drauf.
+1336§Dankbarkeit x5
+1337§Heute fünf Dinge, groß oder klein.
+1338§Zu jeder Mahlzeit Obst und Gemüse essen
+1339§Füge Gutes hinzu, statt nur Schlechtes wegzulassen.
+1340§Heute keine süßen Getränke
+1341§Stattdessen Wasser, Tee oder Milch.
+1342§Tagebuch: Was hast du heute gelernt?
+1343§Schreib ein paar Zeilen über eine Sache, die du gelernt hast.
+1344§Tagebuch: Worauf bist du stolz?
+1345§Ein paar Zeilen über etwas, das du gut gemacht hast.
+1346§Kein-Geld-Tag: Wünsche warten bis morgen
+1347§Heute nur echter Bedarf. Schreib auf, was du kaufen wolltest.
+1348§Öffne heute keine Shopping-App
+1349§Kein Stöbern, kein Warenkorb, kein „nur mal schauen“. Gib nichts aus.
+1350§Gib nichts aus: Finde gratis Spaß
+1351§Ein Spaziergang, ein Spiel zu Hause, Freunde zu Besuch. Spaß ohne Bezahlen.
+1352§Null-Ausgaben-Tag: Nutze, was du schon hast
+1353§Snacks von zu Hause, deine eigene Flasche, was in deinem Zimmer ist.
+1354§Kein-Geld-Tag: keine Snacks oder Getränke kaufen
+1355§Kleine Käufe summieren sich am schnellsten. Bring sie von zu Hause mit.
+1356§Leg heute 1 € (oder dein Kleingeld) zurück
+1357§Ein Glas oder dein Sparkonto. Klein und jeden Tag gewinnt.
+1358§Spar den Preis von etwas, das du nicht gekauft hast
+1359§Auf ein Getränk oder einen Snack verzichtet? Schieb das Geld aufs Sparkonto.
+1360§Spar etwas vor dem Mittagessen
+1361§Mach es früh, bevor der Tag voll wird.
+1362§Zahl heute etwas auf dein Sparziel ein
+1363§Schon 1 € bewegt den Balken. Sieh ihm im Geld-Tab beim Wachsen zu.
+1364§Aufrunden: Spar heute dein Kleingeld
+1365§3,40 ausgegeben? Spar die 0,60. Münzen zählen.
+1366§Unter meinem Limit bleiben: vor jedem Kauf prüfen
+1367§Öffne den Geld-Tab, bevor du irgendetwas bezahlst.
+1368§Unter meinem Limit bleiben und jeden Euro notieren
+1369§Schreib heute alles auf, wofür du Geld ausgibst.
+1370§Ein Fünftel meines Tageslimits übrig lassen
+1371§Gib heute weniger als 80 % deines Limits aus.
+1372§Unter meinem Limit bleiben: „brauchen oder wollen?“ fragen
+1373§Frag dich vor jedem Kauf. Wünsche können warten.
+1374§Mit Plan unter meinem Limit bleiben
+1375§Entscheide morgens, wofür du Geld ausgibst, und halte dich daran.
+1376§Eine Geldlektion lernen: Zinseszins
+1377§Wie Geld mit der Zeit Geld verdient. Geld → Tipps kann helfen.
+1378§Eine Geldlektion lernen: Bedarf vs. Wünsche
+1379§Sortiere 5 Dinge, die du zuletzt gekauft hast, in Bedarf und Wünsche.
+1380§Eine Geldlektion lernen: was Inflation macht
+1381§Warum alles jedes Jahr teurer wird und was das fürs Sparen heißt.
+1382§Eine Geldlektion lernen: ein Notgroschen
+1383§Was das ist und wie viele Monatskosten man dort zurücklegt.
+1384§Eine Geldlektion lernen: wie Steuern funktionieren
+1385§Wohin Steuern gehen und warum dein Lohn niedriger ist als der Preis deiner Arbeit.
+1386§Eine Geldlektion lernen: ein Budget
+1387§Geld rein, Geld raus, was übrig bleibt. Probier die 50/30/20-Idee.
+1388§Spar heute 1 € oder mehr
+1389§Ein Glas oder dein Sparkonto. Die Gewohnheit zählt am meisten.
+1390§Auf einen Snack verzichtet? Schieb das Geld aufs Sparkonto.
+1391§Notier heute jeden ausgegebenen Euro
+1392§Schreib jeden auf, auch die kleinen.
+1393§Notier heute deine Ausgaben und rechne abends zusammen
+1394§Eine Summe für den Tag. War es mehr als gedacht?
+1395§Notier heute deine Ausgaben: Bedarf und Wünsche markieren
+1396§Schreib ein B oder ein W neben jede Ausgabe.
+1397§Keine Spontankäufe: erst 24 Stunden warten
+1398§Willst du etwas? Schreib es auf und entscheide morgen.
+1399§Keine Spontankäufe: an den Snacks an der Kasse vorbeigehen

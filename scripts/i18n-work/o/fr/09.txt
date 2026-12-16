@@ -1,0 +1,200 @@
+1800§Regarde l’onglet Argent avant d’acheter.
+1801§Apprendre une leçon d’argent
+1802§Argent → Astuces a une nouvelle leçon chaque jour.
+1803§Vendre ou donner 3 choses que tu n’utilises pas
+1804§Moins de bazar, peut-être un peu d’argent.
+1805§Gagner un peu d’argent
+1806§Un petit job, une vente, une compétence pour laquelle on te paie.
+1807§Résilier un abonnement inutilisé
+1808§Regarde Argent → Factures et abonnements.
+1809§Rangement de 10 minutes
+1810§Mets un minuteur et nettoie jusqu’à ce qu’il sonne.
+1811§Aider à la maison sans qu’on te le demande
+1812§Vaisselle, poubelles, courses.
+1813§Ranger ton bureau
+1814§Espace dégagé, tête dégagée.
+1815§Cuisiner un repas toi-même
+1816§Un vrai, avec des ingrédients.
+1817§Regarder une leçon au lieu d’une vidéo au hasard
+1818§Une vidéo éducative sur un sujet que tu veux apprendre.
+1819§Apprendre 10 nouveaux mots
+1820§Dans n’importe quelle langue que tu apprends.
+1821§Dessiner ou designer quelque chose
+1822§15 minutes, crée, c’est tout.
+1823§Construire un petit projet
+1824§Code, bricolage, vidéo, musique. Sors un truc minuscule.
+1825§Apprendre quelque chose à quelqu’un
+1826§L’expliquer est le meilleur moyen de vraiment l’apprendre.
+1827§Appeler un grand-parent ou un proche
+1828§Ça leur fera plus plaisir que tu ne crois.
+1829§Dire merci à quelqu’un
+1830§À voix haute, et sincèrement.
+1831§Faire une gentillesse à un inconnu
+1832§Tenir une porte, aider à porter, faire un compliment.
+1833§Marcher après le dîner
+1834§10 minutes dehors aident le sommeil et la digestion.
+1835§20 jumping jacks par heure assise
+1836§Réveille ton corps entre les longues périodes assises.
+1837§Corriger ta posture 3 fois
+1838§Épaules en arrière, écran à hauteur des yeux. Vérifie de temps en temps.
+1839§Faire 15 minutes de yoga
+1840§N’importe quelle vidéo ou routine qui te plaît.
+1841§Boire 8 verres d’eau
+1842§Touche un verre chaque fois que tu en bois un.
+1843§Aller quelque part à vélo ou en skate
+1844§Laisse le bus ou la voiture pour un trajet.
+1845§Faire une rando ou une longue marche
+1846§Une heure ou plus dans la verdure.
+1847§Cuisiner un dîner sain
+1848§Protéines, légumes, vrais ingrédients.
+1849§Passer le fil dentaire
+1850§Le dentiste le remarquera.
+1851§Écrire une inquiétude, puis la laisser partir
+1852§Sors-la de ta tête et mets-la sur papier.
+1853§5 minutes de silence
+1854§Pas de musique, pas de téléphone. Assieds-toi et observe.
+1855§Téléphone dans une autre pièce pendant 1 heure
+1856§Loin des yeux, loin du cœur.
+1857§Une seule tâche pendant 25 minutes
+1858§Un onglet, une tâche, un minuteur.
+1859§Cite 3 choses dont tu es fier cette semaine
+1860§Grandes ou minuscules, elles comptent toutes.
+1861§Ne plus suivre 5 comptes qui te font te sentir mal
+1862§Ton fil devrait te tirer vers le haut.
+1863§Routine de soin de la peau
+1864§Nettoyer, hydrater, crème solaire le matin.
+1865§Prendre la lumière du soleil dans la première heure
+1866§10 minutes de lumière du jour règlent ton horloge interne.
+1867§Écouter une chanson que tu adores, vraiment
+1868§Casque, yeux fermés, rien d’autre.
+1869§S’offrir une soirée calme
+1870§Douche chaude, thé, un livre. Recharge-toi exprès.
+1871§Changer tes draps
+1872§Draps propres, meilleur sommeil.
+1873§Un livre, pas un fil d’actu.
+1874§Écouter un épisode de podcast qui t’apprend quelque chose
+1875§En marchant ou dans le bus.
+1876§Écrire 3 choses apprises aujourd’hui
+1877§Les écrire les fait rester.
+1878§S’entraîner à la dactylo 10 minutes
+1879§Une compétence que tu utiliseras tous les jours toute ta vie.
+1880§Apprendre à coder 30 minutes
+1881§Les cours gratuits sont partout. Construis un petit truc.
+1882§Finir un livre
+1883§Un livre entier, du début à la fin.
+1884§Bosser 30 minutes sur ton projet perso
+1885§De petits pas chaque jour finissent par faire quelque chose de réel.
+1886§Mettre à jour ton CV ou portfolio
+1887§Ajoute une chose que tu as faite ou apprise.
+1888§Contacter quelqu’un dont tu peux apprendre
+1889§Un message à une personne dont tu admires le travail.
+1890§Écrire 3 idées de business
+1891§Des problèmes que les gens paieraient pour résoudre.
+1892§Comparer les prix avant d’acheter
+1893§Regarde au moins 2 endroits pour tout ce qui dépasse un petit montant.
+1894§Apporter à manger de la maison
+1895§N’achète ni déjeuner ni snacks aujourd’hui.
+1896§Mettre de côté 10 % de tout l’argent que tu reçois
+1897§Paie-toi d’abord, à chaque fois.
+1898§Apprendre une chose sur l’investissement
+1899§C’est quoi un fonds indiciel ? Les intérêts composés ? Cherche une notion.
+1900§Remettre les choses à leur place
+1901§Cinq minutes de remise en ordre avant de dormir.
+1902§Préparer ton sac et tes vêtements ce soir
+1903§Un matin calme commence la veille au soir.
+1904§Se réveiller à la même heure
+1905§Même le week-end. Ton corps adore le rythme.
+1906§Faire le tri dans ta galerie photo
+1907§Supprime 50 photos que tu ne regarderas jamais.
+1908§Arroser tes plantes
+1909§Ou prends ta première.
+1910§Planifier ta semaine le dimanche
+1911§Ouvre l’onglet Plan et prépare les jours à venir.
+1912§Demander à quelqu’un comment il va vraiment
+1913§Et écouter vraiment la réponse.
+1914§Passer du temps en famille sans téléphone
+1915§Un repas, une balade, un jeu.
+1916§Écrire un petit mot à un ami
+1917§Dis-lui pourquoi tu es content qu’il soit là.
+1918§Prendre une belle photo
+1919§Cherche la lumière, la couleur ou quelque chose de drôle.
+1920§Écrire une nouvelle ou un poème
+1921§Dix lignes suffisent.
+1922§Faire une playlist selon ton humeur
+1923§Dix chansons qui collent à ce que tu ressens maintenant.
+1924§Apprendre une compétence financière 15 minutes
+1925§Budget, bases de l’investissement, impôts, fonctionnement des prêts. Les petites leçons s’additionnent.
+1926§Épargner quelque chose aujourd’hui, même 1
+1927§L’habitude compte plus que le montant.
+1928§Vendre ou donner une chose que tu n’utilises pas
+1929§Moins de bazar, peut-être un peu d’argent.
+1930§Bosser 30 minutes sur ton propre projet
+1931§Une app, une chaîne, une boutique, de l’art. Quelque chose à toi.
+1932§Apprendre 10 mots d’une langue
+1933§Utilise une app ou des cartes mémoire. Dis-les à voix haute.
+1934§Apprendre à quelqu’un ce que tu as appris
+1935§L’expliquer est le meilleur moyen de vraiment le maîtriser.
+1936§Regarder une vidéo qui t’apprend quelque chose
+1937§Science, histoire, une compétence. Puis écris une chose apprise.
+1938§Première heure sans téléphone
+1939§Commence la journée avec tes propres pensées, pas ton fil.
+1940§Utilise le Temps d’écran de ton téléphone pour fixer une limite.
+1941§Faire une chose que tu repousses
+1942§Le mail, l’appel, la corvée. Fais-la en premier.
+1943§5 minutes de respiration lente
+1944§Ouvre Respirer dans Aujourd’hui et suis le cercle.
+1945§Prendre 10 minutes de lumière le matin
+1946§T’aide à mieux dormir ce soir et à te sentir réveillé maintenant.
+1947§Petit-déjeuner avec des protéines
+1948§Œufs, yaourt, noix, haricots. Te garde rassasié et concentré.
+1949§Cuisiner un repas sain
+1950§Apprends une vraie recette à la fois.
+1951§Faire 3 séries de squats
+1952§15 chacune. Des jambes solides te portent toute ta vie.
+1953§Tenir une planche 1 minute
+1954§Découpe-la si besoin.
+1955§Bien se brosser les dents et passer le fil
+1956§Deux minutes complètes, puis le fil.
+1957§Vaisselle, poubelles, lessive. Repère ce qu’il y a à faire.
+1958§Faire une gentillesse à un inconnu
+1959§Tenir une porte, aider à porter quelque chose, remercier vraiment.
+1960§Dix minutes comptent beaucoup pour eux.
+1961§Un camarade, un voisin, quelqu’un à la salle.
+1962§Écrire 3 objectifs pour cette année
+1963§Regarde-les quand tu te sens perdu.
+1964§Pratiquer un instrument 20 minutes
+1965§Lent et juste vaut mieux que rapide et bâclé.
+1966§Dessiner 15 minutes
+1967§Recopie ce que tu vois. Tu progresses à chaque fois.
+1968§Faire une heure de bénévolat
+1969§Une banque alimentaire, un refuge pour animaux, un ramassage de déchets.
+1970§Faire une vente ou une offre
+1971§Propose un produit, un service ou une compétence à une personne.
+1972§Étudier une entreprise que tu admires
+1973§Comment gagnent-ils de l’argent ? Qui paie, et pourquoi ?
+1974§Écrire 1 problème que les gens paieraient pour régler
+1975§Chaque business commence par un problème que quelqu’un déteste.
+1976§Répéter un pitch de vente à voix haute
+1977§60 secondes : ce que tu proposes, pour qui, pourquoi maintenant.
+1978§Publier un contenu
+1979§Une vidéo, une photo, une astuce. Construire en public crée une audience.
+1980§Demander à 3 personnes ce qui les bloque
+1981§Les meilleures idées de business viennent de l’écoute.
+1982§Gagner tes 10 premiers cette semaine
+1983§Laver une voiture, donner des cours, vendre de vieux trucs, monter une vidéo.
+1984§Sortir un petit truc
+1985§Une page, un design, une fiche produit. Fait vaut mieux que parfait.
+1986§Apprendre une compétence bien payée 30 minutes
+1987§Code, vente, montage, design, rédaction.
+1988§Réseau : écris à une personne de ton domaine
+1989§Un message court et honnête. Pose une bonne question.
+1990§Regarder 3 personnes dans les yeux et dire bonjour
+1991§Caissier, voisin, camarade. De petites répétitions construisent la confiance.
+1992§Prendre la parole une fois
+1993§Donne ton avis dans un groupe, même si ta voix tremble.
+1994§T’enregistrer en train de parler 1 minute
+1995§Regarde-le ensuite. Gênant au début, puissant après une semaine.
+1996§Te tenir droit 2 minutes
+1997§Épaules en arrière, menton haut, respiration lente. Avant tout ce qui fait peur.
+1998§Faire une chose qui te fait un peu peur
+1999§Demande, essaie, présente-toi. La zone de confort grandit quand tu en sors.

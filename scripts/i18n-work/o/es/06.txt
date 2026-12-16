@@ -1,0 +1,200 @@
+1200§M
+1201§T
+1202§W
+1203§F
+1204§S
+1205§Ya hiciste esta actividad hoy en otra misión: cuenta una sola vez.
+1206§Ya hecho hoy · 0 XP
+1207§Probado con foto
+1208§{0} min hechos
+1209§Aprendido
+1210§Respondido
+1211§Marcado sin prueba: cuenta para tu racha, sin XP.
+1212§Sin prueba · 0 XP
+1213§Temporizador en marcha
+1214§Fácil
+1215§Bien
+1216§Difícil
+1217§Completar misión
+1218§Se necesita prueba: {0}
+1219§Registro rápido
+1220§Registro: {0}
+1221§Tus pasos llenan esta misión solos. Activa el conteo de pasos en la tarjeta de la misión o conecta Apple Health.
+1222§Desmarcar
+1223§¿Lo hiciste sin prueba? Márcalo (mantiene tu racha, sin XP)
+1224§Aprendí algo nuevo
+1225§Los XP son tuyos, una vez hoy. Mañana llega otra.
+1226§{0} minutos hechos.
+1227§Foto revisada.
+1228§Respuestas guardadas.
+1229§Las difíciles cuentan doble en espíritu. Bien hecho.
+1230§Buen trabajo.
+1231§Hecho.
+1232§Los XP son tuyos, una vez hoy.
+1233§¿Listo? ¿Cómo te fue?
+1234§¿Cómo te fue?
+1235§Toca una para terminar · +{0} XP
+1236§¿Quieres un temporizador de {0} min?
+1237§Desmarcar
+1238§Se abre a las {0}:00
+1239§Lo hice
+1240§Se acabó el tiempo
+1241§Sigue así
+1242§En pausa
+1243§{0} minutos
+1244§Iniciar temporizador
+1245§Pausa
+1246§Reanudar
+1247§Puedes cerrar esto o bloquear el móvil. El temporizador sigue.
+1248§¡Hecho!
+1249§Completar · +{0} XP
+1250§Paso 1 de 2 · Lee
+1251§Léelo bien: los puntos se ocultan cuando llega la pregunta.
+1252§Leyendo… {0}
+1253§Ya lo leí: pregúntame
+1254§Paso 2 de 2 · De memoria
+1255§Elige una · +{0} XP
+1256§¡Correcto! +{0} XP
+1257§Ver la lección otra vez
+1258§Lee los puntos otra vez e inténtalo de nuevo (mitad de XP).
+1259§Releer y reintentar
+1260§Meta: {0}
+1261§Esta foto no muestra claramente {0} con tu señal de mano. Inténtalo otra vez.
+1262§Muestra: 
+1263§y en la misma foto, tu mano mostrando 
+1264§Tu foto de prueba
+1265§Revisando la foto en tu móvil…
+1266§Mirando qué hay en la foto…
+1267§Se ve bien. ¡Contado!
+1268§Hacer otra foto
+1269§Hacer una foto
+1270§Hazla ahora con la cámara. La IA de imágenes revisa una copia pequeña buscando el resultado y tu señal de mano, y luego la borra. Solo un sí claro da XP. Tu móvil guarda la única miniatura.
+1271§Abre un libro y piérdete en él un rato.
+1272§Diario
+1273§Escribe unas líneas sobre tu día, tus ideas o tus planes.
+1274§Meditar 10 minutos
+1275§Siéntate en calma y respira. Despeja la mente.
+1276§Mueve el cuerpo
+1277§Entreno, paseo, estiramientos — 20 minutos de movimiento.
+1278§Bebe 2 L de agua
+1279§Mantente hidratado durante el día.
+1280§Gratitud x3
+1281§Anota tres cosas por las que estás agradecido hoy.
+1282§Nada de comida basura
+1283§Hoy sin basura — dale buen combustible a tu cuerpo.
+1284§Ordena tu espacio
+1285§Dedica 10 minutos a ordenar tu cuarto o tu escritorio.
+1286§Lee varios capítulos
+1287§Avanza de verdad en un libro — varios capítulos.
+1288§Limpieza a fondo
+1289§Una limpieza de verdad, no solo ordenar — suelos, superficies, todo.
+1290§Conecta con alguien
+1291§Llama o queda con un amigo o familiar que te importe.
+1292§Planifica la próxima semana
+1293§Repasa cómo fue esta semana y fija tus metas para la siguiente.
+1294§Entrena 3 veces
+1295§Haz tres entrenos de verdad esta semana.
+1296§Sal de tu zona de confort
+1297§Haz algo nuevo o que te dé miedo — grande o pequeño.
+1298§Camina 8.000 pasos
+1299§Cuenta solo mientras Squzo está abierto. Sincroniza Apple Health para contar cada paso del día.
+1300§Corre 5 km esta semana
+1301§Registra carreras con GPS en la app o añade una carrera en cinta a mano.
+1302§Vale cualquier estilo — app guiada, respiración en silencio, un escaneo corporal, incluso un paseo lento y consciente. Aquí no hay técnica «correcta», solo que de verdad paraste y estuviste presente 10 minutos.
+1303§Es amplio a propósito: gimnasio, paseo, yoga, bailar en la cocina, un deporte — cualquier cosa que te mueva unos 20 minutos. Ajústalo a tu nivel y a lo que tu cuerpo puede hacer, no al estándar de otro.
+1304§2 L es una guía aproximada, no una receta médica — súbela o bájala según tu tamaño, actividad y clima. Otras bebidas sin azúcar (té, agua con gas) pueden contar si así lo registras.
+1305§Se deja abierto a propósito, porque «basura» significa cosas distintas según la dieta que sigas — keto, vegana, carnívora, sin restricciones o algo recetado por un médico. Defínelo tú: normalmente es saltarte lo que TÚ consideras ultraprocesado, de poco esfuerzo o fuera de tu plan, no una lista universal. Si no encaja con tu dieta, edita la misión o apágala en Gestionar — está para ayudarte, no para vigilarte.
+1306§Bebe 2,5 L de agua
+1307§Hoy un poco más de lo normal. Ten una botella cerca.
+1308§Bebe 3 L de agua
+1309§Gran día de agua. Empieza con dos vasos por la mañana.
+1310§Meditar 5 minutos
+1311§Hoy una corta. Cinco minutos de calma también cuentan.
+1312§Meditar 2 × 5 minutos
+1313§Una vez por la mañana y otra por la noche.
+1314§Meditar 15 minutos
+1315§Hoy una sesión más larga. Usa la herramienta Respirar si te ayuda.
+1316§Lee 10 páginas
+1317§Un día de lectura ligero. Diez buenas páginas.
+1318§Lee 25 páginas
+1319§Métete de lleno en tu libro hoy.
+1320§Lee 20 minutos
+1321§Pon un temporizador y lee hasta que suene.
+1322§Muévete 30 minutos
+1323§Una sesión más larga: gimnasio, deporte, un paseo largo o en bici.
+1324§Estiramientos y movilidad, 15 minutos
+1325§Día suave: suelta caderas, espalda y hombros.
+1326§Pasea al aire libre 25 minutos
+1327§Aire fresco y luz del día, no hace falta correr.
+1328§Camina 7.000 pasos
+1329§Un día de pasos un poco más fácil. Introduce los pasos de hoy desde tu móvil.
+1330§Camina 10.000 pasos
+1331§Gran día de caminar. Toma el camino largo a todas partes.
+1332§Ordena un cajón o un estante
+1333§Espacio pequeño, diferencia real.
+1334§Despeja tu escritorio por completo
+1335§Solo se queda lo que necesitas.
+1336§Gratitud x5
+1337§Cinco cosas hoy, grandes o pequeñas.
+1338§Come una fruta y una verdura en cada comida
+1339§Añade lo bueno en vez de solo quitar lo malo.
+1340§Hoy sin bebidas azucaradas
+1341§Agua, té o leche en su lugar.
+1342§Diario: ¿qué aprendiste hoy?
+1343§Escribe unas líneas sobre una cosa que aprendiste.
+1344§Diario: ¿de qué estás orgulloso?
+1345§Unas líneas sobre algo que hiciste bien.
+1346§Día sin gastos: los caprichos esperan a mañana
+1347§Hoy solo necesidades reales. Apunta lo que querías comprar.
+1348§No abras ninguna app de compras hoy
+1349§Nada de mirar, nada de carritos, nada de «solo mirar». No gastes nada.
+1350§No gastes nada: busca diversión gratis
+1351§Un paseo, un juego en casa, amigos de visita. Diversión sin pagar.
+1352§Día de gasto cero: usa lo que ya tienes
+1353§Snacks de casa, tu propia botella, lo que hay en tu cuarto.
+1354§Día sin gastos: no compres snacks ni bebidas
+1355§Las compras pequeñas suman más rápido. Tráelas de casa.
+1356§Guarda hoy 1 € (o tus monedas) en ahorros
+1357§Un bote o tu cuenta de ahorro. Poco y cada día gana.
+1358§Ahorra el precio de algo que no compraste
+1359§¿Te saltaste una bebida o un snack? Pasa ese dinero a ahorros.
+1360§Ahorra algo antes de comer
+1361§Hazlo temprano, antes de que el día se complique.
+1362§Añade algo a tu meta de ahorro hoy
+1363§Hasta 1 € mueve la barra. Mírala crecer en la pestaña Dinero.
+1364§Redondea: ahorra el cambio de hoy
+1365§¿Gastaste 3,40? Ahorra los 0,60. Las monedas cuentan.
+1366§No pasar de mi límite: revisa antes de cada compra
+1367§Abre la pestaña Dinero antes de pagar cualquier cosa.
+1368§No pasar de mi límite y anotar cada euro
+1369§Apunta cada cosa en la que gastes hoy.
+1370§Dejar sin gastar una quinta parte de mi límite diario
+1371§Gasta menos del 80 % de tu límite hoy.
+1372§No pasar de mi límite: pregunta «¿lo necesito o lo quiero?»
+1373§Antes de cada compra, pregúntatelo. Los caprichos pueden esperar.
+1374§No pasar de mi límite con un plan
+1375§Decide por la mañana en qué gastarás dinero y cúmplelo.
+1376§Aprende una lección de dinero: interés compuesto
+1377§Cómo el dinero genera dinero con el tiempo. Dinero → Consejos puede ayudar.
+1378§Aprende una lección de dinero: necesidades vs caprichos
+1379§Clasifica 5 cosas que compraste hace poco en necesidades y caprichos.
+1380§Aprende una lección de dinero: qué hace la inflación
+1381§Por qué todo cuesta más cada año y qué significa para tus ahorros.
+1382§Aprende una lección de dinero: un fondo de emergencia
+1383§Qué es y cuántos meses de gastos se suelen guardar en él.
+1384§Aprende una lección de dinero: cómo funcionan los impuestos
+1385§A dónde van los impuestos y por qué tu sueldo es menor que el precio de tu trabajo.
+1386§Aprende una lección de dinero: un presupuesto
+1387§Dinero que entra, dinero que sale, lo que queda. Prueba la idea 50/30/20.
+1388§Ahorra 1 € o más hoy
+1389§Un bote o tu cuenta de ahorro. Lo que más importa es el hábito.
+1390§¿Te saltaste un snack? Pasa ese dinero a ahorros.
+1391§Anota cada euro que gastes hoy
+1392§Apunta cada uno, incluso los pequeños.
+1393§Anota tus gastos de hoy y súmalos por la noche
+1394§Un total para el día. ¿Fue más de lo que pensabas?
+1395§Anota tus gastos de hoy: marca necesidades y caprichos
+1396§Pon una N o una C junto a cada cosa.
+1397§Nada de compras impulsivas: espera 24 horas antes
+1398§¿Quieres algo? Apúntalo y decide mañana.
+1399§Nada de compras impulsivas: pasa de largo los snacks de la caja

@@ -1,0 +1,200 @@
+2000§Bitte einmal um das, was du willst
+2001§Einen Rabatt, Hilfe, einen besseren Platz. Die schlimmste Antwort ist nein.
+2002§Aufstehen ohne Schlummertaste
+2003§Füße auf den Boden beim ersten Wecker.
+2004§Vor 6:30 aufstehen
+2005§Eine ruhige Stunde, bevor die Welt aufwacht.
+2006§Kein Handy im Bett
+2007§Lade es heute Nacht auf der anderen Seite des Zimmers.
+2008§Beende heute, was du anfängst
+2009§Eine Aufgabe, von Anfang bis fertig, ohne Wechsel.
+2010§Keine Spiele oder Videos, bis die Arbeit erledigt ist
+2011§Erst Arbeit, dann Spiel. Dann genießt du es ohne schlechtes Gewissen.
+2012§2 Stunden Deep Work
+2013§Handy weg, eine Sache, Timer an.
+2014§Eine ganze Woche ohne Junkfood
+2015§Sieben saubere Tage. Du wirst den Unterschied merken.
+2016§Bildschirmzeit unter 3 Stunden
+2017§Prüf heute Abend die Bildschirmzeit deines Handys.
+2018§20 Klimmzüge
+2019§Auf Sätze verteilt. Nimm ein Band oder Sprünge, wenn nötig.
+2020§100 Liegestütze
+2021§Zehnersätze über den Tag summieren sich schnell.
+2022§5 km laufen
+2023§Langsam ist okay. Ankommen ist der Sieg.
+2024§12.000 Schritte gehen
+2025§Telefonier im Gehen, geh zu Fuß zum Laden, spazier nach dem Abendessen.
+2026§3 Portionen Eiweiß essen
+2027§Eier, Hähnchen, Bohnen, Joghurt, Fisch.
+2028§Mobilität: 10 Minuten
+2029§Hüften, Schultern, Knöchel. Deine zukünftigen Knie sagen danke.
+2030§Diese Woche 3-mal trainieren
+2031§Gym, Sport oder Workout zu Hause. Trag jedes ein.
+2032§Diese Woche 25 km laufen
+2033§Das meiste locker, ein Lauf etwas schneller.
+2034§30 Seiten lesen
+2035§Etwa 45 Minuten. Ein Buch alle 10 Tage.
+2036§50 Seiten lesen
+2037§Für echte Leser. Ein Buch pro Woche.
+2038§Diese Woche 200 Seiten lesen
+2039§Etwa ein Buch pro Woche.
+2040§90 Minuten lernen
+2041§Zwei Blöcke à 45 mit einer Pause dazwischen.
+2042§Fasse das Gelernte in 3 Zeilen zusammen
+2043§Wenn du es kurz erklären kannst, hast du es wirklich verstanden.
+2044§Eine Doku ansehen
+2045§Geschichte, Wissenschaft, Business. Lernen beim Entspannen.
+2046§3 schwere Aufgaben lösen
+2047§Mathe, Schachrätsel, Programmieraufgaben.
+2048§20 Wörter einer Sprache lernen
+2049§Karteikarten am Morgen, Wiederholung am Abend.
+2050§Kontostand prüfen
+2051§Kenne deine Zahlen. 30 Sekunden.
+2052§48 Stunden warten, bevor du etwas kaufst
+2053§Setz es auf die Wunschliste. Willst du es in 2 Tagen noch?
+2054§Eine Woche ohne Ausgaben
+2055§7 Tage nur das Nötigste.
+2056§Deine monatlichen Kosten ausrechnen
+2057§Handy, Abos, Essen, Fahrten. Schreib die Summe auf.
+2058§Bring jemanden zum Lachen
+2059§Ein Witz, ein Meme, eine lustige Stimme. Gute Laune steckt an.
+2060§Hör heute mehr zu, als du redest
+2061§Stell Nachfragen. Die Leute werden gern mit dir reden.
+2062§Melde dich bei einem alten Freund
+2063§Eine Nachricht aus dem Nichts macht oft jemandes Woche.
+2064§ Bildung, keine Finanzberatung.
+2065§Finde {n} {Problem|Probleme} um dich herum, für deren Lösung Leute zahlen würden
+2066§Verwilderte Gärten, langsame Laptops, Hunde, für die niemand Zeit hat. Jedes Geschäft beginnt mit einem Problem.
+2067§Deine Probleme
+2068§z. B. Schnee in Einfahrten, alte Handys, ...
+2069§Mach eine einfache Anzeige für einen Service, den du anbieten könntest
+2070§Was du machst, der Preis, wie man dich erreicht. Zeig sie einem Elternteil, bevor du sie irgendwo postest.
+2071§Deine Anzeige in einer Zeile
+2072§z. B. Gassigehen, 5 € pro Runde, Haus Nr. 12
+2073§Lebenslauf schreiben oder aktualisieren
+2074§Schule, Fähigkeiten, Sprachen, jede Arbeit oder Ehrenamt. Eine Seite reicht.
+2075§Die stärkste Zeile darin
+2076§z. B. Eigene App gebaut, die 20 Leute nutzen
+2077§Finde {n} {Schüler- oder Ferienjob|Schüler- oder Ferienjobs}, auf die du dich bewerben könntest
+2078§Jobseiten, Schaufenster, herumfragen. Notier Lohn und Altersgrenze.
+2079§Die Jobs und ihr Lohn
+2080§z. B. Café 5 €/h, ...
+2081§Übe 3 Antworten fürs Vorstellungsgespräch laut
+2082§„Erzähl etwas über dich“, „Warum dieser Job?“, „Ein Moment, in dem du ein Problem gelöst hast“.
+2083§Deine beste Antwort, kurz
+2084§Ein Satz.
+2085§Untersuche ein kleines Geschäft in deiner Nähe
+2086§Was verkauft es, zu welchem Preis, und was kostet es sie wohl? Kosten schätzen trainiert Geschäftssinn.
+2087§Geschäft, Preis, deine Kostenschätzung
+2088§z. B. Dönerstand: 7 €, Kosten vielleicht 2,50 €
+2089§Berechne den Gewinn einer Mini-Geschäftsidee
+2090§Preis minus Kosten, mal wie viele du pro Woche verkaufen könntest. Behalten tust du den Gewinn, nicht den Umsatz.
+2091§Idee und Wochengewinn
+2092§z. B. Autowäsche: (10 € − 2 €) × 5 = 40 €
+2093§Finde einen Gratiskurs für einen Skill, der sich auszahlt
+2094§Programmieren, Design, Videoschnitt, Sprachen, Verkauf. Gratiskurse gibt es überall.
+2095§Welcher Kurs und Skill?
+2096§z. B. Gratiskurs für Videoschnitt
+2097§Mach einen kleinen bezahlten Job, auch für 2 €
+2098§Auto waschen, eine Handyeinstellung reparieren, einem jüngeren Kind Nachhilfe geben. Der erste selbst verdiente Euro fühlt sich anders an.
+2099§Was hast du gemacht, und für wie viel?
+2100§z. B. Nachbars Auto gewaschen, 8 €
+2101§Bitte einen zufriedenen Kunden oder Helfer, dich weiterzuempfehlen
+2102§„Wenn du noch jemanden kennst, der das braucht, sag es weiter.“ Mundpropaganda ist Gratis-Marketing.
+2103§Einen Dauerauftrag aufs Sparkonto einrichten
+2104§Am Tag, an dem Geld reinkommt, wandert ein kleiner Teil von selbst. Was du nicht siehst, gibst du nicht aus.
+2105§Bezahl zuerst dich: spar 10 % von jedem Geld, das du bekommst
+2106§Taschengeld, Geschenk, Lohn. Erst sparen, dann den Rest ausgeben.
+2107§Wie viel hast du gespart?
+2108§Spar heute {n} €
+2109§Schieb es jetzt aufs Sparkonto oder ins Glas, bevor der Tag voll wird.
+2110§Rechne aus, wie viele Wochen bis zu deinem Sparziel
+2111§(Preis − gespart) ÷ was du pro Woche sparst. Zu lang? Spar etwas mehr oder such eine günstigere Version.
+2112§Ziel und verbleibende Wochen
+2113§z. B. Fahrrad: 18 Wochen
+2114§Starte eine 30-Tage-Wunschliste statt zu kaufen
+2115§Schreib das Ding und das heutige Datum auf. Willst du es in 30 Tagen noch? Dann entscheide.
+2116§Was kam auf die Liste?
+2117§z. B. Neue Sneaker, 90 €
+2118§Tausche heute eine bezahlte Sache gegen eine kostenlose
+2119§Workout zu Hause statt Kurs, Wasser statt Getränk, Bücherei statt Kaufen.
+2120§Was hast du getauscht, und was hat es gespart?
+2121§z. B. Wasser statt Cola, 2 €
+2122§Etwas reparieren statt neu kaufen
+2123§Ein Knopf, ein Fahrradreifen, eine lockere Schraube, eine Handyhülle. Such ein Anleitungsvideo.
+2124§etwas Repariertes oder Werkzeug und das Teil, das repariert wird
+2125§Einen Kassenbon Zeile für Zeile prüfen
+2126§Läden machen auch Fehler: falscher Preis, doppelt gescannt, fehlender Rabatt.
+2127§Wähl bei einem Produkt die Eigenmarke und notier die Ersparnis
+2128§Oft in denselben Fabriken hergestellt, nur günstiger.
+2129§Produkt und Ersparnis
+2130§z. B. Nudeln, 0,80 €
+2131§Entdecke {n} {Trick|Tricks}, mit denen Läden dich zu mehr Ausgaben bringen
+2132§Süßes an der Kasse, Preise mit ,99, „2 für 1“, Musik, Milch ganz hinten.
+2133§Deine Tricks
+2134§z. B. Süßes an der Kasse, ...
+2135§Zähl die Werbung, die du in {n} Min Scrollen siehst
+2136§Gesponserte Posts und Influencer-Deals zählen. Wer sie bemerkt, macht sie schwächer.
+2137§Wie viele Anzeigen?
+2138§Berechne die Kosten pro Nutzung von etwas, das du besitzt
+2139§Preis ÷ Nutzungen. Schuhe für 100 €, 200-mal getragen, kosten 50 Cent pro Tragen.
+2140§Ding und Kosten pro Nutzung
+2141§z. B. Hoodie 40 € ÷ 80 = 0,50 €
+2142§Rechne zusammen, was du dieses Jahr für Spiele und In-App-Käufe ausgegeben hast
+2143§Dein App Store hat einen Kaufverlauf. Kein schlechtes Gewissen, nur die echte Zahl.
+2144§Summe in Euro
+2145§Heute zu Hause Energie sparen
+2146§Licht aus beim Rausgehen, 5-Minuten-Dusche, Ladegeräte ausstecken. Rechnungen sind echtes Geld.
+2147§Prüf, ob dein Handytarif zu deinem Datenverbrauch passt
+2148§Die Einstellungen zeigen deine monatlichen Daten. 50 GB zahlen und 6 nutzen ist verlorenes Geld.
+2149§Tarif vs. Verbrauch
+2150§z. B. 30-GB-Tarif, nutze 8 GB
+2151§Mit Liste einkaufen und nichts kaufen, was nicht draufsteht
+2152§Hilf beim Familieneinkauf oder bei deinem eigenen. Listen schlagen Spontankäufe.
+2153§eine Einkaufsliste, auf Papier oder dem Handy
+2154§Frag ein Elternteil, wie es mit Geld umgeht
+2155§„Was ist unsere größte monatliche Rechnung?“ oder „Welcher Geldfehler hat dich am meisten gelehrt?“
+2156§Was hast du gelernt?
+2157§Finde heraus, was dein Zuhause im Monat kostet
+2158§Miete oder Kredit, Heizung, Strom, Internet, Essen. Frag höflich: Es ist die beste Vorschau aufs Erwachsenenleben.
+2159§Grobe Monatssumme
+2160§z. B. Etwa 1.400 €
+2161§Teile eine gemeinsame Rechnung fair auf
+2162§Echt oder ausgedacht: 4 Freunde, eine Pizzabestellung, einer hatte extra Getränke. Faire Aufteilung erhält Freundschaften.
+2163§Deine Aufteilung
+2164§z. B. Je 8 €, Tom 11 €
+2165§Lerne den Unterschied zwischen Vermögenswert und Verbindlichkeit
+2166§Ein Vermögenswert und eine Verbindlichkeit
+2167§z. B. Ersparnisse, Handyvertrag
+2168§Berechne dein Nettovermögen
+2169§Was du besitzt (Geld, Dinge, die du verkaufen könntest) minus was du schuldest. Verfolge es alle paar Monate.
+2170§Dein Nettovermögen
+2171§z. B. 340 €
+2172§Lerne, was es heißt, eine Aktie eines Unternehmens zu besitzen
+2173§Erklär es mit deinen Worten
+2174§Lerne, was „nicht alle Eier in einen Korb legen“ beim Geld bedeutet
+2175§Ein Beispiel in einem Satz
+2176§Rechne aus, was ein Kredit über 1.000 € zu 20 % in einem Jahr kostet
+2177§Wie viel extra?
+2178§Rechne aus, was aus 50 € im Monat in 40 Jahren wird
+2179§Dein Ergebnis bei 7 %
+2180§z. B. Etwa 130.000 €
+2181§Lerne, warum „schnell reich“-Angebote meist Fallen sind
+2182§Ein Warnsignal
+2183§z. B. „Garantierte“ Gewinne
+2184§Lies, wie ein Gründer mit sehr wenig Geld angefangen hat
+2185§Ein Artikel oder Video. Was war das erste Produkt, und wer waren die ersten Kunden?
+2186§Wer, und der erste Schritt
+2187§Lerne IBAN, Kartennummer und CVV kennen, und welche du nie teilst
+2188§Die IBAN kannst du teilen, um bezahlt zu werden. Kartennummer mit CVV, PINs und Login-Codes: niemals, nicht mal an „die Bank“.
+2189§Welche darfst du teilen?
+2190§Ein Wort.
+2191§Finde die MwSt. auf einem Kassenbon
+2192§Bonsumme und MwSt.
+2193§z. B. 12,10 €, MwSt. 2,10 €
+2194§Finde heraus, was etwas vor 10 oder 20 Jahren gekostet hat
+2195§Frag einen Erwachsenen oder such: Brot, ein Kinoticket, ein Kaffee. Das ist sichtbare Inflation.
+2196§Ding, damals und heute
+2197§z. B. Brot: damals 0,50 €, heute 1,50 €
+2198§Lies {n} Seiten eines Geld- oder Businessbuchs
+2199§Büchereibücher zählen. Schreib eine Idee auf, die du nutzen wirst.
