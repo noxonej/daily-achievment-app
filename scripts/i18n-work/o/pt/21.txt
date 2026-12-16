@@ -1,0 +1,194 @@
+4200§Semana perfeita
+4201§concluído
+4202§Missões desta semana
+4203§Nenhuma missão semanal ainda
+4204§Adicione um desafio maior que dá para ir fazendo a semana toda.
+4205§escudo de sequência
+4206§troca de missão
+4207§passe de pulo
+4208§Proteja sua sequência de {0} dias
+4209§Um escudo salva se você perder um dia ({0}/{1})
+4210§Personalizar · abrir {0} {0|baú|baús}
+4211§Sua vitrine · o que os amigos veem
+4212§Fundo do carro
+4213§Poupando para um carro de verdade?
+4214§Crie um fundo do carro: este carro vai enchendo enquanto você poupa. Mude o valor em Dinheiro.
+4215§Fundo do carro de verdade
+4216§Fundo da vida real
+4217§Meta atingida! 🎉
+4218§adicione dinheiro na aba Dinheiro
+4219§Informação geral, não é conselho financeiro.
+4220§Esconder valor
+4221§Pintura
+4222§Rodas
+4223§Peças
+4224§Luzes
+4225§Acabamento do quadro
+4226§Envelopamentos
+4227§Adesivos do quadro
+4228§Adesivos do tanque
+4229§Aros
+4230§Acabamento dos aros
+4231§Pneus
+4232§Aerofólio
+4233§Kit de carroceria
+4234§Altura
+4235§Janelas
+4236§Escapamento
+4237§Guidão
+4238§Selim
+4239§Banco
+4240§Carenagem
+4241§Para-brisa
+4242§Retrovisores
+4243§Neon embaixo
+4244§Nova coleção.
+4245§Os 300 carros gerados antigos foram trocados por veículos pixel feitos à mão. Os carros que você comprou voltaram como
+4246§, para você escolher de novo.
+4247§vagas
+4248§Números verdes e vermelhos são o que suas peças mudam.
+4249§Estacionado na sua garagem
+4250§Escolha lendária desbloqueada
+4251§Escolha seu veículo lendário
+4252§Você mereceu: {0}.
+4253§{0}% de chance em qualquer baú
+4254§Ou escolha no nível 100
+4255§+{0}% de XP para sempre
+4256§Voltar ao seu
+4257§Sua garagem está cheia. Aumente o espaço abaixo.
+4258§Pegar este carro
+4259§Pegar
+4260§Tunar e personalizar
+4261§Vender {0}
+4262§Vender
+4263§Doar {0}
+4264§Doar
+4265§Colocar em destaque
+4266§Em destaque
+4267§Personalizar
+4268§Baú
+4269§Exclusivo
+4270§Instalado
+4271§Seu
+4272§Só em baús
+4273§Peças exclusivas são feitas só para {0}. Nenhum outro veículo pode usá-las.
+4274§{0} vem com acabamento {1} próprio. Escolha outro para mudar.
+4275§Testando {0}
+4276§Só em baús e na caixa diária.
+4277§Decoração da garagem
+4278§Cada peça tem seu lugar. Escolha qual aparece em cada lugar; elas vão com você para todo lugar que tiver espaço.
+4279§Lugares de decoração
+4280§não tem lugar para isso. O que você tem aqui aparece de novo em um lugar que tenha.
+4281§Exposto · tirar
+4282§Pendurar
+4283§Testar
+4284§Prévia de {0} acima. Toque de novo para parar.
+4285§0,3% baú · nível 100
+4286§Lugares da garagem
+4287§Desbloqueie lugares melhores conforme cresce
+4288§Você está aqui
+4289§Mudar para cá
+4290§Prévia de {0} acima. Toque de novo para voltar.
+4291§Troféus da garagem
+4292§Marcos reais penduram algo na sua garagem. Não dá para comprar.
+4293§Coleção lendária
+4294§As cinco coisas mais raras do Squzo
+4295§Cada baú tem {0}% de chance de ter uma. Nível 100, uma sequência de 365 dias e 2.000 missões concluídas deixam você escolher uma cada. Cada lendário dá +1% de XP para sempre, até +{1}%.
+4296§Você tem
+4297§de 5 · bônus
+4298§Garagem maior
+4299§Mais espaço para sua coleção.
+4300§Espaço para mais um veículo ({0} vagas).
+4301§Vender {0}?
+4302§Você recebe {0} moedas (55% das {1} que pagou). A vaga na garagem fica livre. Comprar de novo depois custa o preço cheio e não dá XP de compra.
+4303§Foi de graça, então você recebe 30% do valor: {0} moedas. A vaga na garagem fica livre. Não dá para ganhar de novo, só comprar se estiver na loja.
+4304§Vender por {0}
+4305§Doar {0}?
+4306§Doar de graça
+4307§Escolha lendária
+4308§Escolha um lendário
+4309§Escolher
+4310§Isso não pode ser mudado depois. Dá +1% de XP para sempre.
+4311§+ espaço
+4312§Sobra depois
+4313§XP de volta
+4314§Continue segurando…
+4315§Segure para comprar
+4316§Abrir sua garagem
+4317§Seu mundo
+4318§Próximo troféu:
+4319§Todos os troféus da garagem conquistados. Lenda.
+4320§Sua coleção
+4321§{0}: {1} de {2}
+4322§Seu pet
+4323§Quarto inteiro
+4324§Testando
+4325§Prévia: arraste para onde quiser.
+4326§Cabe aqui. Arraste para mover.
+4327§Tamanho
+4328§Guardar
+4329§Sobrepõe
+4330§Colocar aqui
+4331§Toque numa decoração para mover. Adicione mais da lista abaixo ({0}/{1}).
+4332§seu
+4333§Coloque quantos quiser.
+4334§Pendure em qualquer lugar da parede, até o mesmo duas vezes. Mova com Decorar.
+4335§Coloque em qualquer lugar do chão, até o mesmo duas vezes. Mova com Decorar.
+4336§no quarto
+4337§+ Adicionar outro
+4338§No seu quarto
+4339§Colocar
+4340§Testar
+4341§Pintar as paredes
+4342§Cor do chão
+4343§Escolha qualquer cor
+4344§Deixar vazio
+4345§Casas
+4346§Cada casa é um lugar diferente: paredes, vista e estilo próprios. Toque numa para olhar dentro antes de se mudar.
+4347§Você mora aqui
+4348§Morar aqui
+4349§Continue para desbloquear.
+4350§Preto e cinza
+4351§Branco e prata
+4352§Vermelho e rosa
+4353§Laranja, ouro e bronze
+4354§Verde
+4355§Azul
+4356§Roxo
+4357§Pinturas especiais
+4359§Palco
+4360§Parede principal
+4361§Parede lateral
+4362§Canto
+4363§Iluminação
+4364§Neon
+4365§Chão
+4366§Paredes
+4372§Acenar
+4373§Concordar
+4374§Aplaudir
+4375§Reverência
+4376§Mostrar músculo
+4377§Dançar
+4378§Pensar
+4379§Dar de ombros
+4380§Continência
+4381§Alongar
+4382§Decorando
+4383§11:11, faça um pedido ✨
+4384§Modo disco! 🪩
+4385§Tá, agora ele está nadando 😅
+4386§Uma estrela cadente! Faça um pedido 🌠
+4387§Tem algo espiando…
+4388§Um fantasma?! 👻 Ele sempre esteve aqui?
+4389§Tá bom, tá bom! Pausa para dançar! 🕺
+4390§Acordar
+4391§Levantar
+4392§Sentar
+4393§Emotes
+4394§Emote
+4395§Fazer de {0} meu movimento
+4396§Toque para tocar. ★ = seu próprio movimento quando você toca no personagem.
+4397§Pular
+4398§Levar junto
+4399§Segredo encontrado! {0}/{1}

@@ -1,0 +1,200 @@
+4000§L’objectif et son fonds « {0} » sont supprimés partout. Les {1} qu’il contenait retournent à ton autre argent, donc rien n’est perdu.
+4001§Seul l’objectif est supprimé. L’argent épargné reste dans ton épargne.
+4002§Objectif « {0} » supprimé
+4003§Limite par jour
+4004§Calcule-le pour moi
+4005§Tu as
+4006§d’argent de dépenses. Combien de jours avant d’en recevoir plus (argent de poche, paie) ?
+4007§Jours
+4008§/jour
+4009§Utiliser {0} par jour et le répartir pour moi
+4010§Où tu peux le dépenser, par jour
+4011§Changer l’icône de {0}
+4012§Nom de la catégorie
+4013§Limite par jour : {0}
+4014§Supprimer {0}
+4015§Nouvelle catégorie
+4016§+ Ajouter une catégorie
+4017§Enregistrer la limite par jour ({0})
+4018§Déplacer de l’argent
+4019§Choisis deux endroits différents
+4020§Ajouter un endroit pour l’argent
+4021§ex. carte bancaire, tirelire, appli d’actions
+4022§Combien il y a dedans maintenant ?
+4023§Supprimer
+4024§C’est ton seul compte. Tes dépenses restent dans l’historique.
+4025§Il sera retiré de ton total. Tes dépenses restent dans l’historique.
+4026§ L’objectif d’épargne qui l’utilise sera aussi supprimé.
+4027§Ta routine
+4028§Ta semaine, du lundi au dimanche
+4029§Ajoute ce que tu fais chaque jour, comme 7:00 Réveil. Ça se répète chaque semaine et tu coches au fur et à mesure. Pour un truc ponctuel, comme le dentiste, choisis Une seule fois : ça disparaît après ce jour-là.
+4030§Commence ici
+4031§Choisis une routine toute faite
+4032§Élève, salle, projet perso, calme et plus. Change ce que tu veux.
+4033§Événement ponctuel
+4034§Rappels
+4035§Routines
+4036§Routines de départ
+4037§Choisis la semaine qui te ressemble le plus.
+4038§ « Remplir les jours vides » l’ajoute seulement à {0} ; les jours que tu as planifiés restent comme ils sont.
+4039§Exemple lundi–vendredi
+4040§Tu peux tout modifier, supprimer ou compléter ensuite. C’est juste un point de départ.
+4041§Utiliser la semaine {0}
+4042§Remplir {0} {0|jour vide|jours vides}
+4043§Ta semaine est maintenant {0}
+4044§Remplacer toute ma semaine par {0}
+4045§Alarmes du téléphone (recommandé)
+4046§Ajoute chaque élément avec une heure au calendrier de ton téléphone comme événement hebdomadaire avec alerte, pour que ton téléphone te le rappelle même quand l’appli est fermée.
+4047§Me rappeler
+4048§à l’heure
+4049§5 min avant
+4050§10 min avant
+4051§15 min avant
+4052§30 min avant
+4053§Ajoute d’abord des heures à tes éléments
+4054§Android : ouvre le fichier téléchargé avec Google Agenda, ou importe-le sur calendar.google.com → Paramètres → Importer.
+4055§Alertes quand l’appli est ouverte
+4056§Affiche un rappel (et vibre) à l’heure d’un élément, tant que l’appli est ouverte à l’écran.
+4057§Les notifications sont bloquées dans les réglages du navigateur, tu ne verras donc que la fenêtre dans l’appli.
+4058§Rien de prévu pour l’instant
+4059§Copier vers…
+4060§Effacer
+4061§Ajoute une heure et ce que tu feras, comme
+4062§7:00 Réveil
+4063§puis
+4064§7:15 Méditation
+4065§Vider la journée
+4066§Marquer comme non fait
+4067§Marquer comme fait
+4068§Touche pour modifier
+4069§N’importe quand
+4070§Une seule fois
+4071§Quoi
+4072§Seulement le
+4073§Note (facultatif), ex. adresse ou quoi emporter
+4074§Note
+4075§Sans heure
+4076§Heure (facultatif)
+4077§Ajouter quelque chose…
+4078§Répéter
+4079§Chaque semaine
+4080§+ Couleur
+4081§Date
+4082§En semaine
+4083§Week-end
+4084§Tous les jours
+4085§Copier {0} vers…
+4086§Ajoute les éléments de {0} aux jours choisis. Ce qui y est déjà est gardé, et les doublons exacts sont ignorés.
+4087§Choisis au moins un jour
+4088§Copier vers {0} {0|jour|jours}
+4089§Modifier →
+4090§À venir
+4091§Rien pour l’instant. Ajoute des choses comme
+4092§Dentiste, jeu 15:30
+4093§ou un contrôle à l’école.
+4094§Dentiste
+4095§Médecin
+4096§Coiffeur
+4097§Contrôle à l’école
+4098§Fête d’anniversaire
+4099§Entretien d’embauche
+4100§Leçon de conduite
+4101§Payer une facture
+4102§Note (facultatif) : adresse, quoi emporter…
+4103§Ajouter pour
+4104§30 minutes de jeu vidéo
+4105§Snack préféré
+4106§Un épisode d’une série
+4107§Faire une grasse mat’ d’une heure
+4108§Soirée film
+4109§Un jour sans une corvée
+4110§Acheter un truc de ma liste d’envies
+4111§Chaque quête rapporte des pièces. Dépense-les en récompenses que tu choisis, ou en tenues dans la garde-robe.
+4112§Récompenses à acheter
+4113§+ Nouvelle récompense
+4114§Choisis quelques récompenses pour commencer. Tu peux changer les prix quand tu veux.
+4115§Profite : {0}
+4116§Acheter
+4117§Encore environ {0} {0|quête|quêtes}
+4118§Idées de récompenses
+4119§Idées
+4120§Récemment savouré
+4121§Modifier la récompense
+4122§Nouvelle récompense
+4123§C’est quoi, la récompense ?
+4124§ex. 1 heure de jeu vidéo
+4125§Prix en pièces
+4126§Une quête rapporte environ 10 à 30 pièces. Petites récompenses 50–150, grosses 500+.
+4127§Ajouter la récompense
+4128§Escouades et défis
+4129§Affronte tes potes directement dans Squzo. Pas besoin de Discord.
+4130§Aucun défi avec ce code.
+4131§Impossible de joindre le serveur. Tu es en ligne ?
+4132§Défis
+4133§Rejoindre le défi
+4134§Pas besoin de compte. Connecte-toi avec Google plus tard pour apparaître au classement.
+4135§Rejoindre un défi
+4136§Code du défi
+4137§Chercher
+4138§Organise ton propre défi
+4139§par
+4140§commence {0}
+4141§terminé
+4142§jour {0} sur {1}
+4143§{0} jours faits sur {1}
+4144§Défi terminé ! Badge gagné
+4145§Ça commence bientôt. Prépare-toi !
+4146§Ce défi est terminé.
+4147§Classement
+4148§Rejoins mon défi sur Squzo
+4149§Lien prêt
+4150§Inviter
+4151§Photos
+4152§Quitter
+4153§Personne au classement pour l’instant. Connecte-toi (Toi → Amis) pour être le premier.
+4154§quêtes cochées
+4155§journées complètes
+4156§Quitter ce défi ?
+4157§Ta progression dedans sera supprimée de ce téléphone.
+4158§Organiser un défi
+4159§Partage ce lien. On peut rejoindre sans compte.
+4160§Partager le lien
+4161§Connecte-toi d’abord avec Google (Toi → Amis). Organiser demande un compte pour que personne d’autre ne puisse modifier ton défi.
+4162§ex. 7 jours de discipline
+4163§Nom de l’organisateur
+4164§Début
+4165§Quêtes chaque jour
+4166§ex. 10 000 pas
+4167§ex. Lire 10 pages
+4168§Quête
+4169§Ajouter une quête
+4170§Badge de fin
+4171§Créer le défi
+4172§Escouades
+4173§Escouades : jusqu’à {0} amis, une série
+4174§La série de l’escouade ne grandit que si tout le monde fait au moins une quête. Il y a un classement hebdo et un fil de l’escouade.
+4175§Rejoindre une escouade
+4176§Code de l’escouade
+4177§Créer une escouade
+4178§Nom de l’escouade
+4179§Créer
+4180§Chargement de l’escouade…
+4181§Impossible de charger cette escouade. Actualise plus tard.
+4182§Tu ne fais plus partie de cette escouade.
+4183§jours de série d’escouade
+4184§fait aujourd’hui
+4185§Qui a fait une quête aujourd’hui
+4186§toi
+4187§Fil de l’escouade
+4188§Encourager
+4189§Rejoins mon escouade sur Squzo
+4190§Quitter {0} ?
+4191§Tu peux revenir avec le code.
+4192§{0} {0|bouclier|boucliers} de série
+4193§Protège ta série si tu rates deux jours
+4194§Échanger une quête (encore {0})
+4195§Sauter une quête (encore {0})
+4196§Limite du jour atteinte pour un type de quête : {0} XP non comptés. Répartis les quêtes entre Corps, Esprit, Richesse, Discipline et Social.
+4197§Niveau {0} · {1} quêtes terminées au total
+4198§Sautée avec un Passe-droit · série sauve
+4199§Des défis plus gros. Tu as jusqu’à dimanche pour les finir.

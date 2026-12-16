@@ -1,0 +1,106 @@
+4499§Cómo funciona
+4500§Modo simple
+4501§Muestra solo lo principal y abre pestañas nuevas durante tus primeros días. Desactívalo para ver todas las tarjetas, pestañas y extras.
+4502§Mundo
+4503§Coach
+4504§Activado, porque tu móvil tiene configurado reducir el movimiento.
+4505§Hoy de un vistazo
+4506§Esta semana
+4507§Día de descanso
+4508§{done} de {total} misiones hechas hoy
+4509§Día perfecto
+4510§{done} de {total} misiones hoy
+4511§Siguiente · +{xp} XP
+4512§Todas las misiones hechas. Descansa, te lo has ganado.
+4513§{n|día|días} de racha
+4514§{xp} XP para {level}
+4515§monedas
+4516§Nuevas misiones en {t}
+4517§Nivel {level}, {title}
+4518§Racha de {n} {n|día|días}
+4519§Personaliza tu personaje (nivel {level})
+4520§Tu rango
+4521§Siguiente rango en el nivel {level}
+4522§El rango más alto que existe
+4523§Todos los rangos
+4524§Completa misiones para ganar XP. Cada nivel da un cofre de recompensa y los rangos nuevos llegan al subir de nivel. Un rango nunca baja.
+4525§Recompensas diarias
+4526§¡Has conseguido {x}!
+4527§Hasta mañana
+4528§Día {n}: {x}
+4529§Reclamar
+4530§Recompensas de esta semana
+4531§reclamado
+4532§listo
+4533§Mañana (en {t}):
+4534§una nueva semana de recompensas
+4535§Día {n}, {x}
+4536§Sigue cada día para un bonus de +{n} monedas el día 7.
+4537§Semana perfecta: ¡+{n} monedas extra!
+4538§Reclama 7 días seguidos para un bonus de +{n} monedas. ¿Fallaste un día? No pasa nada, te quedas con lo que tienes.
+4539§¿Fallaste un día? No pasa nada, tus recompensas siguen aquí. Sigue donde lo dejaste.
+4540§{n} monedas
+4541§Un cambio de misión
+4542§Cambio
+4543§Un escudo de racha
+4544§Escudo
+4545§Un cofre de premio
+4546§Cofre
+4547§Primeros pasos
+4548§Siguiente: {x}
+4549§Ocultar primeros pasos
+4550§Completa tu primera misión
+4551§Mira tu plan semanal
+4552§Configura tu dinero
+4553§Viste a tu personaje
+4554§Abre tu caja diaria
+4555§¿Cómo funciona la app?
+4556§Sobre: {x}
+4557§Ocultar
+4558§Más info
+4559§Mostrar más info
+4560§Ocultar más info
+4561§Activar recordatorios
+4562§Recibe tus recordatorios en iPhone
+4563§Las notificaciones están bloqueadas
+4564§Permitir recordatorios
+4565§Empujón por la mañana, un aviso al mediodía y por la tarde, y un rescate de racha por la noche. Un toque.
+4566§Misiones diarias
+4567§Editar misiones
+4568§Comodín de hoy
+4569§Descubrir
+4570§Aprender
+4571§Cambiar
+4572§Giro de hoy
+4573§Normalmente: {x}
+4574§Misiones semanales
+4575§Metas más grandes, una semana entera para terminar
+4576§Aún no hay misiones diarias
+4577§Añade una para empezar tu racha.
+4578§Fácil
+4579§Media
+4580§Difícil
+4581§Épica
+4582§Más para hoy
+4583§Mostrar menos
+4584§¡Buenos días! Registra tu sueño
+4585§Toca «Estoy despierto» para guardar la noche pasada.
+4586§Recargar
+4587§Respirar
+4588§1 min de calma
+4589§Dormir
+4590§Relajarse
+4591§Cama {t}
+4592§Planear el sueño
+4593§Tu año
+4594§Tu año: {x}
+4595§Ponte una gran meta para este año
+4596§Leer 12 libros, ahorrar 1.000, aprender una habilidad. Lo planeamos semana a semana.
+4597§+ {n} {n|meta más|metas más}
+4598§Por delante del plan
+4599§Vas bien
+4400§¿Ese calcetín acaba de moverse?
+4401§Podría ser millonario. Después de una siesta.
+4402§¿Alguien… me está mirando?
+4403§Nota mental: comprar una furgoneta cazafantasmas.
+4404§Solo en cofres

@@ -1,0 +1,106 @@
+4499§Comment ça marche
+4500§Mode simple
+4501§Affiche seulement l’essentiel et ouvre de nouveaux onglets pendant tes premiers jours. Désactive-le pour voir toutes les cartes, onglets et extras.
+4502§Monde
+4503§Coach
+4504§Activé, car ton téléphone est réglé pour réduire les animations.
+4505§Aujourd’hui en bref
+4506§Cette semaine
+4507§Jour de repos
+4508§{done} quêtes sur {total} faites aujourd’hui
+4509§Journée parfaite
+4510§{done} quêtes sur {total} aujourd’hui
+4511§Ensuite · +{xp} XP
+4512§Toutes les quêtes sont faites. Repose-toi, tu l’as mérité.
+4513§{n|jour|jours} de série
+4514§{xp} XP avant {level}
+4515§pièces
+4516§Nouvelles quêtes dans {t}
+4517§Niveau {level}, {title}
+4518§Série de {n} {n|jour|jours}
+4519§Personnaliser ton perso (niveau {level})
+4520§Ton rang
+4521§Prochain rang au niveau {level}
+4522§Le rang le plus haut qui existe
+4523§Tous les rangs
+4524§Termine des quêtes pour gagner de l’XP. Chaque niveau donne un coffre, et de nouveaux rangs arrivent en montant de niveau. Un rang ne baisse jamais.
+4525§Récompenses du jour
+4526§Tu as obtenu {x} !
+4527§À demain
+4528§Jour {n} : {x}
+4529§Récupérer
+4530§Récompenses de la semaine
+4531§récupéré
+4532§prêt
+4533§Demain (dans {t}) :
+4534§une nouvelle semaine de récompenses
+4535§Jour {n}, {x}
+4536§Reviens chaque jour pour un bonus de +{n} pièces le jour 7.
+4537§Semaine parfaite : +{n} pièces bonus !
+4538§Récupère 7 jours d’affilée pour un bonus de +{n} pièces. Un jour raté ? Pas grave, tu gardes ce que tu as.
+4539§Un jour raté ? Pas grave, tes récompenses sont toujours là. Reprends là où tu t’es arrêté.
+4540§{n} pièces
+4541§Un échange de quête
+4542§Échange
+4543§Un bouclier de série
+4544§Bouclier
+4545§Un coffre à prix
+4546§Coffre
+4547§Premiers pas
+4548§Ensuite : {x}
+4549§Masquer les premiers pas
+4550§Termine ta première quête
+4551§Regarde ton planning de la semaine
+4552§Configure ton argent
+4553§Habille ton perso
+4554§Ouvre ta boîte du jour
+4555§Comment marche l’appli ?
+4556§À propos : {x}
+4557§Masquer
+4558§Plus d’infos
+4559§Afficher plus d’infos
+4560§Masquer les infos
+4561§Activer les rappels
+4562§Recevoir tes rappels sur iPhone
+4563§Les notifications sont bloquées
+4564§Autoriser les rappels
+4565§Un coup de boost le matin, une notif à midi et l’après-midi, et un sauvetage de série le soir. Un seul appui.
+4566§Quêtes du jour
+4567§Modifier les quêtes
+4568§Joker du jour
+4569§Découverte
+4570§Apprendre
+4571§Échanger
+4572§Variante du jour
+4573§D’habitude : {x}
+4574§Quêtes de la semaine
+4575§Des objectifs plus gros, une semaine entière pour finir
+4576§Pas encore de quêtes du jour
+4577§Ajoutes-en une pour lancer ta série.
+4578§Facile
+4579§Moyen
+4580§Difficile
+4581§Épique
+4582§Plus pour aujourd’hui
+4583§Voir moins
+4584§Bonjour ! Note ton sommeil
+4585§Touche « Je suis réveillé » pour enregistrer la nuit dernière.
+4586§Recharger
+4587§Respirer
+4588§1 min de calme
+4589§Sommeil
+4590§Se détendre
+4591§Coucher {t}
+4592§Planifier le sommeil
+4593§Ton année
+4594§Ton année : {x}
+4595§Fixe-toi un grand objectif pour cette année
+4596§Lire 12 livres, épargner 1 000, apprendre une compétence. On le planifie semaine par semaine.
+4597§+ {n} {n|objectif de plus|objectifs de plus}
+4598§En avance sur le plan
+4599§Dans les temps
+4400§Cette chaussette vient de bouger ?
+4401§Je pourrais être millionnaire. Après une sieste.
+4402§Quelqu’un… me regarde ?
+4403§Note pour moi : acheter un fourgon de chasseur de fantômes.
+4404§Uniquement dans les coffres

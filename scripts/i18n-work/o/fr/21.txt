@@ -1,0 +1,194 @@
+4200§Semaine parfaite
+4201§terminé
+4202§Quêtes de la semaine
+4203§Pas encore de quêtes de la semaine
+4204§Ajoute un défi plus gros que tu peux grignoter toute la semaine.
+4205§bouclier de série
+4206§échange de quête
+4207§passe-droit
+4208§Protège ta série de {0} jours
+4209§Un bouclier la sauve si tu rates un jour ({0}/{1})
+4210§Personnaliser · ouvrir {0} {0|coffre|coffres}
+4211§Ta vitrine · ce que voient tes amis
+4212§Cagnotte voiture
+4213§Tu épargnes pour une vraie voiture ?
+4214§Lance une cagnotte voiture : cette voiture se remplit à mesure que tu épargnes. Change le montant dans Argent.
+4215§Cagnotte vraie voiture
+4216§Cagnotte réelle
+4217§Objectif atteint ! 🎉
+4218§ajoute de l’argent dans l’onglet Argent
+4219§Infos générales, pas des conseils financiers.
+4220§Masquer le montant
+4221§Peinture
+4222§Roues
+4223§Pièces
+4224§Phares
+4225§Finition du cadre
+4226§Covering
+4227§Stickers de cadre
+4228§Stickers de réservoir
+4229§Jantes
+4230§Finition des jantes
+4231§Pneus
+4232§Aileron
+4233§Kit carrosserie
+4234§Hauteur
+4235§Vitres
+4236§Échappement
+4237§Guidon
+4238§Selle
+4239§Siège
+4240§Carénage
+4241§Pare-brise
+4242§Rétros
+4243§Néons de bas de caisse
+4244§Nouvelle collection.
+4245§Les 300 anciennes voitures générées ont été remplacées par des véhicules en pixel faits main. Les voitures que tu avais achetées sont revenues en
+4246§, pour que tu puisses choisir à nouveau.
+4247§places
+4248§Les chiffres verts et rouges montrent ce que changent tes pièces.
+4249§Garé dans ton garage
+4250§Choix légendaire débloqué
+4251§Choisis ton véhicule légendaire
+4252§Tu l’as mérité : {0}.
+4253§{0} % de chance dans chaque coffre
+4254§Ou choisis-le au niveau 100
+4255§+{0} % d’XP pour toujours
+4256§Retour au tien
+4257§Ton garage est plein. Agrandis-le ci-dessous.
+4258§Prendre cette voiture
+4259§Prendre
+4260§Réglage et perso
+4261§Vendre {0}
+4262§Vendre
+4263§Donner {0}
+4264§Donner
+4265§Mettre en vedette
+4266§En vedette
+4267§Personnaliser
+4268§Coffre
+4269§Exclusif
+4270§Monté
+4271§À toi
+4272§Coffres uniquement
+4273§Les pièces exclusives sont faites uniquement pour {0}. Aucun autre véhicule ne peut les porter.
+4274§{0} a sa propre finition {1}. Choisis-en une autre pour la changer.
+4275§Essai : {0}
+4276§Seulement dans les coffres et la boîte du jour.
+4277§Déco du garage
+4278§Chaque pièce a son emplacement. Choisis laquelle s’affiche à chaque emplacement ; elles te suivent partout où il y a de la place.
+4279§Emplacements déco
+4280§n’a pas d’emplacement pour ça. Ce que tu possèdes ici réapparaît dans un lieu qui en a un.
+4281§Exposé · retirer
+4282§Accrocher
+4283§Essayer
+4284§Aperçu de {0} en haut. Touche à nouveau pour arrêter.
+4285§0,3 % coffre · niveau 100
+4286§Lieux du garage
+4287§Débloque de meilleurs lieux en progressant
+4288§Tu es ici
+4289§Déménager ici
+4290§Aperçu de {0} en haut. Touche à nouveau pour revenir.
+4291§Trophées du garage
+4292§Les vrais paliers accrochent quelque chose dans ton garage. Ça ne s’achète pas.
+4293§Collection légendaire
+4294§Les cinq choses les plus rares de Squzo
+4295§Chaque coffre a {0} % de chance d’en contenir une. Le niveau 100, une série de 365 jours et 2 000 quêtes terminées te laissent chacun en choisir une. Chaque légendaire ajoute +1 % d’XP pour toujours, jusqu’à +{1} %.
+4296§Tu possèdes
+4297§sur 5 · bonus
+4298§Garage plus grand
+4299§Plus de place pour ta collection.
+4300§De la place pour un véhicule de plus ({0} places).
+4301§Vendre {0} ?
+4302§Tu reçois {0} pièces (55 % des {1} que tu as payées). Sa place au garage se libère. Le racheter plus tard coûte le prix plein et ne donne pas d’XP d’achat.
+4303§Il était gratuit, donc tu reçois 30 % de sa valeur : {0} pièces. Sa place au garage se libère. Impossible de le regagner, seulement de l’acheter s’il est en boutique.
+4304§Vendre pour {0}
+4305§Donner {0} ?
+4306§Donner gratuitement
+4307§Choix légendaire
+4308§Choisis un légendaire
+4309§Choisir
+4310§Ce choix est définitif. Il ajoute +1 % d’XP pour toujours.
+4311§+ place
+4312§Il te reste
+4313§XP récupérée
+4314§Continue d’appuyer…
+4315§Maintiens pour acheter
+4316§Ouvrir ton garage
+4317§Ton monde
+4318§Prochain trophée :
+4319§Tous les trophées du garage gagnés. Légende.
+4320§Ta collection
+4321§{0} : {1} sur {2} possédés
+4322§Ton animal
+4323§Toute la chambre
+4324§Essai
+4325§Aperçu : fais-le glisser où tu veux.
+4326§Ça rentre ici. Fais glisser pour déplacer.
+4327§Taille
+4328§Ranger
+4329§Chevauche
+4330§Placer ici
+4331§Touche une déco pour la déplacer. Ajoutes-en d’autres depuis la liste ci-dessous ({0}/{1}).
+4332§possédé
+4333§Mets-en autant que tu veux.
+4334§Accroche-les n’importe où au mur, même le même deux fois. Déplace-les avec Décorer.
+4335§Pose-les n’importe où au sol, même le même deux fois. Déplace-les avec Décorer.
+4336§dans la chambre
+4337§+ En ajouter un
+4338§Dans ta chambre
+4339§Placer
+4340§Essayer
+4341§Peindre les murs
+4342§Couleur du sol
+4343§Choisis une couleur
+4344§Laisser vide
+4345§Maisons
+4346§Chaque maison est un lieu différent : ses murs, sa vue et son style. Touche-en une pour jeter un œil avant de déménager.
+4347§Tu vis ici
+4348§Vivre ici
+4349§Continue pour la débloquer.
+4350§Noir et gris
+4351§Blanc et argent
+4352§Rouge et rose
+4353§Orange, or et bronze
+4354§Vert
+4355§Bleu
+4356§Violet
+4357§Peintures spéciales
+4359§Scène
+4360§Mur principal
+4361§Mur latéral
+4362§Coin
+4363§Éclairage
+4364§Néon
+4365§Sol
+4366§Murs
+4372§Saluer
+4373§Hocher la tête
+4374§Applaudir
+4375§S’incliner
+4376§Gonfler les muscles
+4377§Danser
+4378§Réfléchir
+4379§Hausser les épaules
+4380§Salut militaire
+4381§S’étirer
+4382§Décoration
+4383§11:11, fais un vœu ✨
+4384§Mode disco ! 🪩
+4385§Bon, maintenant il nage 😅
+4386§Une étoile filante ! Fais un vœu 🌠
+4387§Quelque chose jette un œil…
+4388§Un fantôme ?! 👻 Il était toujours là ?
+4389§OK, OK ! Pause danse ! 🕺
+4390§Se réveiller
+4391§Se lever
+4392§S’asseoir
+4393§Emotes
+4394§Emote
+4395§Faire de {0} mon move
+4396§Touche pour jouer. ★ = ton move à toi quand tu touches ton perso.
+4397§Sauter
+4398§Emmener
+4399§Secret trouvé ! {0}/{1}

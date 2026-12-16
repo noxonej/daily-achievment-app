@@ -1,0 +1,147 @@
+4600§Atrás, ponte al día
+4601§Recién empezado
+4602§Hecho
+4603§Temporada · {n|queda|quedan} {n} {n|día|días}
+4604§{n} puntos para {x}. 1 por misión, +3 por un día perfecto.
+4605§Oro conseguido. Esta temporada es tuya.
+4606§+ cofre
+4607§Reclamado ✓
+4608§Toca para reclamar
+4609§{n} pts
+4610§{n} {n|meta|metas} este año
+4611§Aún no hay metas
+4612§Vas bien
+4613§Vas atrasado
+4614§Hecho
+4615§{p} del año ya pasó
+4616§Ir a una meta
+4617§Esta semana: {done} de {total}
+4618§Esta semana
+4619§Metas del año
+4620§Recompensas
+4621§Retos más grandes
+4622§Las misiones diarias están en Hoy. Aquí están las grandes: las misiones semanales duran toda la semana, las metas a largo plazo son para cosas grandes como ahorrar para un coche, y Recompensas es tu propia tienda de caprichos que compras con monedas.
+4623§Tus grandes sueños del año, con un plan para llegar.
+4624§Sueños en marcha
+4625§Metas a largo plazo
+4626§+ Añadir
+4627§Ponte algo grande hacia lo que avanzar durante semanas, meses o el año.
+4628§Poner una meta
+4629§Editar meta
+4630§Editar {x}
+4631§Eliminar meta
+4632§Reducir progreso de {x}
+4633§Aumentar progreso de {x}
+4634§completada
+4635§{n|Queda|Quedan} {n} {n|día|días}
+4636§Dónde deberías estar hoy
+4637§Esta semana
+4638§Este mes
+4639§Este año
+4640§Personalizado
+4641§Cama
+4642§Sofá
+4643§Silla
+4644§Escritorio
+4645§Setup
+4646§Póster
+4647§Cuadro
+4648§Estantería
+4649§Coleccionable
+4650§Lámpara
+4651§Planta
+4652§Mesa
+4653§Alfombra
+4654§Ventana
+4655§Luces
+4656§Paredes
+4657§Suelo
+4658§Tu mundo
+4659§Tus metas
+4660§Tu perfil
+4661§Recompensas
+4662§Para ti
+4663§Construye tu vida aquí
+4664§Cada misión que completas en la vida real da monedas y XP. Gástalas aquí en tu habitación, tus coches y casas más grandes. Lo mejor también necesita un logro real, como una racha de 30 días, así que solo se puede ganar. Nada de lo que tienes se te quita nunca.
+4665§{n} monedas
+4666§Habitación
+4667§Garaje
+4668§Casas
+4669§Ahora
+4670§Día
+4671§Atardecer
+4672§Noche
+4673§Luz: {x}. Toca para cambiar
+4674§Camina con el pad. Toca la cama para dormir, un asiento para sentarte, una lámpara para encenderla, el escritorio para leer, la ventana para mirar fuera.
+4675§Editar casa
+4676§Editando casa
+4677§Toca cualquier cosa para cambiarla o comprarla. Mover pone las cosas en otro sitio.
+4678§Elige una abajo. Prueba cualquier cosa antes de comprarla.
+4679§Mover
+4680§Hecho
+4681§Cambiar o comprar
+4682§Desliza el pad redondo para caminar. Toca la cama, el sofá o la silla para descansar; mantén pulsado para cambiarlos. Toca cualquier otra cosa para cambiarla.
+4683§ Toca una mascota para llevarla contigo.
+4684§Cambiar {x}
+4685§Caminar: desliza para moverte
+4686§Tu habitación en {x}
+4687§Tu dinero
+4688§Sabe a dónde va tu dinero
+4689§Dile a la app cuánto tienes. Cuando compres algo, toca He gastado dinero. Mantente bajo tu límite diario y mira cómo se llenan tus metas de ahorro. Tus datos de dinero se guardan en tu móvil y solo salen dentro de tu copia de seguridad cifrada.
+4690§Moneda
+4691§Vamos a contar tu dinero
+4692§Escribe cuánto tienes ahora mismo. Vale un número aproximado y puedes cambiarlo cuando quieras.
+4693§Mostrar mi dinero
+4694§Dinero para gastos
+4695§Gastos
+4696§Efectivo, tarjeta, monedero. Lo que usas en el día a día.
+4697§Ahorros
+4698§Apartado para después. No lo gastes.
+4699§Inversiones
+4700§Acciones, fondos, cripto. Se dejan crecer.
+4701§Tu perfil
+4702§Tú y tu progreso
+4703§Cada misión da XP. Sube de nivel para ganar cofres y ábrelos para vestir a tu personaje. Tus estadísticas, insignias y diario privado también están aquí.
+4704§Abrir armario
+4705§misiones
+4706§Amigos
+4707§Oro en la temporada {x}
+4708§Esta semana hasta ahora
+4709§Resumen de la semana pasada
+4710§Semana increíble. Mantén esa energía.
+4711§Buena semana. Estuviste ahí.
+4712§Cada misión cuenta. La próxima semana, apunta a un día perfecto más.
+4713§Semana nueva, comienzo nuevo.
+4714§Misiones hechas
+4715§Días perfectos
+4716§Enfoque
+4717§Corrido
+4718§Gastado
+4719§Ánimo medio
+4720§+{n} XP ganados con misiones diarias
+4721§Compartir
+4722§Descartar
+4723§Tu camino hasta ahora
+4724§Estadísticas
+4725§Actividad
+4726§XP total
+4727§Nivel
+4728§Racha actual
+4729§Racha más larga
+4730§Días perfectos
+4731§Misiones hechas
+4732§Días activos
+4733§Metas cumplidas
+4734§Enfoque hoy
+4735§Enfoque total
+4736§Menos
+4737§Más
+4738§Notas recientes
+4739§Aquí aparecerán las notas del diario, la gratitud y tu nota diaria.
+4740§Abre los ajustes del móvil → Aplicaciones (o Notificaciones) → Squzo o tu navegador, y permite las notificaciones. Luego vuelve.
+4741§Nuevo
+4742§{x}, nuevo
+4743§Mostrar todas las pestañas ya
+4744§Mundo se abre el día 2 y Dinero el día 4. Toca para abrirlos ya.
+4745§Información general, no asesoramiento financiero.
+4746§Los valores usan los precios que escribes.

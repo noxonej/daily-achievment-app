@@ -1,0 +1,106 @@
+4499§So funktioniert’s
+4500§Einfacher Modus
+4501§Zeigt nur das Wichtigste und öffnet in den ersten Tagen nach und nach neue Tabs. Schalt ihn aus, um jede Karte, jeden Tab und jedes Extra zu sehen.
+4502§Welt
+4503§Coach
+4504§An, weil dein Handy auf „Bewegung reduzieren“ eingestellt ist.
+4505§Heute auf einen Blick
+4506§Diese Woche
+4507§Ruhetag
+4508§{done} von {total} Quests heute geschafft
+4509§Perfekter Tag
+4510§{done} von {total} Quests heute
+4511§Als Nächstes · +{xp} XP
+4512§Alle Quests geschafft. Ruh dich aus, du hast es dir verdient.
+4513§{n|Tag|Tage} Serie
+4514§{xp} XP bis {level}
+4515§Münzen
+4516§Neue Quests in {t}
+4517§Level {level}, {title}
+4518§{n} {n|Tag|Tage} Serie
+4519§Figur anpassen (Level {level})
+4520§Dein Rang
+4521§Nächster Rang auf Level {level}
+4522§Der höchste Rang, den es gibt
+4523§Alle Ränge
+4524§Schaff Quests, um XP zu verdienen. Jedes Level gibt eine Belohnungstruhe, und neue Ränge kommen beim Aufsteigen. Ein Rang sinkt nie.
+4525§Tägliche Belohnungen
+4526§Du hast {x} bekommen!
+4527§Bis morgen
+4528§Tag {n}: {x}
+4529§Abholen
+4530§Belohnungen dieser Woche
+4531§abgeholt
+4532§bereit
+4533§Morgen (in {t}):
+4534§eine neue Woche voller Belohnungen
+4535§Tag {n}, {x}
+4536§Bleib jeden Tag dran für +{n} Bonusmünzen an Tag 7.
+4537§Perfekte Woche: +{n} Bonusmünzen!
+4538§Hol 7 Tage am Stück ab für +{n} Bonusmünzen. Einen Tag verpasst? Kein Problem, du behältst, was du hast.
+4539§Einen Tag verpasst? Kein Problem, deine Belohnungen sind noch da. Mach da weiter, wo du aufgehört hast.
+4540§{n} Münzen
+4541§Ein Quest-Tausch
+4542§Tausch
+4543§Ein Serienschild
+4544§Schild
+4545§Eine Preistruhe
+4546§Truhe
+4547§Erste Schritte
+4548§Als Nächstes: {x}
+4549§Erste Schritte ausblenden
+4550§Schaff deine erste Quest
+4551§Schau dir deinen Wochenplan an
+4552§Richte dein Geld ein
+4553§Style deine Figur
+4554§Öffne deine Tägliche Box
+4555§Wie funktioniert die App?
+4556§Über: {x}
+4557§Ausblenden
+4558§Mehr Infos
+4559§Mehr Infos zeigen
+4560§Mehr Infos ausblenden
+4561§Erinnerungen einschalten
+4562§Erinnerungen aufs iPhone holen
+4563§Benachrichtigungen sind blockiert
+4564§Erinnerungen erlauben
+4565§Morgen-Boost, ein Push mittags und nachmittags und eine Serien-Rettung am Abend. Ein Tipp.
+4566§Tägliche Quests
+4567§Quests bearbeiten
+4568§Wildcard des Tages
+4569§Entdecken
+4570§Lernen
+4571§Tauschen
+4572§Twist des Tages
+4573§Normalerweise: {x}
+4574§Wöchentliche Quests
+4575§Größere Ziele, eine ganze Woche Zeit
+4576§Noch keine täglichen Quests
+4577§Füg eine hinzu, um deine Serie zu starten.
+4578§Leicht
+4579§Mittel
+4580§Schwer
+4581§Episch
+4582§Mehr für heute
+4583§Weniger zeigen
+4584§Guten Morgen! Trag deinen Schlaf ein
+4585§Tipp auf „Ich bin wach“, um die letzte Nacht zu speichern.
+4586§Aufladen
+4587§Atmen
+4588§1 Min Ruhe
+4589§Schlaf
+4590§Runterkommen
+4591§Bett {t}
+4592§Schlaf planen
+4593§Dein Jahr
+4594§Dein Jahr: {x}
+4595§Setz dir ein großes Ziel für dieses Jahr
+4596§12 Bücher lesen, 1.000 sparen, einen Skill lernen. Wir planen es Woche für Woche.
+4597§+ {n} {n|weiteres Ziel|weitere Ziele}
+4598§Vor dem Plan
+4599§Im Plan
+4400§Hat sich die Socke gerade bewegt?
+4401§Ich könnte Millionär sein. Nach einem Nickerchen.
+4402§Beobachtet mich… jemand?
+4403§Notiz an mich: Geisterjäger-Wagen kaufen.
+4404§Nur aus Truhen

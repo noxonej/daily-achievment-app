@@ -1,0 +1,194 @@
+4200§Semana perfecta
+4201§completado
+4202§Misiones de esta semana
+4203§Aún no hay misiones semanales
+4204§Añade un reto más grande que puedas ir haciendo toda la semana.
+4205§escudo de racha
+4206§cambio de misión
+4207§pase de salto
+4208§Protege tu racha de {0} días
+4209§Un escudo la salva si fallas un día ({0}/{1})
+4210§Personalizar · abrir {0} {0|cofre|cofres}
+4211§Tu vitrina · lo que ven tus amigos
+4212§Fondo para el coche
+4213§¿Ahorras para un coche de verdad?
+4214§Crea un fondo para el coche: este coche se llena mientras ahorras. Cambia la cantidad en Dinero.
+4215§Fondo para el coche real
+4216§Fondo real
+4217§¡Meta alcanzada! 🎉
+4218§añade dinero en la pestaña Dinero
+4219§Información general, no asesoramiento financiero.
+4220§Ocultar cantidad
+4221§Pintura
+4222§Ruedas
+4223§Piezas
+4224§Luces
+4225§Acabado del cuadro
+4226§Vinilos
+4227§Pegatinas del cuadro
+4228§Pegatinas del depósito
+4229§Llantas
+4230§Acabado de llantas
+4231§Neumáticos
+4232§Alerón
+4233§Kit de carrocería
+4234§Altura
+4235§Ventanas
+4236§Escape
+4237§Manillar
+4238§Sillín
+4239§Asiento
+4240§Carenado
+4241§Parabrisas
+4242§Retrovisores
+4243§Luces de bajos
+4244§Nueva colección.
+4245§Los 300 coches generados antiguos se han sustituido por vehículos pixel hechos a mano. Los coches que compraste volvieron como
+4246§, para que puedas elegir de nuevo.
+4247§plazas
+4248§Los números verdes y rojos son lo que cambian tus piezas.
+4249§Aparcado en tu garaje
+4250§Elección legendaria desbloqueada
+4251§Elige tu vehículo legendario
+4252§Te lo has ganado: {0}.
+4253§{0} % de probabilidad en cualquier cofre
+4254§O elígelo en el nivel 100
+4255§+{0} % de XP para siempre
+4256§Volver al tuyo
+4257§Tu garaje está lleno. Amplía el espacio abajo.
+4258§Conseguir este coche
+4259§Conseguir
+4260§Tuning y personalización
+4261§Vender {0}
+4262§Vender
+4263§Regalar {0}
+4264§Regalar
+4265§Poner en el centro
+4266§En el centro
+4267§Personalizar
+4268§Cofre
+4269§Exclusivo
+4270§Montado
+4271§Tuyo
+4272§Solo en cofres
+4273§Las piezas exclusivas están hechas solo para {0}. Ningún otro vehículo puede llevarlas.
+4274§{0} viene con su propio acabado {1}. Elige otro acabado para cambiarlo.
+4275§Probando {0}
+4276§Solo en cofres y la caja diaria.
+4277§Decoración del garaje
+4278§Cada pieza tiene su sitio. Elige cuál se ve en cada sitio; se mudan contigo a cada lugar que tenga espacio.
+4279§Sitios de decoración
+4280§no tiene sitio para esto. Lo que tienes aquí vuelve a aparecer en un lugar que sí lo tenga.
+4281§Expuesto · quitar
+4282§Colgar
+4283§Probar
+4284§Viendo {0} arriba. Tócalo otra vez para parar.
+4285§0,3 % cofre · nivel 100
+4286§Lugares del garaje
+4287§Desbloquea lugares mejores a medida que creces
+4288§Estás aquí
+4289§Mudarse aquí
+4290§Viendo {0} arriba. Tócalo otra vez para volver.
+4291§Trofeos del garaje
+4292§Los logros reales cuelgan algo en tu garaje. No se pueden comprar.
+4293§Colección legendaria
+4294§Las cinco cosas más raras de Squzo
+4295§Cada cofre tiene un {0} % de probabilidad de tener una. El nivel 100, una racha de 365 días y 2.000 misiones terminadas te dejan elegir una cada uno. Cada legendario suma +1 % de XP para siempre, hasta +{1} %.
+4296§Tienes
+4297§de 5 · bonus
+4298§Garaje más grande
+4299§Más espacio para tu colección.
+4300§Espacio para un vehículo más ({0} plazas).
+4301§¿Vender {0}?
+4302§Recibes {0} monedas (55 % de las {1} que pagaste). Su plaza del garaje queda libre. Volver a comprarlo cuesta el precio completo y no da XP de compra.
+4303§Fue gratis, así que recibes el 30 % de su valor: {0} monedas. Su plaza del garaje queda libre. No se puede volver a ganar, solo comprar si está en la tienda.
+4304§Vender por {0}
+4305§¿Regalar {0}?
+4306§Regalar gratis
+4307§Elección legendaria
+4308§Elige un legendario
+4309§Elegir
+4310§No se puede cambiar después. Suma +1 % de XP para siempre.
+4311§+ espacio
+4312§Te quedan
+4313§XP de vuelta
+4314§Sigue manteniendo…
+4315§Mantén para comprar
+4316§Abrir tu garaje
+4317§Tu mundo
+4318§Próximo trofeo:
+4319§Todos los trofeos del garaje conseguidos. Leyenda.
+4320§Tu colección
+4321§{0}: tienes {1} de {2}
+4322§Tu mascota
+4323§Toda la habitación
+4324§Probando
+4325§Vista previa: arrástralo donde quieras.
+4326§Cabe aquí. Arrastra para mover.
+4327§Tamaño
+4328§Guardar
+4329§Se solapa
+4330§Colocar aquí
+4331§Toca una decoración para moverla. Añade más de la lista de abajo ({0}/{1}).
+4332§tienes
+4333§Pon todas las que quieras.
+4334§Cuélgalas en cualquier parte de la pared, incluso la misma dos veces. Muévelas con Decorar.
+4335§Ponlas en cualquier parte del suelo, incluso la misma dos veces. Muévelas con Decorar.
+4336§en la habitación
+4337§+ Añadir otra
+4338§En tu habitación
+4339§Colocar
+4340§Probar
+4341§Pintar las paredes
+4342§Color del suelo
+4343§Elige cualquier color
+4344§Dejar vacío
+4345§Casas
+4346§Cada casa es un lugar distinto: sus paredes, vistas y estilo. Toca una para mirar dentro antes de mudarte.
+4347§Vives aquí
+4348§Vivir aquí
+4349§Sigue avanzando para desbloquearla.
+4350§Negro y gris
+4351§Blanco y plata
+4352§Rojo y rosa
+4353§Naranja, oro y bronce
+4354§Verde
+4355§Azul
+4356§Morado
+4357§Pinturas especiales
+4359§Escenario
+4360§Pared principal
+4361§Pared lateral
+4362§Rincón
+4363§Iluminación
+4364§Neón
+4365§Suelo
+4366§Paredes
+4372§Saludar
+4373§Asentir
+4374§Aplaudir
+4375§Reverencia
+4376§Músculo
+4377§Bailar
+4378§Pensar
+4379§Encogerse de hombros
+4380§Saludo militar
+4381§Estirarse
+4382§Decorando
+4383§11:11, pide un deseo ✨
+4384§¡Modo disco! 🪩
+4385§Vale, ahora está nadando 😅
+4386§¡Una estrella fugaz! Pide un deseo 🌠
+4387§Algo se asoma…
+4388§¿¡Un fantasma?! 👻 ¿Siempre estuvo aquí?
+4389§¡Vale, vale! ¡Pausa de baile! 🕺
+4390§Despertar
+4391§Levantarse
+4392§Sentarse
+4393§Gestos
+4394§Gesto
+4395§Hacer de {0} mi movimiento
+4396§Toca para reproducir. ★ = tu movimiento propio al tocar a tu personaje.
+4397§Saltar
+4398§Llevar contigo
+4399§¡Secreto encontrado! {0}/{1}

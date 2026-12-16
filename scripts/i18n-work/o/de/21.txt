@@ -1,0 +1,194 @@
+4200§Perfekte Woche
+4201§geschafft
+4202§Quests dieser Woche
+4203§Noch keine Wochen-Quests
+4204§Füg eine größere Challenge hinzu, an der du die ganze Woche arbeiten kannst.
+4205§Serienschild
+4206§Quest-Tausch
+4207§Überspring-Pass
+4208§Schütz deine {0}-Tage-Serie
+4209§Ein Schild rettet sie, wenn du einen Tag verpasst ({0}/{1})
+4210§Anpassen · {0} {0|Truhe|Truhen} öffnen
+4211§Deine Vitrine · was Freunde sehen
+4212§Autokasse
+4213§Sparst du auf ein echtes Auto?
+4214§Starte eine Autokasse: Dieses Auto füllt sich, während du sparst. Den Betrag änderst du unter Geld.
+4215§Echte Autokasse
+4216§Echte Kasse
+4217§Ziel erreicht! 🎉
+4218§füg Geld im Tab Geld hinzu
+4219§Allgemeine Infos, keine Finanzberatung.
+4220§Betrag ausblenden
+4221§Lack
+4222§Räder
+4223§Teile
+4224§Lichter
+4225§Rahmen-Finish
+4226§Folierungen
+4227§Rahmen-Decals
+4228§Tank-Decals
+4229§Felgen
+4230§Felgen-Finish
+4231§Reifen
+4232§Spoiler
+4233§Bodykit
+4234§Höhe
+4235§Fenster
+4236§Auspuff
+4237§Lenker
+4238§Sattel
+4239§Sitz
+4240§Verkleidung
+4241§Windschild
+4242§Spiegel
+4243§Unterbodenbeleuchtung
+4244§Neue Kollektion.
+4245§Die alten 300 generierten Autos wurden durch handgemachte Pixel-Fahrzeuge ersetzt. Gekaufte Autos kamen zurück als
+4246§, damit du neu wählen kannst.
+4247§Plätze
+4248§Grüne und rote Zahlen zeigen, was deine Teile ändern.
+4249§In deiner Garage geparkt
+4250§Legendäre Wahl freigeschaltet
+4251§Wähl dein legendäres Fahrzeug
+4252§Du hast es dir verdient: {0}.
+4253§{0} % Chance in jeder Truhe
+4254§Oder wähl es auf Level 100
+4255§+{0} % XP für immer
+4256§Zurück zu deinem
+4257§Deine Garage ist voll. Bau unten mehr Platz.
+4258§Dieses Auto holen
+4259§Holen
+4260§Tuning & Anpassen
+4261§{0} verkaufen
+4262§Verkaufen
+4263§{0} verschenken
+4264§Verschenken
+4265§Ins Rampenlicht stellen
+4266§Im Rampenlicht
+4267§Anpassen
+4268§Truhe
+4269§Exklusiv
+4270§Verbaut
+4271§Deins
+4272§Nur aus Truhen
+4273§Exklusive Teile sind nur für {0} gemacht. Kein anderes Fahrzeug kann sie tragen.
+4274§{0} hat sein eigenes {1}-Finish. Wähl ein anderes, um es zu ändern.
+4275§Probiere {0}
+4276§Nur aus Truhen und der Täglichen Box.
+4277§Garagen-Deko
+4278§Jedes Teil hat seinen eigenen Platz. Wähl, was auf jedem Platz gezeigt wird; sie ziehen mit dir an jeden Ort, der Platz hat.
+4279§Deko-Plätze
+4280§hat dafür keinen Platz. Was du hier hast, taucht an einem Ort mit Platz wieder auf.
+4281§Wird gezeigt · abnehmen
+4282§Aufhängen
+4283§Ausprobieren
+4284§Vorschau von {0} oben. Tipp nochmal, um zu stoppen.
+4285§0,3 % Truhe · Level 100
+4286§Garagen-Orte
+4287§Schalte bessere Orte frei, während du wächst
+4288§Du bist hier
+4289§Hierher ziehen
+4290§Vorschau von {0} oben. Tipp nochmal, um zurückzugehen.
+4291§Garagen-Trophäen
+4292§Echte Meilensteine hängen etwas in deine Garage. Die kann man nicht kaufen.
+4293§Legendäre Sammlung
+4294§Die fünf seltensten Dinge in Squzo
+4295§Jede Truhe hat eine Chance von {0} % auf eins. Level 100, eine 365-Tage-Serie und 2.000 geschaffte Quests lassen dich jeweils eins wählen. Jedes Legendäre gibt dauerhaft +1 % XP, bis zu +{1} %.
+4296§Du besitzt
+4297§von 5 · Bonus
+4298§Größere Garage
+4299§Mehr Platz für deine Sammlung.
+4300§Platz für ein weiteres Fahrzeug ({0} Plätze).
+4301§{0} verkaufen?
+4302§Du bekommst {0} Münzen (55 % der {1}, die du bezahlt hast). Sein Garagenplatz wird frei. Später neu kaufen kostet den vollen Preis und gibt kein Kauf-XP.
+4303§Es war gratis, also bekommst du 30 % seines Werts: {0} Münzen. Sein Garagenplatz wird frei. Zurückgewinnen geht nicht, nur kaufen, falls es im Shop ist.
+4304§Für {0} verkaufen
+4305§{0} verschenken?
+4306§Gratis verschenken
+4307§Legendäre Wahl
+4308§Wähl ein Legendäres
+4309§Auswählen
+4310§Das kann später nicht geändert werden. Es gibt dauerhaft +1 % XP.
+4311§+ Platz
+4312§Danach übrig
+4313§XP zurück
+4314§Weiter halten…
+4315§Halten zum Kaufen
+4316§Garage öffnen
+4317§Deine Welt
+4318§Nächste Trophäe:
+4319§Alle Garagen-Trophäen verdient. Legende.
+4320§Deine Sammlung
+4321§{0}: {1} von {2} im Besitz
+4322§Dein Haustier
+4323§Ganzes Zimmer
+4324§Probiere
+4325§Vorschau: Zieh es dahin, wo du es willst.
+4326§Passt hier. Ziehen zum Verschieben.
+4327§Größe
+4328§Wegräumen
+4329§Überlappt
+4330§Hier platzieren
+4331§Tipp auf eine Deko, um sie zu verschieben. Füg mehr aus der Liste unten hinzu ({0}/{1}).
+4332§im Besitz
+4333§Stell so viele hin, wie du willst.
+4334§Häng sie überall an die Wand, sogar dasselbe zweimal. Mit Dekorieren verschiebst du sie.
+4335§Stell sie überall auf den Boden, sogar dasselbe zweimal. Mit Dekorieren verschiebst du sie.
+4336§im Zimmer
+4337§+ Noch eins
+4338§In deinem Zimmer
+4339§Platzieren
+4340§Ausprobieren
+4341§Wände streichen
+4342§Bodenfarbe
+4343§Beliebige Farbe
+4344§Leer lassen
+4345§Zuhause
+4346§Jedes Zuhause ist ein anderer Ort: eigene Wände, eigene Aussicht, eigener Stil. Tipp eins an, um reinzuschauen, bevor du umziehst.
+4347§Du wohnst hier
+4348§Hier wohnen
+4349§Mach weiter, um es freizuschalten.
+4350§Schwarz & Grau
+4351§Weiß & Silber
+4352§Rot & Pink
+4353§Orange, Gold & Bronze
+4354§Grün
+4355§Blau
+4356§Lila
+4357§Spezial-Lacke
+4359§Bühne
+4360§Hauptwand
+4361§Seitenwand
+4362§Ecke
+4363§Beleuchtung
+4364§Neon
+4365§Boden
+4366§Wände
+4372§Winken
+4373§Nicken
+4374§Klatschen
+4375§Verbeugen
+4376§Muskeln
+4377§Tanzen
+4378§Nachdenken
+4379§Schulterzucken
+4380§Salutieren
+4381§Strecken
+4382§Dekorieren
+4383§11:11, wünsch dir was ✨
+4384§Disco-Modus! 🪩
+4385§Okay, jetzt schwimmt er 😅
+4386§Eine Sternschnuppe! Wünsch dir was 🌠
+4387§Da lugt etwas hervor…
+4388§Ein Geist?! 👻 War der schon immer hier?
+4389§Okay, okay! Tanzpause! 🕺
+4390§Aufwachen
+4391§Aufstehen
+4392§Hinsetzen
+4393§Emotes
+4394§Emote
+4395§{0} zu meinem Move machen
+4396§Tippen zum Abspielen. ★ = dein eigener Move, wenn du auf deine Figur tippst.
+4397§Springen
+4398§Mitnehmen
+4399§Geheimnis gefunden! {0}/{1}

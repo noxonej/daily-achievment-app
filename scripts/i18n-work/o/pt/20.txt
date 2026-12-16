@@ -1,0 +1,200 @@
+4000§A meta e o fundo "{0}" são removidos de tudo. Os {1} que estavam nele voltam para o seu outro dinheiro, então nada se perde.
+4001§Só a meta é removida. O dinheiro que você guardou continua na poupança.
+4002§Meta "{0}" excluída
+4003§Limite diário
+4004§Calcule para mim
+4005§Você tem
+4006§de dinheiro para gastos. Quantos dias até receber mais (mesada, dia de pagamento)?
+4007§Dias
+4008§/dia
+4009§Usar {0} por dia e dividir para mim
+4010§Onde você pode gastar, por dia
+4011§Mudar ícone de {0}
+4012§Nome da categoria
+4013§Limite diário de {0}
+4014§Remover {0}
+4015§Nova categoria
+4016§+ Adicionar categoria
+4017§Salvar limite diário ({0})
+4018§Mover dinheiro
+4019§Escolha dois lugares diferentes
+4020§Adicionar um lugar para o dinheiro
+4021§ex.: cartão do banco, cofrinho, app de ações
+4022§Quanto tem nele agora?
+4023§Excluir
+4024§Esta é sua única conta. Seus gastos continuam no histórico.
+4025§Ela será removida do seu total. Seus gastos continuam no histórico.
+4026§ A meta de poupança que a usa também será removida.
+4027§Sua rotina
+4028§Sua semana, de segunda a domingo
+4029§Adicione o que você faz todo dia, como 7:00 Acordar. Isso se repete toda semana e você vai marcando o que faz. Para algo de uma vez só, como o dentista, escolha Só uma vez: some depois daquele dia.
+4030§Comece aqui
+4031§Escolha uma rotina pronta
+4032§Estudante, academia, renda extra, calma e mais. Mude o que quiser.
+4033§Evento único
+4034§Lembretes
+4035§Rotinas
+4036§Rotinas iniciais
+4037§Escolha a semana que mais combina com você.
+4038§ "Preencher dias vazios" adiciona só em {0}; os dias que você já planejou ficam como estão.
+4039§Exemplo de segunda a sexta
+4040§Depois você pode editar, excluir ou adicionar qualquer coisa. É só um ponto de partida.
+4041§Usar a semana {0}
+4042§Preencher {0} {0|dia vazio|dias vazios}
+4043§Sua semana agora é {0}
+4044§Trocar minha semana inteira por {0}
+4045§Alarmes do celular (recomendado)
+4046§Adiciona cada item com horário ao calendário do celular como evento semanal com alerta, para o celular lembrar você mesmo com o app fechado.
+4047§Lembrar
+4048§na hora
+4049§5 min antes
+4050§10 min antes
+4051§15 min antes
+4052§30 min antes
+4053§Adicione horários aos itens primeiro
+4054§Android: abra o arquivo baixado com o Google Agenda ou importe em calendar.google.com → Configurações → Importar.
+4055§Alertas com o app aberto
+4056§Mostra um lembrete (e vibra) quando chega a hora de um item, enquanto o app está aberto na tela.
+4057§As notificações estão bloqueadas nas configurações do navegador, então você só verá o aviso dentro do app.
+4058§Nada planejado ainda
+4059§Copiar para…
+4060§Limpar
+4061§Adicione um horário e o que vai fazer, como
+4062§7:00 Acordar
+4063§depois
+4064§7:15 Meditação
+4065§Limpar dia
+4066§Marcar como não feito
+4067§Marcar como feito
+4068§Toque para editar
+4069§Qualquer hora
+4070§Só uma vez
+4071§O quê
+4072§Só em
+4073§Nota (opcional), ex.: endereço ou o que levar
+4074§Nota
+4075§Sem horário
+4076§Horário (opcional)
+4077§Adicionar algo…
+4078§Repetir
+4079§Toda semana
+4080§+ Cor
+4081§Data
+4082§Dias úteis
+4083§Fim de semana
+4084§Todo dia
+4085§Copiar {0} para…
+4086§Adiciona os itens de {0} aos dias escolhidos. O que já estiver lá fica, e duplicatas exatas são puladas.
+4087§Escolha pelo menos um dia
+4088§Copiar para {0} {0|dia|dias}
+4089§Editar →
+4090§Em breve
+4091§Nada ainda. Adicione coisas como
+4092§Dentista, qui 15:30
+4093§ou uma prova na escola.
+4094§Dentista
+4095§Médico
+4096§Corte de cabelo
+4097§Prova na escola
+4098§Festa de aniversário
+4099§Entrevista de emprego
+4100§Aula de direção
+4101§Pagar uma conta
+4102§Nota (opcional): endereço, o que levar…
+4103§Adicionar para
+4104§30 minutos de videogame
+4105§Lanche favorito
+4106§Um episódio de série
+4107§Dormir uma hora a mais
+4108§Noite de filme
+4109§Um dia de folga de uma tarefa de casa
+4110§Comprar algo da minha lista de desejos
+4111§Toda missão dá moedas. Gaste em recompensas que você escolhe ou em roupas no guarda-roupa.
+4112§Recompensas que você pode comprar
+4113§+ Nova recompensa
+4114§Escolha algumas recompensas para começar. Você pode mudar os preços quando quiser.
+4115§Aproveite: {0}
+4116§Comprar
+4117§Mais umas {0} {0|missão|missões}
+4118§Ideias de recompensas
+4119§Ideias
+4120§Aproveitadas recentemente
+4121§Editar recompensa
+4122§Nova recompensa
+4123§Qual é a recompensa?
+4124§ex.: 1 hora de videogame
+4125§Preço em moedas
+4126§Uma missão dá cerca de 10 a 30 moedas. Recompensas pequenas 50–150, grandes 500+.
+4127§Adicionar recompensa
+4128§Esquadrões e desafios
+4129§Dispute com a sua galera dentro do Squzo. Sem precisar de Discord.
+4130§Nenhum desafio com esse código.
+4131§Não foi possível acessar o servidor. Você está online?
+4132§Desafios
+4133§Entrar no desafio
+4134§Não precisa de conta. Entre com o Google depois para aparecer no ranking.
+4135§Entrar em um desafio
+4136§Código do desafio
+4137§Buscar
+4138§Crie seu próprio desafio
+4139§por
+4140§começa {0}
+4141§encerrado
+4142§dia {0} de {1}
+4143§{0} de {1} dias feitos
+4144§Desafio concluído! Insígnia conquistada
+4145§Começa em breve. Prepare-se!
+4146§Este desafio terminou.
+4147§Ranking
+4148§Entre no meu desafio no Squzo
+4149§Link pronto
+4150§Convidar
+4151§Fotos
+4152§Sair
+4153§Ninguém no ranking ainda. Entre (Você → Amigos) para ser o primeiro.
+4154§missões marcadas
+4155§dias completos
+4156§Sair deste desafio?
+4157§Seu progresso nele será removido deste celular.
+4158§Criar um desafio
+4159§Compartilhe este link. Dá para entrar sem conta.
+4160§Compartilhar link
+4161§Conecte com o Google primeiro (Você → Amigos). Criar exige uma conta para ninguém mais poder mudar seu desafio.
+4162§ex.: 7 dias de disciplina
+4163§Nome do organizador
+4164§Começa
+4165§Missões todo dia
+4166§ex.: 10.000 passos
+4167§ex.: Ler 10 páginas
+4168§Missão
+4169§Adicionar missão
+4170§Insígnia final
+4171§Criar desafio
+4172§Esquadrões
+4173§Esquadrões: até {0} amigos, uma sequência
+4174§A sequência do esquadrão só cresce quando todos fazem pelo menos uma missão. Tem ranking semanal e mural do esquadrão.
+4175§Entrar em um esquadrão
+4176§Código do esquadrão
+4177§Criar um esquadrão
+4178§Nome do esquadrão
+4179§Criar
+4180§Carregando esquadrão…
+4181§Não foi possível carregar este esquadrão. Atualize mais tarde.
+4182§Você não está mais neste esquadrão.
+4183§dias de sequência do esquadrão
+4184§feito hoje
+4185§Quem fez uma missão hoje
+4186§você
+4187§Mural do esquadrão
+4188§Torcer
+4189§Entre no meu esquadrão no Squzo
+4190§Sair de {0}?
+4191§Você pode voltar com o código.
+4192§{0} {0|escudo|escudos} de sequência
+4193§Protege sua sequência se você perder dois dias
+4194§Trocar uma missão (restam {0})
+4195§Pular uma missão (restam {0})
+4196§Limite diário atingido para um tipo de missão: {0} XP não contados. Distribua as missões entre Corpo, Mente, Riqueza, Disciplina e Social.
+4197§Nível {0} · {1} missões concluídas no total
+4198§Pulada com um Passe de pulo · sequência segura
+4199§Desafios maiores. Você tem até domingo para concluir.

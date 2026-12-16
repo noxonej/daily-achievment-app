@@ -1,0 +1,147 @@
+4600§Hinterher, hol auf
+4601§Gerade gestartet
+4602§Fertig
+4603§Saison · noch {n} {n|Tag|Tage}
+4604§{n} Punkte bis {x}. 1 pro Quest, +3 für einen perfekten Tag.
+4605§Gold erreicht. Diese Saison gehört dir.
+4606§+ Truhe
+4607§Abgeholt ✓
+4608§Tippen zum Abholen
+4609§{n} Pkt.
+4610§{n} {n|Ziel|Ziele} dieses Jahr
+4611§Noch keine Ziele
+4612§Im Plan
+4613§Hinterher
+4614§Fertig
+4615§{p} des Jahres vorbei
+4616§Zu einem Ziel springen
+4617§Diese Woche: {done} von {total}
+4618§Diese Woche
+4619§Jahresziele
+4620§Belohnungen
+4621§Größere Challenges
+4622§Tägliche Quests findest du unter Heute. Hier sind die größeren: Wochen-Quests dauern die ganze Woche, langfristige Ziele sind für große Dinge wie das Sparen auf ein Auto, und Belohnungen ist dein eigener Shop mit Dingen, die du mit Münzen kaufst.
+4623§Deine großen Träume für das Jahr, mit einem Plan, wie du hinkommst.
+4624§Träume in Arbeit
+4625§Langfristige Ziele
+4626§+ Hinzufügen
+4627§Setz dir etwas Großes, auf das du über Wochen, Monate oder das Jahr hinarbeitest.
+4628§Ziel setzen
+4629§Ziel bearbeiten
+4630§{x} bearbeiten
+4631§Ziel löschen
+4632§Fortschritt bei {x} verringern
+4633§Fortschritt bei {x} erhöhen
+4634§geschafft
+4635§Noch {n} {n|Tag|Tage}
+4636§Wo du heute sein solltest
+4637§Diese Woche
+4638§Diesen Monat
+4639§Dieses Jahr
+4640§Eigenes
+4641§Bett
+4642§Sofa
+4643§Stuhl
+4644§Schreibtisch
+4645§Setup
+4646§Poster
+4647§Wandbild
+4648§Regal
+4649§Sammlerstück
+4650§Lampe
+4651§Pflanze
+4652§Tisch
+4653§Teppich
+4654§Fenster
+4655§Lichter
+4656§Wände
+4657§Boden
+4658§Deine Welt
+4659§Deine Ziele
+4660§Dein Profil
+4661§Belohnungen
+4662§Für dich
+4663§Bau dir hier dein Leben auf
+4664§Jede Quest, die du im echten Leben schaffst, gibt Münzen und XP. Gib sie hier für dein Zimmer, deine Autos und größere Häuser aus. Die besten Sachen brauchen außerdem einen echten Meilenstein, wie eine 30-Tage-Serie, man kann sie also nur verdienen. Was du besitzt, wird dir nie weggenommen.
+4665§{n} Münzen
+4666§Zimmer
+4667§Garage
+4668§Zuhause
+4669§Jetzt
+4670§Tag
+4671§Dämmerung
+4672§Nacht
+4673§Licht: {x}. Tippen zum Ändern
+4674§Lauf mit dem Pad. Tipp aufs Bett zum Schlafen, auf einen Sitz zum Sitzen, auf eine Lampe zum Schalten, auf den Schreibtisch zum Lesen, aufs Fenster zum Rausschauen.
+4675§Zuhause bearbeiten
+4676§Zuhause wird bearbeitet
+4677§Tipp auf etwas, um es zu ändern oder zu kaufen. Mit Verschieben stellst du Dinge woanders hin.
+4678§Wähl unten eins aus. Probier alles aus, bevor du es kaufst.
+4679§Verschieben
+4680§Fertig
+4681§Ändern oder kaufen
+4682§Schieb das runde Pad, um zu laufen. Tipp aufs Bett, Sofa oder den Stuhl, um dich auszuruhen; halt gedrückt, um es zu ändern. Tipp auf alles andere, um es zu ändern.
+4683§ Tipp auf ein Haustier, um es mitzunehmen.
+4684§{x} ändern
+4685§Laufen: zum Bewegen schieben
+4686§Dein Zimmer in {x}
+4687§Dein Geld
+4688§Wisse, wohin dein Geld geht
+4689§Sag der App, wie viel du hast. Wenn du etwas kaufst, tipp auf „Ich habe Geld ausgegeben“. Bleib unter deinem Tageslimit und sieh zu, wie sich deine Sparziele füllen. Deine Gelddaten bleiben auf deinem Handy und verlassen es nur in deinem verschlüsselten Backup.
+4690§Währung
+4691§Lass uns dein Geld zählen
+4692§Gib ein, wie viel du gerade hast. Eine grobe Zahl reicht, du kannst sie jederzeit ändern.
+4693§Mein Geld zeigen
+4694§Ausgabengeld
+4695§Ausgaben
+4696§Bargeld, Karte, Wallet. Was du im Alltag nutzen kannst.
+4697§Ersparnisse
+4698§Für später zurückgelegt. Nicht ausgeben.
+4699§Investments
+4700§Aktien, Fonds, Krypto. In Ruhe wachsen lassen.
+4701§Dein Profil
+4702§Du und dein Fortschritt
+4703§Jede Quest gibt XP. Steig Level auf, um Truhen zu gewinnen, und öffne sie, um deine Figur zu stylen. Deine Stats, Abzeichen und dein privates Tagebuch sind auch hier.
+4704§Garderobe öffnen
+4705§Quests
+4706§Freunde
+4707§Gold in der Saison {x}
+4708§Diese Woche bisher
+4709§Rückblick letzte Woche
+4710§Unglaubliche Woche. Behalt die Energie.
+4711§Solide Woche. Du warst da.
+4712§Jede Quest zählt. Nächste Woche: Ziel ist ein perfekter Tag mehr.
+4713§Neue Woche, neuer Start.
+4714§Geschaffte Quests
+4715§Perfekte Tage
+4716§Fokus
+4717§Gelaufen
+4718§Ausgegeben
+4719§Ø Stimmung
+4720§+{n} XP aus täglichen Quests verdient
+4721§Teilen
+4722§Schließen
+4723§Dein bisheriger Weg
+4724§Stats
+4725§Aktivität
+4726§XP gesamt
+4727§Level
+4728§Aktuelle Serie
+4729§Längste Serie
+4730§Perfekte Tage
+4731§Geschaffte Quests
+4732§Aktive Tage
+4733§Geschaffte Ziele
+4734§Fokus heute
+4735§Fokus gesamt
+4736§Weniger
+4737§Mehr
+4738§Neueste Notizen
+4739§Notizen aus Tagebuch, Dankbarkeit und deiner Tagesnotiz erscheinen hier.
+4740§Öffne die Einstellungen deines Handys → Apps (oder Benachrichtigungen) → Squzo oder deinen Browser und erlaube Benachrichtigungen. Dann komm zurück.
+4741§Neu
+4742§{x}, neu
+4743§Alle Tabs jetzt zeigen
+4744§Welt öffnet an Tag 2 und Geld an Tag 4. Tipp, um sie jetzt zu öffnen.
+4745§Allgemeine Infos, keine Finanzberatung.
+4746§Die Werte nutzen die Preise, die du eingibst.
