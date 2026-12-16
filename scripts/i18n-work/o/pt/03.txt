@@ -1,0 +1,200 @@
+600§Quer alarmes mesmo com o app fechado?
+601§Abra a aba Plano, toque no sino e adicione seu plano ao calendário do celular. Assim o celular avisa você em cada horário marcado.
+602§Um plim quando você marca uma missão, e um sininho quando uma sessão de foco termina.
+603§Vibrações leves quando você conclui missões e abre caixas (Android).
+604§Tudo sobre o app, em palavras simples.
+605§Missões
+606§Pequenas coisas para fazer todo dia (missões diárias) ou durante a semana (missões semanais). Toque numa quando terminar. As diárias recomeçam toda meia-noite, as semanais toda segunda.
+607§XP e níveis
+608§Toda missão dá XP (pontos). As mais difíceis dão mais. Junte XP suficiente e você chega ao próximo nível.
+609§Sequência
+610§Quantos dias seguidos você concluiu pelo menos uma missão. Faça uma missão por dia para manter o fogo aceso. Conclua todas para um dia perfeito, que ainda te dá um baú.
+611§Dia de descanso
+612§A vida acontece. Perdeu um dia na semana? Sua sequência continua: esse dia vira dia de descanso. Perdeu dois dias seguidos? Ela recomeça, a não ser que um Escudo de sequência a salve.
+613§Baús
+614§Você ganha um baú a cada dia perfeito, semana perfeita e novo nível. Abra no guarda-roupa (toque no seu personagem) para ganhar roupas, rostos e mais.
+615§Recompensas
+616§Missões → Recompensas é a sua própria loja. Adicione recompensas reais (como 30 minutos de videogame) com um preço em moedas e compre quando tiver ganhado o suficiente. Recompensas merecidas são mais gostosas.
+617§Orçamento mensal
+618§Em Dinheiro, dê uma função a cada euro: divida o que você recebe no mês (depois das contas e da poupança) em envelopes como Comida e Diversão, e veja quanto sobra em cada um enquanto gasta.
+619§Moedas
+620§O dinheiro do app. Você ganha moedas com missões, baús e a caixa diária, e gasta no guarda-roupa, no seu Mundo e na sua própria loja de recompensas.
+621§Conclua uma missão e a caixa diária em Hoje é desbloqueada. Abra uma vez por dia para ganhar um prêmio. Bem raramente vem um item Mítico que não dá para conseguir em nenhum outro lugar.
+622§Sono
+623§Modos de dinheiro e poupança
+624§Dinheiro → Poupar: escolha o foco do seu dinheiro (Equilibrado, Poupar forte, Grande meta, Reserva de emergência, Quitar dívidas, Fazer crescer, Aproveitar agora). Isso define quanto você poupa primeiro. Abaixo há jeitos comprovados de poupar, com botões para configurar, e sinais de golpe.
+625§Recompensas diárias
+626§Abra o app todo dia e toque em Resgatar em Hoje. Sete recompensas seguidas: moedas, uma Troca de missão, um Escudo de sequência e um baú de prêmio no dia 7. Perdeu um dia? Você mantém o progresso. Os 7 dias seguidos somam 50 moedas bônus.
+627§Ajustes → Aparência → Leitura fácil aumenta espaços, texto e entrelinhas, e mostra nomes completos em vez de cortá-los. Bom se telas cheias são difíceis de ler.
+628§Troca de missão
+629§Troque uma das missões de hoje por outra. Amanhã volta ao normal.
+630§Escudo de sequência
+631§Salva sua sequência automaticamente se você perder um dia.
+632§Passe de pulo
+633§Um prêmio raro. Pule uma missão num dia corrido ou doente: conta como feita (inclusive para a sequência), mas não dá XP.
+634§Plano da semana
+635§Sua rotina de segunda a domingo, como 7:00 Acordar. Ela se repete toda semana. Escolha "Só uma vez" para coisas pontuais como ir ao dentista; elas somem depois do dia.
+636§Dinheiro
+637§Digite quanto você tem. Toda vez que comprar algo, toque em "Gastei dinheiro". O limite diário mostra quanto você ainda pode gastar hoje. Adicione metas (como um carro) para juntar dinheiro.
+638§Diário
+639§Na aba Você. Uma página privada para cada dia, além de notas. Ninguém mais pode ver.
+640§Seus dados
+641§Salvos no seu celular. Continue com o Google para um backup criptografado. Ajustes → Sobre → Sua privacidade lista tudo o que sai do seu celular.
+642§Imagem salva. Poste nos seus stories!
+643§Criando…
+644§Compartilhar
+645§Recorde
+646§Perfeitos
+647§Seus emblemas em destaque
+648§Emblemas em destaque
+649§conquistados
+650§Sua casa
+651§Arraste para olhar em volta.
+652§Sua garagem
+653§Coleção
+654§veículos
+655§Nenhum veículo ainda.
+656§Visitando
+657§Não deu para carregar agora
+658§Só as pessoas escolhidas por eles podem visitar a casa e a garagem.
+659§Confira sua conexão e tente de novo.
+660§Aparece depois que eles abrirem o Squzo mais novo.
+661§Sua vitrine
+662§Perfil
+663§Quem pode visitar você
+664§amigos
+665§todos
+666§ninguém
+667§Qualquer pessoa logada pode abrir, por exemplo pelo ranking público.
+668§Só os amigos que você adicionou podem abrir.
+669§Ninguém pode visitar. Seu personagem ainda aparece ao lado do seu nome.
+670§Sequência, missões e dias perfeitos
+671§Sua coleção de veículos
+672§Sempre privado: dinheiro, metas, diário, notas e sua lista de missões. Emblemas vêm de progresso real, nunca da loja.
+673§Escolha até três.
+674§Até você escolher, aparecem seus três melhores.
+675§Ganhe seu primeiro emblema concluindo uma missão.
+676§É isto que os visitantes veem
+677§Seu ideal: {0} por noite
+678§Seu sono ideal
+679§Menos sono
+680§Mais sono
+681§Especialistas recomendam {0}–{1} horas para a idade de {2}.
+682§Idade
+683§Levo uns {0} min para dormir
+684§Dormir mais rápido
+685§Dormir mais devagar
+686§Calculadora de sono
+687§Modo da calculadora
+688§Quero acordar às
+689§Vou deitar agora
+690§Hora de acordar
+691§Vá para a cama num destes horários:
+692§Para exatamente {0}: na cama até
+693§Acordar no fim de um ciclo de ~90 minutos costuma ser mais fácil do que no meio.
+694§Salvo como meus horários de sono ✓
+695§O melhor para você
+696§Curto
+697§Indo dormir agora
+698§O registro de sono está ligado
+699§Bom dia!
+700§Na cama desde
+701§cerca de {0} de sono
+702§Como você se sente?
+703§Como você se sente
+704§Acordei
+705§Sons para dormir
+706§Um som constante cobre o barulho de fora e dá à sua mente algo calmo para ouvir.
+707§Parar depois de
+708§Tocando
+709§para em {0} min
+710§Continua tocando com a tela bloqueada. Use os botões de volume do celular e deixe baixinho.
+711§Últimas 7 noites
+712§Média
+713§suficiente
+714§Dica das suas noites
+715§Definir minha necessidade em {0}
+716§+ Adicionar uma noite manualmente
+717§Excluir noite
+718§Ontem à noite
+719§Fui dormir
+720§Acordei
+721§Como você se sentiu
+722§Salvar noite
+723§São dicas gerais, não orientação médica.
+724§Três dias seguidos. Um hábito está nascendo!
+725§Uma semana inteira! Você supera a maioria de quem começa.
+726§Duas semanas firmes. Agora isso é você.
+727§Um mês inteiro. Isso é disciplina de verdade.
+728§50 dias. Lendário.
+729§100 dias! Quase ninguém chega aqui.
+730§Um ano. Inacreditável.
+731§Sequência iniciada!
+732§dias de sequência!
+733§Sequência de {0} dias
+734§Faça uma missão todo dia para manter o fogo aceso.
+735§Você apareceu de novo. Volte amanhã para continuar.
+736§Novo recorde pessoal
+737§Compartilhar minha sequência
+738§Planeje sua {0}
+739§Monte uma rotina de segunda a domingo na aba Plano
+740§Plano de {0}
+741§Editar plano →
+742§Ganhe num baú
+743§Prêmio da caixa diária
+744§Convide um amigo que fique 3 dias
+745§Estilo
+746§Troque o visual, colecione itens raros
+747§Segure para comparar com o visual atual
+748§Seu visual agora
+749§Provando
+750§Segure seu personagem para comparar. Looks salvam o que você tem e usa.
+751§provando
+752§coletados
+753§Completo
+754§Raridade
+755§Como ganhar mais
+756§Moedas:
+757§cada XP que você ganha com missões é uma moeda para gastar.
+758§Baús:
+759§um para cada dia perfeito, semana perfeita e novo nível.
+760§Marcos:
+761§sequências e níveis desbloqueiam itens exclusivos automaticamente.
+762§Todas as categorias:
+763§Estes só podem ser ganhos, não comprados. Abra baús para consegui-los.
+764§Tirar
+765§Visual novo!
+766§Toque para continuar
+767§Item raro
+768§Girando…
+769§Toque para pular
+770§Abrir baú
+771§Toque para abrir
+772§Algo está brilhando…
+773§Seu primeiro baú é da sorte: épico ou melhor!
+774§Comum 62% · Raro 26% · Épico 9,5% · Lendário 2,5% · Itens do Mundo · bônus ~18% · veículo lendário 0,3%
+775§Veículo lendário · 0,3%
+776§Bônus
+777§Bônus de XP ×2
+778§Bônus de moedas ×2
+779§Um veículo exclusivo de baú! Encontre na sua garagem, na aba Mundo.
+780§Uma pintura exclusiva de baú para seus veículos. Use na garagem.
+781§Um item exclusivo de baú para sua casa. Ninguém pode comprar este.
+782§Salvo nos seus bônus. Ligue em Hoje quando quiser XP em dobro por 24 horas.
+783§Salvo nos seus bônus. Ligue em Hoje quando quiser moedas em dobro por 24 horas.
+784§Pule uma missão diária num dia corrido sem perder sua sequência. Use na tela Hoje.
+785§Você coletou tudo o que um baú pode dar!
+786§Colocar na minha casa
+787§Abrir o próximo ({0})
+788§Boa!
+789§Criando sua imagem…
+790§Minha semana até agora
+791§Minha semana
+792§missões feitas
+793§dias perfeitos
+794§dias de sequência
+795§XP ganho
+796§foco
+797§m
+798§km corridos
+799§Rank: {0} · Nível {1}

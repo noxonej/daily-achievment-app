@@ -1,0 +1,200 @@
+200§Créer l’objectif
+201§km
+202§Voir moins
+203§Tout voir ({0})
+204§+ Noter : {0}
+205§Noter : {0}
+206§Tu as déjà noté la quantité du jour pour cet objectif. Reviens demain : la régularité bat un gros effort d’un coup.
+207§Un croquis de mon chien
+208§J’ai codé une page de connexion
+209§Minutes
+210§ (facultatif)
+211§Kilomètres
+212§Enregistrer
+213§h
+214§Continuer avec Google
+215§Un problème est survenu.
+216§Connecté. Ta progression se sauvegarde maintenant toute seule.
+217§Impossible d’accéder à ton Google Drive. Réessaie.
+218§Ta sauvegarde cloud est maintenant chiffrée.
+219§Pas encore de sauvegarde sur ce compte Google.
+220§Cette sauvegarde n’a pas pu être lue.
+221§Compte Google
+222§Se sauvegarde tout seul
+223§🔒 Chiffré sur ce téléphone avant l’envoi. Toi seul peux le lire.
+224§Configuration…
+225§🔓 Verrouiller ma sauvegarde cloud (une touche Google). D’ici là, ton journal et tes notes n’y sont pas inclus.
+226§Récupérer ma sauvegarde
+227§Déconnecter Google
+228§Garde ta progression en sécurité et récupère-la sur n’importe quel téléphone.
+229§Restaurer depuis Google ?
+230§Restaurer
+231§Restauré depuis Google.
+232§Part estimée des joueurs qui atteignent ce rang
+233§Niveau {0}
+234§Pas depuis Apple Santé
+235§Squzo compte les pas quand l’appli est ouverte. Pour avoir
+236§chaque pas de toute ta journée
+237§, même quand Squzo est fermé, laisse ton iPhone envoyer le nombre depuis Apple Santé. Tu le configures une fois (environ 3 minutes).
+238§Ouvre l’appli
+239§, touche
+240§et nomme-le
+241§Ajoute
+242§ : Type
+243§, Date de début
+244§, Regrouper par
+245§des échantillons Santé.
+246§et colle ton lien :
+247§Lien copié
+248§Copier mon lien
+249§Puis touche
+250§ : Méthode
+251§(pas GET, sinon rien n’est envoyé), Corps de la requête
+252§. Ajoute un champ
+253§(Dictionnaire), à l’intérieur
+254§(Dictionnaire), et dedans
+255§(Nombre) et choisis
+256§Sous
+257§ajoute
+258§avec la valeur
+259§(la base de données de Squzo ne répond qu’à son propre site).
+260§Touche ▶ une fois. Autorise Santé quand l’iPhone le demande, puis reviens tester ci-dessous.
+261§Rends-le automatique :
+262§onglet →
+263§, choisis une heure, choisis
+264§et ton raccourci. Ajoutes-en plusieurs (par exemple 12:00, 17:00 et 21:00).
+265§Test : récupérer mes pas maintenant
+266§Ça marche : {0} pas aujourd’hui.
+267§Rien d’aujourd’hui pour l’instant. Dans le raccourci, ouvre Obtenir le contenu de l’URL → Afficher plus et vérifie que la Méthode est PATCH et le Corps de la requête JSON. Lance-le une fois, puis reteste.
+268§Dernière synchro {0} : {1} {2|pas|pas}.
+269§Pas encore connecté.
+270§Sur Android, Squzo compte quand l’appli est ouverte. Pour toute la journée, tape le total de Google Fit ou Samsung Health dans la case de la quête.
+271§Copie ce lien et ouvre-le dans ton navigateur :
+272§Ouvre Squzo dans {0} pour te connecter
+273§Tu as ouvert ce lien dans {0}. Google n’y autorise pas la connexion, et tu ne peux pas y mettre l’appli sur ton écran d’accueil.
+274§Touche
+275§(ou la boussole) dans le coin et choisis
+276§Ouvrir dans Safari
+277§, ou copie le lien et colle-le dans Safari.
+278§Touche le bouton ci-dessous, ou utilise
+279§Ouvrir dans le navigateur
+280§Ouvrir dans Chrome
+281§Copier le lien
+282§Fermer
+283§Mets {0} sur ton écran d’accueil
+284§S’ouvre en plein écran comme une vraie appli et marche sans internet.
+285§Installer l’appli
+286§Ouvre Squzo depuis ton écran d’accueil
+287§Puis suis les étapes qui s’affichent.
+288§Tu es dans {app}. Touche **•••** et choisis **Ouvrir dans Safari**.
+289§Tu es dans {app}. Touche **⋮** et choisis **Ouvrir dans le navigateur** (Chrome).
+290§Touche [📤] **Partager** (en bas, ou sous **•••** sur les iPhone récents)
+291§Fais défiler et choisis [➕] **Sur l’écran d’accueil**, puis **Ajouter**
+292§Touche [📤] **Partager** à côté de la barre d’adresse
+293§Choisis [➕] **Sur l’écran d’accueil**
+294§Ouvre cette page dans **Safari**
+295§Touche [📤] **Partager** → **Sur l’écran d’accueil**
+296§Touche le menu **≡** en bas à droite
+297§Choisis **Ajouter la page à** → **Écran d’accueil** (ou **Installer** si tu le vois)
+298§Touche le menu [⋮]
+299§Choisis **Installer** ou **Ajouter à l’écran d’accueil**
+300§Ouvre le menu du navigateur [⋮] en haut à droite
+301§Touche **Installer l’application** ou **Ajouter à l’écran d’accueil**
+302§Monte de niveau dans la vraie vie avec moi sur Squzo ! Mon code ami est {0}.
+303§Monte de niveau dans la vraie vie avec moi sur Squzo !
+304§Lien copié. Envoie-le à un ami !
+305§Inviter des amis
+306§Quand un ami utilise Squzo {0} jours différents, tu reçois {1} pièces et la casquette exclusive d’Escouade. Lui aussi reçoit la casquette.
+307§Récompense obtenue
+308§jours
+309§Partager mon lien d’invitation
+310§Connecte-toi dans Amis pour gagner des récompenses
+311§NOUVEAU RANG
+312§NIVEAU SUPÉRIEUR
+313§Niveau
+314§Seuls environ
+315§des joueurs arrivent jusqu’ici
+316§Encore 1 niveau avant {0}
+317§Encore {0} niveaux avant {1}
+318§+1 coffre de récompense
+319§C’est parti
+320§Partager mes stats
+321§En pause. Touche encore pour compter tout seul quand l’appli est ouverte.
+322§L’accès aux mouvements est bloqué. Autorise « Mouvement et orientation » pour ce site dans les réglages du navigateur, ou tape ton total depuis l’appli santé du téléphone.
+323§Cet appareil n’a pas de capteur de mouvement ici. Tape plutôt ton total depuis l’appli santé du téléphone.
+324§Ajuster {0}
+325§Comptage
+326§Compter les pas
+327§Démarrer la course
+328§Total du jour
+329§Ajouter des km
+330§Ajouter : {0}
+331§Pas du jour
+332§Définir
+333§Réinitialiser
+334§Apple Santé : {0} à {1}
+335§compte quand c’est ouvert
+336§Compte tout seul quand l’appli est ouverte.
+337§Touche n’importe où pour commencer à compter (l’iPhone demande l’accès aux mouvements la première fois).
+338§L’accès aux mouvements est désactivé. Autorise « Mouvement et orientation » pour ce site dans Réglages → Safari.
+339§Pas de capteur de mouvement ici. Synchronise tes pas depuis Apple Santé pour les compter.
+340§En pause. Touche Compter les pas pour compter quand l’appli est ouverte.
+341§Synchro Santé
+342§Synchroniser les pas de toute la journée
+343§Petite tasse
+344§Tasse
+345§Verre
+346§Canette
+347§Bouteille
+348§Gourde de sport
+349§Bouteille de 1 L
+350§Dans quoi bois-tu ?
+351§Taille du verre
+352§Objectif du jour
+353§La plupart des gens ont besoin d’environ 2–2,5 L par jour, plus quand il fait chaud ou quand tu t’entraînes.
+354§Ça fait
+355§par jour.
+356§Objectif
+357§Boutons d’ajout rapide
+358§Je me sens
+359§ aujourd’hui
+360§Humeur
+361§Tu te sens mieux les jours où tu termines toutes tes quêtes du jour.
+362§Les jours avec au moins 25 minutes de concentration sont tes meilleurs jours.
+363§Humeur de la semaine
+364§{0} relevés au total
+365§Aujourd’hui
+366§Continue à noter. Dans quelques jours, tu verras ce qui améliore vraiment ton humeur.
+367§Un nouveau jour, de nouvelles quêtes !
+368§Garde ta série de {0} jours en vie.
+369§Termine une quête pour lancer une série.
+370§Écris ici. Quelques vraies phrases et c’est validé.
+371§Prêt
+372§{0}/{1} mots
+373§Valider
+374§Annuler
+375§dans {0} min
+376§dans {0} h {1} min
+377§dans {0} h
+378§fait →
+379§Depuis
+380§Ta journée commence
+381§Tu l’as fait. Repose-toi bien ce soir.
+382§Masculin
+383§Féminin
+384§Choisir plus tard
+385§Qu’est-ce que tu veux faire monter de niveau, {0} ?
+386§Qu’est-ce que tu veux faire monter de niveau ?
+387§Choisis-en un ou plusieurs. Squzo en fait des quêtes du jour.
+388§Ton prénom (facultatif)
+389§Ton prénom
+390§Ton personnage
+391§Définit seulement ton look de départ. Change tout plus tard dans la garde-robe.
+392§Choisis-en au moins un
+393§Continuer
+394§Choisis 3 quêtes du jour
+395§Petites et faisables. Tu pourras en ajouter plus tard.
+396§Continuer avec {0}
+397§Niveau {0} ! Tu es lancé.
+398§Ta première quête, tout de suite
+399§Chaque vraie quête fait grandir ces stats.

@@ -1,0 +1,200 @@
+800§Ma semaine sur Squzo
+801§Image enregistrée. Publie-la en story !
+802§Impossible de partager.
+803§Preuve en photo
+804§Connecte-toi d’abord avec Google (Toi → Amis).
+805§Reprendre
+806§Publication…
+807§Publier pour le jour {0}
+808§Ajouter la photo du jour
+809§7 derniers jours
+810§Chargement…
+811§Pas encore de photos.
+812§{0}, jour {1}
+813§jour
+814§Supprimer ma photo
+815§Favori
+816§Un échange par jour
+817§Échanger
+818§Tous les défis bonus sont faits. De nouveaux demain.
+819§Défis bonus : {0} sur {1} · XP en plus
+820§Type de quête préféré
+821§Ce type revient plus souvent, environ 4 jours par semaine, jamais la même quête deux fois de suite. Les autres jours, il se repose pour que ça reste varié. Si tu n’as pas commencé les défis du jour, ils changent tout de suite.
+822§Pas de favori
+823§Défis de la semaine et du mois
+824§La semaine dernière
+825§Cette semaine
+826§Ce mois-ci
+827§Récupéré
+828§Récupérer +{0} XP
+829§Encore {0}
+830§Une dernière chose
+831§un boost d’XP ×2
+832§un boost de pièces ×2
+833§Joyeux Noël
+834§Calendrier de l’Avent
+835§Noël dans ton Monde
+836§Objets de Noël
+837§de retour l’an prochain
+838§C’est dans ta chambre : va voir
+839§La prochaine case s’ouvre demain.
+840§La case du jour est prête
+841§Touche-la pour l’ouvrir.
+842§Termine une quête pour ouvrir la case {0}
+843§Une case par jour. Les quêtes à preuve ont besoin de leur preuve.
+844§1er
+845§2e
+846§3e
+847§{0}e
+848§Défi de la semaine
+849§Semaines gagnées
+850§Celui qui fait le plus de quêtes cette semaine gagne
+851§XP de la semaine (le nombre de quêtes s’affichera quand la vérification serveur sera active)
+852§Temps restant cette semaine
+853§Actualiser
+854§Top 3
+855§Toi
+856§Tu es 1er. Continue comme ça !
+857§Tu es #{0}. Encore {1} {1|quête|quêtes} pour dépasser {2}.
+858§Tu es #{0}. Encore {1} XP pour dépasser {2}.
+859§Tu es #{0}. Termine une quête pour grimper.
+860§Rendre visite à {0}
+861§{0} (toi)
+862§Gagnant de la semaine dernière
+863§+{0}
+864§−{0}
+865§quêtes
+866§Options pour {0}
+867§Ajoute un ami avec son code, ou touche Inviter et envoie-lui ton lien.
+868§Prix : 1er {0} XP + boost d’XP ×2, 2e {1} XP, 3e {2} XP. Il faut 3 joueurs avec 3+ quêtes. Résultats le lundi à {3}.
+869§Tu as gagné la semaine dernière !
+870§La semaine dernière, tu as fini {0}
+871§{0} · {1} joueurs
+872§ · pas de prix : il faut 3 joueurs avec 3+ quêtes et 5 des tiennes
+873§Récupérer {0} XP + boost d’XP ×2
+874§Récupérer {0} XP
+875§Prix récupéré ✓
+876§Semaines passées
+877§{0} sur {1}
+878§Non classé
+879§aujourd’hui
+880§demain
+881§dans {0} jours
+882§presque pas utilisé
+883§· prochain
+884§Calculateur d’abonnements
+885§Bilan
+886§Par mois
+887§Par an
+888§Par jour
+889§Tu utilises à peine
+890§. Résilie et économise
+891§par an
+892§Fais un bilan de 30 secondes : lesquels utilises-tu vraiment ?
+893§Ajoute ton premier abonnement pour voir ce qu’ils coûtent vraiment
+894§Factures
+895§par mois ·
+896§Forfait téléphone, abonnement de bus, loyer… ce que tu dois payer.
+897§Modifier {0}
+898§Ajouter un abonnement
+899§Ajouter une facture
+900§ex. Forfait téléphone
+901§À quelle fréquence
+902§Chaque semaine
+903§Chaque année
+904§Chaque mois
+905§Payé le
+906§Payé le jour
+907§Jour
+908§Mois
+909§Type
+910§par mois.
+911§par an.
+912§{0} supprimé
+913§Dépensé en
+914§qu’à la même période le mois dernier
+915§Autre
+916§Bilan des abonnements
+917§Sois honnête : l’as-tu vraiment utilisé le mois dernier ?
+918§Tu utilises {0} ?
+919§Je l’utilise
+920§Presque jamais
+921§Résilie là où tu paies (store d’applis, site web), puis supprime-le ici.
+922§Résilié
+923§Tu pourrais économiser
+924§Investi à la place, ça grimpe à environ
+925§en 10 ans.
+926§Marque ceux que tu utilises à peine pour voir ce que tu économiserais.
+927§Donne à chaque
+928§une mission avant de le dépenser.
+929§Modifier
+930§Répartir
+931§Trop réparti
+932§Prêt à répartir
+933§Basé sur ton argent de dépense actuel. Indique ton argent mensuel dans « Ton plan d’argent » pour budgétiser chaque mois.
+934§· sur
+935§environ
+936§par jour pour les
+937§jours restants
+938§Répartir mon argent en enveloppes
+939§Trop dépensé quelque part ? Pas grave : déplace de l’argent d’une autre enveloppe avec Modifier. Les plans changent, l’important est de décider exprès.
+940§Donne une mission à ton argent
+941§Trop réparti
+942§D’après mes limites du jour
+943§Répartir équitablement
+944§Enregistrer le budget
+945§Compter mon liquide
+946§Total
+947§indique
+948§Notes
+949§Enregistrer dans
+950§Ajoute d’abord un compte de dépenses
+951§Tes actifs
+952§%) depuis ton achat
+953§% de tout ton argent
+954§Répartition de tes actifs
+955§Prix que tu as saisis
+956§ · touches-en un pour mettre son prix à jour
+957§+ Ajouter un actif
+958§Répartition de ta crypto
+959§À savoir avant d’investir
+960§Ajouter un actif
+961§Type d’actif
+962§Chercher des cryptos
+963§Crypto
+964§ex. le nom du fonds ou de l’entreprise
+965§ex. Pièce d’or
+966§ex. le nom de la crypto
+967§ex. cartes Pokémon
+968§Les décimales sont acceptées, ex. 0.0025
+969§Vérifie dans ton appli de banque ou de plateforme, puis mets à jour ici de temps en temps.
+970§Ce que tu as payé au total (facultatif)
+971§Sert à afficher ton gain ou ta perte
+972§Vaut environ
+973§Un stablecoin : censé rester autour de 1 dollar américain.
+974§Ton plan d’argent
+975§Avec
+976§par mois et ton plan de la semaine
+977§mode · changer
+978§par mois
+979§Dépenser
+980§par semaine
+981§Cette semaine, jour par jour
+982§Plan de dépenses par jour
+983§ : un jour calme, idéal pour économiser.
+984§le {0}
+985§ : mets un peu de côté pour un cadeau.
+986§Limite du jour mise à jour ✓
+987§Transfère la part « Épargne » sur ton épargne le jour où tu reçois ton argent.
+988§Planifier mon argent
+989§Obtiens un plan simple : combien épargner et combien tu peux dépenser chaque jour.
+990§Argent que je reçois par mois
+991§D’où il vient
+992§Argent de poche
+993§Salaire / job
+994§% de cette somme
+995§Taux d’épargne
+996§Avec de l’argent de poche, épargner 30 % est une super habitude.
+997§La règle 50/30/20 épargne 20 %.
+998§Créer mon plan
+999§Éducation financière générale, pas un conseil financier pour ta situation.

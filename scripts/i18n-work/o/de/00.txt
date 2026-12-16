@@ -1,0 +1,200 @@
+0§Konnte auf diesem Handy nicht speichern.
+1§Der Speicher ist voll. Deine Änderungen funktionieren vorerst, aber exportiere ein Backup unter Einstellungen → Daten und schaffe etwas Platz.
+2§Konto auf diesem Gerät
+3§PIN-Sperre an
+4§Keine PIN-Sperre
+5§seit
+6§PIN-Sperre ändern oder entfernen
+7§Mit PIN sperren
+8§Auf diesem Gerät angemeldet bleiben
+9§Aus = bei jedem Öffnen der App nach der PIN fragen
+10§Konto wechseln oder abmelden
+11§Dein Fortschritt wird bei Google gesichert. Tippe auf einem neuen Handy auf „Weiter mit Google“, um ihn zurückzuholen.
+12§Dieses Konto löschen
+13§Meine Cloud-Daten löschen
+14§Deine Cloud-Daten löschen?
+15§Das löscht alles, was Squzo in der Cloud gespeichert hat: dein Backup, Freundesprofil und -code, Freunde, Anfragen, geteilte Aktivität, Anfeuerungen, Ranglisten-Einträge, Benachrichtigungsplan und Schritte-Eingang sowie deine Squzo-Cloud-Anmeldung. Freunde sehen dich dann nicht mehr. Wenn die tägliche Motivation an bleibt, speichert dieses Handy einen neuen Benachrichtigungsplan (schalte sie unter Einstellungen → Benachrichtigungen aus). Was auf diesem Handy ist, bleibt. Deine Kopie in Google Drive bleibt auch (lösche sie in Google Drive → Einstellungen → Apps verwalten). Das kann nicht rückgängig gemacht werden.
+16§Cloud-Daten löschen
+17§Erledigt. Deine Cloud-Daten sind gelöscht und dieses Handy ist von Google abgemeldet.
+18§Etwas ist schiefgelaufen. Versuch es noch mal.
+19§Das entfernt das Konto mit allen Quests, dem Plan, dem Geld und dem Charakter von diesem Handy. Exportiere vorher ein Backup, falls du es zurückhaben willst. Das kann nicht rückgängig gemacht werden.
+20§Für immer löschen
+21§PIN-Sperre ändern
+22§Sperre (damit andere dein Konto auf diesem Handy nicht öffnen). Deine Daten werden dadurch nicht verschlüsselt.
+23§Neue PIN
+24§Neue PIN wiederholen
+25§Die PINs stimmen nicht überein.
+26§PIN speichern
+27§PIN entfernen
+28§Etwas ist schiefgelaufen
+29§Deine Daten sind sicher. Sie sind noch auf diesem Handy gespeichert. Neu laden hilft meistens.
+30§Neu laden
+31§Google-Anmeldung fehlgeschlagen.
+32§Zurück
+33§Speichere deinen Fortschritt in einem Konto
+34§Konto hinzufügen
+35§Erstelle dein Konto
+36§Deine Quests, dein Plan, dein Geld und dein Charakter ziehen mit um. Nichts geht verloren.
+37§Plane deine Woche, bau Gewohnheiten auf, vermehre dein Geld und level jeden Tag auf.
+38§Dein Name
+39§Vorname oder Spitzname
+40§Damit andere dein Konto auf diesem Handy nicht öffnen.
+41§4-stellige PIN
+42§PIN wiederholen
+43§Konto erstellen
+44§oder
+45§Dein Konto ist auf diesem Gerät gespeichert.
+46§Du hast schon ein Konto? Tippe auf „Weiter mit Google“, um es zurückzuholen.
+47§Wer nutzt die App?
+48§Konto hinzufügen
+49§PIN vergessen?
+50§Die PIN kann nicht wiederhergestellt werden. Du kannst dieses Konto von diesem Handy entfernen und neu anfangen. Wenn du ein Backup exportiert hast, kannst du es danach in ein neues Konto importieren.
+51§Konto von {0} von diesem Handy entfernen
+52§Nochmal versuchen
+53§Hi
+54§Gib deine PIN ein
+55§Vergessen?
+56§Ziffer löschen
+57§Konto wechseln
+58§LOS!
+59§Letztes Backup
+60§Cloud (Google):
+61§Backup-Datei:
+62§⚠ Das Cloud-Backup ist {0} stehen geblieben: Deine Daten sind zu groß dafür ({1} KB, das Limit liegt bei etwa 880 KB).
+63§Speichere unten unter „Erweitert“ eine Backup-Datei. Alte Tagebuchseiten oder Notizen zu löschen macht es kleiner.
+64§✓ Dieses Handy behält die Squzo-Daten, auch wenn der Speicher knapp wird.
+65§Dieser Browser kann nicht versprechen, die Daten dauerhaft zu behalten. Mach ein Backup.
+66§Prüfe, ob dieses Handy die Squzo-Daten behält…
+67§Atmen
+68§Schließen
+69§Gut gemacht
+70§Bereit?
+71§4 ein, 4 halten, 6 aus. Langsames Atmen beruhigt deinen Körper in etwa einer Minute.
+72§Dauer
+73§Min.
+74§Start
+75§Stopp
+76§{0} ruhige {0|Minute|Minuten} zu deiner Fokuszeit hinzugefügt. Nutze das vor Prüfungen, vor dem Schlafen oder wenn du gestresst bist.
+77§Fertig
+78§Ziel erreicht
+79§Erfolg freigeschaltet
+80§Preisrad
+81§Zuhause, Möbel, Autos
+82§Outfits und Style
+83§Deine eigenen Belohnungen
+84§Serienschilde
+85§Möbel
+86§Fahrzeug
+87§Zuhause
+88§Deine Münzen
+89§Zuletzt etwa {0} pro Tag
+90§Schließe eine Quest ab, um zu verdienen
+91§So verdienst du
+92§Jeder XP aus einer Quest ist 1 Münze.
+93§Truhen, die tägliche Belohnung und Einladungen geben Bonusmünzen.
+94§Nachweise und richtige Antworten geben volle XP. Wiederholungen derselben Aktivität geben nichts.
+95§Aus Quests
+96§Bonusmünzen
+97§Wofür sie ausgegeben wurden
+98§Noch nichts ausgegeben.
+99§Verkauft oder verschenkt
+100§Verschenkt: {0}
+101§Verkauft: {0}
+102§Was du kaufen kannst
+103§{0} Dinge im Welt-Shop sind gerade in Reichweite.
+104§Noch nichts in Reichweite. Bleib dran!
+105§Nächstes Ziel
+106§Öffnet bei LV {0}.
+107§Etwa {0} {0|Tag|Tage} Münzen in deinem Tempo.
+108§Verdiene ein paar Tage am Stück, um zu sehen, wie lange es dauert.
+109§Münzen sind Spielpunkte. Sie sind kein echtes Geld und können nicht ausgezahlt werden. Dein echtes Geld (Einnahmen, Ausgaben, Ersparnisse) lebt im Tab „Geld“ und vermischt sich nie mit Münzen.
+110§Tägliche Box öffnen
+111§Tägliche Box
+112§Box-Chancen
+113§Überspringen
+114§Mythisch · nur in der täglichen Box
+115§Anziehen
+116§Einsammeln
+117§Komm morgen für eine neue Box wieder.
+118§+{0} Münzen
+119§Was in der Box ist
+120§Die Box ist kostenlos: Sie öffnet sich einmal am Tag, nachdem du selbst eine Quest erledigt hast. Sie wird nie verkauft. Das sind die echten Chancen:
+121§Mythisches Kosmetik-Item
+122§Notiz des Tages
+123§Alles, was dir durch den Kopf geht, ohne Quest, einfach eine Notiz an dein zukünftiges Ich.
+124§{0} freigeschaltet: hol es dir kostenlos in der Welt.
+125§Warum es wichtig ist:
+126§Heute lesen. Morgen eine neue Karte.
+127§Verstanden
+128§Periodensystem-Poster
+129§Karte des Tages
+130§An deinem Schreibtisch
+131§Kuriositäten
+132§Jeden Tag ist etwas Kleines auf deinem Boden versteckt. Geh hin, um es aufzuheben (+{0} Münzen). {1}/{2} Arten gefunden.
+133§Kuriositätenschrank
+134§Sternkarte (selten)
+135§Entdecker-Globus
+136§Dieser Teil konnte nicht geladen werden.
+137§Deine Daten sind sicher. Vielleicht liegt es an der Verbindung oder an Daten vom Server.
+138§Fokus-Sitzung beendet
+139§Fokus
+140§Heute {0} Min. fokussiert
+141§Gute Arbeit!
+142§{0} Minuten Fokus{1}. Steh auf, trink Wasser, gönn deinen Augen 5 Minuten Pause.
+143§Noch eine Runde
+144§Worauf konzentrierst du dich?
+145§Bleib dran
+146§Auch wenn du früher aufhörst, zählen die Minuten, die du geschafft hast.
+147§Füge Freunde hinzu und tritt diese Woche gegen sie an
+148§Freunde
+149§12 Bücher lesen
+150§Etwa ein Buch pro Monat.
+151§150 Mal Sport machen
+152§Etwa 3 Mal pro Woche. Trag jede Einheit ein und bekomm Tipps für deinen Sport.
+153§Eine gut bezahlte Fähigkeit lernen
+154§Programmieren, KI, Videoschnitt, Verkauf... Fähigkeiten, für die Leute zahlen.
+155§Eine kreative Fähigkeit lernen
+156§Zeichnen, Musik, Fotos, Animation. Eine Einheit nach der anderen.
+157§100 km laufen
+158§Trag jeden Lauf ein, bis du 100 erreichst.
+159§500 neue Wörter lernen
+160§In einer Sprache, die du sprechen willst.
+161§50 Einheiten im Gym
+162§Ungefähr eine pro Woche, ein Jahr lang.
+163§Meine ersten 1.000 sparen
+164§Zähle alle 10, die du zur Seite legst.
+165§Sutaupyti pirmus 1 000
+166§30 Tage ohne Junkfood
+167§Am Stück oder nicht, jeder saubere Tag zählt.
+168§Ein Lied auf der Gitarre lernen
+169§Übungseinheiten, bis du es spielen kannst.
+170§20 neue Gerichte kochen
+171§Rezepte, die du noch nie gemacht hast.
+172§Einen Onlinekurs abschließen
+173§Zähle jede abgeschlossene Lektion.
+174§100 Tage meditieren
+175§Bau dir eine echte Gewohnheit für einen ruhigen Kopf auf.
+176§Ein eigenes Projekt bauen
+177§Stunden, in denen du dein eigenes Ding machst.
+178§10 neue Freunde finden
+179§Echte Gespräche mit neuen Leuten.
+180§500 km Rad fahren
+181§Jede Fahrt zählt.
+182§3 neue Orte besuchen
+183§Städte, Orte oder Länder, in denen du noch nie warst.
+184§Aplankyti 3 naujas vietas
+185§Ziel bearbeiten
+186§Neues langfristiges Ziel
+187§Wähle eins oder erstell dein eigenes
+188§Symbol
+189§Titel
+190§Beschreibung (optional)
+191§Warum es dir wichtig ist
+192§Ziel
+193§Einheit
+194§Bücher, Tage...
+195§Bisher geschafft
+196§von
+197§Du kannst das senken, um einen Fehler zu korrigieren. Der Fortschritt steigt Tag für Tag mit + oder deinem Journal.
+198§Zeitraum
+199§Änderungen speichern

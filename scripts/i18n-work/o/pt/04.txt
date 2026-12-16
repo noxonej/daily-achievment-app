@@ -1,0 +1,200 @@
+800§Minha semana no Squzo
+801§Imagem salva. Poste nos seus stories!
+802§Não foi possível compartilhar.
+803§Prova com foto
+804§Conecte-se com o Google primeiro (Você → Amigos).
+805§Tirar de novo
+806§Publicando…
+807§Publicar para o dia {0}
+808§Adicionar a foto de hoje
+809§Últimos 7 dias
+810§Carregando…
+811§Nenhuma foto ainda.
+812§{0}, dia {1}
+813§dia
+814§Excluir minha foto
+815§Favorito
+816§Uma troca por dia
+817§Trocar
+818§Desafios bônus concluídos. Novos amanhã.
+819§Desafios bônus: {0} de {1} · XP extra
+820§Tipo de missão favorito
+821§Este tipo aparece com mais frequência, uns 4 dias por semana, nunca a mesma missão duas vezes seguidas. Nos outros dias ele descansa para tudo continuar variado. Se você ainda não começou os desafios de hoje, eles mudam na hora.
+822§Sem favorito
+823§Desafios semanais e mensais
+824§Semana passada
+825§Esta semana
+826§Este mês
+827§Resgatado
+828§Resgatar +{0} XP
+829§Faltam {0}
+830§Uma última coisa
+831§um bônus de XP ×2
+832§um bônus de moedas ×2
+833§Feliz Natal
+834§Calendário do Advento
+835§Natal no seu Mundo
+836§Itens de Natal
+837§voltam no ano que vem
+838§Está no seu quarto: ver
+839§A próxima porta abre amanhã.
+840§A porta de hoje está pronta
+841§Toque para abrir.
+842§Conclua uma missão para abrir a porta {0}
+843§Uma porta por dia. Missões com prova precisam da prova.
+844§1º
+845§2º
+846§3º
+847§{0}º
+848§Desafio semanal
+849§Semanas vencidas
+850§Quem fizer mais missões esta semana vence
+851§XP da semana (o número de missões aparece quando a verificação do servidor estiver ligada)
+852§Tempo restante nesta semana
+853§Atualizar
+854§Top 3
+855§Você
+856§Você está em 1º lugar. Continue assim!
+857§Você é o #{0}. Mais {1} {1|missão|missões} para passar {2}.
+858§Você é o #{0}. Mais {1} XP para passar {2}.
+859§Você é o #{0}. Conclua uma missão para subir.
+860§Visitar {0}
+861§{0} (você)
+862§Vencedor da semana passada
+863§Subiu {0}
+864§Caiu {0}
+865§missões
+866§Opções para {0}
+867§Adicione um amigo pelo código ou toque em Convidar e mande seu link.
+868§Prêmios: 1º {0} XP + bônus de XP ×2, 2º {1} XP, 3º {2} XP. Precisa de 3 jogadores com 3+ missões. Resultados na segunda às {3}.
+869§Você venceu na semana passada!
+870§Na semana passada você ficou em {0}
+871§{0} · {1} jogadores
+872§ · sem prêmio: precisa de 3 jogadores com 3+ missões e 5 suas
+873§Resgatar {0} XP + bônus de XP ×2
+874§Resgatar {0} XP
+875§Prêmio resgatado ✓
+876§Semanas anteriores
+877§{0} de {1}
+878§Sem posição
+879§hoje
+880§amanhã
+881§em {0} dias
+882§quase sem uso
+883§· próxima
+884§Calculadora de assinaturas
+885§Revisão
+886§Por mês
+887§Por ano
+888§Por dia
+889§Você quase não usa
+890§. Cancele e economize
+891§por ano
+892§Faça uma revisão de 30 segundos: quais você usa de verdade?
+893§Adicione sua primeira assinatura para ver quanto elas custam de verdade
+894§Contas
+895§por mês ·
+896§Plano do celular, passe de ônibus, aluguel… coisas que você precisa pagar.
+897§Editar {0}
+898§Adicionar assinatura
+899§Adicionar conta
+900§ex.: Plano do celular
+901§Com que frequência
+902§Toda semana
+903§Todo ano
+904§Todo mês
+905§Paga em
+906§Paga no dia
+907§Dia
+908§Mês
+909§Tipo
+910§por mês.
+911§por ano.
+912§{0} removido
+913§Gasto em
+914§do que nesta época no mês passado
+915§Outros
+916§Revisão de assinaturas
+917§Seja sincero: você usou mesmo no último mês?
+918§Você usa {0}?
+919§Uso
+920§Quase nunca
+921§Cancele onde você paga (loja de apps, site) e depois remova aqui.
+922§Cancelada
+923§Você poderia economizar
+924§Investido, isso cresce para cerca de
+925§em 10 anos.
+926§Marque as que você quase não usa para ver quanto economizaria.
+927§Dê a cada
+928§uma função antes de gastar.
+929§Editar
+930§Distribuir
+931§Distribuiu demais
+932§Pronto para distribuir
+933§Com base no seu dinheiro para gastar agora. Defina seu dinheiro mensal em "Seu plano de dinheiro" para fazer o orçamento de cada mês.
+934§· de
+935§cerca de
+936§por dia nos
+937§dias restantes
+938§Dividir meu dinheiro em envelopes
+939§Gastou demais em algo? Tudo bem: mova dinheiro de outro envelope com Editar. Planos mudam, o importante é decidir de propósito.
+940§Dê uma função ao seu dinheiro
+941§Distribuído demais
+942§A partir dos meus limites diários
+943§Dividir igualmente
+944§Salvar orçamento
+945§Contar meu dinheiro vivo
+946§Total
+947§mostra
+948§Notas
+949§Salvar em
+950§Adicione uma conta de gastos primeiro
+951§Seus ativos
+952§%) desde a compra
+953§% de todo o seu dinheiro
+954§Como seus ativos estão divididos
+955§Preços que você digitou
+956§ · toque em um para atualizar o preço
+957§+ Adicionar ativo
+958§Como sua cripto está dividida
+959§Saiba disto antes de investir
+960§Adicionar ativo
+961§Tipo de ativo
+962§Buscar moedas
+963§Moeda
+964§ex.: o nome do fundo ou da empresa
+965§ex.: Moeda de ouro
+966§ex.: o nome da moeda
+967§ex.: cartas de Pokémon
+968§Frações valem, ex.: 0.0025
+969§Confira no app do banco ou da corretora e atualize aqui de vez em quando.
+970§Quanto você pagou no total (opcional)
+971§Usado para mostrar seu lucro ou prejuízo
+972§Vale cerca de
+973§Uma stablecoin: feita para ficar em cerca de 1 dólar americano.
+974§Seu plano de dinheiro
+975§Com
+976§por mês e seu plano da semana
+977§modo · mudar
+978§por mês
+979§Gastar
+980§por semana
+981§Esta semana, dia a dia
+982§Plano de gastos por dia
+983§: um dia tranquilo, bom para economizar.
+984§na {0}
+985§: guarde um pouco para um presente.
+986§Limite diário atualizado ✓
+987§Passe a parte "Poupar" para a poupança no dia em que receber seu dinheiro.
+988§Planejar meu dinheiro
+989§Receba um plano simples: quanto poupar e quanto você pode gastar por dia.
+990§Dinheiro que recebo por mês
+991§De onde vem
+992§Mesada
+993§Salário / trabalho
+994§% disso
+995§Taxa de poupança
+996§Com mesada, poupar 30% é um ótimo hábito.
+997§A regra 50/30/20 poupa 20%.
+998§Fazer meu plano
+999§Educação financeira geral, não aconselhamento financeiro para a sua situação.

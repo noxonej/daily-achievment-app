@@ -1,0 +1,200 @@
+600§¿Quieres alarmas aunque la app esté cerrada?
+601§Abre la pestaña Plan, toca la campana y añade tu plan al calendario del teléfono. Así tu teléfono te avisa a cada hora que pusiste.
+602§Un tintineo al marcar una misión y un sonido al terminar una sesión de concentración.
+603§Pequeñas vibraciones al completar misiones y abrir cajas (Android).
+604§Todo sobre la app, en palabras sencillas.
+605§Misiones
+606§Cosas pequeñas para hacer cada día (misiones diarias) o durante la semana (misiones semanales). Toca una cuando la hayas hecho. Las diarias empiezan de nuevo cada medianoche, las semanales cada lunes.
+607§XP y niveles
+608§Cada misión da XP (puntos). Las más difíciles dan más. Junta suficiente XP y llegas al siguiente nivel.
+609§Racha
+610§Cuántos días seguidos completaste al menos una misión. Haz una misión cada día para mantener el fuego. Complétalas todas para un día perfecto, que además te da un cofre.
+611§Día de descanso
+612§La vida pasa. Si fallas un día en una semana, tu racha sigue: ese día pasa a ser de descanso. Si fallas dos días seguidos, vuelve a empezar, salvo que un Escudo de racha la salve.
+613§Cofres
+614§Ganas un cofre por cada día perfecto, cada semana perfecta y cada nuevo nivel. Ábrelos en el armario (toca tu personaje) para ganar ropa, caras y más.
+615§Recompensas
+616§Misiones → Recompensas es tu propia tienda. Añade premios reales (como 30 minutos de videojuegos) con un precio en monedas y cómpralos cuando hayas ganado suficiente. Los premios saben mejor cuando te los ganas.
+617§Presupuesto mensual
+618§En Dinero, dale un trabajo a cada euro: reparte lo que recibes este mes (después de facturas y ahorro) en sobres como Comida y Ocio, y ve lo que queda en cada uno mientras gastas.
+619§Monedas
+620§El dinero de la app. Ganas monedas con misiones, cofres y la caja diaria, y las gastas en el armario, tu Mundo y tu propia tienda de recompensas.
+621§Completa una misión y se desbloquea la caja diaria en Hoy. Ábrela una vez al día para un premio. Muy de vez en cuando trae un objeto Mítico que no se consigue en ningún otro sitio.
+622§Sueño
+623§Modos de dinero y ahorro
+624§Dinero → Ahorrar: elige en qué se centra tu dinero (Equilibrado, Ahorro fuerte, Gran meta, Colchón, Pagar deudas, Hacerlo crecer, Disfrutar ahora). Eso fija cuánto ahorras primero. Abajo hay formas probadas de ahorrar, con botones para configurarlas, y señales de estafa.
+625§Recompensas diarias
+626§Abre la app cada día y toca Reclamar en Hoy. Siete recompensas seguidas: monedas, un Cambio de misión, un Escudo de racha y un cofre de premio el día 7. ¿Te saltaste un día? Conservas tu progreso. Los 7 días seguidos suman 50 monedas extra.
+627§Ajustes → Apariencia → Lectura fácil agranda los espacios, el texto y el interlineado, y muestra los nombres completos en lugar de cortarlos. Útil si las pantallas llenas cuestan de leer.
+628§Cambio de misión
+629§Cambia una de las misiones de hoy por otra. Mañana todo vuelve a la normalidad.
+630§Escudo de racha
+631§Salva tu racha automáticamente si fallas un día.
+632§Pase de salto
+633§Un premio raro. Salta una misión un día ocupado o enfermo: cuenta como hecha (también para tu racha) pero no da XP.
+634§Plan semanal
+635§Tu rutina de lunes a domingo, como 7:00 Despertarse. Se repite cada semana. Elige "Solo una vez" para cosas puntuales como el dentista; desaparecen después de ese día.
+636§Dinero
+637§Escribe cuánto tienes. Cada vez que compres algo, toca "Gasté dinero". El límite diario muestra cuánto puedes gastar todavía hoy. Añade metas (como un coche) para ahorrar.
+638§Diario
+639§En la pestaña Tú. Una página privada para cada día, además de notas. Nadie más puede verla.
+640§Tus datos
+641§Se guardan en tu teléfono. Continúa con Google para una copia cifrada. Ajustes → Acerca de → Tu privacidad enumera todo lo que sale de tu teléfono.
+642§Imagen guardada. ¡Súbela a tu historia!
+643§Creando…
+644§Compartir
+645§Mejor
+646§Perfectos
+647§Tus insignias destacadas
+648§Insignias destacadas
+649§conseguidas
+650§Tu casa
+651§Arrastra para mirar alrededor.
+652§Tu garaje
+653§Colección
+654§vehículos
+655§Aún no hay vehículos.
+656§De visita
+657§No se pudo cargar ahora
+658§Solo las personas que eligieron pueden visitar su casa y garaje.
+659§Revisa tu conexión e inténtalo de nuevo.
+660§Aparecerá cuando abran la versión más nueva de Squzo.
+661§Tu vitrina
+662§Perfil
+663§Quién puede visitarte
+664§amigos
+665§todos
+666§nadie
+667§Cualquiera con sesión iniciada puede abrirla, por ejemplo desde la clasificación pública.
+668§Solo los amigos que añadiste pueden abrirla.
+669§Nadie puede visitarte. Tu personaje sigue apareciendo junto a tu nombre.
+670§Racha, misiones y días perfectos
+671§Tu colección de vehículos
+672§Siempre privado: dinero, metas, diario, notas y tu lista de misiones. Las insignias salen del progreso real, nunca de la tienda.
+673§Elige hasta tres.
+674§Hasta que elijas, se muestran tus tres mejores.
+675§Gana tu primera insignia completando una misión.
+676§Esto es lo que ven los visitantes
+677§Tu ideal: {0} por noche
+678§Tu sueño ideal
+679§Menos sueño
+680§Más sueño
+681§Los expertos recomiendan {0}–{1} horas a los {2} años.
+682§Edad
+683§Tardo unos {0} min en dormirme
+684§Dormirse más rápido
+685§Dormirse más lento
+686§Calculadora de sueño
+687§Modo de la calculadora
+688§Quiero despertarme a las
+689§Me acuesto ahora
+690§Hora de despertar
+691§Acuéstate a una de estas horas:
+692§Para dormir justo {0}: en la cama a las
+693§Despertarse al final de un ciclo de ~90 minutos suele ser más fácil que en medio.
+694§Guardado como mis horas de sueño ✓
+695§Lo mejor para ti
+696§Corto
+697§Me voy a dormir
+698§El seguimiento del sueño está activado
+699§¡Buenos días!
+700§En la cama desde
+701§unas {0} de sueño
+702§¿Cómo te sientes?
+703§Cómo te sientes
+704§Ya estoy despierto
+705§Sonidos para dormir
+706§Un sonido constante tapa el ruido de fuera y le da a tu mente algo tranquilo que escuchar.
+707§Parar después de
+708§Sonando
+709§se para en {0} min
+710§Sigue sonando con la pantalla bloqueada. Usa los botones de volumen y mantenlo bajo.
+711§Últimas 7 noches
+712§Media
+713§suficiente
+714§Consejo según tus noches
+715§Fijar mi necesidad en {0}
+716§+ Añadir una noche a mano
+717§Eliminar noche
+718§Anoche
+719§Me acosté
+720§Me desperté
+721§Cómo te sentiste
+722§Guardar noche
+723§Son consejos generales, no consejo médico.
+724§Tres días seguidos. ¡Empieza un hábito!
+725§¡Una semana entera! Superas a la mayoría de los que empiezan.
+726§Dos semanas firmes. Ahora eres así.
+727§Un mes entero. Eso es disciplina de verdad.
+728§50 días. Legendario.
+729§¡100 días! Casi nadie llega aquí.
+730§Un año. Increíble.
+731§¡Racha iniciada!
+732§días de racha!
+733§Racha de {0} días
+734§Haz una misión cada día para mantener el fuego encendido.
+735§Volviste otra vez. Vuelve mañana para seguir.
+736§Nuevo récord personal
+737§Compartir mi racha
+738§Planifica tu {0}
+739§Crea una rutina de lunes a domingo en la pestaña Plan
+740§Plan del {0}
+741§Editar plan →
+742§Se gana en un cofre
+743§Premio de la caja diaria
+744§Invita a un amigo que se quede 3 días
+745§Estilo
+746§Cambia tu look, colecciona equipo raro
+747§Mantén pulsado para comparar con tu look actual
+748§Tu look ahora
+749§Probando
+750§Mantén pulsado tu personaje para comparar. Los conjuntos guardan lo que tienes y llevas.
+751§probándote uno
+752§conseguidos
+753§Completo
+754§Rareza
+755§Cómo ganar más
+756§Monedas:
+757§cada XP que ganas con misiones es una moneda para gastar.
+758§Cofres:
+759§uno por cada día perfecto, semana perfecta y nuevo nivel.
+760§Hitos:
+761§las rachas y los niveles desbloquean equipo exclusivo automáticamente.
+762§Todas las categorías:
+763§Estos solo se pueden ganar, no comprar. Abre cofres para conseguirlos.
+764§Quitar
+765§¡Nuevo look!
+766§Toca para continuar
+767§Botín raro
+768§Girando…
+769§Toca para saltar
+770§Abrir cofre
+771§Toca para abrir
+772§Algo brilla…
+773§Tu primer cofre es de la suerte: ¡épico o mejor!
+774§Común 62 % · Raro 26 % · Épico 9,5 % · Legendario 2,5 % · Objetos del Mundo · potenciadores ~18 % · vehículo legendario 0,3 %
+775§Vehículo legendario · 0,3 %
+776§Potenciador
+777§Potenciador de XP ×2
+778§Potenciador de monedas ×2
+779§¡Un vehículo exclusivo de cofres! Lo encontrarás en tu garaje, en la pestaña Mundo.
+780§Una pintura exclusiva de cofres para tus vehículos. Úsala en el garaje.
+781§Un objeto exclusivo de cofres para tu casa. Nadie puede comprarlo.
+782§Guardado en tus potenciadores. Actívalo desde Hoy cuando quieras doble XP durante 24 horas.
+783§Guardado en tus potenciadores. Actívalo desde Hoy cuando quieras doble de monedas durante 24 horas.
+784§Salta una misión diaria en un día ocupado sin perder tu racha. Úsalo desde la pantalla Hoy.
+785§¡Has conseguido todo lo que puede dar un cofre!
+786§Ponerlo en mi casa
+787§Abrir el siguiente ({0})
+788§¡Genial!
+789§Creando tu imagen…
+790§Mi semana hasta ahora
+791§Mi semana
+792§misiones hechas
+793§días perfectos
+794§días de racha
+795§XP ganado
+796§concentración
+797§m
+798§km corridos
+799§Rango: {0} · Nivel {1}

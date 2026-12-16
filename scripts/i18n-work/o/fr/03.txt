@@ -1,0 +1,200 @@
+600§Tu veux des alarmes même quand l’appli est fermée ?
+601§Ouvre l’onglet Plan, touche la cloche et ajoute ton plan au calendrier du téléphone. Ton téléphone te rappellera alors à chaque heure prévue.
+602§Un petit son quand tu coches une quête, et un carillon à la fin d’une session de concentration.
+603§De petites vibrations quand tu termines des quêtes et ouvres des boîtes (Android).
+604§Tout sur l’appli, avec des mots simples.
+605§Quêtes
+606§De petites choses à faire chaque jour (quêtes du jour) ou pendant la semaine (quêtes de la semaine). Touche-en une quand tu l’as faite. Les quêtes du jour repartent à zéro chaque minuit, celles de la semaine chaque lundi.
+607§XP et niveaux
+608§Chaque quête donne de l’XP (des points). Les plus dures en donnent plus. Accumule assez d’XP et tu passes au niveau suivant.
+609§Série
+610§Le nombre de jours d’affilée où tu as terminé au moins une quête. Fais une quête chaque jour pour entretenir le feu. Termine-les toutes pour une journée parfaite, qui te rapporte aussi un coffre.
+611§Jour de repos
+612§La vie, c’est la vie. Rate un jour dans la semaine et ta série continue : ce jour devient un jour de repos. Rate deux jours d’affilée et elle repart de zéro, sauf si un Bouclier de série la sauve.
+613§Coffres
+614§Tu gagnes un coffre à chaque journée parfaite, chaque semaine parfaite et chaque nouveau niveau. Ouvre-les dans la garde-robe (touche ton personnage) pour gagner des vêtements, des visages et plus.
+615§Récompenses
+616§Quêtes → Récompenses, c’est ta propre boutique. Ajoute de vrais plaisirs (comme 30 minutes de jeu vidéo) avec un prix en pièces, puis achète-les quand tu as gagné assez. Un plaisir mérité a meilleur goût.
+617§Budget mensuel
+618§Dans Argent, donne une mission à chaque euro : répartis ce que tu reçois ce mois-ci (après factures et épargne) dans des enveloppes comme Nourriture et Loisirs, et vois ce qu’il reste dans chacune au fil de tes dépenses.
+619§Pièces
+620§L’argent de l’appli. Tu gagnes des pièces avec les quêtes, les coffres et la boîte du jour, et tu les dépenses dans la garde-robe, ton Monde et ta propre boutique de récompenses.
+621§Termine une quête et la boîte du jour se débloque dans Aujourd’hui. Ouvre-la une fois par jour pour un prix. Très rarement, elle contient un objet Mythique introuvable ailleurs.
+622§Sommeil
+623§Modes d’argent et épargne
+624§Argent → Épargner : choisis sur quoi ton argent se concentre (Équilibré, Épargne forte, Gros objectif, Matelas de sécurité, Rembourser ses dettes, Le faire fructifier, Profiter maintenant). Ça fixe combien tu mets de côté en premier. En dessous, des méthodes d’épargne éprouvées, avec des boutons pour les mettre en place, et les signes d’arnaque.
+625§Récompenses quotidiennes
+626§Ouvre l’appli chaque jour et touche Récupérer dans Aujourd’hui. Sept récompenses de suite : des pièces, un Échange de quête, un Bouclier de série et un coffre-cadeau le 7e jour. Tu as raté un jour ? Tu gardes ta progression. Les 7 jours d’affilée ajoutent 50 pièces bonus.
+627§Réglages → Apparence → Lecture facile agrandit les espaces, le texte et l’interligne, et affiche les noms en entier au lieu de les couper. Pratique si les écrans chargés sont difficiles à lire.
+628§Échange de quête
+629§Échange une des quêtes du jour contre une autre. Tout redevient normal demain.
+630§Bouclier de série
+631§Sauve automatiquement ta série si tu rates un jour.
+632§Passe-droit
+633§Un prix rare. Passe une quête un jour chargé ou de maladie : elle compte comme faite (aussi pour ta série) mais ne donne pas d’XP.
+634§Plan de la semaine
+635§Ta routine du lundi au dimanche, comme 7:00 Réveil. Elle se répète chaque semaine. Choisis « Une seule fois » pour les choses ponctuelles comme un rendez-vous chez le dentiste ; elles disparaissent après la journée.
+636§Argent
+637§Indique combien tu as. Chaque fois que tu achètes quelque chose, touche « J’ai dépensé ». La limite du jour montre combien tu peux encore dépenser aujourd’hui. Ajoute des objectifs (comme une voiture) pour épargner.
+638§Journal
+639§Dans l’onglet Toi. Une page privée pour chaque jour, plus des notes. Personne d’autre ne peut la voir.
+640§Tes données
+641§Enregistrées sur ton téléphone. Continue avec Google pour une sauvegarde chiffrée. Réglages → À propos → Ta vie privée liste tout ce qui quitte ton téléphone.
+642§Image enregistrée. Publie-la en story !
+643§Création…
+644§Partager
+645§Record
+646§Parfaites
+647§Tes badges mis en avant
+648§Badges mis en avant
+649§obtenus
+650§Ta maison
+651§Fais glisser pour regarder autour.
+652§Ton garage
+653§Collection
+654§véhicules
+655§Pas encore de véhicules.
+656§En visite
+657§Impossible de charger pour le moment
+658§Seules les personnes qu’ils ont choisies peuvent visiter leur maison et leur garage.
+659§Vérifie ta connexion et réessaie.
+660§Ça apparaîtra quand ils ouvriront la dernière version de Squzo.
+661§Ta vitrine
+662§Profil
+663§Qui peut te rendre visite
+664§amis
+665§tout le monde
+666§personne
+667§Toute personne connectée peut l’ouvrir, par exemple depuis le classement public.
+668§Seuls les amis que tu as ajoutés peuvent l’ouvrir.
+669§Personne ne peut te rendre visite. Ton personnage s’affiche quand même à côté de ton nom.
+670§Série, quêtes et journées parfaites
+671§Ta collection de véhicules
+672§Toujours privé : argent, objectifs, journal, notes et ta liste de quêtes. Les badges viennent de vrais progrès, jamais de la boutique.
+673§Choisis-en jusqu’à trois.
+674§Tant que tu ne choisis pas, tes trois meilleurs s’affichent.
+675§Gagne ton premier badge en terminant une quête.
+676§Voici ce que voient les visiteurs
+677§Ton idéal : {0} par nuit
+678§Ton sommeil idéal
+679§Moins de sommeil
+680§Plus de sommeil
+681§Les experts recommandent {0}–{1} heures à {2} ans.
+682§Âge
+683§Je mets environ {0} min à m’endormir
+684§S’endormir plus vite
+685§S’endormir plus lentement
+686§Calculateur de sommeil
+687§Mode du calculateur
+688§Je veux me réveiller à
+689§Je me couche maintenant
+690§Heure de réveil
+691§Couche-toi à l’une de ces heures :
+692§Pour exactement {0} : au lit avant
+693§Se réveiller à la fin d’un cycle de ~90 minutes est généralement plus facile qu’au milieu.
+694§Enregistré comme mes horaires de sommeil ✓
+695§Le mieux pour toi
+696§Court
+697§Je vais dormir
+698§Le suivi du sommeil est activé
+699§Bonjour !
+700§Au lit depuis
+701§environ {0} de sommeil
+702§Comment te sens-tu ?
+703§Comment te sens-tu
+704§Je suis réveillé
+705§Sons pour dormir
+706§Un son régulier couvre le bruit extérieur et donne à ton esprit quelque chose de calme à écouter.
+707§Arrêter après
+708§En cours
+709§s’arrête dans {0} min
+710§Continue quand l’écran se verrouille. Utilise les boutons de volume du téléphone et garde le son bas.
+711§7 dernières nuits
+712§Moyenne
+713§suffisant
+714§Conseil d’après tes nuits
+715§Régler mon besoin sur {0}
+716§+ Ajouter une nuit à la main
+717§Supprimer la nuit
+718§La nuit dernière
+719§Couché à
+720§Réveillé à
+721§Comment tu t’es senti
+722§Enregistrer la nuit
+723§Ce sont des conseils généraux, pas un avis médical.
+724§Trois jours d’affilée. Une habitude commence !
+725§Une semaine entière ! Tu fais mieux que la plupart de ceux qui commencent.
+726§Deux semaines solides. C’est toi maintenant.
+727§Un mois entier. Ça, c’est de la vraie discipline.
+728§50 jours. Légendaire.
+729§100 jours ! Presque personne n’arrive ici.
+730§Un an. Incroyable.
+731§Série lancée !
+732§jours de série !
+733§Série de {0} jours
+734§Fais une quête chaque jour pour garder le feu allumé.
+735§Tu es revenu. Reviens demain pour continuer.
+736§Nouveau record perso
+737§Partager ma série
+738§Planifie ton {0}
+739§Crée une routine du lundi au dimanche dans l’onglet Plan
+740§Plan du {0}
+741§Modifier le plan →
+742§À gagner dans un coffre
+743§Prix de la boîte du jour
+744§Invite un ami qui reste 3 jours
+745§Style
+746§Change de look, collectionne de l’équipement rare
+747§Maintiens pour comparer avec ton look actuel
+748§Ton look actuel
+749§Essayage
+750§Maintiens ton personnage pour comparer. Les tenues enregistrent ce que tu possèdes et portes.
+751§en essai
+752§collectés
+753§Complet
+754§Rareté
+755§Comment gagner plus
+756§Pièces :
+757§chaque XP gagné avec les quêtes est une pièce à dépenser.
+758§Coffres :
+759§un pour chaque journée parfaite, semaine parfaite et nouveau niveau.
+760§Étapes :
+761§les séries et les niveaux débloquent automatiquement de l’équipement exclusif.
+762§Toutes catégories :
+763§Ceux-ci se gagnent seulement, ils ne s’achètent pas. Ouvre des coffres pour les obtenir.
+764§Enlever
+765§Nouveau look !
+766§Touche pour continuer
+767§Butin rare
+768§Ça tourne…
+769§Touche pour passer
+770§Ouvrir le coffre
+771§Touche pour ouvrir
+772§Quelque chose brille…
+773§Ton premier coffre est chanceux : épique ou mieux !
+774§Commun 62 % · Rare 26 % · Épique 9,5 % · Légendaire 2,5 % · Objets du Monde · boosts ~18 % · véhicule légendaire 0,3 %
+775§Véhicule légendaire · 0,3 %
+776§Boost
+777§Boost d’XP ×2
+778§Boost de pièces ×2
+779§Un véhicule exclusif aux coffres ! Trouve-le dans ton garage, onglet Monde.
+780§Une peinture exclusive aux coffres pour tes véhicules. Utilise-la au garage.
+781§Un objet exclusif aux coffres pour ta maison. Personne ne peut l’acheter.
+782§Enregistré dans tes boosts. Active-le depuis Aujourd’hui quand tu veux le double d’XP pendant 24 heures.
+783§Enregistré dans tes boosts. Active-le depuis Aujourd’hui quand tu veux le double de pièces pendant 24 heures.
+784§Passe une quête du jour un jour chargé sans perdre ta série. Utilise-le depuis l’écran Aujourd’hui.
+785§Tu as collecté tout ce qu’un coffre peut donner !
+786§Le mettre dans ma maison
+787§Ouvrir le suivant ({0})
+788§Super !
+789§Création de ton image…
+790§Ma semaine jusqu’ici
+791§Ma semaine
+792§quêtes faites
+793§journées parfaites
+794§jours de série
+795§XP gagné
+796§concentration
+797§m
+798§km courus
+799§Rang : {0} · Niveau {1}

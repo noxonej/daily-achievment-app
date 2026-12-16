@@ -1,0 +1,200 @@
+0§Não foi possível salvar neste celular.
+1§O armazenamento está cheio. Suas alterações funcionam por enquanto, mas exporte um backup em Ajustes → Dados e libere um pouco de espaço.
+2§Conta neste aparelho
+3§Bloqueio por PIN ativado
+4§Sem bloqueio por PIN
+5§desde
+6§Alterar ou remover o bloqueio por PIN
+7§Bloquear com PIN
+8§Lembrar de mim neste aparelho
+9§Desligado = pedir o PIN sempre que o app abrir
+10§Trocar de conta ou sair
+11§Seu progresso fica salvo no Google. Num celular novo, toque em Continuar com o Google para recuperá-lo.
+12§Excluir esta conta
+13§Excluir meus dados na nuvem
+14§Excluir seus dados na nuvem?
+15§Isso exclui tudo o que o Squzo salvou na nuvem: seu backup, perfil e código de amigo, amigos, pedidos, atividade compartilhada, torcidas, entradas no ranking, plano de notificações e caixa de passos, e seu login na nuvem do Squzo. Seus amigos não vão mais ver você. Se a motivação diária continuar ligada, este celular salva um novo plano de notificações (desligue em Ajustes → Notificações). O que está neste celular fica. Sua cópia no Google Drive também fica (exclua em Google Drive → Configurações → Gerenciar apps). Isso não pode ser desfeito.
+16§Excluir dados na nuvem
+17§Pronto. Seus dados na nuvem foram excluídos e este celular saiu do Google.
+18§Algo deu errado. Tente de novo.
+19§Isso remove a conta e todas as missões, plano, dinheiro e personagem dela deste celular. Exporte um backup antes se talvez quiser de volta. Isso não pode ser desfeito.
+20§Excluir para sempre
+21§Alterar bloqueio por PIN
+22§Bloqueio (impede que outros abram sua conta neste celular). Ele não criptografa seus dados.
+23§Novo PIN
+24§Repita o novo PIN
+25§Os PINs não coincidem.
+26§Salvar PIN
+27§Remover PIN
+28§Algo deu errado
+29§Seus dados estão seguros. Eles continuam salvos neste celular. Recarregar costuma resolver.
+30§Recarregar
+31§Falha no login com o Google.
+32§Voltar
+33§Salve seu progresso numa conta
+34§Adicionar uma conta
+35§Crie sua conta
+36§Suas missões, plano, dinheiro e personagem vão para ela. Nada se perde.
+37§Planeje sua semana, crie hábitos, faça seu dinheiro crescer e suba de nível todo dia.
+38§Seu nome
+39§Nome ou apelido
+40§Impede que outros abram sua conta neste celular.
+41§PIN de 4 dígitos
+42§Repita o PIN
+43§Criar conta
+44§ou
+45§Sua conta está salva neste aparelho.
+46§Já tem uma conta? Continue com o Google para recuperá-la.
+47§Quem está usando
+48§Adicionar conta
+49§Esqueceu o PIN?
+50§O PIN não pode ser recuperado. Você pode remover esta conta deste celular e começar de novo. Se exportou um backup, pode importá-lo depois numa conta nova.
+51§Remover a conta de {0} deste celular
+52§Tentar de novo
+53§Oi
+54§Digite seu PIN
+55§Esqueceu?
+56§Apagar dígito
+57§Trocar de conta
+58§VAI!
+59§Último backup
+60§Nuvem (Google):
+61§Arquivo de backup:
+62§⚠ O backup na nuvem parou {0}: seus dados ficaram grandes demais ({1} KB, o limite é de cerca de 880 KB).
+63§Salve um arquivo de backup em Avançado, abaixo. Apagar páginas antigas do diário ou notas deixa ele menor.
+64§✓ Este celular guarda os dados do Squzo mesmo com pouco espaço.
+65§Este navegador não garante guardar os dados para sempre. Faça um backup.
+66§Verificando se este celular guarda os dados do Squzo…
+67§Respirar
+68§Fechar
+69§Muito bem
+70§Pronto?
+71§Inspire em 4, segure 4, solte em 6. Respirar devagar acalma o corpo em mais ou menos um minuto.
+72§Duração
+73§min
+74§Começar
+75§Parar
+76§{0} {0|minuto calmo adicionado|minutos calmos adicionados} ao seu tempo de foco. Use antes de provas, de dormir ou quando estiver estressado.
+77§Pronto
+78§Meta concluída
+79§Conquista desbloqueada
+80§Roleta de prêmios
+81§Casa, móveis, carros
+82§Roupas e estilo
+83§Suas próprias recompensas
+84§Escudos de sequência
+85§móvel
+86§veículo
+87§casa
+88§Suas moedas
+89§Cerca de {0} por dia ultimamente
+90§Conclua uma missão para começar a ganhar
+91§Como você ganha
+92§Cada XP de uma missão vale 1 moeda.
+93§Baús, a recompensa diária e convites dão moedas bônus.
+94§Provas e respostas certas dão XP completo. Repetir a mesma atividade não dá nada.
+95§De missões
+96§Moedas bônus
+97§Para onde foram
+98§Nada gasto ainda.
+99§Vendido ou dado
+100§Dado: {0}
+101§Vendido: {0}
+102§O que você pode comprar
+103§{0} itens da loja do Mundo estão ao seu alcance agora.
+104§Nada ao alcance ainda. Continue!
+105§Próxima meta
+106§Abre no LV {0}.
+107§Cerca de {0} {0|dia|dias} de moedas no seu ritmo.
+108§Ganhe alguns dias seguidos para ver quanto tempo leva.
+109§Moedas são pontos do jogo. Não são dinheiro de verdade e não podem ser sacadas. Seu dinheiro real (renda, gastos, economias) fica na aba Dinheiro e nunca se mistura com as moedas.
+110§Abrir a caixa diária
+111§Caixa diária
+112§Chances da caixa
+113§Pular
+114§Mítico · exclusivo da caixa diária
+115§Usar
+116§Pegar
+117§Volte amanhã para outra caixa.
+118§+{0} moedas
+119§O que tem na caixa
+120§A caixa é grátis: ela abre uma vez por dia depois que você mesmo conclui uma missão. Ela nunca é vendida. Estas são as chances reais:
+121§Cosmético mítico
+122§Nota do dia
+123§Qualquer coisa na cabeça, sem missão, só uma nota para o seu eu do futuro.
+124§{0} desbloqueado: pegue grátis no Mundo.
+125§Por que importa:
+126§Leia hoje. Um cartão novo amanhã.
+127§Entendi
+128§Pôster da tabela periódica
+129§Cartão de hoje
+130§Na sua mesa
+131§Curiosidades
+132§Todo dia tem algo pequeno escondido no seu chão. Chegue perto para pegar (+{0} moedas). Tipos encontrados: {1}/{2}.
+133§Armário de curiosidades
+134§Mapa estelar (raro)
+135§Globo do explorador
+136§Esta parte não carregou.
+137§Seus dados estão seguros. Pode ser um problema de conexão ou nos dados do servidor.
+138§Sessão de foco concluída
+139§Foco
+140§{0} min de foco hoje
+141§Bom trabalho!
+142§{0} minutos de foco{1}. Levante, beba água e descanse os olhos por 5 minutos.
+143§Mais uma rodada
+144§Em que você vai focar?
+145§Continue firme
+146§Parar antes ainda conta os minutos que você fez.
+147§Adicione amigos e dispute com eles esta semana
+148§Amigos
+149§Ler 12 livros
+150§Mais ou menos um livro por mês.
+151§Praticar esporte 150 vezes
+152§Cerca de 3 por semana. Registre cada sessão e receba dicas para o seu esporte.
+153§Aprender uma habilidade bem paga
+154§Programação, IA, edição de vídeo, vendas... habilidades pelas quais as pessoas pagam.
+155§Aprender uma habilidade artística
+156§Desenho, música, fotos, animação. Uma sessão de cada vez.
+157§Correr 100 km
+158§Adicione cada corrida até chegar a 100.
+159§Aprender 500 palavras novas
+160§Num idioma que você quer falar.
+161§50 treinos na academia
+162§Mais ou menos um por semana durante um ano.
+163§Juntar meus primeiros 1.000
+164§Conte cada 10 que você guardar.
+165§Sutaupyti pirmus 1 000
+166§30 dias sem junk food
+167§Seguidos ou não, cada dia limpo conta.
+168§Aprender uma música no violão
+169§Sessões de prática até conseguir tocar.
+170§Cozinhar 20 pratos novos
+171§Receitas que você nunca fez.
+172§Terminar um curso online
+173§Conte cada aula concluída.
+174§Meditar 100 dias
+175§Crie um hábito real de mente tranquila.
+176§Criar um projeto pessoal
+177§Horas fazendo algo seu.
+178§Fazer 10 novos amigos
+179§Conversas de verdade com gente nova.
+180§Pedalar 500 km
+181§Cada pedalada soma.
+182§Visitar 3 lugares novos
+183§Cidades ou países onde você nunca esteve.
+184§Aplankyti 3 naujas vietas
+185§Editar meta
+186§Nova meta de longo prazo
+187§Escolha uma ou crie a sua
+188§Ícone
+189§Título
+190§Descrição (opcional)
+191§Por que isso importa para você
+192§Alvo
+193§Unidade
+194§livros, dias...
+195§Feito até agora
+196§de
+197§Você pode diminuir para corrigir um erro. O progresso sobe dia a dia com + ou com seu diário.
+198§Prazo
+199§Salvar alterações

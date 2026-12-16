@@ -1,0 +1,200 @@
+600§Willst du Wecker, auch wenn die App geschlossen ist?
+601§Öffne den Tab „Plan“, tippe auf die Glocke und füge deinen Plan zum Kalender deines Handys hinzu. Dann erinnert dich dein Handy zu jeder eingestellten Zeit.
+602§Ein Pling, wenn du eine Quest abhakst, und ein Gong, wenn eine Fokus-Sitzung endet.
+603§Kleines Vibrieren, wenn du Quests schaffst und Boxen öffnest (Android).
+604§Alles in der App, in einfachen Worten.
+605§Quests
+606§Kleine Dinge, die du jeden Tag (tägliche Quests) oder während der Woche (wöchentliche Quests) erledigst. Tippe darauf, wenn du sie gemacht hast. Tägliche Quests starten jede Mitternacht neu, wöchentliche jeden Montag.
+607§XP und Level
+608§Jede Quest gibt XP (Punkte). Schwerere geben mehr. Sammle genug XP und du erreichst das nächste Level.
+609§Serie
+610§Wie viele Tage am Stück du mindestens eine Quest geschafft hast. Mach jeden Tag eine Quest, damit das Feuer brennt. Schaffe alle für einen perfekten Tag, der dir auch eine Truhe bringt.
+611§Ruhetag
+612§Das Leben passiert. Verpasst du einen Tag pro Woche, läuft deine Serie weiter: Der Tag wird zum Ruhetag. Verpasst du zwei Tage am Stück, beginnt sie neu, außer ein Serienschild rettet sie.
+613§Truhen
+614§Du gewinnst eine Truhe für jeden perfekten Tag, jede perfekte Woche und jedes neue Level. Öffne sie in der Garderobe (tippe auf deinen Charakter), um Kleidung, Gesichter und mehr zu gewinnen.
+615§Belohnungen
+616§Quests → Belohnungen ist dein eigener Shop. Füge echte Belohnungen hinzu (zum Beispiel 30 Minuten Zocken) mit einem Preis in Münzen und kauf sie, wenn du genug verdient hast. Verdiente Belohnungen fühlen sich besser an.
+617§Monatsbudget
+618§Gib unter „Geld“ jedem Euro einen Job: Teile auf, was du diesen Monat bekommst (nach Rechnungen und Sparen), in Umschläge wie Essen und Spaß, und sieh beim Ausgeben, was in jedem übrig ist.
+619§Münzen
+620§Das Geld der App. Du verdienst Münzen mit Quests, Truhen und der täglichen Box und gibst sie in der Garderobe, in deiner Welt und in deinem eigenen Belohnungs-Shop aus.
+621§Schaff eine Quest und die tägliche Box auf „Heute“ wird freigeschaltet. Öffne sie einmal am Tag für einen Preis. Ganz selten steckt ein mythisches Item darin, das es nirgendwo sonst gibt.
+622§Schlaf
+623§Geld-Modi & Sparen
+624§Geld → Sparen: Wähle, worauf sich dein Geld konzentriert (Ausgewogen, Hart sparen, Großes Ziel, Notgroschen, Schulden abbauen, Vermehren, Jetzt genießen). Das legt fest, wie viel du zuerst sparst. Darunter findest du bewährte Sparmethoden mit Buttons zum Einrichten und Warnzeichen für Betrug.
+625§Tägliche Belohnungen
+626§Öffne die App jeden Tag und tippe auf „Heute“ auf Abholen. Sieben Belohnungen hintereinander: Münzen, ein Quest-Tausch, ein Serienschild und eine Preistruhe an Tag 7. Einen Tag verpasst? Dein Fortschritt bleibt. Alle 7 Tage am Stück bringen 50 Bonusmünzen.
+627§Einstellungen → Darstellung → Leichtes Lesen macht Abstände, Text und Zeilenabstand größer und zeigt ganze Namen, statt sie abzuschneiden. Gut, wenn volle Bildschirme schwer zu lesen sind.
+628§Quest-Tausch
+629§Tausch eine der heutigen Quests gegen eine andere. Morgen ist alles wieder normal.
+630§Serienschild
+631§Rettet deine Serie automatisch, wenn du einen Tag verpasst.
+632§Überspring-Pass
+633§Ein seltener Preis. Überspring an einem vollen oder kranken Tag eine Quest: Sie zählt als erledigt (auch für deine Serie), gibt aber keine XP.
+634§Wochenplan
+635§Deine Routine von Montag bis Sonntag, zum Beispiel 7:00 Aufstehen. Sie wiederholt sich jede Woche. Wähle „Nur einmal“ für einmalige Dinge wie einen Zahnarzttermin; die verschwinden nach dem Tag.
+636§Geld
+637§Gib ein, wie viel du hast. Jedes Mal, wenn du etwas kaufst, tippe auf „Ich habe Geld ausgegeben“. Das Tageslimit zeigt, wie viel du heute noch ausgeben kannst. Füge Ziele hinzu (zum Beispiel ein Auto), auf die du sparst.
+638§Tagebuch
+639§Im Tab „Du“. Eine private Seite für jeden Tag, plus Notizen. Niemand sonst kann sie sehen.
+640§Deine Daten
+641§Auf deinem Handy gespeichert. „Weiter mit Google“ für ein verschlüsseltes Backup. Einstellungen → Über → Deine Privatsphäre listet alles auf, was dein Handy verlässt.
+642§Bild gespeichert. Poste es in deine Story!
+643§Wird erstellt…
+644§Teilen
+645§Bestwert
+646§Perfekt
+647§Deine hervorgehobenen Abzeichen
+648§Hervorgehobene Abzeichen
+649§verdient
+650§Dein Zuhause
+651§Ziehen, um dich umzusehen.
+652§Deine Garage
+653§Sammlung
+654§Fahrzeuge
+655§Noch keine Fahrzeuge.
+656§Zu Besuch
+657§Konnte gerade nicht geladen werden
+658§Nur Leute, die sie ausgewählt haben, können ihr Zuhause und ihre Garage besuchen.
+659§Prüf deine Verbindung und versuch es noch mal.
+660§Erscheint, sobald sie das neueste Squzo öffnen.
+661§Deine Vitrine
+662§Profil
+663§Wer dich besuchen kann
+664§Freunde
+665§alle
+666§niemand
+667§Jeder, der angemeldet ist, kann sie öffnen, zum Beispiel über die öffentliche Rangliste.
+668§Nur Freunde, die du hinzugefügt hast, können sie öffnen.
+669§Niemand kann dich besuchen. Dein Charakter wird trotzdem neben deinem Namen angezeigt.
+670§Serie, Quests und perfekte Tage
+671§Deine Fahrzeugsammlung
+672§Immer privat: Geld, Ziele, Tagebuch, Notizen und deine Quest-Liste. Abzeichen gibt es nur für echten Fortschritt, nie im Shop.
+673§Wähle bis zu drei.
+674§Solange du nichts wählst, werden deine besten drei gezeigt.
+675§Verdiene dein erstes Abzeichen, indem du eine Quest abschließt.
+676§So sehen Besucher dich
+677§Dein Ideal: {0} pro Nacht
+678§Dein idealer Schlaf
+679§Weniger Schlaf
+680§Mehr Schlaf
+681§Experten empfehlen {0}–{1} Stunden im Alter von {2}.
+682§Alter
+683§Ich brauche etwa {0} Min. zum Einschlafen
+684§Schneller einschlafen
+685§Langsamer einschlafen
+686§Schlafrechner
+687§Rechner-Modus
+688§Ich will aufwachen um
+689§Ich gehe jetzt ins Bett
+690§Aufwachzeit
+691§Geh zu einer dieser Zeiten ins Bett:
+692§Für genau {0}: im Bett bis
+693§Am Ende eines ~90-Minuten-Zyklus aufzuwachen fühlt sich meist leichter an als mittendrin.
+694§Als meine Schlafzeiten gespeichert ✓
+695§Am besten für dich
+696§Kurz
+697§Ich gehe jetzt schlafen
+698§Schlaf-Tracking ist an
+699§Guten Morgen!
+700§Im Bett seit
+701§etwa {0} Schlaf
+702§Wie fühlst du dich?
+703§Wie fühlst du dich
+704§Ich bin wach
+705§Schlafgeräusche
+706§Ein gleichmäßiges Geräusch überdeckt Lärm von draußen und gibt deinem Kopf etwas Ruhiges zum Zuhören.
+707§Stoppen nach
+708§Läuft
+709§stoppt in {0} Min.
+710§Läuft weiter, wenn der Bildschirm gesperrt ist. Nutze die Lautstärketasten deines Handys und halte es leise.
+711§Letzte 7 Nächte
+712§Durchschnitt
+713§genug
+714§Tipp aus deinen Nächten
+715§Meinen Bedarf auf {0} setzen
+716§+ Nacht von Hand hinzufügen
+717§Nacht löschen
+718§Letzte Nacht
+719§Ins Bett gegangen
+720§Aufgewacht
+721§Wie hast du dich gefühlt
+722§Nacht speichern
+723§Das sind allgemeine Tipps, keine ärztliche Beratung.
+724§Drei Tage am Stück. Eine Gewohnheit beginnt!
+725§Eine ganze Woche! Du schlägst die meisten, die anfangen.
+726§Zwei Wochen stark. Das bist jetzt du.
+727§Ein ganzer Monat. Das ist echte Disziplin.
+728§50 Tage. Legendär.
+729§100 Tage! Fast niemand kommt so weit.
+730§Ein Jahr. Unglaublich.
+731§Serie gestartet!
+732§Tage-Serie!
+733§{0} Tage Serie
+734§Mach jeden Tag eine Quest, damit das Feuer weiterbrennt.
+735§Du bist wieder da. Komm morgen wieder, um weiterzumachen.
+736§Neuer persönlicher Rekord
+737§Meine Serie teilen
+738§Plane deinen {0}
+739§Richte im Tab „Plan“ eine Routine von Montag bis Sonntag ein
+740§Plan für {0}
+741§Plan bearbeiten →
+742§Aus einer Truhe gewinnen
+743§Preis aus der täglichen Box
+744§Lade einen Freund ein, der 3 Tage bleibt
+745§Style
+746§Wechsle deinen Look, sammle seltene Ausrüstung
+747§Halten, um mit deinem aktuellen Look zu vergleichen
+748§Dein Look jetzt
+749§Anprobe
+750§Halte deinen Charakter, um zu vergleichen. Outfits speichern, was du besitzt und trägst.
+751§probierst an
+752§gesammelt
+753§Komplett
+754§Seltenheit
+755§So verdienst du mehr
+756§Münzen:
+757§jeder XP aus Quests ist eine Münze zum Ausgeben.
+758§Truhen:
+759§eine für jeden perfekten Tag, jede perfekte Woche und jedes neue Level.
+760§Meilensteine:
+761§Serien und Level schalten automatisch exklusive Ausrüstung frei.
+762§Alle Kategorien:
+763§Diese kann man nur gewinnen, nicht kaufen. Öffne Truhen, um sie zu bekommen.
+764§Ausziehen
+765§Neuer Look!
+766§Tippen zum Weitermachen
+767§Seltener Fund
+768§Dreht sich…
+769§Tippen zum Überspringen
+770§Truhe öffnen
+771§Tippen zum Öffnen
+772§Etwas leuchtet…
+773§Deine erste Truhe ist eine Glückstruhe: episch oder besser!
+774§Gewöhnlich 62 % · Selten 26 % · Episch 9,5 % · Legendär 2,5 % · Welt-Items · Boosts ~18 % · legendäres Fahrzeug 0,3 %
+775§Legendäres Fahrzeug · 0,3 %
+776§Boost
+777§XP-Boost ×2
+778§Münz-Boost ×2
+779§Ein Fahrzeug nur aus Truhen! Du findest es in deiner Garage im Tab „Welt“.
+780§Eine Lackierung nur aus Truhen für deine Fahrzeuge. Nutze sie in der Garage.
+781§Ein Item nur aus Truhen für dein Zuhause. Niemand kann es kaufen.
+782§In deinen Boosts gespeichert. Schalte ihn auf „Heute“ ein, wenn du 24 Stunden doppelte XP willst.
+783§In deinen Boosts gespeichert. Schalte ihn auf „Heute“ ein, wenn du 24 Stunden doppelte Münzen willst.
+784§Überspring an einem vollen Tag eine tägliche Quest, ohne deine Serie zu verlieren. Nutze ihn auf dem Heute-Bildschirm.
+785§Du hast alles gesammelt, was eine Truhe geben kann!
+786§In mein Zuhause stellen
+787§Nächste öffnen ({0})
+788§Stark!
+789§Dein Bild wird erstellt…
+790§Meine Woche bisher
+791§Meine Woche
+792§Quests erledigt
+793§perfekte Tage
+794§Tage-Serie
+795§XP verdient
+796§Fokus
+797§m
+798§km gelaufen
+799§Rang: {0} · Level {1}
