@@ -24,9 +24,9 @@ const DAY_WORDS: Record<string, WeekdayId> = {
 };
 
 const CATEGORY_WORDS: Array<[string, RegExp]> = [
-  ['food', /\b(lunch|dinner|breakfast|food|snack|coffee|pizza|burger|kebab|drink|drinks|cola|groceries|grocery|sweets|candy|cafe|restaurant|mcdonald|bubble tea|ice cream)\b|(?<![\p{L}])(piet|vakarien|pusry|maist|kav|pic|mėsain|kebab|led|užkand|saldain|gėrim|kavin|restoran|parduotuv)/iu],
-  ['transport', /\b(bus|train|taxi|uber|bolt|ticket|fuel|petrol|gas|metro|tram|scooter|parking)\b|(?<![\p{L}])(autobus|troleibus|traukin|taks|biliet|kur[aą]|benzin|paspirtuk|parkavim|stovėjim)/iu],
-  ['fun', /\b(cinema|movie|game|games|concert|party|bowling|skins|robux|v-?bucks|spotify|netflix|fun|club)\b|(?<![\p{L}])(kin[aąo]|film|žaidim|koncert|vakarėl|boulin|pramog)/iu],
+  ['food', /(?<![\p{L}])(обед|ужин|завтрак|еда|еду|кофе|пицц|бургер|перекус|продукт|mittag|essen|kaffee|pizza|frühstück|abendessen|döner|comida|almuerzo|cena|desayuno|café|déjeuner|dîner|repas|goûter|almoço|jantar|lanche)|\b(lunch|dinner|breakfast|food|snack|coffee|pizza|burger|kebab|drink|drinks|cola|groceries|grocery|sweets|candy|cafe|restaurant|mcdonald|bubble tea|ice cream)\b|(?<![\p{L}])(piet|vakarien|pusry|maist|kav|pic|mėsain|kebab|led|užkand|saldain|gėrim|kavin|restoran|parduotuv)/iu],
+  ['transport', /(?<![\p{L}])(автобус|такси|билет|бензин|метро|проезд|fahrkarte|benzin|taxi|autobús|billete|gasolina|essence|ticket|ônibus|passagem)|\b(bus|train|taxi|uber|bolt|ticket|fuel|petrol|gas|metro|tram|scooter|parking)\b|(?<![\p{L}])(autobus|troleibus|traukin|taks|biliet|kur[aą]|benzin|paspirtuk|parkavim|stovėjim)/iu],
+  ['fun', /(?<![\p{L}])(кино|игр|концерт|вечеринк|kino|spiel|konzert|party|cine|juego|concierto|fiesta|cinéma|jeu|soirée|jogo|show|festa)|\b(cinema|movie|game|games|concert|party|bowling|skins|robux|v-?bucks|spotify|netflix|fun|club)\b|(?<![\p{L}])(kin[aąo]|film|žaidim|koncert|vakarėl|boulin|pramog)/iu],
 ];
 
 // Lithuanian (2026-12-14 audit): the box only understood English, so "Odontologas rytoj 15:00"
@@ -56,6 +56,48 @@ export function fromLithuanian(text: string): string {
   s = s.replace(/(\d)\s*(?:€|eur)?\s+už(?![\p{L}])/giu, (m) => m.replace(/už$/i, 'for'));
   s = s.replace(/(\d{1,2})(?:[:.](\d{2}))?\s*val\.?(?![\p{L}])/giu, (_m, h: string, mm?: string) => `${h}:${mm ?? '00'}`);
   s = s.replace(W('ir'), 'and');
+  return s;
+}
+
+// Russian, German, Spanish, French and Portuguese (2026-12-16): same idea as Lithuanian above, so
+// "стоматолог завтра 15:00", "Zahnarzt morgen 15 Uhr" or "gasté 4,50 en comida" are understood too.
+const DAY_NAMES: Array<[string, string]> = [
+  // [ru | de | es | fr | pt] → English
+  ['понедельник\\p{L}*|montag\\p{L}*|lunes|lundis?|segunda(?:-feira)?s?', 'monday'],
+  ['вторник\\p{L}*|dienstag\\p{L}*|martes|mardis?|terça(?:-feira)?s?', 'tuesday'],
+  ['сред[аыу]|среда\\p{L}*|mittwoch\\p{L}*|miércoles|miercoles|mercredis?|quarta(?:-feira)?s?', 'wednesday'],
+  ['четверг\\p{L}*|donnerstag\\p{L}*|jueves|jeudis?|quinta(?:-feira)?s?', 'thursday'],
+  ['пятниц\\p{L}*|freitag\\p{L}*|viernes|vendredis?|sexta(?:-feira)?s?', 'friday'],
+  ['суббот\\p{L}*|samstag\\p{L}*|sábados?|sabados?|samedis?|sábados?', 'saturday'],
+  ['воскресень\\p{L}*|sonntag\\p{L}*|domingos?|dimanches?', 'sunday'],
+];
+export function fromOtherLanguages(text: string): string {
+  let s = text;
+  const every = 'кажд\\p{L}*|по|jeden|jede|jedes|cada|todos\\s+los|todas\\s+las|chaque|tous\\s+les|toda|todo|todas\\s+as|todos\\s+os';
+  s = s.replace(W(`(?:${every})\\s+(?:будн\\p{L}*|рабоч\\p{L}*\\s+д\\p{L}*|werktag\\p{L}*|día\\s+laborable|días\\s+laborables|jour\\s+de\\s+semaine|jours\\s+de\\s+semaine|dia\\s+útil|dias\\s+úteis)|по\\s+будням|werktags|wochentags|entre\\s+semana|en\\s+semaine`), 'every weekday');
+  s = s.replace(W(`(?:${every})\\s+(?:выходн\\p{L}*|wochenende\\p{L}*|fin\\s+de\\s+semana|fines\\s+de\\s+semana|week-?ends?|fim\\s+de\\s+semana|fins\\s+de\\s+semana)|по\\s+выходным|am\\s+wochenende`), 'every weekend');
+  s = s.replace(W(`кажд\\p{L}*\\s+день|ежедневно|jeden\\s+tag|täglich|cada\\s+día|todos\\s+los\\s+días|a\\s+diario|chaque\\s+jour|tous\\s+les\\s+jours|todo\\s+dia|todos\\s+os\\s+dias|diariamente`), 'every day');
+  for (const [names, en] of DAY_NAMES) {
+    s = s.replace(W(`(?:${every})\\s+(?:${names})`), `every ${en}`);
+    s = s.replace(W(`(?:${names})s`), (m) => (/^(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)s$/i.test(m) ? `every ${en}` : m));
+    s = s.replace(W(`(?:в\\s+)?следующ\\p{L}*\\s+(?:${names})|nächste\\p{L}*\\s+(?:${names})|(?:el\\s+)?próximo\\s+(?:${names})|(?:${names})\\s+prochain|próxima\\s+(?:${names})`), `next ${en}`);
+    s = s.replace(W(`(?:в|во|am|el|le|na|no)\\s+(?:${names})`), en);
+    s = s.replace(W(names), en);
+  }
+  s = s.replace(W('послезавтра|übermorgen|pasado\\s+mañana|après-demain|depois\\s+de\\s+amanhã'), 'day after tomorrow');
+  s = s.replace(W('heute\\s+(?:abend|morgen|nacht)|сегодня\\s+(?:вечером|утром|ночью)|ce\\s+soir|esta\\s+noite|esta\\s+noche|сегодня|heute|hoy|aujourd’hui|aujourd\'hui|hoje'), 'today');
+  s = s.replace(W('завтра|(?<!(?:jeden|am|guten)\\s)morgen|mañana|demain|amanhã'), 'tomorrow');
+  s = s.replace(W('через\\s+(\\d{1,2})\\s+(?:дн\\p{L}*|день)|in\\s+(\\d{1,2})\\s+tagen|en\\s+(\\d{1,2})\\s+días|dans\\s+(\\d{1,2})\\s+jours|em\\s+(\\d{1,2})\\s+dias'), (_m, a?: string, b?: string, c?: string, d?: string, e?: string) => `in ${a ?? b ?? c ?? d ?? e} days`);
+  s = s.replace(W('привычка|задание|gewohnheit|hábito|habitude|quête|misión|missão'), 'habit');
+  s = s.replace(W('потратил\\p{L}*|заплатил\\p{L}*|купил\\p{L}*|ausgegeben|bezahlt|gekauft|gasté|pagué|compré|gastado|dépensé|payé|acheté|gastei|paguei|comprei'), 'spent');
+  // "15 Uhr", "15h", "15h30", "в 15:00" → 15:00
+  s = s.replace(/(\d{1,2})\s*uhr(?:\s*(\d{2}))?(?![\p{L}])/giu, (_m, h: string, mm?: string) => `${h}:${mm ?? '00'}`);
+  s = s.replace(/(?<![\p{L}\d])(\d{1,2})h(\d{2})?(?![\p{L}\d])/giu, (_m, h: string, mm?: string) => `${h}:${mm ?? '00'}`);
+  s = s.replace(/(?<![\p{L}])(?:в|um|à|a\s+las|às)\s+(\d{1,2}[:.]\d{2})/giu, '$1');
+  // "4,50 € на обед" / "für" / "en" / "pour" / "em|com" after an amount → "for"
+  s = s.replace(/(\d)\s*(€|eur|\$|£)?\s+(?:на|für|en|pour|em|com|para)(?![\p{L}])/giu, (_m, d: string, cur?: string) => `${d}${cur ? ` ${cur}` : ''} for`);
+  // "и / und / y / et / e" only between two days ("every monday and thursday"), so notes keep their words
+  s = s.replace(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+(?:и|und|y|et|e)\s+(?=(?:every\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))/giu, '$1 and ');
   return s;
 }
 
@@ -129,7 +171,7 @@ function takeDate(text: string, today: string): { rest: string; date?: string } 
 }
 
 export function parseQuickAdd(raw: string, state: AppState, today: string = todayKey()): Parsed | null {
-  const text = fromLithuanian(raw.trim());
+  const text = fromOtherLanguages(fromLithuanian(raw.trim()));
   if (!text) return null;
 
   // Money: "spent 4.50 on lunch", "paid €12 for cinema", "4.5 lunch", "lunch 4,50€"

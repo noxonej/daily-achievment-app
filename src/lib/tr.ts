@@ -11,7 +11,7 @@
  *   three = one|few|many (Russian, Ukrainian, Polish), picked with Intl.PluralRules.
  * - {n} and {форма|формы|форм} in challenge pool texts (questGen.tx), same rule with the quest's number.
  *
- * The English source list is made by scripts/i18n-extract.mjs; i18n.test.ts checks every language has every text.
+ * The English source list is made by scripts/i18n-extract.cjs; src/i18n/dict.test.ts checks every language has every text.
  */
 export type Dict = Record<string, string>;
 

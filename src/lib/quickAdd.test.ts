@@ -59,3 +59,44 @@ describe('quick add in Lithuanian (2026-12-14 audit)', () => {
     expect(parseQuickAdd('Irklavimas', s, today)).toEqual({ kind: 'task', text: 'Irklavimas' });
   });
 });
+
+describe('quick add in Russian, German, Spanish, French and Portuguese (2026-12-16)', () => {
+  // 2026-11-19 is a Thursday
+  it('understands tomorrow and times', () => {
+    expect(parse('Стоматолог завтра 15:00')).toEqual({ kind: 'event', text: 'Стоматолог', date: '2026-11-20', time: '15:00' });
+    expect(parse('Zahnarzt morgen 15 Uhr')).toEqual({ kind: 'event', text: 'Zahnarzt', date: '2026-11-20', time: '15:00' });
+    expect(parse('Dentista mañana 15:00')).toEqual({ kind: 'event', text: 'Dentista', date: '2026-11-20', time: '15:00' });
+    expect(parse('Dentiste demain 15h')).toEqual({ kind: 'event', text: 'Dentiste', date: '2026-11-20', time: '15:00' });
+    expect(parse('Dentista amanhã 15:00')).toEqual({ kind: 'event', text: 'Dentista', date: '2026-11-20', time: '15:00' });
+  });
+
+  it('understands weekdays, the day after tomorrow and "in 3 days"', () => {
+    expect(parse('Тренировка в субботу')).toMatchObject({ kind: 'event', text: 'Тренировка', date: '2026-11-21' });
+    expect(parse('Party übermorgen')).toMatchObject({ kind: 'event', date: '2026-11-21' });
+    expect(parse('Examen en 3 días')).toMatchObject({ kind: 'event', text: 'Examen', date: '2026-11-22' });
+    expect(parse('Contrôle lundi prochain')).toMatchObject({ kind: 'event', text: 'Contrôle', date: '2026-11-23' });
+  });
+
+  it('understands weekly items and habits', () => {
+    expect(parse('Футбол каждый понедельник 17:30')).toEqual({ kind: 'weekly', text: 'Футбол', days: ['mon'], time: '17:30' });
+    expect(parse('Fußball montags 17:30')).toEqual({ kind: 'weekly', text: 'Fußball', days: ['mon'], time: '17:30' });
+    expect(parse('Gimnasio todos los martes')).toMatchObject({ kind: 'weekly', days: ['tue'] });
+    expect(parse('Fútbol cada lunes y jueves 18:00')).toEqual({ kind: 'weekly', text: 'Fútbol', days: ['mon', 'thu'], time: '18:00' });
+    expect(parse('chaque jour : lire 10 pages')).toEqual({ kind: 'quest', title: 'Lire 10 pages' });
+    expect(parse('todos os dias: ler 10 páginas')).toEqual({ kind: 'quest', title: 'Ler 10 páginas' });
+  });
+
+  it('understands spending', () => {
+    expect(parse('потратил 4,50 на обед')).toEqual({ kind: 'expense', amount: 450, note: 'Обед', categoryId: 'food' });
+    expect(parse('4,50 € Kaffee')).toMatchObject({ kind: 'expense', amount: 450, categoryId: 'food' });
+    expect(parse('gasté 12 en cine')).toMatchObject({ kind: 'expense', amount: 1200, categoryId: 'fun' });
+    expect(parse('Billet de bus 2€')).toMatchObject({ kind: 'expense', amount: 200, categoryId: 'transport' });
+    expect(parse('gastei 5 em arroz e feijão')).toMatchObject({ kind: 'expense', amount: 500, note: 'Arroz e feijão' });
+  });
+
+  it('keeps plain to-dos as to-dos', () => {
+    expect(parse('Позвонить бабушке')).toEqual({ kind: 'task', text: 'Позвонить бабушке' });
+    expect(parse('Zimmer aufräumen')).toEqual({ kind: 'task', text: 'Zimmer aufräumen' });
+    expect(parse('Ordenar la habitación')).toEqual({ kind: 'task', text: 'Ordenar la habitación' });
+  });
+});

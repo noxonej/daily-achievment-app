@@ -236,7 +236,7 @@ function Daily5Lessons({ ids, onTopics }: { ids: string[]; onTopics: () => void 
       <UseIt id={id} />
       <p className="text-[12px] text-slate-400">
         {last
-          ? Lf(`Read it well: the lessons hide when the quiz starts.${reviews ? ` ${reviews} of the ${ids.length} questions are reviews from earlier days.` : ''} You can look at them again after you answer.`, `Įsidėmėk: pradėjus klausimus pamokos pasislepia.${reviews ? ` ${reviews} iš ${ids.length} klausimų yra kartojimas.` : ''} Pamokas pamatysi vėl, kai atsakysi.`, 'Read it well: the lessons hide when the quiz starts.{0} You can look at them again after you answer.', [reviews ? ` ${reviews} of the ${ids.length} questions are reviews from earlier days.` : ''])
+          ? Lf(`Read it well: the lessons hide when the quiz starts.${reviews ? ` ${reviews} of the ${ids.length} questions are reviews from earlier days.` : ''} You can look at them again after you answer.`, `Įsidėmėk: pradėjus klausimus pamokos pasislepia.${reviews ? ` ${reviews} iš ${ids.length} klausimų yra kartojimas.` : ''} Pamokas pamatysi vėl, kai atsakysi.`, 'Read it well: the lessons hide when the quiz starts.{0} You can look at them again after you answer.', [reviews ? ` ${Lf(`${reviews} of the ${ids.length} questions are reviews from earlier days.`, `${reviews} iš ${ids.length} klausimų yra kartojimas.`, '{0} of the {1} questions are reviews from earlier days.', [reviews, ids.length])}` : ''])
           : L('Read all the lessons first. The questions come after, without the lessons.', 'Pirma perskaityk visas pamokas. Klausimai bus po to, jau be pamokų.')}
       </p>
       <div className="flex gap-2">

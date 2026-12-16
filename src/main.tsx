@@ -15,6 +15,8 @@ import '@fontsource/jersey-15/latin-ext-400.css'
 import '@fontsource/silkscreen/latin-400.css'
 // Silkscreen has no Lithuanian letters: Pixelify Sans fills those in, so labels stay pixel.
 import '@fontsource/pixelify-sans/latin-ext-400.css'
+// Russian (Cyrillic): Pixelify Sans keeps pixel labels and numbers pixel; Manrope covers body text.
+import '@fontsource/pixelify-sans/cyrillic-400.css'
 import './index.css'
 import './lib/startupCleanup'
 import './lib/install'

@@ -701,8 +701,9 @@ export function translate(lang: string, key: TKey, vars?: Record<string, string 
 /** Share of all strings (0..1) a language has translated. */
 export function coverage(lang: string): number {
   const total = KEYS.length + Object.keys(MORE_EN).length;
-  const pos = (S[lang] ?? []).filter(Boolean).length;
-  const more = Object.keys(MORE_EN).filter((k) => MORE[lang]?.[k]).length;
+  const d = dictOf(lang);
+  const pos = KEYS.filter((k, i) => d?.['@' + k] ?? S[lang]?.[i]).length;
+  const more = Object.keys(MORE_EN).filter((k) => MORE[lang]?.[k] ?? d?.['@' + k] ?? d?.['@' + k.replace(/\.(one|few|many|other)$/, '')]).length;
   return (pos + more) / total;
 }
 

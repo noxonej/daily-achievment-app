@@ -4361,7 +4361,7 @@
 "@goals.less": "Fortschritt bei {x} verringern",
 "@goals.more": "Fortschritt bei {x} erhöhen",
 "@goals.completed": "geschafft",
-"@goals.daysLeft": "Noch {n} {n|Tag|Tage}",
+"@goals.daysLeft": "noch {n} {n|Tag|Tage}",
 "@goals.shouldBe": "Wo du heute sein solltest",
 "@tf.weekly": "Diese Woche",
 "@tf.monthly": "Diesen Monat",

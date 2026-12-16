@@ -81,7 +81,7 @@ export function FocusTimer() {
             </div>
             <h2 className="font-display text-3xl font-extrabold text-white mt-5">{L('Nice work!', 'Puikus darbas!')}</h2>
             <p className="text-slate-400 mt-2">
-              {Lf(`${s.durationMin} minutes of focus${s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.`, `${s.durationMin} min. susikaupimo${s.label ? ` („${s.label}“)` : ''}. Atsistok, atsigerk vandens, 5 minutes pailsink akis.`, '{0} minutes of focus{1}. Stand up, drink water, rest your eyes for 5 minutes.', [s.durationMin, s.label ? ` on "${s.label}"` : ''])}
+              {Lf(`${s.durationMin} minutes of focus${s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.`, `${s.durationMin} min. susikaupimo${s.label ? ` („${s.label}“)` : ''}. Atsistok, atsigerk vandens, 5 minutes pailsink akis.`, '{0} minutes of focus{1}. Stand up, drink water, rest your eyes for 5 minutes.', [s.durationMin, s.label ? ` (${s.label})` : ''])}
             </p>
             <div className="flex gap-2.5 mt-8 justify-center">
               <button
