@@ -1,0 +1,200 @@
+1000§Tu modo de dinero
+1001§¿En qué debería centrarse tu dinero ahora? Puedes cambiarlo cuando quieras.
+1002§Modo de dinero
+1003§Ahora
+1004§% primero
+1005§Modo {0} activado ✓
+1006§Usar el modo {0}
+1007§Añade tu dinero mensual para ver cantidades →
+1008§Formas probadas de ahorrar
+1009§Métodos sencillos que funcionan de verdad. Toca uno para leer más.
+1010§Añadido a tus metas ✓
+1011§Hecho ✓
+1012§Señales de estafa
+1013§¿Ves alguna de estas? Para y pregunta a alguien de confianza antes de pagar nada.
+1014§Para ti, según tus números
+1015§Todo bien
+1016§No hay avisos ahora mismo. Sigue registrando y vuelve a mirar tras unos días más de gastos.
+1017§Lección del día
+1018§Ocultar lecciones
+1019§Bajo el colchón
+1020§Cuenta de ahorro
+1021§Fondo indexado
+1022§Mira cómo crece tu dinero
+1023§Mira en qué se convierte ahorrar un poco cada mes.
+1024§Durante
+1025§Años
+1026§Dónde crece
+1027§Después de
+1028§años tendrías
+1029§Tú pones
+1030§· el crecimiento suma
+1031§Si esperas 5 años para empezar, tendrías solo
+1032§. Empezar pronto es el superpoder.
+1033§¿Merece la pena?
+1034§¿Piensas comprar algo? Mira lo que de verdad te cuesta.
+1035§Precio
+1036§Ganas por hora
+1037§horas
+1038§de trabajo para pagarlo
+1039§de tu límite diario
+1040§Invertido, podría ser
+1041§en 10 años
+1042§¿Mañana lo sigues queriendo? Entonces probablemente sea una buena compra.
+1043§Misiones de riqueza
+1044§Hábitos reales, premios del juego: el XP y las monedas son puntos del juego, aparte de tu dinero real de arriba.
+1045§Añadir las 4 a mi día
+1046§Añadir las otras {0}
+1047§Las cuatro están en tu día. Cada una hace crecer tu Riqueza.
+1048§Crea un plan de dinero para ver cuánto tardas
+1049§Mi lista de deseos 🎁
+1050§Lista de deseos
+1051§Cosas que quieres algún día. Añádelas aquí en vez de comprarlas por impulso.
+1052§Espera un día: ¿mañana lo sigues queriendo?
+1053§Empezar a ahorrar para esto
+1054§Abrir enlace
+1055§Editar deseo
+1056§Añadir a tu lista de deseos
+1057§¿Qué es?
+1058§p. ej. Zapatillas nuevas
+1059§Enlace (opcional)
+1060§Eso no parece una dirección web, así que no se guardará.
+1061§Consejo: espera un día antes de comprar algo de más de
+1062§. La mitad de las veces ya no lo querrás.
+1063§Añadir a la lista de deseos
+1064§Estadísticas IRL
+1065§General
+1066§Crece con
+1067§puntos
+1068§Bonus de objetos
+1069§Ninguno aún. Las cosas más raras que llevas, pones en tu habitación o conduces dan XP extra en misiones del mismo tipo.
+1070§todo el XP (legendarios)
+1071§Poco común +1 %, Raro +2 %, Épico +3 %, Legendario +5 %. Hasta +{0} % por estadística. Solo cuenta lo que usas ahora.
+1072§Tus estadísticas IRL
+1073§Haz copia de tu progreso
+1074§{0} días de progreso viven solo en este teléfono. Un navegador puede borrarlos si necesita espacio. Guarda una copia.
+1075§Guardar un archivo
+1076§Ahora no
+1077§Las misiones que completas dan doble XP durante 24 horas. Las monedas siguen igual.
+1078§Las misiones y premios en monedas dan doble de monedas durante 24 horas. El XP sigue igual.
+1079§{0} activo, quedan {1}
+1080§{0}: {1} para usar
+1081§Tus potenciadores
+1082§Tienes {0}
+1083§Activo · quedan {0}
+1084§Activar {0} durante 24 horas
+1085§En marcha
+1086§Consigue potenciadores en cofres (más o menos 1 de cada 6), el calendario de Adviento y la competición semanal de amigos. Pueden ir a la vez un potenciador de XP y uno de monedas. Las misiones propias siguen dando 5 XP.
+1087§Entrenador
+1088§Tu entrenador
+1089§Quiz Diario 5
+1090§Diario 5
+1091§{0} de {1} bien · hasta mañana
+1092§{0} de {1} respondidas
+1093§Lección corta y luego {0} preguntas · 3–5 min · hasta {1} monedas
+1094§¡Un premio raro de racha te espera!
+1095§{0} {0|día más|días más} para: {1}
+1096§Días de quiz seguidos (los fines de semana nunca la rompen)
+1097§Día de repaso
+1098§Las {0} preguntas son cosas que ya aprendiste, así que hoy no hay lección. Responde de memoria: eso es lo que hace que se quede.
+1099§Empezar el quiz
+1100§Lección
+1101§Léelo bien: las lecciones se ocultan cuando empieza el quiz.{0} Podrás volver a verlas después de responder.
+1102§Lee primero todas las lecciones. Las preguntas vienen después, sin las lecciones.
+1103§Lección anterior
+1104§Estoy listo: empezar el quiz
+1105§Siguiente lección
+1106§Ver la lección
+1107§{0} de {1} bien
+1108§¡5 perfecto! Incluye +{0} monedas extra
+1109§Racha de {0} días: +{1} monedas y {2}
+1110§Racha de {0} días: +{1} monedas
+1111§Las respuestas incorrectas vuelven mañana; las correctas en 3, 7, 14 y 30 días. Ese espaciado es lo que hace que se quede.
+1112§Para repasar mañana: {0}.
+1113§Repasar las lecciones de hoy
+1114§bien
+1115§mal
+1116§Nueva
+1117§Repaso
+1118§¿Qué tan seguro estás?
+1119§Antes de responder:
+1120§Seguro
+1121§Adivinando
+1122§Respuestas
+1123§¡Correcto!
+1124§No exactamente.
+1125§La respuesta es:
+1126§Buena intuición.
+1127§Estar seguro y equivocarse es el mejor momento para aprender.
+1128§Por qué:
+1129§Ver resultados
+1130§Siguiente
+1131§Cita de hoy: {0}. Toca para ver más.
+1132§Cargando la cita de hoy
+1133§Cita de hoy
+1134§Copiado
+1135§Ocultar
+1136§Ocultar la quita hasta mañana.
+1137§Desactivar las citas diarias
+1138§Cada
+1139§Gastado
+1140§Nueva misión diaria
+1141§Pendiente para hoy
+1142§Añadir rápido
+1143§Añadir rápido: escribe lo que sea
+1144§Dentista mañana 15:00
+1145§Gasté 4.50 en comida
+1146§Cada día: leer 10 páginas
+1147§Gimnasio cada lunes 17:30
+1148§Llamar a la abuela
+1149§Examen el viernes
+1150§No se pudo contactar con el servidor para comprobar tu racha. Inténtalo cuando tengas conexión.
+1151§El servidor ha contado {0} días de quiz seguidos hasta ahora (cuenta desde el día en que salió esta actualización). ¡Sigue así!
+1152§Premios de racha del quiz
+1153§Premios de racha
+1154§Mejor: {0} días
+1155§¡Desbloqueado!
+1156§+{0} monedas · ya está en Estilo
+1157§Objeto exclusivo + {0} monedas
+1158§{0} monedas
+1159§{0} de {1} días
+1160§Comprobando…
+1161§Los fines de semana nunca rompen una racha de quiz. Los premios cuentan tu mejor racha, así que no pierdes nada de lo que lograste. Los premios de 30, 60 y 100 días solo se ganan aquí.
+1162§Toca Compartir → Añadir a pantalla de inicio, luego abre Squzo desde ahí y toca Permitir. El iPhone solo envía notificaciones a apps de la pantalla de inicio.
+1163§Bloqueo de scroll
+1164§Tiempo de scroll ganado
+1165§Las redes sociales están bloqueadas
+1166§Hiciste tus misiones primero. Disfrútalo, y quizá pon un temporizador de 20 minutos para que no se coma tu tarde.
+1167§Completa {0} {0|misión más|misiones más} para desbloquear TikTok, Instagram y YouTube.
+1168§{0} de {1} misiones hechas
+1169§Cómo bloquear las apps en mi teléfono
+1170§Bloquear redes sociales
+1171§Los teléfonos solo dejan que sus propios ajustes bloqueen otras apps, así que {0} no puede hacerlo solo. Estas herramientas gratis se configuran en 2 minutos y bloquean de verdad. {0} te muestra cuándo te has ganado el tiempo.
+1172§Mándate aquí cuando las abras
+1173§Abre la app Atajos y toca Automatización, luego el botón +.
+1174§Ahora, cada vez que abras una, primero aparecen tus misiones. Desactiva la automatización cuando la tarjeta diga que te lo ganaste.
+1175§O un límite diario estricto
+1176§Ajustes → Tiempo de uso → Límites de apps → Añadir límite.
+1177§Elige Redes sociales y Entretenimiento, pon algo como 30 minutos al día.
+1178§Usa un código de Tiempo de uso que escriba un padre o un amigo, para que no puedas saltártelo.
+1179§Modo concentración (pausar las apps)
+1180§Ajustes → Bienestar digital y control parental → Modo concentración.
+1181§Elige TikTok, Instagram y YouTube como apps que distraen.
+1182§Activa el modo concentración por la mañana (o prográmalo). Desactívalo cuando la tarjeta diga que te lo ganaste.
+1183§O un temporizador diario
+1184§Bienestar digital → Panel → toca una app → Temporizador de la app.
+1185§Pon 30 minutos. Cuando se acabe, la app queda en pausa hasta medianoche.
+1186§Consejo: el truco no es la fuerza de voluntad, es la fricción. Cada toque extra entre tú y el scroll hace más fácil decir que no.
+1187§Fuerza diaria
+1188§Mente diaria
+1189§Dinero diario
+1190§Disciplina diaria
+1191§Social diario
+1192§extra
+1193§{0} de {1} hechas
+1194§Extra
+1195§Misiones semanales: {0} de {1} hechas, quedan {2}
+1196§¡Semana perfecta! Todo hecho
+1197§Quedan {0}
+1198§Siguiente:
+1199§Todas las misiones semanales están terminadas.

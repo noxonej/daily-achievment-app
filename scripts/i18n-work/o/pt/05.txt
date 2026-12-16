@@ -1,0 +1,200 @@
+1000§Seu modo de dinheiro
+1001§No que seu dinheiro deve focar agora? Você pode mudar quando quiser.
+1002§Modo de dinheiro
+1003§Agora
+1004§% primeiro
+1005§Modo {0} ligado ✓
+1006§Usar o modo {0}
+1007§Adicione seu dinheiro mensal para ver os valores →
+1008§Jeitos comprovados de poupar
+1009§Métodos simples que funcionam mesmo. Toque em um para ler mais.
+1010§Adicionado às suas metas ✓
+1011§Feito ✓
+1012§Sinais de golpe
+1013§Viu algum destes? Pare e pergunte a alguém de confiança antes de pagar qualquer coisa.
+1014§Para você, pelos seus números
+1015§Tudo certo
+1016§Nenhum alerta agora. Continue registrando e volte depois de mais alguns dias de gastos.
+1017§Lição do dia
+1018§Esconder lições
+1019§Debaixo do colchão
+1020§Conta poupança
+1021§Fundo de índice
+1022§Veja seu dinheiro crescer
+1023§Veja no que vira poupar um pouco todo mês.
+1024§Por
+1025§Anos
+1026§Onde ele cresce
+1027§Depois de
+1028§anos você teria
+1029§Você coloca
+1030§· o crescimento soma
+1031§Se esperar 5 anos para começar, você teria só
+1032§. Começar cedo é o superpoder.
+1033§Vale a pena?
+1034§Pensando em comprar algo? Veja quanto isso realmente custa para você.
+1035§Preço
+1036§Você ganha por hora
+1037§horas
+1038§de trabalho para pagar
+1039§do seu limite diário
+1040§Investido, poderia virar
+1041§em 10 anos
+1042§Ainda quer amanhã? Então provavelmente é uma boa compra.
+1043§Missões de riqueza
+1044§Hábitos reais, prêmios do jogo: XP e moedas são pontos do jogo, separados do seu dinheiro real acima.
+1045§Adicionar as 4 ao meu dia
+1046§Adicionar as outras {0}
+1047§As quatro estão no seu dia. Cada uma faz crescer sua Riqueza.
+1048§Monte um plano de dinheiro para ver quanto tempo leva
+1049§Minha lista de desejos 🎁
+1050§Lista de desejos
+1051§Coisas que você quer um dia. Adicione aqui em vez de comprar por impulso.
+1052§Espere um dia: ainda quer amanhã?
+1053§Começar a juntar para isso
+1054§Abrir link
+1055§Editar desejo
+1056§Adicionar à sua lista de desejos
+1057§O que é?
+1058§ex.: Tênis novo
+1059§Link (opcional)
+1060§Isso não parece um endereço da web, então não será salvo.
+1061§Dica: espere um dia antes de comprar qualquer coisa acima de
+1062§. Metade das vezes, você não vai mais querer.
+1063§Adicionar à lista de desejos
+1064§Estatísticas IRL
+1065§Geral
+1066§Cresce com
+1067§pontos
+1068§Bônus de itens
+1069§Nenhum ainda. Coisas mais raras que você usa, coloca no quarto ou dirige dão XP extra em missões combinando.
+1070§todo o XP (lendários)
+1071§Incomum +1%, Raro +2%, Épico +3%, Lendário +5%. Até +{0}% por estatística. Só conta o que você usa agora.
+1072§Suas estatísticas IRL
+1073§Faça backup do seu progresso
+1074§{0} dias de progresso existem só neste celular. Um navegador pode apagá-los se precisar de espaço. Guarde uma cópia.
+1075§Salvar um arquivo
+1076§Agora não
+1077§As missões que você conclui dão XP em dobro por 24 horas. As moedas ficam iguais.
+1078§Missões e prêmios em moedas dão moedas em dobro por 24 horas. O XP fica igual.
+1079§{0} ligado, faltam {1}
+1080§{0}: {1} para usar
+1081§Seus bônus
+1082§Você tem {0}
+1083§Ligado · faltam {0}
+1084§Ligar {0} por 24 horas
+1085§Ativo
+1086§Ganhe bônus em baús (cerca de 1 em 6), no calendário do Advento e na competição semanal entre amigos. Um bônus de XP e um de moedas podem rodar ao mesmo tempo. Missões próprias continuam valendo 5 XP.
+1087§Coach
+1088§Seu coach
+1089§Quiz Diário 5
+1090§Diário 5
+1091§{0} de {1} certas · até amanhã
+1092§{0} de {1} respondidas
+1093§Lição curta, depois {0} perguntas · 3–5 min · até {1} moedas
+1094§Um prêmio raro de sequência está esperando!
+1095§Mais {0} {0|dia|dias} para: {1}
+1096§Dias de quiz seguidos (fins de semana nunca quebram)
+1097§Dia de revisão
+1098§Todas as {0} perguntas são coisas que você já aprendeu, então hoje não tem lição. Responda de memória: é isso que fixa.
+1099§Começar o quiz
+1100§Lição
+1101§Leia com atenção: as lições somem quando o quiz começa.{0} Você pode vê-las de novo depois de responder.
+1102§Leia todas as lições primeiro. As perguntas vêm depois, sem as lições.
+1103§Lição anterior
+1104§Estou pronto: começar o quiz
+1105§Próxima lição
+1106§Ver a lição
+1107§{0} de {1} certas
+1108§5 perfeito! Inclui +{0} moedas bônus
+1109§Sequência de {0} dias: +{1} moedas e {2}
+1110§Sequência de {0} dias: +{1} moedas
+1111§Respostas erradas voltam amanhã; as certas em 3, 7, 14 e 30 dias. Esse espaçamento é o que faz fixar.
+1112§Para revisar amanhã: {0}.
+1113§Revisar as lições de hoje
+1114§certas
+1115§erradas
+1116§Nova
+1117§Revisão
+1118§Quanta certeza você tem?
+1119§Antes de responder:
+1120§Certeza
+1121§Chutando
+1122§Respostas
+1123§Certo!
+1124§Não exatamente.
+1125§A resposta é:
+1126§Bom chute.
+1127§Ter certeza e errar é o melhor momento para aprender.
+1128§Por quê:
+1129§Ver resultados
+1130§Próxima
+1131§Frase de hoje: {0}. Toque para ver mais.
+1132§Carregando a frase de hoje
+1133§Frase de hoje
+1134§Copiado
+1135§Esconder
+1136§Esconder tira ela até amanhã.
+1137§Desligar frases diárias
+1138§Todo
+1139§Gasto
+1140§Nova missão diária
+1141§Tarefa para hoje
+1142§Adicionar rápido
+1143§Adicionar rápido: digite qualquer coisa
+1144§Dentista amanhã 15:00
+1145§Gastei 4.50 no almoço
+1146§Todo dia: ler 10 páginas
+1147§Academia toda segunda 17:30
+1148§Ligar para a vó
+1149§Prova na sexta
+1150§Não foi possível falar com o servidor para conferir sua sequência. Tente de novo quando estiver online.
+1151§O servidor contou {0} dias de quiz seguidos até agora (contando desde o dia em que esta atualização saiu). Continue!
+1152§Prêmios de sequência do quiz
+1153§Prêmios de sequência
+1154§Recorde: {0} dias
+1155§Desbloqueado!
+1156§+{0} moedas · já está em Estilo
+1157§Item exclusivo + {0} moedas
+1158§{0} moedas
+1159§{0} de {1} dias
+1160§Verificando…
+1161§Fins de semana nunca quebram uma sequência de quiz. Os prêmios contam sua melhor sequência, então nada que você alcançou se perde. Os prêmios de 30, 60 e 100 dias só podem ser ganhos aqui.
+1162§Toque em Compartilhar → Adicionar à Tela de Início, abra o Squzo por lá e toque em Permitir. O iPhone só envia notificações para apps na tela de início.
+1163§Bloqueio de rolagem
+1164§Tempo de rolagem conquistado
+1165§Os apps sociais estão bloqueados
+1166§Você fez suas missões primeiro. Aproveite, e talvez coloque um timer de 20 minutos para não perder a noite toda.
+1167§Conclua mais {0} {0|missão|missões} para desbloquear TikTok, Instagram e YouTube.
+1168§{0} de {1} missões feitas
+1169§Como bloquear os apps no meu celular
+1170§Bloquear apps sociais
+1171§Só os ajustes do próprio celular podem bloquear outros apps, então o {0} não consegue sozinho. Estas ferramentas grátis levam 2 minutos para configurar e bloqueiam de verdade. O {0} mostra quando você conquistou o tempo.
+1172§Mande você para cá quando abri-los
+1173§Abra o app Atalhos, toque em Automação e depois no botão +.
+1174§Agora, toda vez que você abrir um deles, suas missões aparecem primeiro. Desligue a automação quando o cartão disser que você conquistou o tempo.
+1175§Ou um limite diário rígido
+1176§Ajustes → Tempo de Uso → Limites de Apps → Adicionar Limite.
+1177§Escolha Redes Sociais e Entretenimento e defina algo como 30 minutos por dia.
+1178§Use um código do Tempo de Uso que um pai, mãe ou amigo digite, para você não poder simplesmente pular.
+1179§Modo foco (pausar os apps)
+1180§Configurações → Bem-estar digital e controle parental → Modo foco.
+1181§Escolha TikTok, Instagram e YouTube como apps que distraem.
+1182§Ligue o modo foco de manhã (ou programe). Desligue quando o cartão disser que você conquistou o tempo.
+1183§Ou um timer diário
+1184§Bem-estar digital → Painel → toque num app → Timer do app.
+1185§Defina 30 minutos. Quando acabar, o app fica pausado até a meia-noite.
+1186§Dica: o segredo não é força de vontade, é atrito. Cada toque a mais entre você e a rolagem facilita dizer não.
+1187§Força do dia
+1188§Mente do dia
+1189§Dinheiro do dia
+1190§Disciplina do dia
+1191§Social do dia
+1192§bônus
+1193§{0} de {1} feitas
+1194§Bônus
+1195§Missões semanais: {0} de {1} feitas, faltam {2}
+1196§Semana perfeita! Tudo feito
+1197§Faltam {0}
+1198§Próxima:
+1199§Todas as missões semanais foram concluídas.
