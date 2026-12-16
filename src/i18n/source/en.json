@@ -1,4 +1,5 @@
-[["Couldn't save on this phone.","Nepavyko išsaugoti šiame telefone.","App.tsx"],
+[
+["Couldn't save on this phone.","Nepavyko išsaugoti šiame telefone.","App.tsx"],
 ["Its storage is full. Your changes work for now, but export a backup in Settings → Data and free some space.","Atmintis pilna. Pakeitimai kol kas veikia, bet eksportuok atsarginę kopiją (Nustatymai → Duomenys) ir atlaisvink vietos.","App.tsx"],
 ["Account on this device","Paskyra šiame įrenginyje","components/AccountSettings.tsx"],
 ["PIN lock on","PIN užraktas įjungtas","components/AccountSettings.tsx"],
@@ -2983,7 +2984,7 @@
 ["Cost per use","Kaina vienam panaudojimui","data/uiLt.ts"],
 ["Good shoes for 100 worn 300 times cost 33 cents a wear. Cheap ones for 30 that break after 30 wears cost 1 each. Quality is often cheaper.","Geri batai už 100, avėti 300 kartų, kainuoja 33 centus kartui. Pigūs už 30, suplyšę po 30 kartų, kainuoja po 1. Kokybė dažnai pigesnė.","data/uiLt.ts"],
 ["Avoid expensive debt","Venk brangių skolų","data/uiLt.ts"],
-["Credit cards and \\\"buy now, pay later\\\" can cost 20–30% a year. If you cannot pay cash for a want, you cannot afford it yet.","Kredito kortelės ir „pirk dabar, mokėk vėliau“ gali kainuoti 20–30 % per metus. Jei norui negali sumokėti iš karto, kol kas jo neįpirksi.","data/uiLt.ts"],
+["Credit cards and \"buy now, pay later\" can cost 20–30% a year. If you cannot pay cash for a want, you cannot afford it yet.","Kredito kortelės ir „pirk dabar, mokėk vėliau“ gali kainuoti 20–30 % per metus. Jei norui negali sumokėti iš karto, kol kas jo neįpirksi.","data/uiLt.ts"],
 ["Index funds","Indeksų fondai","data/uiLt.ts"],
 ["An index fund buys a small piece of hundreds of companies at once. Low fees and no guessing which stock wins. Most professionals do not beat them over time.","Indeksų fondas vienu metu perka po mažą dalį šimtų įmonių. Mažos išlaidos ir nereikia spėlioti, kuri akcija laimės. Ilgainiui dauguma profesionalų jų nepralenkia.","data/uiLt.ts"],
 ["Grow your income","Augink pajamas","data/uiLt.ts"],
@@ -2995,7 +2996,7 @@
 ["The envelope method","Vokų metodas","data/uiLt.ts"],
 ["Give each category a fixed amount for the week (food, fun, transport). When an envelope is empty, that spending stops until next week. The daily limits here work the same way.","Kiekvienai kategorijai skirk fiksuotą sumą savaitei (maistas, pramogos, transportas). Kai vokas tuščias, tos išlaidos sustoja iki kitos savaitės. Dienos limitai čia veikia taip pat.","data/uiLt.ts"],
 ["Spot money scams","Atpažink sukčius","data/uiLt.ts"],
-["Guaranteed returns, pressure to act now, or someone asking for passwords, codes or a crypto \\\"seed phrase\\\" are always a scam. No real company asks for those.","Garantuota grąža, spaudimas veikti tuoj pat ar prašymas pateikti slaptažodžius, kodus ar kriptovaliutų „seed“ frazę visada yra sukčiavimas. Jokia tikra įmonė to neprašo.","data/uiLt.ts"],
+["Guaranteed returns, pressure to act now, or someone asking for passwords, codes or a crypto \"seed phrase\" are always a scam. No real company asks for those.","Garantuota grąža, spaudimas veikti tuoj pat ar prašymas pateikti slaptažodžius, kodus ar kriptovaliutų „seed“ frazę visada yra sukčiavimas. Jokia tikra įmonė to neprašo.","data/uiLt.ts"],
 ["Lending to friends","Skolinimas draugams","data/uiLt.ts"],
 ["Only lend what you would be okay never getting back. It protects both the money and the friendship.","Skolink tik tiek, kiek būtum ramus niekada neatgavęs. Taip apsaugai ir pinigus, ir draugystę.","data/uiLt.ts"],
 ["It moves a lot","Kaina labai šokinėja","data/uiLt.ts"],
@@ -3024,7 +3025,7 @@
 ["Saving for one thing: a phone, a trip, a car.","Taupymas vienam dalykui: telefonui, kelionei, automobiliui.","data/uiLt.ts"],
 ["Make it a savings goal so you see the finish line.","Paversk tai taupymo tikslu, kad matytum finišą.","data/uiLt.ts"],
 ["Put the goal money in a separate account.","Tikslui skirtus pinigus laikyk atskiroje sąskaitoje.","data/uiLt.ts"],
-["Every \\\"no\\\" to a small want is a step closer.","Kiekvienas „ne“ mažam norui yra žingsnis arčiau.","data/uiLt.ts"],
+["Every \"no\" to a small want is a step closer.","Kiekvienas „ne“ mažam norui yra žingsnis arčiau.","data/uiLt.ts"],
 ["Safety net","Saugumo pagalvė","data/uiLt.ts"],
 ["Money for when something goes wrong.","Pinigai tam atvejui, kai kas nors nutinka.","data/uiLt.ts"],
 ["Start small: a first buffer, then 3–6 months of costs (if you pay your own bills).","Pradėk nuo mažo: pirmas rezervas, tada 3–6 mėnesių išlaidos (jei pats moki sąskaitas).","data/uiLt.ts"],
@@ -4744,4 +4745,5 @@
 ["@simple.showAll","Rodyti visas skiltis dabar","lib/i18n","Show all tabs now"],
 ["@simple.showAllHint","Pasaulis atsiranda 2-ą dieną, Pinigai – 4-ą. Bakstelėk ir atidaryk juos dabar.","lib/i18n","World opens on day 2 and Money on day 4. Tap to open them now."],
 ["@money.notAdvice","Bendroji informacija, ne finansinė konsultacija.","lib/i18n","General information, not financial advice."],
-["@money.pricesTyped","Vertės skaičiuojamos pagal tavo įvestas kainas.","lib/i18n","Values use the prices you type in."]]
+["@money.pricesTyped","Vertės skaičiuojamos pagal tavo įvestas kainas.","lib/i18n","Values use the prices you type in."]
+]

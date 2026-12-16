@@ -1,0 +1,200 @@
+2800§Ofereça a um vizinho ou parente ajuda com um bicho, jardim ou compras
+2801§De graça desta vez. Ajudar cria confiança, e confiança traz oportunidades depois.
+2802§Para quem você ofereceu ajuda, e com o quê?
+2803§ex.: Passeei com o cachorro do vizinho
+2804§Pergunte a um adulto que você conhece como é de verdade o trabalho dele
+2805§O que faz o dia todo, do que gosta, como chegou lá. O melhor conselho de carreira é de graça.
+2806§O trabalho dele e uma surpresa
+2807§ex.: Eletricista: ganha mais do que eu pensava
+2808§Agradeça a alguém que te ajudou a crescer e conte seu progresso
+2809§Um antigo professor, treinador ou chefe. As pessoas ajudam quem volta para agradecer.
+2810§Apresente duas pessoas que deveriam se conhecer
+2811§"Vocês dois amam programar, deveriam conversar." Quem conecta pessoas vira quem todo mundo quer por perto.
+2812§Crie um grupo de conversa útil ou um grupo de estudo
+2813§Para uma prova, um projeto, o treino. Ser o organizador é uma habilidade de liderança.
+2814§Para que é?
+2815§ex.: Preparação para a prova de matemática
+2816§Peça a alguém uma opinião sincera sobre seu trabalho
+2817§"O que é uma coisa que eu poderia fazer melhor?" Depois só agradeça, não discuta.
+2818§O que disseram?
+2819§Escreva 3 coisas que você admira em alguém que conhece
+2820§Depois diga uma delas. Perceber o bom nos outros te torna melhor também.
+2821§Quem, e as 3 coisas
+2822§ex.: Pai: calmo, trabalhador, engraçado
+2823§Mande para {n} {pessoa|pessoas} uma mensagem dizendo por que você está feliz por elas estarem na sua vida
+2824§Um motivo real para cada uma. Leva 2 minutos e elas vão lembrar por semanas.
+2825§Ajude um colega de time ou de turma a melhorar em algo
+2826§Passe uma dica, pratiquem juntos, explique uma regra. Ajudar outros a aprender te faz líder.
+2827§Quem, e com o que você ajudou?
+2828§ex.: Mostrei à Ema um truque de lance livre
+2829§Troque {n} min de feed por tempo com pessoas
+2830§Jogo de tabuleiro, papo na cozinha, caminhada com um amigo. Pessoas reais, no mesmo lugar.
+2831§Faça algo social em {n} {dia|dias} nesta semana
+2832§Ligações, encontrar amigos, gentileza, tempo em família: toda missão social conta.
+2833§Desenvolva suas habilidades sociais: missões sociais em {n} {dia|dias}
+2834§Amizades fortes e uma boa rede valem mais que quase tudo que o dinheiro compra.
+2835§Criança
+2836§Adolescente
+2837§Jovem adulto
+2838§Adulto
+2839§Idoso
+2840§Chuva
+2841§Ondas
+2842§Ventilador
+2843§Ruído marrom
+2844§Ruído rosa
+2845§Chuva leve
+2846§Oceano calmo
+2847§Zumbido grave
+2848§Profundo, calmo
+2849§Chiado suave
+2850§Mesmos horários todo dia
+2851§Deite e acorde mais ou menos no mesmo horário, fins de semana também (com até uma hora de diferença). Um ritmo estável é o hábito mais útil para dormir bem.
+2852§Luz do dia de manhã
+2853§10–20 minutos de luz do dia logo depois de acordar ajustam seu relógio biológico, para o sono chegar na hora certa à noite.
+2854§Sem cafeína depois do almoço
+2855§Café, energéticos, refrigerante de cola e chá forte agem por horas (metade ainda está em você 5 horas depois). Pare umas 8 horas antes de dormir.
+2856§Diminua as telas na última hora
+2857§Luz forte e vídeos empolgantes tarde da noite atrasam seu sono. Use o modo noturno, baixe o brilho ou guarde o celular.
+2858§Fresco, escuro e silencioso
+2859§Um quarto um pouco fresco (cerca de 18 °C), cortinas escuras ou máscara de dormir, e tampões ou um ruído constante ajudam a não acordar.
+2860§A cama é para dormir
+2861§Não dormiu depois de uns 20 minutos? Levante, faça algo calmo com pouca luz e volte quando sentir sono. Ficar deitado frustrado ensina ao cérebro que cama é para ficar acordado.
+2862§Sem refeições grandes logo antes de dormir
+2863§Termine refeições grandes 2–3 horas antes de dormir. Um lanche pequeno tudo bem se tiver fome.
+2864§Mexa-se durante o dia
+2865§Exercício regular ajuda a dormir mais rápido e mais profundo. Só evite treinos muito pesados na última hora ou duas.
+2866§Cochilos curtos, cedo
+2867§Se cochilar, que seja 20–30 minutos e antes do meio da tarde, para ainda ter sono à noite.
+2868§Desacelere
+2869§Dê a si mesmo 30 minutos para desacelerar: banho, leitura, alongamento ou respiração. Anote as tarefas de amanhã para tirá-las da cabeça.
+2870§Para adolescentes
+2871§Seu relógio biológico atrasa naturalmente na adolescência, então se sentir acordado à noite é normal. Por isso um horário fixo de acordar e a luz da manhã importam ainda mais.
+2872§Quando procurar um médico
+2873§Ronco alto com pausas na respiração, dormir na aula ou ao dirigir, ou dormir mal quase todas as noites por semanas: fale com um médico. Isso é comum e tem tratamento.
+2874§GPS desligado
+2875§Procurando GPS…
+2876§GPS fraco
+2877§GPS pronto
+2878§Localização bloqueada
+2879§Sem GPS neste aparelho
+2880§Inspire
+2881§Segure
+2882§Expire
+2883§Rua movimentada lá embaixo.
+2884§As luzes da cidade acenderam.
+2885§Crianças brincando no parque.
+2886§O parque está quieto agora.
+2887§Que vista da cidade.
+2888§A cidade nunca dorme.
+2889§O jardim está bonito.
+2890§Vaga-lumes no jardim.
+2891§Colinas verdes a perder de vista.
+2892§Estrelas sobre as colinas.
+2893§Ondas até o horizonte.
+2894§Luar sobre o mar.
+2895§Que altura!
+2896§Vento nos penhascos.
+2897§Cheiro de pinheiro.
+2898§Tem uma coruja lá fora.
+2899§Neve fresca hoje.
+2900§Neve sob as estrelas.
+2901§Dia de praia?
+2902§Ouve as ondas?
+2903§A Terra parece minúscula.
+2904§Quantas estrelas.
+2905§Papagaios de novo!
+2906§A selva à noite…
+2907§Mesa: sente e leia a descoberta de hoje
+2908§Luz do teto: ligar ou desligar
+2909§Luz ligada
+2910§Luz desligada
+2911§Já regada hoje
+2912§Diga oi para o seu personagem
+2913§Mexer mais, comer melhor
+2914§Mente calma
+2915§Menos estresse, mais foco
+2916§Aprender algo todo dia
+2917§Gastar menos, guardar mais
+2918§Carreira e renda extra
+2919§Criar algo que dê dinheiro
+2920§Dormir melhor
+2921§Mesmo horário de dormir, mais energia
+2922§Faça uma caminhada de 10 minutos
+2923§Ar fresco, sem celular.
+2924§Beba um copo grande de água
+2925§Agora mesmo, e de novo mais tarde.
+2926§Arrume um cantinho
+2927§Uma prateleira, uma gaveta ou sua mesa.
+2928§Mande uma mensagem gentil
+2929§Para um amigo ou alguém da família.
+2930§Pequenas missões, somadas todo dia, vencem as grandes que nunca são feitas.
+2931§Constância é o código secreto — e você já está usando.
+2932§O seu eu do futuro agradece tudo o que você terminar hoje.
+2933§Uma missão feita é embalo que não se compra.
+2934§Escolha a missão que você está evitando — ela conta mais.
+2935§Sequências se constroem um dia comum de cada vez.
+2936§Quadro novo. Comece pela missão mais fácil para pegar embalo.
+2937§Dia perfeito! Todas as missões concluídas — bom trabalho.
+2938§Falta uma missão para um dia perfeito.
+2939§Recomeço
+2940§Sprint de primavera
+2941§Ralando no sol
+2942§Foco profundo
+2943§De volta ao trabalho
+2944§Turno da noite
+2945§Corrida lendária
+2946§Florescer
+2947§Embalo
+2948§Onda de calor
+2949§Caçador
+2950§Saúde e fitness
+2951§Estudo e habilidades
+2952§Dinheiro e poupança
+2953§Veículo novo
+2954§Estacionado na sua garagem.
+2955§Casa nova
+2956§Bem-vindo ao lar.
+2957§Para o seu quarto
+2958§Colocado no seu quarto.
+2959§Melhoria
+2960§Instalado no seu carro.
+2961§Garagem
+2962§Construído na sua garagem.
+2963§Veículo novo!
+2964§Casa nova!
+2965§Item novo!
+2966§Melhorado!
+2967§Construído!
+2968§A regra 50/30/20
+2969§Divida o dinheiro que entra: cerca de 50% para necessidades, 30% para vontades e 20% para guardar e investir. Se você mora com os pais, tente guardar ainda mais enquanto é fácil.
+2970§Pague a si mesmo primeiro
+2971§Separe a poupança assim que receber, não no fim do mês. O que sobra é o que você pode gastar, e a poupança acontece sozinha.
+2972§A regra das 24 horas
+2973§Quer algo que não é necessidade? Espere um dia (uma semana para coisas grandes). Metade das vezes a vontade passa, e o dinheiro fica com você.
+2974§Juros compostos
+2975§Crescimento gera crescimento. 100 por mês a 7% ao ano viram cerca de 17.000 em 10 anos e 52.000 em 20. Você só colocou 12.000 e 24.000. Começar cedo importa mais que começar grande.
+2976§Primeiro, uma reserva de emergência
+2977§Antes de investir, guarde 3 meses de gastos. Assim um celular quebrado ou perder o emprego não vira dívida.
+2978§Necessidades vs vontades
+2979§Comida, transporte e aluguel são necessidades. Um moletom novo, delivery e skins são vontades. Vontades tudo bem, só decida por elas de propósito, não por hábito.
+2980§Preço em horas
+2981§Divida um preço pelo que você ganha por hora. Uma jaqueta de 60 ganhando 10 por hora custa 6 horas da sua vida. Vale isso?
+2982§Custo por uso
+2983§Sapatos bons de 100 usados 300 vezes custam 33 centavos por uso. Baratos de 30 que quebram depois de 30 usos custam 1 cada. Qualidade muitas vezes sai mais barata.
+2984§Evite dívidas caras
+2985§Cartões de crédito e "compre agora, pague depois" podem custar 20–30% ao ano. Se você não consegue pagar uma vontade à vista, ainda não pode bancá-la.
+2986§Fundos de índice
+2987§Um fundo de índice compra um pedacinho de centenas de empresas de uma vez. Taxas baixas e sem adivinhar qual ação vai ganhar. A maioria dos profissionais não os supera com o tempo.
+2988§Aumente sua renda
+2989§Economizar tem limite, ganhar não. Aprenda uma habilidade pela qual pagam (design, edição, programação, um ofício) e faça pequenos trabalhos. Suas habilidades são seu melhor investimento.
+2990§Inflação
+2991§Os preços sobem alguns por cento por ano, então dinheiro embaixo do colchão perde valor aos poucos. Contas de poupança com juros e investimento de longo prazo ajudam a acompanhar.
+2992§Automatize
+2993§Programe uma transferência automática para a poupança no dia do pagamento. Bons hábitos são mais fáceis quando você não precisa lembrar deles.
+2994§O método dos envelopes
+2995§Dê a cada categoria um valor fixo para a semana (comida, diversão, transporte). Quando um envelope acaba, esse gasto para até a semana seguinte. Os limites diários aqui funcionam do mesmo jeito.
+2996§Identifique golpes com dinheiro
+2997§Retorno garantido, pressão para agir já, ou alguém pedindo senhas, códigos ou a "frase-semente" de cripto é sempre golpe. Nenhuma empresa de verdade pede isso.
+2998§Emprestar para amigos
+2999§Só empreste o que você aceitaria nunca receber de volta. Isso protege o dinheiro e a amizade.

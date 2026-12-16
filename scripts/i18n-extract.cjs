@@ -81,7 +81,7 @@ for (const file of files) {
       while (ts.isAsExpression(init) || ts.isSatisfiesExpression?.(init)) init = init.expression;
       if (/_LT$/.test(name) && ts.isObjectLiteralExpression(init)) {
         for (const p of init.properties.filter(ts.isPropertyAssignment)) {
-          const key = p.name.getText().replace(/^(['"])(.*)\1$/, '$2').replace(/\\'/g, "'");
+          const key = ts.isStringLiteralLike(p.name) ? p.name.text : p.name.getText();
           const v = p.initializer;
           if (name === 'UNIT_LT' && ts.isArrayLiteralExpression(v)) add(lpKey([key, key], v.elements.map(str)), '', file);
           else if (ts.isStringLiteralLike(v)) add(key, v.text, file);

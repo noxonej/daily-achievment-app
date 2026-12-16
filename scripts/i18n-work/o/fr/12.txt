@@ -1,0 +1,200 @@
+2400§Qu’as-tu enfin fait ?
+2401§ex. Pris rendez-vous chez le dentiste
+2402§Finis ta douche par 30 secondes d’eau froide
+2403§Fraîche, pas glacée. Passe ton tour si tu as un problème cardiaque ou ne te sens pas bien.
+2404§Une journée entière sans te plaindre
+2405§Prends-toi sur le fait et dis plutôt ce que tu vas faire.
+2406§De l’eau, du thé, du lait ou de l’eau gazeuse à la place.
+2407§Fais ton lit dès que tu te lèves
+2408§Ta première victoire du jour, faite en une minute.
+2409§un lit fait
+2410§Fais d’abord le plus dur de ta liste
+2411§Avant tout ce qui est facile. Tout le reste paraît plus léger après.
+2412§Quel était le plus dur ?
+2413§ex. Commencé mon rapport de projet
+2414§Mange un repas sans écran
+2415§Pas de téléphone, pas de télé. Goûte ce que tu manges, parle avec ceux qui sont là.
+2416§Tiens une petite promesse faite à toi-même
+2417§Quelque chose de faisable aujourd’hui, comme te coucher à 22:30 ou lire avant de jouer.
+2418§Qu’est-ce que tu t’es promis ?
+2419§ex. Pas de jeux avant les devoirs
+2420§Lis {n} pages d’un livre
+2421§Un vrai livre, papier ou numérique. Note les pages au fur et à mesure.
+2422§Apprends {n} nouveaux mots d’anglais
+2423§Écris chaque mot avec son sens, puis dis-les une fois à voix haute.
+2424§Écris les mots avec leur sens
+2425§Étudie une matière {n} min
+2426§Une matière, téléphone rangé. Teste-toi à la fin au lieu de relire.
+2427§Qu’as-tu étudié ?
+2428§ex. Chimie : acides et bases
+2429§Une chose que tu sais maintenant expliquer
+2430§Avec tes propres mots.
+2431§Apprends quelque chose de nouveau et explique-le
+2432§Si tu peux l’expliquer simplement, tu l’as vraiment compris.
+2433§ex. Pourquoi le ciel est bleu
+2434§Explique-le en deux ou trois phrases
+2435§Comme tu le ferais à un ami plus jeune.
+2436§Regarde une vidéo éducative et note 3 faits
+2437§Science, histoire, argent, une compétence. Note les faits sans revenir en arrière.
+2438§De quoi parlait la vidéo ?
+2439§Sujet ou titre
+2440§Trois faits utiles
+2441§Pratique une compétence {n} min
+2442§Instrument, dessin, code, une langue, un geste sportif. Travaille la partie où tu es le plus faible.
+2443§Termine une leçon ou un exercice d’un cours
+2444§Une app de langue, un cours en ligne, un chapitre de manuel avec exercices.
+2445§Quelle leçon as-tu terminée ?
+2446§ex. Espagnol unité 4
+2447§Apprends à quelqu’un une chose que tu sais
+2448§Un ami, un frère ou une sœur, un parent. Enseigner est le moyen le plus rapide d’apprendre.
+2449§Qu’as-tu appris, et à qui ?
+2450§ex. Montré à mon frère comment faire un nœud
+2451§Trouve la réponse à une question que tu te posais
+2452§Cherche bien : deux sources valent mieux qu’une.
+2453§Ta question
+2454§ex. Pourquoi les chats ronronnent ?
+2455§La réponse, en bref
+2456§{n} min de calcul mental ou d’énigmes logiques
+2457§Sudoku, problèmes d’échecs, calcul de tête. Entraîne ton cerveau comme un muscle.
+2458§Lis un long article de science ou d’histoire
+2459§Pas un titre : un article entier, du début à la fin.
+2460§De quoi parlait-il ?
+2461§Sujet
+2462§Un fait surprenant tiré de l’article
+2463§Résume la leçon du jour en 5 lignes
+2464§De l’école, du travail ou d’un cours. D’abord sans tes notes, puis vérifie.
+2465§Ton résumé en 5 lignes
+2466§Ce que c’était, les idées principales, un exemple.
+2467§Apprends 5 pays et leurs capitales
+2468§Choisis la région que tu connais le moins. Trouve-les sur une carte.
+2469§Écris-les
+2470§Code {n} min
+2471§Un tuto, un petit projet ou un site d’exercices. Tape-le toi-même, pas de copier-coller.
+2472§Écoute un épisode de podcast éducatif
+2473§En marchant ou en rangeant. Choisis-en un qui apprend quelque chose.
+2474§Quel podcast ou épisode ?
+2475§Son idée principale
+2476§Une ou deux phrases.
+2477§Révise tes notes ou cartes mémoire {n} min
+2478§Cache la réponse, rappelle-la, puis vérifie. Ça vaut mieux que relire.
+2479§Note tout ce que tu as dépensé aujourd’hui
+2480§Chaque café, snack et app. Rien dépensé ? Note-le, ça compte.
+2481§Pour quoi as-tu dépensé aujourd’hui ?
+2482§Snack 1,50, bus 1,00 (ou « rien »)
+2483§Revois tes dépenses du mois
+2484§App bancaire ou l’onglet Argent. Où est passé l’essentiel ?
+2485§Ta plus grosse catégorie de dépenses
+2486§ex. Repas dehors
+2487§Une chose que tu vas changer
+2488§Apprends une notion d’investissement
+2489§Fonds indiciels, diversification, risque, frais, ETF. Choisis-en une et comprends-la.
+2490§Quelle notion as-tu apprise ?
+2491§ex. Diversification
+2492§Explique-la en une phrase
+2493§Calcule des intérêts composés avec une calculatrice
+2494§Cherche « calculateur d’intérêts composés » : 50 € par mois, 7 % par an, 10 ans.
+2495§Combien obtiens-tu à la fin, en euros ?
+2496§Qu’est-ce qui t’a surpris ?
+2497§Revois tes objectifs d’épargne
+2498§Pour quoi épargnes-tu, où en es-tu, et la date tient-elle toujours ?
+2499§Ton objectif et où tu en es
+2500§ex. Vélo : 120 sur 400
+2501§Trouve une dépense dont tu n’as pas besoin
+2502§Un abonnement, un snack quotidien ou une app oubliée.
+2503§Quelle dépense ?
+2504§ex. Boisson énergisante tous les jours
+2505§Combien ça te coûte par mois ?
+2506§Apprends une chose sur les impôts ou les fiches de paie
+2507§Pourquoi ton salaire est inférieur au montant convenu, ce qu’est la TVA, comment marche l’impôt sur le revenu.
+2508§ex. La TVA s’ajoute à la plupart des prix
+2509§Calcule combien tu pourrais épargner en un an
+2510§Pars d’un montant réaliste par semaine, puis multiplie.
+2511§Combien pourrais-tu épargner par mois ?
+2512§Et en un an ?
+2513§Attends 24 heures avant d’acheter un truc que tu veux
+2514§Mets-le sur une liste d’envies. Demain, décide si tu le veux encore.
+2515§Fais une journée sans dépense
+2516§Rien acheté sauf le vraiment nécessaire, comme un ticket de bus.
+2517§Compare les prix avant un achat
+2518§Deux magasins ou deux marques. Les petites économies s’additionnent.
+2519§Qu’as-tu comparé, et combien as-tu économisé ?
+2520§ex. Casque : 8 euros moins cher en ligne
+2521§Écris 3 façons de gagner de l’argent avec tes compétences
+2522§Cours particuliers, promener des chiens, monter des vidéos, vendre des choses que tu n’utilises plus.
+2523§Tes 3 idées
+2524§Vérifie tes abonnements
+2525§Liste chaque app ou service que tu paies. Résilie-en un que tu utilises à peine.
+2526§Que paies-tu chaque mois ?
+2527§ex. Musique 10,99, abonnement jeux 9,99
+2528§Mets un peu d’argent de côté aujourd’hui
+2529§Même un euro crée l’habitude. Dans l’épargne, pas dans ton porte-monnaie.
+2530§Classe tes 10 derniers achats en besoins et envies
+2531§Sans culpabilité : regarde juste la répartition.
+2532§Combien étaient des besoins ?
+2533§Une envie que tu pourrais éviter la prochaine fois
+2534§Quelques mots.
+2535§Calcule ton objectif d’épargne de précaution
+2536§Tes dépenses de base sur 3 mois. Si tu es jeune, fixe une première étape comme 300 €.
+2537§Ton objectif, en euros
+2538§Comment tu vas le constituer
+2539§ex. 20 par semaine grâce à mon job
+2540§Termine une tâche importante en attente
+2541§Pas commencer : finir. Choisis celle qui ferait le plus de bien une fois faite.
+2542§Qu’as-tu terminé ?
+2543§ex. Envoyé mon CV à 3 endroits
+2544§Prépare demain : ton top 3
+2545§Les trois choses les plus importantes, dans l’ordre. Demain, tu n’as qu’à commencer.
+2546§Top 3 de demain
+2547§Organise ton espace de travail
+2548§Dégage le bureau, garde seulement ce qu’il faut pour ta prochaine tâche.
+2549§un bureau ou espace de travail rangé
+2550§Bosse sur un projet perso {n} min
+2551§Ton app, ta chaîne, ton art, ta construction ou ton plan. Les petits pas quotidiens gagnent.
+2552§Apprends quelque chose d’utile pour ta future carrière
+2553§Ce qu’un métier implique vraiment, ce qu’il paie, les compétences qu’il demande.
+2554§Quel métier ou compétence ?
+2555§ex. Électricien
+2556§Qu’as-tu découvert ?
+2557§Une phrase ou deux.
+2558§Passe {n} min sur une idée de business
+2559§Pour qui, quel problème elle résout, ce que tu pourrais tester cette semaine.
+2560§Sur quoi as-tu travaillé ?
+2561§ex. Demandé à 3 personnes si elles paieraient pour…
+2562§Une session concentrée de {n} min, sans distractions
+2563§Une tâche, téléphone rangé, notifications coupées. Un minuteur aide.
+2564§Termine une petite tâche en moins de 10 minutes
+2565§La réponse, le formulaire, la vaisselle. Les petites victoires donnent de l’élan.
+2566§ex. Répondu au coach
+2567§Vide tes messages et ta boîte mail d’école ou de travail
+2568§Réponds, supprime ou note une tâche pour chacun.
+2569§Écris 3 choses faites aujourd’hui
+2570§Grandes ou petites. Voir tes progrès te fait avancer.
+2571§Tes 3 choses
+2572§Apprends un raccourci ou un outil qui fait gagner du temps
+2573§Un raccourci clavier, une astuce d’agenda, une fonction de ton app de notes.
+2574§ex. Ctrl+Maj+T rouvre un onglet
+2575§Supprime ou délègue une tâche sans importance
+2576§Une liste plus courte est plus facile à finir.
+2577§Quelle tâche as-tu abandonnée ?
+2578§Demande conseil à quelqu’un sur un de tes objectifs
+2579§Un prof, un coach, un parent ou quelqu’un qui a quelques pas d’avance.
+2580§Quel a été le meilleur conseil ?
+2581§Trie tes fichiers ou photos {n} min
+2582§Supprime les doublons, crée des dossiers, sauvegarde ce qui compte.
+2583§Bois {n} {verre|verres} d’eau dans la journée
+2584§Répartis-les. Plus s’il fait chaud ou si tu t’entraînes, jamais forcé.
+2585§Mange un repas équilibré
+2586§Moitié légumes, un quart protéines, un quart féculents. Une photo de ton assiette.
+2587§un repas dans une assiette avec des légumes
+2588§Cuisine toi-même un repas sain
+2589§Simple, ça compte : œufs et légumes, pâtes sauce et salade. Attention aux couteaux et à la chaleur.
+2590§un repas fait maison
+2591§Passe {n} min dehors
+2592§La lumière du jour et l’air frais aident le sommeil et l’humeur.
+2593§Récupération : {n} min d’étirements doux et de respiration
+2594§Tes muscles grandissent pendant le repos. Lent, doux, sans forcer.
+2595§Couche-toi à moins de 30 minutes de ton heure habituelle
+2596§Une heure de coucher régulière, c’est l’une des meilleures choses pour ton corps.
+2597§Pas d’écran les {n} dernières min avant de dormir
+2598§Lis, étire-toi, parle, prépare demain sur papier.
+2599§Mange {n} {portion|portions} de fruits ou légumes

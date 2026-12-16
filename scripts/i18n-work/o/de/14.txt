@@ -1,0 +1,200 @@
+2800§Biete einem Nachbarn oder Verwandten Hilfe mit Haustier, Garten oder Einkauf an
+2801§Diesmal kostenlos. Helfen baut Vertrauen auf, und Vertrauen bringt später Chancen.
+2802§Wem hast du Hilfe angeboten, und wobei?
+2803§z. B. Den Hund des Nachbarn ausgeführt
+2804§Frag einen Erwachsenen, den du kennst, wie sein Job wirklich ist
+2805§Was er den ganzen Tag macht, was er mag, wie er dahin kam. Der beste Karriererat ist gratis.
+2806§Sein Job und eine Überraschung
+2807§z. B. Elektriker: verdient mehr, als ich dachte
+2808§Danke jemandem, der dir beim Wachsen geholfen hat, und erzähl von deinen Fortschritten
+2809§Ein alter Lehrer, Trainer oder Chef. Menschen helfen denen, die zurückkommen, um danke zu sagen.
+2810§Stell zwei Leute vor, die sich kennen sollten
+2811§„Ihr liebt beide Programmieren, ihr solltet reden.“ Verbinder werden die Menschen, die alle um sich haben wollen.
+2812§Starte einen nützlichen Gruppenchat oder eine Lerngruppe
+2813§Für eine Prüfung, ein Projekt, das Training. Organisator zu sein ist eine Führungsfähigkeit.
+2814§Wofür ist er?
+2815§z. B. Vorbereitung auf die Matheprüfung
+2816§Bitte jemanden um ehrliches Feedback zu deiner Arbeit
+2817§„Was ist eine Sache, die ich besser machen könnte?“ Dann sag einfach danke, nicht diskutieren.
+2818§Was wurde gesagt?
+2819§Schreib 3 Dinge auf, die du an jemandem bewunderst
+2820§Dann sag ihm eins davon. Das Gute in anderen zu sehen macht auch dich besser.
+2821§Wer, und die 3 Dinge
+2822§z. B. Papa: ruhig, fleißig, witzig
+2823§Schreib {n} {Person|Personen}, warum du froh bist, dass sie in deinem Leben sind
+2824§Je ein echter Grund. Es dauert 2 Minuten, und sie erinnern sich wochenlang daran.
+2825§Hilf einem Teamkollegen oder Mitschüler, in etwas besser zu werden
+2826§Gib einen Tipp weiter, übt zusammen, erklär eine Regel. Anderen beim Lernen helfen macht dich zur Führungsperson.
+2827§Wem, und wobei hast du geholfen?
+2828§z. B. Ema einen Freiwurf-Trick gezeigt
+2829§Tausch {n} Min Scrollen gegen Zeit mit Menschen
+2830§Brettspiel, Küchengespräch, Spaziergang mit einem Freund. Echte Menschen, echter Raum.
+2831§Mach diese Woche an {n} {Tag|Tagen} etwas Soziales
+2832§Anrufe, Freunde treffen, Freundlichkeit, Familienzeit: Jede soziale Quest zählt.
+2833§Stärke deine Sozialkompetenz: soziale Quests an {n} {Tag|Tagen}
+2834§Starke Freundschaften und ein gutes Netzwerk sind mehr wert als das meiste, was man mit Geld kaufen kann.
+2835§Kind
+2836§Teenager
+2837§Junger Erwachsener
+2838§Erwachsener
+2839§Älterer Erwachsener
+2840§Regen
+2841§Wellen
+2842§Ventilator
+2843§Braunes Rauschen
+2844§Rosa Rauschen
+2845§Sanfter Regen
+2846§Ruhiger Ozean
+2847§Tiefes Summen
+2848§Tief, ruhig
+2849§Sanftes Rauschen
+2850§Jeden Tag zur gleichen Zeit
+2851§Geh etwa zur gleichen Zeit ins Bett und steh auf, auch am Wochenende (innerhalb einer Stunde). Ein fester Rhythmus ist die nützlichste Gewohnheit für guten Schlaf.
+2852§Tageslicht am Morgen
+2853§10–20 Minuten Tageslicht kurz nach dem Aufwachen stellen deine innere Uhr, damit du abends zur richtigen Zeit müde wirst.
+2854§Kein Koffein nach dem Mittagessen
+2855§Kaffee, Energydrinks, Cola und starker Tee wirken stundenlang (die Hälfte ist nach 5 Stunden noch in dir). Hör etwa 8 Stunden vor dem Schlafen auf.
+2856§Bildschirme in der letzten Stunde dimmen
+2857§Helles Licht und spannende Videos spät abends schieben deinen Schlaf nach hinten. Nutz den Nachtmodus, dreh die Helligkeit runter oder leg das Handy weg.
+2858§Kühl, dunkel und ruhig
+2859§Ein leicht kühles Zimmer (etwa 18 °C), dunkle Vorhänge oder eine Schlafmaske und Ohrstöpsel oder gleichmäßiges Rauschen helfen dir durchzuschlafen.
+2860§Das Bett ist zum Schlafen da
+2861§Nach etwa 20 Minuten nicht eingeschlafen? Steh auf, mach etwas Ruhiges bei gedimmtem Licht und geh zurück, wenn du müde bist. Frustriert liegen bringt deinem Gehirn bei, dass Bett wach bedeutet.
+2862§Keine großen Mahlzeiten direkt vor dem Schlafen
+2863§Beende große Mahlzeiten 2–3 Stunden vor dem Schlafen. Ein kleiner Snack ist okay, wenn du Hunger hast.
+2864§Beweg dich tagsüber
+2865§Regelmäßiger Sport hilft dir, schneller einzuschlafen und tiefer zu schlafen. Vermeide nur sehr harte Workouts in den letzten ein, zwei Stunden.
+2866§Kurze Nickerchen, früh
+2867§Wenn du ein Nickerchen machst, dann 20–30 Minuten und vor dem Nachmittag, damit du nachts noch müde bist.
+2868§Runterfahren
+2869§Gönn dir 30 Minuten zum Runterkommen: Dusche, Lesen, Dehnen oder eine Atemübung. Schreib die Aufgaben für morgen auf, damit sie aus dem Kopf sind.
+2870§Für Teenager
+2871§Deine innere Uhr verschiebt sich in der Jugend natürlich nach hinten, abends wach zu sein ist also normal. Umso wichtiger sind eine feste Aufstehzeit und Morgenlicht.
+2872§Wann du zum Arzt solltest
+2873§Lautes Schnarchen mit Atempausen, Einschlafen im Unterricht oder am Steuer oder wochenlang fast jede Nacht Schlafprobleme: Sprich mit einem Arzt. Das ist häufig und behandelbar.
+2874§GPS aus
+2875§GPS wird gesucht…
+2876§Schwaches GPS
+2877§GPS bereit
+2878§Standort blockiert
+2879§Kein GPS auf diesem Gerät
+2880§Einatmen
+2881§Halten
+2882§Ausatmen
+2883§Viel los auf der Straße unten.
+2884§Die Lichter der Stadt sind an.
+2885§Kinder spielen im Park.
+2886§Im Park ist es jetzt ruhig.
+2887§Was für eine Skyline.
+2888§Die Stadt schläft nie.
+2889§Der Garten sieht gut aus.
+2890§Glühwürmchen im Garten.
+2891§Grüne Hügel, so weit das Auge reicht.
+2892§Sterne über den Hügeln.
+2893§Wellen bis zum Horizont.
+2894§Mondlicht auf dem Meer.
+2895§Ganz schön tief!
+2896§Wind an den Klippen.
+2897§Riecht nach Kiefern.
+2898§Da draußen ruft eine Eule.
+2899§Heute frischer Schnee.
+2900§Schnee unter den Sternen.
+2901§Strandtag?
+2902§Hörst du die Wellen?
+2903§Die Erde sieht winzig aus.
+2904§So viele Sterne.
+2905§Schon wieder Papageien!
+2906§Der Dschungel bei Nacht…
+2907§Schreibtisch: setz dich und lies die heutige Entdeckung
+2908§Deckenlampe: an- oder ausschalten
+2909§Licht an
+2910§Licht aus
+2911§Heute schon gegossen
+2912§Sag hallo zu deinem Charakter
+2913§Mehr bewegen, besser essen
+2914§Ruhiger Geist
+2915§Weniger Stress, mehr Fokus
+2916§Jeden Tag etwas lernen
+2917§Weniger ausgeben, mehr sparen
+2918§Karriere & Nebenjob
+2919§Etwas aufbauen, das sich auszahlt
+2920§Besserer Schlaf
+2921§Gleiche Schlafenszeit, mehr Energie
+2922§Mach 10 Minuten Spaziergang
+2923§Frische Luft, kein Handy.
+2924§Trink ein großes Glas Wasser
+2925§Jetzt sofort und später nochmal.
+2926§Räum eine kleine Ecke auf
+2927§Ein Regal, eine Schublade oder dein Schreibtisch.
+2928§Schick eine nette Nachricht
+2929§An einen Freund oder jemanden aus deiner Familie.
+2930§Kleine Quests, täglich gestapelt, schlagen große, die nie erledigt werden.
+2931§Beständigkeit ist der Cheatcode — und du nutzt ihn schon.
+2932§Dein Zukunfts-Ich ist dankbar für alles, was du heute schaffst.
+2933§Eine erledigte Quest ist Schwung, den man nicht kaufen kann.
+2934§Nimm die Quest, die du vermeidest — sie zählt am meisten.
+2935§Serien entstehen aus einem unspektakulären Tag nach dem anderen.
+2936§Neues Brett. Fang mit deiner leichtesten Quest an, um in Gang zu kommen.
+2937§Perfekter Tag! Alle Quests erledigt — gute Arbeit.
+2938§Noch eine Quest bis zum perfekten Tag.
+2939§Neustart
+2940§Frühlingssprint
+2941§Sonnen-Grind
+2942§Tiefer Fokus
+2943§Zurück an die Arbeit
+2944§Nachtschicht
+2945§Legendenlauf
+2946§Blüte
+2947§Schwung
+2948§Hitzewelle
+2949§Jäger
+2950§Gesundheit & Fitness
+2951§Lernen & Skills
+2952§Geld & Sparen
+2953§Neues Fahrzeug
+2954§In deiner Garage geparkt.
+2955§Neues Zuhause
+2956§Willkommen zu Hause.
+2957§Für dein Zimmer
+2958§In dein Zimmer gestellt.
+2959§Upgrade
+2960§An dein Auto angebaut.
+2961§Garage
+2962§In deine Garage eingebaut.
+2963§Neues Fahrzeug!
+2964§Neues Zuhause!
+2965§Neuer Gegenstand!
+2966§Verbessert!
+2967§Gebaut!
+2968§Die 50/30/20-Regel
+2969§Teil eingehendes Geld auf: etwa 50 % für Bedarf, 30 % für Wünsche und 20 % fürs Sparen und Investieren. Wenn du bei deinen Eltern wohnst, versuch noch mehr zu sparen, solange es leicht ist.
+2970§Bezahl zuerst dich selbst
+2971§Schieb das Sparen weg, sobald du Geld bekommst, nicht am Monatsende. Was übrig bleibt, darfst du ausgeben, so passiert Sparen automatisch.
+2972§Die 24-Stunden-Regel
+2973§Du willst etwas, das kein Bedarf ist? Warte einen Tag (eine Woche bei großen Sachen). In der Hälfte der Fälle ist der Drang weg, und das Geld bleibt bei dir.
+2974§Zinseszins
+2975§Wachstum verdient Wachstum. 100 im Monat bei 7 % pro Jahr werden in 10 Jahren zu etwa 17.000 und in 20 zu 52.000. Eingezahlt hast du nur 12.000 und 24.000. Früh anfangen zählt mehr als groß anfangen.
+2976§Zuerst ein Notgroschen
+2977§Spar vor dem Investieren 3 Monate Ausgaben. Dann wird ein kaputtes Handy oder ein verlorener Job nicht zu Schulden.
+2978§Bedarf vs. Wünsche
+2979§Essen, Fahrten und Miete sind Bedarf. Ein neuer Hoodie, Essen zum Mitnehmen und Skins sind Wünsche. Wünsche sind okay, entscheide dich nur bewusst dafür, nicht aus Gewohnheit.
+2980§Preis in Stunden
+2981§Teil einen Preis durch das, was du pro Stunde verdienst. Eine Jacke für 60 bei 10 pro Stunde kostet 6 Stunden deines Lebens. Ist sie das wert?
+2982§Kosten pro Nutzung
+2983§Gute Schuhe für 100, 300-mal getragen, kosten 33 Cent pro Tragen. Billige für 30, die nach 30-mal kaputt sind, kosten 1 pro Tragen. Qualität ist oft günstiger.
+2984§Vermeide teure Schulden
+2985§Kreditkarten und „jetzt kaufen, später zahlen“ können 20–30 % im Jahr kosten. Wenn du einen Wunsch nicht bar bezahlen kannst, kannst du ihn dir noch nicht leisten.
+2986§Indexfonds
+2987§Ein Indexfonds kauft auf einmal ein kleines Stück von Hunderten Firmen. Niedrige Gebühren und kein Raten, welche Aktie gewinnt. Die meisten Profis schlagen sie auf Dauer nicht.
+2988§Steigere dein Einkommen
+2989§Sparen hat eine Grenze, Verdienen nicht. Lerne einen Skill, für den Leute zahlen (Design, Schnitt, Programmieren, ein Handwerk), und mach kleine Jobs. Deine Fähigkeiten sind deine beste Investition.
+2990§Inflation
+2991§Preise steigen jedes Jahr um ein paar Prozent, also verliert Bargeld unter dem Bett langsam an Wert. Sparkonten mit Zinsen und langfristiges Investieren helfen mitzuhalten.
+2992§Automatisier es
+2993§Richte einen Dauerauftrag aufs Sparkonto am Zahltag ein. Gute Gewohnheiten sind leichter, wenn du nicht dran denken musst.
+2994§Die Umschlagmethode
+2995§Gib jeder Kategorie einen festen Betrag für die Woche (Essen, Spaß, Fahrten). Ist ein Umschlag leer, stoppen diese Ausgaben bis nächste Woche. Die Tageslimits hier funktionieren genauso.
+2996§Erkenne Geldbetrug
+2997§Garantierte Renditen, Druck, sofort zu handeln, oder jemand, der nach Passwörtern, Codes oder einer Krypto-„Seed-Phrase“ fragt, sind immer Betrug. Keine echte Firma fragt danach.
+2998§Freunden Geld leihen
+2999§Leih nur, was du auch nie zurückbekommen könntest. Das schützt das Geld und die Freundschaft.
