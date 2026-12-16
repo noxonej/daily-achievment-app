@@ -1,6 +1,7 @@
 import type { Challenge } from '../lib/types';
 import type { AppState, CosmeticSlot, GoalLogEntry, PlanCategory, PlanItem, WeekdayId, MoneyAccount, Mood, Profile, Appearance, Prefs, NoteEntry, QuestMeasure, MoneyKind, MoneyState, SavingsGoal, SpendCategory, CryptoHolding, Bill, Sharing, ShowcasePrefs, WishItem, CustomReward, SleepState, DecorSlot } from '../lib/types';
 import type { BoxReward } from '../lib/dailyBox';
+import type { DiscoverCat } from '../data/discover';
 import type { NewGoalInput, NewQuestInput } from './state';
 
 export type Action =
@@ -140,6 +141,7 @@ export type Action =
   | { type: 'FIND_CURIO' }
   | { type: 'READ_KNOWLEDGE' }
   | { type: 'START_DAILY5' }
+  | { type: 'TOGGLE_DAILY5_TOPIC'; topic: DiscoverCat }
   | { type: 'ANSWER_DAILY5'; id: string; choice: number; sure?: boolean }
   | { type: 'CLAIM_QUIZ_MILESTONE'; days: number }
   | { type: 'QUIZ_SERVER'; streak: number; best: number }

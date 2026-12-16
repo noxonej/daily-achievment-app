@@ -7,6 +7,7 @@
  * point (work out a number, apply it to a new case, pick the detail that was in the lesson) rather
  * than spot the one sensible answer. The lesson is shown before the quiz and hidden while answering.
  */
+import { HARD_USEFUL } from './discoverUseful';
 
 export interface HardQuestion {
   q: string;
@@ -18,7 +19,7 @@ export interface HardQuestion {
 type Opts = [string, string, string, string];
 const H = (id: string, q: string, options: Opts, answer: 0 | 1 | 2 | 3, why: string): [string, HardQuestion] => [id, { q, options, answer, why }];
 
-export const HARD: Record<string, HardQuestion> = Object.fromEntries([
+const BASE_HARD: Record<string, HardQuestion> = Object.fromEntries([
   /* ---------------------------------------------------------------- money */
   H('fin-compound', '€1,000 earns 10% a year, compounding, and you add nothing. About how much after 3 years?', ['€1,300', '€1,331', '€1,310', '€1,210'], 1, '€1,000 → €1,100 → €1,210 → €1,331. Each year’s 10% is taken on a bigger amount, so it beats the €1,300 you’d get without compounding.'),
   H('fin-assets', 'Mia earns €300 a month. Which choice is buying an asset?', ['A new phone on a €25-a-month plan', 'A video-editing course so she can sell edits for €20 an hour', 'A scooter on a loan', 'Nicer clothes with her raise'], 1, 'A skill you can sell puts money in your pocket over time. The plan, the loan and the clothes take money out.'),
@@ -207,3 +208,6 @@ export const HARD: Record<string, HardQuestion> = Object.fromEntries([
   H('sk-budget-shop', 'Store-brand food is often…', ['Made in the same factories as big brands', 'Unsafe', 'Always worse', 'More expensive'], 0, 'Often the same factories, cheaper because there’s no big brand to pay for.'),
   H('sk-sleep-routine', 'Why dim screens and lights in the last hour before bed?', ['Light tells your brain it’s daytime', 'To save battery', 'Your eyes get tired', 'It’s just a habit'], 0, 'Light pushes your body clock later. Same wake time every day helps most.'),
 ]);
+
+/** Every harder question, including the 2026-12-16 practical lessons (discoverUseful.ts). */
+export const HARD: Record<string, HardQuestion> = { ...BASE_HARD, ...HARD_USEFUL };

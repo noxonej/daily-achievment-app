@@ -1,5 +1,7 @@
 import { DISCOVER, type DiscoverCat, type DiscoverQuest } from '../data/discover';
 import { HARD } from '../data/quizHard';
+import { LESSON_USE } from '../data/lessonUse';
+import { USEFUL_FACTS, type UsefulFact } from '../data/usefulFacts';
 import { addDaysToKey, daysBetween, parseKey } from './date';
 import { hashString } from './hash';
 
@@ -69,11 +71,55 @@ export interface QuizState {
   claimed?: Record<string, string>;
   /** What the server counted (functions/quiz.js), when signed in: its streak and best. */
   server?: { streak: number; best: number; at: number };
+  /** Topics you picked to learn most (2026-12-16, up to FOCUS_MAX): new questions come from them first. */
+  focus?: DiscoverCat[];
 }
+
+/** How many favourite topics you can pick. */
+export const FOCUS_MAX = 3;
 
 export const LEARN: DiscoverQuest[] = DISCOVER.filter((d) => !!d.learn);
 const byId = new Map(LEARN.map((d) => [d.id, d]));
 export const quizLesson = (id: string) => byId.get(id);
+/** "Use it today": one thing to do with a lesson (2026-12-16). */
+export const lessonUse = (id: string): string | undefined => LESSON_USE[id];
+
+/** The topics Daily 5 teaches, in the order they're shown. */
+export const QUIZ_TOPICS: DiscoverCat[] = ['finance', 'psychology', 'science', 'tech', 'business', 'skills', 'history', 'world'];
+
+/** Favourite topics, cleaned: known topics only, no repeats, at most FOCUS_MAX. */
+export function cleanFocus(focus: unknown): DiscoverCat[] {
+  if (!Array.isArray(focus)) return [];
+  return [...new Set(focus.filter((c): c is DiscoverCat => QUIZ_TOPICS.includes(c as DiscoverCat)))].slice(0, FOCUS_MAX);
+}
+
+/** Pick or unpick a favourite topic. Picking a fourth drops the oldest pick. */
+export function toggleFocus(quiz: QuizState | undefined, cat: DiscoverCat): QuizState {
+  const base: QuizState = quiz ?? { cards: {}, days: {} };
+  const now = cleanFocus(base.focus);
+  const next = now.includes(cat) ? now.filter((c) => c !== cat) : [...now, cat].slice(-FOCUS_MAX);
+  return { ...base, focus: QUIZ_TOPICS.includes(cat) ? next : now };
+}
+
+/**
+ * Today's useful fact (2026-12-16). Everyone gets the same one on a day; every fact shows once
+ * before any comes back (each round of facts is shuffled differently).
+ */
+export function factOfDay(day: string): UsefulFact {
+  const n = USEFUL_FACTS.length;
+  const idx = Math.max(0, daysBetween('2026-01-01', day));
+  const round = Math.floor(idx / n);
+  return USEFUL_FACTS[optionOrder(`facts:${round}`, n)[idx % n]];
+}
+
+/** Per topic: lessons you've met, lessons you know (answered right last time), and all lessons. */
+export function topicProgress(quiz: QuizState | undefined): Array<{ cat: DiscoverCat; seen: number; known: number; total: number }> {
+  return QUIZ_TOPICS.map((cat) => {
+    const ids = LEARN.filter((d) => d.cat === cat).map((d) => d.id);
+    const cards = ids.map((id) => quiz?.cards[id]).filter((c): c is QuizCard => !!c && c.right + c.wrong > 0);
+    return { cat, seen: cards.length, known: cards.filter((c) => c.box > 0).length, total: ids.length };
+  });
+}
 
 /** The question for a lesson: the harder one (quizHard.ts), or the old easy one when `answered` was an answer to it. */
 export interface QuizQuestion {
@@ -150,14 +196,16 @@ export function pickDaily5(quiz: QuizState | undefined, day: string, seed = ''):
     .sort(([, a], [, b]) => a.due.localeCompare(b.due) || a.box - b.box)
     .map(([id]) => id);
   const unseen = LEARN.filter((d) => !cards[d.id]);
+  const focus = cleanFocus(quiz?.focus);
   const picks: string[] = [];
   const take = (id: string | undefined) => {
     if (id && !picks.includes(id) && picks.length < DAILY5_COUNT) picks.push(id);
   };
   // Two reviews (more if lots are waiting and there's nothing new left).
   for (const id of due.slice(0, 2)) take(id);
-  // Two new, from two different topics.
-  const shuffled = optionOrder(`${seed}:${day}:new`, unseen.length).map((i) => unseen[i]);
+  // Two new, from two different topics. Favourite topics (2026-12-16) go first when they have new ones.
+  const mixed = optionOrder(`${seed}:${day}:new`, unseen.length).map((i) => unseen[i]);
+  const shuffled = focus.length ? [...mixed.filter((d) => focus.includes(d.cat)), ...mixed.filter((d) => !focus.includes(d.cat))] : mixed;
   const first = shuffled[0];
   take(first?.id);
   take(shuffled.find((d) => d.cat !== first?.cat && !picks.includes(d.id))?.id);

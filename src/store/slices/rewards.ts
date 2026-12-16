@@ -7,7 +7,7 @@ import { WEEKLY_PRIZES, prizesOf } from '../../lib/weekly';
 import {  boxPool } from '../../data/avatar';
 import { MAX_SHIELDS, SHIELD_PRICE, computeDerivedStats, dayCountsForStreak, graceDays } from '../../lib/stats';
 import type { Action } from '../actions';
-import { answerDaily5, daily5Coins, startDaily5 } from '../../lib/daily5';
+import { answerDaily5, daily5Coins, startDaily5, toggleFocus } from '../../lib/daily5';
 import { collectAuto, collectMilestone } from '../../lib/quizRewards';
 import { activateBoost, grantBoost } from '../../lib/boosts';
 import { CARD_COINS, CURIO_COINS, cardFor, curioFor, trimDays } from '../../lib/curios';
@@ -113,6 +113,10 @@ export function rewardsSlice(state: AppState, action: Action): AppState | undefi
       // Streak milestones of 3, 7 and 14 days pay out by themselves (lib/quizRewards.ts).
       return collectAuto(paid, day);
     }
+
+    case 'TOGGLE_DAILY5_TOPIC':
+      // Favourite topics (2026-12-16): new questions come from them first. Today's set stays once started.
+      return { ...state, quiz: toggleFocus(state.quiz, action.topic) };
 
     case 'CLAIM_QUIZ_MILESTONE':
       // Rare ones (30, 60, 100 days). The screen checks the server's count first when signed in.

@@ -45,6 +45,19 @@ export const FAMILY_REST = 3;
 export const CAT_RUN = 2;
 /** ...and on at most this many of any 7 days. */
 export const CAT_WEEK = 4;
+/**
+ * Per-category limits and weights (2026-12-16). Jonas: "one less money quest, a few more social
+ * quests". Money has by far the biggest pool (98 quests), so it hit its 4-of-7 cap almost every
+ * week. Now money may show on at most 3 of any 7 days, Social on up to 5 (and 3 days running),
+ * and every category weighs the same in the draw however many quests it has, times its bias.
+ */
+export const CAT_LIMIT: Partial<Record<QCat, { run: number; week: number }>> = {
+  finance: { run: 2, week: 3 },
+  social: { run: 3, week: 5 },
+};
+export const CAT_BIAS: Partial<Record<QCat, number>> = { finance: 0.7, social: 2.4 };
+export const catRun = (cat: QCat) => CAT_LIMIT[cat]?.run ?? CAT_RUN;
+export const catWeek = (cat: QCat) => CAT_LIMIT[cat]?.week ?? CAT_WEEK;
 /** Days of offers remembered. */
 export const HISTORY_DAYS = 60;
 
@@ -172,7 +185,7 @@ export function cappedCats(history: GenHistory, day: string): Set<QCat> {
     for (let i = from; i <= to; i++) if ((history.offers[addDaysToKey(day, -i)] ?? []).some((id) => poolQuest(id)?.cat === cat)) n++;
     return n;
   };
-  return new Set(CATS.filter((c) => daysWith(c, 1, CAT_RUN) >= CAT_RUN || daysWith(c, 1, 6) >= CAT_WEEK));
+  return new Set(CATS.filter((c) => daysWith(c, 1, catRun(c)) >= catRun(c) || daysWith(c, 1, 6) >= catWeek(c)));
 }
 
 /** Today's daily challenges. Pure and deterministic for the same input. */
@@ -198,9 +211,13 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   const finished = new Map(fresh.map((q) => [q.id, lastDay(history.done, q.id, day)]));
   const everDone = new Set(Object.values(history.done).flat());
 
+  // Each category weighs the same in total (money's 98 quests no longer outvote 15 fitness ones).
+  const catSize = new Map<QCat, number>();
+  for (const q of fresh) catSize.set(q.cat, (catSize.get(q.cat) ?? 0) + 1);
+  const avgSize = fresh.length / Math.max(1, catSize.size);
   const weight = (q: PoolQuest) => {
     const since = Math.min(offered.get(q.id) ?? Infinity, 30);
-    let w = 1 + since / 10;
+    let w = (1 + since / 10) * (avgSize / (catSize.get(q.cat) ?? avgSize)) * (CAT_BIAS[q.cat] ?? 1);
     if (!everDone.has(q.id)) w *= 1.4;
     const yc = yCats.filter((c) => c === q.cat).length;
     w /= 1 + yc;

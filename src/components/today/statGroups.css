@@ -32,6 +32,9 @@
   font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--color-slate-300); border: 1px solid color-mix(in oklab, var(--color-white) 16%, transparent);
 }
+.stat-group__tag.is-done { color: var(--color-emerald-300); border-color: color-mix(in oklab, var(--color-emerald-400) 35%, transparent); }
+.stat-group__cat { margin: 0 0 -0.2rem 0.3rem; font-size: 11px; font-weight: 700; color: color-mix(in oklab, var(--stat) 75%, var(--color-slate-300)); }
+:root[data-theme='light'] .stat-group__tag.is-done { color: #047857; }
 :root[data-theme='light'] .stat-group { background: #ffffff; border-color: rgba(16, 24, 40, 0.08); }
 :root[data-theme='light'] .stat-group__name { color: #10161f; }
 /* Reduced motion: groups open at once. */
@@ -43,3 +46,30 @@
 /* The Daily 5 quiz card (2026-12-08). */
 .daily5-card { background: color-mix(in oklab, var(--color-violet-500) 9%, transparent); border: 1px solid color-mix(in oklab, var(--color-violet-400) 28%, transparent); }
 .daily5-card:active { transform: scale(0.99); }
+
+/* Daily 5 extras (2026-12-16): fact of the day, "use it today", topics. */
+.daily5-fact { margin-top: 0.5rem; background: color-mix(in oklab, var(--color-amber-400) 7%, transparent); border: 1px solid color-mix(in oklab, var(--color-amber-300) 22%, transparent); }
+.daily5-fact:active { transform: scale(0.99); }
+.daily5-use {
+  border-radius: 12px; padding: 0.55rem 0.75rem; font-size: 13px; line-height: 1.4; text-align: left;
+  color: var(--color-slate-200); background: color-mix(in oklab, var(--color-emerald-400) 9%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-emerald-400) 25%, transparent);
+}
+.daily5-use b { color: var(--color-emerald-300); }
+.daily5-topic {
+  display: flex; align-items: center; gap: 0.7rem; min-height: 52px; padding: 0.5rem 0.75rem; border-radius: 14px; text-align: left;
+  border: 1px solid color-mix(in oklab, var(--color-white) 10%, transparent); background: color-mix(in oklab, var(--color-white) 3%, transparent);
+}
+.daily5-topic.is-on { border-color: color-mix(in oklab, var(--color-violet-300) 60%, transparent); background: color-mix(in oklab, var(--color-violet-500) 14%, transparent); }
+.daily5-topic__bar { position: relative; display: block; margin-top: 6px; height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in oklab, var(--color-white) 8%, transparent); }
+.daily5-topic__bar > span { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--color-emerald-400); }
+.daily5-topic__bar > span.is-seen { background: color-mix(in oklab, var(--color-violet-300) 45%, transparent); }
+.daily5-topic__check { font-size: 18px; color: var(--color-slate-500); }
+.daily5-topic__check.is-on { color: var(--color-amber-300); }
+:root[data-theme='light'] .daily5-fact { background: #fff8e6; border-color: rgba(217, 119, 6, 0.25); }
+:root[data-theme='light'] .daily5-fact .text-slate-100 { color: #1f2937; }
+:root[data-theme='light'] .daily5-use { background: #ecfdf5; color: #1f2937; border-color: rgba(5, 150, 105, 0.25); }
+:root[data-theme='light'] .daily5-use b { color: #047857; }
+:root[data-theme='light'] .daily5-topic { background: #ffffff; border-color: rgba(16, 24, 40, 0.1); }
+:root[data-theme='light'] .daily5-topic.is-on { background: #f3efff; border-color: rgba(124, 58, 237, 0.45); }
+:root[data-theme='light'] .daily5-topic .text-white { color: #10161f; }

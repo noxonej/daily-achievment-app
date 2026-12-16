@@ -1,5 +1,6 @@
 import type { Difficulty } from '../lib/types';
 import { DISCOVER_MORE } from './discoverMore';
+import { DISCOVER_USEFUL } from './discoverUseful';
 
 /**
  * Discover quests (2026-12-01): one bonus quest a day that makes you a little more curious.
@@ -575,6 +576,7 @@ export const DISCOVER: DiscoverQuest[] = [
 
   // 2026-12-02: about 120 more, including the new Skills category (data/discoverMore.ts).
   ...DISCOVER_MORE,
+  ...DISCOVER_USEFUL,
 ];
 
 export function discoverById(id: string | undefined): DiscoverQuest | undefined {
