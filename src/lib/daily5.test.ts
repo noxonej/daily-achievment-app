@@ -6,6 +6,11 @@ import { HARD } from '../data/quizHard';
 import { newToday, startDaily5 } from './daily5';
 import { createInitialState } from '../store/state';
 import { todayKey } from './date';
+import { QUIZ_TOPICS, cleanFocus, factOfDay, lessonUse, toggleFocus, topicProgress } from './daily5';
+import { LESSON_USE } from '../data/lessonUse';
+import { USEFUL_FACTS } from '../data/usefulFacts';
+import { DISCOVER_USEFUL } from '../data/discoverUseful';
+import { CAT_INFO } from '../data/discover';
 
 const DAY = '2026-12-07'; // a Monday
 
@@ -142,5 +147,81 @@ describe('Daily 5', () => {
     s = reducer(s, { type: 'START_DAILY5' });
     expect(s.quiz?.days[todayKey()]?.read).toBe(true);
     expect(reducer(s, { type: 'START_DAILY5' })).toBe(s);
+  });
+});
+
+describe('Daily 5 extras (2026-12-16)', () => {
+  it('every lesson has a "use it today" line, and none is left over', () => {
+    for (const d of LEARN) expect(lessonUse(d.id)?.length ?? 0, d.id).toBeGreaterThan(20);
+    expect(Object.keys(LESSON_USE).filter((id) => !quizLesson(id))).toEqual([]);
+  });
+
+  it('has the 24 new practical lessons, three per topic, each with a hard question', () => {
+    expect(DISCOVER_USEFUL).toHaveLength(24);
+    for (const cat of QUIZ_TOPICS) expect(DISCOVER_USEFUL.filter((d) => d.cat === cat).length, cat).toBe(3);
+    for (const d of DISCOVER_USEFUL) {
+      expect(quizLesson(d.id), d.id).toBeTruthy();
+      expect(quizQuestion(d.id)?.v, d.id).toBe(2);
+    }
+    expect(LEARN.length).toBeGreaterThanOrEqual(196);
+  });
+
+  it('useful facts: unique, short, in English and Lithuanian', () => {
+    expect(USEFUL_FACTS.length).toBeGreaterThanOrEqual(80);
+    expect(new Set(USEFUL_FACTS.map((f) => f.id)).size).toBe(USEFUL_FACTS.length);
+    expect(new Set(USEFUL_FACTS.map((f) => f.text[0])).size).toBe(USEFUL_FACTS.length);
+    for (const f of USEFUL_FACTS) {
+      expect(f.text[0].length, f.id).toBeLessThanOrEqual(170);
+      expect(f.text[1].length, f.id).toBeGreaterThan(20);
+      expect(f.text[1], f.id).not.toBe(f.text[0]);
+      expect(CAT_INFO[f.cat], f.id).toBeTruthy();
+    }
+  });
+
+  it('shows every fact once before any comes back, the same all day', () => {
+    const n = USEFUL_FACTS.length;
+    const start = '2026-01-01';
+    for (const round of [0, 1]) {
+      const seen = new Set<string>();
+      for (let i = 0; i < n; i++) seen.add(factOfDay(addDaysToKey(start, round * n + i)).id);
+      expect(seen.size).toBe(n);
+    }
+    expect(factOfDay('2026-12-16')).toEqual(factOfDay('2026-12-16'));
+    expect(factOfDay('2025-06-01')).toBeTruthy();
+  });
+
+  it('favourite topics: at most three, unknown ones ignored, and new lessons come from them first', () => {
+    let q = toggleFocus(undefined, 'tech');
+    q = toggleFocus(q, 'history');
+    q = toggleFocus(q, 'world');
+    q = toggleFocus(q, 'finance');
+    expect(q.focus).toEqual(['history', 'world', 'finance']);
+    expect(toggleFocus(q, 'world').focus).toEqual(['history', 'finance']);
+    expect(toggleFocus(q, 'body').focus).toEqual(['history', 'world', 'finance']);
+    expect(cleanFocus(['x', 'tech', 'tech', 5])).toEqual(['tech']);
+    for (let i = 0; i < 20; i++) {
+      const day = addDaysToKey(DAY, i);
+      const ids = pickDaily5({ cards: {}, days: {}, focus: ['history', 'tech'] }, day, 'seed');
+      const cats = ids.map((id) => quizLesson(id)!.cat);
+      expect(['history', 'tech'], day).toContain(cats[0]);
+      expect(['history', 'tech'], day).toContain(cats[1]);
+      expect(cats[0]).not.toBe(cats[1]);
+    }
+    // No favourites: the picks stay exactly as before.
+    expect(pickDaily5({ cards: {}, days: {} }, DAY, 's')).toEqual(pickDaily5({ cards: {}, days: {}, focus: [] }, DAY, 's'));
+  });
+
+  it('topic progress counts lessons met and known per topic', () => {
+    const [a, b] = LEARN.filter((d) => d.cat === 'science');
+    const quiz: QuizState = { cards: { [a.id]: { box: 2, due: DAY, right: 2, wrong: 0 }, [b.id]: { box: 0, due: DAY, right: 0, wrong: 1 } }, days: {} };
+    const sci = topicProgress(quiz).find((t) => t.cat === 'science')!;
+    expect(sci).toMatchObject({ seen: 2, known: 1 });
+    expect(sci.total).toBe(LEARN.filter((d) => d.cat === 'science').length);
+    expect(topicProgress(undefined).map((t) => t.cat)).toEqual(QUIZ_TOPICS);
+  });
+
+  it('the topic toggle goes through the reducer', () => {
+    const s = reducer(createInitialState(), { type: 'TOGGLE_DAILY5_TOPIC', topic: 'skills' });
+    expect(s.quiz?.focus).toEqual(['skills']);
   });
 });

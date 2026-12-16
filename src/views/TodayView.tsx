@@ -296,6 +296,12 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {!simple && <DailyInsight activeDailyCount={activeDaily.length} doneCount={doneCount} />}
 
+      {/* Five questions a day that explain every answer, with spaced reviews (2026-12-08). Moved up
+          above the quests on 2026-12-16 (Jonas: "prioritise" Daily 5), with the useful fact under it. */}
+      <div>
+        <Daily5Card />
+      </div>
+
       {activeDaily.length > 0 && <EditQuestsRow label={t('quests.daily')} />}
 
 
@@ -317,6 +323,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
                 return {
                   id: original.id,
                   stat: statOf(original),
+                  cat: quest.category,
                   done: completed.includes(original.id) || skipped.includes(original.id),
                   node: <div data-flip={original.id}>{skipped.includes(original.id) ? <SkippedQuest quest={original} /> : renderCard(quest)}</div>,
                 };
@@ -324,6 +331,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               ...challenges.map((q): GroupItem => ({
                 id: q.id,
                 stat: statOf(q),
+                cat: q.category,
                 done: completed.includes(q.id),
                 bonus: true,
                 node: (
@@ -338,6 +346,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
                     {
                       id: wildcard.id,
                       stat: statOf(wildcard),
+                      cat: wildcard.category,
                       done: completed.includes(wildcard.id),
                       bonus: true,
                       node: (
@@ -353,9 +362,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           />
         </div>
       )}
-
-      {/* Five questions a day that explain every answer, with spaced reviews (2026-12-08). */}
-      <Daily5Card />
 
       {/* This week's, month's and year's challenges stay their own section underneath. */}
       <PeriodChallenges compact />

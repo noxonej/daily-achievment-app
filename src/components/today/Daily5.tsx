@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { addDaysToKey, todayKey } from '../../lib/date';
 import { L, isLt } from '../../lib/lang';
-import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, PERFECT_BONUS, TOPIC_NAME, daily5Coins, isPerfect, newToday, optionOrder, pickDaily5, quizLesson, quizQuestion, quizStreak } from '../../lib/daily5';
+import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, FOCUS_MAX, PERFECT_BONUS, TOPIC_NAME, cleanFocus, daily5Coins, factOfDay, isPerfect, lessonUse, newToday, optionOrder, pickDaily5, quizLesson, quizQuestion, quizStreak, topicProgress } from '../../lib/daily5';
+import type { DiscoverCat } from '../../data/discover';
+import { CAT_INFO } from '../../data/discover';
 import { QUIZ_MILESTONES, nextMilestone, quizBest, readyRare } from '../../lib/quizRewards';
 import { QuizRewards } from './QuizRewards';
 import { Modal } from '../Modal';
 import { Icon } from '../Icon';
 import '../verify/verify.css';
+import './statGroups.css';
 
 function useToday() {
   const { state } = useApp();
@@ -70,7 +73,104 @@ export function Daily5Card() {
       <Modal open={open} onClose={() => setOpen(false)} title={L('Daily 5', 'Dienos 5')}>
         {open && <Daily5Body onClose={() => setOpen(false)} />}
       </Modal>
+      <FactOfDay />
     </>
+  );
+}
+
+/**
+ * Useful fact of the day (2026-12-16), under the Daily 5 card and on the results. Two lines until
+ * tapped, so Today stays short.
+ */
+export function FactOfDay({ open: startOpen = false }: { open?: boolean }) {
+  const fact = factOfDay(todayKey());
+  const [open, setOpen] = useState(startOpen);
+  const topic = TOPIC_NAME[fact.cat] ?? [CAT_INFO[fact.cat].label, CAT_INFO[fact.cat].label];
+  return (
+    <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="daily5-fact w-full rounded-2xl px-4 py-3 text-left">
+      <span className="flex items-center gap-2 text-[11px] font-bold">
+        <span className="text-amber-200">💡 {L('Useful fact of the day', 'Naudingas dienos faktas')}</span>
+        <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-slate-300">{topic[isLt() ? 1 : 0]}</span>
+      </span>
+      <span className={`mt-1 block text-[13.5px] leading-snug text-slate-100 ${open ? '' : 'line-clamp-2'}`}>{fact.text[isLt() ? 1 : 0]}</span>
+    </button>
+  );
+}
+
+/** "Use it today": what to do with a lesson, in a minute or two (2026-12-16). */
+function UseIt({ id }: { id: string }) {
+  const use = lessonUse(id);
+  if (!use) return null;
+  return (
+    <p className="daily5-use">
+      <b>{L('Use it today: ', 'Pritaikyk šiandien: ')}</b>
+      {use}
+    </p>
+  );
+}
+
+/**
+ * Your topics (2026-12-16): pick up to three favourites (new questions come from them first) and
+ * see how far you are in each.
+ */
+function Daily5Topics({ onBack }: { onBack: () => void }) {
+  const { state, dispatch } = useApp();
+  const focus = cleanFocus(state.quiz?.focus);
+  const rows = topicProgress(state.quiz);
+  return (
+    <div className="space-y-3">
+      <p className="font-display text-lg font-bold text-white">{L('Your topics', 'Tavo temos')}</p>
+      <p className="text-[12px] text-slate-400">
+        {L(
+          `Pick up to ${FOCUS_MAX} favourites: new lessons come from them first. Reviews still come from every topic.`,
+          `Pasirink iki ${FOCUS_MAX} mėgstamų temų: naujos pamokos pirmiausia bus iš jų. Kartojimai lieka iš visų temų.`,
+        )}
+      </p>
+      <div className="grid gap-2" role="group" aria-label={L('Topics', 'Temos')}>
+        {rows.map((r) => {
+          const on = focus.includes(r.cat);
+          const name = TOPIC_NAME[r.cat]?.[isLt() ? 1 : 0] ?? r.cat;
+          return (
+            <button
+              key={r.cat}
+              type="button"
+              aria-pressed={on}
+              onClick={() => dispatch({ type: 'TOGGLE_DAILY5_TOPIC', topic: r.cat as DiscoverCat })}
+              className={`daily5-topic ${on ? 'is-on' : ''}`}
+            >
+              <span className="w-7 shrink-0 text-center text-lg" aria-hidden="true">{CAT_INFO[r.cat].icon}</span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center justify-between gap-2">
+                  <span className="text-[14px] font-semibold text-white">{name}</span>
+                  <span className="text-[11px] tabular-nums text-slate-400">
+                    {L(`${r.known} of ${r.total} known`, `Moki ${r.known} iš ${r.total}`)}
+                  </span>
+                </span>
+                <span className="daily5-topic__bar" aria-hidden="true">
+                  <span style={{ width: `${r.total ? (r.seen / r.total) * 100 : 0}%` }} className="is-seen" />
+                  <span style={{ width: `${r.total ? (r.known / r.total) * 100 : 0}%` }} />
+                </span>
+              </span>
+              <span className={`daily5-topic__check ${on ? 'is-on' : ''}`} aria-hidden="true">{on ? '★' : '☆'}</span>
+            </button>
+          );
+        })}
+      </div>
+      <button onClick={onBack} className="verify-primary">
+        <Icon name="✓" size={18} /> {L('Done', 'Baigta')}
+      </button>
+    </div>
+  );
+}
+
+/** Small "Topics" button for the corner of the quiz screens. */
+function TopicsButton({ onClick }: { onClick: () => void }) {
+  const { state } = useApp();
+  const n = cleanFocus(state.quiz?.focus).length;
+  return (
+    <button type="button" onClick={onClick} className="ml-auto rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] font-bold text-slate-200">
+      ☆ {L('Topics', 'Temos')}{n ? ` · ${n}` : ''}
+    </button>
   );
 }
 
@@ -100,7 +200,7 @@ function TopicChip({ id }: { id: string }) {
  * Step 1 (2026-12-10): the lessons for today's new questions, one card at a time. Once you start the
  * quiz they're hidden: you answer from memory, which is what makes it stick (and makes it harder).
  */
-function Daily5Lessons({ ids }: { ids: string[] }) {
+function Daily5Lessons({ ids, onTopics }: { ids: string[]; onTopics: () => void }) {
   const { state } = useApp();
   const { dispatch } = useApp();
   const lessons = newToday(state.quiz, ids);
@@ -111,6 +211,7 @@ function Daily5Lessons({ ids }: { ids: string[] }) {
   if (!lessons.length) {
     return (
       <div className="space-y-3 text-center">
+        <div className="flex"><TopicsButton onClick={onTopics} /></div>
         <p className="font-display text-lg font-bold text-white">{L('Review day', 'Kartojimo diena')}</p>
         <p className="text-sm text-slate-300">
           {L(
@@ -133,9 +234,11 @@ function Daily5Lessons({ ids }: { ids: string[] }) {
       <div className="flex items-center gap-2 text-[11px] font-bold">
         <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-amber-200">{L('Lesson', 'Pamoka')} {i + 1} / {lessons.length}</span>
         <TopicChip id={id} />
+        <TopicsButton onClick={onTopics} />
       </div>
       <p className="font-display text-lg font-bold leading-snug text-white">{d?.title}</p>
       <LessonPoints id={id} />
+      <UseIt id={id} />
       <p className="text-[12px] text-slate-400">
         {last
           ? L(
@@ -166,6 +269,7 @@ function LessonPeek({ id, label }: { id: string; label?: string }) {
     <details className="quiz-peek">
       <summary>{label ?? L('See the lesson', 'Žiūrėti pamoką')}</summary>
       <LessonPoints id={id} />
+      <UseIt id={id} />
     </details>
   );
 }
@@ -176,10 +280,12 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
   // The question whose answer is on screen (stays until "Next").
   const [showing, setShowing] = useState<string | null>(null);
   const [sure, setSure] = useState<boolean | undefined>(undefined);
+  const [topics, setTopics] = useState(false);
   const current = showing ?? ids[answers.length];
   const finished = !showing && answers.length >= ids.length;
 
-  if (!finished && !started) return <Daily5Lessons ids={ids} />;
+  if (topics) return <Daily5Topics onBack={() => setTopics(false)} />;
+  if (!finished && !started) return <Daily5Lessons ids={ids} onTopics={() => setTopics(true)} />;
 
   if (finished) {
     const right = answers.filter((a) => a.right).length;
@@ -214,11 +320,16 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
                     <span className={a?.right ? 'text-emerald-300' : 'text-rose-300'} aria-label={a?.right ? L('right', 'teisingai') : L('wrong', 'neteisingai')}>{a?.right ? '✓' : '✗'}</span> {quizLesson(id)?.title}
                   </p>
                   <LessonPoints id={id} />
+                  <UseIt id={id} />
                 </div>
               );
             })}
           </div>
         </details>
+        <FactOfDay open />
+        <button type="button" onClick={() => setTopics(true)} className="w-full rounded-2xl border border-white/10 px-4 py-2.5 text-[13px] font-semibold text-slate-200">
+          ☆ {L('Your topics and progress', 'Tavo temos ir pažanga')}
+        </button>
         <QuizRewards />
         <button onClick={onClose} className="verify-primary">
           <Icon name="✓" size={18} /> {L('Done', 'Baigta')}
@@ -282,6 +393,7 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
             {!answered.right && answered.sure === true && L('Being sure and wrong is the best moment to learn. ', 'Būti tikram ir suklysti yra geriausia proga išmokti. ')}
             <span className="block mt-1"><b className="!text-white">{L('Why: ', 'Kodėl: ')}</b>{question.why}</span>
           </div>
+          <UseIt id={current} />
           <LessonPeek id={current} />
           {question.deeper && <p className="text-center text-[11px] text-slate-400">{L(`Want more? Search “${question.deeper}”`, `Nori daugiau? Ieškok „${question.deeper}“`)}</p>}
           <button

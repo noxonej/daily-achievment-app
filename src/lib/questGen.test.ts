@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { CATS, DAILY_POOL, PERIOD_POOL, poolQuest, type QCat } from '../data/questPool';
-import { CAT_WEEK, DAILY_COUNT, DONE_REST, OFFER_REST, fitTier, tx, genAsks, genQuest, levelCap, pickDaily, pickPeriod, relabel, type GenHistory } from './questGen';
+import { CAT_WEEK, DAILY_COUNT, catRun, catWeek, DONE_REST, OFFER_REST, fitTier, tx, genAsks, genQuest, levelCap, pickDaily, pickPeriod, relabel, type GenHistory } from './questGen';
 import { addDaysToKey, todayKey, weekKey } from './date';
 import { reducer } from '../store/reducer';
 import { createInitialState } from '../store/state';
@@ -106,17 +106,34 @@ describe('daily generation', () => {
     });
   });
 
-  it('a favourite is a boost, not a daily lock: often, but never 3 days running or more than 4 of 7', () => {
+  it('a favourite is a boost, not a daily lock: often, but never 3 days running or more than its weekly cap', () => {
     const days = simulate(60, { fav: 'finance', finish: true });
     const has = days.map(({ picks }) => picks.some((p) => poolQuest(p.id)!.cat === 'finance'));
-    // Before (2026-12-08) Favourite = Finance gave money 60 of 60 days.
-    expect(has.filter(Boolean).length).toBeGreaterThanOrEqual(28);
-    expect(has.filter(Boolean).length).toBeLessThanOrEqual(36);
+    // Before (2026-12-08) Favourite = Finance gave money 60 of 60 days. Money's cap is 3 of 7 since 2026-12-16.
+    expect(has.filter(Boolean).length).toBeGreaterThanOrEqual(22);
+    expect(has.filter(Boolean).length).toBeLessThanOrEqual(27);
     for (let i = 2; i < has.length; i++) expect(has[i] && has[i - 1] && has[i - 2], days[i].day).toBe(false);
-    for (let i = 6; i < has.length; i++) expect(has.slice(i - 6, i + 1).filter(Boolean).length).toBeLessThanOrEqual(CAT_WEEK);
+    for (let i = 6; i < has.length; i++) expect(has.slice(i - 6, i + 1).filter(Boolean).length).toBeLessThanOrEqual(catWeek('finance'));
     // Each finance quest is a different activity from the last one.
     const ids = days.map(({ picks }) => picks.find((p) => poolQuest(p.id)!.cat === 'finance')?.id).filter(Boolean);
     expect(new Set(ids).size).toBeGreaterThanOrEqual(12);
+  });
+
+  it('money comes up less and social more than the other categories (2026-12-16)', () => {
+    for (const seed of ['user-a', 'user-b', 'user-c']) {
+      const history: GenHistory = { offers: {}, done: {} };
+      const days: Record<string, number> = {};
+      for (let i = 0; i < 60; i++) {
+        const day = addDaysToKey(DAY, i);
+        const picks = pickDaily({ day, level: 12, history, habits: [], seed });
+        history.offers[day] = picks.map((p) => p.id);
+        history.done[day] = picks.map((p) => p.id);
+        for (const p of picks) days[poolQuest(p.id)!.cat] = (days[poolQuest(p.id)!.cat] ?? 0) + 1;
+      }
+      const others = CATS.filter((c) => c !== 'finance' && c !== 'social').map((c) => days[c] ?? 0);
+      expect(days.finance, seed).toBeLessThanOrEqual(26);
+      expect(days.social, seed).toBeGreaterThan(Math.max(...others));
+    }
   });
 
   it('the money pool is big and varied enough for a 14-day no-repeat (50+ quests, many kinds)', () => {
@@ -128,13 +145,16 @@ describe('daily generation', () => {
     for (const a of ids) for (const b of ids) if (a !== b && a.id === b.id) expect(Math.abs(a.i - b.i), a.id).toBeGreaterThanOrEqual(14);
   });
 
-  it('every category obeys the caps: at most 2 days in a row and 4 of any 7', () => {
+  it('every category obeys its caps (default: at most 2 days in a row and 4 of any 7)', () => {
+    expect(catRun('fitness')).toBe(2);
+    expect(catWeek('fitness')).toBe(CAT_WEEK);
     for (const fav of [undefined, ...CATS]) {
       const days = simulate(60, { fav, finish: true });
       for (const cat of CATS) {
         const has = days.map(({ picks }) => picks.some((p) => poolQuest(p.id)!.cat === cat));
-        for (let i = 2; i < has.length; i++) expect(has[i] && has[i - 1] && has[i - 2], `${fav} ${cat} ${days[i].day}`).toBe(false);
-        for (let i = 6; i < has.length; i++) expect(has.slice(i - 6, i + 1).filter(Boolean).length, `${fav} ${cat}`).toBeLessThanOrEqual(CAT_WEEK);
+        const run = catRun(cat);
+        for (let i = run; i < has.length; i++) expect(has.slice(i - run, i + 1).every(Boolean), `${fav} ${cat} ${days[i].day}`).toBe(false);
+        for (let i = 6; i < has.length; i++) expect(has.slice(i - 6, i + 1).filter(Boolean).length, `${fav} ${cat}`).toBeLessThanOrEqual(catWeek(cat));
       }
     }
   });
@@ -165,7 +185,8 @@ describe('daily generation', () => {
 
   it('difficulty grows with experience, and one slot a day stays easy', () => {
     const days = simulate(60, { level: 30, finish: true });
-    const late = days.slice(40).flatMap(({ picks }) => picks.slice(0, -1).map((p) => p.tier));
+    // Quests that have harder tiers (most social quests are one easy step and can't grow).
+    const late = days.slice(40).flatMap(({ picks }) => picks.slice(0, -1).filter((p) => poolQuest(p.id)!.tiers.length > 1).map((p) => p.tier));
     expect(late.filter((t) => t >= 2).length).toBeGreaterThan(late.length / 3);
     // The last slot is Easy or a recovery quest (a recovery quest may only come at Medium, e.g. hea-break).
     for (const { picks } of days) {
