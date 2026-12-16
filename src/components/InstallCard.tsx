@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { browserKind, dismissInstall, inAppBrowser, installDismissed, isStandalone, platform, useInstall, type BrowserKind } from '../lib/install';
 import { Icon } from './Icon';
-import { L, isLt } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Logo } from './Logo';
 import { APP_NAME } from '../lib/brand';
 
@@ -33,7 +33,7 @@ export function InstallCard({ always = false }: { always?: boolean }) {
       <button onClick={() => setOpen((o) => always || !o)} aria-expanded={open} className="w-full flex items-center gap-3 pr-8 text-left">
         <Logo size={always ? 44 : 36} />
         <span className="flex-1 min-w-0">
-          <span className="block text-sm font-bold text-white">{L(`Put ${APP_NAME} on your home screen`, `Įsidėk ${APP_NAME} į pradžios ekraną`)}</span>
+          <span className="block text-sm font-bold text-white">{Lf(`Put ${APP_NAME} on your home screen`, `Įsidėk ${APP_NAME} į pradžios ekraną`, 'Put {0} on your home screen', [APP_NAME])}</span>
           {(always || open) && <span className="block text-xs text-slate-400">{L('Opens full-screen like a real app and works without internet.', 'Atsidaro per visą ekraną kaip tikra programėlė ir veikia be interneto.')}</span>}
         </span>
         {!always && <Icon name="›" size={18} className={`shrink-0 text-slate-500 transition-transform duration-300 ${open ? 'rotate-90' : ''}`} />}
@@ -72,50 +72,47 @@ function Step({ n }: { n: number }) {
 const B = ({ children }: { children: ReactNode }) => <b className="text-white">{children}</b>;
 const I = ({ name }: { name: string }) => <Icon name={name} size={16} className="inline -mt-0.5 text-amber-300" />;
 
+/** "Tap [📤] **Share**" → text with a bold word and an icon (so each step is one translatable line). */
+function rich(text: string, vars: Record<string, string> = {}): ReactNode {
+  const filled = text.replace(/\{(\w+)\}/g, (_, k: string) => vars[k] ?? '');
+  return (
+    <>
+      {filled.split(/(\*\*[^*]+\*\*|\[[^\]]+\])/).map((part, i) =>
+        part.startsWith('**') ? <B key={i}>{part.slice(2, -2)}</B> : part.startsWith('[') ? <I key={i} name={part.slice(1, -1)} /> : part,
+      )}
+    </>
+  );
+}
+
 /** Step-by-step "add to home screen" for this phone and browser (menu names as the phone shows them in each language). */
 function installSteps(os: 'ios' | 'android' | 'other', browser: BrowserKind, inApp: string | null): ReactNode[] {
-  const lt = isLt();
-  const openFromHome = lt ? <>Atsidaryk Squzo iš pradžios ekrano</> : <>Open Squzo from your home screen</>;
-  const thenFollow = lt ? <>Tada sek ten rodomus žingsnius.</> : <>Then follow the steps shown there.</>;
-  if (inApp) {
-    if (lt)
-      return os === 'ios'
-        ? [<>Esi programėlėje {inApp}. Bakstelėk <B>•••</B> ir pasirink <B>Atidaryti per Safari</B>.</>, thenFollow]
-        : [<>Esi programėlėje {inApp}. Bakstelėk <B>⋮</B> ir pasirink <B>Atidaryti naršyklėje</B> (Chrome).</>, thenFollow];
+  const openFromHome = rich(L('Open Squzo from your home screen', 'Atsidaryk Squzo iš pradžios ekrano'));
+  const thenFollow = rich(L('Then follow the steps shown there.', 'Tada sek ten rodomus žingsnius.'));
+  if (inApp)
     return os === 'ios'
-      ? [<>You're inside {inApp}. Tap <B>•••</B> and choose <B>Open in Safari</B>.</>, thenFollow]
-      : [<>You're inside {inApp}. Tap <B>⋮</B> and choose <B>Open in browser</B> (Chrome).</>, thenFollow];
-  }
+      ? [rich(L("You're inside {app}. Tap **•••** and choose **Open in Safari**.", 'Esi programėlėje {app}. Bakstelėk **•••** ir pasirink **Atidaryti per Safari**.'), { app: inApp }), thenFollow]
+      : [rich(L("You're inside {app}. Tap **⋮** and choose **Open in browser** (Chrome).", 'Esi programėlėje {app}. Bakstelėk **⋮** ir pasirink **Atidaryti naršyklėje** (Chrome).'), { app: inApp }), thenFollow];
   if (os === 'ios') {
     if (browser === 'safari')
-      return lt
-        ? [
-            <>Bakstelėk <I name="📤" /> <B>Bendrinti</B> (apačioje arba naujesniuose iPhone po <B>•••</B>)</>,
-            <>Slink žemyn, pasirink <I name="➕" /> <B>Pridėti prie pradžios ekrano</B>, tada <B>Pridėti</B></>,
-            openFromHome,
-          ]
-        : [
-            <>Tap <I name="📤" /> <B>Share</B> (at the bottom, or under <B>•••</B> on newer iPhones)</>,
-            <>Scroll down and choose <I name="➕" /> <B>Add to Home Screen</B>, then <B>Add</B></>,
-            openFromHome,
-          ];
+      return [
+        rich(L('Tap [📤] **Share** (at the bottom, or under **•••** on newer iPhones)', 'Bakstelėk [📤] **Bendrinti** (apačioje arba naujesniuose iPhone po **•••**)')),
+        rich(L('Scroll down and choose [➕] **Add to Home Screen**, then **Add**', 'Slink žemyn, pasirink [➕] **Pridėti prie pradžios ekrano**, tada **Pridėti**')),
+        openFromHome,
+      ];
     if (browser === 'chrome' || browser === 'edge')
-      return lt
-        ? [<>Bakstelėk <I name="📤" /> <B>Bendrinti</B> šalia adreso juostos</>, <>Pasirink <I name="➕" /> <B>Pridėti prie pradžios ekrano</B></>, openFromHome]
-        : [<>Tap <I name="📤" /> <B>Share</B> next to the address bar</>, <>Choose <I name="➕" /> <B>Add to Home Screen</B></>, openFromHome];
-    return lt
-      ? [<>Atidaryk šį puslapį per <B>Safari</B></>, <>Bakstelėk <I name="📤" /> <B>Bendrinti</B> → <B>Pridėti prie pradžios ekrano</B></>]
-      : [<>Open this page in <B>Safari</B></>, <>Tap <I name="📤" /> <B>Share</B> → <B>Add to Home Screen</B></>];
+      return [rich(L('Tap [📤] **Share** next to the address bar', 'Bakstelėk [📤] **Bendrinti** šalia adreso juostos')), rich(L('Choose [➕] **Add to Home Screen**', 'Pasirink [➕] **Pridėti prie pradžios ekrano**')), openFromHome];
+    return [rich(L('Open this page in **Safari**', 'Atidaryk šį puslapį per **Safari**')), rich(L('Tap [📤] **Share** → **Add to Home Screen**', 'Bakstelėk [📤] **Bendrinti** → **Pridėti prie pradžios ekrano**'))];
   }
   if (browser === 'samsung')
-    return lt
-      ? [<>Bakstelėk meniu <B>≡</B> apačioje dešinėje</>, <>Pasirink <B>Pridėti puslapį prie</B> → <B>Pradžios ekranas</B> (arba <B>Įdiegti</B>, jei matai)</>, openFromHome]
-      : [<>Tap the menu <B>≡</B> at the bottom right</>, <>Choose <B>Add page to</B> → <B>Home screen</B> (or <B>Install</B> if you see it)</>, openFromHome];
-  if (browser === 'firefox')
-    return lt
-      ? [<>Bakstelėk meniu <I name="⋮" /></>, <>Pasirink <B>Įdiegti</B> arba <B>Pridėti prie pradžios ekrano</B></>]
-      : [<>Tap the menu <I name="⋮" /></>, <>Choose <B>Install</B> or <B>Add to Home screen</B></>];
-  return lt
-    ? [<>Atidaryk naršyklės meniu <I name="⋮" /> viršuje dešinėje</>, <>Bakstelėk <B>Įdiegti programą</B> arba <B>Pridėti prie pradžios ekrano</B></>, openFromHome]
-    : [<>Open the browser menu <I name="⋮" /> at the top right</>, <>Tap <B>Install app</B> or <B>Add to Home screen</B></>, openFromHome];
+    return [
+      rich(L('Tap the menu **≡** at the bottom right', 'Bakstelėk meniu **≡** apačioje dešinėje')),
+      rich(L('Choose **Add page to** → **Home screen** (or **Install** if you see it)', 'Pasirink **Pridėti puslapį prie** → **Pradžios ekranas** (arba **Įdiegti**, jei matai)')),
+      openFromHome,
+    ];
+  if (browser === 'firefox') return [rich(L('Tap the menu [⋮]', 'Bakstelėk meniu [⋮]')), rich(L('Choose **Install** or **Add to Home screen**', 'Pasirink **Įdiegti** arba **Pridėti prie pradžios ekrano**'))];
+  return [
+    rich(L('Open the browser menu [⋮] at the top right', 'Atidaryk naršyklės meniu [⋮] viršuje dešinėje')),
+    rich(L('Tap **Install app** or **Add to Home screen**', 'Bakstelėk **Įdiegti programą** arba **Pridėti prie pradžios ekrano**')),
+    openFromHome,
+  ];
 }

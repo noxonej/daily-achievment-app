@@ -1,0 +1,200 @@
+0§Impossible d’enregistrer sur ce téléphone.
+1§Le stockage est plein. Tes modifications fonctionnent pour l’instant, mais exporte une sauvegarde dans Réglages → Données et libère un peu d’espace.
+2§Compte sur cet appareil
+3§Verrouillage PIN activé
+4§Pas de verrouillage PIN
+5§depuis
+6§Modifier ou retirer le verrouillage PIN
+7§Verrouiller avec un PIN
+8§Se souvenir de moi sur cet appareil
+9§Désactivé = demander le PIN à chaque ouverture de l’appli
+10§Changer de compte ou se déconnecter
+11§Ta progression est sauvegardée sur Google. Sur un nouveau téléphone, touche Continuer avec Google pour la récupérer.
+12§Supprimer ce compte
+13§Supprimer mes données cloud
+14§Supprimer tes données cloud ?
+15§Cela supprime tout ce que Squzo a enregistré dans le cloud : ta sauvegarde, ton profil et code d’ami, tes amis, les demandes, l’activité partagée, les encouragements, les entrées du classement, le planning des notifications et la boîte des pas, ainsi que ta connexion au cloud Squzo. Tes amis ne te verront plus. Si la motivation quotidienne reste activée, ce téléphone enregistre un nouveau planning de notifications (désactive-la dans Réglages → Notifications). Ce qui est sur ce téléphone reste. Ta copie sur Google Drive reste aussi (supprime-la dans Google Drive → Paramètres → Gérer les applications). C’est irréversible.
+16§Supprimer les données cloud
+17§C’est fait. Tes données cloud sont supprimées et ce téléphone est déconnecté de Google.
+18§Un problème est survenu. Réessaie.
+19§Cela retire le compte avec toutes ses quêtes, son plan, son argent et son personnage de ce téléphone. Exporte d’abord une sauvegarde si tu pourrais la vouloir plus tard. C’est irréversible.
+20§Supprimer définitivement
+21§Modifier le verrouillage PIN
+22§Verrouillage (empêche les autres d’ouvrir ton compte sur ce téléphone). Il ne chiffre pas tes données.
+23§Nouveau PIN
+24§Répète le nouveau PIN
+25§Les PIN ne correspondent pas.
+26§Enregistrer le PIN
+27§Retirer le PIN
+28§Un problème est survenu
+29§Tes données sont en sécurité. Elles sont toujours sur ce téléphone. Recharger règle généralement le problème.
+30§Recharger
+31§Échec de la connexion Google.
+32§Retour
+33§Enregistre ta progression dans un compte
+34§Ajouter un compte
+35§Crée ton compte
+36§Tes quêtes, ton plan, ton argent et ton personnage y passent. Rien n’est perdu.
+37§Planifie ta semaine, crée des habitudes, fais grandir ton argent et monte de niveau chaque jour.
+38§Ton prénom
+39§Prénom ou pseudo
+40§Empêche les autres d’ouvrir ton compte sur ce téléphone.
+41§PIN à 4 chiffres
+42§Répète le PIN
+43§Créer le compte
+44§ou
+45§Ton compte est enregistré sur cet appareil.
+46§Tu as déjà un compte ? Continue avec Google pour le récupérer.
+47§Qui utilise l’appli ?
+48§Ajouter un compte
+49§PIN oublié ?
+50§Le PIN ne peut pas être récupéré. Tu peux retirer ce compte de ce téléphone et recommencer. Si tu as exporté une sauvegarde, tu pourras ensuite l’importer dans un nouveau compte.
+51§Retirer le compte de {0} de ce téléphone
+52§Réessayer
+53§Salut
+54§Saisis ton PIN
+55§Oublié ?
+56§Effacer un chiffre
+57§Changer de compte
+58§GO !
+59§Dernière sauvegarde
+60§Cloud (Google) :
+61§Fichier de sauvegarde :
+62§⚠ La sauvegarde cloud s’est arrêtée {0} : tes données sont trop volumineuses ({1} Ko, la limite est d’environ 880 Ko).
+63§Enregistre un fichier de sauvegarde dans Avancé ci-dessous. Supprimer d’anciennes pages du journal ou des notes le rend plus léger.
+64§✓ Ce téléphone garde les données de Squzo même quand l’espace manque.
+65§Ce navigateur ne peut pas garantir de garder les données pour toujours. Fais une sauvegarde.
+66§Vérification : ce téléphone garde-t-il les données de Squzo…
+67§Respirer
+68§Fermer
+69§Bien joué
+70§Prêt ?
+71§Inspire sur 4, retiens sur 4, expire sur 6. Respirer lentement calme ton corps en une minute environ.
+72§Durée
+73§min
+74§Démarrer
+75§Arrêter
+76§{0} {0|minute calme ajoutée|minutes calmes ajoutées} à ton temps de concentration. Utilise-le avant un contrôle, avant de dormir ou quand tu es stressé.
+77§Terminé
+78§Objectif atteint
+79§Succès débloqué
+80§Roue des prix
+81§Maison, meubles, voitures
+82§Tenues et style
+83§Tes propres récompenses
+84§Boucliers de série
+85§meuble
+86§véhicule
+87§maison
+88§Tes pièces
+89§Environ {0} par jour ces derniers temps
+90§Termine une quête pour commencer à gagner
+91§Comment tu gagnes
+92§Chaque XP d’une quête vaut 1 pièce.
+93§Les coffres, la récompense quotidienne et les invitations donnent des pièces bonus.
+94§Les preuves et les bonnes réponses donnent tout l’XP. Répéter la même activité ne donne rien.
+95§Des quêtes
+96§Pièces bonus
+97§Où elles sont passées
+98§Rien de dépensé pour l’instant.
+99§Vendu ou donné
+100§Donné : {0}
+101§Vendu : {0}
+102§Ce que tu peux acheter
+103§{0} articles de la boutique du Monde sont à ta portée en ce moment.
+104§Rien à ta portée pour l’instant. Continue !
+105§Prochain objectif
+106§S’ouvre au LV {0}.
+107§Environ {0} {0|jour|jours} de pièces à ton rythme.
+108§Gagne quelques jours d’affilée pour voir combien de temps il faut.
+109§Les pièces sont des points de jeu. Ce n’est pas de l’argent réel et elles ne peuvent pas être encaissées. Ton argent réel (revenus, dépenses, économies) vit dans l’onglet Argent et ne se mélange jamais aux pièces.
+110§Ouvrir la boîte du jour
+111§Boîte du jour
+112§Chances de la boîte
+113§Passer
+114§Mythique · exclusif à la boîte du jour
+115§Le porter
+116§Récupérer
+117§Reviens demain pour une autre boîte.
+118§+{0} pièces
+119§Ce qu’il y a dans la boîte
+120§La boîte est gratuite : elle s’ouvre une fois par jour après que tu as terminé une quête toi-même. Elle n’est jamais vendue. Voici les vraies chances :
+121§Cosmétique mythique
+122§Note du jour
+123§Tout ce que tu as en tête, sans quête, juste une note pour ton futur toi.
+124§{0} débloqué : récupère-le gratuitement dans le Monde.
+125§Pourquoi c’est important :
+126§Lis-la aujourd’hui. Une nouvelle carte demain.
+127§Compris
+128§Affiche du tableau périodique
+129§Carte du jour
+130§À ton bureau
+131§Curiosités
+132§Chaque jour, un petit objet est caché sur ton sol. Approche-toi pour le ramasser (+{0} pièces). Types trouvés : {1}/{2}.
+133§Cabinet de curiosités
+134§Carte du ciel (rare)
+135§Globe d’explorateur
+136§Cette partie n’a pas pu se charger.
+137§Tes données sont en sécurité. Le problème vient peut-être de la connexion ou des données du serveur.
+138§Session de concentration terminée
+139§Concentration
+140§{0} min de concentration aujourd’hui
+141§Beau travail !
+142§{0} minutes de concentration{1}. Lève-toi, bois de l’eau, repose tes yeux 5 minutes.
+143§Encore un tour
+144§Sur quoi te concentres-tu ?
+145§Reste dessus
+146§Si tu t’arrêtes plus tôt, les minutes faites comptent quand même.
+147§Ajoute des amis et affronte-les cette semaine
+148§Amis
+149§Lire 12 livres
+150§Environ un livre par mois.
+151§Faire du sport 150 fois
+152§Environ 3 fois par semaine. Note chaque séance et reçois des conseils pour ton sport.
+153§Apprendre une compétence bien payée
+154§Code, IA, montage vidéo, vente... des compétences pour lesquelles on paie.
+155§Apprendre une compétence artistique
+156§Dessin, musique, photo, animation. Une séance à la fois.
+157§Courir 100 km
+158§Ajoute chaque course jusqu’à atteindre 100.
+159§Apprendre 500 nouveaux mots
+160§Dans une langue que tu veux parler.
+161§50 séances de salle
+162§Environ une par semaine pendant un an.
+163§Économiser mes 1 000 premiers
+164§Compte chaque tranche de 10 mise de côté.
+165§Sutaupyti pirmus 1 000
+166§30 jours sans malbouffe
+167§D’affilée ou non, chaque jour sain compte.
+168§Apprendre un morceau à la guitare
+169§Des séances d’entraînement jusqu’à savoir le jouer.
+170§Cuisiner 20 nouveaux plats
+171§Des recettes que tu n’as jamais faites.
+172§Terminer un cours en ligne
+173§Compte chaque leçon terminée.
+174§Méditer 100 jours
+175§Crée une vraie habitude d’esprit calme.
+176§Créer un projet perso
+177§Des heures passées à créer ton propre truc.
+178§Se faire 10 nouveaux amis
+179§De vraies discussions avec de nouvelles personnes.
+180§Faire 500 km à vélo
+181§Chaque sortie compte.
+182§Visiter 3 nouveaux endroits
+183§Des villes, villages ou pays où tu n’es jamais allé.
+184§Aplankyti 3 naujas vietas
+185§Modifier l’objectif
+186§Nouvel objectif à long terme
+187§Choisis-en un ou crée le tien
+188§Icône
+189§Titre
+190§Description (facultatif)
+191§Pourquoi c’est important pour toi
+192§Cible
+193§Unité
+194§livres, jours...
+195§Fait jusqu’ici
+196§sur
+197§Tu peux le baisser pour corriger une erreur. La progression monte jour après jour avec + ou ton journal.
+198§Période
+199§Enregistrer

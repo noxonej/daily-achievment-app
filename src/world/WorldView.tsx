@@ -1,5 +1,5 @@
 import { PageHeader } from '../components/PageHeader';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { PerkBadge } from '../components/PerkChip';
 import { TIER_META, decorPerk, decorTier, tierLabel } from '../lib/perks';
 import './world.css';
@@ -170,7 +170,7 @@ function CollectionStrip({ onOpen }: { onOpen: (s: 'room' | 'garage' | 'homes') 
             key={c.id}
             onClick={() => onOpen(go[c.id])}
             className={`collect-chip shrink-0 min-w-[92px] rounded-2xl px-3 py-2 text-left ${c.id === 'event' ? 'collect-chip-event' : 'bg-white/[0.045]'}`}
-            aria-label={L(`${c.label}: ${c.owned} of ${c.total} owned`, `${c.label}: turima ${c.owned} iš ${c.total}`)}
+            aria-label={Lf(`${c.label}: ${c.owned} of ${c.total} owned`, `${c.label}: turima ${c.owned} iš ${c.total}`, '{0}: {1} of {2} owned', [c.label, c.owned, c.total])}
           >
             <span className="block text-[11px] font-semibold text-slate-400 leading-none">{c.label}</span>
             <span className="mt-1 flex items-baseline gap-0.5">
@@ -426,7 +426,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
             </>
           ) : (
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[13px] text-slate-300 leading-snug">{L(`Tap a decoration to move it. Add more from the list below (${layout.length}/${MAX_PLACED}).`, `Bakstelėk dekoraciją, kad ją perkeltum. Daugiau pridėk iš sąrašo žemiau (${layout.length}/${MAX_PLACED}).`)}</p>
+              <p className="text-[13px] text-slate-300 leading-snug">{Lf(`Tap a decoration to move it. Add more from the list below (${layout.length}/${MAX_PLACED}).`, `Bakstelėk dekoraciją, kad ją perkeltum. Daugiau pridėk iš sąrašo žemiau (${layout.length}/${MAX_PLACED}).`, 'Tap a decoration to move it. Add more from the list below ({0}/{1}).', [layout.length, MAX_PLACED])}</p>
               <button onClick={() => setDecorating(false)} className="shrink-0 rounded-full bg-amber-500 px-4 py-2 text-[13px] font-bold text-[#fff]">
                 {L('Done', 'Baigta')}
               </button>

@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { stepCounter } from '../lib/stepCounter';
 import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import type { QuestMeasure } from '../lib/types';
@@ -115,7 +115,7 @@ export function MeasureQuestCard({
           <span className="shrink-0 flex items-center gap-1.5">
             <span className={`text-xs font-bold tabular-nums ${completed ? 'text-emerald-300' : 'text-slate-400'}`}>{Math.floor(pct)}%</span>
             {/* Down here, the settings button no longer squeezes the quest's name on small phones. */}
-            {!quest.gen && <button onClick={() => setAdjusting(true)} aria-label={L(`Adjust ${quest.title}`, `Keisti: ${questTitle(quest)}`)} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
+            {!quest.gen && <button onClick={() => setAdjusting(true)} aria-label={Lf(`Adjust ${quest.title}`, `Keisti: ${questTitle(quest)}`, 'Adjust {0}', [quest.title])} className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-white/10">
               <Icon name="⚙" size={16} />
             </button>}
           </span>
@@ -188,8 +188,8 @@ export function MeasureQuestCard({
               inputMode={meta.decimals ? 'decimal' : 'numeric'}
               value={entry}
               onChange={(e) => setEntry(e.target.value)}
-              placeholder={m.unit === 'steps' ? L("Today's total", 'Šiandien iš viso') : m.unit === 'km' ? L('Add km', 'Pridėk km') : L(`Add ${meta.label}`, `Pridėk (${unitName(m.unit)})`)}
-              aria-label={m.unit === 'steps' ? L("Today's step total", 'Šiandienos žingsnių skaičius') : L(`Add ${meta.label}`, `Pridėk (${unitName(m.unit)})`)}
+              placeholder={m.unit === 'steps' ? L("Today's total", 'Šiandien iš viso') : m.unit === 'km' ? L('Add km', 'Pridėk km') : Lf(`Add ${meta.label}`, `Pridėk (${unitName(m.unit)})`, 'Add {0}', [meta.label])}
+              aria-label={m.unit === 'steps' ? L("Today's step total", 'Šiandienos žingsnių skaičius') : Lf(`Add ${meta.label}`, `Pridėk (${unitName(m.unit)})`, 'Add {0}', [meta.label])}
               className="flex-1 min-w-0 rounded-lg bg-black/20 border border-white/10 px-3 h-9 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60"
             />
             <button type="submit" disabled={!entry || !(entryNum >= 0)} className="shrink-0 rounded-lg bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white text-sm font-bold px-3">
@@ -208,7 +208,7 @@ export function MeasureQuestCard({
           <p className="flex-1 min-w-0 text-[11px] text-slate-400 leading-snug" aria-live="polite">
             {motionNote ||
               (synced
-                ? L(`Apple Health: ${fmt(synced.steps)} at ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}${counting ? ' · counting while open' : ''}`, `Apple Health: ${fmt(synced.steps)}, ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}${counting ? ' · skaičiuoja, kol atidaryta' : ''}`)
+                ? Lf(`Apple Health: ${fmt(synced.steps)} at ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}`, `Apple Health: ${fmt(synced.steps)}, ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}`, 'Apple Health: {0} at {1}', [fmt(synced.steps), new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })]) + (counting ? ` · ${L('counting while open', 'skaičiuoja, kol atidaryta')}` : '')
                 : stepStatus === 'counting'
                   ? L('Counting by itself while the app is open.', 'Skaičiuoja pats, kol programėlė atidaryta.')
                   : stepStatus === 'needs-tap'

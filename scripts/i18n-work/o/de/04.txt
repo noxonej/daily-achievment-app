@@ -1,0 +1,200 @@
+800§Meine Woche auf Squzo
+801§Bild gespeichert. Poste es in deine Story!
+802§Teilen hat nicht geklappt.
+803§Fotonachweis
+804§Verbinde dich zuerst mit Google (Du → Freunde).
+805§Neu aufnehmen
+806§Wird gepostet…
+807§Für Tag {0} posten
+808§Heutiges Foto hinzufügen
+809§Letzte 7 Tage
+810§Lädt…
+811§Noch keine Fotos.
+812§{0}, Tag {1}
+813§Tag
+814§Mein Foto löschen
+815§Favorit
+816§Ein Tausch pro Tag
+817§Tauschen
+818§Alle Bonus-Challenges geschafft. Morgen gibt’s neue.
+819§Bonus-Challenges: {0} von {1} · extra XP
+820§Lieblings-Questtyp
+821§Dieser Typ kommt öfter, etwa 4 Tage pro Woche, nie zweimal hintereinander dieselbe Quest. An den anderen Tagen pausiert er, damit es frisch bleibt. Wenn du die heutigen Challenges noch nicht angefangen hast, ändern sie sich sofort.
+822§Kein Favorit
+823§Wochen- und Monats-Challenges
+824§Letzte Woche
+825§Diese Woche
+826§Dieser Monat
+827§Abgeholt
+828§+{0} XP abholen
+829§Noch {0}
+830§Eine letzte Sache
+831§ein XP-Boost ×2
+832§ein Münz-Boost ×2
+833§Frohe Weihnachten
+834§Adventskalender
+835§Weihnachten in deiner Welt
+836§Weihnachts-Items
+837§nächstes Jahr wieder da
+838§Es ist in deinem Zimmer: ansehen
+839§Das nächste Türchen öffnet sich morgen.
+840§Das heutige Türchen ist bereit
+841§Tippe darauf, um es zu öffnen.
+842§Schaff eine Quest, um Türchen {0} zu öffnen
+843§Ein Türchen pro Tag. Nachweis-Quests brauchen ihren Nachweis.
+844§1.
+845§2.
+846§3.
+847§{0}.
+848§Wochen-Challenge
+849§Gewonnene Wochen
+850§Wer diese Woche die meisten Quests schafft, gewinnt
+851§Wochen-XP (Quest-Anzahl erscheint, sobald die Server-Prüfung an ist)
+852§Verbleibende Zeit diese Woche
+853§Aktualisieren
+854§Top 3
+855§Du
+856§Du bist auf Platz 1. Weiter so!
+857§Du bist #{0}. Noch {1} {1|Quest|Quests}, um {2} zu überholen.
+858§Du bist #{0}. Noch {1} XP, um {2} zu überholen.
+859§Du bist #{0}. Schaff eine Quest, um aufzusteigen.
+860§{0} besuchen
+861§{0} (du)
+862§Sieger der letzten Woche
+863§{0} hoch
+864§{0} runter
+865§Quests
+866§Optionen für {0}
+867§Füge einen Freund mit seinem Code hinzu oder tippe auf Einladen und schick ihm deinen Link.
+868§Preise: 1. {0} XP + 2× XP-Boost, 2. {1} XP, 3. {2} XP. Braucht 3 Spieler mit 3+ Quests. Ergebnisse am Montag um {3}.
+869§Du hast letzte Woche gewonnen!
+870§Letzte Woche warst du {0}
+871§{0} · {1} Spieler
+872§ · kein Preis: braucht 3 Spieler mit 3+ Quests und 5 von dir
+873§{0} XP + 2× XP-Boost abholen
+874§{0} XP abholen
+875§Preis abgeholt ✓
+876§Frühere Wochen
+877§{0} von {1}
+878§Nicht platziert
+879§heute
+880§morgen
+881§in {0} Tagen
+882§kaum genutzt
+883§· nächste
+884§Abo-Rechner
+885§Check-up
+886§Pro Monat
+887§Pro Jahr
+888§Pro Tag
+889§Du nutzt kaum
+890§. Kündige und spare
+891§im Jahr
+892§Mach einen 30-Sekunden-Check: Welche nutzt du wirklich?
+893§Füge dein erstes Abo hinzu, um zu sehen, was sie wirklich kosten
+894§Rechnungen
+895§im Monat ·
+896§Handyvertrag, Busticket, Miete… Dinge, die du zahlen musst.
+897§{0} bearbeiten
+898§Abo hinzufügen
+899§Rechnung hinzufügen
+900§z. B. Handyvertrag
+901§Wie oft
+902§Jede Woche
+903§Jedes Jahr
+904§Jeden Monat
+905§Bezahlt am
+906§Bezahlt am Tag
+907§Tag
+908§Monat
+909§Art
+910§im Monat.
+911§im Jahr.
+912§{0} entfernt
+913§Ausgegeben im
+914§als um diese Zeit im letzten Monat
+915§Sonstiges
+916§Abo-Check-up
+917§Sei ehrlich: Hast du es im letzten Monat wirklich genutzt?
+918§Nutzt du {0}?
+919§Ich nutze es
+920§Fast nie
+921§Kündige dort, wo du zahlst (App Store, Website), und entferne es dann hier.
+922§Gekündigt
+923§Du könntest sparen
+924§Stattdessen investiert, wächst das auf etwa
+925§in 10 Jahren.
+926§Markiere die, die du kaum nutzt, um zu sehen, was du sparen würdest.
+927§Gib jedem
+928§einen Job, bevor du ihn ausgibst.
+929§Bearbeiten
+930§Zuweisen
+931§Zu viel zugewiesen
+932§Bereit zum Zuweisen
+933§Basierend auf deinem aktuellen Ausgabegeld. Leg dein Monatsgeld in „Dein Geldplan“ fest, um jeden Monat zu budgetieren.
+934§· von
+935§etwa
+936§pro Tag für die
+937§verbleibenden Tage
+938§Mein Geld in Umschläge aufteilen
+939§Irgendwo zu viel ausgegeben? Kein Problem: Verschieb Geld aus einem anderen Umschlag mit Bearbeiten. Pläne ändern sich, wichtig ist, bewusst zu entscheiden.
+940§Gib deinem Geld einen Job
+941§Zu viel zugewiesen
+942§Aus meinen Tageslimits
+943§Gleichmäßig aufteilen
+944§Budget speichern
+945§Mein Bargeld zählen
+946§Summe
+947§zeigt
+948§Notizen
+949§Speichern in
+950§Füge zuerst ein Ausgabekonto hinzu
+951§Deine Anlagen
+952§%) seit dem Kauf
+953§% deines ganzen Geldes
+954§So sind deine Anlagen verteilt
+955§Von dir eingegebene Preise
+956§ · tippe auf eine, um den Preis zu aktualisieren
+957§+ Anlage hinzufügen
+958§So ist deine Krypto verteilt
+959§Wisse das, bevor du investierst
+960§Anlage hinzufügen
+961§Anlageart
+962§Coins suchen
+963§Coin
+964§z. B. der Name des Fonds oder der Firma
+965§z. B. Goldmünze
+966§z. B. der Name des Coins
+967§z. B. Pokémon-Karten
+968§Bruchteile sind okay, z. B. 0.0025
+969§Prüf es in deiner Banking- oder Börsen-App und aktualisiere es hier ab und zu.
+970§Was du insgesamt bezahlt hast (optional)
+971§Wird genutzt, um Gewinn oder Verlust zu zeigen
+972§Wert etwa
+973§Ein Stablecoin: soll bei etwa 1 US-Dollar bleiben.
+974§Dein Geldplan
+975§Aus
+976§im Monat und deinem Wochenplan
+977§Modus · ändern
+978§im Monat
+979§Ausgeben
+980§pro Woche
+981§Diese Woche, Tag für Tag
+982§Ausgabeplan pro Tag
+983§: ein ruhiger Tag, gut zum Sparen.
+984§am {0}
+985§: leg ein bisschen für ein Geschenk zur Seite.
+986§Tageslimit aktualisiert ✓
+987§Verschiebe den „Sparen“-Teil an dem Tag aufs Sparkonto, an dem du dein Geld bekommst.
+988§Mein Geld planen
+989§Hol dir einen einfachen Plan: was du sparst und wie viel du jeden Tag ausgeben kannst.
+990§Geld, das ich pro Monat bekomme
+991§Woher es kommt
+992§Taschengeld
+993§Gehalt / Job
+994§% davon
+995§Sparquote
+996§Mit Taschengeld sind 30 % sparen eine super Gewohnheit.
+997§Die 50/30/20-Regel spart 20 %.
+998§Meinen Plan erstellen
+999§Allgemeine Finanzbildung, keine Finanzberatung für deine Situation.

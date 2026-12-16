@@ -1,0 +1,122 @@
+3478§¡3 días dentro! Desbloqueaste la gorra exclusiva del escuadrón.
+3479§{0} se quedó 3 días: ¡+{1} monedas para ti!
+3480§Riqueza
+3481§Bronce
+3482§Plata
+3483§Oro
+3484§Platino
+3485§Diamante
+3486§Leyenda
+3487§Apunta cada gasto durante una semana
+3488§Toca «He gastado dinero» cada vez que compres algo, aunque sea pequeño. Tras una semana verás exactamente a dónde va tu dinero. La mayoría se sorprende.
+3489§Por encima de tu límite {0} de los últimos 7 días
+3490§O el límite es demasiado justo o el gasto ha subido. Elige una: recorta una categoría de la que puedas prescindir o sube el límite a algo honesto que de verdad puedas cumplir.
+3491§Por debajo de tu límite toda la semana
+3492§Buena disciplina. Podrías ahorrar la diferencia: a este ritmo son unos {0} a la semana que no necesitabas.
+3493§El {0} % de tu gasto es {1}
+3494§una categoría
+3495§Son {0} en 30 días. Recortarlo una cuarta parte liberaría unos {1} al mes, o {2} al año.
+3496§Las compras pequeñas de esta semana ({0}) sumaron {1}
+3497§Las cosas pequeñas (snacks, bebidas, apps) son las más fáciles de recortar porque apenas las notas. Prueba un día «sin compras pequeñas» dos veces por semana.
+3498§Facturas y suscripciones: {0} al mes
+3499§Son {0} al año. Repásalas una vez: cancela lo que no usaste el último mes. Siempre puedes volver a suscribirte.
+3500§Cada vez que entre dinero, pasa un 10–20 % al ahorro antes de gastar nada. Con {0} ahora, el 10 % son {1}.
+3501§Crea un colchón de seguridad
+3502§Apunta a unos 3 meses de gastos ahorrados ({0} en tu caso). Convierte las emergencias en problemas pequeños en vez de grandes.
+3503§Dale un trabajo a tus ahorros
+3504§El dinero ahorrado «para nada» se gasta. Añade una meta (un coche, un portátil, un viaje) y ahorrarás más rápido porque la ves crecer.
+3505§{0} ({1}) se cobra hoy
+3506§{0} ({1}) se cobra mañana
+3507§{0} ({1}) se cobra en {2} {2|día|días}
+3508§Deja esa cantidad en tu dinero para gastos para que no te pille por sorpresa.
+3509§{0}: unos {1} con {2} a la semana
+3510§Ahorrar {0} más a la semana te lleva {1} semanas antes. Unos trabajillos o saltarte una compra a la semana lo consiguen.
+3511§Haz un plan de dinero
+3512§Dile a la app cuánto recibes al mes (Resumen → Planificar mi dinero). Calcula cuánto ahorrar y cuánto puedes gastar cada día, según tu semana.
+3513§El {0} % de tu dinero está en cripto
+3514§Las cripto pueden caer un 50 % o más en pocos meses. Una regla común: que sean una porción pequeña (5–10 %) de lo que tienes, y solo dinero que podrías perder sin que duela.
+3515§Tus ahorros podrían estar trabajando
+3516§Cuando tengas el colchón de seguridad, el dinero para 5+ años puede ir a un fondo indexado de bajo coste. El tiempo es tu mayor ventaja cuando eres joven.
+3517§Eres tú contra ti.
+3518§Tu yo del futuro te está mirando.
+3519§Pasos pequeños hoy.
+3520§No rompas las promesas que te hiciste.
+3521§La disciplina gana a la motivación.
+3522§Nadie va a venir a hacerlo por ti.
+3523§Un uno por ciento mejor.
+3524§Lo difícil primero.
+3525§¿Con el móvil en la mano de todos modos?
+3526§Ser del montón es fácil.
+3527§Haz que sea un día del que estés orgulloso.
+3528§Progreso, no perfección.
+3529§Los sentimientos siguen a las acciones.
+3530§Las pequeñas victorias suman.
+3531§Gana la mañana, gana el día.
+3532§Mantén viva la racha.
+3533§Construye la vida que quieres.
+3534§Hoy es un buen día para empezar.
+3535§Los campeones se hacen cuando nadie mira.
+3536§Decisiones difíciles, vida fácil.
+3537§Estar listo es un mito.
+3538§Tus metas no se toman días libres.
+3539§Gánate el descanso.
+3540§Las pruebas valen más que las promesas.
+3541§No esperes a estar motivado.
+3542§La comodidad está bien. Crecer está mejor.
+3543§Sé la persona que dijiste que serías.
+3544§Ya has hecho cosas difíciles antes.
+3545§El mejor momento fue ayer.
+3546§Cada repetición cuenta.
+3547§Sigue con hambre.
+3548§Aparece, incluso en los días aburridos.
+3549§No cambies lo que más quieres
+3550§Cumple la promesa.
+3551§Menos scroll, más vida.
+3552§Tú contra el de ayer.
+3553§Un repaso rápido.
+3554§Poco a poco.
+3555§Haz que tu yo del futuro esté orgulloso.
+3556§Ningún día en cero.
+3557§Tu Mundo te espera.
+3558§La constancia es un superpoder.
+3559§Bebe algo de agua.
+3560§Recuerda por qué empezaste.
+3561§Suma otra victoria.
+3562§Céntrate en el siguiente paso.
+3563§🔥 {n} días. Que no se acabe esta noche.
+3564§Tu racha de {n} días te necesita.
+3565§{n} días de trabajo.
+3566§Aún hay tiempo.
+3567§Sí, ya sabía que no lo harías.
+3568§Lo suponía.
+3569§Zona de confort: 1. Tú: 0.
+3570§Tu sofá gana hoy.
+3571§¿Todavía nada?
+3572§No es para débiles.
+3573§Esperaré.
+3574§Vienu procentu geriau.
+3575§Pirma sunkiausia.
+3576§Telefonas vis tiek rankoje?
+3577§Progresas, ne tobulumas.
+3578§Jausmai seka veiksmus.
+3579§Tavo tikslai neatostogauja.
+3580§Nelauk motyvacijos.
+3581§Patogu gerai. Augti geriau.
+3582§Geriausias metas buvo vakar.
+3583§Kiekvienas kartojimas svarbus.
+3584§Greitas pasitikrinimas.
+3585§Tavo Pasaulis laukia.
+3586§Pastovumas yra supergalia.
+3587§Atsigerk vandens.
+3588§{n} d. darbo.
+3589§Dar yra laiko.
+3590§Taip ir maniau.
+3591§Komforto zona: 1. Tu: 0.
+3592§Vis dar nieko?
+3593§Ne silpniems.
+3594§Común
+3595§Poco común
+3596§Raro
+3597§Épico
+3598§Legendario
+3599§Mítico

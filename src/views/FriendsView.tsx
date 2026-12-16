@@ -31,7 +31,7 @@ import { Modal } from '../components/Modal';
 import { ShowcaseEditor, VisitShowcase } from '../components/ShowcaseView';
 import { WeeklyBoard } from '../components/friends/WeeklyBoard';
 import type { Character, Sharing } from '../lib/types';
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 
 function lookOf(p: { look?: string } | undefined): Character {
   return parseLook(p?.look);
@@ -40,10 +40,10 @@ function lookOf(p: { look?: string } | undefined): Character {
 export function timeAgo(at: number): string {
   const m = Math.round((Date.now() - at) / 60000);
   if (m < 1) return L('now', 'dabar');
-  if (m < 60) return L(`${m}m`, `${m} min.`);
+  if (m < 60) return Lf(`${m}m`, `${m} min.`, '{0}m', [m]);
   const h = Math.round(m / 60);
-  if (h < 24) return L(`${h}h`, `${h} val.`);
-  return L(`${Math.round(h / 24)}d`, `${Math.round(h / 24)} d.`);
+  if (h < 24) return Lf(`${h}h`, `${h} val.`, '{0}h', [h]);
+  return Lf(`${Math.round(h / 24)}d`, `${Math.round(h / 24)} d.`, '{0}d', [Math.round(h / 24)]);
 }
 
 /** Friends: your code, requests, this week's leaderboard and what your friends got done. */
@@ -275,10 +275,10 @@ function Connected() {
           </p>
           {f.rarity && f.rarity.players >= 2 && (
             <p className="text-xs text-slate-400 mt-0.5">
-              {L(`${f.rarity.players} players on Squzo.`, `${f.rarity.players} ${Lp(f.rarity.players, ['player', 'players'], ['žaidėjas', 'žaidėjai', 'žaidėjų'])} Squzo.`)}{' '}
+              {Lf(`${f.rarity.players} players on Squzo.`, `${f.rarity.players} ${Lp(f.rarity.players, ['player', 'players'], ['žaidėjas', 'žaidėjai', 'žaidėjų'])} Squzo.`, '{0} players on Squzo.', [f.rarity.players])}{' '}
               {f.rarity.players >= 20
-                ? L(`Your rank: top ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))}% (real numbers).`, `Tavo vieta: geriausi ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))} % (tikri skaičiai).`)
-                : L(`${f.rarity.atOrAbove} of them are at your rank or higher.`, `${f.rarity.atOrAbove} iš jų yra tavo vietoje arba aukščiau.`)}
+                ? Lf(`Your rank: top ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))}% (real numbers).`, `Tavo vieta: geriausi ${Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))} % (tikri skaičiai).`, 'Your rank: top {0}% (real numbers).', [Math.max(1, Math.round((f.rarity.atOrAbove / f.rarity.players) * 100))])
+                : Lf(`${f.rarity.atOrAbove} of them are at your rank or higher.`, `${f.rarity.atOrAbove} iš jų yra tavo vietoje arba aukščiau.`, '{0} of them are at your rank or higher.', [f.rarity.atOrAbove])}
             </p>
           )}
         </div>
@@ -450,7 +450,7 @@ export function FeedRow({ item, who, compact }: { item: ActivityItem; who?: Frie
         <span className={`block text-sm text-slate-200 ${compact ? 'truncate' : ''}`}>
           <b className="text-white">{who?.name ?? 'Friend'}</b> {item.text.charAt(0).toLowerCase() + item.text.slice(1)}
         </span>
-        <span className="block text-[11px] text-slate-500">{L(`${timeAgo(item.at)} ago`, `prieš ${timeAgo(item.at)}`)}</span>
+        <span className="block text-[11px] text-slate-500">{Lf(`${timeAgo(item.at)} ago`, `prieš ${timeAgo(item.at)}`, '{0} ago', [timeAgo(item.at)])}</span>
       </span>
       {!compact && (
         <button

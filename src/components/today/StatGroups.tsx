@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { STATS, STAT_IDS, type StatId } from '../../lib/irlStats';
-import { L, isLt } from '../../lib/lang';
+import { L, Lf, L2 } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { contentText } from '../../lib/contentText';
 import { CAT_META, GEN_CATEGORY } from '../../lib/questGen';
@@ -74,7 +74,7 @@ const KEY = 'squzo-today-groups';
 export function catLabel(cat: string): string {
   if (cat === 'Wildcard') return L('Discover', 'Atradimai');
   const gen = (Object.keys(GEN_CATEGORY) as QCat[]).find((k) => GEN_CATEGORY[k] === cat);
-  if (gen) return CAT_META[gen].label[isLt() ? 1 : 0];
+  if (gen) return L(CAT_META[gen].label[0], CAT_META[gen].label[1]);
   return contentText(cat);
 }
 
@@ -140,7 +140,7 @@ function Group({ stat, items, upNext, open: ctl }: { stat: StatId; items: GroupI
     wasDone.current = allDone;
   }, [allDone, ctl, stat]);
   const isOpen = ctl.forced[stat] ?? saved ?? (upNext && !allDone);
-  const name = GROUP_NAME[stat][isLt() ? 1 : 0];
+  const name = L2(GROUP_NAME[stat]);
   const bodyId = `group-${stat}`;
   return (
     <section className={`stat-group ${allDone ? 'is-done' : ''}`} style={{ ['--stat' as string]: s.color }}>
@@ -155,7 +155,7 @@ function Group({ stat, items, upNext, open: ctl }: { stat: StatId; items: GroupI
           </span>
         </span>
         {bonus.length > 0 && core.length > 0 && <span className="stat-group__bonus">+{bonus.length} {L('bonus', 'papild.')}</span>}
-        <span className="stat-group__count" aria-label={L(`${done} of ${total} done`, `Atlikta ${done} iš ${total}`)}>
+        <span className="stat-group__count" aria-label={Lf(`${done} of ${total} done`, `Atlikta ${done} iš ${total}`, '{0} of {1} done', [done, total])}>
           {done}/{total}
         </span>
         <Icon name="▾" size={16} className={`stat-group__chev ${isOpen ? 'is-open' : ''}`} />

@@ -1,0 +1,200 @@
+4000§Das Ziel und sein Topf „{0}“ werden überall entfernt. Die {1} darin gehen zurück zu deinem anderen Geld, also geht nichts verloren.
+4001§Nur das Ziel wird entfernt. Das gesparte Geld bleibt in deinen Ersparnissen.
+4002§Ziel „{0}“ gelöscht
+4003§Tageslimit
+4004§Rechne es für mich aus
+4005§Du hast
+4006§Ausgabengeld. Wie viele Tage, bis du mehr bekommst (Taschengeld, Zahltag)?
+4007§Tage
+4008§/Tag
+4009§{0} pro Tag nutzen und für mich aufteilen
+4010§Wo du es ausgeben kannst, pro Tag
+4011§Symbol für {0} ändern
+4012§Name der Kategorie
+4013§Tageslimit für {0}
+4014§{0} entfernen
+4015§Neue Kategorie
+4016§+ Kategorie hinzufügen
+4017§Tageslimit speichern ({0})
+4018§Geld verschieben
+4019§Wähl zwei verschiedene Orte
+4020§Einen Ort für Geld hinzufügen
+4021§z. B. Bankkarte, Sparschwein, Aktien-App
+4022§Wie viel ist gerade drin?
+4023§Löschen
+4024§Das ist dein einziges Konto. Deine Ausgaben bleiben im Verlauf.
+4025§Es wird aus deiner Gesamtsumme entfernt. Deine Ausgaben bleiben im Verlauf.
+4026§ Das Sparziel, das es nutzt, wird auch entfernt.
+4027§Deine Routine
+4028§Deine Woche, Montag bis Sonntag
+4029§Füg hinzu, was du jeden Tag machst, z. B. 7:00 Aufstehen. Es wiederholt sich jede Woche und du hakst Dinge ab, wenn du sie machst. Für etwas Einmaliges, wie den Zahnarzt, wähl Nur einmal: Dann verschwindet es nach diesem Tag.
+4030§Fang hier an
+4031§Wähl eine fertige Routine
+4032§Schüler, Gym, Nebenjob, Ruhe und mehr. Änder, was du willst.
+4033§Einmaliger Termin
+4034§Erinnerungen
+4035§Routinen
+4036§Start-Routinen
+4037§Wähl die Woche, die am meisten nach dir klingt.
+4038§ „Leere Tage füllen“ fügt sie nur zu {0} hinzu; Tage, die du schon geplant hast, bleiben, wie sie sind.
+4039§Beispiel Montag–Freitag
+4040§Du kannst danach alles bearbeiten, löschen oder ergänzen. Es ist nur ein Startpunkt.
+4041§Woche „{0}“ nutzen
+4042§{0} {0|leeren Tag|leere Tage} füllen
+4043§Deine Woche ist jetzt {0}
+4044§Meine ganze Woche durch {0} ersetzen
+4045§Handy-Wecker (empfohlen)
+4046§Fügt jeden Eintrag mit Uhrzeit als wöchentlich wiederholten Termin mit Alarm zu deinem Handykalender hinzu, damit dein Handy dich erinnert, auch wenn die App zu ist.
+4047§Erinner mich
+4048§zur Uhrzeit
+4049§5 Min vorher
+4050§10 Min vorher
+4051§15 Min vorher
+4052§30 Min vorher
+4053§Füg deinen Einträgen zuerst Uhrzeiten hinzu
+4054§Android: Öffne die heruntergeladene Datei mit Google Kalender oder importier sie auf calendar.google.com → Einstellungen → Importieren.
+4055§Hinweise, solange die App offen ist
+4056§Zeigt eine Erinnerung (und vibriert), wenn die Zeit eines Eintrags kommt, solange die App auf deinem Bildschirm offen ist.
+4057§Benachrichtigungen sind in deinen Browsereinstellungen blockiert, daher siehst du nur das Pop-up in der App.
+4058§Noch nichts geplant
+4059§Kopieren nach…
+4060§Leeren
+4061§Füg eine Uhrzeit hinzu und was du machst, z. B.
+4062§7:00 Aufstehen
+4063§dann
+4064§7:15 Meditation
+4065§Tag leeren
+4066§Als nicht erledigt markieren
+4067§Als erledigt markieren
+4068§Tippen zum Bearbeiten
+4069§Jederzeit
+4070§Nur einmal
+4071§Was
+4072§Nur am
+4073§Notiz (optional), z. B. Adresse oder was mitnehmen
+4074§Notiz
+4075§Keine Uhrzeit
+4076§Uhrzeit (optional)
+4077§Etwas hinzufügen…
+4078§Wiederholen
+4079§Jede Woche
+4080§+ Farbe
+4081§Datum
+4082§Wochentage
+4083§Wochenende
+4084§Jeden Tag
+4085§{0} kopieren nach…
+4086§Fügt die Einträge von {0} zu den gewählten Tagen hinzu. Was schon da ist, bleibt, und exakte Duplikate werden übersprungen.
+4087§Wähl mindestens einen Tag
+4088§Auf {0} {0|Tag|Tage} kopieren
+4089§Bearbeiten →
+4090§Demnächst
+4091§Noch nichts. Füg Dinge hinzu wie
+4092§Zahnarzt, Do 15:30
+4093§oder eine Klassenarbeit.
+4094§Zahnarzt
+4095§Arzt
+4096§Friseur
+4097§Klassenarbeit
+4098§Geburtstagsparty
+4099§Vorstellungsgespräch
+4100§Fahrstunde
+4101§Eine Rechnung bezahlen
+4102§Notiz (optional): Adresse, was mitnehmen…
+4103§Hinzufügen für
+4104§30 Minuten zocken
+4105§Lieblingssnack
+4106§Eine Folge einer Serie
+4107§Eine Stunde länger schlafen
+4108§Filmabend
+4109§Einen Tag frei von einer Hausarbeit
+4110§Etwas von meiner Wunschliste kaufen
+4111§Jede Quest bringt Münzen. Gib sie für Belohnungen aus, die du selbst wählst, oder für Outfits in der Garderobe.
+4112§Belohnungen zum Kaufen
+4113§+ Neue Belohnung
+4114§Wähl für den Start ein paar Belohnungen. Die Preise kannst du jederzeit ändern.
+4115§Genieß es: {0}
+4116§Kaufen
+4117§Noch etwa {0} {0|Quest|Quests}
+4118§Belohnungsideen
+4119§Ideen
+4120§Zuletzt gegönnt
+4121§Belohnung bearbeiten
+4122§Neue Belohnung
+4123§Was ist die Belohnung?
+4124§z. B. 1 Stunde zocken
+4125§Preis in Münzen
+4126§Eine Quest bringt etwa 10 bis 30 Münzen. Kleine Belohnungen 50–150, große 500+.
+4127§Belohnung hinzufügen
+4128§Squads & Challenges
+4129§Tritt gegen deine Leute an, direkt in Squzo. Kein Discord nötig.
+4130§Keine Challenge mit diesem Code.
+4131§Server nicht erreichbar. Bist du online?
+4132§Challenges
+4133§Challenge beitreten
+4134§Kein Konto nötig. Melde dich später mit Google an, um auf der Rangliste zu erscheinen.
+4135§Einer Challenge beitreten
+4136§Challenge-Code
+4137§Suchen
+4138§Eigene Challenge veranstalten
+4139§von
+4140§startet {0}
+4141§beendet
+4142§Tag {0} von {1}
+4143§{0} von {1} Tagen geschafft
+4144§Challenge geschafft! Abzeichen verdient
+4145§Es geht bald los. Mach dich bereit!
+4146§Diese Challenge ist beendet.
+4147§Rangliste
+4148§Mach bei meiner Challenge auf Squzo mit
+4149§Link bereit
+4150§Einladen
+4151§Fotos
+4152§Verlassen
+4153§Noch niemand auf der Rangliste. Melde dich an (Du → Freunde), um Erster zu sein.
+4154§Quests abgehakt
+4155§volle Tage
+4156§Diese Challenge verlassen?
+4157§Dein Fortschritt darin wird von diesem Handy entfernt.
+4158§Challenge veranstalten
+4159§Teil diesen Link. Leute können ohne Konto mitmachen.
+4160§Link teilen
+4161§Verbinde dich zuerst mit Google (Du → Freunde). Zum Veranstalten brauchst du ein Konto, damit niemand sonst deine Challenge ändern kann.
+4162§z. B. 7 Tage Disziplin
+4163§Name des Veranstalters
+4164§Start
+4165§Quests jeden Tag
+4166§z. B. 10.000 Schritte
+4167§z. B. 10 Seiten lesen
+4168§Quest
+4169§Quest hinzufügen
+4170§Abzeichen fürs Ziel
+4171§Challenge erstellen
+4172§Squads
+4173§Squads: bis zu {0} Freunde, eine Serie
+4174§Die Squad-Serie wächst nur, wenn alle mindestens eine Quest schaffen. Es gibt eine wöchentliche Squad-Rangliste und einen Squad-Feed.
+4175§Squad beitreten
+4176§Squad-Code
+4177§Squad gründen
+4178§Squad-Name
+4179§Erstellen
+4180§Squad wird geladen…
+4181§Squad konnte nicht geladen werden. Später aktualisieren.
+4182§Du bist nicht mehr in diesem Squad.
+4183§Tage Squad-Serie
+4184§heute fertig
+4185§Wer heute eine Quest gemacht hat
+4186§du
+4187§Squad-Feed
+4188§Anfeuern
+4189§Tritt meinem Squad auf Squzo bei
+4190§{0} verlassen?
+4191§Mit dem Code kannst du wieder beitreten.
+4192§{0} {0|Serienschild|Serienschilde}
+4193§Schützt deine Serie, wenn du zwei Tage verpasst
+4194§Quest tauschen (noch {0})
+4195§Quest überspringen (noch {0})
+4196§Tageslimit für einen Quest-Typ erreicht: {0} XP nicht gezählt. Verteil die Quests auf Körper, Geist, Wohlstand, Disziplin und Soziales.
+4197§Level {0} · {1} Quests insgesamt geschafft
+4198§Mit Überspring-Pass übersprungen · Serie sicher
+4199§Größere Challenges. Du hast bis Sonntag Zeit, sie zu schaffen.

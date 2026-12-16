@@ -1,7 +1,7 @@
 import { useId } from 'react';
 import { STAT_IDS, STATS, type IrlStats } from '../../lib/irlStats';
 import { chartMax, point, share } from './radarGeometry';
-import { isLt } from '../../lib/lang';
+import { L } from '../../lib/lang';
 
 /** The five-sided stat chart (the screenshot people share). */
 export function StatsRadar({ stats, size = 300, labels = true }: { stats: IrlStats; size?: number; labels?: boolean }) {
@@ -9,7 +9,6 @@ export function StatsRadar({ stats, size = 300, labels = true }: { stats: IrlSta
   const c = 150;
   const R = labels ? 92 : 120;
   const max = chartMax(stats);
-  const lt = isLt();
   const shape = STAT_IDS.map((s, i) => point(c, c, R * share(stats, s, max), i));
   const poly = shape.map((p) => p.join(',')).join(' ');
   return (
@@ -54,7 +53,7 @@ export function StatsRadar({ stats, size = 300, labels = true }: { stats: IrlSta
           return (
             <g key={s} transform={`translate(${x},${y + top})`}>
               <text textAnchor="middle" className="font-display" fontSize="13" fontWeight="800" fill="currentColor" letterSpacing=".04em">
-                {(lt ? STATS[s].lt : STATS[s].label).toUpperCase()}
+                {(L(STATS[s].label, STATS[s].lt)).toUpperCase()}
               </text>
               <text textAnchor="middle" y="16" fontSize="12" fontWeight="800" fill={stats[s].rank.color}>
                 LV {stats[s].level}

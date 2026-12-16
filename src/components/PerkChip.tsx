@@ -1,6 +1,6 @@
 import { Icon } from './Icon';
 import { STATS } from '../lib/irlStats';
-import { L } from '../lib/lang';
+import { Lf } from '../lib/lang';
 import { TIER_META, perkOfId, perkWhy, tierLabel, type Perk, type PerkSource } from '../lib/perks';
 
 /** Tiny "+2% 🧠" for item tiles. Common items show nothing. */
@@ -11,7 +11,7 @@ export function PerkBadge({ perk, className = '' }: { perk: Perk; className?: st
     <span
       className={`inline-flex items-center gap-0.5 rounded-full px-1 py-px text-[9px] font-bold leading-none tabular-nums ${className}`}
       style={{ color: s.color, background: `${s.color}1f` }}
-      title={L(`+${perk.pct}% ${s.label} XP`, `+${perk.pct}% ${s.lt} XP`)}
+      title={Lf(`+${perk.pct}% ${s.label} XP`, `+${perk.pct}% ${s.lt} XP`, '+{0}% {1} XP', [perk.pct, s.label])}
     >
       +{perk.pct}%
       <Icon name={s.icon} size={9} />

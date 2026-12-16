@@ -4,7 +4,7 @@ import { Icon } from '../Icon';
 import { useApp } from '../../store/AppContext';
 import { periodKeyOf } from '../../store/state';
 import { effectiveQuest, eveningHour, timerElapsedMs, timerFinished, verifyRuleFor, PROOF_KINDS, SESSION_FEELS, type SessionFeel, type VerifyRule } from '../../lib/verify';
-import { L, isLt } from '../../lib/lang';
+import { L, isLt, Lf } from '../../lib/lang';
 import { fieldOk } from '../../lib/proof';
 import { genAsks } from '../../lib/questGen';
 import { checkPhoto, saveThumb, photoProblemText, type PhotoProblem } from '../../lib/photoCheck';
@@ -54,7 +54,7 @@ export function ProofChip({ quest }: { quest: Quest }) {
   if (proven)
     return (
       <span className="proof-chip proof-chip--ok">
-        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? L('Photo proven', 'Nuotrauka patvirtinta') : proven.kind === 'timer' ? L(`${proven.minutes} min done`, `${proven.minutes} min. atlikta`) : proven.kind === 'checkin' ? feelText(proven.feel) : proven.kind === 'quiz' ? L('Learned', 'Išmokta') : proven.kind === 'answer' ? L('Answered', 'Atsakyta') : L('Proven', 'Įrodyta')}
+        <Icon name="✓" size={10} /> {proven.kind === 'photo' ? L('Photo proven', 'Nuotrauka patvirtinta') : proven.kind === 'timer' ? Lf(`${proven.minutes} min done`, `${proven.minutes} min. atlikta`, '{0} min done', [proven.minutes]) : proven.kind === 'checkin' ? feelText(proven.feel) : proven.kind === 'quiz' ? L('Learned', 'Išmokta') : proven.kind === 'answer' ? L('Answered', 'Atsakyta') : L('Proven', 'Įrodyta')}
       </span>
     );
   if (noXp)
@@ -122,7 +122,7 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
       <div className="verify-how">
         <span className="verify-how__icon"><Icon name={KIND_ICON[rule.kind]} size={16} /></span>
         <div className="min-w-0">
-          <p className="text-[13px] font-bold text-white">{rule.kind === 'quiz' ? rule.chip : PROOF_KINDS.has(rule.kind) ? L(`Proof needed: ${rule.chip}`, `Reikia įrodymo: ${rule.chip}`) : rule.kind === 'session' ? L('Quick check-in', 'Greitas pasitikrinimas') : L(`Check-in: ${rule.chip}`, `Pasitikrinimas: ${rule.chip}`)}</p>
+          <p className="text-[13px] font-bold text-white">{rule.kind === 'quiz' ? rule.chip : PROOF_KINDS.has(rule.kind) ? Lf(`Proof needed: ${rule.chip}`, `Reikia įrodymo: ${rule.chip}`, 'Proof needed: {0}', [rule.chip]) : rule.kind === 'session' ? L('Quick check-in', 'Greitas pasitikrinimas') : Lf(`Check-in: ${rule.chip}`, `Pasitikrinimas: ${rule.chip}`, 'Check-in: {0}', [rule.chip])}</p>
           <p className="text-xs text-slate-400 mt-0.5">{rule.how}</p>
         </div>
       </div>
@@ -173,7 +173,7 @@ function ProvenState({ kind, minutes, feel }: { kind: string; minutes?: number; 
     <div className="verify-proven">
       <span className="verify-proven__badge"><Icon name="✓" size={22} /></span>
       <p className="font-display font-bold text-white">{checkin ? `${L('Done', 'Atlikta')} · ${feelText(feel)}` : kind === 'timer' ? L('Done', 'Atlikta') : L('Proven', 'Įrodyta')}</p>
-      <p className="text-xs text-slate-400">{kind === 'timer' ? L(`${minutes} minutes done.`, `${minutes} min. atlikta.`) : kind === 'photo' ? L('Photo checked.', 'Nuotrauka patikrinta.') : kind === 'answer' ? L('Answers saved.', 'Atsakymai išsaugoti.') : checkin ? (feel === 'tough' ? L('Tough ones count double in spirit. Well done.', 'Sunkios skaičiuojasi dvigubai. Šaunu.') : L('Nice work.', 'Puikiai.')) : L('Done.', 'Atlikta.')} {L('XP is yours, once today.', 'XP tavo, kartą per dieną.')}</p>
+      <p className="text-xs text-slate-400">{kind === 'timer' ? Lf(`${minutes} minutes done.`, `${minutes} min. atlikta.`, '{0} minutes done.', [minutes]) : kind === 'photo' ? L('Photo checked.', 'Nuotrauka patikrinta.') : kind === 'answer' ? L('Answers saved.', 'Atsakymai išsaugoti.') : checkin ? (feel === 'tough' ? L('Tough ones count double in spirit. Well done.', 'Sunkios skaičiuojasi dvigubai. Šaunu.') : L('Nice work.', 'Puikiai.')) : L('Done.', 'Atlikta.')} {L('XP is yours, once today.', 'XP tavo, kartą per dieną.')}</p>
     </div>
   );
 }
@@ -203,12 +203,12 @@ function SessionPanel({ quest, rule, xp }: { quest: Quest; rule: VerifyRule; xp:
           </button>
         ))}
       </div>
-      <p className="text-center text-[12px] text-slate-500">{picked ? `+${xp} XP` : L(`Tap one to finish · +${xp} XP`, `Pasirink, kad baigtum · +${xp} XP`)}</p>
+      <p className="text-center text-[12px] text-slate-500">{picked ? `+${xp} XP` : Lf(`Tap one to finish · +${xp} XP`, `Pasirink, kad baigtum · +${xp} XP`, 'Tap one to finish · +{0} XP', [xp])}</p>
       {!picked && (showTimer ? (
         <TimerPanel quest={quest} rule={rule} xp={xp} />
       ) : (
         <button onClick={() => setShowTimer(true)} className="w-full text-center text-[13px] font-semibold text-slate-400 hover:text-slate-200 py-1 flex items-center justify-center gap-1.5">
-          <Icon name="⏱" size={14} /> {L(`Want a ${rule.minutes} min timer?`, `Nori ${rule.minutes} min. laikmačio?`)}
+          <Icon name="⏱" size={14} /> {Lf(`Want a ${rule.minutes} min timer?`, `Nori ${rule.minutes} min. laikmačio?`, 'Want a {0} min timer?', [rule.minutes])}
         </button>
       ))}
     </div>
@@ -228,7 +228,7 @@ function CheckPanel({ quest, done, evening, hour }: { quest: Quest; done: boolea
       className="w-full rounded-2xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-40 text-[#03140c] font-bold py-3 flex items-center justify-center gap-2"
     >
       <Icon name={done ? '↺' : '✓'} size={18} />
-      {done ? L('Untick', 'Atžymėti') : early ? L(`Opens at ${hour}:00`, `Atsidarys ${hour}:00`) : L('I did it', 'Padariau')}
+      {done ? L('Untick', 'Atžymėti') : early ? Lf(`Opens at ${hour}:00`, `Atsidarys ${hour}:00`, 'Opens at {0}:00', [hour]) : L('I did it', 'Padariau')}
     </button>
   );
 }
@@ -257,10 +257,10 @@ function TimerPanel({ quest, rule, xp }: { quest: Quest; rule: VerifyRule; xp: n
         </svg>
         <div className="verify-timer__center">
           <span className="num-px text-4xl text-white tabular-nums">{finished ? 'DONE' : mmss(total - elapsed)}</span>
-          <span className="text-[11px] font-semibold text-slate-400">{finished ? L('Time is up', 'Laikas baigėsi') : mine?.runningSince ? L('Keep going', 'Tęsk') : mine ? L('Paused', 'Pristabdyta') : L(`${rule.minutes} minutes`, `${rule.minutes} min.`)}</span>
+          <span className="text-[11px] font-semibold text-slate-400">{finished ? L('Time is up', 'Laikas baigėsi') : mine?.runningSince ? L('Keep going', 'Tęsk') : mine ? L('Paused', 'Pristabdyta') : Lf(`${rule.minutes} minutes`, `${rule.minutes} min.`, '{0} minutes', [rule.minutes])}</span>
         </div>
       </div>
-      {other && !mine && <p className="text-xs text-center text-amber-200">{L(`Starting this stops the timer on “${other.title}”.`, `Pradėjus šį, sustos „${other.title}“ laikmatis.`)}</p>}
+      {other && !mine && <p className="text-xs text-center text-amber-200">{Lf(`Starting this stops the timer on “${other.title}”.`, `Pradėjus šį, sustos „${other.title}“ laikmatis.`, 'Starting this stops the timer on “{0}”.', [other.title])}</p>}
       {finished ? (
         <ClaimButton xp={xp} onClaim={() => dispatch({ type: 'VERIFY_QUEST', questId: quest.id, proof: { kind: 'timer' } })} />
       ) : !mine ? (
@@ -294,7 +294,7 @@ function ClaimButton({ xp, onClaim }: { xp: number; onClaim: () => void }) {
       }}
       className={`verify-primary verify-primary--claim ${busy ? 'is-claimed' : ''}`}
     >
-      <Icon name="✓" size={18} /> {busy ? L('Done!', 'Atlikta!') : L(`Complete · +${xp} XP`, `Baigti · +${xp} XP`)}
+      <Icon name="✓" size={18} /> {busy ? L('Done!', 'Atlikta!') : Lf(`Complete · +${xp} XP`, `Baigti · +${xp} XP`, 'Complete · +{0} XP', [xp])}
     </button>
   );
 }
@@ -362,11 +362,11 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
           {L('Read it well: the points hide when the question comes.', 'Įsidėmėk: kai ateis klausimas, punktai pasislėps.')}
         </p>
         <button onClick={() => setStep('ask')} disabled={left > 0} className="verify-primary disabled:opacity-60" aria-live="polite">
-          {left > 0 ? L(`Reading… ${left}`, `Skaitai… ${left}`) : L("I've read it: ask me", 'Perskaičiau: klausk')} {left <= 0 && <Icon name="›" size={18} />}
+          {left > 0 ? Lf(`Reading… ${left}`, `Skaitai… ${left}`, 'Reading… {0}', [left]) : L("I've read it: ask me", 'Perskaičiau: klausk')} {left <= 0 && <Icon name="›" size={18} />}
         </button>
         {lesson.deeper && (
           <p className="text-center text-[11px] text-slate-400">
-            {L(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`)}
+            {Lf(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`, 'Want more? Search “{0}”', [lesson.deeper])}
           </p>
         )}
       </div>
@@ -391,11 +391,11 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
         })}
       </div>
       {picked === null ? (
-        <p className="text-center text-[12px] text-slate-400">{L(`Pick one · +${reward} XP`, `Pasirink · +${reward} XP`)}</p>
+        <p className="text-center text-[12px] text-slate-400">{Lf(`Pick one · +${reward} XP`, `Pasirink · +${reward} XP`, 'Pick one · +{0} XP', [reward])}</p>
       ) : right ? (
         <div className="space-y-2">
           <div className="quiz-why is-right" role="status">
-            <b>{L(`Right! +${reward} XP`, `Teisingai! +${reward} XP`)}</b> <span className="block mt-1"><b className="!text-white">{L('Why: ', 'Kodėl: ')}</b>{lesson.why}</span>
+            <b>{Lf(`Right! +${reward} XP`, `Teisingai! +${reward} XP`, 'Right! +{0} XP', [reward])}</b> <span className="block mt-1"><b className="!text-white">{L('Why: ', 'Kodėl: ')}</b>{lesson.why}</span>
           </div>
           <details className="quiz-peek">
             <summary>{L('See the lesson again', 'Žiūrėti pamoką dar kartą')}</summary>
@@ -424,7 +424,7 @@ function QuizPanel({ quest, xp }: { quest: Quest; xp: number }) {
       )}
       {lesson.deeper && right && (
         <p className="text-center text-[11px] text-slate-400">
-          {L(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`)}
+          {Lf(`Want more? Search “${lesson.deeper}”`, `Nori daugiau? Ieškok „${lesson.deeper}“`, 'Want more? Search “{0}”', [lesson.deeper])}
         </p>
       )}
     </div>
@@ -472,11 +472,11 @@ function AnswerPanel({ quest, xp }: { quest: Quest; xp: number }) {
               className="verify-input mt-1.5 w-full resize-none"
             />
           )}
-          {f.num && f.min > 1 && <span className="mt-1 block text-[11px] text-slate-500">{L(`Goal: ${f.min.toLocaleString()}`, `Tikslas: ${f.min.toLocaleString('lt-LT')}`)}</span>}
+          {f.num && f.min > 1 && <span className="mt-1 block text-[11px] text-slate-500">{Lf(`Goal: ${f.min.toLocaleString()}`, `Tikslas: ${f.min.toLocaleString('lt-LT')}`, 'Goal: {0}', [f.min.toLocaleString()])}</span>}
         </label>
       ))}
       <button type="submit" disabled={!ok || sent} className={`verify-primary verify-primary--claim ${sent ? 'is-claimed' : ''}`}>
-        <Icon name="✓" size={18} /> {sent ? L('Done!', 'Atlikta!') : L(`Complete · +${xp} XP`, `Baigti · +${xp} XP`)}
+        <Icon name="✓" size={18} /> {sent ? L('Done!', 'Atlikta!') : Lf(`Complete · +${xp} XP`, `Baigti · +${xp} XP`, 'Complete · +{0} XP', [xp])}
       </button>
     </form>
   );
@@ -517,7 +517,7 @@ function PhotoPanel({ quest, xp, see }: { quest: Quest; xp: number; see?: string
         setNote(
           v.state === 'skip'
             ? skipText(v.why)
-            : v.reason || L(`This photo doesn’t clearly show ${target} with your hand sign. Try again.`, `Nuotraukoje aiškiai nesimato: ${target} ir tavo rankos ženklo. Bandyk dar kartą.`),
+            : v.reason || Lf(`This photo doesn’t clearly show ${target} with your hand sign. Try again.`, `Nuotraukoje aiškiai nesimato: ${target} ir tavo rankos ženklo. Bandyk dar kartą.`, 'This photo doesn’t clearly show {0} with your hand sign. Try again.', [target]),
         );
         return;
       }

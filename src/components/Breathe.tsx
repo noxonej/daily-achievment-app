@@ -4,7 +4,7 @@ import { useApp } from '../store/AppContext';
 import { verifyRuleFor } from '../lib/verify';
 import { todayKey } from '../lib/date';
 import { Icon } from './Icon';
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 import { contentText } from '../lib/contentText';
 
 /* A short guided breathing session (like the calm apps): breathe in 4s, hold 4s, out 6s. */
@@ -178,7 +178,7 @@ function Session() {
       {finished && (
         <>
           <p className="relative mt-8 text-center text-sm text-teal-100/80 max-w-xs">
-            {L(`${minutes} calm ${minutes === 1 ? 'minute' : 'minutes'} added to your focus time. Use this before tests, sleep, or when you feel stressed.`, `${minutes} ${Lp(minutes, ['minute', 'minutes'], ['rami minutė pridėta', 'ramios minutės pridėtos', 'ramių minučių pridėta'])} prie susikaupimo laiko. Naudok prieš kontrolinius, miegą ar kai jautiesi įsitempęs.`)}
+            {Lf(`${minutes} calm ${minutes === 1 ? 'minute' : 'minutes'} added to your focus time. Use this before tests, sleep, or when you feel stressed.`, `${minutes} ${Lp(minutes, ['minute', 'minutes'], ['rami minutė pridėta', 'ramios minutės pridėtos', 'ramių minučių pridėta'])} prie susikaupimo laiko. Naudok prieš kontrolinius, miegą ar kai jautiesi įsitempęs.`, '{0} calm {0|minute|minutes} added to your focus time. Use this before tests, sleep, or when you feel stressed.', [minutes])}
           </p>
           <button onClick={() => breathe.close()} className="relative mt-6 w-full max-w-xs rounded-2xl bg-white/10 border border-white/15 text-white font-bold py-3.5">
             {L('Done', 'Baigta')}

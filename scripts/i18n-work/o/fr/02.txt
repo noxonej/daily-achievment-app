@@ -1,0 +1,200 @@
+400§Va te chercher un verre d’eau. Touche quand c’est fait.
+401§Je l’ai bu
+402§Corps
+403§Commencer ma journée
+404§Joue fair-play : coche une quête seulement si tu l’as vraiment faite. La seule personne que tu tromperais, c’est toi.
+405§Tenues
+406§Tenue {0}
+407§Enregistrer la tenue
+408§un objet retiré
+409§Mes tenues
+410§Pas encore de tenues
+411§Habille-toi, puis enregistre le look pour y revenir en une touche.
+412§Tenue 1
+413§Enregistrer ce que je porte
+414§{0} sur {1} enregistrées. Touche-en une pour la porter.
+415§Porter {0}
+416§Portée
+417§Il manque {0}
+418§Plus
+419§Porter
+420§Enregistrer le look actuel ici
+421§Renommer
+422§Dupliquer
+423§Supprimer
+424§Tu n’as plus {0}, donc tu as gardé ce que tu portais à cet endroit.
+425§Tu peux garder {0} tenues
+426§Supprimer une tenue ne retire jamais les vêtements de ton Style.
+427§Supprimer la tenue ?
+428§« {0} » sera supprimée. Tu gardes tous ses objets.
+429§Renommer la tenue
+430§Copier la tenue
+431§Nom
+432§Jour de salle, Soirée, Cocooning…
+433§Annuler
+434§Discute avec ton coach intelligent
+435§Crée tes propres escouades
+436§Organise tes propres défis
+437§en
+438§Monte de niveau plus vite avec Premium
+439§Essaie gratuitement pendant {0} jours. Annule quand tu veux avant et tu ne paies rien.
+440§Formule
+441§Annuel
+442§Mensuel
+443§{0} par mois
+444§par mois
+445§Les paiements arrivent bientôt. Rien n’a été prélevé.
+446§Commencer l’essai gratuit de {0} jours
+447§Les quêtes, séries, stats, amis et rejoindre des escouades restent gratuits pour toujours.
+448§+{0} % d’XP {1}
+449§UAAU
+450§UWUU
+451§UAUU
+452§UWUW
+453§HUU
+454§UUUU
+455§UHUU
+456§UUHU
+457§AAA
+458§UUU
+459§HUUU
+460§UOUR
+461§UUAY
+462§YOUU
+463§UAU
+464§HUUA
+465§C’est l’heure de
+466§Plus tard
+467§Personnage
+468§masculin
+469§féminin
+470§Non défini
+471§Sert à quelques conseils santé et à ton objectif d’eau. Ça ne change jamais l’apparence de ton personnage.
+472§Ce sur quoi tu travailles
+473§Bien joué ! Prouve-le
+474§Prouve-le
+475§Seulement environ {0} des gens font ça. Tu en fais partie.
+476§Environ {0} des gens font ça.
+477§L’écrire t’aide à retenir deux fois plus.
+478§Enregistrer la preuve
+479§Confirmer
+480§pièces
+481§Juste cocher (sans bonus)
+482§Part approximative des gens qui font ça. Une estimation tirée d’enquêtes sur les habitudes, pas des données en direct.
+483§Seulement ~{0} font ça
+484§Prouvé
+485§Modifier la quête
+486§Nouvelle quête
+487§Lire 15 pages
+488§Un petit rappel de ce que ça veut dire
+489§Plus d’infos (facultatif)
+490§Une explication plus longue, cachée derrière une touche — utile pour clarifier ce que différentes personnes pourraient comprendre autrement
+491§Catégorie
+492§Esprit, Corps, Vie...
+493§Fait grandir ces stats (jusqu’à 2)
+494§Non choisi :
+495§ (deviné d’après le nom)
+496§Comment tu la termines
+497§ L’XP demande cette preuve.
+498§Fréquence
+499§Quête du jour
+500§Quête de la semaine
+501§Quête de la bibliothèque · {0} XP
+502§Un nouveau titre en fait une quête perso · 5 XP
+503§Quête perso · 5 XP — choisis dans la bibliothèque pour plus.
+504§Comment la terminer ?
+505§La cocher
+506§Écrire quelque chose
+507§Atteindre un nombre
+508§Il faut de vrais mots pour que ça compte. Mets un nombre dans le titre comme « x3 » ou « top 3 » pour demander autant de réponses séparées.
+509§Cible, ex. 50
+510§Créer la quête
+511§Toutes
+512§Quotidiennes
+513§Hebdomadaires
+514§Bibliothèque de quêtes
+515§{0} idées de quêtes. Touche-en une pour l’ajouter à ta liste.
+516§Recherche, ex. eau, argent, lire
+517§Chercher des quêtes
+518§Catégories
+519§Tous les thèmes
+520§Aucune quête ne correspond. Essaie un autre mot, ou crée la tienne avec + Ajouter.
+521§des gens font ça
+522§ · demande une preuve
+523§Ajoutée
+524§+ Ajouter
+525§Fait grandir ta stat {0}
+526§{0} jours d’affilée
+527§Jours faits sur les derniers jours
+528§Même domaine, autre objectif
+529§Un peu plus facile
+530§Quelque chose de nouveau
+531§Choisis ta nouvelle quête
+532§Au lieu de
+533§Aucune ne reprend le même objectif et aucune n’est plus dure. Même XP que l’originale.
+534§Passer une quête
+535§Échanger une quête
+536§Occupé ou malade ? Passe une des quêtes du jour. Elle compte comme faite pour ta série et ta journée parfaite, mais ne donne pas d’XP. Garde ça pour les jours où tu en as vraiment besoin.
+537§Pas envie d’une des quêtes du jour ? Échange-la contre une autre. Tout redevient normal demain, et terminer la nouvelle compte pareil.
+538§Plus rien à passer aujourd’hui. Toutes les quêtes du jour sont déjà faites.
+539§Plus rien à échanger aujourd’hui. Toutes les quêtes du jour sont faites ou déjà échangées.
+540§À faire
+541§Mets une étoile à tes 3 priorités
+542§Retirer
+543§Petites tâches qui ne méritent pas une vraie quête.
+544§Ajoute une tâche rapide…
+545§Ce site est protégé par reCAPTCHA, et les
+546§Règles de confidentialité
+547§et les
+548§Conditions d’utilisation
+549§de Google s’appliquent.
+550§Course
+551§Ajouter une course
+552§Tapis de course, une course sans téléphone ou une que tu as oublié d’enregistrer.
+553§Distance (km)
+554§Temps (min)
+555§Enregistrer la course
+556§Revenir au suivi GPS
+557§Distance
+558§Temps
+559§Allure / km
+560§Aucune distance enregistrée
+561§Abandonner
+562§Terminer
+563§Autorise la localisation pour cette appli dans les réglages du téléphone pour suivre tes courses, ou ajoute-en une à la main.
+564§Cet appareil ne peut pas suivre la localisation. Tu peux quand même ajouter des courses à la main.
+565§Garde l’appli ouverte pendant que tu cours. L’écran reste allumé pour que le GPS continue le suivi.
+566§Ajouter plutôt une course à la main
+567§Enregistre ta progression
+568§Connecte Google pour la garder en sécurité et l’utiliser sur n’importe quel téléphone.
+569§Boost du jour
+570§Sur l’écran Aujourd’hui, afficher
+571§Une nouvelle chaque jour, parmi plus de 1 000 citations avec quelques célèbres versets de la Bible. Touche Passer pour en voir une autre.
+572§citations
+573§désactivé
+574§Lecture facile
+575§Plus d’espace, un texte plus grand et plus d’interligne. Pratique si les écrans chargés sont difficiles à lire, ou en cas de dyslexie.
+576§Côté du pad de marche
+577§Où se trouvent le pad de marche et le bouton Sauter dans ta chambre.
+578§Gauche
+579§Droite
+580§Motivation
+581§Motivation quotidienne
+582§Jusqu’à 3 messages courts par jour, répartis naturellement entre les heures ci-dessous, pour que tu te souviennes de tes objectifs. {0} messages différents, donc pas de répétition pendant environ deux semaines. Si tu as une série et que rien n’est encore fait, le dernier te rappelle de la sauver.
+583§Combien par jour
+584§Messages par jour
+585§Pas avant
+586§et jamais moins de 30 minutes après ton réveil
+587§Pas après
+588§Aujourd’hui :
+589§M’en envoyer un maintenant
+590§Les notifications de Squzo sont bloquées dans les réglages du téléphone. Autorise-les là-bas pour recevoir tes messages.
+591§Autoriser les notifications
+592§Envoyées par le serveur de Squzo, donc elles arrivent même quand l’appli est fermée.
+593§Sur iPhone, ajoute Squzo à ton écran d’accueil (Partager → Sur l’écran d’accueil) et ouvre-le depuis là, pour que les messages arrivent quand il est fermé.
+594§Ton téléphone peut les afficher appli fermée. Android choisit le moment exact, donc un message peut arriver un peu en retard.
+595§Pour l’instant, ils arrivent quand Squzo est ouvert ou en arrière-plan. Une fois le serveur push de Squzo activé, ils arriveront aussi quand il est fermé.
+596§Plan de la semaine
+597§Rappels du plan
+598§Une fenêtre et une vibration quand un élément de ton plan commence, tant que l’appli est ouverte.
+599§Les notifications sont bloquées dans les réglages du téléphone, donc tu ne verras que la fenêtre dans l’appli.

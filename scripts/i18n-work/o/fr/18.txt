@@ -1,0 +1,200 @@
+3600§Commun : juste pour le look, sans bonus.
+3601§sur les quêtes {0}
+3602§+{0} % d’XP {1} tant que tu le portes.
+3603§+{0} % d’XP {1} tant que c’est ton véhicule principal.
+3604§+{0} % d’XP {1} tant qu’il est dans ta chambre.
+3605§un pouce levé
+3606§deux doigts (signe de paix)
+3607§une main ouverte, cinq doigts
+3608§un doigt pointé vers le haut
+3609§trois doigts levés
+3610§un poing fermé
+3611§le signe OK
+3612§Tu es hors ligne. La preuve photo a besoin d’internet. Réessaie quand tu seras reconnecté.
+3613§Connecte-toi avec Google pour utiliser la preuve photo.
+3614§La vérification des photos n’est pas encore activée, donc les photos ne donnent pas d’XP pour l’instant.
+3615§Plus de vérifications photo pour aujourd’hui. Réessaie demain.
+3616§Recharge l’appli pour avoir la dernière version, puis réessaie.
+3617§Impossible de vérifier la photo maintenant. Réessaie dans une minute.
+3618§Ce n’est pas une photo. Réessaie avec l’appareil photo.
+3619§Cette photo est trop ancienne. Prends-en une nouvelle maintenant.
+3620§Cette photo est trop sombre ou vide. Prends-en une qui montre le résultat.
+3621§Cette photo est trop floue. Ne bouge pas et réessaie.
+3622§Tu as déjà utilisé cette photo. Prends-en une nouvelle.
+3623§Impossible de lire cette photo. Réessaie.
+3624§Lecture
+3625§Nouveaux mots
+3626§Leçon d’argent
+3627§Exercice
+3628§Entraînement
+3629§Tâche
+3630§Qu’as-tu lu ?
+3631§Titre du livre ou de l’article
+3632§Combien de pages as-tu lues ?
+3633§Une chose dont tu te souviens
+3634§Une phrase suffit.
+3635§Quels mots as-tu appris ?
+3636§mot = sens, mot = sens…
+3637§Quelle idée sur l’argent as-tu apprise ?
+3638§ex. intérêts composés
+3639§Ce que tu retiens surtout
+3640§En une phrase, avec tes mots.
+3641§Matière ou sujet
+3642§Explique une chose que tu as apprise
+3643§Comme tu l’expliquerais à un ami.
+3644§ex. squats, pompes, gainage
+3645§Combien de minutes ?
+3646§Qu’as-tu terminé ou sur quoi as-tu travaillé ?
+3647§ex. J’ai fini ma rédaction d’histoire
+3648§Qu’as-tu fait, et que s’est-il passé ?
+3649§À qui as-tu parlé, ou qu’as-tu publié ?
+3650§pirmadien\p{L}*
+3651§antradien\p{L}*
+3652§ketvirtadien\p{L}*
+3653§penktadien\p{L}*
+3654§sekmadien\p{L}*
+3655§Échauffement
+3656§Une semaine affûtée
+3657§Lunettes de penseur
+3658§Toque d’érudit
+3659§Hibou sage
+3660§Toque d’érudit dorée
+3661§Toute légende commence ici
+3662§Affûté par l’habitude
+3663§La régularité paie
+3664§Concentration calme et froide
+3665§La pression t’a forgé
+3666§Discipline maîtrisée
+3667§Très peu arrivent ici
+3668§Tu es Squzo
+3669§Récompense du jour
+3670§Jour {0} récupéré
+3671§Jour {0} prêt
+3672§Ouvert
+3673§Prêt à ouvrir
+3674§Termine 1 quête
+3675§Calendrier
+3676§Voir ta collection
+3677§Case {0} ouverte
+3678§Case {0} prête
+3679§Ajoute-moi
+3680§Gratuit sur Squzo
+3681§MES STATS IRL · SEMAINE {0}
+3682§GLOBAL
+3683§PALIER DE SÉRIE
+3684§JOURS D’AFFILÉE
+3685§Presque personne n’arrive ici.
+3686§Un mois entier à être là.
+3687§L’habitude se construit, jour après jour.
+3688§DÉFI RÉUSSI
+3689§JOURS
+3690§organisé par
+3691§OBJECTIF D’ÉPARGNE
+3692§de mon objectif épargné
+3693§épargné
+3694§pour
+3695§Squzo suit aussi l’argent. Infos générales, pas des conseils financiers.
+3696§Mes stats IRL sur Squzo
+3697§jours de série sur Squzo
+3698§J’ai terminé
+3699§J’épargne avec Squzo
+3700§Note quelques nuits et tu verras combien tu dors vraiment et comment tu te sens.
+3701§Tu dors assez mais tu te réveilles quand même fatigué. Essaie 30 minutes de plus, une heure de coucher plus régulière ou moins d’écrans le soir. Si ça dure des semaines, parles-en à un médecin.
+3702§Tu te sens mieux les nuits de {0} ou plus. C’est ton corps qui te dit que ce besoin est réel.
+3703§Tu dors en moyenne {0}, environ {1} de moins que ton besoin. Essaie de te coucher 15 minutes plus tôt chaque semaine.
+3704§Tu dors beaucoup plus que d’habitude. Ça peut être normal (croissance, sport, rattrapage), mais si tu es toujours fatigué, parles-en à un médecin.
+3705§Bien : tu es proche de ton besoin. Garde les mêmes heures de coucher et de lever, même le week-end.
+3706§Essaie {0} au lieu de {1}
+3707§Tu as eu tes {0} pendant {1} nuits mais tu t’es quand même réveillé fatigué. Ton corps a peut-être besoin d’un peu plus. Teste une semaine.
+3708§Peut-être que {0} te suffit
+3709§Tu t’es réveillé reposé {0} fois après moins de {1}. Régler ton besoin sur {2} adapte mieux ton heure de coucher.
+3710§Quotidien
+3711§Question rapide
+3712§Lis trois points courts, puis ils se cachent et tu réponds à une question de mémoire. Juste du premier coup = XP complète.
+3713§Vrais pas
+3714§Comptés par ton téléphone. Les pas ne peuvent pas être saisis.
+3715§Écrire
+3716§Écris-le dans la carte, puis touche Marquer fait.
+3717§Noter
+3718§Note la quantité au fur et à mesure. C’est validé à l’objectif.
+3719§Pointage
+3720§Touche quand c’est fait. Sois honnête avec toi-même.
+3721§Dès {0} h
+3722§Tu sauras si tu l’as fait en fin de journée. Coche-le dès {0} h.
+3723§Environ {0} minutes. Quand tu as fini, indique comment ça s’est passé. Un minuteur est là si tu veux.
+3724§Répondre
+3725§Quand tu as fini, réponds à quelques questions courtes. C’est ta preuve.
+3726§Quand tu as fini, réponds à une question courte. C’est ta preuve.
+3727§Tu le sauras en fin de journée. Coche-le dès {0} h.
+3728§Prends une photo du résultat.
+3729§{0} à ta façon, environ {1} minutes. Quand tu as fini, indique comment ça s’est passé. Un minuteur ? Il est là, mais pas obligatoire.
+3730§Petit-déj + 10 pages d’un livre business
+3731§Petit-déjeuner
+3732§Petit-déjeuner tranquille
+3733§Brunch
+3734§Appeler la famille ou un ami
+3735§Vérifier les dépenses + fixer l’objectif d’argent de la semaine
+3736§Ranger la chambre + lessive
+3737§Bloc de concentration (90 min)
+3738§Dîner + famille / amis
+3739§Dîner entre amis
+3740§Dîner
+3741§Temps libre
+3742§Préparer la semaine : vérifier les devoirs
+3743§Séance de salle
+3744§Petit-déjeuner riche en protéines
+3745§Temps pour un hobby : dessiner, jouer, construire
+3746§Devoirs (minuteur de concentration)
+3747§Journal + 3 choses pour lesquelles tu es reconnaissant
+3748§Apprendre une compétence d’argent (20 min)
+3749§Longue course ou sport
+3750§Longue séance ou sport
+3751§Déjeuner loin des écrans
+3752§Déjeuner avec des légumes
+3753§Déjeuner
+3754§Méditation (10 min)
+3755§Point argent : gagné, dépensé, épargné
+3756§Nature : parc, forêt ou plage
+3757§Préparer le sac + planifier demain
+3758§Téléphone de côté, lecture
+3759§Planifier les entraînements de la semaine prochaine
+3760§Planifier les objectifs de projet de la semaine prochaine
+3761§Planifier la semaine
+3762§Planifier demain + pas d’écrans
+3763§Jour de repos : marche tranquille + mobilité
+3764§Revoir les leçons du jour (25 min)
+3765§École / travail
+3766§École
+3767§Écrans éteints, lire ou s’étirer
+3768§Projet perso / compétence d’argent (2 heures)
+3769§Sprint projet perso (3 heures)
+3770§Projet perso : travail profond (1 heure)
+3771§Pratique d’une compétence (1 heure)
+3772§Sommeil (8 heures)
+3773§Matinée tranquille + méditation
+3774§Goûter + 20 min de pause sans téléphone
+3775§Goûter : fruit + protéines
+3776§Sport ou entraînement
+3777§Sport ou marche dehors
+3778§Sport ou marche
+3779§Sport entre amis
+3780§Étirements + rouleau (15 min)
+3781§Bloc d’étude (1 heure)
+3782§Rangement + lessive
+3783§Ranger la chambre
+3784§Réveil + grand verre d’eau
+3785§Réveil + petit-déjeuner
+3786§Réveil + respiration (5 min)
+3787§Réveil + brunch
+3788§Réveil + verre d’eau
+3789§Réveil + eau + lumière du jour
+3790§Réveil + eau
+3791§Réveil, 30 min sans téléphone
+3792§Marcher 30 min
+3793§Marcher dehors (20 min)
+3794§Bilan de la semaine
+3795§Bilan hebdo : ce qui a marché, ce qu’il faut changer
+3796§Se détendre, pas d’écrans
+3797§Entraînement (30 min)
+3798§Écrire le top 3 de demain
+3799§Équilibrée

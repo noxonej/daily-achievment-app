@@ -1,11 +1,11 @@
 import { memo, useMemo, useState } from 'react';
 import type { Quest } from '../../lib/types';
 import { useApp } from '../../store/AppContext';
-import { L } from '../../lib/lang';
+import { L, L2, Lf } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { Modal } from '../Modal';
 import { CAT_META, CATS, periodQuest, TIER_LABEL, type QCat } from '../../data/questPool';
-import { fitTier, genMeta, ix, periodXp, tx, askField } from '../../lib/questGen';
+import { fitTier, genMeta, periodXp, tx, askField } from '../../lib/questGen';
 import { periodProgress } from '../../lib/questTrack';
 import { daysOfPeriod, monthKeyOf } from '../../store/genSlice';
 import { fieldOk } from '../../lib/proof';
@@ -55,11 +55,11 @@ export function ChallengesFooter({ quests, completed }: { quests: Quest[]; compl
   return (
     <div className="challenges__head">
       <p className="challenges__sub">
-        {done === quests.length ? L('Bonus challenges all done. New ones tomorrow.', 'Papildomi iššūkiai atlikti. Rytoj bus naujų.') : L(`Bonus challenges: ${done} of ${quests.length} · extra XP`, `Papildomi iššūkiai: ${done} iš ${quests.length} · papildomi XP`)}
+        {done === quests.length ? L('Bonus challenges all done. New ones tomorrow.', 'Papildomi iššūkiai atlikti. Rytoj bus naujų.') : Lf(`Bonus challenges: ${done} of ${quests.length} · extra XP`, `Papildomi iššūkiai: ${done} iš ${quests.length} · papildomi XP`, 'Bonus challenges: {0} of {1} · extra XP', [done, quests.length])}
       </p>
       <button onClick={() => setFavOpen(true)} className="challenges__fav" aria-label={L('Favourite quest type', 'Mėgstamas užduočių tipas')}>
         <Icon name={fav ? CAT_META[fav].icon : '☆'} size={14} />
-        <span>{fav ? CAT_META[fav].label[ix(state.prefs?.language)] : L('Favourite', 'Mėgstamas')}</span>
+        <span>{fav ? L2(CAT_META[fav].label) : L('Favourite', 'Mėgstamas')}</span>
       </button>
       {favOpen && <FavSheet onClose={() => setFavOpen(false)} />}
     </div>
@@ -69,7 +69,6 @@ export function ChallengesFooter({ quests, completed }: { quests: Quest[]; compl
 function FavSheet({ onClose }: { onClose: () => void }) {
   const { state, dispatch } = useApp();
   const fav = state.gen?.fav;
-  const lang = state.prefs?.language;
   const pick = (c: QCat | null) => {
     dispatch({ type: 'SET_GEN_FAV', fav: c });
     onClose();
@@ -86,7 +85,7 @@ function FavSheet({ onClose }: { onClose: () => void }) {
         {CATS.map((c) => (
           <button key={c} onClick={() => pick(c)} className={`fav-option ${fav === c ? 'is-on' : ''}`} style={{ ['--cat' as string]: CAT_META[c].color }}>
             <Icon name={CAT_META[c].icon} size={18} />
-            <span>{CAT_META[c].label[ix(lang)]}</span>
+            <span>{L2(CAT_META[c].label)}</span>
           </button>
         ))}
       </div>
@@ -148,7 +147,7 @@ export const PeriodChallenges = memo(function PeriodChallenges({ compact = false
               <span className="period-card__icon"><Icon name={r.icon} size={18} /></span>
               <div className="min-w-0 flex-1">
                 <p className="period-card__kicker">
-                  {r.per === 'week' ? (r.late ? L('Last week', 'Praėjusi savaitė') : L('This week', 'Ši savaitė')) : L('This month', 'Šis mėnuo')} · {TIER_LABEL[r.tier as 0][ix(lang)]}
+                  {r.per === 'week' ? (r.late ? L('Last week', 'Praėjusi savaitė') : L('This week', 'Ši savaitė')) : L('This month', 'Šis mėnuo')} · {L2(TIER_LABEL[r.tier as 0])}
                 </p>
                 <p className="period-card__title">{r.title}</p>
                 {!compact && <p className="period-card__what">{r.what}</p>}
@@ -167,10 +166,10 @@ export const PeriodChallenges = memo(function PeriodChallenges({ compact = false
                   className="period-card__collect"
                   onClick={() => (periodQuest(r.id)?.ask ? setAsking({ key: r.key, id: r.id }) : dispatch({ type: 'CLAIM_PERIOD', key: r.key, id: r.id }))}
                 >
-                  {L(`Collect +${r.xp} XP`, `Atsiimti +${r.xp} XP`)}
+                  {Lf(`Collect +${r.xp} XP`, `Atsiimti +${r.xp} XP`, 'Collect +{0} XP', [r.xp])}
                 </button>
               ) : (
-                <span className="text-slate-500">{L(`${r.target - r.value} to go`, `Liko ${r.target - r.value}`)}</span>
+                <span className="text-slate-500">{Lf(`${r.target - r.value} to go`, `Liko ${r.target - r.value}`, '{0} to go', [r.target - r.value])}</span>
               )}
             </div>
           </div>

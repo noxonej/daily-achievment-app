@@ -1,0 +1,200 @@
+2400§O que você finalmente fez?
+2401§ex.: Marquei o dentista
+2402§Termine o banho com 30 segundos de água fria
+2403§Fresca, não gelada. Pule se tiver problema cardíaco ou não estiver bem.
+2404§Um dia inteiro sem reclamar
+2405§Pegue a si mesmo reclamando e diga o que vai fazer a respeito.
+2406§Água, chá, leite ou água com gás no lugar.
+2407§Arrume a cama logo ao levantar
+2408§Sua primeira vitória do dia, feita em um minuto.
+2409§uma cama arrumada
+2410§Faça primeiro a coisa mais difícil da lista
+2411§Antes de qualquer coisa fácil. Tudo depois parece mais leve.
+2412§Qual foi a coisa mais difícil?
+2413§ex.: Comecei o relatório do projeto
+2414§Faça uma refeição sem tela
+2415§Sem celular, sem TV. Sinta o sabor, converse com quem estiver lá.
+2416§Cumpra uma pequena promessa para você mesmo
+2417§Algo que dá para fazer hoje, como deitar às 22:30 ou ler antes de jogar.
+2418§O que você prometeu a si mesmo?
+2419§ex.: Sem jogos antes da lição de casa
+2420§Leia {n} páginas de um livro
+2421§Um livro de verdade, de papel ou digital. Registre as páginas conforme lê.
+2422§Aprenda {n} palavras novas em inglês
+2423§Escreva cada palavra com o significado e depois fale todas em voz alta uma vez.
+2424§Escreva as palavras com os significados
+2425§Estude uma matéria por {n} min
+2426§Uma matéria, celular longe. No final, teste-se em vez de reler.
+2427§O que você estudou?
+2428§ex.: Química: ácidos e bases
+2429§Uma coisa que você agora consegue explicar
+2430§Com suas palavras.
+2431§Aprenda algo novo e explique
+2432§Se você consegue explicar de forma simples, realmente entendeu.
+2433§ex.: Por que o céu é azul
+2434§Explique em duas ou três frases
+2435§Como explicaria para um amigo mais novo.
+2436§Assista a um vídeo educativo e anote 3 fatos
+2437§Ciência, história, dinheiro, uma habilidade. Anote os fatos sem voltar o vídeo.
+2438§Sobre o que era o vídeo?
+2439§Tema ou título
+2440§Três fatos úteis
+2441§Pratique uma habilidade por {n} min
+2442§Instrumento, desenho, programação, um idioma, um movimento de esporte. Trabalhe a parte em que você é pior.
+2443§Conclua uma aula ou exercício de um curso
+2444§Um app de idioma, um curso online, um capítulo do livro com exercícios.
+2445§Qual aula você concluiu?
+2446§ex.: Espanhol unidade 4
+2447§Ensine a alguém uma coisa que você sabe
+2448§Um amigo, um irmão, um responsável. Ensinar é o jeito mais rápido de aprender.
+2449§O que você ensinou, e para quem?
+2450§ex.: Mostrei ao meu irmão como dar um nó
+2451§Descubra a resposta para algo que você se perguntava
+2452§Pesquise direito: duas fontes são melhores que uma.
+2453§Sua pergunta
+2454§ex.: Por que os gatos ronronam?
+2455§A resposta, resumida
+2456§{n} min de cálculo mental ou quebra-cabeças de lógica
+2457§Sudoku, problemas de xadrez, contas de cabeça. Treine o cérebro como um músculo.
+2458§Leia um artigo longo sobre ciência ou história
+2459§Não uma manchete: um artigo inteiro, do começo ao fim.
+2460§Sobre o que era?
+2461§Tema
+2462§Um fato surpreendente dele
+2463§Resuma a aula de hoje em 5 linhas
+2464§Da escola, do trabalho ou de um curso. Primeiro sem anotações, depois confira.
+2465§Seu resumo em 5 linhas
+2466§O que era, as ideias principais, um exemplo.
+2467§Aprenda 5 países e suas capitais
+2468§Escolha a região que você menos conhece. Encontre-os no mapa.
+2469§Escreva-os
+2470§Programe por {n} min
+2471§Um tutorial, um projetinho ou um site de exercícios. Digite você mesmo, sem copiar e colar.
+2472§Ouça um episódio de podcast educativo
+2473§Numa caminhada ou enquanto arruma. Escolha um que ensine algo.
+2474§Qual podcast ou episódio?
+2475§A ideia principal
+2476§Uma ou duas frases.
+2477§Revise anotações ou flashcards por {n} min
+2478§Cubra a resposta, lembre, depois confira. Isso vence reler.
+2479§Anote tudo o que você gastou hoje
+2480§Cada café, lanche e app. Não gastou nada? Anote isso, também conta.
+2481§Em que você gastou dinheiro hoje?
+2482§Lanche 1,50, ônibus 1,00 (ou "nada")
+2483§Revise seus gastos deste mês
+2484§App do banco ou a aba Dinheiro. Para onde foi a maior parte?
+2485§Sua maior categoria de gasto
+2486§ex.: Comer fora
+2487§Uma coisa que você vai mudar
+2488§Aprenda um conceito sobre investimentos
+2489§Fundos de índice, diversificação, risco, taxas, ETFs. Escolha um e entenda.
+2490§Qual conceito você aprendeu?
+2491§ex.: Diversificação
+2492§Explique em uma frase
+2493§Calcule juros compostos numa calculadora
+2494§Pesquise "calculadora de juros compostos": 50 € por mês, 7% ao ano, 10 anos.
+2495§Quanto você tem no final, em euros?
+2496§O que te surpreendeu?
+2497§Revise suas metas de poupança
+2498§Para que você está guardando, quanto já tem e a data ainda faz sentido?
+2499§Sua meta e quanto falta
+2500§ex.: Bicicleta: 120 de 400
+2501§Encontre um gasto de que você não precisa
+2502§Uma assinatura, um lanche diário ou um app esquecido.
+2503§Qual gasto?
+2504§ex.: Energético todo dia
+2505§Quanto isso custa por mês?
+2506§Aprenda uma coisa sobre impostos ou contracheques
+2507§Por que seu salário é menor que o combinado, o que é IVA, como funciona o imposto de renda.
+2508§ex.: O IVA é somado à maioria dos preços
+2509§Calcule quanto você poderia guardar em um ano
+2510§Comece com um valor realista por semana e multiplique.
+2511§Quanto você poderia guardar por mês?
+2512§E em um ano?
+2513§Espere 24 horas antes de comprar algo que você quer
+2514§Coloque numa lista de desejos. Amanhã, decida se ainda quer.
+2515§Faça um dia sem gastos
+2516§Não compre nada além do que realmente precisa, como uma passagem de ônibus.
+2517§Compare preços antes de uma compra
+2518§Duas lojas ou duas marcas. Pequenas economias somam.
+2519§O que você comparou e quanto economizou?
+2520§ex.: Fones: 8 euros mais baratos online
+2521§Escreva 3 jeitos de ganhar dinheiro com suas habilidades
+2522§Aulas particulares, passear com cães, editar vídeos, vender coisas que você não usa mais.
+2523§Suas 3 ideias
+2524§Confira suas assinaturas
+2525§Liste cada app ou serviço que você paga. Cancele um que quase não usa.
+2526§O que você paga todo mês?
+2527§ex.: Música 10,99, passe de jogos 9,99
+2528§Separe um pouco de dinheiro hoje
+2529§Até um euro cria o hábito. Para a poupança, não para a carteira.
+2530§Separe suas últimas 10 compras em necessidades e vontades
+2531§Sem culpa: só veja a divisão.
+2532§Quantas eram necessidades?
+2533§Uma vontade que você poderia pular da próxima vez
+2534§Algumas palavras.
+2535§Calcule a meta da sua reserva de emergência
+2536§Seus custos básicos de 3 meses. Se você é jovem, defina um primeiro passo como 300 €.
+2537§Sua meta, em euros
+2538§Como você vai juntar
+2539§ex.: 20 por semana do meu trabalho
+2540§Termine uma tarefa importante pendente
+2541§Não começar: terminar. Escolha a que daria mais alívio ver pronta.
+2542§O que você terminou?
+2543§ex.: Mandei meu currículo para 3 lugares
+2544§Planeje amanhã: seu top 3
+2545§As três coisas mais importantes, em ordem. Amanhã é só começar.
+2546§Top 3 de amanhã
+2547§Organize seu espaço de trabalho
+2548§Limpe a mesa, deixe só o que precisa para a próxima tarefa.
+2549§uma mesa ou espaço de trabalho arrumado
+2550§Trabalhe num projeto pessoal por {n} min
+2551§Seu app, canal, arte, construção ou plano. Pequenos passos todo dia vencem.
+2552§Aprenda algo útil para sua carreira futura
+2553§O que um trabalho realmente envolve, quanto paga, que habilidades exige.
+2554§Qual trabalho ou habilidade?
+2555§ex.: Eletricista
+2556§O que você descobriu?
+2557§Uma ou duas frases.
+2558§Passe {n} min numa ideia de negócio
+2559§Para quem é, que problema resolve, o que você poderia testar nesta semana.
+2560§No que você trabalhou?
+2561§ex.: Perguntei a 3 pessoas se pagariam por…
+2562§Uma sessão focada de {n} min, sem distrações
+2563§Uma tarefa, celular longe, notificações desligadas. Um timer ajuda.
+2564§Termine uma tarefa pequena em menos de 10 minutos
+2565§A resposta, o formulário, a louça. Pequenas vitórias dão embalo.
+2566§ex.: Respondi ao treinador
+2567§Limpe suas mensagens e o e-mail da escola ou do trabalho
+2568§Responda, apague ou anote uma tarefa para cada uma.
+2569§Escreva 3 coisas que você fez hoje
+2570§Grandes ou pequenas. Ver progresso te mantém em movimento.
+2571§Suas 3 coisas
+2572§Aprenda um atalho ou ferramenta que economiza tempo
+2573§Um atalho de teclado, um truque de agenda, um recurso do app de notas.
+2574§ex.: Ctrl+Shift+T reabre uma aba
+2575§Apague ou passe adiante uma tarefa que não importa
+2576§Uma lista mais curta é mais fácil de terminar.
+2577§Qual tarefa você tirou?
+2578§Peça conselho a alguém sobre uma das suas metas
+2579§Um professor, treinador, responsável ou alguém alguns passos à frente.
+2580§Qual foi o melhor conselho?
+2581§Organize seus arquivos ou fotos por {n} min
+2582§Apague duplicatas, crie pastas, faça backup do que importa.
+2583§Beba {n} {copo|copos} de água ao longo do dia
+2584§Distribua. Mais se estiver calor ou se você treinar, nunca forçado.
+2585§Coma uma refeição equilibrada
+2586§Metade legumes, um quarto proteína, um quarto carboidrato. Uma foto do prato.
+2587§uma refeição num prato com legumes
+2588§Cozinhe você mesmo uma refeição saudável
+2589§Simples conta: ovos com legumes, macarrão com molho e salada. Cuidado com facas e fogo.
+2590§uma refeição caseira
+2591§Passe {n} min ao ar livre
+2592§Luz do dia e ar fresco ajudam o sono e o humor.
+2593§Sessão de recuperação: {n} min de alongamento leve e respiração
+2594§Seus músculos crescem enquanto você descansa. Devagar, suave, sem forçar.
+2595§Vá dormir até 30 minutos do seu horário habitual
+2596§Um horário de sono regular é uma das melhores coisas para o seu corpo.
+2597§Sem telas nos últimos {n} min antes de dormir
+2598§Leia, alongue, converse, planeje amanhã no papel.
+2599§Coma {n} {porção|porções} de frutas ou legumes

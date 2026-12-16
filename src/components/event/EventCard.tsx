@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { useApp } from '../../store/AppContext';
 import { activeEvent, calendarDay, eventItems, eventKey, type CalendarReward } from '../../lib/events';
 import { doneByHand } from '../../store/state';
@@ -97,7 +97,7 @@ export function EventCard({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
               </>
             ) : (
               <>
-                <p className="text-sm font-bold text-white">{L(`Finish a quest to open door ${day}`, `Atlik užduotį ir atidaryk ${day}-ąsias dureles`)}</p>
+                <p className="text-sm font-bold text-white">{Lf(`Finish a quest to open door ${day}`, `Atlik užduotį ir atidaryk ${day}-ąsias dureles`, 'Finish a quest to open door {0}', [day])}</p>
                 <p className="text-xs text-slate-300">{L('One door a day. Proof quests need their proof.', 'Vienos durelės per dieną. Užduotims su įrodymu reikia įrodymo.')}</p>
               </>
             )}

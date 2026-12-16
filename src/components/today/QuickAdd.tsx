@@ -4,7 +4,7 @@ import { parseQuickAdd, type Parsed } from '../../lib/quickAdd';
 import { formatEventDate, formatPlanTime, weekdayOfDate, weekdayShort } from '../../lib/weekPlan';
 import { formatMoney } from '../../lib/money';
 import { Icon } from '../Icon';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 
 const EXAMPLES = ['Dentist tomorrow 15:00', 'Spent 4.50 on lunch', 'Every day: read 10 pages', 'Gym every monday 17:30', 'Call grandma', 'Exam on friday'];
 const EXAMPLES_LT = ['Odontologas rytoj 15:00', 'Išleidau 4,50 už pietus', 'Kasdien: perskaityti 10 puslapių', 'Sporto salė kiekvieną pirmadienį 17:30', 'Paskambinti močiutei', 'Egzaminas penktadienį'];
@@ -88,7 +88,7 @@ export function QuickAdd() {
             ref={inputRef}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={L(`Try “${EXAMPLES[hint]}”`, `Pvz.: „${EXAMPLES_LT[hint]}“`)}
+            placeholder={Lf(`Try “${EXAMPLES[hint]}”`, `Pvz.: „${EXAMPLES_LT[hint]}“`, 'Try “{0}”', [EXAMPLES[hint]])}
             aria-label={L('Quick add: type anything', 'Greitas pridėjimas: rašyk bet ką')}
             data-quick-add=""
             enterKeyHint="done"

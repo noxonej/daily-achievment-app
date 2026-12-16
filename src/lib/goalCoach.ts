@@ -1,7 +1,9 @@
 import type { GoalLogEntry, LongTermGoal } from './types';
 import { tl } from './i18n';
-import { L, Lp, isLt } from './lang';
+import { L, Lp, isLt, Lf } from './lang';
 import { goalUnit } from './contentText';
+import { tr, dictActive } from './tr';
+import { locale } from './locale';
 
 /**
  * Goal journal and tips for long-term goals.
@@ -43,7 +45,7 @@ const TAG_LT: Record<string, string> = {
 
 /** A journal tag (genre, sport, type…) in the app's language. */
 export function tagLabel(tag: string): string {
-  return isLt() ? TAG_LT[tag] ?? tag : tag;
+  return L(tag, TAG_LT[tag] ?? tag);
 }
 
 /** What the log asks for, per kind. */
@@ -58,7 +60,8 @@ export const LOG_SETUP: Record<GoalKind, { noun: string; textLabel?: string; tag
 /** The journal's labels for a goal kind in the app's language (2026-12-14). */
 export function logText(kind: GoalKind): { noun: string; textLabel?: string; tagLabel: string } {
   const s = LOG_SETUP[kind];
-  return isLt() ? s.lt : s;
+  if (isLt()) return s.lt;
+  return dictActive() ? { noun: tr(s.noun), textLabel: s.textLabel && tr(s.textLabel), tagLabel: tr(s.tagLabel) } : s;
 }
 
 const NEXT_BOOKS: Record<string, string[]> = {
@@ -170,10 +173,10 @@ export function goalTip(g: LongTermGoal, day = Math.floor(Date.now() / 86_400_00
     const others = GENRES.filter((x) => x !== genre && !log.some((e) => e.tag === x));
     const stretch = pick(others.length ? [...others] : [...GENRES], day);
     return {
-      title: L(`You like ${genre.toLowerCase()}`, `Tau patinka: ${tagLabel(genre).toLowerCase()}`),
+      title: Lf(`You like ${genre.toLowerCase()}`, `Tau patinka: ${tagLabel(genre).toLowerCase()}`, 'You like {0}', [tagLabel(genre).toLowerCase()]),
       text: next.length
-        ? L(`Next try: ${pick(next, day)}. Want to grow faster? Read one ${stretch.toLowerCase()} book too.`, `Toliau pabandyk: ${pick(next, day)}. Nori augti greičiau? Perskaityk ir vieną knygą iš žanro „${tagLabel(stretch).toLowerCase()}“.`)
-        : L(`You've read the classics here. Try something new: a ${stretch.toLowerCase()} book.`, `Klasiką čia jau perskaitei. Pabandyk ką nors naujo: žanrą „${tagLabel(stretch).toLowerCase()}“.`),
+        ? Lf(`Next try: ${pick(next, day)}. Want to grow faster? Read one ${stretch.toLowerCase()} book too.`, `Toliau pabandyk: ${pick(next, day)}. Nori augti greičiau? Perskaityk ir vieną knygą iš žanro „${tagLabel(stretch).toLowerCase()}“.`, 'Next try: {0}. Want to grow faster? Read one {1} book too.', [pick(next, day), tagLabel(stretch).toLowerCase()])
+        : Lf(`You've read the classics here. Try something new: a ${stretch.toLowerCase()} book.`, `Klasiką čia jau perskaitei. Pabandyk ką nors naujo: žanrą „${tagLabel(stretch).toLowerCase()}“.`, 'You\'ve read the classics here. Try something new: a {0} book.', [tagLabel(stretch).toLowerCase()]),
     };
   }
   if (kind === 'sport') {
@@ -184,8 +187,8 @@ export function goalTip(g: LongTermGoal, day = Math.floor(Date.now() / 86_400_00
     const perWeek = g.progress / weeks;
     const needed = g.timeframe === 'yearly' ? g.target / 52 : g.timeframe === 'monthly' ? g.target / 4.3 : 0;
     // Pace only means something after a couple of weeks.
-    const n1 = (x: number) => x.toFixed(1).replace('.', isLt() ? ',' : '.');
-    const pace = needed && weeks >= 2 ? (perWeek >= needed ? L(`You're on pace (${perWeek.toFixed(1)} a week).`, `Laikaisi tempo (${n1(perWeek)} per savaitę).`) : L(`You need about ${needed.toFixed(1)} a week to make it; you're at ${perWeek.toFixed(1)}.`, `Kad pavyktų, reikia apie ${n1(needed)} per savaitę, o tu dabar ${n1(perWeek)}.`)) : '';
+    const n1 = (x: number) => x.toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const pace = needed && weeks >= 2 ? (perWeek >= needed ? Lf(`You're on pace (${perWeek.toFixed(1)} a week).`, `Laikaisi tempo (${n1(perWeek)} per savaitę).`, 'You\'re on pace ({0} a week).', [n1(perWeek)]) : Lf(`You need about ${needed.toFixed(1)} a week to make it; you're at ${perWeek.toFixed(1)}.`, `Kad pavyktų, reikia apie ${n1(needed)} per savaitę, o tu dabar ${n1(perWeek)}.`, 'You need about {0} a week to make it; you\'re at {1}.', [n1(needed), n1(perWeek)])) : '';
     const tip = SPORT_TIPS[sport] ?? SPORT_TIPS.Other;
     return {
       title: log.length ? `${tagLabel(sport)}: ${log.length} ${Lp(log.length, ['session', 'sessions'], ['treniruotė', 'treniruotės', 'treniruočių'])}${mins ? `, ${Math.round(mins / 60)} ${L('h', 'val.')}` : ''}` : L('Log each session', 'Žymėk kiekvieną treniruotę'),
@@ -196,7 +199,7 @@ export function goalTip(g: LongTermGoal, day = Math.floor(Date.now() / 86_400_00
     const tried = new Set(log.map((e) => e.tag));
     const fresh = MEDITATION_TIPS.filter((m) => !tried.has(m.type));
     const m = pick(fresh.length ? fresh : MEDITATION_TIPS, day);
-    return { title: fresh.length ? L(`Try something new: ${m.type.toLowerCase()}`, `Išbandyk ką nors naujo: ${tagLabel(m.type).toLowerCase()}`) : L('You have tried every type', 'Išbandei visas rūšis'), text: L(m.text, m.lt) };
+    return { title: fresh.length ? Lf(`Try something new: ${m.type.toLowerCase()}`, `Išbandyk ką nors naujo: ${tagLabel(m.type).toLowerCase()}`, 'Try something new: {0}', [tagLabel(m.type).toLowerCase()]) : L('You have tried every type', 'Išbandei visas rūšis'), text: L(m.text, m.lt) };
   }
   // Once you log what you practise, the tip follows your main skill; before that, a new idea each day.
   const main = top(log);
@@ -204,7 +207,7 @@ export function goalTip(g: LongTermGoal, day = Math.floor(Date.now() / 86_400_00
   const key = main?.toLowerCase().split(' ')[0];
   const match = key ? list.find((x) => x.toLowerCase().startsWith(key === 'ai' ? 'ai' : key === 'design' ? 'ui' : key === 'animation' ? '3d' : key === 'painting' ? 'digital' : key)) : undefined;
   const lt = (en: string) => (kind === 'skill' ? HIGH_INCOME_LT : ART_IDEAS_LT)[list.indexOf(en)] ?? en;
-  if (match) return { title: L(`Your skill: ${main}`, `Tavo įgūdis: ${tagLabel(main!)}`), text: L(match, lt(match)) };
+  if (match) return { title: Lf(`Your skill: ${main}`, `Tavo įgūdis: ${tagLabel(main!)}`, 'Your skill: {0}', [tagLabel(main!)]), text: L(match, lt(match)) };
   const idea = pick(list, day);
   return { title: kind === 'skill' ? L('High-income skill idea', 'Gerai apmokamo įgūdžio idėja') : L('Art skill idea', 'Meninio įgūdžio idėja'), text: L(idea, lt(idea)) };
 }
@@ -240,7 +243,7 @@ function per(n: number) {
 /** "1 book", "1.5 books": singular only for exactly one. */
 function amount(n: number, unit: string) {
   const v = per(n);
-  if (isLt()) return `${String(v).replace('.', ',')} ${goalUnit(unit, v)}`;
+  if (isLt() || dictActive()) return `${v.toLocaleString(locale())} ${goalUnit(unit, v)}`;
   return `${v} ${v === 1 && /s$/.test(unit) && !/\s/.test(unit) ? unit.slice(0, -1) : unit}`;
 }
 
@@ -253,7 +256,7 @@ export function goalPlan(g: LongTermGoal, now = Date.now()): GoalPlan {
   const unit = g.unit || 'steps';
   if (g.completedAt || left === 0) return { daysLeft: null, timeUsed: 1, done: 1, status: 'done', action: L('Done. Set the next, bigger goal.', 'Pasiekta. Išsikelk kitą, didesnį tikslą.') };
   if (!span) {
-    return { daysLeft: null, timeUsed: 0, done, status: done > 0 ? 'on-track' : 'just-started', action: L(`${amount(left, unit)} to go. Do a little every week.`, `Liko: ${amount(left, unit)}. Daryk po truputį kas savaitę.`) };
+    return { daysLeft: null, timeUsed: 0, done, status: done > 0 ? 'on-track' : 'just-started', action: Lf(`${amount(left, unit)} to go. Do a little every week.`, `Liko: ${amount(left, unit)}. Daryk po truputį kas savaitę.`, '{0} to go. Do a little every week.', [amount(left, unit)]) };
   }
   const start = new Date(g.createdAt).getTime() || now;
   const usedDays = Math.max(0, (now - start) / 86_400_000);
@@ -263,10 +266,10 @@ export function goalPlan(g: LongTermGoal, now = Date.now()): GoalPlan {
   const perWeek = left / weeksLeft;
   const action =
     g.timeframe === 'weekly'
-      ? L(`${amount(left / daysLeft, unit)} a day finishes it this week.`, `${amount(left / daysLeft, unit)} per dieną, ir šią savaitę baigsi.`)
+      ? Lf(`${amount(left / daysLeft, unit)} a day finishes it this week.`, `${amount(left / daysLeft, unit)} per dieną, ir šią savaitę baigsi.`, '{0} a day finishes it this week.', [amount(left / daysLeft, unit)])
       : perWeek < 1
-        ? L(`About ${amount(left / Math.max(1, daysLeft / 30), unit)} a month gets you there.`, `Apie ${amount(left / Math.max(1, daysLeft / 30), unit)} per mėnesį, ir tikslą pasieksi.`)
-        : L(`${amount(perWeek, unit)} a week gets you there.`, `${amount(perWeek, unit)} per savaitę, ir tikslą pasieksi.`);
+        ? Lf(`About ${amount(left / Math.max(1, daysLeft / 30), unit)} a month gets you there.`, `Apie ${amount(left / Math.max(1, daysLeft / 30), unit)} per mėnesį, ir tikslą pasieksi.`, 'About {0} a month gets you there.', [amount(left / Math.max(1, daysLeft / 30), unit)])
+        : Lf(`${amount(perWeek, unit)} a week gets you there.`, `${amount(perWeek, unit)} per savaitę, ir tikslą pasieksi.`, '{0} a week gets you there.', [amount(perWeek, unit)]);
   let status: GoalPlan['status'];
   if (usedDays < 7 && g.progress === 0) status = 'just-started';
   else if (done >= timeUsed + 0.05) status = 'ahead';

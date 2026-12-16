@@ -1,0 +1,94 @@
+4405§Hoy
+4406§Plan
+4407§Dinero
+4408§Metas
+4409§Tú
+4410§Buenos días
+4411§Buenas tardes
+4412§Buenas noches
+4413§Buenas noches
+4414§Misiones del día
+4415§hechas
+4416§Nuevas misiones en {t}
+4417§Ahora mismo
+4418§Siguiente
+4419§Marcar como hecha
+4420§Enfoque
+4421§Día completado
+4422§Correr
+4423§Gastado
+4424§¿Cómo te sientes hoy?
+4425§Fatal
+4426§Mal
+4427§Normal
+4428§Bien
+4429§Genial
+4430§Caja diaria
+4431§Completa 1 misión para desbloquearla
+4432§Un premio gratis cada día
+4433§¡Tu caja está lista!
+4434§Potenciadores, escudos, fragmentos… o un objeto mítico
+4435§Abrir
+4436§Próxima caja en {t}
+4437§Estadísticas
+4438§Insignias
+4439§Diario
+4440§Personalizar personaje
+4441§Racha
+4442§Fragmentos
+4443§Cofres
+4444§Esta semana
+4445§Metas a largo plazo
+4446§Plan semanal
+4447§Día
+4448§Semana
+4449§Ajustes
+4450§Cuenta
+4451§Perfil
+4452§Apariencia
+4453§Idioma
+4454§Notificaciones
+4455§Sonidos y vibración
+4456§Misiones
+4457§Datos y copia de seguridad
+4458§Instalar app
+4459§Acerca de
+4460§Tema
+4461§Oscuro
+4462§Claro
+4463§Automático
+4464§Color de acento
+4465§Fondo
+4466§Formato de hora
+4467§Automático
+4468§12 horas
+4469§24 horas
+4470§Sonidos
+4471§Vibración
+4472§Reducir movimiento
+4473§Animación de inicio
+4474§Buscar idiomas
+4475§Diario
+4476§Notas
+4477§Página de hoy
+4478§Escribe sobre tu día…
+4479§{n} palabras
+4480§Aún no hay nada escrito. Empieza por hoy.
+4481§¿Necesitas una idea?
+4482§¿Qué te hizo sonreír hoy?
+4483§¿Qué aprendiste hoy?
+4484§¿De qué estás orgulloso?
+4485§¿Qué tienes en mente?
+4486§Nueva nota
+4487§Buscar notas
+4488§Aún no hay notas. Toca «Nueva nota».
+4489§Título
+4490§Escribe lo que quieras…
+4491§Guardar
+4492§Cancelar
+4493§Eliminar
+4494§Listo
+4495§Atrás
+4496§Fijar
+4497§Quitar fijado
+4498§General

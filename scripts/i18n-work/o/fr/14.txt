@@ -1,0 +1,200 @@
+2800§Propose à un voisin ou un proche de l’aide avec un animal, le jardin ou les courses
+2801§Gratuitement cette fois. Aider crée la confiance, et la confiance apporte des occasions plus tard.
+2802§À qui as-tu proposé ton aide, et pour quoi ?
+2803§ex. Promené le chien du voisin
+2804§Demande à un adulte que tu connais à quoi ressemble vraiment son métier
+2805§Ce qu’il fait toute la journée, ce qu’il aime, comment il y est arrivé. Le meilleur conseil de carrière est gratuit.
+2806§Son métier et une surprise
+2807§ex. Électricien : gagne plus que je pensais
+2808§Remercie quelqu’un qui t’a aidé à grandir et raconte-lui tes progrès
+2809§Un ancien prof, coach ou patron. Les gens aident ceux qui reviennent dire merci.
+2810§Présente deux personnes qui devraient se connaître
+2811§« Vous adorez tous les deux coder, vous devriez parler. » Ceux qui relient les gens deviennent ceux que tout le monde veut avoir près de soi.
+2812§Lance un groupe de discussion utile ou un groupe d’étude
+2813§Pour un examen, un projet, l’entraînement. Être l’organisateur, c’est une compétence de leader.
+2814§C’est pour quoi ?
+2815§ex. Révisions de l’examen de maths
+2816§Demande à quelqu’un un avis honnête sur ton travail
+2817§« Qu’est-ce que je pourrais faire mieux ? » Puis dis juste merci, sans discuter.
+2818§Qu’a-t-il dit ?
+2819§Écris 3 choses que tu admires chez quelqu’un que tu connais
+2820§Puis dis-lui l’une d’elles. Remarquer le bon chez les autres te rend meilleur aussi.
+2821§Qui, et les 3 choses
+2822§ex. Papa : calme, travailleur, drôle
+2823§Envoie à {n} {personne|personnes} un message disant pourquoi tu es content qu’elles soient dans ta vie
+2824§Une vraie raison pour chacune. Ça prend 2 minutes et elles s’en souviendront des semaines.
+2825§Aide un coéquipier ou un camarade à progresser dans quelque chose
+2826§Partage une astuce, entraînez-vous ensemble, explique une règle. Aider les autres à apprendre fait de toi un leader.
+2827§Qui, et pour quoi as-tu aidé ?
+2828§ex. Montré à Ema une astuce de lancer franc
+2829§Remplace {n} min de scroll par du temps avec des gens
+2830§Jeu de société, discussion en cuisine, balade avec un ami. De vraies personnes, dans la même pièce.
+2831§Fais quelque chose de social {n} {jour|jours} cette semaine
+2832§Appels, voir des amis, gentillesse, temps en famille : chaque quête sociale compte.
+2833§Développe tes compétences sociales : quêtes sociales {n} {jour|jours}
+2834§Des amitiés solides et un bon réseau valent plus que presque tout ce que l’argent achète.
+2835§Enfant
+2836§Ado
+2837§Jeune adulte
+2838§Adulte
+2839§Senior
+2840§Pluie
+2841§Vagues
+2842§Ventilateur
+2843§Bruit brun
+2844§Bruit rose
+2845§Pluie douce
+2846§Océan calme
+2847§Ronronnement grave
+2848§Profond, calme
+2849§Grésillement doux
+2850§Mêmes horaires chaque jour
+2851§Couche-toi et lève-toi à peu près à la même heure, le week-end aussi (à une heure près). Un rythme régulier est l’habitude la plus utile pour bien dormir.
+2852§La lumière du jour le matin
+2853§10–20 minutes de lumière du jour peu après le réveil règlent ton horloge interne, pour avoir sommeil au bon moment le soir.
+2854§Pas de caféine après le déjeuner
+2855§Café, boissons énergisantes, cola et thé fort agissent pendant des heures (la moitié est encore en toi 5 heures après). Arrête environ 8 heures avant le coucher.
+2856§Baisse les écrans la dernière heure
+2857§La lumière vive et les vidéos excitantes tard le soir retardent ton sommeil. Mode nuit, luminosité basse, ou range le téléphone.
+2858§Frais, sombre et calme
+2859§Une chambre un peu fraîche (environ 18 °C), des rideaux occultants ou un masque, et des bouchons ou un bruit constant t’aident à rester endormi.
+2860§Le lit, c’est pour dormir
+2861§Pas endormi après une vingtaine de minutes ? Lève-toi, fais un truc calme sous une lumière douce, et reviens quand tu as sommeil. Rester là énervé apprend à ton cerveau que lit veut dire éveillé.
+2862§Pas de gros repas juste avant de dormir
+2863§Finis les gros repas 2–3 heures avant le coucher. Un petit en-cas, ça va si tu as faim.
+2864§Bouge dans la journée
+2865§Le sport régulier aide à s’endormir plus vite et à dormir plus profondément. Évite juste les séances très dures dans l’heure ou les deux heures avant.
+2866§Siestes courtes et tôt
+2867§Si tu fais la sieste, 20–30 minutes et avant le milieu d’après-midi, pour avoir encore sommeil le soir.
+2868§Décompresse
+2869§Accorde-toi 30 minutes pour ralentir : douche, lecture, étirements ou respiration. Note tes tâches de demain pour qu’elles sortent de ta tête.
+2870§Pour les ados
+2871§Ton horloge interne se décale naturellement plus tard à l’adolescence, donc se sentir éveillé le soir est normal. Un réveil à heure fixe et la lumière du matin sont d’autant plus importants.
+2872§Quand voir un médecin
+2873§Ronflements forts avec des pauses respiratoires, t’endormir en cours ou au volant, ou mal dormir presque toutes les nuits pendant des semaines : parles-en à un médecin. C’est courant et ça se soigne.
+2874§GPS désactivé
+2875§Recherche du GPS…
+2876§GPS faible
+2877§GPS prêt
+2878§Localisation bloquée
+2879§Pas de GPS sur cet appareil
+2880§Inspire
+2881§Bloque
+2882§Expire
+2883§Rue animée en bas.
+2884§Les lumières de la ville sont allumées.
+2885§Des enfants jouent au parc.
+2886§Le parc est calme maintenant.
+2887§Quelle vue sur la ville.
+2888§La ville ne dort jamais.
+2889§Le jardin a fière allure.
+2890§Des lucioles dans le jardin.
+2891§Des collines vertes à perte de vue.
+2892§Des étoiles au-dessus des collines.
+2893§Des vagues jusqu’à l’horizon.
+2894§Clair de lune sur la mer.
+2895§Ça descend loin !
+2896§Du vent sur les falaises.
+2897§Ça sent le pin.
+2898§Une chouette par là.
+2899§Neige fraîche aujourd’hui.
+2900§De la neige sous les étoiles.
+2901§Journée plage ?
+2902§Tu entends les vagues ?
+2903§La Terre a l’air minuscule.
+2904§Tant d’étoiles.
+2905§Encore les perroquets !
+2906§La jungle la nuit…
+2907§Bureau : assieds-toi et lis la découverte du jour
+2908§Plafonnier : allumer ou éteindre
+2909§Lumière allumée
+2910§Lumière éteinte
+2911§Déjà arrosée aujourd’hui
+2912§Dis bonjour à ton personnage
+2913§Bouger plus, mieux manger
+2914§Esprit calme
+2915§Moins de stress, plus de concentration
+2916§Apprendre quelque chose chaque jour
+2917§Dépenser moins, épargner plus
+2918§Carrière & projet perso
+2919§Construire quelque chose qui rapporte
+2920§Mieux dormir
+2921§Même heure de coucher, plus d’énergie
+2922§Fais une marche de 10 minutes
+2923§Air frais, pas de téléphone.
+2924§Bois un grand verre d’eau
+2925§Tout de suite, puis encore une fois plus tard.
+2926§Range un petit coin
+2927§Une étagère, un tiroir ou ton bureau.
+2928§Envoie un message gentil
+2929§À un ami ou à quelqu’un de ta famille.
+2930§De petites quêtes chaque jour battent les grandes jamais faites.
+2931§La régularité, c’est le code de triche — et tu l’utilises déjà.
+2932§Ton toi du futur te remercie pour tout ce que tu finis aujourd’hui.
+2933§Une quête faite, c’est un élan qui ne s’achète pas.
+2934§Choisis la quête que tu évites — c’est elle qui compte le plus.
+2935§Les séries se construisent un jour banal à la fois.
+2936§Tableau tout neuf. Commence par ta quête la plus facile pour te lancer.
+2937§Journée parfaite ! Toutes les quêtes terminées — beau travail.
+2938§Plus qu’une quête pour une journée parfaite.
+2939§Nouveau départ
+2940§Sprint de printemps
+2941§Effort au soleil
+2942§Concentration profonde
+2943§Retour au boulot
+2944§Équipe de nuit
+2945§Course légendaire
+2946§Floraison
+2947§Élan
+2948§Canicule
+2949§Chasseur
+2950§Santé & forme
+2951§Études & compétences
+2952§Argent & épargne
+2953§Nouveau véhicule
+2954§Garé dans ton garage.
+2955§Nouvelle maison
+2956§Bienvenue chez toi.
+2957§Pour ta chambre
+2958§Placé dans ta chambre.
+2959§Amélioration
+2960§Monté sur ta voiture.
+2961§Garage
+2962§Installé dans ton garage.
+2963§Nouveau véhicule !
+2964§Nouvelle maison !
+2965§Nouvel objet !
+2966§Amélioré !
+2967§Construit !
+2968§La règle 50/30/20
+2969§Répartis l’argent qui rentre : environ 50 % pour les besoins, 30 % pour les envies et 20 % pour épargner et investir. Si tu vis chez tes parents, essaie d’épargner encore plus tant que c’est facile.
+2970§Paie-toi d’abord
+2971§Mets l’épargne de côté dès que tu es payé, pas en fin de mois. Ce qui reste, c’est ce que tu peux dépenser, et l’épargne se fait toute seule.
+2972§La règle des 24 heures
+2973§Tu veux quelque chose qui n’est pas un besoin ? Attends un jour (une semaine pour les gros achats). Une fois sur deux, l’envie passe, et l’argent reste chez toi.
+2974§Les intérêts composés
+2975§La croissance rapporte de la croissance. 100 par mois à 7 % par an deviennent environ 17 000 en 10 ans et 52 000 en 20. Tu n’as versé que 12 000 et 24 000. Commencer tôt compte plus que commencer gros.
+2976§D’abord une épargne de précaution
+2977§Avant d’investir, mets de côté 3 mois de dépenses. Comme ça, un téléphone cassé ou un job perdu ne devient pas une dette.
+2978§Besoins vs envies
+2979§Nourriture, transport et loyer sont des besoins. Un nouveau sweat, la livraison de repas et les skins sont des envies. Les envies, c’est bien, décide-les exprès, pas par habitude.
+2980§Le prix en heures
+2981§Divise un prix par ce que tu gagnes de l’heure. Une veste à 60 quand tu gagnes 10 de l’heure coûte 6 heures de ta vie. Ça les vaut ?
+2982§Coût par utilisation
+2983§De bonnes chaussures à 100 portées 300 fois coûtent 33 centimes par port. Des pas chères à 30 qui lâchent après 30 ports coûtent 1 chacune. La qualité revient souvent moins cher.
+2984§Évite les dettes chères
+2985§Les cartes de crédit et le « achète maintenant, paie plus tard » peuvent coûter 20–30 % par an. Si tu ne peux pas payer une envie comptant, tu ne peux pas encore te l’offrir.
+2986§Les fonds indiciels
+2987§Un fonds indiciel achète un petit bout de centaines d’entreprises d’un coup. Frais bas et pas besoin de deviner quelle action gagnera. La plupart des pros ne les battent pas sur la durée.
+2988§Augmente tes revenus
+2989§L’épargne a une limite, les revenus non. Apprends une compétence pour laquelle on paie (design, montage, code, un métier manuel) et fais des petits jobs. Tes compétences sont ton meilleur investissement.
+2990§L’inflation
+2991§Les prix montent de quelques pour cent par an, donc l’argent sous le matelas perd lentement de la valeur. Les comptes épargne rémunérés et l’investissement à long terme t’aident à suivre.
+2992§Automatise-le
+2993§Programme un virement automatique vers l’épargne le jour de paie. Les bonnes habitudes sont plus faciles quand tu n’as pas à y penser.
+2994§La méthode des enveloppes
+2995§Donne à chaque catégorie un montant fixe pour la semaine (nourriture, loisirs, transport). Quand une enveloppe est vide, ces dépenses s’arrêtent jusqu’à la semaine suivante. Les limites du jour ici marchent pareil.
+2996§Repère les arnaques à l’argent
+2997§Des gains garantis, la pression pour agir tout de suite, ou quelqu’un qui demande des mots de passe, des codes ou une « phrase de récupération » crypto : c’est toujours une arnaque. Aucune vraie entreprise ne demande ça.
+2998§Prêter à des amis
+2999§Ne prête que ce que tu accepterais de ne jamais revoir. Ça protège l’argent et l’amitié.

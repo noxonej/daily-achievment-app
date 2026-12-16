@@ -1,0 +1,200 @@
+400§Hol dir ein Glas Wasser. Tippe, wenn du fertig bist.
+401§Ich hab’s getrunken
+402§Körper
+403§Meinen Tag starten
+404§Spiel fair: Hak eine Quest nur ab, wenn du sie wirklich gemacht hast. Der Einzige, den du täuschen würdest, bist du selbst.
+405§Outfits
+406§Outfit {0}
+407§Outfit speichern
+408§ein ausgemustertes Item
+409§Meine Outfits
+410§Noch keine Outfits
+411§Zieh dich an und speichere den Look, damit du mit einem Tipp zurückwechseln kannst.
+412§Outfit 1
+413§Speichern, was ich gerade trage
+414§{0} von {1} gespeichert. Tippe auf eins, um es anzuziehen.
+415§{0} anziehen
+416§Trägst du
+417§{0} fehlt
+418§Mehr
+419§Anziehen
+420§Aktuellen Look hier speichern
+421§Umbenennen
+422§Duplizieren
+423§Löschen
+424§Du hast {0} nicht mehr, also hast du dort behalten, was du anhattest.
+425§Du kannst {0} Outfits behalten
+426§Ein Outfit zu löschen entfernt nie die Kleidung aus deinem Style.
+427§Outfit löschen?
+428§„{0}“ wird entfernt. Du behältst jedes Item daraus.
+429§Outfit umbenennen
+430§Outfit kopieren
+431§Name
+432§Gym-Tag, Party, Gemütlich…
+433§Abbrechen
+434§Chatte mit deinem smarten Coach
+435§Gründe deine eigenen Squads
+436§Veranstalte deine eigenen Challenges
+437§en
+438§Level schneller mit Premium
+439§Teste es {0} Tage kostenlos. Kündige jederzeit vorher und du zahlst nichts.
+440§Tarif
+441§Jährlich
+442§Monatlich
+443§{0} pro Monat
+444§pro Monat
+445§Zahlungen kommen bald. Es wurde nichts abgebucht.
+446§{0} Tage kostenlos testen
+447§Quests, Serien, Werte, Freunde und Squads beitreten bleiben für immer kostenlos.
+448§+{0}% {1}-XP
+449§UAAU
+450§UWUU
+451§UAUU
+452§UWUW
+453§HUU
+454§UUUU
+455§UHUU
+456§UUHU
+457§AAA
+458§UUU
+459§HUUU
+460§UOUR
+461§UUAY
+462§YOUU
+463§UAU
+464§HUUA
+465§Zeit für
+466§Später
+467§Charakter
+468§männlich
+469§weiblich
+470§Nicht festgelegt
+471§Wird für ein paar Gesundheitstipps und dein Wasserziel genutzt. Es ändert nie, wie dein Charakter aussieht.
+472§Woran du arbeitest
+473§Stark! Beweis es
+474§Beweis es
+475§Nur etwa {0} der Leute machen das. Du bist einer davon.
+476§Etwa {0} der Leute machen das.
+477§Aufschreiben hilft dir, dir doppelt so viel zu merken.
+478§Nachweis speichern
+479§Bestätigen
+480§Münzen
+481§Einfach abhaken (ohne Bonus)
+482§Ungefährer Anteil der Leute, die das machen. Eine Schätzung aus Umfragen zu Gewohnheiten, keine Live-Daten.
+483§Nur ~{0} machen das
+484§Bewiesen
+485§Quest bearbeiten
+486§Neue Quest
+487§15 Seiten lesen
+488§Eine kleine Erinnerung, was das bedeutet
+489§Mehr Infos (optional)
+490§Eine längere Erklärung, hinter einem Tipp versteckt — hilfreich, um alles zu klären, was verschiedene Leute unterschiedlich verstehen könnten
+491§Kategorie
+492§Geist, Körper, Leben...
+493§Steigert diese Werte (bis zu 2)
+494§Nicht gewählt:
+495§ (aus dem Namen erraten)
+496§Wie du sie abschließt
+497§ Für XP braucht es diesen Nachweis.
+498§Häufigkeit
+499§Tägliche Quest
+500§Wöchentliche Quest
+501§Bibliotheks-Quest · {0} XP
+502§Ein neuer Titel macht daraus eine eigene Quest · 5 XP
+503§Eigene Quest · 5 XP — wähl aus der Bibliothek für mehr.
+504§Wie wird sie erledigt?
+505§Abhaken
+506§Etwas schreiben
+507§Eine Zahl erreichen
+508§Zählt nur mit echten Wörtern. Schreib eine Zahl in den Titel wie „x3“ oder „Top 3“, um so viele einzelne Antworten zu verlangen.
+509§Ziel, z. B. 50
+510§Quest erstellen
+511§Alle
+512§Täglich
+513§Wöchentlich
+514§Quest-Bibliothek
+515§{0} Quest-Ideen. Tippe auf eine, um sie zu deiner Liste hinzuzufügen.
+516§Suche, z. B. Wasser, Geld, lesen
+517§Quests suchen
+518§Kategorien
+519§Alle Themen
+520§Keine passenden Quests. Versuch ein anderes Wort oder erstell deine eigene mit + Hinzufügen.
+521§der Leute machen das
+522§ · verlangt Nachweis
+523§Hinzugefügt
+524§+ Hinzufügen
+525§Steigert deinen Wert {0}
+526§{0} Tage am Stück
+527§Erledigte Tage der letzten Tage
+528§Gleicher Bereich, anderes Ziel
+529§Etwas leichter
+530§Etwas Neues
+531§Wähle deine neue Quest
+532§Statt
+533§Keine davon ist wieder dasselbe Ziel und keine ist schwerer. Gleiche XP wie das Original.
+534§Quest überspringen
+535§Quest tauschen
+536§Viel los oder krank? Überspring eine der heutigen Quests. Sie zählt für deine Serie und den perfekten Tag als erledigt, gibt aber keine XP. Heb das für Tage auf, an denen du es wirklich brauchst.
+537§Keine Lust auf eine der heutigen Quests? Tausch sie gegen eine andere. Morgen ist alles wieder normal, und die neue zählt genauso.
+538§Heute gibt es nichts mehr zu überspringen. Alle täglichen Quests sind schon erledigt.
+539§Heute gibt es nichts mehr zu tauschen. Alle täglichen Quests sind erledigt oder schon getauscht.
+540§To-dos
+541§Markiere deine Top 3
+542§Entfernen
+543§Kleine To-dos, die keine ganze Quest verdienen.
+544§Schnelle Aufgabe hinzufügen…
+545§Diese Seite ist durch reCAPTCHA geschützt, und es gelten die
+546§Datenschutzerklärung
+547§und
+548§Nutzungsbedingungen
+549§von Google.
+550§Laufen
+551§Lauf hinzufügen
+552§Laufband, ein Lauf ohne Handy oder einer, den du vergessen hast aufzuzeichnen.
+553§Strecke (km)
+554§Zeit (Min.)
+555§Lauf speichern
+556§Zurück zum GPS-Tracking
+557§Strecke
+558§Zeit
+559§Pace / km
+560§Keine Strecke aufgezeichnet
+561§Verwerfen
+562§Beenden
+563§Erlaube dieser App in den Handy-Einstellungen den Standort, um Läufe aufzuzeichnen, oder füge einen von Hand hinzu.
+564§Dieses Gerät kann den Standort nicht erfassen. Du kannst Läufe trotzdem von Hand hinzufügen.
+565§Lass die App beim Laufen offen. Dein Bildschirm bleibt an, damit das GPS weiter aufzeichnet.
+566§Lieber einen Lauf von Hand hinzufügen
+567§Speichere deinen Fortschritt
+568§Verbinde Google, damit er sicher ist und du ihn auf jedem Handy nutzen kannst.
+569§Täglicher Boost
+570§Auf dem Heute-Bildschirm zeigen
+571§Jeden Tag ein neues, aus über 1.000 Zitaten mit ein paar bekannten Bibelversen dazwischen. Tippe auf Überspringen für ein anderes.
+572§Zitate
+573§aus
+574§Leichtes Lesen
+575§Größere Abstände, größere Schrift und mehr Platz zwischen den Zeilen. Gut, wenn volle Bildschirme schwer zu lesen sind, oder bei Legasthenie.
+576§Seite des Lauf-Pads
+577§Wo das Lauf-Pad und der Sprung-Button in deinem Zimmer sitzen.
+578§Links
+579§Rechts
+580§Motivation
+581§Tägliche Motivation
+582§Bis zu 3 kurze Nachrichten am Tag, natürlich verteilt zwischen den Zeiten unten, damit du an deine Ziele denkst. {0} verschiedene Nachrichten, sodass sie sich etwa zwei Wochen nicht wiederholen. Wenn du eine Serie hast und noch nichts erledigt ist, erinnert dich die letzte daran, sie zu retten.
+583§Wie viele am Tag
+584§Nachrichten am Tag
+585§Nicht vor
+586§und nie früher als 30 Minuten nach dem Aufwachen
+587§Nicht nach
+588§Heute:
+589§Schick mir jetzt eine
+590§Benachrichtigungen für Squzo sind in den Handy-Einstellungen blockiert. Erlaube sie dort, um deine Nachrichten zu bekommen.
+591§Benachrichtigungen erlauben
+592§Werden von Squzos Server geschickt, kommen also auch an, wenn die App geschlossen ist.
+593§Leg Squzo auf dem iPhone auf deinen Home-Bildschirm (Teilen → Zum Home-Bildschirm) und öffne es von dort, damit Nachrichten auch bei geschlossener App ankommen.
+594§Dein Handy kann sie bei geschlossener App zeigen. Android wählt den genauen Moment, daher kann eine etwas später kommen.
+595§Gerade kommen sie an, solange Squzo offen ist oder im Hintergrund läuft. Sobald Squzos Push-Server eingeschaltet ist, kommen sie auch bei geschlossener App.
+596§Wochenplan
+597§Plan-Erinnerungen
+598§Ein Pop-up und ein Vibrieren, wenn etwas aus deinem Wochenplan beginnt, solange die App offen ist.
+599§Benachrichtigungen sind in den Handy-Einstellungen blockiert, daher siehst du nur das Pop-up in der App.

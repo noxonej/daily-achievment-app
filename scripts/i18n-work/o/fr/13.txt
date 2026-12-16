@@ -1,0 +1,200 @@
+2600§Une portion, c’est environ une poignée. Le surgelé et la conserve comptent aussi.
+2601§Qu’as-tu mangé ?
+2602§Pomme, carottes, banane…
+2603§Respiration lente {n} min
+2604§Inspire sur 4, expire sur 6. L’outil Respirer de Squzo peut te guider.
+2605§Trente secondes qui économisent beaucoup de temps chez le dentiste.
+2606§Prends la lumière du jour dans l’heure qui suit ton réveil
+2607§Sors ou installe-toi près d’une fenêtre. Ça règle ton horloge interne.
+2608§Repose tes yeux 3 fois aujourd’hui (20-20-20)
+2609§Toutes les 20 minutes d’écran, regarde à 20 mètres pendant 20 secondes.
+2610§Prends un vrai petit-déjeuner
+2611§Quelque chose avec des protéines : œufs, yaourt, flocons d’avoine au lait.
+2612§Marche {n} pas
+2613§Comptés par ton téléphone. Prends le chemin le plus long.
+2614§Écris ce que tu ressens aujourd’hui en 3 phrases
+2615§Mettre un nom sur un sentiment aide à le gérer.
+2616§Comment te sens-tu, et pourquoi ?
+2617§Honnête vaut mieux que joli.
+2618§Fais une pause écran de 10 minutes toutes les 2 heures
+2619§Lève-toi, bois de l’eau, regarde dehors.
+2620§Entraîne-toi {n} {jour|jours} cette semaine
+2621§Toute quête de séance, cardio ou force compte. Garde au moins un jour de repos.
+2622§Sois actif {n} {jour|jours} cette semaine
+2623§Marches, étirements et entraînements comptent tous.
+2624§Lis {n} {jour|jours} cette semaine
+2625§Toute quête de lecture compte, la tienne ou celle de Squzo.
+2626§Lis {n} pages cette semaine
+2627§Les pages notées dans les quêtes de lecture s’additionnent.
+2628§Termine {n} {quête d’apprentissage|quêtes d’apprentissage} cette semaine
+2629§Séances d’étude, leçons, nouveaux mots, vidéos éducatives.
+2630§Note tes dépenses {n} {jour|jours} cette semaine
+2631§Ajoute des dépenses dans l’onglet Argent ou termine « Note tout ce que tu as dépensé aujourd’hui ».
+2632§Termine des quêtes d’argent {n} {jour|jours} cette semaine
+2633§Apprendre, épargner, faire le point : chaque quête d’argent compte.
+2634§Bosse sur ton projet {n} {jour|jours} cette semaine
+2635§Les quêtes de projet perso, d’idée de business ou de code comptent.
+2636§Travaille concentré {n} {jour|jours} cette semaine
+2637§Les quêtes de concentration et 15 min ou plus au minuteur comptent.
+2638§Termine des quêtes de discipline {n} {jour|jours} cette semaine
+2639§Temps sans téléphone, pas d’alarme répétée, l’essentiel d’abord.
+2640§Couche-toi à l’heure {n} {nuit|nuits} cette semaine
+2641§Les quêtes d’heure du coucher comptent.
+2642§Sors dehors {n} {jour|jours} cette semaine
+2643§Marches, temps dehors, lumière du jour ou 5 000 pas et plus.
+2644§Termine des quêtes dans {n} catégories différentes cette semaine
+2645§Fitness, discipline, éducation, finances, productivité, santé et social.
+2646§Entraîne-toi {n} {jour|jours} ce mois-ci
+2647§Les jours de repos font partie du plan. La régularité bat l’extrême.
+2648§Sois actif {n} {jour|jours} ce mois-ci
+2649§Finis un livre ce mois-ci
+2650§Lis au moins {n} {jour|jours}, puis dis à Squzo quel livre tu as fini.
+2651§Quel livre as-tu fini ?
+2652§Titre et auteur
+2653§Lis {n} {jour|jours} ce mois-ci
+2654§L’habitude de lire se construit un jour à la fois.
+2655§Apprends quelque chose {n} {jour|jours} ce mois-ci
+2656§Les quêtes d’apprentissage, les leçons Découvrir et les séances d’étude comptent.
+2657§Crée une habitude d’argent : quêtes d’argent {n} {jour|jours}
+2658§Noter, apprendre, épargner, faire le point. Les petits pas te rendent bon avec l’argent.
+2659§Note tes dépenses {n} {jour|jours} ce mois-ci
+2660§Sache où va ton argent, puis décide où il devrait aller.
+2661§Bosse sur ton projet {n} {jour|jours} ce mois-ci
+2662§Termines-en une petite version d’ici la fin du mois.
+2663§Quêtes de discipline {n} {jour|jours} ce mois-ci
+2664§Celui qui tient ses petites promesses gagne les grandes.
+2665§Quêtes de santé {n} {jour|jours} ce mois-ci
+2666§Sommeil, nourriture, eau, lumière du jour, récupération.
+2667§Termine des quêtes dans 6 des 7 catégories ce mois-ci
+2668§Un mois complet : corps, esprit, argent, relations et habitudes.
+2669§Appelle un grand-parent ou un proche plus âgé
+2670§Demande comment s’est passée sa semaine et une chose sur sa vie quand il avait ton âge.
+2671§Qui as-tu appelé, et qu’as-tu appris ?
+2672§ex. Mamie : elle travaillait à l’usine à 16 ans
+2673§Partage un repas en famille, téléphones rangés
+2674§Téléphones dans une autre pièce. Demande à chacun le meilleur moment de sa journée.
+2675§Parle avec un membre de ta famille {n} min, sans écran
+2676§Une balade, la cuisine, la voiture. Parle et écoute, c’est tout.
+2677§Fais une tâche à la maison que personne ne t’a demandée
+2678§Vaisselle, poubelles, lessive, aspirateur. Ne l’annonce pas, fais-le.
+2679§Qu’as-tu fait ?
+2680§ex. Vidé le lave-vaisselle
+2681§Cuisine ou prépare quelque chose pour ta famille
+2682§Un repas simple, des sandwichs, du thé et un en-cas. Range après.
+2683§nourriture ou boissons préparées pour les autres, sur une table ou une assiette
+2684§Demande à un parent quel était son premier job
+2685§C’était quoi, combien ça payait, qu’a-t-il appris ? Les vraies histoires apprennent beaucoup.
+2686§La meilleure chose que tu as entendue
+2687§Fais un truc fun avec un frère, une sœur ou un cousin
+2688§Un jeu, une balade, de l’aide pour les devoirs. Pas de famille à côté ? Écris à quelqu’un.
+2689§Qu’avez-vous fait ensemble ?
+2690§ex. Joué aux cartes
+2691§Remercie un parent ou un tuteur pour une chose précise
+2692§Pas juste « merci pour tout » : nomme la chose.
+2693§Pour quoi l’as-tu remercié ?
+2694§ex. M’emmener à l’entraînement chaque semaine
+2695§Écris à un ami à qui tu n’as pas parlé depuis longtemps
+2696§Pas un mème : une vraie question sur sa vie.
+2697§À qui as-tu écrit ?
+2698§Un prénom suffit.
+2699§Appelle un ami au lieu de lui écrire
+2700§5 minutes de voix valent mieux que 50 messages.
+2701§Vois un ami en vrai
+2702§Balade, sport, réviser ensemble, manger. Être ensemble, c’est ça l’idée.
+2703§Avec qui, et qu’avez-vous fait ?
+2704§ex. Tomas, foot
+2705§Organise un plan avec des amis cette semaine
+2706§Choisis un jour, un lieu et invite-les. Sois celui qui fait que les plans se réalisent.
+2707§Quoi, quand, qui ?
+2708§ex. Bowling, samedi, 4 amis
+2709§Pose à un ami une question plus profonde que d’habitude
+2710§« Qu’est-ce qui te tarde ? » ou « Qu’est-ce qui a été dur dernièrement ? » Puis écoute vraiment.
+2711§Qu’as-tu demandé, et qu’as-tu appris ?
+2712§Fête la victoire d’un ami, grande ou petite
+2713§Une bonne note, un match, un nouveau job. Dis-lui que tu l’as remarqué.
+2714§Prends des nouvelles d’un ami qui semblait abattu
+2715§« Hé, tu avais l’air silencieux. Ça va ? » suffit. Si ça semble grave, parles-en à un adulte de confiance.
+2716§Aide un ami avec un truc qu’il trouve difficile
+2717§Devoirs, un CV, un déménagement, un niveau de jeu. Ton temps est un cadeau.
+2718§Pour quoi as-tu aidé ?
+2719§ex. Expliqué les devoirs de maths
+2720§Joue à un sport ou un jeu avec d’autres
+2721§Foot, basket, un jeu de société, échecs. Les équipes créent des amitiés.
+2722§À quoi as-tu joué, et avec qui ?
+2723§ex. Basket avec des camarades
+2724§Fais {n} {compliment sincère|compliments sincères}
+2725§Sur ce que les gens font ou choisissent, pas seulement le physique : « C’était une réponse intelligente. »
+2726§Combien en as-tu fait ?
+2727§Fais {n} {petite gentillesse|petites gentillesses} à des inconnus
+2728§Tenir une porte, laisser passer quelqu’un, ramasser un objet tombé.
+2729§Lesquelles ?
+2730§ex. Tenu une porte, laissé ma place
+2731§Écris un mot à la main à quelqu’un
+2732§Un merci, un « bonne chance » ou « je suis fier de toi ». Laisse-le là où il le trouvera.
+2733§un mot ou une carte écrite à la main
+2734§Remercie un travailleur par son prénom en le regardant dans les yeux
+2735§Un caissier, chauffeur de bus, agent d’entretien, coach. Lis le badge s’il en a un.
+2736§Dis à un prof ou un coach ce qui t’a aidé
+2737§Les profs l’entendent rarement. Une phrase après le cours suffit.
+2738§À qui, et qu’as-tu dit ?
+2739§Dis bonjour à un voisin et demande-lui comment il va
+2740§Connaître ses voisins donne l’impression d’être chez soi.
+2741§Aide une personne âgée
+2742§Porter des courses, expliquer un réglage de téléphone, déneiger. Les grands-parents comptent.
+2743§ex. Configuré les appels vidéo pour papi
+2744§Lance une conversation avec {n} {nouvelle personne|nouvelles personnes} à l’école, au travail ou au club
+2745§« Salut, moi c’est ___. Tu fais ça depuis longtemps ? » La plupart des gens sont contents que tu parles en premier.
+2746§De quoi avez-vous parlé ?
+2747§ex. Demandé des infos sur le cours de sport
+2748§Retiens et utilise {n} {prénom|prénoms} aujourd’hui
+2749§Répète le prénom quand tu l’entends : « Enchanté, Ema. » Les gens adorent entendre leur prénom.
+2750§Quels prénoms ?
+2751§ex. Ema, Lukas
+2752§Pose ou réponds à une question à voix haute en classe ou en réunion
+2753§Même si ta voix tremble. Prendre la parole, c’est un muscle.
+2754§Garde le contact visuel et souris dans {n} {conversation|conversations}
+2755§Regarde-le dans les yeux pendant qu’il parle. Ça montre que tu écoutes.
+2756§Commande, demande de l’aide en magasin ou appelle toi-même quelque part
+2757§Personne ne le fait à ta place. Les petites tâches d’adulte construisent une grande confiance.
+2758§ex. Appelé le coiffeur pour réserver
+2759§Dis non poliment à quelque chose que tu ne veux pas faire
+2760§« Merci, mais je passe. » Pas besoin de longues excuses.
+2761§Répète à voix haute une présentation d’1 minute sur toi
+2762§Qui tu es, ce qui te plaît, sur quoi tu travailles. Utile pour les entretiens et les nouvelles rencontres.
+2763§Ta première phrase
+2764§ex. Je suis Jonas, je crée des apps...
+2765§Trouve un club, une équipe ou un groupe que tu pourrais rejoindre
+2766§Clubs de l’école, sport, bénévolat, code, musique. Note quand ils se réunissent.
+2767§Lequel et quand ?
+2768§ex. Club de robotique, jeudi 16:00
+2769§Assieds-toi avec quelqu’un de seul ou invite-le
+2770§À la cantine, en sortie, à l’entraînement. Tu pourrais changer toute sa journée.
+2771§Dans une conversation, écoute plus que tu ne parles
+2772§Pose des questions de relance : « Et ça s’est passé comment ? » « Pourquoi ? »
+2773§Une chose que tu as apprise sur la personne
+2774§Demande à quelqu’un des nouvelles d’un truc qu’il t’avait raconté
+2775§« Alors, cet examen ? » Se souvenir montre que tu tiens à lui.
+2776§Discute {n} min avec ton téléphone hors de vue
+2777§Téléphone dans le sac, pas sur la table. Les gens le remarquent.
+2778§Excuse-toi pour quelque chose, vraiment
+2779§« Je suis désolé d’avoir ___. La prochaine fois, je ___. » Pas de « mais ».
+2780§Dissipe un petit malentendu avec quelqu’un
+2781§Calmement, en face ou par appel. « Je crois qu’on s’est mal compris. »
+2782§Raconte à quelqu’un une petite histoire sur ta journée
+2783§Début, problème, fin. Les bons conteurs sont bons dans tout ce qui est social.
+2784§Donne gentiment ton avis honnête quand tu n’es pas d’accord
+2785§« Je vois ça un peu autrement, parce que... » On peut être en désaccord et rester amis.
+2786§Fais du bénévolat {n} min
+2787§Un refuge animalier, une banque alimentaire, un événement de l’école, nettoyer un parc. Demande à un adulte de t’aider à en trouver.
+2788§Où as-tu aidé ?
+2789§ex. Collecte alimentaire au supermarché
+2790§Ramasse {n} {déchet|déchets} dans ton quartier
+2791§Des gants ou un sac. Laisse un endroit plus propre que tu ne l’as trouvé.
+2792§un sac ou un tas de déchets ramassés
+2793§Donne {n} {objet|objets} que quelqu’un d’autre pourrait utiliser
+2794§Vêtements, livres, jouets en bon état. Une boutique solidaire, un cousin, une boîte à dons.
+2795§quelques vêtements, livres ou objets emballés pour être donnés
+2796§Va à un événement local, un match ou une rencontre
+2797§Un événement de l’école, un match, une conférence à la bibliothèque, un marché. Emmène un ami.
+2798§Où es-tu allé ?
+2799§ex. Match de basket en ville

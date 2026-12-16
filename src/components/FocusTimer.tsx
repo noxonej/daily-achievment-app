@@ -5,7 +5,7 @@ import { todayKey } from '../lib/date';
 import { focusTimer, formatClock, playChime, useFocusState, useTimeLeft } from '../lib/focusTimer';
 import { showSystemNotification } from '../lib/notify';
 import { Icon } from './Icon';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 const PRESETS = [15, 25, 45, 60];
 const R = 118;
@@ -62,7 +62,7 @@ export function FocusTimer() {
       <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-amber-300">{L('Focus', 'Susikaupimas')}</p>
-          <p className="text-xs text-slate-500">{L(`${todayMinutes} min focused today`, `Šiandien susikaupta ${todayMinutes} min.`)}</p>
+          <p className="text-xs text-slate-500">{Lf(`${todayMinutes} min focused today`, `Šiandien susikaupta ${todayMinutes} min.`, '{0} min focused today', [todayMinutes])}</p>
         </div>
         <button
           onClick={() => focusTimer.close()}
@@ -81,7 +81,7 @@ export function FocusTimer() {
             </div>
             <h2 className="font-display text-3xl font-extrabold text-white mt-5">{L('Nice work!', 'Puikus darbas!')}</h2>
             <p className="text-slate-400 mt-2">
-              {L(`${s.durationMin} minutes of focus${s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.`, `${s.durationMin} min. susikaupimo${s.label ? ` („${s.label}“)` : ''}. Atsistok, atsigerk vandens, 5 minutes pailsink akis.`)}
+              {Lf(`${s.durationMin} minutes of focus${s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.`, `${s.durationMin} min. susikaupimo${s.label ? ` („${s.label}“)` : ''}. Atsistok, atsigerk vandens, 5 minutes pailsink akis.`, '{0} minutes of focus{1}. Stand up, drink water, rest your eyes for 5 minutes.', [s.durationMin, s.label ? ` (${s.label})` : ''])}
             </p>
             <div className="flex gap-2.5 mt-8 justify-center">
               <button

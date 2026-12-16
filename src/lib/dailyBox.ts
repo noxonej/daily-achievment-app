@@ -1,5 +1,5 @@
 import type { AvatarItem } from '../data/avatar';
-import { L } from './lang';
+import { L, Lf } from './lang';
 import type { Tier } from './tiers';
 
 /** What the daily box can give. Rolled when opened; the reducer re-checks it's allowed. */
@@ -78,7 +78,7 @@ export function rollBox(pool: AvatarItem[], rand: () => number = Math.random, ct
 export function rewardInfo(r: BoxReward): { title: string; text: string; icon: string; tone: string } {
   switch (r.kind) {
     case 'shards':
-      return { title: L(`+${r.amount} coins`, `+${r.amount} monetų`), text: L('Spend them in the shop.', 'Išleisk jas parduotuvėje.'), icon: '💎', tone: 'text-amber-300' };
+      return { title: Lf(`+${r.amount} coins`, `+${r.amount} monetų`, '+{0} coins', [r.amount]), text: L('Spend them in the shop.', 'Išleisk jas parduotuvėje.'), icon: '💎', tone: 'text-amber-300' };
     case 'xpBoost':
       return {
         title: r.multiplier >= 2 ? L('Double XP today', 'Dvigubas XP šiandien') : L('+50% XP today', '+50% XP šiandien'),
@@ -98,7 +98,7 @@ export function rewardInfo(r: BoxReward): { title: string; text: string; icon: s
     case 'chest':
       return { title: L('Bonus reward chest', 'Papildoma prizų skrynia'), text: L('Open it in the wardrobe.', 'Atidaryk ją drabužinėje.'), icon: 'df:chest', tone: 'text-violet-300' };
     case 'part':
-      return { title: r.name ? L(`New part: ${r.name}`, `Nauja detalė: ${r.name}`) : L('A garage part', 'Garažo detalė'), text: L('It’s in your garage now. Fit it in Tune & customise.', 'Ji jau tavo garaže. Pritaikyk skiltyje „Tobulink“.'), icon: '🔧', tone: 'text-cyan-300' };
+      return { title: r.name ? Lf(`New part: ${r.name}`, `Nauja detalė: ${r.name}`, 'New part: {0}', [r.name]) : L('A garage part', 'Garažo detalė'), text: L('It’s in your garage now. Fit it in Tune & customise.', 'Ji jau tavo garaže. Pritaikyk skiltyje „Tobulink“.'), icon: '🔧', tone: 'text-cyan-300' };
     case 'cosmetic':
       return { title: L('Mythic item!', 'Mitinis daiktas!'), text: L('A daily-box exclusive. Almost nobody gets one.', 'Tik iš dienos dėžutės. Beveik niekas jo negauna.'), icon: '✨', tone: 'text-fuchsia-300' };
   }

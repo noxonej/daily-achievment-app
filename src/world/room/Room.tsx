@@ -14,7 +14,7 @@ import { isReduced, remember, restSpots, useLife, type Life, type Moment, type R
 import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
 import './eggs.css';
 import { todayKey } from '../../lib/date';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import './life.css';
 import { Icon } from '../../components/Icon';
 import { usePixelated } from '../px/pixelate';
@@ -1473,7 +1473,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
                   type="button"
                   className="room-emote-star"
                   aria-pressed={myEmote === e.id}
-                  aria-label={L(`Make ${e.name} my move`, `${e.lt}: mano judesys`)}
+                  aria-label={Lf(`Make ${e.name} my move`, `${e.lt}: mano judesys`, 'Make {0} my move', [e.name])}
                   onClick={() => app.dispatch({ type: 'SET_PREFS', prefs: { emote: myEmote === e.id ? undefined : e.id } })}
                 >
                   <PixelStar on={myEmote === e.id} />

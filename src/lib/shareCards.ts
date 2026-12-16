@@ -10,7 +10,7 @@ import { APP_URL } from './config';
 import { friendsSession } from './friends';
 import { shareImage } from './shareCard';
 import { STAT_IDS, STATS, overallStatLevel, type IrlStats } from './irlStats';
-import { isLt, L } from './lang';
+import { L, Lf } from './lang';
 import { weekKey } from './date';
 import type { AppState, JoinedChallenge } from './types';
 import { fullDays } from './social';
@@ -107,11 +107,10 @@ export function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: 
 
 export async function drawStatsCard(name: string, s: IrlStats, level: number): Promise<Blob> {
   const { c, g } = await frame({ a: '#a78bfa', b: '#34d399' });
-  const lt = isLt();
   const week = Number(weekKey().split('W')[1]);
   g.fillStyle = '#c4b5fd';
   g.font = font(700, 40);
-  g.fillText(L(`MY IRL STATS · WEEK ${week}`, `MANO IRL RODIKLIAI · ${week} SAV.`), W / 2, 330);
+  g.fillText(Lf(`MY IRL STATS · WEEK ${week}`, `MANO IRL RODIKLIAI · ${week} SAV.`, 'MY IRL STATS · WEEK {0}', [week]), W / 2, 330);
   g.fillStyle = '#ffffff';
   g.font = font(800, 84);
   g.fillText(`${name || 'Me'} · LV ${level}`, W / 2, 425);
@@ -174,10 +173,10 @@ export async function drawStatsCard(name: string, s: IrlStats, level: number): P
     g.textAlign = 'center';
     g.fillStyle = '#ffffff';
     g.font = font(800, 40);
-    g.fillText((lt ? STATS[id].lt : STATS[id].label).toUpperCase(), x, y + top);
+    g.fillText((L(STATS[id].label, STATS[id].lt)).toUpperCase(), x, y + top);
     g.fillStyle = s[id].rank.color;
     g.font = font(800, 36);
-    g.fillText(`LV ${s[id].level} · ${lt ? s[id].rank.lt : s[id].rank.name}`, x, y + top + 46);
+    g.fillText(`LV ${s[id].level} · ${L(s[id].rank.name, s[id].rank.lt)}`, x, y + top + 46);
   });
 
   // Overall badge.

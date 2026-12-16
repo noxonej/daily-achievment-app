@@ -29,6 +29,7 @@ export function MoodCheckIn() {
       <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label={L('Mood', 'Nuotaika')}>
         {MOODS.map((m) => {
           const on = m.value === mood;
+          const label = t(`mood.${m.value}` as 'mood.1');
           return (
             <button
               key={m.value}
@@ -43,7 +44,8 @@ export function MoodCheckIn() {
               }`}
             >
               <Icon name={m.icon} size={26} className={`${m.color} ${on ? 'animate-check' : ''}`} strokeWidth={on ? 2.4 : 2} />
-              <span className={`max-w-full px-0.5 text-center text-[10px] leading-tight font-semibold [overflow-wrap:anywhere] ${on ? 'text-white' : 'text-slate-400'}`}>{t(`mood.${m.value}` as 'mood.1')}</span>
+              {/* Long words (German "Schrecklich") get a smaller size instead of breaking mid-word. */}
+              <span className={`max-w-full px-0.5 text-center leading-tight font-semibold hyphens-auto [overflow-wrap:break-word] ${label.length > 9 ? 'text-[8.5px] tracking-tight' : label.length > 8 ? 'text-[9px] tracking-tight' : 'text-[10px]'} ${on ? 'text-white' : 'text-slate-400'}`}>{label}</span>
             </button>
           );
         })}

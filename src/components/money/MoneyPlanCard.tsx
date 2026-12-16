@@ -7,7 +7,7 @@ import { formatEventDate, weekdayShort } from '../../lib/weekPlan';
 import { Icon } from '../Icon';
 import { modeInfo } from '../../lib/moneyModes';
 import { AmountInput, card, primaryBtn, secondaryBtn, useMoney } from './ui';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { contentText } from '../../lib/contentText';
 
 const KIND_ICON = { fun: '🎉', food: '🍔', transport: '🚌', gift: '🎁' } as const;
@@ -86,7 +86,7 @@ export function MoneyPlanCard({ onChangeMode }: { onChangeMode?: () => void } = 
       {plan.gifts.map((g) => (
         <p key={g.text + g.date} className="text-sm text-amber-200 mt-2">
           <Icon name="🎁" size="1.1em" className="icon-inline" />
-          {g.text} {formatEventDate(g.date).toLowerCase() === 'today' ? L('today', 'šiandien') : L(`on ${formatEventDate(g.date)}`, formatEventDate(g.date))}{L(': put a little aside for a present.', ': atidėk šiek tiek dovanai.')}
+          {g.text} {formatEventDate(g.date).toLowerCase() === 'today' ? L('today', 'šiandien') : Lf(`on ${formatEventDate(g.date)}`, formatEventDate(g.date), 'on {0}', [formatEventDate(g.date)])}{L(': put a little aside for a present.', ': atidėk šiek tiek dovanai.')}
         </p>
       ))}
 

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { refreshWeeklyNow, useFriends, weekXp, type FriendProfile } from '../../lib/friends';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { nowDate } from '../../lib/clock';
 import { todayKey, weekKey as weekKeyOf } from '../../lib/date';
 import { parseLook } from '../../data/avatar';
@@ -52,7 +52,7 @@ function useNow(ms = 60_000) {
   return now;
 }
 
-const placeName = (n: number) => (n === 1 ? L('1st', '1-a') : n === 2 ? L('2nd', '2-a') : n === 3 ? L('3rd', '3-a') : L(`${n}th`, `${n}-a`));
+const placeName = (n: number) => (n === 1 ? L('1st', '1-a') : n === 2 ? L('2nd', '2-a') : n === 3 ? L('3rd', '3-a') : Lf(`${n}th`, `${n}-a`, '{0}th', [n]));
 const quests = (n: number) => L(n === 1 ? '1 quest' : `${n} quests`, `${n} užd.`);
 
 export function WeeklyBoard({ me, friends, onVisit, onOptions }: { me: FriendProfile; friends: FriendProfile[]; onVisit: (p: FriendProfile, isMe: boolean) => void; onOptions: (p: FriendProfile) => void }) {
@@ -143,8 +143,10 @@ export function WeeklyBoard({ me, friends, onVisit, onOptions }: { me: FriendPro
           {myIndex === 0 && mine.n > 0
             ? L(`You're in 1st place. Keep it up!`, 'Tu pirmas! Taip ir toliau!')
             : ahead && mine.n < ahead.n
-              ? L(`You're #${myIndex + 1}. ${ahead.n - mine.n + 1} more ${live ? 'quests' : 'XP'} to pass ${ahead.name.split(' ')[0]}.`, `Tu #${myIndex + 1}. Dar ${ahead.n - mine.n + 1} ${live ? 'užd.' : 'XP'} ir aplenksi ${ahead.name.split(' ')[0]}.`)
-              : L(`You're #${myIndex + 1}. Finish a quest to climb.`, `Tu #${myIndex + 1}. Atlik užduotį ir kilk aukštyn.`)}
+              ? live
+                ? Lf(`You're #${myIndex + 1}. ${ahead.n - mine.n + 1} more quests to pass ${ahead.name.split(' ')[0]}.`, `Tu #${myIndex + 1}. Dar ${ahead.n - mine.n + 1} užd. ir aplenksi ${ahead.name.split(' ')[0]}.`, "You're #{0}. {1} more {1|quest|quests} to pass {2}.", [myIndex + 1, ahead.n - mine.n + 1, ahead.name.split(' ')[0]])
+                : Lf(`You're #${myIndex + 1}. ${ahead.n - mine.n + 1} more XP to pass ${ahead.name.split(' ')[0]}.`, `Tu #${myIndex + 1}. Dar ${ahead.n - mine.n + 1} XP ir aplenksi ${ahead.name.split(' ')[0]}.`, "You're #{0}. {1} more XP to pass {2}.", [myIndex + 1, ahead.n - mine.n + 1, ahead.name.split(' ')[0]])
+              : Lf(`You're #${myIndex + 1}. Finish a quest to climb.`, `Tu #${myIndex + 1}. Atlik užduotį ir kilk aukštyn.`, 'You\'re #{0}. Finish a quest to climb.', [myIndex + 1])}
         </p>
       )}
 
@@ -155,19 +157,19 @@ export function WeeklyBoard({ me, friends, onVisit, onOptions }: { me: FriendPro
           return (
             <li key={r.uid} className={`flex items-center gap-3 rounded-xl px-2 py-2 ${r.isMe ? 'weekly-me' : ''}`}>
               <span className={`w-6 text-center font-display font-extrabold tabular-nums ${r.n > 0 && i === 0 ? 'text-yellow-300' : r.n > 0 && i === 1 ? 'text-slate-300' : r.n > 0 && i === 2 ? 'text-orange-300' : 'text-slate-500'}`}>{i + 1}</span>
-              <button onClick={() => p && onVisit(p, r.isMe)} aria-label={r.isMe ? L('Your showcase', 'Tavo vitrina') : L(`Visit ${r.name}`, `Aplankyti: ${r.name}`)} className="sc-visit flex-1 min-w-0 flex items-center gap-3 text-left">
+              <button onClick={() => p && onVisit(p, r.isMe)} aria-label={r.isMe ? L('Your showcase', 'Tavo vitrina') : Lf(`Visit ${r.name}`, `Aplankyti: ${r.name}`, 'Visit {0}', [r.name])} className="sc-visit flex-1 min-w-0 flex items-center gap-3 text-left">
                 <span className="w-10 h-10 rounded-full overflow-hidden bg-raised shrink-0">
                   <Avatar look={lookFor(r)} size={40} />
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="flex items-center gap-1 text-sm font-bold text-white min-w-0">
-                    <span className="truncate">{r.isMe ? L(`${r.name} (you)`, `${r.name} (tu)`) : r.name}</span>
+                    <span className="truncate">{r.isMe ? Lf(`${r.name} (you)`, `${r.name} (tu)`, '{0} (you)', [r.name]) : r.name}</span>
                     {lastChampion === r.uid && <Icon name="👑" size={13} className="shrink-0 text-yellow-300" aria-label={L("Last week's winner", 'Praėjusios savaitės nugalėtojas')} />}
                   </span>
                   <span className="block text-xs text-slate-400">
                     {r.level ? `LV ${r.level}` : ''}
                     {mv !== 0 && (
-                      <span className={`ml-1.5 font-semibold ${mv > 0 ? 'text-emerald-400' : 'text-rose-400'}`} aria-label={mv > 0 ? L(`Up ${mv}`, `Pakilo ${mv}`) : L(`Down ${-mv}`, `Nukrito ${-mv}`)}>
+                      <span className={`ml-1.5 font-semibold ${mv > 0 ? 'text-emerald-400' : 'text-rose-400'}`} aria-label={mv > 0 ? Lf(`Up ${mv}`, `Pakilo ${mv}`, 'Up {0}', [mv]) : Lf(`Down ${-mv}`, `Nukrito ${-mv}`, 'Down {0}', [-mv])}>
                         {mv > 0 ? '▲' : '▼'}
                         {Math.abs(mv)}
                       </span>
@@ -180,7 +182,7 @@ export function WeeklyBoard({ me, friends, onVisit, onOptions }: { me: FriendPro
                 <span className="block text-[10px] font-semibold text-slate-500 leading-none">{live ? L('quests', 'užd.') : 'XP'}</span>
               </span>
               {!r.isMe && p && (
-                <button onClick={() => onOptions(p)} aria-label={L(`Options for ${r.name}`, `Parinktys: ${r.name}`)} className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-300">
+                <button onClick={() => onOptions(p)} aria-label={Lf(`Options for ${r.name}`, `Parinktys: ${r.name}`, 'Options for {0}', [r.name])} className="w-7 h-7 rounded-lg flex items-center justify-center text-slate-600 hover:text-slate-300">
                   <Icon name="⋮" size={15} />
                 </button>
               )}
@@ -192,10 +194,7 @@ export function WeeklyBoard({ me, friends, onVisit, onOptions }: { me: FriendPro
         <p className="px-4 pb-4 -mt-1 text-xs text-slate-400">{L('Add a friend with their code, or tap Invite and send them your link.', 'Pridėk draugą pagal kodą arba paspausk Pakviesti ir nusiųsk nuorodą.')}</p>
       ) : (
         <p className="px-4 pb-3 -mt-1 text-[11px] text-slate-500">
-          {L(
-            `Prizes: 1st ${WEEKLY_PRIZES[1].xp} XP + 2× XP boost, 2nd ${WEEKLY_PRIZES[2].xp} XP, 3rd ${WEEKLY_PRIZES[3].xp} XP. Needs 3 players with 3+ quests. Results on Monday at ${resultsAt}.`,
-            `Prizai: 1-a vieta ${WEEKLY_PRIZES[1].xp} XP + 2× XP, 2-a ${WEEKLY_PRIZES[2].xp} XP, 3-ia ${WEEKLY_PRIZES[3].xp} XP. Reikia 3 žaidėjų su 3+ užd. Rezultatai pirmadienį ${resultsAt}.`,
-          )}
+          {Lf(`Prizes: 1st ${WEEKLY_PRIZES[1].xp} XP + 2× XP boost, 2nd ${WEEKLY_PRIZES[2].xp} XP, 3rd ${WEEKLY_PRIZES[3].xp} XP. Needs 3 players with 3+ quests. Results on Monday at ${resultsAt}.`, `Prizai: 1-a vieta ${WEEKLY_PRIZES[1].xp} XP + 2× XP, 2-a ${WEEKLY_PRIZES[2].xp} XP, 3-ia ${WEEKLY_PRIZES[3].xp} XP. Reikia 3 žaidėjų su 3+ užd. Rezultatai pirmadienį ${resultsAt}.`, 'Prizes: 1st {0} XP + 2× XP boost, 2nd {1} XP, 3rd {2} XP. Needs 3 players with 3+ quests. Results on Monday at {3}.', [WEEKLY_PRIZES[1].xp, WEEKLY_PRIZES[2].xp, WEEKLY_PRIZES[3].xp, resultsAt])}
         </p>
       )}
       {w && w.results.length > 0 && <History results={w.results} paid={prizesOf(state)} />}
@@ -234,10 +233,10 @@ function LastWeek({ result, week, paid, onClaim }: { result?: WeeklyResult; week
         </span>
         <div className="flex-1 min-w-0">
           <p className="text-[14px] font-bold text-white leading-tight">
-            {won ? L('You won last week!', 'Laimėjai praėjusią savaitę!') : L(`Last week you came ${placeName(result.place)}`, `Praėjusią savaitę buvai ${placeName(result.place)}`)}
+            {won ? L('You won last week!', 'Laimėjai praėjusią savaitę!') : Lf(`Last week you came ${placeName(result.place)}`, `Praėjusią savaitę buvai ${placeName(result.place)}`, 'Last week you came {0}', [placeName(result.place)])}
           </p>
           <p className="text-[12px] text-slate-400 mt-0.5">
-            {L(`${quests(result.n)} · ${result.of} players`, `${quests(result.n)} · ${result.of} žaid.`)}
+            {Lf(`${quests(result.n)} · ${result.of} players`, `${quests(result.n)} · ${result.of} žaid.`, '{0} · {1} players', [quests(result.n), result.of])}
             {!result.prize && result.place <= 3 && L(' · no prize: needs 3 players with 3+ quests and 5 of yours', ' · be prizo: reikia 3 žaidėjų su 3+ užd. ir 5 tavo')}
           </p>
         </div>
@@ -260,7 +259,7 @@ function LastWeek({ result, week, paid, onClaim }: { result?: WeeklyResult; week
           }}
           className="mt-3 w-full rounded-xl bg-amber-500 text-[#fff] font-bold text-sm py-2.5"
         >
-          {result.prize.boost ? L(`Collect ${result.prize.xp} XP + 2× XP boost`, `Atsiimti ${result.prize.xp} XP + 2× XP`) : L(`Collect ${result.prize.xp} XP`, `Atsiimti ${result.prize.xp} XP`)}
+          {result.prize.boost ? Lf(`Collect ${result.prize.xp} XP + 2× XP boost`, `Atsiimti ${result.prize.xp} XP + 2× XP`, 'Collect {0} XP + 2× XP boost', [result.prize.xp]) : Lf(`Collect ${result.prize.xp} XP`, `Atsiimti ${result.prize.xp} XP`, 'Collect {0} XP', [result.prize.xp])}
         </button>
       )}
       {result.prize && collected && <p className="mt-2 text-[12px] font-semibold text-emerald-400">{L('Prize collected ✓', 'Prizas atsiimtas ✓')}</p>}
@@ -282,7 +281,7 @@ function History({ results, paid }: { results: WeeklyResult[]; paid: Record<stri
             <li key={r.week} className="flex items-center gap-2 text-[12px]">
               <span className="w-16 text-slate-500 tabular-nums">{r.week.replace(/^\d{4}-/, '')}</span>
               <span className="flex-1 text-white font-semibold">
-                {r.place > 0 ? L(`${placeName(r.place)} of ${r.of}`, `${placeName(r.place)} iš ${r.of}`) : L('Not ranked', 'Be vietos')}
+                {r.place > 0 ? Lf(`${placeName(r.place)} of ${r.of}`, `${placeName(r.place)} iš ${r.of}`, '{0} of {1}', [placeName(r.place), r.of]) : L('Not ranked', 'Be vietos')}
                 {r.place === 1 && <Icon name="👑" size={12} className="icon-inline ml-1 text-yellow-300" />}
               </span>
               <span className="text-slate-400 tabular-nums">{quests(r.n)}</span>

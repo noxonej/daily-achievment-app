@@ -3,7 +3,7 @@ import { PerkLine } from '../components/PerkChip';
 import { TIER_META, tierLabel, vehiclePerk, vehicleTier } from '../lib/perks';
 import { createPortal } from 'react-dom';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { giveAwayQuote, sellQuote } from './sell';
 import { useApp } from '../store/AppContext';
 import { useBackToClose } from '../lib/backstack';
@@ -288,7 +288,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         <div className="rounded-[20px] bg-amber-500/10 p-3.5 flex items-start gap-3 text-[13px]">
           <Icon name="🚗" size={18} className="shrink-0 mt-0.5 text-amber-300" />
           <p className="flex-1 text-slate-300">
-            <b className="text-white">{L('New collection.', 'Nauja kolekcija.')}</b> {L(`The old 300 generated cars were replaced by hand-made pixel vehicles. The ${refunds.length === 1 ? 'car' : `${refunds.length} cars`} you bought went back as`, 'Senieji 300 sugeneruotų automobilių pakeisti rankomis pieštomis pikselių transporto priemonėmis. Už nupirktus automobilius grąžinta')}{' '}
+            <b className="text-white">{L('New collection.', 'Nauja kolekcija.')}</b> {Lf(`The old 300 generated cars were replaced by hand-made pixel vehicles. The ${refunds.length === 1 ? 'car' : `${refunds.length} cars`} you bought went back as`, 'Senieji 300 sugeneruotų automobilių pakeisti rankomis pieštomis pikselių transporto priemonėmis. Už nupirktus automobilius grąžinta', 'The old 300 generated cars were replaced by hand-made pixel vehicles. The cars you bought went back as', [])}{' '}
             <b className="text-white">{refunds.reduce((n, r) => n + r.coins, 0).toLocaleString()} {L('coins', 'monetų')}</b>{L(', so you can pick again.', ', todėl gali rinktis iš naujo.')}
           </p>
           <button onClick={() => dispatch({ type: 'GUIDE_MARK', key: 'garage-refund-2026-11' })} className="shrink-0 text-xs font-semibold text-slate-400" aria-label={L('Got it', 'Supratau')}>
@@ -402,7 +402,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           <span className="flex-1 min-w-0">
             <span className="px-label block text-[9px] text-[#f3d27a]">{L('Legendary pick unlocked', 'Atrakintas legendinis pasirinkimas')}</span>
             <span className="block font-display text-[17px] font-semibold text-[#fff]">{L('Choose your legendary vehicle', 'Pasirink legendinę transporto priemonę')}</span>
-            <span className="block text-[12px] text-white/70">{L(`You earned it: ${picks[0].label.toLowerCase()}.`, `Užsitarnavai: ${picks[0].label.toLowerCase()}.`)}</span>
+            <span className="block text-[12px] text-white/70">{Lf(`You earned it: ${picks[0].label.toLowerCase()}.`, `Užsitarnavai: ${picks[0].label.toLowerCase()}.`, 'You earned it: {0}.', [picks[0].label.toLowerCase()])}</span>
           </span>
           <Icon name="›" size={20} className="text-[#fff]" />
         </button>
@@ -419,9 +419,9 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               <p className="text-[13px] text-slate-300 leading-snug">{stage.blurb}</p>
               {stage.cls === 'legendary' ? (
                 <ul className="mt-2 flex flex-wrap gap-1.5 text-[11px]">
-                  <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">{L(`${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance in any chest`, `${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1).replace('.', ',')} % tikimybė bet kurioje skrynioje`)}</li>
+                  <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">{Lf(`${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance in any chest`, `${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1).replace('.', ',')} % tikimybė bet kurioje skrynioje`, '{0}% chance in any chest', [(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)])}</li>
                   <li className="rounded-full px-2 py-0.5 font-semibold bg-[#d4a63a]/15 text-[#f3d27a]">{L('Or pick it at level 100', 'Arba pasirink pasiekęs 100 lygį')}</li>
-                  <li className="rounded-full px-2 py-0.5 font-semibold bg-white/[0.06] text-slate-300">{L(`+${stage.xpBonus}% XP forever`, `+${stage.xpBonus} % XP visam laikui`)}</li>
+                  <li className="rounded-full px-2 py-0.5 font-semibold bg-white/[0.06] text-slate-300">{Lf(`+${stage.xpBonus}% XP forever`, `+${stage.xpBonus} % XP visam laikui`, '+{0}% XP forever', [stage.xpBonus])}</li>
                 </ul>
               ) : (
                 <Requirements unlock={stage.unlock} stats={stats} />
@@ -447,12 +447,12 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             <p className="eyebrow">{L('Tune & customise', 'Tobulink')}</p>
             <span className="flex-1" />
             {quote.ok && (
-              <button onClick={() => setSelling({ id: stage.id, tx: `sell-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Sell ${stage.name}`, `Parduoti ${stage.name}`)}>
+              <button onClick={() => setSelling({ id: stage.id, tx: `sell-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={Lf(`Sell ${stage.name}`, `Parduoti ${stage.name}`, 'Sell {0}', [stage.name])}>
                 {L('Sell', 'Parduoti')}
               </button>
             )}
             {giftQuote.ok && (
-              <button onClick={() => setGifting({ id: stage.id, tx: `gift-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={L(`Give away ${stage.name}`, `Atiduoti ${stage.name}`)}>
+              <button onClick={() => setGifting({ id: stage.id, tx: `gift-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}` })} className="text-xs font-semibold text-slate-400 hover:text-white" aria-label={Lf(`Give away ${stage.name}`, `Atiduoti ${stage.name}`, 'Give away {0}', [stage.name])}>
                 {L('Give away', 'Atiduoti')}
               </button>
             )}
@@ -600,10 +600,10 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             </div>
           )}
           {tab !== 'paint' && tabParts.some((p) => p.only) && (
-            <p className="text-[11px] text-slate-500">{L(`Exclusive parts are made for the ${stage.name} only. No other vehicle can wear them.`, `Išskirtinės dalys sukurtos tik ${stage.name}. Jų negali turėti jokia kita transporto priemonė.`)}</p>
+            <p className="text-[11px] text-slate-500">{Lf(`Exclusive parts are made for the ${stage.name} only. No other vehicle can wear them.`, `Išskirtinės dalys sukurtos tik ${stage.name}. Jų negali turėti jokia kita transporto priemonė.`, 'Exclusive parts are made for the {0} only. No other vehicle can wear them.', [stage.name])}</p>
           )}
           {tab === 'finish' && ownPaint?.finish && !world.mods?.[stage.id]?.finish && (
-            <p className="text-[11px] text-slate-500">{L(`${ownPaint.name} comes with its own ${ownPaint.finish} finish. Pick another finish to change it.`, `${ownPaint.name} turi savo apdailą. Pasirink kitą, jei nori pakeisti.`)}</p>
+            <p className="text-[11px] text-slate-500">{Lf(`${ownPaint.name} comes with its own ${ownPaint.finish} finish. Pick another finish to change it.`, `${ownPaint.name} turi savo apdailą. Pasirink kitą, jei nori pakeisti.`, '{0} comes with its own {1} finish. Pick another finish to change it.', [ownPaint.name, ownPaint.finish])}</p>
           )}
           {(tryPart || tryPaint) &&
             (() => {
@@ -613,7 +613,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
               return (
                 <div className="rounded-[20px] bg-white/[0.05] p-3 flex items-center gap-3 toast-in-up">
                   <div className="flex-1 min-w-0">
-                    <p className="text-[13px] font-semibold text-white">{L(`Trying ${name}`, `Bandai: ${name}`)}</p>
+                    <p className="text-[13px] font-semibold text-white">{Lf(`Trying ${name}`, `Bandai: ${name}`, 'Trying {0}', [name])}</p>
                     {tryPart?.blurb && <p className="text-[11px] text-slate-400 leading-snug">{tryPart.blurb}</p>}
                     {item.unlock.chest ? (
                       <p className="text-[11px] text-violet-300">{L('Only from chests and the daily box.', 'Tik iš skrynių ir dienos dėžutės.')}</p>
@@ -721,7 +721,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             );
           })}
         </div>
-        {tryUp && <p className="mt-1.5 text-[11px] text-slate-400">{L(`Previewing the ${GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name.toLowerCase()} above. Tap it again to stop.`, `Viršuje rodoma peržiūra: ${GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name}. Bakstelėk dar kartą, kad sustabdytum.`)}</p>}
+        {tryUp && <p className="mt-1.5 text-[11px] text-slate-400">{Lf(`Previewing the ${GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name.toLowerCase()} above. Tap it again to stop.`, `Viršuje rodoma peržiūra: ${GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name}. Bakstelėk dar kartą, kad sustabdytum.`, 'Previewing the {0} above. Tap it again to stop.', [GARAGE_UPGRADES.find((u) => u.id === tryUp)?.name.toLowerCase()])}</p>}
       </div>
 
       {/* the collection */}
@@ -824,7 +824,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
             );
           })}
         </div>
-        {tryEnv && <p className="mt-1 text-[11px] text-slate-400">{L(`Previewing ${GARAGE_ENVS.find((e) => e.id === tryEnv)?.name} above. Tap it again to go back.`, `Viršuje rodoma peržiūra: ${GARAGE_ENVS.find((e) => e.id === tryEnv)?.name}. Bakstelėk dar kartą, kad grįžtum.`)}</p>}
+        {tryEnv && <p className="mt-1 text-[11px] text-slate-400">{Lf(`Previewing ${GARAGE_ENVS.find((e) => e.id === tryEnv)?.name} above. Tap it again to go back.`, `Viršuje rodoma peržiūra: ${GARAGE_ENVS.find((e) => e.id === tryEnv)?.name}. Bakstelėk dar kartą, kad grįžtum.`, 'Previewing {0} above. Tap it again to go back.', [GARAGE_ENVS.find((e) => e.id === tryEnv)?.name])}</p>}
       </div>
 
       {/* trophies: earned by living, never bought */}
@@ -861,7 +861,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         <p className="px-label text-[9px] text-[#f3d27a]">{L('Legendary collection', 'Legendinė kolekcija')}</p>
         <p className="mt-1 font-display text-[17px] font-semibold text-white">{L('The five rarest things in Squzo', 'Penki rečiausi daiktai Squzo')}</p>
         <p className="mt-1 text-[12.5px] text-slate-400 leading-relaxed">
-          {L(`Each chest has a ${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance to hold one. Level 100, a 365-day streak and 2,000 finished quests each let you pick one. Every legendary adds +1% XP for good, up to +${LEGENDARY_BONUS_CAP}%.`, `Kiekvienoje skrynioje yra ${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1).replace('.', ',')} % tikimybė rasti legendinę. 100 lygis, 365 dienų serija ir 2 000 atliktų užduočių kiekvienas leidžia pasirinkti vieną. Kiekviena legendinė visam laikui prideda +1 % XP, iki +${LEGENDARY_BONUS_CAP} %.`)}
+          {Lf(`Each chest has a ${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1)}% chance to hold one. Level 100, a 365-day streak and 2,000 finished quests each let you pick one. Every legendary adds +1% XP for good, up to +${LEGENDARY_BONUS_CAP}%.`, `Kiekvienoje skrynioje yra ${(LEGENDARY_CHEST_CHANCE * 100).toFixed(1).replace('.', ',')} % tikimybė rasti legendinę. 100 lygis, 365 dienų serija ir 2 000 atliktų užduočių kiekvienas leidžia pasirinkti vieną. Kiekviena legendinė visam laikui prideda +1 % XP, iki +${LEGENDARY_BONUS_CAP} %.`, 'Each chest has a {0}% chance to hold one. Level 100, a 365-day streak and 2,000 finished quests each let you pick one. Every legendary adds +1% XP for good, up to +{1}%.', [(LEGENDARY_CHEST_CHANCE * 100).toFixed(1), LEGENDARY_BONUS_CAP])}
         </p>
         <p className="mt-2 text-[12px] text-slate-300">
           {L('You own', 'Turi')} <span className="num-px text-[17px] text-white">{VEHICLES.filter((v) => v.cls === 'legendary' && owns(world, v.id)).length}</span> {L('of 5 · bonus', 'iš 5 · premija')}{' '}
@@ -876,7 +876,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
           </span>
           <div className="flex-1 min-w-0">
             <p className="font-semibold text-white">{nextSpot.label ?? L('Bigger garage', 'Didesnis garažas')}</p>
-            <p className="text-[13px] text-slate-400">{nextSpot.label ? L('More room for your collection.', 'Daugiau vietos tavo kolekcijai.') : L(`Room for one more vehicle (${spots + 1} spots).`, `Vieta dar vienai transporto priemonei (${spots + 1} vietos).`)}</p>
+            <p className="text-[13px] text-slate-400">{nextSpot.label ? L('More room for your collection.', 'Daugiau vietos tavo kolekcijai.') : Lf(`Room for one more vehicle (${spots + 1} spots).`, `Vieta dar vienai transporto priemonei (${spots + 1} vietos).`, 'Room for one more vehicle ({0} spots).', [spots + 1])}</p>
             <Requirements unlock={nextSpot.unlock} stats={stats} />
           </div>
           <div className="shrink-0 w-[96px]">
@@ -891,19 +891,13 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
       {selling && sellingQuote?.ok && (
         <ConfirmDialog
           open
-          title={L(`Sell ${sellingName}?`, `Parduoti ${sellingName}?`)}
+          title={Lf(`Sell ${sellingName}?`, `Parduoti ${sellingName}?`, 'Sell {0}?', [sellingName])}
           message={
             sellingQuote.basis === 'paid'
-              ? L(
-                  `You get ${sellingQuote.coins.toLocaleString()} coins (55% of the ${sellingQuote.paid.toLocaleString()} you paid). Its garage spot frees up. Buying it again later costs the full price and gives no purchase XP.`,
-                  `Gausi ${sellingQuote.coins.toLocaleString()} monetų (55 % nuo sumokėtų ${sellingQuote.paid.toLocaleString()}). Garaže atsilaisvins vieta. Vėl pirkdamas mokėsi visą kainą ir negausi pirkimo XP.`,
-                )
-              : L(
-                  `It was free, so you get 30% of its value: ${sellingQuote.coins.toLocaleString()} coins. Its garage spot frees up. You can't win it back, only buy it if it's in the shop.`,
-                  `Jis buvo nemokamas, todėl gausi 30 % jo vertės: ${sellingQuote.coins.toLocaleString()} monetų. Garaže atsilaisvins vieta. Atgal jo nelaimėsi, galėsi tik nusipirkti, jei jis yra parduotuvėje.`,
-                )
+              ? Lf(`You get ${sellingQuote.coins.toLocaleString()} coins (55% of the ${sellingQuote.paid.toLocaleString()} you paid). Its garage spot frees up. Buying it again later costs the full price and gives no purchase XP.`, `Gausi ${sellingQuote.coins.toLocaleString()} monetų (55 % nuo sumokėtų ${sellingQuote.paid.toLocaleString()}). Garaže atsilaisvins vieta. Vėl pirkdamas mokėsi visą kainą ir negausi pirkimo XP.`, 'You get {0} coins (55% of the {1} you paid). Its garage spot frees up. Buying it again later costs the full price and gives no purchase XP.', [sellingQuote.coins.toLocaleString(), sellingQuote.paid.toLocaleString()])
+              : Lf(`It was free, so you get 30% of its value: ${sellingQuote.coins.toLocaleString()} coins. Its garage spot frees up. You can't win it back, only buy it if it's in the shop.`, `Jis buvo nemokamas, todėl gausi 30 % jo vertės: ${sellingQuote.coins.toLocaleString()} monetų. Garaže atsilaisvins vieta. Atgal jo nelaimėsi, galėsi tik nusipirkti, jei jis yra parduotuvėje.`, 'It was free, so you get 30% of its value: {0} coins. Its garage spot frees up. You can\'t win it back, only buy it if it\'s in the shop.', [sellingQuote.coins.toLocaleString()])
           }
-          confirmLabel={L(`Sell for ${sellingQuote.coins.toLocaleString()}`, `Parduoti už ${sellingQuote.coins.toLocaleString()}`)}
+          confirmLabel={Lf(`Sell for ${sellingQuote.coins.toLocaleString()}`, `Parduoti už ${sellingQuote.coins.toLocaleString()}`, 'Sell for {0}', [sellingQuote.coins.toLocaleString()])}
           onCancel={() => setSelling(null)}
           onConfirm={() => {
             dispatch({ type: 'WORLD_SELL', vehicleId: selling.id, tx: selling.tx });
@@ -916,7 +910,7 @@ export function GarageSection({ stats, onBuy, bought }: { stats: DerivedStats; o
         <ConfirmDialog
           open
           danger
-          title={L(`Give away ${giftingName}?`, `Atiduoti ${giftingName}?`)}
+          title={Lf(`Give away ${giftingName}?`, `Atiduoti ${giftingName}?`, 'Give away {0}?', [giftingName])}
           message={L(
             `It leaves your garage for good and you get 0 coins. Its garage spot frees up. ${quote.ok && gifting.id === stage.id ? `Selling it instead would give you ${quote.coins.toLocaleString()} coins.` : ''}`.trim(),
             `Jis visam laikui išvažiuos iš garažo, o tu gausi 0 monetų. Garaže atsilaisvins vieta. ${quote.ok && gifting.id === stage.id ? `Pardavęs gautum ${quote.coins.toLocaleString()} monetų.` : ''}`.trim(),

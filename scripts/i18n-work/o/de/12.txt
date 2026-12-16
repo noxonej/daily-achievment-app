@@ -1,0 +1,200 @@
+2400§Was hast du endlich erledigt?
+2401§z. B. Zahnarzttermin gemacht
+2402§Beende deine Dusche mit 30 Sekunden kaltem Wasser
+2403§Kühl, nicht eisig. Lass es aus, wenn du Herzprobleme hast oder dich unwohl fühlst.
+2404§Ein ganzer Tag ohne Jammern
+2405§Ertapp dich und sag stattdessen, was du dagegen tun wirst.
+2406§Stattdessen Wasser, Tee, Milch oder Sprudel.
+2407§Mach dein Bett gleich nach dem Aufstehen
+2408§Dein erster Erfolg des Tages, in einer Minute erledigt.
+2409§ein gemachtes Bett
+2410§Erledige das Schwerste auf deiner Liste zuerst
+2411§Vor allem Leichten. Danach fühlt sich alles leichter an.
+2412§Was war das Schwerste?
+2413§z. B. Projektbericht angefangen
+2414§Iss eine Mahlzeit ohne Bildschirm
+2415§Kein Handy, kein Fernseher. Schmeck dein Essen, rede mit den Leuten am Tisch.
+2416§Halte ein kleines Versprechen an dich selbst
+2417§Etwas, das du heute schaffst, wie um 22:30 ins Bett oder vor dem Zocken lesen.
+2418§Was hast du dir versprochen?
+2419§z. B. Keine Spiele vor den Hausaufgaben
+2420§Lies {n} Seiten eines Buchs
+2421§Ein echtes Buch, Papier oder E-Book. Trag die Seiten nebenbei ein.
+2422§Lerne {n} neue englische Wörter
+2423§Schreib jedes Wort mit seiner Bedeutung auf und sag sie dann einmal laut.
+2424§Schreib die Wörter mit ihren Bedeutungen auf
+2425§Lerne ein Fach {n} Min
+2426§Ein Fach, Handy weg. Teste dich am Ende, statt nochmal zu lesen.
+2427§Was hast du gelernt?
+2428§z. B. Chemie: Säuren und Basen
+2429§Eine Sache, die du jetzt erklären kannst
+2430§In deinen eigenen Worten.
+2431§Lerne etwas Neues und erklär es
+2432§Wenn du es einfach erklären kannst, hast du es wirklich verstanden.
+2433§z. B. Warum der Himmel blau ist
+2434§Erklär es in zwei oder drei Sätzen
+2435§So, wie du es einem jüngeren Freund erklären würdest.
+2436§Schau ein Lernvideo und schreib 3 Fakten auf
+2437§Wissenschaft, Geschichte, Geld, ein Skill. Schreib die Fakten auf, ohne zurückzuspulen.
+2438§Worum ging es im Video?
+2439§Thema oder Titel
+2440§Drei nützliche Fakten
+2441§Übe einen Skill {n} Min
+2442§Instrument, Zeichnen, Programmieren, eine Sprache, eine Sportbewegung. Arbeite an dem Teil, den du am schlechtesten kannst.
+2443§Schließ eine Lektion oder Übung eines Kurses ab
+2444§Eine Sprach-App, ein Onlinekurs, ein Buchkapitel mit Übungen.
+2445§Welche Lektion hast du abgeschlossen?
+2446§z. B. Spanisch Lektion 4
+2447§Bring jemandem etwas bei, das du kannst
+2448§Ein Freund, ein Geschwister, ein Elternteil. Lehren ist der schnellste Weg zu lernen.
+2449§Was hast du wem beigebracht?
+2450§z. B. Meinem Bruder einen Knoten gezeigt
+2451§Finde die Antwort auf eine Frage, über die du dich gewundert hast
+2452§Recherchier richtig: Zwei Quellen sind besser als eine.
+2453§Deine Frage
+2454§z. B. Warum schnurren Katzen?
+2455§Die Antwort, kurz
+2456§{n} Min Kopfrechnen oder Logikrätsel
+2457§Sudoku, Schachrätsel, Rechnen im Kopf. Trainier dein Gehirn wie einen Muskel.
+2458§Lies einen langen Artikel über Wissenschaft oder Geschichte
+2459§Keine Schlagzeile: ein ganzer Artikel, von Anfang bis Ende.
+2460§Worum ging es?
+2461§Thema
+2462§Ein überraschender Fakt daraus
+2463§Fass die heutige Lektion in 5 Zeilen zusammen
+2464§Aus Schule, Arbeit oder einem Kurs. Erst ohne Notizen, dann prüfen.
+2465§Deine 5-Zeilen-Zusammenfassung
+2466§Was es war, die Hauptideen, ein Beispiel.
+2467§Lerne 5 Länder und ihre Hauptstädte
+2468§Wähl eine Region, die du am wenigsten kennst. Such sie auf einer Karte.
+2469§Schreib sie auf
+2470§Programmiere {n} Min
+2471§Ein Tutorial, ein kleines Projekt oder eine Übungsseite. Tipp es selbst, kein Kopieren.
+2472§Hör eine Folge eines Lern-Podcasts
+2473§Beim Spazieren oder Aufräumen. Wähl einen, der etwas beibringt.
+2474§Welcher Podcast oder welche Folge?
+2475§Die Hauptidee
+2476§Ein oder zwei Sätze.
+2477§Wiederhole Notizen oder Karteikarten {n} Min
+2478§Antwort abdecken, erinnern, dann prüfen. Das schlägt nochmal lesen.
+2479§Schreib alles auf, was du heute ausgegeben hast
+2480§Jeder Kaffee, Snack und jede App. Nichts ausgegeben? Schreib das auf, es zählt.
+2481§Wofür hast du heute Geld ausgegeben?
+2482§Snack 1,50, Bus 1,00 (oder „nichts“)
+2483§Überprüf deine Ausgaben in diesem Monat
+2484§Bank-App oder der Geld-Tab. Wohin ging das meiste?
+2485§Deine größte Ausgabenkategorie
+2486§z. B. Auswärts essen
+2487§Eine Sache, die du ändern wirst
+2488§Lerne ein Konzept übers Investieren
+2489§Indexfonds, Diversifikation, Risiko, Gebühren, ETFs. Wähl eins und versteh es.
+2490§Welches Konzept hast du gelernt?
+2491§z. B. Diversifikation
+2492§Erklär es in einem Satz
+2493§Rechne Zinseszins mit einem Rechner aus
+2494§Such nach „Zinseszinsrechner“: 50 € im Monat, 7 % pro Jahr, 10 Jahre.
+2495§Wie viel hast du am Ende, in Euro?
+2496§Was hat dich überrascht?
+2497§Überprüf deine Sparziele
+2498§Wofür sparst du, wie weit bist du, und stimmt das Datum noch?
+2499§Dein Ziel und wie weit du bist
+2500§z. B. Fahrrad: 120 von 400
+2501§Finde eine Ausgabe, die du nicht brauchst
+2502§Ein Abo, ein täglicher Snack oder eine vergessene App.
+2503§Welche Ausgabe?
+2504§z. B. Jeden Tag ein Energydrink
+2505§Wie viel kostet es dich im Monat?
+2506§Lerne eine Sache über Steuern oder Lohnabrechnungen
+2507§Warum dein Lohn niedriger ist als vereinbart, was die MwSt. ist, wie Einkommensteuer funktioniert.
+2508§z. B. Auf die meisten Preise kommt MwSt.
+2509§Rechne aus, wie viel du in einem Jahr sparen könntest
+2510§Fang mit einem realistischen Betrag pro Woche an und multipliziere.
+2511§Wie viel könntest du im Monat sparen?
+2512§Und im Jahr?
+2513§Warte 24 Stunden, bevor du etwas kaufst, das du willst
+2514§Setz es auf eine Wunschliste. Entscheide morgen, ob du es noch willst.
+2515§Mach einen Kein-Geld-Tag
+2516§Nichts kaufen außer dem, was du wirklich brauchst, wie ein Busticket.
+2517§Vergleiche vor einem Kauf die Preise
+2518§Zwei Läden oder zwei Marken. Kleine Ersparnisse summieren sich.
+2519§Was hast du verglichen, und was hast du gespart?
+2520§z. B. Kopfhörer: online 8 Euro günstiger
+2521§Schreib 3 Wege auf, wie du mit deinen Fähigkeiten Geld verdienen könntest
+2522§Nachhilfe, Gassigehen, Videos schneiden, Dinge verkaufen, die du nicht mehr nutzt.
+2523§Deine 3 Ideen
+2524§Prüf deine Abos
+2525§Liste jede App und jeden Dienst auf, für den du zahlst. Kündige einen, den du kaum nutzt.
+2526§Wofür zahlst du jeden Monat?
+2527§z. B. Musik 10,99, Game Pass 9,99
+2528§Leg heute etwas Geld zur Seite
+2529§Schon ein Euro baut die Gewohnheit auf. Aufs Sparkonto, nicht ins Portemonnaie.
+2530§Teile deine letzten 10 Käufe in Bedarf und Wünsche auf
+2531§Kein schlechtes Gewissen: Sieh dir nur die Aufteilung an.
+2532§Wie viele waren Bedarf?
+2533§Ein Wunsch, den du nächstes Mal weglassen könntest
+2534§Ein paar Wörter.
+2535§Rechne dein Ziel für den Notgroschen aus
+2536§Deine Grundkosten für 3 Monate. Wenn du jung bist, setz dir einen ersten Schritt wie 300 €.
+2537§Dein Ziel, in Euro
+2538§Wie du ihn aufbaust
+2539§z. B. 20 pro Woche von meinem Job
+2540§Beende eine wichtige unerledigte Aufgabe
+2541§Nicht anfangen: beenden. Wähl die, bei der es sich am besten anfühlt, sie erledigt zu haben.
+2542§Was hast du beendet?
+2543§z. B. Lebenslauf an 3 Stellen geschickt
+2544§Plan morgen: deine Top 3
+2545§Die drei wichtigsten Dinge, der Reihe nach. Morgen fängst du einfach an.
+2546§Top 3 für morgen
+2547§Organisiere deinen Arbeitsplatz
+2548§Räum den Tisch frei, behalt nur, was du für die nächste Aufgabe brauchst.
+2549§ein aufgeräumter Schreibtisch oder Arbeitsplatz
+2550§Arbeite {n} Min an einem persönlichen Projekt
+2551§Deine App, dein Kanal, Kunst, ein Bauprojekt oder Plan. Kleine Schritte jeden Tag gewinnen.
+2552§Lerne etwas Nützliches für deine zukünftige Karriere
+2553§Was ein Job wirklich bedeutet, was er zahlt, welche Skills er braucht.
+2554§Welcher Job oder Skill?
+2555§z. B. Elektriker
+2556§Was hast du herausgefunden?
+2557§Ein oder zwei Sätze.
+2558§Verbring {n} Min mit einer Geschäftsidee
+2559§Für wen ist sie, welches Problem löst sie, was könntest du diese Woche ausprobieren?
+2560§Woran hast du gearbeitet?
+2561§z. B. 3 Leute gefragt, ob sie zahlen würden für…
+2562§Eine fokussierte {n}-Minuten-Einheit ohne Ablenkung
+2563§Eine Aufgabe, Handy weg, Benachrichtigungen aus. Ein Timer hilft.
+2564§Erledige eine kleine Aufgabe in unter 10 Minuten
+2565§Die Antwort, das Formular, der Abwasch. Kleine Erfolge bringen Schwung.
+2566§z. B. Dem Trainer geantwortet
+2567§Räum deine Nachrichten und dein Schul- oder Arbeitspostfach auf
+2568§Antworte, lösch oder notier für jede eine Aufgabe.
+2569§Schreib 3 Dinge auf, die du heute geschafft hast
+2570§Groß oder klein. Fortschritt zu sehen hält dich am Laufen.
+2571§Deine 3 Dinge
+2572§Lerne einen Shortcut oder ein Tool, das Zeit spart
+2573§Ein Tastenkürzel, ein Kalendertrick, eine Funktion deiner Notiz-App.
+2574§z. B. Strg+Umschalt+T öffnet einen Tab wieder
+2575§Streich oder übergib eine Aufgabe, die egal ist
+2576§Eine kürzere Liste ist leichter zu schaffen.
+2577§Welche Aufgabe hast du gestrichen?
+2578§Frag jemanden um Rat zu einem deiner Ziele
+2579§Ein Lehrer, Trainer, Elternteil oder jemand, der dir ein paar Schritte voraus ist.
+2580§Was war der beste Rat?
+2581§Sortiere {n} Min deine Dateien oder Fotos
+2582§Lösch Duplikate, leg Ordner an, sichere, was wichtig ist.
+2583§Trink über den Tag {n} {Glas|Gläser} Wasser
+2584§Verteil sie. Mehr, wenn es heiß ist oder du trainierst, nie erzwungen.
+2585§Iss eine ausgewogene Mahlzeit
+2586§Halb Gemüse, ein Viertel Eiweiß, ein Viertel Kohlenhydrate. Ein Foto deines Tellers.
+2587§eine Mahlzeit auf einem Teller mit Gemüse
+2588§Koch selbst eine gesunde Mahlzeit
+2589§Einfach zählt: Eier und Gemüse, Nudeln mit Soße und Salat. Vorsicht mit Messern und Hitze.
+2590§eine selbst gekochte Mahlzeit
+2591§Verbring {n} Min draußen
+2592§Tageslicht und frische Luft helfen Schlaf und Laune.
+2593§Erholung: {n} Min lockeres Dehnen und Atmen
+2594§Deine Muskeln wachsen, während du ruhst. Langsam, sanft, ohne Druck.
+2595§Geh innerhalb von 30 Minuten um deine übliche Zeit ins Bett
+2596§Eine feste Schlafenszeit ist eines der besten Dinge für deinen Körper.
+2597§Keine Bildschirme in den letzten {n} Min vor dem Schlafen
+2598§Lies, dehn dich, rede, plan morgen auf Papier.
+2599§Iss {n} {Portion|Portionen} Obst oder Gemüse

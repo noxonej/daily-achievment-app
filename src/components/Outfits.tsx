@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { useApp } from '../store/AppContext';
 import { ownership } from '../store/reducer';
 import type { Character, SavedOutfit } from '../lib/types';
@@ -34,7 +34,7 @@ export function OutfitsBar({ hidden }: { hidden?: boolean }) {
         <button
           type="button"
           disabled={full}
-          onClick={() => setNaming({ mode: 'save', id: newOutfitId(), name: L(`Outfit ${list.length + 1}`, `Apranga ${list.length + 1}`) })}
+          onClick={() => setNaming({ mode: 'save', id: newOutfitId(), name: Lf(`Outfit ${list.length + 1}`, `Apranga ${list.length + 1}`, 'Outfit {0}', [list.length + 1]) })}
           className="outfit-pill is-main flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-bold disabled:opacity-50"
         >
           <Icon name="＋" size={14} />
@@ -90,7 +90,7 @@ function OutfitGallery({ open, onClose, onName }: { open: boolean; onClose: () =
         ) : (
           <>
             <p className="text-[12px] text-slate-400 mb-3">
-              {L(`${list.length} of ${MAX_OUTFITS} saved. Tap one to wear it.`, `Išsaugota ${list.length} iš ${MAX_OUTFITS}. Paspausk, kad apsirengtum.`)}
+              {Lf(`${list.length} of ${MAX_OUTFITS} saved. Tap one to wear it.`, `Išsaugota ${list.length} iš ${MAX_OUTFITS}. Paspausk, kad apsirengtum.`, '{0} of {1} saved. Tap one to wear it.', [list.length, MAX_OUTFITS])}
             </p>
             <div className="grid grid-cols-2 gap-2.5">
               {list.map((o) => {
@@ -99,14 +99,14 @@ function OutfitGallery({ open, onClose, onName }: { open: boolean; onClose: () =
                 const gaps = missingPieces(o, ctx).length;
                 return (
                   <div key={o.id} className={`outfit-card relative rounded-2xl p-2 ${on ? 'is-on' : ''}`} style={menu === o.id ? { zIndex: 20 } : undefined}>
-                    <button type="button" onClick={() => wear(o)} className="w-full flex flex-col items-center" aria-label={L(`Wear ${o.name}`, `Apsirengti: ${o.name}`)}>
+                    <button type="button" onClick={() => wear(o)} className="w-full flex flex-col items-center" aria-label={Lf(`Wear ${o.name}`, `Apsirengti: ${o.name}`, 'Wear {0}', [o.name])}>
                       <Avatar look={preview} size={92} />
                       <span className="mt-1.5 w-full text-[13px] font-semibold text-white truncate text-center px-5">{o.name}</span>
                       <span className="h-4 text-[11px] font-semibold">
                         {on ? (
                           <span className="text-emerald-400">{L('Wearing', 'Dėvi')}</span>
                         ) : gaps ? (
-                          <span className="text-amber-400">{L(`${gaps} missing`, `Trūksta: ${gaps}`)}</span>
+                          <span className="text-amber-400">{Lf(`${gaps} missing`, `Trūksta: ${gaps}`, '{0} missing', [gaps])}</span>
                         ) : null}
                       </span>
                     </button>
@@ -164,18 +164,15 @@ function OutfitGallery({ open, onClose, onName }: { open: boolean; onClose: () =
             </div>
             {notice && (
               <p className="mt-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[12px] text-amber-200 px-3 py-2" role="status">
-                {L(
-                  `You don't have ${notice.names.join(', ')} any more, so you kept what you had on there.`,
-                  `Nebeturi: ${notice.names.join(', ')}, todėl ten liko tai, ką dėvėjai.`,
-                )}
+                {Lf(`You don't have ${notice.names.join(', ')} any more, so you kept what you had on there.`, `Nebeturi: ${notice.names.join(', ')}, todėl ten liko tai, ką dėvėjai.`, 'You don\'t have {0} any more, so you kept what you had on there.', [notice.names.join(', ')])}
               </p>
             )}
             <button
               disabled={full}
-              onClick={() => onName({ mode: 'save', id: newOutfitId(), name: L(`Outfit ${list.length + 1}`, `Apranga ${list.length + 1}`) })}
+              onClick={() => onName({ mode: 'save', id: newOutfitId(), name: Lf(`Outfit ${list.length + 1}`, `Apranga ${list.length + 1}`, 'Outfit {0}', [list.length + 1]) })}
               className="mt-4 w-full rounded-xl bg-amber-500 disabled:bg-white/10 disabled:text-slate-500 text-[#fff] font-bold text-sm py-2.5"
             >
-              {full ? L(`You can keep ${MAX_OUTFITS} outfits`, `Galima turėti ${MAX_OUTFITS} aprangų`) : L('Save what I wear now', 'Išsaugoti, ką dėviu dabar')}
+              {full ? Lf(`You can keep ${MAX_OUTFITS} outfits`, `Galima turėti ${MAX_OUTFITS} aprangų`, 'You can keep {0} outfits', [MAX_OUTFITS]) : L('Save what I wear now', 'Išsaugoti, ką dėviu dabar')}
             </button>
             <p className="mt-2 text-[11px] text-slate-500 text-center">
               {L('Deleting an outfit never removes the clothes from your Style.', 'Ištrynus aprangą, drabužiai iš tavo stiliaus nedingsta.')}
@@ -186,10 +183,7 @@ function OutfitGallery({ open, onClose, onName }: { open: boolean; onClose: () =
       <ConfirmDialog
         open={!!deleting}
         title={L('Delete outfit?', 'Ištrinti aprangą?')}
-        message={L(
-          `"${deleting?.name ?? ''}" will be removed. You keep every item in it.`,
-          `„${deleting?.name ?? ''}" bus ištrinta. Visi jos daiktai lieka tau.`,
-        )}
+        message={Lf(`"${deleting?.name ?? ''}" will be removed. You keep every item in it.`, `„${deleting?.name ?? ''}" bus ištrinta. Visi jos daiktai lieka tau.`, '"{0}" will be removed. You keep every item in it.', [deleting?.name ?? ''])}
         confirmLabel={L('Delete', 'Ištrinti')}
         danger
         onConfirm={() => {

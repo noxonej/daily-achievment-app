@@ -1,0 +1,200 @@
+1000§Ton mode d’argent
+1001§Sur quoi ton argent doit-il se concentrer maintenant ? Tu peux changer quand tu veux.
+1002§Mode d’argent
+1003§Maintenant
+1004§% d’abord
+1005§Mode {0} activé ✓
+1006§Utiliser le mode {0}
+1007§Ajoute ton argent mensuel pour voir les montants →
+1008§Méthodes d’épargne éprouvées
+1009§Des méthodes simples qui marchent vraiment. Touche-en une pour en savoir plus.
+1010§Ajouté à tes objectifs ✓
+1011§Fait ✓
+1012§Signes d’arnaque
+1013§Tu vois un de ces signes ? Arrête-toi et demande à quelqu’un de confiance avant de payer quoi que ce soit.
+1014§Pour toi, d’après tes chiffres
+1015§Tout va bien
+1016§Aucune alerte pour l’instant. Continue à noter tes dépenses et reviens dans quelques jours.
+1017§Leçon du jour
+1018§Masquer les leçons
+1019§Sous le matelas
+1020§Compte épargne
+1021§Fonds indiciel
+1022§Regarde ton argent grandir
+1023§Vois ce que devient un peu d’épargne chaque mois.
+1024§Pendant
+1025§Années
+1026§Où il grandit
+1027§Après
+1028§ans, tu aurais
+1029§Tu verses
+1030§· la croissance ajoute
+1031§Si tu attends 5 ans pour commencer, tu n’aurais que
+1032§. Commencer tôt, c’est le super-pouvoir.
+1033§Ça vaut le coup ?
+1034§Tu penses acheter quelque chose ? Vois ce que ça te coûte vraiment.
+1035§Prix
+1036§Tu gagnes par heure
+1037§heures
+1038§de travail pour le payer
+1039§de ta limite du jour
+1040§Investi à la place, ça pourrait devenir
+1041§en 10 ans
+1042§Tu le veux toujours demain ? Alors c’est sans doute un bon achat.
+1043§Quêtes de richesse
+1044§De vraies habitudes, des récompenses de jeu : l’XP et les pièces sont des points de jeu, séparés de ton vrai argent ci-dessus.
+1045§Ajouter les 4 à ma journée
+1046§Ajouter les {0} autres
+1047§Les quatre sont dans ta journée. Chacune fait grandir ta Richesse.
+1048§Crée un plan d’argent pour voir combien de temps il faut
+1049§Ma liste d’envies 🎁
+1050§Liste d’envies
+1051§Ce que tu veux un jour. Ajoute-le ici au lieu de l’acheter sur un coup de tête.
+1052§Attends un jour : tu le veux toujours demain ?
+1053§Commencer à épargner pour ça
+1054§Ouvrir le lien
+1055§Modifier l’envie
+1056§Ajouter à ta liste d’envies
+1057§C’est quoi ?
+1058§ex. Nouvelles baskets
+1059§Lien (facultatif)
+1060§Ça ne ressemble pas à une adresse web, donc ça ne sera pas enregistré.
+1061§Astuce : attends un jour avant d’acheter quelque chose à plus de
+1062§. Une fois sur deux, tu n’en voudras plus.
+1063§Ajouter à la liste d’envies
+1064§Stats IRL
+1065§Global
+1066§Grandit avec
+1067§points
+1068§Bonus d’objets
+1069§Aucun pour l’instant. Les objets plus rares que tu portes, mets dans ta chambre ou conduis donnent de l’XP en plus sur les quêtes correspondantes.
+1070§tout l’XP (légendaires)
+1071§Peu commun +1 %, Rare +2 %, Épique +3 %, Légendaire +5 %. Jusqu’à +{0} % par stat. Seul ce que tu utilises maintenant compte.
+1072§Tes stats IRL
+1073§Sauvegarde ta progression
+1074§{0} jours de progression n’existent que sur ce téléphone. Un navigateur peut les effacer s’il manque de place. Garde une copie.
+1075§Enregistrer un fichier
+1076§Pas maintenant
+1077§Les quêtes terminées donnent le double d’XP pendant 24 heures. Les pièces ne changent pas.
+1078§Les quêtes et récompenses en pièces donnent le double de pièces pendant 24 heures. L’XP ne change pas.
+1079§{0} actif, encore {1}
+1080§{0} : {1} à utiliser
+1081§Tes boosts
+1082§{0} en stock
+1083§Actif · encore {0}
+1084§Lancer {0} pour 24 heures
+1085§En cours
+1086§Obtiens des boosts dans les coffres (environ 1 sur 6), le calendrier de l’Avent et la compétition hebdo entre amis. Un boost d’XP et un boost de pièces peuvent tourner en même temps. Les quêtes perso restent à 5 XP.
+1087§Coach
+1088§Ton coach
+1089§Quiz Les 5 du jour
+1090§Les 5 du jour
+1091§{0} sur {1} justes · à demain
+1092§{0} sur {1} répondues
+1093§Petite leçon, puis {0} questions · 3–5 min · jusqu’à {1} pièces
+1094§Un prix de série rare t’attend !
+1095§Encore {0} {0|jour|jours} avant : {1}
+1096§Jours de quiz d’affilée (les week-ends ne la cassent jamais)
+1097§Jour de révision
+1098§Les {0} questions portent sur des choses déjà apprises, donc pas de leçon aujourd’hui. Réponds de mémoire : c’est ça qui fait retenir.
+1099§Lancer le quiz
+1100§Leçon
+1101§Lis bien : les leçons se cachent quand le quiz commence.{0} Tu pourras les revoir après avoir répondu.
+1102§Lis d’abord toutes les leçons. Les questions viennent après, sans les leçons.
+1103§Leçon précédente
+1104§Je suis prêt : lancer le quiz
+1105§Leçon suivante
+1106§Voir la leçon
+1107§{0} sur {1} justes
+1108§5 parfait ! +{0} pièces bonus incluses
+1109§Série de {0} jours : +{1} pièces et {2}
+1110§Série de {0} jours : +{1} pièces
+1111§Les mauvaises réponses reviennent demain, les bonnes dans 3, 7, 14 et 30 jours. C’est cet espacement qui fait retenir.
+1112§À réviser demain : {0}.
+1113§Revoir les leçons du jour
+1114§juste
+1115§faux
+1116§Nouveau
+1117§Révision
+1118§Tu es sûr à quel point ?
+1119§Avant de répondre :
+1120§Sûr
+1121§Au hasard
+1122§Réponses
+1123§Juste !
+1124§Pas tout à fait.
+1125§La réponse est :
+1126§Bien deviné.
+1127§Être sûr et se tromper, c’est le meilleur moment pour apprendre.
+1128§Pourquoi :
+1129§Voir les résultats
+1130§Suivant
+1131§Citation du jour : {0}. Touche pour plus.
+1132§Chargement de la citation du jour
+1133§Citation du jour
+1134§Copié
+1135§Masquer
+1136§Masquer la cache jusqu’à demain.
+1137§Désactiver les citations du jour
+1138§Chaque
+1139§Dépensé
+1140§Nouvelle quête du jour
+1141§À faire aujourd’hui
+1142§Ajout rapide
+1143§Ajout rapide : écris n’importe quoi
+1144§Dentiste demain 15:00
+1145§Dépensé 4.50 pour le déjeuner
+1146§Chaque jour : lire 10 pages
+1147§Salle chaque lundi 17:30
+1148§Appeler mamie
+1149§Examen vendredi
+1150§Impossible de joindre le serveur pour vérifier ta série. Réessaie quand tu seras en ligne.
+1151§Le serveur a compté {0} jours de quiz d’affilée jusqu’ici (depuis la sortie de cette mise à jour). Continue !
+1152§Récompenses de série du quiz
+1153§Récompenses de série
+1154§Record : {0} jours
+1155§Débloqué !
+1156§+{0} pièces · c’est dans Style maintenant
+1157§Objet exclusif + {0} pièces
+1158§{0} pièces
+1159§{0} sur {1} jours
+1160§Vérification…
+1161§Les week-ends ne cassent jamais une série de quiz. Les récompenses comptent ta meilleure série, donc rien de ce que tu as atteint n’est perdu. Les prix des 30, 60 et 100 jours ne se gagnent qu’ici.
+1162§Touche Partager → Sur l’écran d’accueil, puis ouvre Squzo depuis là et touche Autoriser. L’iPhone n’envoie de notifications qu’aux applis de l’écran d’accueil.
+1163§Verrou de scroll
+1164§Temps de scroll gagné
+1165§Les réseaux sociaux sont verrouillés
+1166§Tu as fait tes quêtes d’abord. Profite, et mets peut-être un minuteur de 20 minutes pour que ça ne mange pas ta soirée.
+1167§Termine encore {0} {0|quête|quêtes} pour débloquer TikTok, Instagram et YouTube.
+1168§{0} sur {1} quêtes faites
+1169§Comment verrouiller les applis sur mon téléphone
+1170§Verrouiller les réseaux sociaux
+1171§Seuls les réglages du téléphone peuvent bloquer d’autres applis, donc {0} ne peut pas le faire seul. Ces outils gratuits se configurent en 2 minutes et bloquent vraiment. {0} te montre quand tu as gagné le temps.
+1172§Redirige-toi ici quand tu les ouvres
+1173§Ouvre l’appli Raccourcis, touche Automatisation, puis le bouton +.
+1174§Maintenant, chaque fois que tu en ouvres une, tes quêtes s’affichent d’abord. Désactive l’automatisation quand la carte dit que tu l’as mérité.
+1175§Ou une limite stricte par jour
+1176§Réglages → Temps d’écran → Limites d’apps → Ajouter une limite.
+1177§Choisis Réseaux sociaux et Divertissement, mets environ 30 minutes par jour.
+1178§Utilise un code Temps d’écran tapé par un parent ou un ami, pour ne pas pouvoir juste l’ignorer.
+1179§Mode Concentration (mettre les applis en pause)
+1180§Paramètres → Bien-être numérique et contrôle parental → Mode Concentration.
+1181§Choisis TikTok, Instagram et YouTube comme applis qui distraient.
+1182§Active le mode Concentration le matin (ou programme-le). Désactive-le quand la carte dit que tu l’as mérité.
+1183§Ou un minuteur quotidien
+1184§Bien-être numérique → Tableau de bord → touche une appli → Minuteur d’appli.
+1185§Mets 30 minutes. Quand c’est fini, l’appli est en pause jusqu’à minuit.
+1186§Astuce : le secret n’est pas la volonté, c’est la friction. Chaque touche en plus entre toi et le scroll aide à dire non.
+1187§Force du jour
+1188§Esprit du jour
+1189§Argent du jour
+1190§Discipline du jour
+1191§Social du jour
+1192§bonus
+1193§{0} sur {1} faites
+1194§Bonus
+1195§Quêtes de la semaine : {0} sur {1} faites, {2} restantes
+1196§Semaine parfaite ! Tout est fait
+1197§Encore {0}
+1198§Ensuite :
+1199§Toutes les quêtes de la semaine sont terminées.

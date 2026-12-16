@@ -1,0 +1,200 @@
+1600§Divida em partes. Cada corrida registrada conta.
+1601§Corra 5 km nesta semana: uma corrida sem parar
+1602§Escolha um ritmo leve que você aguente o tempo todo.
+1603§Corra 5 km nesta semana num percurso novo
+1604§Um parque novo, uma rua nova. Explore enquanto corre.
+1605§Revise seu orçamento: ache seu maior gasto
+1606§O que levou mais dinheiro nesta semana? Valeu a pena?
+1607§Revise seu orçamento: conte as compras pequenas
+1608§Lanches, bebidas, apps. Some tudo. Compras pequenas somam rápido.
+1609§Revise seu orçamento e defina o limite da próxima semana
+1610§Olhe para trás e depois escolha um valor para a próxima semana.
+1611§Passe 10% do dinheiro desta semana para a poupança
+1612§Pague a si mesmo primeiro, antes de gastar.
+1613§Passe dinheiro para a poupança da sua meta
+1614§Depois veja o quão perto está a sua meta.
+1615§Guarde um pouco mais que na semana passada
+1616§Nem que sejam 50 centavos a mais. Fazer o hábito crescer conta.
+1617§Treinar 4 vezes: uma delas um esporte
+1618§Futebol, basquete, natação, qualquer coisa com jogo.
+1619§Treinar 4 vezes: duas de manhã
+1620§Duas delas antes da escola ou do trabalho.
+1621§Treinar 4 vezes: registre cada sessão
+1622§Registre no app para ver sua semana.
+1623§Ganhe dinheiro: venda algo que você não usa
+1624§Roupas, jogos, aparelhos. Pergunte a um responsável antes de anunciar.
+1625§Ganhe dinheiro: ofereça um pequeno trabalho
+1626§Lavar um carro, passear com um cachorro, ajudar um vizinho. Pergunte e faça bem.
+1627§Ganhe dinheiro com uma habilidade
+1628§Aulas particulares, edição, configurar um celular. Habilidades pagam.
+1629§Retrospectiva da semana: 3 vitórias, 1 lição
+1630§Anote. Vitórias primeiro.
+1631§Retrospectiva da semana: o que parar de fazer
+1632§Uma coisa que desperdiçou seu tempo nesta semana.
+1633§Retrospectiva da semana: dê uma nota de 1 a 10
+1634§Depois escreva o que faria a próxima semana um ponto melhor.
+1635§Insira o total de hoje do app Saúde do seu celular.
+1636§Corra 2 km
+1637§Registre com GPS ou adicione manualmente.
+1638§Faça 50 flexões
+1639§Espalhe ao longo do dia se precisar.
+1640§Leia 20 páginas
+1641§Qualquer livro vale.
+1642§Corra 15 km nesta semana
+1643§Cada corrida registrada conta.
+1644§150 minutos ativos
+1645§A quantidade semanal que os médicos recomendam.
+1646§Pôr do sol digital
+1647§Sem telas na hora antes de dormir.
+1648§Leia notícias por 10 minutos
+1649§Fique informado e depois pare.
+1650§Pratique uma habilidade com foco
+1651§15 minutos focados em algo em que você quer melhorar.
+1652§Anote seu top 3 de amanhã
+1653§As três coisas mais importantes, antes de dormir.
+1654§Alongue por 10 minutos
+1655§Solte o corpo, de manhã ou à noite.
+1656§Vá de escada
+1657§Hoje sem elevador.
+1658§Coma um legume em cada refeição
+1659§Algo verde ou colorido, sempre.
+1660§Durma 7+ horas
+1661§Registre e proteja seu sono.
+1662§Arrume sua cama
+1663§Uma pequena vitória antes mesmo de o dia começar.
+1664§Caixa de entrada zerada
+1665§Limpe tudo: arquive ou resolva cada item.
+1666§Sem compras por impulso
+1667§Se não foi planejado, espera 24 horas.
+1668§Anote os gastos de hoje
+1669§Anote tudo o que você gastou.
+1670§Pratique um idioma, 10 minutos
+1671§Duolingo, flashcards, o que funcionar.
+1672§Aprenda algo novo
+1673§Um fato, uma palavra, um conceito — qualquer coisa.
+1674§Escreva 200 palavras
+1675§Diário, ficção, blog — só escreva.
+1676§Pratique um instrumento
+1677§15 minutos, sem pressão para ser bom ainda.
+1678§Mande mensagem para alguém de quem você gosta
+1679§Só para saber como está.
+1680§Tenha uma conversa de verdade
+1681§Celular longe, presente de verdade.
+1682§Aprenda um fato sobre dinheiro
+1683§Juros compostos, fundos de índice, impostos: uma ideia por dia se acumula.
+1684§Guarde algo hoje
+1685§Nem que seja €1 na poupança. O hábito importa mais que o valor.
+1686§Escreva uma ideia de negócio
+1687§Um problema que você notou e como alguém poderia resolver.
+1688§Assista a um vídeo explicativo
+1689§Ciência, história ou uma habilidade. Depois diga a ideia principal em voz alta.
+1690§Leia 10 páginas de não ficção
+1691§Um livro que ensina algo real.
+1692§Aprenda 5 palavras novas
+1693§Em inglês, português ou um idioma que você está aprendendo.
+1694§15 minutos de programação
+1695§Um curso grátis, um projetinho ou um bug em que você travou.
+1696§Pratique digitação por 10 minutos
+1697§Sem olhar o teclado. Digitar rápido ajuda em qualquer trabalho.
+1698§Cozinhe ou ajude a cozinhar uma refeição
+1699§Aprenda um passo: picar, temperar, fritar, assar.
+1700§Arrume por 10 minutos
+1701§Coloque um timer e organize uma área.
+1702§Saia por 20 minutos
+1703§Luz do dia, ar fresco, sem tela.
+1704§Alongue antes de dormir
+1705§Cinco minutos, devagar e com calma.
+1706§Agradeça alguém
+1707§Em voz alta ou por mensagem, e diga pelo quê.
+1708§Revise seu orçamento
+1709§Para onde o dinheiro realmente foi nesta semana?
+1710§Passe dinheiro para a poupança
+1711§Mesmo um valor pequeno, toda semana.
+1712§Termine uma aula do curso
+1713§Seja qual for seu curso — mantenha o ritmo.
+1714§Leia um artigo longo
+1715§Algo com profundidade real, do começo ao fim.
+1716§Termine uma criação
+1717§Um desenho, uma música, um capítulo — algo concluído.
+1718§Divida uma refeição de verdade com alguém
+1719§Sentem juntos, sem celulares.
+1720§Planeje um encontro
+1721§Coloque algo na agenda de verdade.
+1722§Experimente um treino novo
+1723§Algo que você nunca fez antes.
+1724§Prepare as refeições da semana
+1725§Deixe o seu eu do futuro pronto para comer bem.
+1726§Lave toda a roupa
+1727§Lavada, seca e guardada.
+1728§Resolva aquela tarefa que você sempre evita
+1729§Aquela que está na lista há tempo demais.
+1730§Faça um dia inteiro de detox digital
+1731§Um dia inteiro, offline.
+1732§Retrospectiva da semana
+1733§O que deu certo, o que não deu, o que vem agora.
+1734§Escolha o tamanho do copo ou garrafa com ⚙.
+1735§Segure uma prancha de 3 minutos
+1736§Some todas as séries de hoje.
+1737§Faça 100 agachamentos
+1738§Em séries de 20 é mais fácil.
+1739§Faça 30 abdominais
+1740§Devagar e controlado vence rápido.
+1741§Trabalho profundo: 60 minutos
+1742§Celular em outro cômodo, uma tarefa só.
+1743§Sente, respire, perceba. Só isso.
+1744§Estude 45 minutos
+1745§Escola, um curso ou uma habilidade.
+1746§Um pequeno hábito diário vira 15+ livros por ano.
+1747§Caminhe 6.000 passos
+1748§Um começo leve se 10.000 for demais.
+1749§Leia 100 páginas nesta semana
+1750§Cada página registrada conta.
+1751§300 flexões nesta semana
+1752§Cerca de 45 por dia.
+1753§5 horas de trabalho focado nesta semana
+1754§Use o timer de foco e registre os minutos.
+1755§Tome um banho frio
+1756§Termine com 30 segundos de água fria. Fica mais fácil.
+1757§Puxe conversa com alguém novo
+1758§Um colega de turma, um vizinho, o caixa.
+1759§Faça primeiro o que você está evitando
+1760§A tarefa mais difícil, antes de qualquer diversão.
+1761§Faça uma pergunta na aula ou no trabalho
+1762§Pessoas curiosas aprendem mais rápido.
+1763§Faça um elogio sincero
+1764§Específico e honesto. Veja a reação.
+1765§Diga não a algo que desperdiça seu tempo
+1766§Proteja suas horas.
+1767§Experimente uma comida que você nunca comeu
+1768§Sabor novo, história nova.
+1769§Publique ou compartilhe algo que você fez
+1770§Um desenho, um vídeo, um projeto. Deixe as pessoas verem.
+1771§Inscreva-se em algo novo
+1772§Um clube, uma aula, um time, um desafio.
+1773§Manhã sem celular
+1774§Os primeiros 30 minutos do dia, sem telas.
+1775§Saia por 15 minutos
+1776§A luz do dia reajusta seu relógio biológico e seu humor.
+1777§Pausa para respirar
+1778§Inspire 4, segure 4, expire 4, segure 4. Cinco rodadas.
+1779§Escreva uma coisa que você fez bem
+1780§Treine seu cérebro para perceber vitórias.
+1781§No máximo 1 hora de redes sociais
+1782§Use o limite de tempo de tela do celular para ajudar.
+1783§Planeje amanhã hoje à noite
+1784§Abra o Plano da semana e confira amanhã.
+1785§Cama antes das 23:00
+1786§Dormir é o impulso de desempenho mais barato que existe.
+1787§Tome café da manhã
+1788§Proteína de manhã te deixa saciado e focado.
+1789§Sem bebidas açucaradas
+1790§Água, chá ou café sem açúcar.
+1791§Coma uma fruta
+1792§Vitaminas fáceis.
+1793§Treinar 4 vezes nesta semana
+1794§Academia, casa, esporte, tudo conta.
+1795§Jogue um esporte com amigos
+1796§Futebol, basquete, qualquer coisa com bola e gente.
+1797§Não gaste nada hoje
+1798§Um dia sem gastos. Use o que você já tem.
+1799§Ficar abaixo do meu limite diário

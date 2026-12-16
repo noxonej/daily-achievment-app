@@ -4,7 +4,7 @@ import { Icon } from './Icon';
 import type { Quest } from '../lib/types';
 import { PROOF_BONUS, fieldOk, joinAnswers, proofFor } from '../lib/proof';
 import { questRarity, rarityText } from '../lib/rarity';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { questTitle } from '../lib/contentText';
 
 /**
@@ -45,8 +45,8 @@ export function ProofSheet({
               <p className="text-xs text-violet-200">
                 <Icon name="👥" size={11} className="icon-inline" />
                 {pct < 10
-                  ? L(`Only about ${rarityText(pct)} of people do this. You're one of them.`, `Tai daro tik apie ${rarityText(pct)} žmonių. Tu vienas iš jų.`)
-                  : L(`About ${rarityText(pct)} of people do this.`, `Tai daro apie ${rarityText(pct)} žmonių.`)}
+                  ? Lf(`Only about ${rarityText(pct)} of people do this. You're one of them.`, `Tai daro tik apie ${rarityText(pct)} žmonių. Tu vienas iš jų.`, 'Only about {0} of people do this. You\'re one of them.', [rarityText(pct)])
+                  : Lf(`About ${rarityText(pct)} of people do this.`, `Tai daro apie ${rarityText(pct)} žmonių.`, 'About {0} of people do this.', [rarityText(pct)])}
               </p>
             </div>
           </div>

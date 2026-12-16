@@ -30,7 +30,7 @@ import { ensureBackupKey } from '../lib/backupCrypto';
 import { settings } from '../lib/settingsNav';
 import { wardrobe } from '../lib/wardrobe';
 import { RecaptchaNotice } from './RecaptchaNotice';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 function legacyData(): { name: string } | null {
   try {
@@ -411,7 +411,7 @@ function PinScreen({ account, onUnlock, onSwitch, onForgotRemove }: { account: A
         </p>
         <div className="flex-1" />
         <button onClick={onForgotRemove} className="w-full rounded-2xl bg-red-500 hover:bg-red-400 text-white font-bold py-3.5">
-          {L(`Remove ${account.name}'s account from this phone`, `Pašalinti paskyrą „${account.name}“ iš šio telefono`)}
+          {Lf(`Remove ${account.name}'s account from this phone`, `Pašalinti paskyrą „${account.name}“ iš šio telefono`, 'Remove {0}\'s account from this phone', [account.name])}
         </button>
         <button onClick={() => setForgot(false)} className="mt-2 py-2.5 text-sm font-semibold text-slate-300">
           {L('Try again', 'Bandyk dar kartą')}

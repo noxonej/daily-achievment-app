@@ -1,0 +1,200 @@
+1200§M
+1201§T
+1202§W
+1203§F
+1204§S
+1205§Tu as déjà fait cette activité aujourd’hui dans une autre quête : elle compte une seule fois.
+1206§Déjà fait aujourd’hui · 0 XP
+1207§Prouvé par photo
+1208§{0} min faites
+1209§Appris
+1210§Répondu
+1211§Cochée sans preuve : compte pour ta série, sans XP.
+1212§Sans preuve · 0 XP
+1213§Minuteur en cours
+1214§Facile
+1215§Bien
+1216§Dur
+1217§Terminer la quête
+1218§Preuve requise : {0}
+1219§Pointage rapide
+1220§Pointage : {0}
+1221§Tes pas remplissent cette quête tout seuls. Active le comptage des pas sur la carte de la quête ou connecte Apple Health.
+1222§Décocher
+1223§Fait sans preuve ? Coche-la (garde ta série, sans XP)
+1224§J’ai appris quelque chose
+1225§Les XP sont à toi, une fois aujourd’hui. Demain en apporte une autre.
+1226§{0} minutes faites.
+1227§Photo vérifiée.
+1228§Réponses enregistrées.
+1229§Les dures comptent double dans l’esprit. Bien joué.
+1230§Beau travail.
+1231§Fait.
+1232§Les XP sont à toi, une fois aujourd’hui.
+1233§Fini ? Comment ça s’est passé ?
+1234§Comment ça s’est passé ?
+1235§Touche pour terminer · +{0} XP
+1236§Un minuteur de {0} min ?
+1237§Décocher
+1238§Ouvre à {0}:00
+1239§Je l’ai fait
+1240§Temps écoulé
+1241§Continue
+1242§En pause
+1243§{0} minutes
+1244§Lancer le minuteur
+1245§Pause
+1246§Reprendre
+1247§Tu peux fermer ceci ou verrouiller ton téléphone. Le minuteur continue.
+1248§Fini !
+1249§Terminer · +{0} XP
+1250§Étape 1 sur 2 · Lis
+1251§Lis bien : les points se cachent quand la question arrive.
+1252§Lecture… {0}
+1253§J’ai lu : pose-moi la question
+1254§Étape 2 sur 2 · De mémoire
+1255§Choisis-en une · +{0} XP
+1256§Exact ! +{0} XP
+1257§Revoir la leçon
+1258§Relis les points, puis réessaie (moitié des XP).
+1259§Relire et réessayer
+1260§Objectif : {0}
+1261§Cette photo ne montre pas clairement {0} avec ton signe de la main. Réessaie.
+1262§Montre : 
+1263§et sur la même photo, ta main qui montre 
+1264§Ta photo de preuve
+1265§Vérification de la photo sur ton téléphone…
+1266§On regarde ce qu’il y a sur la photo…
+1267§Ça a l’air bon. Compté !
+1268§Prendre une autre photo
+1269§Prendre une photo
+1270§Prends-la maintenant avec l’appareil photo. L’IA d’image vérifie une petite copie pour le résultat et ton signe de la main, puis la supprime. Seul un oui clair donne des XP. Ton téléphone garde la seule miniature.
+1271§Ouvre un livre et plonge dedans un moment.
+1272§Journal
+1273§Écris quelques lignes sur ta journée, tes pensées ou tes projets.
+1274§Méditer 10 minutes
+1275§Assieds-toi au calme et respire. Vide-toi la tête.
+1276§Bouge ton corps
+1277§Sport, marche, étirements — 20 minutes de mouvement.
+1278§Boire 2 L d’eau
+1279§Reste hydraté toute la journée.
+1280§Gratitude x3
+1281§Note trois choses pour lesquelles tu es reconnaissant aujourd’hui.
+1282§Pas de malbouffe
+1283§Pas de malbouffe aujourd’hui — nourris bien ton corps.
+1284§Range ton espace
+1285§Passe 10 minutes à ranger ta chambre ou ton bureau.
+1286§Lire plusieurs chapitres
+1287§Avance vraiment dans un livre — plusieurs chapitres.
+1288§Grand ménage
+1289§Un vrai ménage, pas juste du rangement — sols, surfaces, tout.
+1290§Prends des nouvelles de quelqu’un
+1291§Appelle ou vois un ami ou un proche qui compte pour toi.
+1292§Planifie la semaine prochaine
+1293§Fais le bilan de cette semaine et fixe tes objectifs pour la suivante.
+1294§S’entraîner 3 fois
+1295§Fais trois vraies séances cette semaine.
+1296§Sors de ta zone de confort
+1297§Fais quelque chose de nouveau ou d’effrayant — grand ou petit.
+1298§Marcher 8 000 pas
+1299§Compte tout seul tant que Squzo est ouvert. Synchronise Apple Health pour chaque pas de ta journée.
+1300§Courir 5 km cette semaine
+1301§Enregistre tes courses au GPS dans l’app, ou ajoute une course sur tapis à la main.
+1302§Tous les styles comptent — app guidée, respiration silencieuse, scan corporel, même une marche lente en pleine conscience. Il n’y a pas de technique « correcte » ici, seulement le fait de t’être vraiment arrêté et d’avoir été présent 10 minutes.
+1303§C’est volontairement large : salle de sport, marche, yoga, danser dans ta cuisine, un sport — tout ce qui te fait bouger environ 20 minutes. Adapte-le à ta forme et à ce que ton corps peut faire, pas aux standards des autres.
+1304§2 L est un repère approximatif, pas une prescription médicale — ajuste selon ta taille, ton activité et le climat. D’autres boissons non sucrées (thé, eau gazeuse) peuvent compter si c’est comme ça que tu suis.
+1305§Volontairement laissé ouvert, car la « malbouffe » ne veut pas dire la même chose selon ton alimentation — keto, vegan, carnivore, sans restriction ou un régime médical. Définis-la toi-même : en général, c’est éviter ce que TOI tu considères comme ultra-transformé, facile ou hors plan, pas une liste universelle. Si ça ne colle pas à ton alimentation, modifie la quête ou désactive-la dans Gérer — elle est là pour aider, pas pour te surveiller.
+1306§Boire 2,5 L d’eau
+1307§Un peu plus que d’habitude aujourd’hui. Garde une bouteille près de toi.
+1308§Boire 3 L d’eau
+1309§Grosse journée d’eau. Commence par deux verres le matin.
+1310§Méditer 5 minutes
+1311§Une courte aujourd’hui. Cinq minutes de calme comptent aussi.
+1312§Méditer 2 × 5 minutes
+1313§Une fois le matin, une fois le soir.
+1314§Méditer 15 minutes
+1315§Une séance plus longue aujourd’hui. Utilise l’outil Respirer si ça aide.
+1316§Lire 10 pages
+1317§Une journée de lecture légère. Dix bonnes pages.
+1318§Lire 25 pages
+1319§Plonge vraiment dans ton livre aujourd’hui.
+1320§Lire 20 minutes
+1321§Mets un minuteur et lis jusqu’à ce qu’il sonne.
+1322§Bouger 30 minutes
+1323§Une séance plus longue : salle, sport, longue marche ou vélo.
+1324§Étirements et mobilité, 15 minutes
+1325§Journée douce : détends hanches, dos et épaules.
+1326§Marcher dehors 25 minutes
+1327§Air frais et lumière du jour, pas besoin de courir.
+1328§Marcher 7 000 pas
+1329§Une journée de pas un peu plus facile. Entre les pas du jour depuis ton téléphone.
+1330§Marcher 10 000 pas
+1331§Grosse journée de marche. Prends partout le chemin le plus long.
+1332§Ranger un tiroir ou une étagère
+1333§Petit espace, vraie différence.
+1334§Vider complètement ton bureau
+1335§Seul ce dont tu as besoin reste dessus.
+1336§Gratitude x5
+1337§Cinq choses aujourd’hui, grandes ou petites.
+1338§Manger un fruit et un légume à chaque repas
+1339§Ajoute du bon au lieu de seulement retirer le mauvais.
+1340§Pas de boissons sucrées aujourd’hui
+1341§De l’eau, du thé ou du lait à la place.
+1342§Journal : qu’as-tu appris aujourd’hui ?
+1343§Écris quelques lignes sur une chose que tu as apprise.
+1344§Journal : de quoi es-tu fier ?
+1345§Quelques lignes sur quelque chose que tu as bien fait.
+1346§Journée sans dépense : les envies attendent demain
+1347§Que les vrais besoins aujourd’hui. Note ce que tu voulais acheter.
+1348§N’ouvre aucune app d’achat aujourd’hui
+1349§Pas de navigation, pas de panier, pas de « je regarde juste ». Ne dépense rien.
+1350§Ne dépense rien : trouve un moyen gratuit de t’amuser
+1351§Une balade, un jeu à la maison, des amis qui passent. Du fun sans payer.
+1352§Journée zéro dépense : utilise ce que tu as déjà
+1353§Snacks de la maison, ta propre gourde, ce qu’il y a dans ta chambre.
+1354§Journée sans dépense : aucun snack ni boisson acheté
+1355§Les petits achats s’additionnent le plus vite. Apporte-les de la maison.
+1356§Mets 1 € (ou ta monnaie) de côté aujourd’hui
+1357§Un pot ou ton compte épargne. Petit et chaque jour, ça gagne.
+1358§Épargne le prix d’une chose que tu n’as pas achetée
+1359§Tu as sauté une boisson ou un snack ? Mets cet argent de côté.
+1360§Épargne quelque chose avant le déjeuner
+1361§Fais-le tôt, avant que la journée se remplisse.
+1362§Ajoute quelque chose à ton objectif d’épargne aujourd’hui
+1363§Même 1 € fait bouger la barre. Regarde-la grandir dans l’onglet Argent.
+1364§Arrondis : épargne ta petite monnaie du jour
+1365§Dépensé 3,40 ? Épargne les 0,60. Les pièces comptent.
+1366§Rester sous ma limite : vérifier avant chaque achat
+1367§Ouvre l’onglet Argent avant de payer quoi que ce soit.
+1368§Rester sous ma limite et noter chaque euro
+1369§Note chaque dépense de la journée.
+1370§Garder un cinquième de ma limite du jour intact
+1371§Dépense moins de 80 % de ta limite aujourd’hui.
+1372§Rester sous ma limite : demander « besoin ou envie ? »
+1373§Avant chaque achat, pose-toi la question. Les envies peuvent attendre.
+1374§Rester sous ma limite avec un plan
+1375§Décide ce matin pour quoi tu dépenseras, et tiens-t’y.
+1376§Apprendre une leçon d’argent : les intérêts composés
+1377§Comment l’argent rapporte de l’argent avec le temps. Argent → Astuces peut aider.
+1378§Apprendre une leçon d’argent : besoins ou envies
+1379§Classe 5 choses achetées récemment en besoins et envies.
+1380§Apprendre une leçon d’argent : ce que fait l’inflation
+1381§Pourquoi tout coûte plus cher chaque année, et ce que ça veut dire pour l’épargne.
+1382§Apprendre une leçon d’argent : l’épargne de précaution
+1383§Ce que c’est, et combien de mois de dépenses on y garde.
+1384§Apprendre une leçon d’argent : comment marchent les impôts
+1385§Où vont les impôts et pourquoi ton salaire est plus bas que le prix de ton travail.
+1386§Apprendre une leçon d’argent : un budget
+1387§L’argent qui rentre, qui sort, ce qui reste. Essaie l’idée 50/30/20.
+1388§Épargner 1 € ou plus aujourd’hui
+1389§Un pot ou ton compte épargne. C’est l’habitude qui compte.
+1390§Tu as sauté un snack ? Mets cet argent de côté.
+1391§Noter chaque euro dépensé aujourd’hui
+1392§Note chacun, même les petits.
+1393§Noter les dépenses du jour et les additionner ce soir
+1394§Un total pour la journée. Plus que tu pensais ?
+1395§Noter les dépenses du jour : besoins et envies
+1396§Mets un B ou un E à côté de chaque chose.
+1397§Pas d’achat impulsif : attends d’abord 24 heures
+1398§Tu veux quelque chose ? Note-le et décide demain.
+1399§Pas d’achat impulsif : passe devant les snacks de la caisse

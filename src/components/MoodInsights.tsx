@@ -4,7 +4,7 @@ import { parseKey } from '../lib/date';
 import { MOODS } from '../lib/mood';
 import { Icon } from './Icon';
 import { locale } from '../lib/locale';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 function avg(xs: number[]) {
   return xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
@@ -36,7 +36,7 @@ export function MoodInsights() {
     <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
       <div className="flex items-baseline justify-between mb-3">
         <p className="text-sm font-semibold text-white">{L('Mood this week', 'Nuotaika šią savaitę')}</p>
-        <p className="text-xs text-slate-500">{L(`${entries.length} check-ins total`, `Iš viso įrašų: ${entries.length}`)}</p>
+        <p className="text-xs text-slate-500">{Lf(`${entries.length} check-ins total`, `Iš viso įrašų: ${entries.length}`, '{0} check-ins total', [entries.length])}</p>
       </div>
       <div className="grid grid-cols-7 gap-1.5">
         {days.map((d, i) => {

@@ -1,6 +1,7 @@
 import { addDaysToKey } from './date';
 import { hashString } from './hash';
 import { isLt } from './lang';
+import { tr, dictActive } from './tr';
 
 /**
  * Three motivational notifications a day.
@@ -153,7 +154,8 @@ const LINE_LT: Record<string, [title: string, body: string]> = {
 /** A line in the app's language. */
 export function localLine(l: Line): Line {
   const lt = isLt() ? LINE_LT[l.title] : undefined;
-  return lt ? { title: lt[0], body: lt[1] } : l;
+  if (lt) return { title: lt[0], body: lt[1] };
+  return dictActive() ? { ...l, title: tr(l.title), body: tr(l.body) } : l;
 }
 
 export interface MotivationPrefs {

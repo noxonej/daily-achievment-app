@@ -8,7 +8,7 @@ import { untwisted } from '../lib/dailyTwist';
 import { starterQuestTitles } from '../store/state';
 import { questStats, STATS } from '../lib/irlStats';
 import { FIRST_WIN, FIRST_WIN_TITLE, FIRST_WIN_XP } from '../lib/firstWin';
-import { L, isLt } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { logEvent } from '../lib/analytics';
 import { useIrlStats } from './stats/useIrlStats';
 import { StatsRadar } from './stats/StatsRadar';
@@ -126,7 +126,7 @@ export function Onboarding() {
           {step === 'goal' && (
             <>
               <Title
-                title={name.trim() ? L(`What do you want to level up, ${name.trim()}?`, `Ką nori patobulinti, ${name.trim()}?`) : L('What do you want to level up?', 'Ką nori patobulinti?')}
+                title={name.trim() ? Lf(`What do you want to level up, ${name.trim()}?`, `Ką nori patobulinti, ${name.trim()}?`, 'What do you want to level up, {0}?', [name.trim()]) : L('What do you want to level up?', 'Ką nori patobulinti?')}
                 sub={L('Pick one or more. Squzo turns it into daily quests.', 'Pasirink vieną ar kelis. Squzo pavers tai kasdienėmis užduotimis.')}
               />
               {askName && (
@@ -185,7 +185,7 @@ export function Onboarding() {
                           <Icon name="🕒" size={22} />
                         </span>
                       )}
-                      <span className={`text-xs font-bold ${on ? 'text-white' : 'text-slate-300'}`}>{isLt() ? g.lt : g.label}</span>
+                      <span className={`text-xs font-bold ${on ? 'text-white' : 'text-slate-300'}`}>{L(g.label, g.lt)}</span>
                       {on && (
                         <span className="absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-amber-600 text-white flex items-center justify-center">
                           <Icon name="✓" size={10} strokeWidth={3} />
@@ -241,7 +241,7 @@ export function Onboarding() {
               </ul>
               <div className="flex-1 min-h-6" />
               <Primary onClick={() => go('first')} disabled={chosen.length === 0}>
-                {L(`Continue with ${chosen.length}`, `Toliau su ${chosen.length}`)}
+                {Lf(`Continue with ${chosen.length}`, `Toliau su ${chosen.length}`, 'Continue with {0}', [chosen.length])}
               </Primary>
             </>
           )}
@@ -263,7 +263,7 @@ function FirstWin({ won, level, onWin, onFinish }: { won: boolean; level: number
   return (
     <>
       <Title
-        title={won ? L(`Level ${level}! You're on your way.`, `${level} lygis! Pradėjai.`) : L('Your first quest, right now', 'Tavo pirma užduotis, dabar')}
+        title={won ? Lf(`Level ${level}! You're on your way.`, `${level} lygis! Pradėjai.`, 'Level {0}! You\'re on your way.', [level]) : L('Your first quest, right now', 'Tavo pirma užduotis, dabar')}
         sub={won ? L('Every real quest grows these stats.', 'Kiekviena tikra užduotis augina šiuos rodiklius.') : L('Go get a glass of water. Tap when it’s done.', 'Atsigerk stiklinę vandens. Paspausk, kai baigsi.')}
       />
       {!won ? (

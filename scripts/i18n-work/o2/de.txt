@@ -1,0 +1,152 @@
+0§Nützlicher Fakt des Tages
+1§Heute anwenden: 
+2§Deine Themen
+3§Wähl bis zu {0} Favoriten: Neue Lektionen kommen zuerst daraus. Wiederholungen kommen weiter aus allen Themen.
+4§Themen
+5§{0} von {1} gewusst
+6§Deine Themen und dein Fortschritt
+7§Entdecken
+8§3 € am Tag sind etwa 1.100 € im Jahr. Kleine tägliche Ausgaben sind für die meisten der größte versteckte Posten im Budget.
+9§24 Stunden warten, bevor du etwas kaufst, was du willst, verhindert die meisten Spontankäufe: Der Drang ist bis morgen meist weg.
+10§Kostenlose Testphasen werden automatisch zu bezahlten Abos. Stell dir am Tag der Anmeldung eine Erinnerung im Handy.
+11§Wer den gleichen Betrag ab 18 statt ab 28 spart, kann mit 60 etwa doppelt so viel haben, wegen des Zinseszinses.
+12§Eine echte Bank fragt nie per Telefon, SMS oder E-Mail nach deiner PIN oder allen Kartendaten.
+13§Viele Banking-Apps können jede Kartenzahlung aufrunden und das Wechselgeld sparen. Du merkst es kaum.
+14§Heb Quittungen für größere Käufe auf: In der EU gilt für Waren mindestens 2 Jahre gesetzliche Gewährleistung.
+15§In der EU kann man die meisten online gekauften Sachen innerhalb von 14 Tagen ohne Grund zurückgeben.
+16§Mit Bargeld fühlt sich Geldausgeben echter an, deshalb geben Leute meist weniger aus als mit Karte.
+17§Sich selbst abfragen schlägt Wiederlesen. Klapp das Buch zu und schreib auf, was du noch weißt: Das bleibt viel besser hängen.
+18§3 Tage je 20 Minuten lernen schlägt eine Stunde am Stück. Pausen zwingen das Gehirn, sich zu erinnern.
+19§Sogar ein Handy, das mit dem Display nach unten auf dem Tisch liegt, kann ablenken. Ein anderer Raum ist am besten.
+20§Multitasking ist eigentlich schnelles Hin- und Herwechseln, und jeder Wechsel kostet Zeit und Fehler.
+21§Ein kurzer Spaziergang bringt mehr Ideen als Stillsitzen.
+22§Etwas jemand anderem zu erklären ist einer der schnellsten Wege, es selbst zu lernen.
+23§Notizen in eigenen Worten und von Hand bleiben besser hängen als wortwörtlich abgeschriebene Folien.
+24§Willenskraft wird im Laufe des Tages müde. Mach die schwerste Aufgabe früh und leg Routinen vorher fest.
+25§Leute erinnern sich viel länger daran, wie du sie hast fühlen lassen, als an das, was du gesagt hast.
+26§Ein bisschen Langeweile tut gut: Dann knüpft das Gehirn neue Verbindungen und Ideen.
+27§Müde Augen vom Bildschirm? Schau alle 20 Minuten 20 Sekunden lang auf etwas, das 6 Meter entfernt ist.
+28§Jugendliche brauchen etwa 8–10 Stunden Schlaf. Weniger schadet Gedächtnis, Laune und Sport.
+29§Helle Bildschirme spät am Abend verschieben deinen Schlaf nach hinten. 30 Minuten Bildschirmpause vor dem Schlafen helfen.
+30§20 Sekunden Händewaschen mit Seife entfernt viel mehr Keime als kurzes Abspülen.
+31§Müdigkeit oder Kopfschmerzen am Nachmittag sind oft einfach Durst. Probier zuerst Wasser.
+32§Ein 10-minütiger Spaziergang nach dem Essen hilft deinem Körper mit dem Zucker daraus.
+33§Tageslicht am Morgen stellt deine innere Uhr, damit du abends zur richtigen Zeit müde wirst.
+34§Bei einer kleinen Verbrennung: 20 Minuten unter kühles fließendes Wasser. Kein Eis, keine Butter, keine Zahnpasta.
+35§112 ist in jedem EU-Land die Notrufnummer und funktioniert sogar ohne Guthaben auf dem Handy.
+36§Etwas Eiweiß zum Frühstück (Eier, Joghurt, Hüttenkäse) hält länger satt als ein süßes Frühstück.
+37§Muskeln wachsen an Ruhetagen, nicht während des Trainings. Pause gehört zum Training.
+38§Nach unten aufs Handy schauen belastet deinen Nacken stark. Heb das Handy auf Augenhöhe.
+39§Sonnenbrand gibt’s auch an bewölkten Tagen: Die meisten UV-Strahlen gehen durch Wolken.
+40§Kopfhörer stundenlang über 60 % Lautstärke können das Gehör langsam dauerhaft schädigen. Mach leiser.
+41§Ein Passwort überall heißt: Ein geleakter Account kann alle deine Konten öffnen.
+42§Bevor du auf einen Link in einer Nachricht tippst, drück lange drauf, um die echte Adresse zu sehen. Fake-Links haben oft kleine Tippfehler.
+43§Updates für Handy und Apps schließen vor allem Sicherheitslücken. Updaten ist einer der einfachsten Wege, sicher zu bleiben.
+44§Im kostenlosen öffentlichen WLAN lieber nicht ins Online-Banking. Nutz für Wichtiges mobile Daten.
+45§Die 3-2-1-Backup-Regel: 3 Kopien, auf 2 verschiedenen Speicherarten, 1 davon an einem anderen Ort.
+46§Fotos können speichern, wo sie aufgenommen wurden. Schalt den Kamerastandort aus, bevor du öffentlich postest.
+47§Handyakkus halten am längsten, wenn sie etwa zwischen 20 % und 80 % bleiben und nicht heiß werden.
+48§Strg+Z (Rückgängig), Strg+F (Suchen) und Strg+Umschalt+T (geschlossenen Tab wieder öffnen) sparen übers Jahr Stunden.
+49§KI-Chatbots können Fakten und Quellen erfinden, die echt klingen. Prüf Wichtiges woanders nach.
+50§Schreib deine Frage oder Bitte in die erste Zeile einer E-Mail. Beschäftigte Leute lesen vielleicht nicht weiter.
+51§Die meisten Antworten kommen nach einer höflichen Nachfrage. Eine Woche keine Antwort? Schick eine kurze Erinnerung.
+52§Pünktlich sein und tun, was du gesagt hast, ist so selten, dass du damit in jedem Job auffällst.
+53§Personaler schauen sich einen Lebenslauf oft nur wenige Sekunden an. Setz dein Bestes nach oben.
+54§Wer um Rat fragt, wird sympathischer, nicht weniger. Die meisten freuen sich, gefragt zu werden.
+55§Anfänger setzen ihre Preise meist zu niedrig. Wenn alle sofort Ja sagen, ist dein Preis wahrscheinlich zu billig.
+56§Wenn du jemanden beim Danken mit Namen ansprichst, wirkt der Dank viel echter.
+57§Die 80/20-Regel: Oft bringt ein kleiner Teil der Arbeit (etwa 20 %) den Großteil der Ergebnisse. Finde diesen Teil zuerst.
+58§Wenn du heute Abend die wichtigste Aufgabe für morgen aufschreibst, fängst du viel eher gleich damit an.
+59§Donner weniger als 30 Sekunden nach dem Blitz heißt: Das Gewitter ist nah genug, um gefährlich zu sein. Geh rein.
+60§Eis auf einem See muss mindestens etwa 10 cm dick sein, damit man sicher darauf laufen kann, und bei Schilf und Bächen ist es dünner.
+61§Honig wird praktisch nie schlecht. Wenig Wasser und viel Zucker lassen keine Keime wachsen.
+62§Bananen lassen anderes Obst schneller reifen: Sie geben ein Gas namens Ethylen ab. Lager sie getrennt, damit Obst länger hält.
+63§LED-Lampen verbrauchen etwa 80 % weniger Strom als alte Glühbirnen und halten um ein Vielfaches länger.
+64§Ladegeräte und Fernseher im Standby verbrauchen den ganzen Tag ein bisschen Strom. Eine schaltbare Steckdosenleiste stoppt das.
+65§Ein Kühlschrank arbeitet am besten bei etwa 4 °C. Wärmer lässt Bakterien schneller wachsen.
+66§Salz schmilzt Eis, weil Salzwasser bei niedrigerer Temperatur gefriert als normales Wasser.
+67§Nachts steht der Polarstern fast still über Norden. Such den Großen Wagen und folg den zwei hinteren Sternen nach oben.
+68§Eine zweite Sprache zu lernen trainiert in jedem Alter Gedächtnis und Aufmerksamkeit, nicht nur Vokabeln.
+69§Etwa ein Drittel Litauens ist mit Wald bedeckt, und der Anteil wächst.
+70§Leitungswasser in Litauen kommt aus dem Grundwasser und ist trinkbar, Flaschenwasser kostet also meist nur extra.
+71§Kleopatra lebte zeitlich näher an der Mondlandung als am Bau der Großen Pyramide.
+72§An der Universität Oxford wurde schon gelehrt, bevor die Aztekenstadt Tenochtitlan gegründet wurde (1325).
+73§Die Universität Vilnius, gegründet 1579, ist eine der ältesten Universitäten in Mittel- und Osteuropa.
+74§Post-its, Penicillin und die Mikrowelle wurden alle zufällig entdeckt, als man an etwas anderem arbeitete.
+75§Bind Schnürsenkel mit doppelter Schleife, dann gehen sie beim Laufen fast nie auf.
+76§Mit einem scharfen Messer weinst du weniger bei Zwiebeln: Es zerdrückt weniger Zellen, also entweicht weniger reizendes Gas.
+77§25 Minuten Fokus, 5 Minuten Pause, wiederholen: Ein einfacher Timer kann verdoppeln, was du schaffst.
+78§Im Vorstellungsgespräch zählt die erste Minute am meisten: pünktlich, Blickkontakt, ein klares Hallo.
+79§Blut und die meisten Essensflecken zuerst mit kaltem Wasser. Heißes Wasser kann sie dauerhaft festsetzen.
+80§Heb vor dem Abgießen eine Tasse Nudelwasser auf. Ein Schuss davon macht jede Soße cremiger.
+81§Hungrig einkaufen lässt Leute mehr Snacks kaufen. Erst essen, Liste mitnehmen.
+82§Öffne Squzo und schlag die Version von dir von gestern.
+83§Mach den Tag zählbar. Eine Quest reicht für den Start.
+84§Große Ergebnisse morgen. Hak jetzt eine Quest ab.
+85§Deine Quests warten in Squzo.
+86§Du musst keine Lust haben. Fang einfach die leichteste Quest an.
+87§Gute Nachricht: Das heißt, du hast das Sagen. Öffne Squzo.
+88§Das ist der ganze Plan für heute. Ein kleiner Sieg.
+89§Die Quest, der du ausweichst, ist die, die dich verändert.
+90§Nutz die nächsten zwei Minuten für eine Quest statt fürs Scrollen.
+91§Du hast Squzo nicht runtergeladen, um Durchschnitt zu sein.
+92§Schau in deine Quests und such dir eine aus, die du jetzt erledigst.
+93§Es muss nicht großartig sein. Es muss erledigt sein.
+94§Erst bewegen. Die Motivation kommt danach.
+95§Zehn Minuten am Tag sind sechzig Stunden im Jahr. Fang mit deinen an.
+96§Öffne Squzo und gib mit einer schnellen Quest den Ton an.
+97§Eine Quest am Tag ist alles, was es braucht.
+98§Jede Quest, die du schaffst, baut deine Welt in Squzo aus.
+99§Nicht Montag. Nicht morgen. Heute.
+100§Gerade schaut niemand zu. Perfekter Moment.
+101§Leichte Entscheidungen, schweres Leben. Wähl die Quest.
+102§Du wirst dich nie zu 100 % bereit fühlen. Fang trotzdem an.
+103§Die Leute, die ihre erreichen, auch nicht. Eine Quest.
+104§Schaff eine Quest, dann entspann ohne schlechtes Gewissen.
+105§Zeig dir, dass du es ernst gemeint hast. Öffne Squzo.
+106§Zwei Minuten Handeln schlagen zwei Stunden Nachdenken.
+107§Mach heute eine Sache, für die dir dein zukünftiges Ich danken wird.
+108§Deine Quests sind der Plan. Mach eine.
+109§Diese hier ist kleiner. Öffne Squzo.
+110§Der zweitbeste Zeitpunkt ist jetzt.
+111§Jede Seite, jedes Glas Wasser, jeder Schritt. Trag es ein.
+112§Dein nächstes Level ist näher, als du denkst.
+113§An langweiligen Tagen werden Serien gewonnen.
+114§gegen das, was du gerade willst. Erst eine Quest.
+115§Selbstvertrauen entsteht aus Versprechen, die du dir selbst hältst.
+116§Leg das Handy nach einer Quest weg. Schau, wie sich das anfühlt.
+117§Dein Gestern-Ich hat die Latte gelegt. Leg sie ein bisschen höher.
+118§Wie laufen deine Quests? Öffne Squzo und schau nach.
+119§Wenig wird viel. Mach weiter.
+120§Es entsteht aus dem, was du heute tust.
+121§Selbst eine winzige Quest ist mehr als nichts.
+122§Schaff eine Quest, verdien Münzen, rüste dein Zimmer auf.
+123§Die meisten geben auf. Sei die Person, die es nicht tut.
+124§Dann komm zurück und zerleg eine Quest.
+125§Der Grund ist immer noch da. Öffne Squzo.
+126§Du bist eine Quest von einem besseren Tag entfernt.
+127§Nicht der ganze Berg. Nur der nächste Schritt.
+128§Eine Quest hält deine Serie am Leben. Dauert zwei Minuten.
+129§Mitternacht kommt. Eine kleine Quest rettet sie.
+130§Schütz sie mit einer Quest vor dem Schlafen.
+131§Deine {n}-Tage-Serie ist sicher, wenn du heute eine Quest schaffst.
+132§Squzo ist nichts für Schwache. Beweis mir das Gegenteil.
+133§Die meisten geben auf. Bist du die meisten?
+134§Öffne Squzo und gleich aus.
+135§Zwei Minuten. Eine Quest. Oder scroll weiter, deine Entscheidung.
+136§Deine Ausreden werden stärker als du.
+137§Alle wollen Ergebnisse. Wenige öffnen die App. Sei einer der wenigen.
+138§Dein zukünftiges Ich schaut hier zu. Blamier es nicht.
+139§Frühes Aufstehen, Meditation, Lesen, eine Stunde für einen Skill, Training, samstags ein eigenes Projekt und sonntags ein Rückblick.
+140§Schüler
+141§Schule, Hausaufgaben zuerst, kurze Lernblöcke mit Pausen, Sport und genug Schlaf für ein wachsendes Gehirn.
+142§Gym & Fitness
+143§Morgentraining, Eiweiß zu jeder Mahlzeit, Mobility und richtig guter Schlaf zur Erholung.
+144§Nebenjob
+145§Täglich eine Stunde für dein eigenes Projekt, einen Geld-Skill lernen und jede Woche checken, was du verdient und ausgegeben hast.
+146§Ruhig & achtsam
+147§Ruhige Morgen, bildschirmfreie Abende, Zeit draußen und Tagebuch für weniger Stress.
+148§Nachteule
+149§Ein späterer Start, der trotzdem 8 Stunden Schlaf schützt, mit Fokusarbeit am Abend, wenn du am wachsten bist.
+150§Subalansuota
+151§Moksleivis

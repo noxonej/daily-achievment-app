@@ -4,7 +4,7 @@ import { CharacterSprite } from '../world/char/CharacterSprite';
 import type { ClipName } from '../world/char/anim';
 import { ShareButton } from './ShareButton';
 import { InviteButton } from './InviteCard';
-import { L, isLt } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Icon } from './Icon';
 import { RankBadge } from './RankBadge';
 import { rankForLevel, rankRarity, formatPct, tierStyle } from '../lib/ranks';
@@ -98,7 +98,7 @@ export function LevelUpScreen({ level, leaving, onClose }: { level: number; leav
             {rankedUp && <span className="lvl-badge-sweep" aria-hidden="true" />}
           </div>
           <p className="lvl-rank-name font-display mt-2">{rank.name}</p>
-          <p className="lvl-motto">{isLt() ? style.mottoLt : style.motto}</p>
+          <p className="lvl-motto">{L(style.motto, style.mottoLt)}</p>
           {rankedUp && rank.index > 0 && (
             <p className="mt-1 text-[12px] text-slate-300">
               {L('Only about', 'Tik apie')} <b className="text-white">{formatPct(rankRarity(rank.index))}</b> {L('of players get this far', 'žaidėjų pasiekia tiek')}
@@ -112,7 +112,7 @@ export function LevelUpScreen({ level, leaving, onClose }: { level: number; leav
                 ))}
               </div>
               <p className="mt-1.5 text-[11px] text-slate-400">
-                {toNext === 1 ? L(`1 more level to ${nextRank.name}`, `Dar 1 lygis iki ${nextRank.name}`) : L(`${toNext} more levels to ${nextRank.name}`, `Dar ${toNext} lygiai iki ${nextRank.name}`)}
+                {toNext === 1 ? Lf(`1 more level to ${nextRank.name}`, `Dar 1 lygis iki ${nextRank.name}`, '1 more level to {0}', [nextRank.name]) : Lf(`${toNext} more levels to ${nextRank.name}`, `Dar ${toNext} lygiai iki ${nextRank.name}`, '{0} more levels to {1}', [toNext, nextRank.name])}
               </p>
             </div>
           )}

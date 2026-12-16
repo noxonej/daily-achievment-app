@@ -7,6 +7,7 @@
  * as an authorised JavaScript origin. Put it in GOOGLE_CLIENT_ID below (it isn't a secret), or
  * set VITE_GOOGLE_CLIENT_ID when building. Without one, the Google buttons show as "coming soon".
  */
+import { L } from './lang';
 const GOOGLE_CLIENT_ID_DEFAULT = '505583941780-t7gca2k3ikie0lal92hsudpvl2knlpip.apps.googleusercontent.com';
 
 export const GOOGLE_CLIENT_ID: string = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || GOOGLE_CLIENT_ID_DEFAULT;
@@ -61,10 +62,10 @@ function loadGis(): Promise<Gis> {
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client';
     s.async = true;
-    s.onload = () => (window.google?.accounts?.oauth2 ? resolve(window.google) : reject(new Error('Google sign-in failed to load.')));
+    s.onload = () => (window.google?.accounts?.oauth2 ? resolve(window.google) : reject(new Error(L('Google sign-in failed to load.', 'Nepavyko įkelti prisijungimo su Google.'))));
     s.onerror = () => {
       gisPromise = null;
-      reject(new Error("Couldn't reach Google. Are you online?"));
+      reject(new Error(L("Couldn't reach Google. Are you online?", 'Nepavyko pasiekti Google. Ar esi prisijungęs prie interneto?')));
     };
     document.head.appendChild(s);
   });
@@ -92,7 +93,7 @@ export function hasValidToken(): boolean {
  * profile and the app's Drive folder. `hint` pre-selects the linked account.
  */
 export async function googleSignIn(hint?: string): Promise<string> {
-  if (!googleConfigured()) throw new Error("Google sign-in isn't set up yet.");
+  if (!googleConfigured()) throw new Error(L("Google sign-in isn't set up yet.", 'Prisijungimas su Google dar nenustatytas.'));
   if (hasValidToken()) return token!.value;
   const gis = await loadGis();
   return new Promise<string>((resolve, reject) => {
@@ -100,7 +101,7 @@ export async function googleSignIn(hint?: string): Promise<string> {
       client_id: GOOGLE_CLIENT_ID,
       scope: SCOPES,
       callback: (r) => {
-        if (r.error || !r.access_token) return reject(new Error(r.error === 'access_denied' ? 'Google sign-in was cancelled.' : 'Google sign-in failed.'));
+        if (r.error || !r.access_token) return reject(new Error(r.error === 'access_denied' ? L('Google sign-in was cancelled.', 'Prisijungimas su Google atšauktas.') : L('Google sign-in failed.', 'Prisijungti su Google nepavyko.')));
         token = { value: r.access_token, expiresAt: Date.now() + (r.expires_in ?? 3600) * 1000 };
         resolve(r.access_token);
       },
@@ -108,10 +109,10 @@ export async function googleSignIn(hint?: string): Promise<string> {
         reject(
           new Error(
             e?.type === 'popup_closed'
-              ? 'Google sign-in was cancelled.'
+              ? L('Google sign-in was cancelled.', 'Prisijungimas su Google atšauktas.')
               : e?.type === 'popup_failed_to_open'
-                ? 'Your browser blocked the Google window. Tap the button again (and allow pop-ups for this site if it asks).'
-                : 'Google sign-in failed.',
+                ? L('Your browser blocked the Google window. Tap the button again (and allow pop-ups for this site if it asks).', 'Naršyklė užblokavo Google langą. Paspausk mygtuką dar kartą (ir leisk iššokančius langus, jei paklaus).')
+                : L('Google sign-in failed.', 'Prisijungti su Google nepavyko.'),
           ),
         ),
     });
@@ -125,11 +126,11 @@ async function api<T>(url: string, init: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(url, { ...init, headers: { ...(init.headers ?? {}), Authorization: `Bearer ${token.value}` } });
   } catch {
-    throw new Error("Couldn't reach Google. Are you online?");
+    throw new Error(L("Couldn't reach Google. Are you online?", 'Nepavyko pasiekti Google. Ar esi prisijungęs prie interneto?'));
   }
   if (res.status === 401) {
     token = null;
-    throw new Error('Google sign-in expired. Tap again to reconnect.');
+    throw new Error(L('Google sign-in expired. Tap again to reconnect.', 'Prisijungimas su Google baigėsi. Paspausk dar kartą.'));
   }
   if (!res.ok) throw new Error(`Google returned an error (${res.status}).`);
   return (await res.json()) as T;

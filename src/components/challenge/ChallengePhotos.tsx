@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Modal } from '../Modal';
 import { Icon } from '../Icon';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { compressPhoto, deleteProof, loadProofs, postProof, PROOF_TTL_DAYS, type Proof } from '../../lib/photoProof';
 import { useFriends } from '../../lib/friends';
 import { challengeDay } from '../../lib/social';
@@ -59,10 +59,7 @@ export function ChallengePhotos({ challenge: c, open, onClose }: { challenge: Jo
   return (
     <Modal open={open} onClose={onClose} title={L('Photo proof', 'Nuotraukos įrodymas')}>
       <p className="text-xs text-slate-400 leading-relaxed">
-        {L(
-          `Optional. Only players of “${c.title}” can see it, and it's deleted after ${PROOF_TTL_DAYS} days. Never post faces of people who didn't agree.`,
-          `Nebūtina. Mato tik „${c.title}“ dalyviai, o po ${PROOF_TTL_DAYS} d. nuotrauka ištrinama. Nekelk žmonių veidų be jų sutikimo.`,
-        )}
+        {Lf(`Optional. Only players of “${c.title}” can see it, and it's deleted after ${PROOF_TTL_DAYS} days. Never post faces of people who didn't agree.`, `Nebūtina. Mato tik „${c.title}“ dalyviai, o po ${PROOF_TTL_DAYS} d. nuotrauka ištrinama. Nekelk žmonių veidų be jų sutikimo.`, 'Optional. Only players of “{0}” can see it, and it\'s deleted after {1} days. Never post faces of people who didn\'t agree.', [c.title, PROOF_TTL_DAYS])}
       </p>
 
       {!me ? (
@@ -80,7 +77,7 @@ export function ChallengePhotos({ challenge: c, open, onClose }: { challenge: Jo
                       {L('Retake', 'Iš naujo')}
                     </button>
                     <button onClick={() => void post()} disabled={busy} className="flex-1 rounded-full bg-[var(--mood2)] py-2.5 text-sm font-bold text-slate-950 disabled:opacity-60">
-                      {busy ? L('Posting…', 'Keliama…') : L(`Post for day ${day}`, `Kelti ${day} dienai`)}
+                      {busy ? L('Posting…', 'Keliama…') : Lf(`Post for day ${day}`, `Kelti ${day} dienai`, 'Post for day {0}', [day])}
                     </button>
                   </div>
                 </div>
@@ -103,7 +100,7 @@ export function ChallengePhotos({ challenge: c, open, onClose }: { challenge: Jo
             <div className="mt-2 grid grid-cols-2 gap-2">
               {proofs.map((p) => (
                 <figure key={`${p.uid}_${p.day}`} className="relative rounded-xl overflow-hidden bg-black/30">
-                  <img src={p.img} alt={L(`${p.name}, day ${p.day}`, `${p.name}, ${p.day} diena`)} loading="lazy" className="w-full aspect-square object-cover" />
+                  <img src={p.img} alt={Lf(`${p.name}, day ${p.day}`, `${p.name}, ${p.day} diena`, '{0}, day {1}', [p.name, p.day])} loading="lazy" className="w-full aspect-square object-cover" />
                   <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 to-transparent px-2 pb-1.5 pt-4 text-[11px] font-semibold text-white flex items-center justify-between">
                     <span className="truncate">
                       {p.name} · {L('day', 'd.')} {p.day}

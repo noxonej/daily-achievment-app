@@ -1,0 +1,147 @@
+4600§En retard, rattrape
+4601§Tout juste commencé
+4602§Fait
+4603§Saison · {n} {n|jour restant|jours restants}
+4604§{n} points avant {x}. 1 par quête, +3 pour une journée parfaite.
+4605§Or atteint. Cette saison est à toi.
+4606§+ coffre
+4607§Récupéré ✓
+4608§Touche pour récupérer
+4609§{n} pts
+4610§{n} {n|objectif|objectifs} cette année
+4611§Pas encore d’objectifs
+4612§Dans les temps
+4613§En retard
+4614§Fait
+4615§{p} de l’année écoulés
+4616§Aller à un objectif
+4617§Cette semaine : {done} sur {total}
+4618§Cette semaine
+4619§Objectifs de l’année
+4620§Récompenses
+4621§Défis plus gros
+4622§Les quêtes du jour sont dans Aujourd’hui. Ici, ce sont les plus grosses : les quêtes de la semaine durent toute la semaine, les objectifs à long terme sont pour les grandes choses comme épargner pour une voiture, et Récompenses est ta propre boutique de plaisirs que tu achètes avec des pièces.
+4623§Tes grands rêves de l’année, avec un plan pour y arriver.
+4624§Rêves en cours
+4625§Objectifs à long terme
+4626§+ Ajouter
+4627§Fixe-toi quelque chose de grand à viser sur des semaines, des mois ou l’année.
+4628§Fixer un objectif
+4629§Modifier l’objectif
+4630§Modifier {x}
+4631§Supprimer l’objectif
+4632§Diminuer la progression de {x}
+4633§Augmenter la progression de {x}
+4634§terminé
+4635§{n} {n|jour restant|jours restants}
+4636§Où tu devrais en être aujourd’hui
+4637§Cette semaine
+4638§Ce mois-ci
+4639§Cette année
+4640§Perso
+4641§Lit
+4642§Canapé
+4643§Chaise
+4644§Bureau
+4645§Setup
+4646§Poster
+4647§Déco murale
+4648§Étagère
+4649§Objet de collection
+4650§Lampe
+4651§Plante
+4652§Table
+4653§Tapis
+4654§Fenêtre
+4655§Lumières
+4656§Murs
+4657§Sol
+4658§Ton monde
+4659§Tes objectifs
+4660§Ton profil
+4661§Récompenses
+4662§Pour toi
+4663§Construis ta vie ici
+4664§Chaque quête que tu termines dans la vraie vie donne des pièces et de l’XP. Dépense-les ici pour ta chambre, tes voitures et des maisons plus grandes. Les meilleures choses demandent aussi un vrai palier, comme une série de 30 jours, donc elles se méritent. Rien de ce que tu possèdes ne t’est jamais retiré.
+4665§{n} pièces
+4666§Chambre
+4667§Garage
+4668§Maisons
+4669§Maintenant
+4670§Jour
+4671§Crépuscule
+4672§Nuit
+4673§Lumière : {x}. Touche pour changer
+4674§Marche avec le pad. Touche le lit pour dormir, un siège pour t’asseoir, une lampe pour l’allumer, le bureau pour lire, la fenêtre pour regarder dehors.
+4675§Modifier la maison
+4676§Modification de la maison
+4677§Touche n’importe quoi pour le changer ou l’acheter. Déplacer met les choses ailleurs.
+4678§Choisis-en un ci-dessous. Essaie tout avant d’acheter.
+4679§Déplacer
+4680§Fait
+4681§Changer ou acheter
+4682§Fais glisser le pad rond pour marcher. Touche le lit, le canapé ou la chaise pour te reposer ; maintiens pour le changer. Touche n’importe quoi d’autre pour le changer.
+4683§ Touche un animal pour l’emmener.
+4684§Changer {x}
+4685§Marcher : glisse pour bouger
+4686§Ta chambre : {x}
+4687§Ton argent
+4688§Sache où va ton argent
+4689§Dis à l’appli combien tu as. Quand tu achètes quelque chose, touche J’ai dépensé de l’argent. Reste sous ta limite du jour et regarde tes objectifs d’épargne se remplir. Tes données d’argent restent sur ton téléphone et n’en sortent que dans ta sauvegarde chiffrée.
+4690§Devise
+4691§Comptons ton argent
+4692§Tape combien tu as maintenant. Un chiffre approximatif suffit, et tu peux le changer quand tu veux.
+4693§Afficher mon argent
+4694§Argent de dépenses
+4695§Dépenses
+4696§Espèces, carte, portefeuille. Ce que tu utilises au quotidien.
+4697§Épargne
+4698§Mis de côté pour plus tard. N’y touche pas.
+4699§Investissements
+4700§Actions, fonds, crypto. On les laisse grandir.
+4701§Ton profil
+4702§Toi et ta progression
+4703§Chaque quête donne de l’XP. Monte de niveau pour gagner des coffres, puis ouvre-les pour habiller ton perso. Tes stats, badges et ton journal privé sont aussi ici.
+4704§Ouvrir la garde-robe
+4705§quêtes
+4706§Amis
+4707§Or dans la saison {x}
+4708§Cette semaine jusqu’ici
+4709§Bilan de la semaine dernière
+4710§Semaine incroyable. Garde cette énergie.
+4711§Bonne semaine. Tu as été là.
+4712§Chaque quête compte. La semaine prochaine, vise une journée parfaite de plus.
+4713§Nouvelle semaine, nouveau départ.
+4714§Quêtes faites
+4715§Journées parfaites
+4716§Concentration
+4717§Couru
+4718§Dépensé
+4719§Humeur moyenne
+4720§+{n} XP gagnés avec les quêtes du jour
+4721§Partager
+4722§Fermer
+4723§Ton parcours jusqu’ici
+4724§Stats
+4725§Activité
+4726§XP total
+4727§Niveau
+4728§Série actuelle
+4729§Plus longue série
+4730§Journées parfaites
+4731§Quêtes faites
+4732§Jours actifs
+4733§Objectifs atteints
+4734§Concentration aujourd’hui
+4735§Concentration totale
+4736§Moins
+4737§Plus
+4738§Notes récentes
+4739§Les notes du journal, de gratitude et ta note du jour apparaîtront ici.
+4740§Ouvre les réglages de ton téléphone → Applis (ou Notifications) → Squzo ou ton navigateur, et autorise les notifications. Puis reviens.
+4741§Nouveau
+4742§{x}, nouveau
+4743§Afficher tous les onglets maintenant
+4744§Monde s’ouvre le jour 2 et Argent le jour 4. Touche pour les ouvrir maintenant.
+4745§Infos générales, pas des conseils financiers.
+4746§Les valeurs utilisent les prix que tu saisis.

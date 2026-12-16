@@ -1,6 +1,6 @@
 import { useApp } from '../store/AppContext';
 import { coinBreakdown, coinPace, daysToAfford, shopOutlook } from '../lib/coins';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Modal } from './Modal';
 import { Coin } from './Coin';
 import { Icon } from './Icon';
@@ -37,7 +37,7 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
           <div className="flex-1 min-w-0">
             <p className="num-px text-[28px] leading-none text-white">{n(b.balance)}</p>
             <p className="text-xs text-slate-400 mt-1">
-              {pace > 0 ? L(`About ${n(pace)} a day lately`, `Pastaruoju metu apie ${n(pace)} per dieną`) : L('Finish a quest to start earning', 'Atlik užduotį ir pradėk uždirbti')}
+              {pace > 0 ? Lf(`About ${n(pace)} a day lately`, `Pastaruoju metu apie ${n(pace)} per dieną`, 'About {0} a day lately', [n(pace)]) : L('Finish a quest to start earning', 'Atlik užduotį ir pradėk uždirbti')}
             </p>
           </div>
         </div>
@@ -77,7 +77,7 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
             <ul className="space-y-1">
               {sales.map((s) => (
                 <li key={s.tx} className="flex items-center gap-2 text-[13px]">
-                  <span className="flex-1 min-w-0 truncate text-slate-300">{s.gift ? L(`Gave away ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Atiduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`) : L(`Sold ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Parduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`)}</span>
+                  <span className="flex-1 min-w-0 truncate text-slate-300">{s.gift ? Lf(`Gave away ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Atiduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, 'Gave away {0}', [VEHICLES.find((v) => v.id === s.id)?.name ?? s.id]) : Lf(`Sold ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, `Parduota: ${VEHICLES.find((v) => v.id === s.id)?.name ?? s.id}`, 'Sold {0}', [VEHICLES.find((v) => v.id === s.id)?.name ?? s.id])}</span>
                   <span className="tabular-nums font-semibold text-white">+{n(s.coins)}</span>
                 </li>
               ))}
@@ -89,7 +89,7 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
           <p className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">{L('What you can buy', 'Ką gali nusipirkti')}</p>
           <p className="text-[13px] text-slate-200">
             {shop.affordable > 0
-              ? L(`${shop.affordable} things in the World shop are in reach right now.`, `${shop.affordable} daiktai Pasaulio parduotuvėje jau tau įkandami.`)
+              ? Lf(`${shop.affordable} things in the World shop are in reach right now.`, `${shop.affordable} daiktai Pasaulio parduotuvėje jau tau įkandami.`, '{0} things in the World shop are in reach right now.', [shop.affordable])
               : L('Nothing in reach yet. Keep going!', 'Kol kas nieko. Tęsk!')}
           </p>
           {shop.cheapest.length > 0 && (
@@ -107,11 +107,11 @@ export function CoinSheet({ open, onClose }: { open: boolean; onClose: () => voi
           {shop.next && (
             <p className="mt-2.5 rounded-xl bg-amber-500/10 border border-amber-400/20 px-3 py-2 text-[13px] text-amber-100">
               {L('Next goal', 'Kitas tikslas')}: <b>{shop.next.name}</b> ({n(shop.next.coins)}).{' '}
-              {shop.next.level > stats.level && <>{L(`Opens at LV ${shop.next.level}.`, `Atsirakina LV ${shop.next.level}.`)} </>}
+              {shop.next.level > stats.level && <>{Lf(`Opens at LV ${shop.next.level}.`, `Atsirakina LV ${shop.next.level}.`, 'Opens at LV {0}.', [shop.next.level])} </>}
               {nextDays === 0
                 ? null
                 : nextDays !== null
-                  ? L(`About ${nextDays} ${nextDays === 1 ? 'day' : 'days'} of coins at your pace.`, `Apie ${nextDays} d. tavo tempu.`)
+                  ? Lf(`About ${nextDays} ${nextDays === 1 ? 'day' : 'days'} of coins at your pace.`, `Apie ${nextDays} d. tavo tempu.`, 'About {0} {0|day|days} of coins at your pace.', [nextDays])
                   : L('Earn a few days in a row to see how long it takes.', 'Uždirbk kelias dienas iš eilės, ir pamatysi, kiek užtruks.')}
             </p>
           )}

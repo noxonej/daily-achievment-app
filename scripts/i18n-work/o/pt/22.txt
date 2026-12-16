@@ -1,0 +1,106 @@
+4499§Como funciona
+4500§Modo simples
+4501§Mostra só o principal e abre novas abas nos seus primeiros dias. Desative para ver todos os cartões, abas e extras.
+4502§Mundo
+4503§Coach
+4504§Ativado, porque seu celular está configurado para reduzir movimento.
+4505§Hoje num relance
+4506§Esta semana
+4507§Dia de descanso
+4508§{done} de {total} missões feitas hoje
+4509§Dia perfeito
+4510§{done} de {total} missões hoje
+4511§A seguir · +{xp} XP
+4512§Todas as missões feitas. Descanse, você mereceu.
+4513§{n|dia|dias} de sequência
+4514§{xp} XP para {level}
+4515§moedas
+4516§Novas missões em {t}
+4517§Nível {level}, {title}
+4518§Sequência de {n} {n|dia|dias}
+4519§Personalizar seu personagem (nível {level})
+4520§Sua patente
+4521§Próxima patente no nível {level}
+4522§A patente mais alta que existe
+4523§Todas as patentes
+4524§Conclua missões para ganhar XP. Cada nível dá um baú de recompensa, e novas patentes chegam conforme você sobe de nível. Uma patente nunca cai.
+4525§Recompensas diárias
+4526§Você ganhou {x}!
+4527§Até amanhã
+4528§Dia {n}: {x}
+4529§Resgatar
+4530§Recompensas desta semana
+4531§resgatado
+4532§pronto
+4533§Amanhã (em {t}):
+4534§uma nova semana de recompensas
+4535§Dia {n}, {x}
+4536§Volte todo dia para ganhar +{n} moedas de bônus no dia 7.
+4537§Semana perfeita: +{n} moedas de bônus!
+4538§Resgate 7 dias seguidos para ganhar +{n} moedas de bônus. Perdeu um dia? Sem problema, você fica com o que tem.
+4539§Perdeu um dia? Sem problema, suas recompensas continuam aqui. Continue de onde parou.
+4540§{n} moedas
+4541§Uma troca de missão
+4542§Troca
+4543§Um escudo de sequência
+4544§Escudo
+4545§Um baú de prêmio
+4546§Baú
+4547§Primeiros passos
+4548§A seguir: {x}
+4549§Esconder primeiros passos
+4550§Conclua sua primeira missão
+4551§Veja seu plano da semana
+4552§Configure seu dinheiro
+4553§Vista seu personagem
+4554§Abra sua caixa diária
+4555§Como o app funciona?
+4556§Sobre: {x}
+4557§Esconder
+4558§Mais info
+4559§Mostrar mais info
+4560§Esconder mais info
+4561§Ativar lembretes
+4562§Receba seus lembretes no iPhone
+4563§As notificações estão bloqueadas
+4564§Permitir lembretes
+4565§Ânimo de manhã, um aviso no almoço e à tarde, e um resgate da sequência à noite. Um toque.
+4566§Missões diárias
+4567§Editar missões
+4568§Coringa de hoje
+4569§Descobrir
+4570§Aprender
+4571§Trocar
+4572§Variação de hoje
+4573§Normalmente: {x}
+4574§Missões semanais
+4575§Metas maiores, uma semana inteira para concluir
+4576§Nenhuma missão diária ainda
+4577§Adicione uma para começar sua sequência.
+4578§Fácil
+4579§Média
+4580§Difícil
+4581§Épica
+4582§Mais para hoje
+4583§Mostrar menos
+4584§Bom dia! Registre seu sono
+4585§Toque em "Acordei" para salvar a noite passada.
+4586§Recarregar
+4587§Respirar
+4588§1 min de calma
+4589§Sono
+4590§Desacelerar
+4591§Cama {t}
+4592§Planejar sono
+4593§Seu ano
+4594§Seu ano: {x}
+4595§Defina uma grande meta para este ano
+4596§Ler 12 livros, guardar 1.000, aprender uma habilidade. A gente planeja semana a semana.
+4597§+ {n} {n|meta a mais|metas a mais}
+4598§À frente do plano
+4599§No ritmo
+4400§Essa meia acabou de se mexer?
+4401§Eu poderia ser milionário. Depois de um cochilo.
+4402§Tem alguém… me olhando?
+4403§Lembrete: comprar uma van de caça-fantasmas.
+4404§Só em baús

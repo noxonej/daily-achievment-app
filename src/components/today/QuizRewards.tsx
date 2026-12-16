@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { todayKey } from '../../lib/date';
-import { L, isLt } from '../../lib/lang';
+import { L, Lf, L2 } from '../../lib/lang';
 import { QUIZ_MILESTONES, milestoneState, quizBest, rareCheck, type QuizMilestone } from '../../lib/quizRewards';
 import { syncQuiz } from '../../lib/quizClaims';
 import { listAccounts } from '../../lib/accounts';
@@ -55,10 +55,7 @@ export function QuizRewards() {
     setNote(
       check.serverBest === null
         ? L("Couldn't reach the server to check your streak. Try again when you're online.", 'Nepavyko pasiekti serverio ir patikrinti serijos. Bandyk dar kartą prisijungęs prie interneto.')
-        : L(
-            `The server has counted ${check.serverBest} quiz days in a row so far (it counts from the day this update came out). Keep going!`,
-            `Serveris kol kas suskaičiavo ${check.serverBest} klausimų dienas iš eilės (skaičiuoja nuo šio atnaujinimo dienos). Tęsk!`,
-          ),
+        : Lf(`The server has counted ${check.serverBest} quiz days in a row so far (it counts from the day this update came out). Keep going!`, `Serveris kol kas suskaičiavo ${check.serverBest} klausimų dienas iš eilės (skaičiuoja nuo šio atnaujinimo dienos). Tęsk!`, 'The server has counted {0} quiz days in a row so far (it counts from the day this update came out). Keep going!', [check.serverBest]),
     );
   }
 
@@ -66,14 +63,14 @@ export function QuizRewards() {
     <section className="quiz-ladder space-y-2 text-left" aria-label={L('Quiz streak rewards', 'Klausimų serijos prizai')}>
       <div className="flex items-baseline justify-between">
         <p className="text-[11px] font-bold uppercase tracking-wide text-slate-400">{L('Streak rewards', 'Serijos prizai')}</p>
-        <p className="text-[11px] text-slate-500">{L(`Best: ${best} days`, `Geriausia: ${best} d.`)}</p>
+        <p className="text-[11px] text-slate-500">{Lf(`Best: ${best} days`, `Geriausia: ${best} d.`, 'Best: {0} days', [best])}</p>
       </div>
       {got && (
         <div className="quiz-got" role="status">
           {got.item && <ItemPreview id={got.item} size={56} />}
           <div>
-            <p className="font-bold text-white">{L('Unlocked!', 'Atrakinta!')} {got.name[isLt() ? 1 : 0]}</p>
-            <p className="text-xs text-slate-300">{L(`+${got.coins} coins · it's in Style now`, `+${got.coins} monetų · jau rasi Stiliuje`)}</p>
+            <p className="font-bold text-white">{L('Unlocked!', 'Atrakinta!')} {L2(got.name)}</p>
+            <p className="text-xs text-slate-300">{Lf(`+${got.coins} coins · it's in Style now`, `+${got.coins} monetų · jau rasi Stiliuje`, '+{0} coins · it\'s in Style now', [got.coins])}</p>
           </div>
         </div>
       )}
@@ -90,14 +87,14 @@ export function QuizRewards() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[13px] font-semibold text-white truncate">
-                  {m.name[isLt() ? 1 : 0]}
+                  {L2(m.name)}
                   {item && <span className={`ml-1.5 text-[10px] font-bold uppercase ${RARITY[item.rarity].text}`}>{RARITY[item.rarity].label}</span>}
                 </span>
                 <span className="block text-[11px] text-slate-400">
-                  {item ? L(`Exclusive item + ${m.coins} coins`, `Išskirtinis daiktas + ${m.coins} monetų`) : L(`${m.coins} coins`, `${m.coins} monetų`)}
+                  {item ? Lf(`Exclusive item + ${m.coins} coins`, `Išskirtinis daiktas + ${m.coins} monetų`, 'Exclusive item + {0} coins', [m.coins]) : Lf(`${m.coins} coins`, `${m.coins} monetų`, '{0} coins', [m.coins])}
                 </span>
                 {st === 'locked' && (
-                  <span className="quiz-step__bar" aria-label={L(`${best} of ${m.days} days`, `${best} iš ${m.days} d.`)}>
+                  <span className="quiz-step__bar" aria-label={Lf(`${best} of ${m.days} days`, `${best} iš ${m.days} d.`, '{0} of {1} days', [best, m.days])}>
                     <span style={{ width: `${pct}%` }} />
                   </span>
                 )}

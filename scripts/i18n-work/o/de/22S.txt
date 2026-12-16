@@ -1,0 +1,94 @@
+4405§Heute
+4406§Plan
+4407§Geld
+4408§Ziele
+4409§Du
+4410§Guten Morgen
+4411§Guten Tag
+4412§Guten Abend
+4413§Gute Nacht
+4414§Tägliche Quests
+4415§erledigt
+4416§Neue Quests in {t}
+4417§Gerade jetzt
+4418§Als Nächstes
+4419§Als erledigt markieren
+4420§Fokus
+4421§Tag geschafft
+4422§Laufen
+4423§Ausgegeben
+4424§Wie fühlst du dich heute?
+4425§Schrecklich
+4426§Schlecht
+4427§Okay
+4428§Gut
+4429§Super
+4430§Tägliche Box
+4431§Schließe 1 Quest ab, um sie freizuschalten
+4432§Jeden Tag ein Gratis-Preis
+4433§Deine Box ist bereit!
+4434§Boosts, Schilde, Splitter… oder ein mythisches Item
+4435§Öffnen
+4436§Nächste Box in {t}
+4437§Statistik
+4438§Abzeichen
+4439§Tagebuch
+4440§Charakter anpassen
+4441§Serie
+4442§Splitter
+4443§Truhen
+4444§Diese Woche
+4445§Langfristige Ziele
+4446§Wochenplan
+4447§Tag
+4448§Woche
+4449§Einstellungen
+4450§Konto
+4451§Profil
+4452§Darstellung
+4453§Sprache
+4454§Benachrichtigungen
+4455§Töne & Vibration
+4456§Quests
+4457§Daten & Backup
+4458§App installieren
+4459§Über
+4460§Design
+4461§Dunkel
+4462§Hell
+4463§Automatisch
+4464§Akzentfarbe
+4465§Hintergrund
+4466§Zeitformat
+4467§Automatisch
+4468§12 Stunden
+4469§24 Stunden
+4470§Töne
+4471§Vibration
+4472§Bewegung reduzieren
+4473§Startanimation
+4474§Sprachen suchen
+4475§Tagebuch
+4476§Notizen
+4477§Heutige Seite
+4478§Schreib über deinen Tag…
+4479§{n} Wörter
+4480§Noch nichts geschrieben. Fang mit heute an.
+4481§Brauchst du eine Idee?
+4482§Was hat dich heute zum Lächeln gebracht?
+4483§Was hast du heute gelernt?
+4484§Worauf bist du stolz?
+4485§Was geht dir durch den Kopf?
+4486§Neue Notiz
+4487§Notizen suchen
+4488§Noch keine Notizen. Tippe auf „Neue Notiz“.
+4489§Titel
+4490§Schreib irgendwas…
+4491§Speichern
+4492§Abbrechen
+4493§Löschen
+4494§Fertig
+4495§Zurück
+4496§Anheften
+4497§Lösen
+4498§Allgemein

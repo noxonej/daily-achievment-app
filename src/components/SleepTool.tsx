@@ -21,7 +21,7 @@ import {
 } from '../lib/sleep';
 import { locale } from '../lib/locale';
 import { SOUNDS, sleepSound, useSleepSound, type SoundId } from '../lib/sleepSounds';
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 import { contentText } from '../lib/contentText';
 
 /* Sleep: calculator, your sleep need, sleep sounds, a sleep log and tips, in one calm night screen. */
@@ -78,7 +78,7 @@ function SleepScreen({ initial }: { initial: Tab }) {
           </span>
           <div className="flex-1 min-w-0">
             <h1 className="font-display text-xl font-bold text-white">{L('Sleep', 'Miegas')}</h1>
-            <p className="text-xs text-indigo-200/70">{L(`Your ideal: ${formatHours(need)} a night`, `Tau tinka: ${formatHours(need)} per naktį`)}</p>
+            <p className="text-xs text-indigo-200/70">{Lf(`Your ideal: ${formatHours(need)} a night`, `Tau tinka: ${formatHours(need)} per naktį`, 'Your ideal: {0} a night', [formatHours(need)])}</p>
           </div>
           <button onClick={() => sleepTool.close()} aria-label={L('Close', 'Uždaryti')} className="w-10 h-10 rounded-full flex items-center justify-center text-slate-300 hover:bg-white/10">
             <Icon name="✕" size={20} />
@@ -161,7 +161,7 @@ function PlanTab() {
           </button>
         </div>
         <p className="text-center text-xs text-slate-400 mt-1.5">
-          {L(`Experts recommend ${band.min}–${band.max} hours for ages ${band.ages}.`, `Ekspertai rekomenduoja ${band.min}–${band.max} val. ${band.ages} m. amžiui.`)}
+          {Lf(`Experts recommend ${band.min}–${band.max} hours for ages ${band.ages}.`, `Ekspertai rekomenduoja ${band.min}–${band.max} val. ${band.ages} m. amžiui.`, 'Experts recommend {0}–{1} hours for ages {2}.', [band.min, band.max, band.ages])}
           {state.sleep?.needHours !== undefined && state.sleep.needHours !== band.ideal && (
             <button onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: band.ideal } })} className="ml-1 font-semibold text-indigo-200 underline underline-offset-2">
               {L('Reset', 'Atstatyti')}
@@ -182,7 +182,7 @@ function PlanTab() {
           ))}
         </div>
         <div className="mt-3 flex items-center justify-between gap-2 text-sm text-slate-300 border-t border-white/[0.06] pt-3">
-          <span>{L(`Takes me about ${fall} min to fall asleep`, `Užmiegu maždaug per ${fall} min.`)}</span>
+          <span>{Lf(`Takes me about ${fall} min to fall asleep`, `Užmiegu maždaug per ${fall} min.`, 'Takes me about {0} min to fall asleep', [fall])}</span>
           <span className="flex gap-1">
             <button aria-label={L('Fall asleep faster', 'Užmiegu greičiau')} onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { fallAsleep: fall - 5 } })} className="w-8 h-8 rounded-lg bg-white/[0.06] text-white font-bold">
               −
@@ -225,7 +225,7 @@ function PlanTab() {
         </ul>
         {mode === 'wake' && (
           <p className="text-xs text-slate-400 mt-3">
-            {L(`For exactly ${formatHours(need)}: in bed by`, `Lygiai ${formatHours(need)}: lovoje iki`)} <b className="text-white">{formatPlanTime(exact)}</b>. {L('Waking at the end of a ~90-minute cycle usually feels easier than in the middle of one.', 'Pabusti ~90 minučių ciklo pabaigoje paprastai lengviau nei jo viduryje.')}
+            {Lf(`For exactly ${formatHours(need)}: in bed by`, `Lygiai ${formatHours(need)}: lovoje iki`, 'For exactly {0}: in bed by', [formatHours(need)])} <b className="text-white">{formatPlanTime(exact)}</b>. {L('Waking at the end of a ~90-minute cycle usually feels easier than in the middle of one.', 'Pabusti ~90 minučių ciklo pabaigoje paprastai lengviau nei jo viduryje.')}
           </p>
         )}
         {mode === 'wake' && (
@@ -291,7 +291,7 @@ function WakeUpCard({ since }: { since: string }) {
       <p className="font-display text-lg font-bold text-white">{tooShort ? L('Sleep tracking is on', 'Miego sekimas įjungtas') : L('Good morning!', 'Labas rytas!')}</p>
       <p className="text-sm text-slate-300 mt-0.5">
         {L('In bed since', 'Lovoje nuo')} {formatPlanTime(toTime(start.getHours() * 60 + start.getMinutes()))}
-        {!tooShort && <> · {L(`about ${formatHours(hours)} of sleep`, `apie ${formatHours(hours)} miego`)}</>}
+        {!tooShort && <> · {Lf(`about ${formatHours(hours)} of sleep`, `apie ${formatHours(hours)} miego`, 'about {0} of sleep', [formatHours(hours)])}</>}
       </p>
       {tooShort ? (
         <p className="text-xs text-slate-400 mt-2">{L('Put the phone away. In the morning, open Sleep and tap “I’m awake”.', 'Padėk telefoną. Ryte atidaryk Miegą ir bakstelėk „Pabudau“.')}</p>
@@ -379,7 +379,7 @@ function SoundsTab() {
           <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-indigo-400/10 border border-indigo-300/30 px-3.5 py-2.5">
             <span className="text-sm text-white">
               {L('Playing', 'Groja')} {SOUNDS.find((s) => s.id === playing.id)?.label.toLowerCase()}
-              {leftMin !== null && <span className="text-slate-400"> · {L(`stops in ${leftMin} min`, `sustos po ${leftMin} min.`)}</span>}
+              {leftMin !== null && <span className="text-slate-400"> · {Lf(`stops in ${leftMin} min`, `sustos po ${leftMin} min.`, 'stops in {0} min', [leftMin])}</span>}
             </span>
             <button onClick={() => sleepSound.stop()} className="shrink-0 rounded-lg bg-white/10 px-3 py-1.5 text-sm font-bold text-white">
               {L('Stop', 'Stabdyti')}
@@ -471,7 +471,7 @@ function LogTab() {
             onClick={() => dispatch({ type: 'SLEEP_SET', sleep: { needHours: tip.hours } })}
             className="mt-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-bold px-4 py-2.5"
           >
-            {L(`Set my need to ${formatHours(tip.hours)}`, `Nustatyti ${formatHours(tip.hours)}`)}
+            {Lf(`Set my need to ${formatHours(tip.hours)}`, `Nustatyti ${formatHours(tip.hours)}`, 'Set my need to {0}', [formatHours(tip.hours)])}
           </button>
         </section>
       )}

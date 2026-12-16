@@ -8,7 +8,7 @@ import { DIFFICULTY_COLOR, DIFFICULTY_LABEL } from '../lib/xp';
 import type { Frequency } from '../lib/types';
 import { Icon } from './Icon';
 import { contentText, questTitle, questDesc } from '../lib/contentText';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 interface QuestLibraryModalProps {
   open: boolean;
@@ -53,7 +53,7 @@ export function QuestLibraryModal({ open, onClose }: QuestLibraryModalProps) {
   return (
     <Modal open={open} onClose={onClose} title={L('Quest Library', 'Užduočių biblioteka')}>
       <p className="text-xs text-slate-400 -mt-1 mb-3">
-        {L(`${QUEST_LIBRARY.length} quest ideas. Tap one to add it to your list.`, `${QUEST_LIBRARY.length} užduočių idėjų. Bakstelėk, kad pridėtum į sąrašą.`)}
+        {Lf(`${QUEST_LIBRARY.length} quest ideas. Tap one to add it to your list.`, `${QUEST_LIBRARY.length} užduočių idėjų. Bakstelėk, kad pridėtum į sąrašą.`, '{0} quest ideas. Tap one to add it to your list.', [QUEST_LIBRARY.length])}
       </p>
       <input
         value={query}

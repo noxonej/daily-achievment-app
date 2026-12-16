@@ -3,7 +3,7 @@ import { checkInView } from './checkIn';
 import { doneByHand } from '../store/state';
 import { activeEvent, calendarDay, eventKey } from './events';
 import { weekKey } from './date';
-import { L } from './lang';
+import { L, Lf } from './lang';
 
 /**
  * Today's reward tiles (master plan task 3, 2026-12-03): the Christmas calendar, weekly quests,
@@ -29,7 +29,7 @@ export function rewardTiles(state: AppState, today: string, at: Date): RewardTil
     id: 'checkin',
     icon: '📅',
     title: L('Daily reward', 'Dienos prizas'),
-    status: ci.claimedToday ? L(`Day ${ci.filled} claimed`, `${ci.filled} diena paimta`) : L(`Day ${ci.nextDay} ready`, `${ci.nextDay} diena laukia`),
+    status: ci.claimedToday ? Lf(`Day ${ci.filled} claimed`, `${ci.filled} diena paimta`, 'Day {0} claimed', [ci.filled]) : Lf(`Day ${ci.nextDay} ready`, `${ci.nextDay} diena laukia`, 'Day {0} ready', [ci.nextDay]),
     ready: !ci.claimedToday,
   });
 
@@ -51,7 +51,7 @@ export function rewardTiles(state: AppState, today: string, at: Date): RewardTil
       id: 'event',
       icon: '🎄',
       title: L('Calendar', 'Kalendorius'),
-      status: !day ? L('See your collection', 'Tavo kolekcija') : opened.includes(day) ? L(`Door ${day} opened`, `${day} durelės atidarytos`) : canOpen ? L(`Door ${day} ready`, `${day} durelės laukia`) : L('Finish 1 quest', 'Atlik 1 užduotį'),
+      status: !day ? L('See your collection', 'Tavo kolekcija') : opened.includes(day) ? Lf(`Door ${day} opened`, `${day} durelės atidarytos`, 'Door {0} opened', [day]) : canOpen ? Lf(`Door ${day} ready`, `${day} durelės laukia`, 'Door {0} ready', [day]) : L('Finish 1 quest', 'Atlik 1 užduotį'),
       ready: canOpen,
     });
   }
@@ -65,7 +65,7 @@ export function rewardTiles(state: AppState, today: string, at: Date): RewardTil
       id: 'weekly',
       icon: '🗓',
       title: L('This week', 'Ši savaitė'),
-      status: L(`${n} of ${weekly.length} done`, `${n} iš ${weekly.length} atlikta`),
+      status: Lf(`${n} of ${weekly.length} done`, `${n} iš ${weekly.length} atlikta`, '{0} of {1} done', [n, weekly.length]),
       ready: false,
     });
   }

@@ -1,4 +1,5 @@
 import type { AppState } from './types';
+import { shortUnit } from './locale';
 
 /**
  * Weekly friends competition (master plan task 7, 2026-12-03). The app side of functions/weekly.js.
@@ -54,9 +55,9 @@ export function countdown(ms: number): string {
   const m = Math.max(0, Math.floor(ms / 60000));
   const d = Math.floor(m / 1440);
   const h = Math.floor((m % 1440) / 60);
-  if (d > 0) return `${d}d ${h}h`;
-  if (h > 0) return `${h}h ${m % 60}m`;
-  return `${m}m`;
+  if (d > 0) return `${shortUnit(d, 'day')} ${shortUnit(h, 'hour')}`;
+  if (h > 0) return `${shortUnit(h, 'hour')} ${shortUnit(m % 60, 'minute')}`;
+  return shortUnit(m, 'minute');
 }
 
 export interface BoardRow {

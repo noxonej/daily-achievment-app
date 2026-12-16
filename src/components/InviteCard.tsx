@@ -4,7 +4,7 @@ import { useFriends, inviteLink, friendsSession } from '../lib/friends';
 import { INVITE_COINS, INVITE_DAYS, MAX_INVITE_REWARDS, myInvites, type InviteRow } from '../lib/invites';
 import { APP_URL } from '../lib/config';
 import { logEvent } from '../lib/analytics';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Icon } from './Icon';
 import { Coin } from './Coin';
 
@@ -12,7 +12,7 @@ import { Coin } from './Coin';
 export async function inviteFriends(code?: string): Promise<string | null> {
   const url = code ? inviteLink(code) : APP_URL;
   const text = code
-    ? L(`Level up your real life with me on Squzo! My friend code is ${code}.`, `Kelk savo tikro gyvenimo lygį kartu su manimi Squzo! Mano draugo kodas: ${code}.`)
+    ? Lf(`Level up your real life with me on Squzo! My friend code is ${code}.`, `Kelk savo tikro gyvenimo lygį kartu su manimi Squzo! Mano draugo kodas: ${code}.`, 'Level up your real life with me on Squzo! My friend code is {0}.', [code])
     : L('Level up your real life with me on Squzo!', 'Kelk savo tikro gyvenimo lygį kartu su manimi Squzo!');
   try {
     if (navigator.share) {
@@ -81,10 +81,7 @@ export function InviteCard({ onConnect }: { onConnect?: () => void }) {
         <div className="flex-1 min-w-0">
           <p className="font-bold text-white">{L('Invite friends', 'Pakviesk draugus')}</p>
           <p className="text-xs text-slate-400 mt-0.5 leading-relaxed">
-            {L(
-              `When a friend uses Squzo on ${INVITE_DAYS} different days, you get ${INVITE_COINS} coins and the exclusive Squad cap. They get the cap too.`,
-              `Kai draugas naudos Squzo ${INVITE_DAYS} skirtingas dienas, gausi ${INVITE_COINS} monetų ir išskirtinę Būrio kepurę. Draugas irgi gaus kepurę.`,
-            )}
+            {Lf(`When a friend uses Squzo on ${INVITE_DAYS} different days, you get ${INVITE_COINS} coins and the exclusive Squad cap. They get the cap too.`, `Kai draugas naudos Squzo ${INVITE_DAYS} skirtingas dienas, gausi ${INVITE_COINS} monetų ir išskirtinę Būrio kepurę. Draugas irgi gaus kepurę.`, 'When a friend uses Squzo on {0} different days, you get {1} coins and the exclusive Squad cap. They get the cap too.', [INVITE_DAYS, INVITE_COINS])}
           </p>
         </div>
       </div>

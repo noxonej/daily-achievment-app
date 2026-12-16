@@ -2,7 +2,7 @@ import { useApp } from '../store/AppContext';
 import { todayKey } from '../lib/date';
 import { CARD_COINS, CURIOS, CURIO_COINS, cardFor, cardReadToday, curioCounts, type Curio } from '../lib/curios';
 import { TOPIC_LABEL } from '../data/knowledge';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
 import { Coin } from './Coin';
@@ -15,7 +15,7 @@ import { Coin } from './Coin';
 /* ---------------------------------------------------------------- knowledge card */
 
 function Progress({ have, need, label }: { have: number; need: number; label: string }) {
-  if (have >= need) return <p className="text-[11px] text-emerald-300">{L(`${label} unlocked: claim it free in World.`, `${label} atrakinta: atsiimk nemokamai Pasaulyje.`)}</p>;
+  if (have >= need) return <p className="text-[11px] text-emerald-300">{Lf(`${label} unlocked: claim it free in World.`, `${label} atrakinta: atsiimk nemokamai Pasaulyje.`, '{0} unlocked: claim it free in World.', [label])}</p>;
   return (
     <div className="flex items-center gap-2">
       <div className="flex-1 h-1.5 rounded-full bg-white/10 overflow-hidden">
@@ -122,10 +122,7 @@ export function CurioSheet({ open, onClose }: { open: boolean; onClose: () => vo
     <Modal open={open} onClose={onClose} title={L('Curios', 'Radiniai')}>
       <div className="space-y-4">
         <p className="text-[13px] text-slate-300 leading-relaxed">
-          {L(
-            `Something small is hidden on your floor every day. Walk up to it to pick it up (+${CURIO_COINS} coins). ${kinds}/${CURIOS.length} kinds found.`,
-            `Kasdien ant grindų paslėptas mažas daiktas. Prieik prie jo ir pasiimk (+${CURIO_COINS} monetų). Rasta rūšių: ${kinds}/${CURIOS.length}.`,
-          )}
+          {Lf(`Something small is hidden on your floor every day. Walk up to it to pick it up (+${CURIO_COINS} coins). ${kinds}/${CURIOS.length} kinds found.`, `Kasdien ant grindų paslėptas mažas daiktas. Prieik prie jo ir pasiimk (+${CURIO_COINS} monetų). Rasta rūšių: ${kinds}/${CURIOS.length}.`, 'Something small is hidden on your floor every day. Walk up to it to pick it up (+{0} coins). {1}/{2} kinds found.', [CURIO_COINS, kinds, CURIOS.length])}
         </p>
         <ul className="grid grid-cols-3 min-[400px]:grid-cols-4 gap-2">
           {CURIOS.map((c) => {

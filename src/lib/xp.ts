@@ -1,5 +1,6 @@
 import { rankForLevel } from './ranks';
 import { tl } from './i18n';
+import { L2 } from './lang';
 // XP required to go from level L to L+1 grows linearly, so leveling up
 // takes a little more each time without becoming punishing.
 export function xpForLevel(level: number): number {
@@ -65,8 +66,11 @@ export const DIFFICULTY_COLOR: Record<string, string> = {
   epic: 'text-rose-400 bg-rose-400/10 border-rose-400/30',
 };
 
+const GEN_TIER_LABEL: Array<[string, string]> = [['Easy', 'Lengva'], ['Medium', 'Vidutinė'], ['Hard', 'Sunki'], ['Advanced', 'Pažengusi']];
+
 /** The difficulty label for a quest card: generated challenges say "Advanced" for their top tier. */
 export function difficultyLabel(q: { difficulty: string; gen?: { tier: number; lang?: string } }): string {
-  if (q.gen) return [['Easy', 'Lengva'], ['Medium', 'Vidutinė'], ['Hard', 'Sunki'], ['Advanced', 'Pažengusi']][q.gen.tier]?.[q.gen.lang === 'lt' ? 1 : 0] ?? DIFFICULTY_LABEL[q.difficulty];
+  const tier = q.gen ? GEN_TIER_LABEL[q.gen.tier] : undefined;
+  if (tier) return L2(tier);
   return DIFFICULTY_LABEL[q.difficulty];
 }

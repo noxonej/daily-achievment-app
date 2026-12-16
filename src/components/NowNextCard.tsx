@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { t } from '../lib/prefs';
 import { useApp } from '../store/AppContext';
 import { checkedPlanIds, formatPlanTime, planCategory, planItemsForDay, todayWeekday } from '../lib/weekPlan';
@@ -14,10 +14,10 @@ function toMin(t: string) {
   return h * 60 + m;
 }
 function inLabel(mins: number) {
-  if (mins < 60) return L(`in ${mins} min`, `po ${mins} min.`);
+  if (mins < 60) return Lf(`in ${mins} min`, `po ${mins} min.`, 'in {0} min', [mins]);
   const h = Math.floor(mins / 60);
   const m = mins % 60;
-  return m ? L(`in ${h}h ${m}m`, `po ${h} val. ${m} min.`) : L(`in ${h}h`, `po ${h} val.`);
+  return m ? Lf(`in ${h}h ${m}m`, `po ${h} val. ${m} min.`, 'in {0}h {1}m', [h, m]) : Lf(`in ${h}h`, `po ${h} val.`, 'in {0}h', [h]);
 }
 
 /** What you should be doing right now, and what's next, from today's plan. */

@@ -1,0 +1,200 @@
+400§Vá pegar um copo de água. Toque quando terminar.
+401§Bebi
+402§Corpo
+403§Começar meu dia
+404§Jogue limpo: só marque uma missão quando você realmente fez. A única pessoa que você enganaria é você.
+405§Looks
+406§Look {0}
+407§Salvar look
+408§um item aposentado
+409§Meus looks
+410§Nenhum look ainda
+411§Monte um visual e salve para voltar a ele com um toque.
+412§Look 1
+413§Salvar o que estou usando
+414§{0} de {1} salvos. Toque em um para usar.
+415§Usar {0}
+416§Usando
+417§Falta {0}
+418§Mais
+419§Usar
+420§Salvar o visual atual aqui
+421§Renomear
+422§Duplicar
+423§Excluir
+424§Você não tem mais {0}, então ficou com o que estava usando ali.
+425§Você pode guardar {0} looks
+426§Excluir um look nunca tira as roupas do seu Estilo.
+427§Excluir look?
+428§"{0}" será removido. Você fica com todos os itens dele.
+429§Renomear look
+430§Copiar look
+431§Nome
+432§Dia de academia, Festa, Confortável…
+433§Cancelar
+434§Converse com seu coach inteligente
+435§Crie seus próprios esquadrões
+436§Organize seus próprios desafios
+437§en
+438§Suba de nível mais rápido com o Premium
+439§Teste grátis por {0} dias. Cancele quando quiser antes e você não paga nada.
+440§Plano
+441§Anual
+442§Mensal
+443§{0} por mês
+444§por mês
+445§Os pagamentos chegam em breve. Nada foi cobrado.
+446§Começar teste grátis de {0} dias
+447§Missões, sequências, estatísticas, amigos e entrar em esquadrões continuam grátis para sempre.
+448§+{0}% de XP de {1}
+449§UAAU
+450§UWUU
+451§UAUU
+452§UWUW
+453§HUU
+454§UUUU
+455§UHUU
+456§UUHU
+457§AAA
+458§UUU
+459§HUUU
+460§UOUR
+461§UUAY
+462§YOUU
+463§UAU
+464§HUUA
+465§Hora de
+466§Depois
+467§Personagem
+468§masculino
+469§feminino
+470§Não definido
+471§Usado em algumas dicas de saúde e na sua meta de água. Nunca muda a aparência do seu personagem.
+472§No que você está trabalhando
+473§Boa! Prove
+474§Prove
+475§Só cerca de {0} das pessoas fazem isso. Você é uma delas.
+476§Cerca de {0} das pessoas fazem isso.
+477§Escrever ajuda você a lembrar o dobro.
+478§Salvar prova
+479§Confirmar
+480§moedas
+481§Só marcar (sem bônus)
+482§Parcela aproximada de pessoas que fazem isso. Uma estimativa de pesquisas sobre hábitos, não dados ao vivo.
+483§Só ~{0} fazem isso
+484§Provado
+485§Editar missão
+486§Nova missão
+487§Ler 15 páginas
+488§Um lembrete rápido do que isso significa
+489§Mais informações (opcional)
+490§Uma explicação mais longa, escondida atrás de um toque — útil para esclarecer o que pessoas diferentes poderiam entender de outro jeito
+491§Categoria
+492§Mente, Corpo, Vida...
+493§Faz crescer estas estatísticas (até 2)
+494§Não escolhido:
+495§ (deduzido do nome)
+496§Como você conclui
+497§ O XP precisa desta prova.
+498§Frequência
+499§Missão diária
+500§Missão semanal
+501§Missão da biblioteca · {0} XP
+502§Um título novo torna esta uma missão própria · 5 XP
+503§Missão própria · 5 XP — escolha da biblioteca para ganhar mais.
+504§Como ela é concluída?
+505§Marcar
+506§Escrever algo
+507§Atingir um número
+508§Precisa de palavras de verdade para contar. Coloque um número no título como "x3" ou "top 3" para pedir essa quantidade de respostas separadas.
+509§Alvo, ex.: 50
+510§Criar missão
+511§Todas
+512§Diárias
+513§Semanais
+514§Biblioteca de missões
+515§{0} ideias de missões. Toque em uma para adicionar à sua lista.
+516§Busque, ex.: água, dinheiro, ler
+517§Buscar missões
+518§Categorias
+519§Todos os temas
+520§Nenhuma missão encontrada. Tente outra palavra ou crie a sua com + Adicionar.
+521§das pessoas fazem isso
+522§ · pede prova
+523§Adicionada
+524§+ Adicionar
+525§Faz crescer sua estatística de {0}
+526§{0} dias seguidos
+527§Dias feitos dos últimos dias
+528§Mesma área, outra meta
+529§Um pouco mais fácil
+530§Algo novo
+531§Escolha sua nova missão
+532§Em vez de
+533§Nenhuma repete a mesma meta e nenhuma é mais difícil. Mesmo XP da original.
+534§Pular uma missão
+535§Trocar uma missão
+536§Ocupado ou doente? Pule uma das missões de hoje. Conta como feita para sua sequência e dia perfeito, mas não dá XP. Guarde para os dias em que realmente precisar.
+537§Sem vontade de fazer uma das missões de hoje? Troque por outra. Amanhã volta ao normal, e concluir a nova conta do mesmo jeito.
+538§Nada para pular hoje. Todas as missões diárias já estão feitas.
+539§Nada para trocar hoje. Todas as missões diárias estão feitas ou já trocadas.
+540§Tarefas
+541§Marque suas 3 principais
+542§Remover
+543§Pequenas tarefas que não merecem uma missão inteira.
+544§Adicione uma tarefa rápida…
+545§Este site é protegido pelo reCAPTCHA, e se aplicam a
+546§Política de Privacidade
+547§e os
+548§Termos de Serviço
+549§do Google.
+550§Correr
+551§Adicionar corrida
+552§Esteira, uma corrida sem o celular ou uma que você esqueceu de registrar.
+553§Distância (km)
+554§Tempo (min)
+555§Salvar corrida
+556§Voltar ao rastreamento GPS
+557§Distância
+558§Tempo
+559§Ritmo / km
+560§Nenhuma distância registrada
+561§Descartar
+562§Terminar
+563§Permita a localização para este app nos ajustes do celular para registrar corridas, ou adicione uma manualmente.
+564§Este aparelho não consegue rastrear a localização. Você ainda pode adicionar corridas manualmente.
+565§Deixe o app aberto enquanto corre. A tela fica ligada para o GPS continuar rastreando.
+566§Adicionar uma corrida manualmente
+567§Salve seu progresso
+568§Conecte o Google para mantê-lo seguro e usar em qualquer celular.
+569§Impulso diário
+570§Na tela Hoje, mostrar
+571§Uma nova todo dia, entre mais de 1.000 frases com alguns versículos famosos da Bíblia no meio. Toque em Pular para ver outra.
+572§frases
+573§desligado
+574§Leitura fácil
+575§Espaços maiores, texto maior e mais espaço entre linhas. Bom se telas cheias são difíceis de ler, ou para dislexia.
+576§Lado do controle
+577§Onde ficam o controle de andar e o botão de pulo no seu quarto.
+578§Esquerda
+579§Direita
+580§Motivação
+581§Motivação diária
+582§Até 3 mensagens curtas por dia, espalhadas naturalmente entre os horários abaixo, para você lembrar das suas metas. {0} mensagens diferentes, então elas não se repetem por cerca de duas semanas. Se você tem uma sequência e nada foi feito ainda, a última lembra você de salvá-la.
+583§Quantas por dia
+584§Mensagens por dia
+585§Não antes de
+586§e nunca antes de 30 minutos depois de você acordar
+587§Não depois de
+588§Hoje:
+589§Me mande uma agora
+590§As notificações do Squzo estão bloqueadas nos ajustes do celular. Permita lá para receber suas mensagens.
+591§Permitir notificações
+592§Enviadas pelo servidor do Squzo, então chegam mesmo com o app fechado.
+593§No iPhone, adicione o Squzo à tela de início (Compartilhar → Adicionar à Tela de Início) e abra por lá, para as mensagens chegarem com ele fechado.
+594§Seu celular pode mostrá-las com o app fechado. O Android escolhe o momento exato, então uma pode chegar um pouco atrasada.
+595§Por enquanto elas chegam com o Squzo aberto ou em segundo plano. Quando o servidor de push do Squzo for ligado, elas chegam também com ele fechado.
+596§Plano da semana
+597§Lembretes do plano
+598§Um aviso e uma vibração quando algo do seu plano da semana começa, com o app aberto.
+599§As notificações estão bloqueadas nos ajustes do celular, então você só verá o aviso dentro do app.

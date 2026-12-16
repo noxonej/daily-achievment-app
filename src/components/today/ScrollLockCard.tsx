@@ -3,7 +3,7 @@ import { Icon } from '../Icon';
 import { Modal } from '../Modal';
 import { Segmented } from '../Segmented';
 import { APP_NAME } from '../../lib/brand';
-import { L, Lp, isLt } from '../../lib/lang';
+import { L, Lp, Lf } from '../../lib/lang';
 
 /**
  * "Scroll lock": TikTok, Instagram and YouTube stay closed until you finish a few quests.
@@ -28,9 +28,9 @@ export function ScrollLockCard({ done, need }: { done: number; need: number }) {
           <p className="text-sm text-slate-300 mt-0.5 leading-snug">
             {open
               ? L('You did your quests first. Enjoy it, and maybe set a 20 minute timer so it doesn’t eat your evening.', 'Pirma atlikai užduotis. Mėgaukis, tik gal nusistatyk 20 minučių laikmatį, kad nesuvalgytų viso vakaro.')
-              : L(`Finish ${need - done} more ${need - done === 1 ? 'quest' : 'quests'} to unlock TikTok, Instagram and YouTube.`, `Atlik dar ${need - done} ${Lp(need - done, ['', ''], ['užduotį', 'užduotis', 'užduočių'])}, kad atrakintum TikTok, Instagram ir YouTube.`)}
+              : Lf(`Finish ${need - done} more ${need - done === 1 ? 'quest' : 'quests'} to unlock TikTok, Instagram and YouTube.`, `Atlik dar ${need - done} ${Lp(need - done, ['', ''], ['užduotį', 'užduotis', 'užduočių'])}, kad atrakintum TikTok, Instagram ir YouTube.`, 'Finish {0} more {0|quest|quests} to unlock TikTok, Instagram and YouTube.', [need - done])}
           </p>
-          <div className="flex items-center gap-1.5 mt-2.5" aria-label={L(`${Math.min(done, need)} of ${need} quests done`, `Atlikta ${Math.min(done, need)} iš ${need}`)}>
+          <div className="flex items-center gap-1.5 mt-2.5" aria-label={Lf(`${Math.min(done, need)} of ${need} quests done`, `Atlikta ${Math.min(done, need)} iš ${need}`, '{0} of {1} quests done', [Math.min(done, need), need])}>
             {Array.from({ length: need }, (_, i) => (
               <span key={i} className={`h-2 flex-1 max-w-10 rounded-full ${i < done ? (open ? 'bg-emerald-400' : 'bg-rose-300') : 'bg-white/10'}`} />
             ))}
@@ -57,10 +57,7 @@ export function ScrollLockGuide({ open, onClose }: { open: boolean; onClose: () 
   return (
     <Modal open={open} onClose={onClose} title={L('Lock social apps', 'Užrakink socialinius tinklus')}>
       <p className="text-sm text-slate-300 leading-relaxed">
-        {L(
-          `Phones only let their own settings block other apps, so ${APP_NAME} can’t do it by itself. These free tools take 2 minutes to set up and do the real blocking. ${APP_NAME} shows you when you’ve earned the time.`,
-          `Kitas programėles blokuoti leidžia tik paties telefono nustatymai, todėl ${APP_NAME} to padaryti negali. Šie nemokami įrankiai nustatomi per 2 minutes ir tikrai užblokuoja. ${APP_NAME} parodo, kada laiką užsitarnavai.`,
-        )}
+        {Lf(`Phones only let their own settings block other apps, so ${APP_NAME} can’t do it by itself. These free tools take 2 minutes to set up and do the real blocking. ${APP_NAME} shows you when you’ve earned the time.`, `Kitas programėles blokuoti leidžia tik paties telefono nustatymai, todėl ${APP_NAME} to padaryti negali. Šie nemokami įrankiai nustatomi per 2 minutes ir tikrai užblokuoja. ${APP_NAME} parodo, kada laiką užsitarnavai.`, 'Phones only let their own settings block other apps, so {0} can’t do it by itself. These free tools take 2 minutes to set up and do the real blocking. {0} shows you when you’ve earned the time.', [APP_NAME])}
       </p>
       <div className="mt-4">
         <Segmented
@@ -76,50 +73,22 @@ export function ScrollLockGuide({ open, onClose }: { open: boolean; onClose: () 
         <>
           <Steps
             title={L('Send yourself here when you open them', 'Kai jas atidarai, nukreipk save čia')}
-            steps={isLt() ? [
-              'Atidaryk programėlę „Shortcuts“ (Spartieji klavišai), bakstelėk „Automation“ (Automatizavimas), tada +.',
-              'Pasirink „App“ (Programėlė), pažymėk TikTok, Instagram ir YouTube, tada „Is Opened“ (Atidaryta) ir „Run Immediately“ (Vykdyti iškart).',
-              `Pridėk veiksmą „Open URLs“ (Atidaryti URL) ir įklijuok: ${APP_URL}`,
-              'Dabar kaskart atidarius vieną iš jų pirma iššoks tavo užduotys. Išjunk automatizavimą, kai kortelė parodys, kad laiką užsitarnavai.',
-            ] : [
-              'Open the Shortcuts app and tap Automation, then the + button.',
-              'Pick “App”, choose TikTok, Instagram and YouTube, tick “Is Opened” and “Run Immediately”.',
-              `Add the action “Open URLs” and paste: ${APP_URL}`,
-              'Now every time you open one of them, your quests pop up first. Turn the automation off when the card says you earned it.',
-            ]}
+            steps={[L('Open the Shortcuts app and tap Automation, then the + button.', 'Atidaryk programėlę „Shortcuts“ (Spartieji klavišai), bakstelėk „Automation“ (Automatizavimas), tada +.'), L('Pick “App”, choose TikTok, Instagram and YouTube, tick “Is Opened” and “Run Immediately”.', 'Pasirink „App“ (Programėlė), pažymėk TikTok, Instagram ir YouTube, tada „Is Opened“ (Atidaryta) ir „Run Immediately“ (Vykdyti iškart).'), Lf(`Add the action “Open URLs” and paste: ${APP_URL}`, `Pridėk veiksmą „Open URLs“ (Atidaryti URL) ir įklijuok: ${APP_URL}`, 'Add the action “Open URLs” and paste: {0}', [APP_URL]), L('Now every time you open one of them, your quests pop up first. Turn the automation off when the card says you earned it.', 'Dabar kaskart atidarius vieną iš jų pirma iššoks tavo užduotys. Išjunk automatizavimą, kai kortelė parodys, kad laiką užsitarnavai.')]}
           />
           <Steps
             title={L('Or a hard daily limit', 'Arba griežtas dienos limitas')}
-            steps={isLt() ? [
-              'Nustatymai → Ekrano laikas → Programų apribojimai → Pridėti apribojimą.',
-              'Pasirink „Socialiniai tinklai“ ir „Pramogos“, nustatyk, pvz., 30 minučių per dieną.',
-              'Ekrano laiko kodą tegul įveda tėvai ar draugas, kad negalėtum tiesiog praleisti.',
-            ] : [
-              'Settings → Screen Time → App Limits → Add Limit.',
-              'Pick Social and Entertainment, set something like 30 minutes a day.',
-              'Use a Screen Time passcode that a parent or friend types, so you can’t just skip it.',
-            ]}
+            steps={[L('Settings → Screen Time → App Limits → Add Limit.', 'Nustatymai → Ekrano laikas → Programų apribojimai → Pridėti apribojimą.'), L('Pick Social and Entertainment, set something like 30 minutes a day.', 'Pasirink „Socialiniai tinklai“ ir „Pramogos“, nustatyk, pvz., 30 minučių per dieną.'), L('Use a Screen Time passcode that a parent or friend types, so you can’t just skip it.', 'Ekrano laiko kodą tegul įveda tėvai ar draugas, kad negalėtum tiesiog praleisti.')]}
           />
         </>
       ) : (
         <>
           <Steps
             title={L('Focus mode (pause the apps)', 'Susikaupimo režimas (programėlių pauzė)')}
-            steps={isLt() ? [
-              'Nustatymai → Skaitmeninė gerovė ir tėvų kontrolė → Susikaupimo režimas.',
-              'Pasirink TikTok, Instagram ir YouTube kaip blaškančias programėles.',
-              'Įjunk režimą ryte (arba suplanuok). Išjunk, kai kortelė parodys, kad laiką užsitarnavai.',
-            ] : [
-              'Settings → Digital Wellbeing & parental controls → Focus mode.',
-              'Pick TikTok, Instagram and YouTube as distracting apps.',
-              'Turn Focus mode on in the morning (or schedule it). Turn it off when the card says you earned it.',
-            ]}
+            steps={[L('Settings → Digital Wellbeing & parental controls → Focus mode.', 'Nustatymai → Skaitmeninė gerovė ir tėvų kontrolė → Susikaupimo režimas.'), L('Pick TikTok, Instagram and YouTube as distracting apps.', 'Pasirink TikTok, Instagram ir YouTube kaip blaškančias programėles.'), L('Turn Focus mode on in the morning (or schedule it). Turn it off when the card says you earned it.', 'Įjunk režimą ryte (arba suplanuok). Išjunk, kai kortelė parodys, kad laiką užsitarnavai.')]}
           />
           <Steps
             title={L('Or a daily timer', 'Arba dienos laikmatis')}
-            steps={isLt()
-              ? ['Skaitmeninė gerovė → Prietaisų skydelis → bakstelėk programėlę → Programos laikmatis.', 'Nustatyk 30 minučių. Laikui baigusis programėlė pristabdoma iki vidurnakčio.']
-              : ['Digital Wellbeing → Dashboard → tap an app → App timer.', 'Set 30 minutes. When it runs out, the app is paused until midnight.']}
+            steps={[L('Digital Wellbeing → Dashboard → tap an app → App timer.', 'Skaitmeninė gerovė → Prietaisų skydelis → bakstelėk programėlę → Programos laikmatis.'), L('Set 30 minutes. When it runs out, the app is paused until midnight.', 'Nustatyk 30 minučių. Laikui baigusis programėlė pristabdoma iki vidurnakčio.')]}
           />
         </>
       )}

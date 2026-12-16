@@ -1403,7 +1403,7 @@ button.bg-amber-500:not(:disabled):active { transform: scale(0.97); }
  *   .num-px     stat numbers, prices, counters
  *   .px-label   small caps tags (rarity, "level up", section stamps)
  */
-:root { --font-px: "Jersey 15", var(--font-display); --font-px-label: "Silkscreen", "Pixelify Sans", var(--font-sans); }
+:root { --font-px: "Jersey 15", "Pixelify Sans", var(--font-display); --font-px-label: "Silkscreen", "Pixelify Sans", var(--font-sans); }
 .px-art { image-rendering: crisp-edges; image-rendering: pixelated; -webkit-user-drag: none; user-select: none; }
 .num-px { font-family: var(--font-px); font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: 0; line-height: 1; }
 .num-px-xl { font-family: var(--font-px); font-weight: 400; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; line-height: 0.9; }

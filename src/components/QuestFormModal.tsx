@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { needsProof, verifyRuleFor } from '../lib/verify';
 import type { QuestVerify } from '../lib/types';
 import { STAT_IDS, STATS, questStats, type StatId } from '../lib/irlStats';
-import { L, isLt } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { questSlug, ruledXp } from '../lib/questCatalog';
 import { Modal } from './Modal';
 import type { Difficulty, Frequency, Quest } from '../lib/types';
@@ -164,7 +164,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
                   className={`flex items-center gap-1 rounded-full border px-2.5 py-1.5 text-xs font-bold ${on ? 'border-white/40 bg-white/15 text-white' : 'border-white/10 bg-white/5 text-slate-400'}`}
                 >
                   <Icon name={STATS[id].icon} size={13} style={{ color: STATS[id].color }} />
-                  {isLt() ? STATS[id].lt : STATS[id].label}
+                  {L(STATS[id].label, STATS[id].lt)}
                 </button>
               );
             })}
@@ -172,7 +172,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
           {statPick.length === 0 && (
             <p className="mt-1 text-[11px] text-slate-500">
               {L('Not picked: ', 'Nepasirinkta: ')}
-              {questStats({ title, category }).map((id) => (isLt() ? STATS[id].lt : STATS[id].label)).join(' + ')}
+              {questStats({ title, category }).map((id) => (L(STATS[id].label, STATS[id].lt))).join(' + ')}
               {L(' (guessed from the name)', ' (atspėta pagal pavadinimą)')}
             </p>
           )}
@@ -191,7 +191,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
                   onClick={() => setProof(p)}
                   className={`rounded-lg border py-2 text-xs font-bold transition ${proof === p ? 'border-amber-400/60 bg-amber-500/15 text-amber-200' : 'border-white/10 bg-white/5 text-slate-400'} disabled:opacity-35`}
                 >
-                  {isLt() ? { auto: 'Auto', timer: 'Įvertink', photo: 'Nuotrauka', check: 'Pažymėk' }[p] : { auto: 'Auto', timer: 'Rate it', photo: 'Photo', check: 'Tick' }[p]}
+                  {L({ auto: 'Auto', timer: 'Rate it', photo: 'Photo', check: 'Tick' }[p], { auto: 'Auto', timer: 'Įvertink', photo: 'Nuotrauka', check: 'Pažymėk' }[p])}
                 </button>
               ))}
             </div>
@@ -224,7 +224,7 @@ export function QuestFormModal({ open, onClose, onSubmit, initial, defaultFreque
         {/* Master plan task 4: no difficulty picker. Your own quests give 5 XP; library ones keep theirs. */}
         <p className="rounded-xl bg-white/[0.04] px-3 py-2.5 text-[13px] text-slate-300" role="note">
           {builtInEdit
-            ? L(`Library quest · ${builtInEdit} XP`, `Bibliotekos užduotis · ${builtInEdit} XP`)
+            ? Lf(`Library quest · ${builtInEdit} XP`, `Bibliotekos užduotis · ${builtInEdit} XP`, 'Library quest · {0} XP', [builtInEdit])
             : initial && !initial.custom
               ? L('A new title makes this a custom quest · 5 XP', 'Pakeitus pavadinimą tai taps tavo užduotimi · 5 XP')
               : L('Custom quest · 5 XP — pick from the library for more.', 'Tavo užduotis · 5 XP — daugiau XP gausi pasirinkęs iš bibliotekos.')}

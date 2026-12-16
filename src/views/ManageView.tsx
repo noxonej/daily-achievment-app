@@ -1,4 +1,4 @@
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 import { GoogleCard } from '../components/GoogleConnect';
 import { exportBackupFile } from '../lib/backupFile';
 import { BackupStatus } from '../components/BackupStatus';
@@ -211,12 +211,12 @@ export function ManageView({ part }: { part: 'quests' | 'data' }) {
       <ConfirmDialog
         open={!!deleteTarget}
         title={L('Delete Quest', 'Ištrinti užduotį')}
-        message={L(`Delete "${deleteTarget ? questTitle(deleteTarget) : ''}"? Its history stays in your stats, but you won't be able to complete it again.`, `Ištrinti „${deleteTarget ? questTitle(deleteTarget) : ''}“? Jos istorija liks statistikoje, bet atlikti jos nebegalėsi.`)}
+        message={Lf(`Delete "${deleteTarget ? questTitle(deleteTarget) : ''}"? Its history stays in your stats, but you won't be able to complete it again.`, `Ištrinti „${deleteTarget ? questTitle(deleteTarget) : ''}“? Jos istorija liks statistikoje, bet atlikti jos nebegalėsi.`, 'Delete "{0}"? Its history stays in your stats, but you won\'t be able to complete it again.', [deleteTarget ? questTitle(deleteTarget) : ''])}
         confirmLabel={L('Delete', 'Ištrinti')}
         danger
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => {
-          if (deleteTarget) undoable({ type: 'DELETE_QUEST', questId: deleteTarget.id }, L(`${questTitle(deleteTarget)} deleted`, `${questTitle(deleteTarget)} ištrinta`));
+          if (deleteTarget) undoable({ type: 'DELETE_QUEST', questId: deleteTarget.id }, Lf(`${questTitle(deleteTarget)} deleted`, `${questTitle(deleteTarget)} ištrinta`, '{0} deleted', [questTitle(deleteTarget)]));
           setDeleteTarget(null);
         }}
       />
@@ -354,7 +354,7 @@ function AutoBackups() {
   return (
     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-3">
       <p className="text-sm font-semibold text-white">{L('Automatic backups', 'Automatinės kopijos')}</p>
-      <p className="text-xs text-slate-400 mt-0.5">{L(`A copy is kept each day for the last ${list.length} ${list.length === 1 ? 'day' : 'days'}, on this phone only.`, `Kasdien saugoma kopija, paskutinių ${list.length} ${Lp(list.length, ['day', 'days'], ['dienos', 'dienų', 'dienų'])}, tik šiame telefone.`)}</p>
+      <p className="text-xs text-slate-400 mt-0.5">{Lf(`A copy is kept each day for the last ${list.length} ${list.length === 1 ? 'day' : 'days'}, on this phone only.`, `Kasdien saugoma kopija, paskutinių ${list.length} ${Lp(list.length, ['day', 'days'], ['dienos', 'dienų', 'dienų'])}, tik šiame telefone.`, 'A copy is kept each day for the last {0} {0|day|days}, on this phone only.', [list.length])}</p>
       <ul className="mt-2 space-y-1.5">
         {list.map((s) => (
           <li key={s.key} className="flex items-center justify-between gap-2 text-sm">

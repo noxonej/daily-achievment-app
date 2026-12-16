@@ -6,6 +6,7 @@ import { addDaysToKey, daysBetween } from './date';
 import { sameAsHabit } from './questSwap';
 import type { ProofField } from './proof';
 import { genPoolId, realDone } from './questTrack';
+import { dictOf, textLang, pickForm } from './tr';
 
 /**
  * The challenge generator (quest overhaul, 2026-12-06).
@@ -74,8 +75,10 @@ const LT_PLURAL = new Intl.PluralRules('lt-LT');
  */
 export function plural(text: string, lang: string | undefined, n: number | undefined): string {
   if (n === undefined || !text.includes('|')) return text;
+  const code = textLang(lang);
   return text.replace(/\{([^{}|]*(?:\|[^{}|]*)+)\}/g, (_, body: string) => {
     const f = body.split('|');
+    if (code !== 'en' && code !== 'lt') return pickForm(f, n, code);
     if (ix(lang)) {
       const k = LT_PLURAL.select(n);
       return (k === 'one' ? f[0] : k === 'few' ? f[1] : f[2]) ?? f[f.length - 1];
@@ -85,13 +88,22 @@ export function plural(text: string, lang: string | undefined, n: number | undef
 }
 
 export const tx = (t: T2, lang: string | undefined, n?: number) => {
-  const out = plural(t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US')), lang, n);
+  const code = textLang(lang);
+  const other = code !== 'en' && code !== 'lt' ? dictOf(code)?.[t[0]] : undefined;
+  if (other !== undefined) return plural(other.replace('{n}', n === undefined ? '' : n.toLocaleString(code)), code, n);
+  const out = plural(t[ix(lang)].replace('{n}', n === undefined ? '' : n.toLocaleString(ix(lang) ? 'lt-LT' : 'en-US')), ix(lang) ? 'lt' : 'en', n);
   if (n !== 1) return out;
   // "on 1 days" reads wrong: use the singular when the number is one.
   return ix(lang)
     ? out.replace(/\b1 (dienas|dienų)/, '1 dieną').replace(/\b1 vakarus/, '1 vakarą')
     : out.replace(/\b1 (day|night|page|minute)s\b/, '1 $1');
 };
+
+/** The language a challenge's text is written in: Lithuanian, a loaded dictionary language, or English. */
+function genLang(lang: string | undefined): string {
+  const code = textLang(lang);
+  return code === 'lt' || dictOf(code) ? code : 'en';
+}
 
 /** Small seeded random numbers (mulberry32). */
 export function seeded(seed: string): () => number {
@@ -349,7 +361,7 @@ export function genQuest(pick: GenPick, day: string, lang: string | undefined, c
     // Shares the wild card's "belongs to one day" marker, so it leaves at midnight and never counts
     // toward a perfect day (it's a bonus).
     wildcardDate: day,
-    gen: { id: q.id, tier: pick.tier, key: day, lang: ix(lang) ? 'lt' : 'en' },
+    gen: { id: q.id, tier: pick.tier, key: day, lang: genLang(lang) },
     ...(q.proof.k === 'count' && n ? { measure: { unit: q.proof.unit, target: n } } : {}),
     ...(q.proof.k === 'photo' ? { verify: 'photo' as const } : {}),
     ...(q.stat ? { stats: [q.stat] } : {}),
@@ -358,7 +370,7 @@ export function genQuest(pick: GenPick, day: string, lang: string | undefined, c
 
 /** The same quest with its text in another language (when you switch language). */
 export function relabel(q: Quest, lang: string | undefined): Quest {
-  if (!q.gen || q.gen.lang === (ix(lang) ? 'lt' : 'en')) return q;
+  if (!q.gen || q.gen.lang === genLang(lang)) return q;
   const fresh = genQuest({ id: q.gen.id, tier: q.gen.tier }, q.gen.key, lang, q.createdAt);
   return fresh ? { ...q, title: fresh.title, description: fresh.description, gen: fresh.gen } : q;
 }

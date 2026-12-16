@@ -1,0 +1,200 @@
+1600§Découpe-la. Chaque course enregistrée compte.
+1601§Courir 5 km cette semaine : une course sans t’arrêter
+1602§Choisis un rythme tranquille que tu peux tenir tout du long.
+1603§Courir 5 km cette semaine sur un nouveau parcours
+1604§Un nouveau parc, une nouvelle rue. Explore en courant.
+1605§Revois ton budget : trouve ta plus grosse dépense
+1606§Qu’est-ce qui a pris le plus d’argent cette semaine ? Ça valait le coup ?
+1607§Revois ton budget : compte les petits achats
+1608§Snacks, boissons, apps. Additionne-les. Les petits achats montent vite.
+1609§Revois ton budget et fixe la limite de la semaine prochaine
+1610§Regarde en arrière, puis choisis un montant pour la semaine prochaine.
+1611§Mets 10 % de l’argent de la semaine de côté
+1612§Paie-toi d’abord, avant de dépenser.
+1613§Mets de l’argent de côté pour ton objectif
+1614§Regarde ensuite à quel point ton objectif est proche.
+1615§Mets un peu plus de côté que la semaine dernière
+1616§Même 50 centimes de plus. Faire grandir l’habitude compte.
+1617§S’entraîner 4 fois : dont un sport
+1618§Foot, basket, natation, tout ce qui a un jeu dedans.
+1619§S’entraîner 4 fois : deux le matin
+1620§Deux d’entre elles avant l’école ou le travail.
+1621§S’entraîner 4 fois : enregistre chaque séance
+1622§Note-les dans l’app pour voir ta semaine.
+1623§Gagner de l’argent : vends une chose que tu n’utilises pas
+1624§Vêtements, jeux, gadgets. Demande à un parent avant de la mettre en ligne.
+1625§Gagner de l’argent : propose un petit job
+1626§Laver une voiture, promener un chien, aider un voisin. Demande, puis fais-le bien.
+1627§Gagner de l’argent avec une compétence
+1628§Cours particuliers, montage, régler un téléphone. Les compétences rapportent.
+1629§Bilan de la semaine : 3 victoires, 1 leçon
+1630§Écris-les. Les victoires d’abord.
+1631§Bilan de la semaine : ce qu’il faut arrêter
+1632§Une chose qui t’a fait perdre du temps cette semaine.
+1633§Bilan de la semaine : note ta semaine de 1 à 10
+1634§Puis écris ce qui rendrait la semaine prochaine un point meilleure.
+1635§Entre le total du jour depuis l’app Santé de ton téléphone.
+1636§Courir 2 km
+1637§Enregistre au GPS ou ajoute à la main.
+1638§Faire 50 pompes
+1639§Répartis-les sur la journée si besoin.
+1640§Lire 20 pages
+1641§N’importe quel livre compte.
+1642§Courir 15 km cette semaine
+1643§Chaque course enregistrée compte.
+1644§150 minutes actives
+1645§La dose hebdo que recommandent les médecins.
+1646§Coucher de soleil numérique
+1647§Pas d’écran dans l’heure avant le coucher.
+1648§Lire l’actu 10 minutes
+1649§Reste informé, puis arrête.
+1650§Travailler une compétence à fond
+1651§15 minutes concentrées sur un truc où tu veux progresser.
+1652§Écris ton top 3 de demain
+1653§Les trois choses les plus importantes, avant de dormir.
+1654§S’étirer 10 minutes
+1655§Détends-toi, matin ou soir.
+1656§Prends les escaliers
+1657§Pas d’ascenseur aujourd’hui.
+1658§Manger un légume à chaque repas
+1659§Quelque chose de vert ou de coloré, à chaque fois.
+1660§Dormir 7 h ou plus
+1661§Suis-le, protège-le.
+1662§Fais ton lit
+1663§Une petite victoire avant même que la journée commence.
+1664§Boîte mail à zéro
+1665§Vide-la : archive ou traite tout.
+1666§Pas d’achat impulsif
+1667§Si ce n’est pas prévu, ça attend 24 heures.
+1668§Noter les dépenses du jour
+1669§Note tout ce que tu as dépensé.
+1670§Pratiquer une langue, 10 minutes
+1671§Duolingo, cartes mémoire, ce qui marche pour toi.
+1672§Apprendre quelque chose de nouveau
+1673§Un fait, un mot, un concept — n’importe quoi.
+1674§Écrire 200 mots
+1675§Journal, fiction, blog — écris, c’est tout.
+1676§Pratiquer un instrument
+1677§15 minutes, pas encore de pression pour être bon.
+1678§Écris à quelqu’un qui compte pour toi
+1679§Juste pour prendre des nouvelles.
+1680§Avoir une vraie conversation
+1681§Téléphone rangé, vraiment présent.
+1682§Apprendre un fait sur l’argent
+1683§Intérêts composés, fonds indiciels, impôts : une idée par jour, ça s’accumule.
+1684§Épargner quelque chose aujourd’hui
+1685§Même 1 € de côté. L’habitude compte plus que le montant.
+1686§Écrire une idée de business
+1687§Un problème que tu as remarqué et comment on pourrait le résoudre.
+1688§Regarder une vidéo explicative
+1689§Science, histoire ou une compétence. Puis dis l’idée principale à voix haute.
+1690§Lire 10 pages d’un documentaire
+1691§Un livre qui t’apprend quelque chose de concret.
+1692§Apprendre 5 nouveaux mots
+1693§En anglais, en français ou dans une langue que tu apprends.
+1694§15 minutes de code
+1695§Un cours gratuit, un petit projet ou un bug sur lequel tu bloques.
+1696§S’entraîner à taper 10 minutes
+1697§Dactylo sans regarder. Taper vite aide dans tous les métiers.
+1698§Cuisiner ou aider à cuisiner un repas
+1699§Apprends une étape : couper, assaisonner, faire revenir, cuire au four.
+1700§Ranger 10 minutes
+1701§Mets un minuteur et remets un coin en ordre.
+1702§Sortir 20 minutes
+1703§Lumière du jour, air frais, pas d’écran.
+1704§S’étirer avant de dormir
+1705§Cinq minutes, lentement et en douceur.
+1706§Dis merci à quelqu’un
+1707§À voix haute ou par message, et dis pourquoi.
+1708§Revois ton budget
+1709§Où est vraiment passé l’argent cette semaine ?
+1710§Mettre de l’argent de côté
+1711§Même un petit montant, chaque semaine.
+1712§Finir une leçon de cours
+1713§Quel que soit ton cours — continue d’avancer.
+1714§Lire un article de fond
+1715§Quelque chose de vraiment profond, du début à la fin.
+1716§Terminer une création
+1717§Un dessin, une chanson, un chapitre — quelque chose de fini.
+1718§Partager un vrai repas avec quelqu’un
+1719§Asseyez-vous ensemble, sans téléphone.
+1720§Organiser une sortie
+1721§Mets vraiment quelque chose dans l’agenda.
+1722§Essayer un nouvel entraînement
+1723§Quelque chose que tu n’as jamais fait.
+1724§Préparer ses repas de la semaine
+1725§Aide ton toi du futur à bien manger.
+1726§Faire toute la lessive
+1727§Lavée, séchée et rangée.
+1728§Faire la course que tu repousses toujours
+1729§Celle qui traîne sur la liste depuis trop longtemps.
+1730§Faire une journée complète de détox numérique
+1731§Une journée entière, hors ligne.
+1732§Bilan de la semaine
+1733§Ce qui a marché, ce qui n’a pas marché, la suite.
+1734§Choisis la taille de ton verre ou de ta bouteille avec ⚙.
+1735§Tenir une planche de 3 minutes
+1736§Additionne toutes tes séries du jour.
+1737§Faire 100 squats
+1738§Par séries de 20, c’est plus facile.
+1739§Faire 30 abdos
+1740§Lent et contrôlé vaut mieux que rapide.
+1741§Travail profond : 60 minutes
+1742§Téléphone dans une autre pièce, une seule tâche.
+1743§Assieds-toi, respire, observe. C’est tout.
+1744§Étudier 45 minutes
+1745§École, un cours ou une compétence.
+1746§Une petite habitude quotidienne, c’est 15 livres et plus par an.
+1747§Marcher 6 000 pas
+1748§Un début en douceur si 10 000, c’est trop.
+1749§Lire 100 pages cette semaine
+1750§Chaque page notée compte.
+1751§300 pompes cette semaine
+1752§Environ 45 par jour.
+1753§5 heures de travail concentré cette semaine
+1754§Utilise le minuteur de concentration et note les minutes.
+1755§Prendre une douche froide
+1756§Finis par 30 secondes d’eau froide. Ça devient plus facile.
+1757§Lancer une conversation avec quelqu’un de nouveau
+1758§Un camarade, un voisin, le caissier.
+1759§Faire d’abord ce que tu évites
+1760§La tâche la plus dure, avant tout ce qui est fun.
+1761§Poser une question en classe ou au travail
+1762§Les curieux apprennent plus vite.
+1763§Faire un compliment sincère
+1764§Précis et honnête. Regarde son visage.
+1765§Dire non à quelque chose qui te fait perdre du temps
+1766§Protège tes heures.
+1767§Goûter un plat que tu n’as jamais mangé
+1768§Nouveau goût, nouvelle histoire.
+1769§Publier ou partager quelque chose que tu as fait
+1770§Un dessin, une vidéo, un projet. Laisse les gens le voir.
+1771§T’inscrire à quelque chose de nouveau
+1772§Un club, un cours, une équipe, un défi.
+1773§Matin sans téléphone
+1774§Les 30 premières minutes de la journée, sans écran.
+1775§Sortir 15 minutes
+1776§La lumière du jour règle ton horloge interne et ton humeur.
+1777§Pause respiration
+1778§Inspire 4, bloque 4, expire 4, bloque 4. Cinq tours.
+1779§Écris une chose que tu as bien faite
+1780§Entraîne ton cerveau à remarquer les victoires.
+1781§1 heure de réseaux sociaux max
+1782§Aide-toi de la limite de temps d’écran de ton téléphone.
+1783§Prépare demain ce soir
+1784§Ouvre le Plan de la semaine et regarde demain.
+1785§Au lit avant 23:00
+1786§Le sommeil est le boost de performance le moins cher qui existe.
+1787§Prendre un petit-déjeuner
+1788§Des protéines le matin te gardent rassasié et concentré.
+1789§Pas de boissons sucrées
+1790§Eau, thé ou café sans sucre.
+1791§Manger un fruit
+1792§Des vitamines faciles.
+1793§S’entraîner 4 fois cette semaine
+1794§Salle, maison, sport, tout compte.
+1795§Faire du sport avec des amis
+1796§Foot, basket, tout ce qui a un ballon et des gens.
+1797§Ne rien dépenser aujourd’hui
+1798§Une journée sans dépense. Utilise ce que tu as déjà.
+1799§Rester sous ma limite du jour

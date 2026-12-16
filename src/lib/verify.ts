@@ -22,7 +22,7 @@ import { now } from './clock';
 import { todayKey, weekKey } from './date';
 import { discoverById } from '../data/discover';
 import { poolQuest } from '../data/questPool';
-import { L } from './lang';
+import { L, Lf } from './lang';
 
 export type VerifyKind = 'steps' | 'session' | 'photo' | 'note' | 'count' | 'evening' | 'check' | 'quiz' | 'answer';
 
@@ -105,7 +105,7 @@ export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptFo
     if (PROOF_KINDS.has(auto.kind)) return auto;
     return { kind: 'check', chip: L('Check-in', 'Pasitikrink'), how: L('Tap when you’ve done it. Be honest with yourself.', 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.') };
   }
-  if (RE.evening.test(q.title.toLowerCase())) return { kind: 'evening', chip: L(`From ${EVENING_HOUR}:00`, `Nuo ${EVENING_HOUR}:00`), how: L(`You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.`, `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${EVENING_HOUR}:00.`) };
+  if (RE.evening.test(q.title.toLowerCase())) return { kind: 'evening', chip: Lf(`From ${EVENING_HOUR}:00`, `Nuo ${EVENING_HOUR}:00`, 'From {0}:00', [EVENING_HOUR]), how: Lf(`You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.`, `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${EVENING_HOUR}:00.`, 'You’ll know you did it at the end of the day. Check it from {0}:00.', [EVENING_HOUR]) };
   if (RE.photo.test(text)) return photoRule();
   if (RE.meditate.test(text)) return sessionRule(timerMinutes(text, 'meditate'), 'meditate');
   if (RE.read.test(text)) return sessionRule(timerMinutes(text, 'read'), 'read');
@@ -123,18 +123,18 @@ function genRule(q: { gen?: Quest['gen']; measure?: Quest['measure'] }): VerifyR
   const p = pq.proof;
   switch (p.k) {
     case 'count':
-      if (p.unit === 'steps') return { kind: 'steps', chip: lt ? 'Tikri žingsniai' : 'Real steps', how: lt ? 'Skaičiuoja telefonas. Žingsnių įvesti negalima.' : 'Counted by your phone. Steps can’t be typed in.' };
-      return { kind: 'count', chip: lt ? 'Žymėk' : 'Log it', how: lt ? 'Žymėk, kiek padarei. Užduotis baigiasi pasiekus tikslą.' : 'Log the amount as you go. It completes at the goal.' };
+      if (p.unit === 'steps') return { kind: 'steps', chip: L('Real steps', 'Tikri žingsniai'), how: L('Counted by your phone. Steps can’t be typed in.', 'Skaičiuoja telefonas. Žingsnių įvesti negalima.') };
+      return { kind: 'count', chip: L('Log it', 'Žymėk'), how: L('Log the amount as you go. It completes at the goal.', 'Žymėk, kiek padarei. Užduotis baigiasi pasiekus tikslą.') };
     case 'timer':
-      return { kind: 'session', minutes: clampMin(n ?? 10), chip: lt ? 'Kaip sekėsi?' : 'How did it go?', how: lt ? `Apie ${n ?? 10} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.` : `About ${n ?? 10} minutes. When you're done, tap how it went. A timer is there if you want one.` };
+      return { kind: 'session', minutes: clampMin(n ?? 10), chip: L('How did it go?', 'Kaip sekėsi?'), how: Lf(`About ${n ?? 10} minutes. When you're done, tap how it went. A timer is there if you want one.`, `Apie ${n ?? 10} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.`, 'About {0} minutes. When you\'re done, tap how it went. A timer is there if you want one.', [n ?? 10]) };
     case 'photo':
-      return { ...photoRule(), see: p.see[lt ? 1 : 0] };
+      return { ...photoRule(), see: lt ? p.see[1] : L(p.see[0], p.see[1]) };
     case 'answer':
-      return { kind: 'answer', chip: lt ? 'Atsakyk' : 'Answer', how: lt ? 'Baigęs trumpai atsakyk į klausim' + (p.asks.length > 1 ? 'us' : 'ą') + '. Tai ir yra įrodymas.' : `When you're done, answer ${p.asks.length > 1 ? 'a few short questions' : 'one short question'}. That's your proof.` };
+      return { kind: 'answer', chip: L('Answer', 'Atsakyk'), how: p.asks.length > 1 ? L("When you're done, answer a few short questions. That's your proof.", 'Baigęs trumpai atsakyk į klausimus. Tai ir yra įrodymas.') : L("When you're done, answer one short question. That's your proof.", 'Baigęs trumpai atsakyk į klausimą. Tai ir yra įrodymas.') };
     case 'evening':
-      return { kind: 'evening', hour: p.from, chip: lt ? `Nuo ${p.from}:00` : `From ${p.from}:00`, how: lt ? `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${p.from}:00.` : `You'll know at the end of the day. Check it from ${p.from}:00.` };
+      return { kind: 'evening', hour: p.from, chip: Lf(`From ${p.from}:00`, `Nuo ${p.from}:00`, 'From {0}:00', [p.from]), how: Lf(`You'll know at the end of the day. Check it from ${p.from}:00.`, `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${p.from}:00.`, 'You\'ll know at the end of the day. Check it from {0}:00.', [p.from]) };
     case 'check':
-      return { kind: 'check', chip: lt ? 'Pasitikrink' : 'Check-in', how: lt ? 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.' : 'Tap when you’ve done it. Be honest with yourself.' };
+      return { kind: 'check', chip: L('Check-in', 'Pasitikrink'), how: L('Tap when you’ve done it. Be honest with yourself.', 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.') };
   }
 }
 
@@ -154,10 +154,7 @@ function sessionRule(minutes: number, k: 'meditate' | 'read' | 'workout' | 'stud
     kind: 'session',
     minutes,
     chip: L('How did it go?', 'Kaip sekėsi?'),
-    how: L(
-      `${what} your way, about ${minutes} minutes. When you're done, tap how it went. Want a timer? It's there, but not needed.`,
-      `${ltWhat} savaip, apie ${minutes} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.`,
-    ),
+    how: Lf(`${what} your way, about ${minutes} minutes. When you're done, tap how it went. Want a timer? It's there, but not needed.`, `${ltWhat} savaip, apie ${minutes} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.`, '{0} your way, about {1} minutes. When you\'re done, tap how it went. Want a timer? It\'s there, but not needed.', [what, minutes]),
   };
 }
 

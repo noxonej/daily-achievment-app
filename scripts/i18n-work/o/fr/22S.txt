@@ -1,0 +1,94 @@
+4405§Aujourd'hui
+4406§Plan
+4407§Argent
+4408§Objectifs
+4409§Toi
+4410§Bonjour
+4411§Bon après-midi
+4412§Bonsoir
+4413§Bonne nuit
+4414§Quêtes du jour
+4415§faites
+4416§Nouvelles quêtes dans {t}
+4417§En ce moment
+4418§Ensuite
+4419§Marquer comme fait
+4420§Concentration
+4421§Journée terminée
+4422§Course
+4423§Dépensé
+4424§Comment te sens-tu aujourd'hui ?
+4425§Horrible
+4426§Mal
+4427§Bof
+4428§Bien
+4429§Super
+4430§Boîte du jour
+4431§Termine 1 quête pour la débloquer
+4432§Un cadeau gratuit chaque jour
+4433§Ta boîte est prête !
+4434§Bonus, boucliers, éclats… ou un objet mythique
+4435§Ouvrir
+4436§Prochaine boîte dans {t}
+4437§Stats
+4438§Badges
+4439§Journal
+4440§Personnaliser le perso
+4441§Série
+4442§Éclats
+4443§Coffres
+4444§Cette semaine
+4445§Objectifs à long terme
+4446§Plan de la semaine
+4447§Jour
+4448§Semaine
+4449§Réglages
+4450§Compte
+4451§Profil
+4452§Apparence
+4453§Langue
+4454§Notifications
+4455§Sons et vibrations
+4456§Quêtes
+4457§Données et sauvegarde
+4458§Installer l'app
+4459§À propos
+4460§Thème
+4461§Sombre
+4462§Clair
+4463§Automatique
+4464§Couleur d'accent
+4465§Arrière-plan
+4466§Format de l'heure
+4467§Automatique
+4468§12 heures
+4469§24 heures
+4470§Sons
+4471§Vibrations
+4472§Réduire les animations
+4473§Animation de démarrage
+4474§Rechercher une langue
+4475§Journal
+4476§Notes
+4477§Page du jour
+4478§Écris sur ta journée…
+4479§{n} mots
+4480§Rien d'écrit pour l'instant. Commence par aujourd'hui.
+4481§Besoin d'une idée ?
+4482§Qu'est-ce qui t'a fait sourire aujourd'hui ?
+4483§Qu'as-tu appris aujourd'hui ?
+4484§De quoi es-tu fier ?
+4485§À quoi penses-tu ?
+4486§Nouvelle note
+4487§Rechercher des notes
+4488§Aucune note. Touche « Nouvelle note ».
+4489§Titre
+4490§Écris ce que tu veux…
+4491§Enregistrer
+4492§Annuler
+4493§Supprimer
+4494§Terminé
+4495§Retour
+4496§Épingler
+4497§Désépingler
+4498§Général

@@ -1,0 +1,200 @@
+1600§Divídelo. Cada carrera registrada cuenta.
+1601§Corre 5 km esta semana: una carrera sin parar
+1602§Elige un ritmo suave que puedas mantener todo el rato.
+1603§Corre 5 km esta semana por una ruta nueva
+1604§Un parque nuevo, una calle nueva. Explora mientras corres.
+1605§Revisa tu presupuesto: encuentra tu mayor gasto
+1606§¿Qué se llevó más dinero esta semana? ¿Valió la pena?
+1607§Revisa tu presupuesto: cuenta las compras pequeñas
+1608§Snacks, bebidas, apps. Súmalos. Lo pequeño suma rápido.
+1609§Revisa tu presupuesto y fija el límite de la próxima semana
+1610§Mira atrás y luego elige una cifra para la próxima semana.
+1611§Pasa el 10 % del dinero de esta semana a ahorros
+1612§Págate primero a ti, antes de gastar.
+1613§Pasa dinero a ahorros para tu meta
+1614§Después mira lo cerca que está tu meta de ahorro.
+1615§Pasa a ahorros un poco más que la semana pasada
+1616§Aunque sean 50 céntimos más. Hacer crecer el hábito cuenta.
+1617§Entrena 4 veces: una de ellas un deporte
+1618§Fútbol, baloncesto, natación, cualquier cosa con juego.
+1619§Entrena 4 veces: dos por la mañana
+1620§Dos de ellas antes de clase o del trabajo.
+1621§Entrena 4 veces: registra cada sesión
+1622§Regístralas en la app para ver tu semana.
+1623§Gana dinero: vende algo que no usas
+1624§Ropa, juegos, gadgets. Pregunta a tus padres antes de publicarlo.
+1625§Gana dinero: ofrece un pequeño trabajo
+1626§Lavar un coche, pasear un perro, ayudar a un vecino. Pregunta y hazlo bien.
+1627§Gana dinero con una habilidad
+1628§Clases particulares, edición, configurar un móvil. Las habilidades pagan.
+1629§Repaso semanal: 3 logros, 1 lección
+1630§Escríbelos. Primero los logros.
+1631§Repaso semanal: qué dejar de hacer
+1632§Una cosa que te hizo perder tiempo esta semana.
+1633§Repaso semanal: puntúa tu semana del 1 al 10
+1634§Luego escribe qué haría la próxima semana un punto mejor.
+1635§Introduce el total de hoy desde la app Salud de tu móvil.
+1636§Corre 2 km
+1637§Regístralo con GPS o añádelo a mano.
+1638§Haz 50 flexiones
+1639§Repártelas durante el día si hace falta.
+1640§Lee 20 páginas
+1641§Cualquier libro vale.
+1642§Corre 15 km esta semana
+1643§Cada carrera registrada suma.
+1644§150 minutos activos
+1645§La cantidad semanal que recomiendan los médicos.
+1646§Atardecer digital
+1647§Sin pantallas la hora antes de dormir.
+1648§Lee las noticias 10 minutos
+1649§Mantente informado y luego para.
+1650§Practica una habilidad a conciencia
+1651§15 minutos concentrado en algo que quieras mejorar.
+1652§Escribe tus 3 prioridades de mañana
+1653§Las tres cosas que más importan, antes de dormir.
+1654§Estira 10 minutos
+1655§Suéltate, por la mañana o por la noche.
+1656§Sube por las escaleras
+1657§Hoy sin ascensor.
+1658§Come una verdura en cada comida
+1659§Algo verde o colorido, siempre.
+1660§Duerme 7+ horas
+1661§Regístralo y protégelo.
+1662§Haz la cama
+1663§Una pequeña victoria antes de que empiece el día.
+1664§Bandeja de entrada a cero
+1665§Vacíala: archiva o resuelve todo.
+1666§Nada de compras impulsivas
+1667§Si no estaba planeado, espera 24 horas.
+1668§Anota tus gastos de hoy
+1669§Apunta todo lo que gastaste.
+1670§Practica un idioma, 10 minutos
+1671§Duolingo, tarjetas, lo que funcione.
+1672§Aprende algo nuevo
+1673§Un dato, una palabra, un concepto — lo que sea.
+1674§Escribe 200 palabras
+1675§Diario, ficción, blog — solo escribe.
+1676§Practica un instrumento
+1677§15 minutos, sin presión por hacerlo bien aún.
+1678§Escribe a alguien que te importa
+1679§Solo para saber cómo está.
+1680§Ten una conversación de verdad
+1681§Móvil fuera, presente de verdad.
+1682§Aprende un dato sobre dinero
+1683§Interés compuesto, fondos indexados, impuestos: una idea al día suma.
+1684§Ahorra algo hoy
+1685§Aunque sea 1 € a ahorros. El hábito importa más que la cantidad.
+1686§Escribe una idea de negocio
+1687§Un problema que notaste y cómo alguien podría resolverlo.
+1688§Mira un vídeo explicativo
+1689§Ciencia, historia o una habilidad. Luego di la idea principal en voz alta.
+1690§Lee 10 páginas de no ficción
+1691§Un libro que enseñe algo real.
+1692§Aprende 5 palabras nuevas
+1693§En inglés, español o un idioma que estés aprendiendo.
+1694§15 minutos de programación
+1695§Un curso gratis, un proyecto pequeño o un bug en el que estés atascado.
+1696§Practica mecanografía 10 minutos
+1697§Sin mirar el teclado. Escribir rápido ayuda en cualquier trabajo.
+1698§Cocina o ayuda a cocinar una comida
+1699§Aprende un paso: picar, sazonar, freír, hornear.
+1700§Ordena 10 minutos
+1701§Pon un temporizador y deja una zona como nueva.
+1702§Sal fuera 20 minutos
+1703§Luz del día, aire fresco, sin pantalla.
+1704§Estira antes de dormir
+1705§Cinco minutos, lento y suave.
+1706§Da las gracias a alguien
+1707§En voz alta o por mensaje, y di por qué.
+1708§Revisa tu presupuesto
+1709§¿A dónde fue de verdad el dinero esta semana?
+1710§Pasa dinero a ahorros
+1711§Aunque sea poco, cada semana.
+1712§Termina una lección de un curso
+1713§Sea cual sea tu curso, que avance.
+1714§Lee un artículo largo
+1715§Algo con profundidad real, de principio a fin.
+1716§Termina una obra creativa
+1717§Un dibujo, una canción, un capítulo — algo terminado.
+1718§Comparte una comida de verdad con alguien
+1719§Sentaos juntos, sin móviles.
+1720§Planea un plan con amigos
+1721§Pon algo en el calendario de verdad.
+1722§Prueba un entreno nuevo
+1723§Algo que no hayas hecho antes.
+1724§Prepara comidas para la semana
+1725§Deja a tu yo del futuro listo para comer bien.
+1726§Haz toda la colada
+1727§Lavada, secada y guardada.
+1728§Haz ese recado que siempre evitas
+1729§El que lleva demasiado tiempo en la lista.
+1730§Haz un día completo de desintoxicación digital
+1731§Un día entero, sin conexión.
+1732§Repaso semanal
+1733§Qué fue bien, qué no, qué sigue.
+1734§Elige el tamaño de tu vaso o botella con ⚙.
+1735§Aguanta 3 minutos de plancha
+1736§Suma todas tus series de hoy.
+1737§Haz 100 sentadillas
+1738§En series de 20 es más fácil.
+1739§Haz 30 abdominales
+1740§Lento y controlado gana a rápido.
+1741§Trabajo profundo: 60 minutos
+1742§Móvil en otra habitación, una sola tarea.
+1743§Siéntate, respira, observa. Nada más.
+1744§Estudia 45 minutos
+1745§Clase, un curso o una habilidad.
+1746§Un pequeño hábito diario suma más de 15 libros al año.
+1747§Camina 6.000 pasos
+1748§Un comienzo suave si 10.000 es demasiado.
+1749§Lee 100 páginas esta semana
+1750§Cada página que registres cuenta.
+1751§300 flexiones esta semana
+1752§Unas 45 al día.
+1753§5 horas de trabajo concentrado esta semana
+1754§Usa el temporizador de enfoque y registra los minutos.
+1755§Date una ducha fría
+1756§Termina con 30 segundos de frío. Se vuelve más fácil.
+1757§Empieza una conversación con alguien nuevo
+1758§Un compañero de clase, un vecino, el cajero.
+1759§Haz primero lo que estás evitando
+1760§La tarea más difícil, antes de cualquier cosa divertida.
+1761§Haz una pregunta en clase o en el trabajo
+1762§La gente curiosa aprende más rápido.
+1763§Haz un cumplido sincero
+1764§Concreto y honesto. Mira su cara.
+1765§Di que no a algo que te hace perder el tiempo
+1766§Protege tus horas.
+1767§Prueba una comida que nunca has comido
+1768§Sabor nuevo, historia nueva.
+1769§Publica o comparte algo que hayas hecho
+1770§Un dibujo, un vídeo, un proyecto. Deja que la gente lo vea.
+1771§Apúntate a algo nuevo
+1772§Un club, una clase, un equipo, un reto.
+1773§Mañana sin móvil
+1774§Los primeros 30 minutos del día, sin pantallas.
+1775§Sal fuera 15 minutos
+1776§La luz del día reajusta tu reloj interno y tu ánimo.
+1777§Pausa para respirar
+1778§Inspira 4, aguanta 4, espira 4, aguanta 4. Cinco rondas.
+1779§Escribe algo que hiciste bien
+1780§Entrena tu cerebro para notar los logros.
+1781§Máximo 1 hora de redes sociales
+1782§Usa el límite de tiempo de pantalla del móvil como ayuda.
+1783§Planea mañana esta noche
+1784§Abre el Plan semanal y revisa mañana.
+1785§A la cama antes de las 23:00
+1786§Dormir es el impulso de rendimiento más barato que existe.
+1787§Desayuna
+1788§Proteína por la mañana te mantiene lleno y concentrado.
+1789§Sin bebidas azucaradas
+1790§Agua, té o café sin azúcar.
+1791§Come una fruta
+1792§Vitaminas fáciles.
+1793§Entrena 4 veces esta semana
+1794§Gimnasio, casa, deporte, todo cuenta.
+1795§Juega a un deporte con amigos
+1796§Fútbol, baloncesto, cualquier cosa con un balón y gente.
+1797§No gastes nada hoy
+1798§Un día sin gastos. Usa lo que ya tienes.
+1799§No pasar de mi límite diario

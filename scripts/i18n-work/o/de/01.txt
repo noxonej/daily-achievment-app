@@ -1,0 +1,200 @@
+200§Ziel erstellen
+201§km
+202§Weniger anzeigen
+203§Alle {0} anzeigen
+204§+ {0} eintragen
+205§{0} eintragen
+206§Du hast die heutige Menge für dieses Ziel schon eingetragen. Komm morgen wieder: Beständige Tage schlagen einen großen Kraftakt.
+207§Eine Skizze meines Hundes
+208§Eine Login-Seite gebaut
+209§Minuten
+210§ (optional)
+211§Kilometer
+212§Speichern
+213§Std.
+214§Weiter mit Google
+215§Etwas ist schiefgelaufen.
+216§Verbunden. Dein Fortschritt wird jetzt automatisch gesichert.
+217§Google Drive war nicht erreichbar. Versuch es noch mal.
+218§Dein Cloud-Backup ist jetzt verschlüsselt.
+219§Auf diesem Google-Konto gibt es noch kein Backup.
+220§Dieses Backup konnte nicht gelesen werden.
+221§Google-Konto
+222§Sichert automatisch
+223§🔒 Wird auf diesem Handy vor dem Hochladen verschlüsselt. Nur du kannst es lesen.
+224§Wird eingerichtet…
+225§🔓 Mein Cloud-Backup sperren (ein Tipp bei Google). Bis dahin bleiben Tagebuch und Notizen draußen.
+226§Mein Backup zurückholen
+227§Google trennen
+228§Sichere deinen Fortschritt und hol ihn auf jedem Handy zurück.
+229§Aus Google wiederherstellen?
+230§Wiederherstellen
+231§Aus Google wiederhergestellt.
+232§Geschätzter Anteil der Spieler, die diesen Rang erreichen
+233§Level {0}
+234§Schritte aus Apple Health
+235§Squzo zählt Schritte, solange es geöffnet ist. Um
+236§jeden Schritt deines ganzen Tages
+237§zu bekommen, auch wenn Squzo geschlossen ist, lass dein iPhone die Zahl aus Apple Health senden. Das richtest du einmal ein (etwa 3 Minuten).
+238§Öffne die App
+239§, tippe auf
+240§und nenne ihn
+241§Füge hinzu:
+242§: Typ
+243§, Startdatum
+244§, Gruppieren nach
+245§der Health-Proben.
+246§und füge deinen Link ein:
+247§Link kopiert
+248§Meinen Link kopieren
+249§Dann tippe auf
+250§: Methode
+251§(nicht GET, sonst wird nichts gesendet), Anfragetext
+252§. Füge ein Feld hinzu
+253§(Wörterbuch), darin
+254§(Wörterbuch), darin wiederum
+255§(Zahl) und wähle
+256§Unter
+257§füge hinzu
+258§mit dem Wert
+259§(Squzos Datenbank antwortet nur der eigenen Website).
+260§Tippe einmal auf ▶. Erlaube Health, wenn das iPhone fragt, und teste es dann unten.
+261§Mach es automatisch:
+262§Tab →
+263§, wähle eine Uhrzeit, wähle
+264§und deinen Kurzbefehl. Füge ein paar hinzu (zum Beispiel 12:00, 17:00 und 21:00).
+265§Test: meine Schritte jetzt holen
+266§Es klappt: {0} Schritte heute.
+267§Noch nichts von heute. Öffne im Kurzbefehl „Inhalte von URL abrufen“ → „Mehr anzeigen“ und prüfe, dass die Methode PATCH und der Anfragetext JSON ist. Führ ihn einmal aus und teste erneut.
+268§Zuletzt synchronisiert {0}: {1} {2|Schritt|Schritte}.
+269§Noch nicht verbunden.
+270§Auf Android zählt Squzo, solange es geöffnet ist. Für den ganzen Tag trag die Summe aus Google Fit oder Samsung Health ins Feld der Quest ein.
+271§Kopiere diesen Link und öffne ihn in deinem Browser:
+272§Öffne Squzo in {0}, um dich anzumelden
+273§Du hast diesen Link in {0} geöffnet. Google erlaubt dort keine Anmeldung, und von dort kannst du die App nicht auf den Startbildschirm legen.
+274§Tippe auf
+275§(oder den Kompass) in der Ecke und wähle
+276§In Safari öffnen
+277§oder kopiere den Link und füge ihn in Safari ein.
+278§Tippe unten auf den Button oder nutze
+279§Im Browser öffnen
+280§In Chrome öffnen
+281§Link kopieren
+282§Ausblenden
+283§Leg {0} auf deinen Startbildschirm
+284§Öffnet sich im Vollbild wie eine echte App und funktioniert ohne Internet.
+285§App installieren
+286§Öffne Squzo über deinen Startbildschirm
+287§Folge dann den Schritten, die dort angezeigt werden.
+288§Du bist in {app}. Tippe auf **•••** und wähle **In Safari öffnen**.
+289§Du bist in {app}. Tippe auf **⋮** und wähle **Im Browser öffnen** (Chrome).
+290§Tippe auf [📤] **Teilen** (unten oder bei neueren iPhones unter **•••**)
+291§Scrolle nach unten und wähle [➕] **Zum Home-Bildschirm**, dann **Hinzufügen**
+292§Tippe auf [📤] **Teilen** neben der Adressleiste
+293§Wähle [➕] **Zum Home-Bildschirm**
+294§Öffne diese Seite in **Safari**
+295§Tippe auf [📤] **Teilen** → **Zum Home-Bildschirm**
+296§Tippe unten rechts auf das Menü **≡**
+297§Wähle **Seite hinzufügen zu** → **Startbildschirm** (oder **Installieren**, falls du es siehst)
+298§Tippe auf das Menü [⋮]
+299§Wähle **Installieren** oder **Zum Startbildschirm hinzufügen**
+300§Öffne oben rechts das Browsermenü [⋮]
+301§Tippe auf **App installieren** oder **Zum Startbildschirm hinzufügen**
+302§Level mit mir dein echtes Leben auf Squzo hoch! Mein Freundescode ist {0}.
+303§Level mit mir dein echtes Leben auf Squzo hoch!
+304§Link kopiert. Schick ihn einem Freund!
+305§Freunde einladen
+306§Wenn ein Freund Squzo an {0} verschiedenen Tagen nutzt, bekommst du {1} Münzen und die exklusive Squad-Cap. Er bekommt die Cap auch.
+307§Belohnung verdient
+308§Tage
+309§Meinen Einladungslink teilen
+310§Verbinde dich bei Freunde, um Belohnungen zu verdienen
+311§NEUER RANG
+312§LEVEL UP
+313§Level
+314§Nur etwa
+315§der Spieler kommen so weit
+316§Noch 1 Level bis {0}
+317§Noch {0} Level bis {1}
+318§+1 Belohnungstruhe
+319§Los geht’s
+320§Meine Werte teilen
+321§Pausiert. Tippe noch mal, damit automatisch gezählt wird, solange die App offen ist.
+322§Der Zugriff auf Bewegung wurde blockiert. Erlaube „Bewegung & Ausrichtung“ für diese Seite in den Browsereinstellungen oder trag deine Summe aus der Gesundheits-App deines Handys ein.
+323§Dieses Gerät hat hier keinen Bewegungssensor. Trag stattdessen deine Summe aus der Gesundheits-App deines Handys ein.
+324§{0} anpassen
+325§Zählt
+326§Schritte zählen
+327§Lauf starten
+328§Heutige Summe
+329§km hinzufügen
+330§{0} hinzufügen
+331§Heutige Schritte
+332§Festlegen
+333§Zurücksetzen
+334§Apple Health: {0} um {1}
+335§zählt, solange offen
+336§Zählt automatisch, solange die App offen ist.
+337§Tippe einmal irgendwo, um mit dem Zählen zu beginnen (das iPhone fragt beim ersten Mal nach Bewegung).
+338§Der Zugriff auf Bewegung ist aus. Erlaube „Bewegung & Ausrichtung“ für diese Seite unter Einstellungen → Safari.
+339§Hier gibt es keinen Bewegungssensor. Synchronisiere deine Schritte aus Apple Health, um sie zu zählen.
+340§Pausiert. Tippe auf „Schritte zählen“, um zu zählen, solange die App offen ist.
+341§Health-Sync
+342§Schritte des ganzen Tages synchronisieren
+343§Kleine Tasse
+344§Tasse
+345§Glas
+346§Dose
+347§Flasche
+348§Sportflasche
+349§1-L-Flasche
+350§Woraus trinkst du?
+351§Glasgröße
+352§Tagesziel
+353§Die meisten brauchen etwa 2–2,5 L am Tag, mehr bei Hitze oder wenn du trainierst.
+354§Das sind
+355§am Tag.
+356§Ziel
+357§Schnell-Buttons
+358§Heute
+359§ drauf
+360§Stimmung
+361§Du fühlst dich an Tagen besser, an denen du alle täglichen Quests schaffst.
+362§Tage mit mindestens 25 Minuten Fokus sind deine besseren Tage.
+363§Stimmung diese Woche
+364§{0} Einträge insgesamt
+365§Heute
+366§Trag weiter ein. Nach ein paar Tagen siehst du, was deine Stimmung wirklich hebt.
+367§Ein neuer Tag, neue Quests!
+368§Halte deine Serie von {0} Tagen am Leben.
+369§Schließe eine Quest ab, um eine Serie zu starten.
+370§Schreib hier. Ein paar echte Sätze, und es ist erledigt.
+371§Bereit
+372§{0}/{1} Wörter
+373§Erledigt
+374§Rückgängig
+375§in {0} Min.
+376§in {0} Std. {1} Min.
+377§in {0} Std.
+378§erledigt →
+379§Seit
+380§Dein Tag beginnt
+381§Geschafft. Ruh dich heute Abend gut aus.
+382§Männlich
+383§Weiblich
+384§Später wählen
+385§Was willst du aufleveln, {0}?
+386§Was willst du aufleveln?
+387§Wähle eins oder mehr. Squzo macht daraus tägliche Quests.
+388§Dein Vorname (optional)
+389§Dein Vorname
+390§Dein Charakter
+391§Legt nur deinen Start-Look fest. Alles kannst du später in der Garderobe ändern.
+392§Wähle mindestens eins
+393§Weiter
+394§Wähle 3 tägliche Quests
+395§Klein und machbar. Du kannst später mehr hinzufügen.
+396§Weiter mit {0}
+397§Level {0}! Du bist auf dem Weg.
+398§Deine erste Quest, jetzt sofort
+399§Jede echte Quest steigert diese Werte.
