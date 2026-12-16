@@ -74,7 +74,7 @@ const KEY = 'squzo-today-groups';
 export function catLabel(cat: string): string {
   if (cat === 'Wildcard') return L('Discover', 'Atradimai');
   const gen = (Object.keys(GEN_CATEGORY) as QCat[]).find((k) => GEN_CATEGORY[k] === cat);
-  if (gen) return CAT_META[gen].label[isLt() ? 1 : 0];
+  if (gen) return L(CAT_META[gen].label[0], CAT_META[gen].label[1]);
   return contentText(cat);
 }
 

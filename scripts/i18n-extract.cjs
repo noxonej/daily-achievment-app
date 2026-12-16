@@ -47,6 +47,8 @@ for (const file of files) {
       const a = n.arguments;
       if (name === 'L' && a.length === 2 && str(a[0]) !== undefined) add(str(a[0]), textOf(a[1]), file);
       if (name === 'Lf' && a.length === 4 && str(a[2]) !== undefined) add(str(a[2]), textOf(a[1]), file);
+      // usefulFacts.ts: F(id, cat, 'English', 'Lietuviškai')
+      if (name === 'F' && a.length === 4 && str(a[2]) !== undefined && str(a[3]) !== undefined) add(str(a[2]), str(a[3]), file);
       if (name === 'Lp' && a.length === 3 && ts.isArrayLiteralExpression(a[1]) && ts.isArrayLiteralExpression(a[2])) {
         const en = a[1].elements.map(str);
         const lt = a[2].elements.map(str);
@@ -56,7 +58,8 @@ for (const file of files) {
     // ['English', 'Lietuviškai'] pairs
     if (ts.isArrayLiteralExpression(n) && n.elements.length === 2 && n.elements.every((e) => ts.isStringLiteralLike(e))) {
       const [en, lt] = n.elements.map(str);
-      if (en !== lt && !LT_CHARS.test(en) && /[A-Za-z]/.test(en) && /\s|[A-Z]/.test(en + lt)) add(en, lt, file);
+      const ids = /^[a-z][A-Za-z0-9]*$/.test(en) && /^[a-z][A-Za-z0-9]*$/.test(lt); // ['bentF', 'bentB'] frame names
+      if (!ids && en !== lt && !LT_CHARS.test(en) && /[A-Za-z]/.test(en) && /\s|[A-Z]/.test(en + lt)) add(en, lt, file);
     }
     if (ts.isObjectLiteralExpression(n)) {
       const props = new Map(n.properties.filter(ts.isPropertyAssignment).map((p) => [p.name.getText().replace(/['"]/g, ''), p.initializer]));
@@ -74,12 +77,19 @@ for (const file of files) {
         for (const p of lt.properties.filter(ts.isPropertyAssignment)) add(str(props.get(p.name.getText())), str(p.initializer), file);
       }
       for (const [k, v] of props) if (/.Lt$/.test(k)) add(str(props.get(k.slice(0, -2))), str(v), file);
+      // Lines whose Lithuanian sits in an id- or title-keyed map: motivation { title, body }, routines { name, blurb }
+      if (/motivation/.test(file) && str(props.get('title')) && str(props.get('body'))) add(str(props.get('body')), '', file);
+      if (/weekPlan/.test(file) && str(props.get('name')) && str(props.get('blurb'))) {
+        add(str(props.get('name')), '', file);
+        add(str(props.get('blurb')), '', file);
+      }
     }
     if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer) {
       const name = n.name.text;
       let init = n.initializer;
       while (ts.isAsExpression(init) || ts.isSatisfiesExpression?.(init)) init = init.expression;
-      if (/_LT$/.test(name) && ts.isObjectLiteralExpression(init)) {
+      // MORE_LT is read as "@key"; ROUTINE_LT / CATEGORY_LT are keyed by id, not by English text.
+      if (/_LT$/.test(name) && !['MORE_LT', 'ROUTINE_LT', 'CATEGORY_LT'].includes(name) && ts.isObjectLiteralExpression(init)) {
         for (const p of init.properties.filter(ts.isPropertyAssignment)) {
           const key = ts.isStringLiteralLike(p.name) ? p.name.text : p.name.getText();
           const v = p.initializer;

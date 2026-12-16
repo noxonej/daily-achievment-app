@@ -1,0 +1,152 @@
+0§Dato útil del día
+1§Úsalo hoy: 
+2§Tus temas
+3§Elige hasta {0} favoritos: las lecciones nuevas salen primero de ellos. Los repasos siguen saliendo de todos los temas.
+4§Temas
+5§{0} de {1} sabidos
+6§Tus temas y tu progreso
+7§Descubrir
+8§3 € al día son unos 1.100 € al año. Los pequeños gastos diarios son la mayor partida oculta del presupuesto para la mayoría.
+9§Esperar 24 horas antes de comprar algo que quieres elimina la mayoría de compras impulsivas: las ganas suelen pasar al día siguiente.
+10§Las pruebas gratis se convierten en planes de pago automáticamente. Pon un recordatorio en el móvil el día que te apuntas.
+11§Ahorrar la misma cantidad desde los 18 en vez de los 28 puede dejarte con el doble a los 60, gracias al interés compuesto.
+12§Un banco de verdad nunca te pedirá el PIN ni todos los datos de la tarjeta por teléfono, SMS o correo.
+13§Muchas apps bancarias pueden redondear cada pago con tarjeta y ahorrar el cambio. Apenas lo notas.
+14§Guarda los tiques de compras grandes: en la UE, los productos tienen al menos 2 años de garantía legal.
+15§En la UE, casi todo lo comprado por internet se puede devolver en 14 días sin dar explicaciones.
+16§Pagar en efectivo hace que el gasto se sienta más real, así que la gente suele gastar menos que con tarjeta.
+17§Ponerte a prueba gana a releer. Cierra el libro y escribe lo que recuerdas: se queda mucho mejor.
+18§Estudiar 20 minutos en 3 días gana a una hora seguida. Los huecos obligan al cerebro a esforzarse por recordar.
+19§Hasta un móvil boca abajo en la mesa puede robarte atención. Mejor en otra habitación.
+20§La multitarea es en realidad cambiar rápido de tarea, y cada cambio cuesta tiempo y errores.
+21§Un paseo corto ayuda a tener más ideas que estar sentado.
+22§Explicarle algo a otra persona es una de las formas más rápidas de aprenderlo tú.
+23§Los apuntes con tus palabras y a mano se recuerdan mejor que copiar diapositivas palabra por palabra.
+24§La fuerza de voluntad se cansa durante el día. Haz lo más difícil temprano y decide tus rutinas de antemano.
+25§La gente recuerda cómo la hiciste sentir mucho más tiempo que lo que dijiste.
+26§Un poco de aburrimiento te viene bien: es cuando el cerebro crea conexiones e ideas nuevas.
+27§¿Ojos cansados de pantalla? Cada 20 minutos, mira algo a 6 metros durante 20 segundos.
+28§Los adolescentes necesitan unas 8–10 horas de sueño. Menos perjudica la memoria, el ánimo y el deporte.
+29§Las pantallas brillantes por la noche retrasan tu sueño. Media hora sin pantallas antes de dormir ayuda.
+30§Lavarte las manos con jabón 20 segundos quita muchos más gérmenes que un enjuague rápido.
+31§El cansancio o el dolor de cabeza por la tarde muchas veces es solo sed. Prueba primero con agua.
+32§Un paseo de 10 minutos después de comer ayuda a tu cuerpo a gestionar el azúcar de la comida.
+33§La luz del día por la mañana ajusta tu reloj interno, así tienes sueño a la hora correcta por la noche.
+34§Para una quemadura pequeña: agua fresca corriendo 20 minutos. Nada de hielo, mantequilla ni pasta de dientes.
+35§El 112 es el número de emergencias en todos los países de la UE y funciona incluso sin saldo en el móvil.
+36§Comer algo de proteína en el desayuno (huevos, yogur, requesón) te mantiene saciado más tiempo que uno dulce.
+37§Los músculos crecen en los días de descanso, no durante el entreno. Descansar es parte de entrenar.
+38§Mirar el móvil hacia abajo carga mucho el cuello. Sube el móvil a la altura de los ojos.
+39§Te puedes quemar con el sol en un día nublado: la mayoría de los rayos UV atraviesan las nubes.
+40§Los auriculares a más del 60 % de volumen durante horas pueden dañar el oído poco a poco para siempre. Bájalo.
+41§Usar la misma contraseña en todo significa que una web filtrada puede abrir todas tus cuentas.
+42§Antes de tocar un enlace en un mensaje, mantén pulsado para ver la dirección real. Los falsos suelen tener pequeñas erratas.
+43§Las actualizaciones del móvil y las apps arreglan sobre todo fallos de seguridad. Actualizar es de lo más fácil para estar seguro.
+44§En una wifi pública gratis, evita entrar en tu banco. Usa datos móviles para lo importante.
+45§La regla 3-2-1 de copias: 3 copias, en 2 tipos de almacenamiento, 1 de ellas en otro lugar.
+46§Las fotos pueden guardar dónde se hicieron. Desactiva la ubicación de la cámara antes de publicar.
+47§Las baterías del móvil duran más entre el 20 % y el 80 % aproximadamente, y lejos del calor.
+48§Ctrl+Z (deshacer), Ctrl+F (buscar) y Ctrl+Mayús+T (reabrir pestaña cerrada) ahorran horas al año.
+49§Los chatbots de IA pueden inventarse datos y fuentes que suenan reales. Comprueba lo importante en otro sitio.
+50§Pon tu pregunta o petición en la primera línea del correo. La gente ocupada puede no leer más.
+51§La mayoría de respuestas llegan tras un recordatorio educado. ¿Sin respuesta en una semana? Manda uno corto.
+52§Ser puntual y hacer lo que dijiste es tan raro que te hace destacar en cualquier trabajo.
+53§Los reclutadores suelen mirar un CV solo unos segundos. Pon lo mejor arriba.
+54§Pedir consejo hace que caigas mejor, no peor. A la mayoría le gusta que le pregunten.
+55§Los principiantes suelen cobrar poco. Si todos dicen que sí al instante, tu precio probablemente es demasiado bajo.
+56§Decir el nombre de alguien al darle las gracias hace que suene mucho más sincero.
+57§La regla 80/20: a menudo una pequeña parte del trabajo (un 20 %) da la mayoría de resultados. Encuentra esa parte primero.
+58§Escribir esta noche la tarea principal de mañana hace mucho más probable que empieces por ella.
+59§Si el trueno llega menos de 30 segundos después del rayo, la tormenta está lo bastante cerca para ser peligrosa. Entra.
+60§El hielo de un lago debe tener al menos unos 10 cm de grosor para caminar con seguridad, y es más fino cerca de juncos y arroyos.
+61§La miel casi nunca se estropea. Su poca agua y mucho azúcar impiden que crezcan gérmenes.
+62§Los plátanos hacen madurar antes otras frutas: sueltan un gas llamado etileno. Guárdalos aparte para que la fruta dure.
+63§Las bombillas LED gastan un 80 % menos de electricidad que las antiguas y duran muchas veces más.
+64§Cargadores y teles en standby gastan un poco de energía todo el día. El interruptor de una regleta lo corta.
+65§Una nevera funciona mejor a unos 4 °C. Más calor hace que las bacterias crezcan más rápido.
+66§La sal derrite el hielo porque el agua salada se congela a menor temperatura que la normal.
+67§De noche, la Estrella Polar casi no se mueve sobre el norte. Busca el Carro y sigue sus dos estrellas del extremo hacia arriba.
+68§Aprender un segundo idioma a cualquier edad entrena la memoria y la atención, no solo el vocabulario.
+69§Cerca de un tercio de Lituania está cubierto de bosque, y la proporción no deja de crecer.
+70§El agua del grifo en Lituania viene del subsuelo y es segura para beber, así que la embotellada suele ser un gasto extra.
+71§Cleopatra vivió más cerca en el tiempo de la llegada a la Luna que de la construcción de la Gran Pirámide.
+72§La Universidad de Oxford ya daba clases antes de que se fundara la ciudad azteca de Tenochtitlan (1325).
+73§La Universidad de Vilna, fundada en 1579, es una de las más antiguas de Europa Central y del Este.
+74§Los pósits, la penicilina y el microondas se descubrieron por accidente trabajando en otra cosa.
+75§Átate los cordones con doble lazo y casi nunca se te desatarán al correr.
+76§Con un cuchillo afilado lloras menos con la cebolla: aplasta menos células y sale menos gas irritante.
+77§25 minutos de concentración, 5 de descanso, repetir: un simple temporizador puede duplicar lo que haces.
+78§En una entrevista, el primer minuto es lo que más cuenta: puntual, mirar a los ojos, un saludo claro.
+79§Para manchas de sangre y la mayoría de comida, primero agua fría. El agua caliente puede fijarlas para siempre.
+80§Guarda una taza del agua de la pasta antes de escurrir. Un chorrito hace cualquier salsa más suave.
+81§Comprar con hambre hace que la gente compre más snacks. Come antes y lleva una lista.
+82§Abre Squzo y supera a tu versión de ayer.
+83§Haz que hoy cuente. Una misión basta para empezar.
+84§Grandes resultados mañana. Marca una misión ahora.
+85§Tus misiones te esperan en Squzo.
+86§No hace falta que te apetezca. Empieza la misión más fácil.
+87§Buena noticia: eso significa que mandas tú. Abre Squzo.
+88§Ese es todo el plan de hoy. Una pequeña victoria.
+89§La misión que evitas es la que te cambia.
+90§Usa los próximos dos minutos para una misión en vez de para hacer scroll.
+91§No te bajaste Squzo para ser del montón.
+92§Mira tus misiones y elige una para terminar ahora.
+93§No tiene que ser genial. Tiene que estar hecho.
+94§Muévete primero. La motivación llega después.
+95§Diez minutos al día son sesenta horas al año. Empieza los tuyos.
+96§Abre Squzo y marca el tono con una misión rápida.
+97§Una misión al día es todo lo que hace falta.
+98§Cada misión que terminas construye tu Mundo en Squzo.
+99§No el lunes. No mañana. Hoy.
+100§Ahora no mira nadie. Momento perfecto.
+101§Decisiones fáciles, vida difícil. Elige la misión.
+102§Nunca te sentirás listo al 100 %. Empieza igual.
+103§Tampoco los de quienes las consiguen. Una misión.
+104§Termina una misión y luego relájate sin culpa.
+105§Demuéstrate que iba en serio. Abre Squzo.
+106§Dos minutos de acción ganan a dos horas pensando.
+107§Haz hoy una cosa que tu yo del futuro te agradezca.
+108§Tus misiones son el plan. Ve a hacer una.
+109§Esta es más pequeña. Abre Squzo.
+110§El segundo mejor momento es ahora mismo.
+111§Cada página, cada vaso de agua, cada paso. Regístralo.
+112§Tu siguiente nivel está más cerca de lo que crees.
+113§Las rachas se ganan en los días aburridos.
+114§por lo que quieres ahora mismo. Primero una misión.
+115§La confianza se construye con promesas que te cumples a ti mismo.
+116§Deja el móvil después de una misión. Mira qué tal sienta.
+117§Tu yo de ayer puso el listón. Súbelo un poco.
+118§¿Qué tal van tus misiones? Abre Squzo y mira.
+119§Poco a poco se hace mucho. Sigue.
+120§Se construye con lo que haces hoy.
+121§Hasta una misión diminuta es más que nada.
+122§Termina una misión, gana monedas, mejora tu habitación.
+123§La mayoría abandona. Sé quien no lo hace.
+124§Luego vuelve y arrasa con una misión.
+125§Ese motivo sigue ahí. Abre Squzo.
+126§Estás a una misión de un día mejor.
+127§No toda la montaña. Solo el siguiente paso.
+128§Una misión mantiene viva tu racha. Son dos minutos.
+129§Se acerca la medianoche. Una misión pequeña la salva.
+130§Protégelos con una misión antes de dormir.
+131§Tu racha de {n} días está a salvo si terminas una misión hoy.
+132§Squzo no es para débiles. Demuéstrame que me equivoco.
+133§La mayoría abandona. ¿Eres la mayoría?
+134§Abre Squzo y empata el marcador.
+135§Dos minutos. Una misión. O sigue con el scroll, tú decides.
+136§Tus excusas se están haciendo más fuertes que tú.
+137§Todos quieren resultados. Pocos abren la app. Sé de los pocos.
+138§Tu yo del futuro está viendo esto. No le hagas quedar mal.
+139§Madrugar, meditación, lectura, una hora para una habilidad, entrenos, un proyecto propio el sábado y un repaso el domingo.
+140§Estudiante
+141§Clase, primero los deberes, bloques de estudio cortos con descansos, deporte y sueño suficiente para un cerebro que crece.
+142§Gimnasio y forma
+143§Entreno por la mañana, proteína en cada comida, movilidad y sueño en serio para recuperar.
+144§Proyecto propio
+145§Una hora al día para tu propio proyecto, aprender una habilidad de dinero y revisar cada semana lo que ganaste y gastaste.
+146§Calma y mindfulness
+147§Mañanas tranquilas, noches sin pantallas, tiempo al aire libre y diario para menos estrés.
+148§Búho nocturno
+149§Un comienzo más tarde que aun así protege 8 horas de sueño, con el trabajo de concentración por la tarde-noche, cuando estás más despierto.
+150§Subalansuota
+151§Moksleivis

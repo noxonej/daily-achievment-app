@@ -1,0 +1,762 @@
+[
+[
+"Useful fact of the day",
+"Naudingas dienos faktas",
+"components/today/Daily5.tsx"
+],
+[
+"Use it today: ",
+"Pritaikyk šiandien: ",
+"components/today/Daily5.tsx"
+],
+[
+"Your topics",
+"Tavo temos",
+"components/today/Daily5.tsx"
+],
+[
+"Pick up to {0} favourites: new lessons come from them first. Reviews still come from every topic.",
+"Pasirink iki ${FOCUS_MAX} mėgstamų temų: naujos pamokos pirmiausia bus iš jų. Kartojimai lieka iš visų temų.",
+"components/today/Daily5.tsx"
+],
+[
+"Topics",
+"Temos",
+"components/today/Daily5.tsx"
+],
+[
+"{0} of {1} known",
+"Moki ${r.known} iš ${r.total}",
+"components/today/Daily5.tsx"
+],
+[
+"Your topics and progress",
+"Tavo temos ir pažanga",
+"components/today/Daily5.tsx"
+],
+[
+"Discover",
+"Atradimai",
+"components/today/StatGroups.tsx"
+],
+[
+"€3 a day is about €1,100 a year. Small daily spends are the biggest hidden budget item for most people.",
+"3 € per dieną yra apie 1 100 € per metus. Smulkios kasdienės išlaidos daugeliui yra didžiausia nematoma biudžeto dalis.",
+"data/usefulFacts.ts"
+],
+[
+"Waiting 24 hours before buying something you want cuts most impulse buys: the urge usually fades by tomorrow.",
+"Palaukus 24 valandas prieš perkant tai, ko norisi, dauguma impulsyvių pirkinių atkrenta: noras dažniausiai praeina iki ryto.",
+"data/usefulFacts.ts"
+],
+[
+"Free trials turn into paid plans automatically. Set a phone reminder the day you sign up.",
+"Nemokami bandomieji laikotarpiai automatiškai tampa mokami. Užsiregistravęs iškart nusistatyk priminimą telefone.",
+"data/usefulFacts.ts"
+],
+[
+"Saving the same amount from 18 instead of 28 can leave you with about twice as much at 60, because of compounding.",
+"Taupant tą pačią sumą nuo 18, o ne nuo 28 metų, 60-ies gali turėti maždaug dvigubai daugiau dėl sudėtinių palūkanų.",
+"data/usefulFacts.ts"
+],
+[
+"A real bank will never ask for your PIN or full card details by phone, text or email.",
+"Tikras bankas niekada neprašys tavo PIN kodo ar visų kortelės duomenų telefonu, žinute ar el. paštu.",
+"data/usefulFacts.ts"
+],
+[
+"Many banking apps can round each card payment up and save the change. You barely notice it.",
+"Daug bankų programėlių gali suapvalinti kiekvieną mokėjimą kortele ir atidėti grąžą. Beveik nepajunti.",
+"data/usefulFacts.ts"
+],
+[
+"Keep receipts for bigger purchases: in the EU, goods have at least a 2-year legal guarantee.",
+"Saugok didesnių pirkinių čekius: ES prekėms galioja bent 2 metų teisinė garantija.",
+"data/usefulFacts.ts"
+],
+[
+"In the EU, most things bought online can be returned within 14 days, no reason needed.",
+"ES daugumą internetu pirktų prekių galima grąžinti per 14 dienų be jokios priežasties.",
+"data/usefulFacts.ts"
+],
+[
+"Paying with cash makes spending feel more real, so people tend to spend less than with a card.",
+"Mokant grynaisiais išlaidos jaučiasi tikresnės, todėl žmonės linkę išleisti mažiau nei kortele.",
+"data/usefulFacts.ts"
+],
+[
+"Testing yourself beats re-reading. Close the book and write what you remember: it sticks far better.",
+"Pasitikrinti save geriau nei perskaityti dar kartą. Užverk knygą ir užrašyk, ką prisimeni: įsimena daug geriau.",
+"data/usefulFacts.ts"
+],
+[
+"Studying 20 minutes on 3 days beats one hour in one go. Gaps make the brain work to remember.",
+"Mokytis po 20 minučių 3 dienas geriau nei valandą vienu kartu. Tarpai priverčia smegenis stengtis prisiminti.",
+"data/usefulFacts.ts"
+],
+[
+"Even a phone lying face down on the desk can pull at your attention. Another room works best.",
+"Net apverstas telefonas ant stalo gali blaškyti dėmesį. Geriausia, kai jis kitame kambaryje.",
+"data/usefulFacts.ts"
+],
+[
+"Multitasking is really fast switching, and every switch costs time and mistakes.",
+"Daryti kelis darbus vienu metu iš tikrųjų yra greitas perjungimas, o kiekvienas perjungimas kainuoja laiko ir klaidų.",
+"data/usefulFacts.ts"
+],
+[
+"A short walk helps people come up with more ideas than sitting still.",
+"Trumpas pasivaikščiojimas padeda sugalvoti daugiau idėjų nei sėdėjimas vietoje.",
+"data/usefulFacts.ts"
+],
+[
+"Explaining something to someone else is one of the fastest ways to learn it yourself.",
+"Paaiškinti ką nors kitam yra vienas greičiausių būdų tai išmokti pačiam.",
+"data/usefulFacts.ts"
+],
+[
+"Notes in your own words, by hand, are remembered better than copying slides word for word.",
+"Užrašai savais žodžiais, ranka, įsimenami geriau nei skaidrių perrašymas žodis į žodį.",
+"data/usefulFacts.ts"
+],
+[
+"Willpower gets tired over the day. Do your hardest task early and decide routines in advance.",
+"Valia per dieną pavargsta. Sunkiausią darbą daryk anksčiau, o rutiną nuspręsk iš anksto.",
+"data/usefulFacts.ts"
+],
+[
+"People remember how you made them feel much longer than what you said.",
+"Žmonės daug ilgiau prisimena, kaip jautėsi su tavimi, nei ką pasakei.",
+"data/usefulFacts.ts"
+],
+[
+"A bit of boredom is good for you: it is when the brain makes new connections and ideas.",
+"Truputis nuobodulio naudingas: būtent tada smegenys kuria naujus ryšius ir idėjas.",
+"data/usefulFacts.ts"
+],
+[
+"Screen eyes? Every 20 minutes, look at something 6 metres away for 20 seconds.",
+"Pavargo akys nuo ekrano? Kas 20 minučių 20 sekundžių pažiūrėk į ką nors už 6 metrų.",
+"data/usefulFacts.ts"
+],
+[
+"Teenagers need about 8–10 hours of sleep. Less than that hurts memory, mood and sport.",
+"Paaugliams reikia maždaug 8–10 valandų miego. Mažiau kenkia atminčiai, nuotaikai ir sportui.",
+"data/usefulFacts.ts"
+],
+[
+"Bright screens late at night push your sleep later. A 30-minute screen break before bed helps.",
+"Ryškūs ekranai vėlai vakare atitolina miegą. Padeda 30 minučių be ekrano prieš miegą.",
+"data/usefulFacts.ts"
+],
+[
+"Washing hands with soap for 20 seconds removes far more germs than a quick rinse.",
+"Plaunant rankas su muilu 20 sekundžių pašalinama daug daugiau mikrobų nei greitai nuskalavus.",
+"data/usefulFacts.ts"
+],
+[
+"Feeling tired or getting a headache in the afternoon is often just thirst. Try water first.",
+"Nuovargis ar galvos skausmas po pietų dažnai tėra troškulys. Pirma pabandyk atsigerti vandens.",
+"data/usefulFacts.ts"
+],
+[
+"A 10-minute walk after a meal helps your body handle the sugar from it.",
+"10 minučių pasivaikščiojimas po valgio padeda organizmui susitvarkyti su cukrumi iš maisto.",
+"data/usefulFacts.ts"
+],
+[
+"Daylight in the morning sets your body clock, so you feel sleepy at the right time at night.",
+"Dienos šviesa ryte nustato kūno laikrodį, todėl vakare užsimiega laiku.",
+"data/usefulFacts.ts"
+],
+[
+"For a small burn: cool running water for 20 minutes. No ice, butter or toothpaste.",
+"Mažam nudegimui: 20 minučių vėsus tekantis vanduo. Jokio ledo, sviesto ar dantų pastos.",
+"data/usefulFacts.ts"
+],
+[
+"112 is the emergency number in every EU country, and it works even without credit on your phone.",
+"112 yra pagalbos numeris visose ES šalyse ir veikia net be pinigų telefono sąskaitoje.",
+"data/usefulFacts.ts"
+],
+[
+"Eating some protein at breakfast (eggs, yoghurt, cottage cheese) keeps you full longer than a sweet one.",
+"Šiek tiek baltymų pusryčiams (kiaušiniai, jogurtas, varškė) ilgiau neleidžia išalkti nei saldūs pusryčiai.",
+"data/usefulFacts.ts"
+],
+[
+"Muscles grow on rest days, not during the workout. Rest is part of training.",
+"Raumenys auga poilsio dienomis, ne treniruotės metu. Poilsis yra treniruotės dalis.",
+"data/usefulFacts.ts"
+],
+[
+"Looking down at a phone puts a lot of extra load on your neck. Lift the phone to eye level.",
+"Žiūrint žemyn į telefoną kaklui tenka daug papildomo krūvio. Pakelk telefoną iki akių lygio.",
+"data/usefulFacts.ts"
+],
+[
+"You can get sunburnt on a cloudy day: most UV rays pass through clouds.",
+"Nudegti galima ir debesuotą dieną: dauguma UV spindulių praeina pro debesis.",
+"data/usefulFacts.ts"
+],
+[
+"Headphones above 60% volume for hours can slowly damage hearing for good. Keep it lower.",
+"Ausinės, kelias valandas grojančios virš 60 % garso, gali pamažu negrįžtamai pakenkti klausai. Laikyk tyliau.",
+"data/usefulFacts.ts"
+],
+[
+"Reusing one password everywhere means one leaked site can unlock all your accounts.",
+"Naudojant vieną slaptažodį visur, vienos svetainės nutekėjimas gali atrakinti visas tavo paskyras.",
+"data/usefulFacts.ts"
+],
+[
+"Before tapping a link in a message, long-press it to see the real address. Fake ones often have small typos.",
+"Prieš spausdamas nuorodą žinutėje, ilgai palaikyk ją ir pamatysi tikrą adresą. Netikri dažnai turi mažų klaidų.",
+"data/usefulFacts.ts"
+],
+[
+"Phone and app updates mostly fix security holes. Updating is one of the easiest ways to stay safe.",
+"Telefono ir programėlių atnaujinimai dažniausiai taiso saugumo spragas. Atnaujinti yra vienas lengviausių būdų būti saugiam.",
+"data/usefulFacts.ts"
+],
+[
+"On free public Wi-Fi, avoid logging into your bank. Use mobile data for anything important.",
+"Prisijungus prie nemokamo viešo Wi-Fi, nesijunk prie banko. Svarbiems dalykams naudok mobilius duomenis.",
+"data/usefulFacts.ts"
+],
+[
+"The 3-2-1 backup rule: 3 copies, on 2 different kinds of storage, 1 of them somewhere else.",
+"Atsarginių kopijų taisyklė 3-2-1: 3 kopijos, 2 skirtingose laikmenose, 1 iš jų kitoje vietoje.",
+"data/usefulFacts.ts"
+],
+[
+"Photos can store where they were taken. Turn off camera location before posting publicly.",
+"Nuotraukose gali būti išsaugota vieta, kur jos padarytos. Prieš skelbdamas viešai, išjunk kameros vietos nustatymą.",
+"data/usefulFacts.ts"
+],
+[
+"Phone batteries last longest kept between about 20% and 80%, and away from heat.",
+"Telefono baterija ilgiausiai tarnauja, kai įkrova laikoma maždaug tarp 20 % ir 80 %, toliau nuo karščio.",
+"data/usefulFacts.ts"
+],
+[
+"Ctrl+Z (undo), Ctrl+F (find) and Ctrl+Shift+T (reopen closed tab) save hours over a year.",
+"Ctrl+Z (atšaukti), Ctrl+F (ieškoti) ir Ctrl+Shift+T (atkurti uždarytą skirtuką) per metus sutaupo valandų.",
+"data/usefulFacts.ts"
+],
+[
+"AI chatbots can invent facts and sources that sound real. Check anything important somewhere else.",
+"Dirbtinio intelekto pokalbių robotai gali išgalvoti tikrai skambančius faktus ir šaltinius. Svarbius dalykus pasitikrink kitur.",
+"data/usefulFacts.ts"
+],
+[
+"Put your question or request in the first line of an email. Busy people may not read further.",
+"Savo klausimą ar prašymą rašyk pirmoje laiško eilutėje. Užimti žmonės gali neskaityti toliau.",
+"data/usefulFacts.ts"
+],
+[
+"Most replies come after a polite follow-up. No answer in a week? Send one short reminder.",
+"Dauguma atsakymų ateina po mandagaus priminimo. Nėra atsakymo per savaitę? Nusiųsk vieną trumpą priminimą.",
+"data/usefulFacts.ts"
+],
+[
+"Being on time and doing what you said are rare enough to make you stand out at any job.",
+"Būti laiku ir padaryti, ką pažadėjai, yra pakankamai retai, kad išsiskirtum bet kuriame darbe.",
+"data/usefulFacts.ts"
+],
+[
+"Recruiters often look at a CV for just a few seconds. Put your best thing at the top.",
+"Darbdaviai į CV dažnai žiūri vos kelias sekundes. Geriausią dalyką rašyk viršuje.",
+"data/usefulFacts.ts"
+],
+[
+"Asking for advice makes people like you more, not less. Most enjoy being asked.",
+"Prašant patarimo, žmonės tave mėgsta labiau, o ne mažiau. Daugumai patinka, kai jų klausia.",
+"data/usefulFacts.ts"
+],
+[
+"Beginners usually price too low. If everyone says yes instantly, your price is probably too cheap.",
+"Pradedantieji dažniausiai nustato per mažą kainą. Jei visi iškart sutinka, kaina tikriausiai per maža.",
+"data/usefulFacts.ts"
+],
+[
+"Using someone’s name when you thank them makes the thanks feel much more real.",
+"Pasakius žmogaus vardą, kai jam dėkoji, padėka atrodo daug nuoširdesnė.",
+"data/usefulFacts.ts"
+],
+[
+"The 80/20 rule: often a small part of the work (about 20%) brings most of the results. Find that part first.",
+"Taisyklė 80/20: dažnai maža darbo dalis (apie 20 %) duoda didžiąją dalį rezultatų. Pirma surask tą dalį.",
+"data/usefulFacts.ts"
+],
+[
+"Writing tomorrow’s top task tonight makes it much more likely you start it first thing.",
+"Vakare užsirašius rytojaus svarbiausią darbą, daug didesnė tikimybė, kad jį pradėsi iš pat ryto.",
+"data/usefulFacts.ts"
+],
+[
+"Thunder less than 30 seconds after lightning means the storm is close enough to be dangerous. Go inside.",
+"Jei griaustinis girdisi greičiau nei per 30 sekundžių po žaibo, audra pakankamai arti, kad būtų pavojinga. Eik vidun.",
+"data/usefulFacts.ts"
+],
+[
+"Ice on a lake needs to be at least about 10 cm thick to walk on safely, and it is thinner near reeds and streams.",
+"Kad ežero ledu būtų saugu vaikščioti, jis turi būti bent maždaug 10 cm storio, o prie nendrių ir upelių jis plonesnis.",
+"data/usefulFacts.ts"
+],
+[
+"Honey never really goes off. Its low water and high sugar stop germs growing.",
+"Medus beveik niekada negenda. Mažai vandens ir daug cukraus neleidžia daugintis mikrobams.",
+"data/usefulFacts.ts"
+],
+[
+"Bananas ripen other fruit faster: they give off a gas called ethylene. Keep them apart to make fruit last.",
+"Bananai pagreitina kitų vaisių nokimą: jie išskiria dujas etileną. Laikyk atskirai, kad vaisiai ilgiau išsilaikytų.",
+"data/usefulFacts.ts"
+],
+[
+"LED bulbs use about 80% less electricity than old bulbs and last many times longer.",
+"LED lemputės sunaudoja apie 80 % mažiau elektros nei senos lemputės ir tarnauja daug kartų ilgiau.",
+"data/usefulFacts.ts"
+],
+[
+"Chargers and TVs on standby still use a little power all day. A power strip switch stops it.",
+"Įkrovikliai ir televizoriai budėjimo režimu visą dieną naudoja šiek tiek elektros. Ilgintuvo jungiklis tai sustabdo.",
+"data/usefulFacts.ts"
+],
+[
+"A fridge works best at about 4 °C. Warmer lets bacteria grow faster.",
+"Šaldytuvas geriausiai veikia maždaug 4 °C temperatūroje. Šilčiau bakterijos dauginasi greičiau.",
+"data/usefulFacts.ts"
+],
+[
+"Salt melts ice because salty water freezes at a lower temperature than plain water.",
+"Druska tirpdo ledą, nes sūrus vanduo užšąla žemesnėje temperatūroje nei paprastas.",
+"data/usefulFacts.ts"
+],
+[
+"At night, the North Star stays almost still above north. Find the Big Dipper and follow its two end stars up.",
+"Naktį Šiaurinė žvaigždė beveik nejuda virš šiaurės. Surask Didžiuosius Grįžulo Ratus ir sek dvi galines žvaigždes į viršų.",
+"data/usefulFacts.ts"
+],
+[
+"Learning a second language at any age trains memory and attention, not just words.",
+"Mokantis antros kalbos bet kokio amžiaus treniruojama atmintis ir dėmesys, ne tik žodžiai.",
+"data/usefulFacts.ts"
+],
+[
+"About a third of Lithuania is covered by forest, and the share has been growing.",
+"Apie trečdalį Lietuvos dengia miškai, ir ši dalis auga.",
+"data/usefulFacts.ts"
+],
+[
+"Tap water in Lithuania comes from underground and is safe to drink, so bottled water is usually just extra cost.",
+"Vandentiekio vanduo Lietuvoje gaunamas iš požeminių šaltinių ir yra saugus gerti, todėl buteliuose dažniausiai tik papildoma išlaida.",
+"data/usefulFacts.ts"
+],
+[
+"Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+"Kleopatra gyveno arčiau Mėnulio nusileidimo laikų nei Didžiosios piramidės statybos.",
+"data/usefulFacts.ts"
+],
+[
+"Oxford University was already teaching before the Aztec city Tenochtitlan was founded (1325).",
+"Oksfordo universitete jau buvo mokoma prieš įkuriant actekų miestą Tenočtitlaną (1325 m.).",
+"data/usefulFacts.ts"
+],
+[
+"Vilnius University, founded in 1579, is one of the oldest universities in Central and Eastern Europe.",
+"Vilniaus universitetas, įkurtas 1579 m., yra vienas seniausių Vidurio ir Rytų Europoje.",
+"data/usefulFacts.ts"
+],
+[
+"Post-it notes, penicillin and microwaves were all discovered by accident while working on something else.",
+"Lipnieji lapeliai, penicilinas ir mikrobangų krosnelė buvo atrasti atsitiktinai, dirbant prie kitų dalykų.",
+"data/usefulFacts.ts"
+],
+[
+"Tie shoelaces with a double loop and they almost never come undone while you run.",
+"Raištelius suriš dviguba kilpa ir jie bėgant beveik niekada neatsiriš.",
+"data/usefulFacts.ts"
+],
+[
+"A sharp knife makes you cry less over onions: it crushes fewer cells, so less irritating gas escapes.",
+"Aštrus peilis pjaustant svogūnus mažiau ašarų: jis sutraiško mažiau ląstelių, todėl išsiskiria mažiau dirginančių dujų.",
+"data/usefulFacts.ts"
+],
+[
+"25 minutes of focus, 5 minutes of rest, repeat: a simple timer can double what you get done.",
+"25 minutės susikaupimo, 5 minutės poilsio, kartoti: paprastas laikmatis gali padvigubinti, kiek nuveiki.",
+"data/usefulFacts.ts"
+],
+[
+"In an interview, the first minute matters most: on time, eye contact, a clear hello.",
+"Pokalbyje dėl darbo svarbiausia pirma minutė: laiku, žiūrėk į akis, aiškiai pasisveikink.",
+"data/usefulFacts.ts"
+],
+[
+"Cold water first for blood and most food stains. Hot water can set them for good.",
+"Kraujo ir daugumos maisto dėmių pirma imk šaltą vandenį. Karštas gali jas užfiksuoti visam laikui.",
+"data/usefulFacts.ts"
+],
+[
+"Save a cup of pasta water before draining. A splash makes any sauce smoother.",
+"Prieš nupildamas makaronus, pasilik puodelį vandens. Šlakelis bet kokį padažą padaro švelnesnį.",
+"data/usefulFacts.ts"
+],
+[
+"Shopping hungry makes people buy more snacks. Eat first, bring a list.",
+"Apsipirkinėjant alkanam perkama daugiau užkandžių. Pirma pavalgyk, pasiimk sąrašą.",
+"data/usefulFacts.ts"
+],
+[
+"Open Squzo and beat yesterday’s version of you.",
+"",
+"lib/motivation.ts"
+],
+[
+"Make today count. One quest is enough to start.",
+"",
+"lib/motivation.ts"
+],
+[
+"Big results tomorrow. Tick off one quest now.",
+"",
+"lib/motivation.ts"
+],
+[
+"Your quests are waiting in Squzo.",
+"",
+"lib/motivation.ts"
+],
+[
+"You don’t have to feel like it. Just start the easiest quest.",
+"",
+"lib/motivation.ts"
+],
+[
+"Good news: that means you’re in charge. Open Squzo.",
+"",
+"lib/motivation.ts"
+],
+[
+"That’s the whole plan for today. One small win.",
+"",
+"lib/motivation.ts"
+],
+[
+"The quest you’re avoiding is the one that changes you.",
+"",
+"lib/motivation.ts"
+],
+[
+"Use the next two minutes for a quest instead of a scroll.",
+"",
+"lib/motivation.ts"
+],
+[
+"You didn’t download Squzo to be average.",
+"",
+"lib/motivation.ts"
+],
+[
+"Check your quests and pick one to finish now.",
+"",
+"lib/motivation.ts"
+],
+[
+"It doesn’t have to be great. It has to be done.",
+"",
+"lib/motivation.ts"
+],
+[
+"Move first. The motivation shows up after.",
+"",
+"lib/motivation.ts"
+],
+[
+"Ten minutes a day is sixty hours a year. Start yours.",
+"",
+"lib/motivation.ts"
+],
+[
+"Open Squzo and set the tone with one quick quest.",
+"",
+"lib/motivation.ts"
+],
+[
+"One quest a day is all it takes.",
+"",
+"lib/motivation.ts"
+],
+[
+"Every quest you finish builds your World in Squzo.",
+"",
+"lib/motivation.ts"
+],
+[
+"Not Monday. Not tomorrow. Today.",
+"",
+"lib/motivation.ts"
+],
+[
+"Nobody is watching right now. Perfect time.",
+"",
+"lib/motivation.ts"
+],
+[
+"Easy choices, hard life. Pick the quest.",
+"",
+"lib/motivation.ts"
+],
+[
+"You will never feel 100% ready. Start anyway.",
+"",
+"lib/motivation.ts"
+],
+[
+"Neither do the people reaching theirs. One quest.",
+"",
+"lib/motivation.ts"
+],
+[
+"Finish a quest, then relax without the guilt.",
+"",
+"lib/motivation.ts"
+],
+[
+"Show yourself you meant it. Open Squzo.",
+"",
+"lib/motivation.ts"
+],
+[
+"Two minutes of action beats two hours of thinking.",
+"",
+"lib/motivation.ts"
+],
+[
+"Do one thing today your future self will thank you for.",
+"",
+"lib/motivation.ts"
+],
+[
+"Your quests are the plan. Go do one.",
+"",
+"lib/motivation.ts"
+],
+[
+"This one is smaller. Open Squzo.",
+"",
+"lib/motivation.ts"
+],
+[
+"The second best time is right now.",
+"",
+"lib/motivation.ts"
+],
+[
+"Every page, every glass of water, every step. Log it.",
+"",
+"lib/motivation.ts"
+],
+[
+"Your next level is closer than you think.",
+"",
+"lib/motivation.ts"
+],
+[
+"Boring days are where streaks are won.",
+"",
+"lib/motivation.ts"
+],
+[
+"for what you want right now. One quest first.",
+"",
+"lib/motivation.ts"
+],
+[
+"Confidence is built from promises you keep to yourself.",
+"",
+"lib/motivation.ts"
+],
+[
+"Put the phone down after one quest. See how it feels.",
+"",
+"lib/motivation.ts"
+],
+[
+"Yesterday’s you set the bar. Raise it a little.",
+"",
+"lib/motivation.ts"
+],
+[
+"How are your quests going? Open Squzo and see.",
+"",
+"lib/motivation.ts"
+],
+[
+"A little becomes a lot. Keep going.",
+"",
+"lib/motivation.ts"
+],
+[
+"They’re built from what you do today.",
+"",
+"lib/motivation.ts"
+],
+[
+"Even a tiny quest is more than nothing.",
+"",
+"lib/motivation.ts"
+],
+[
+"Finish a quest, earn coins, upgrade your room.",
+"",
+"lib/motivation.ts"
+],
+[
+"Most people quit. Be the one who doesn’t.",
+"",
+"lib/motivation.ts"
+],
+[
+"Then come back and crush one quest.",
+"",
+"lib/motivation.ts"
+],
+[
+"That reason is still there. Open Squzo.",
+"",
+"lib/motivation.ts"
+],
+[
+"You’re one quest away from a better day.",
+"",
+"lib/motivation.ts"
+],
+[
+"Not the whole mountain. Just the next step.",
+"",
+"lib/motivation.ts"
+],
+[
+"One quest keeps your streak alive. It takes two minutes.",
+"",
+"lib/motivation.ts"
+],
+[
+"Midnight is coming. One small quest saves it.",
+"",
+"lib/motivation.ts"
+],
+[
+"Protect them with one quest before bed.",
+"",
+"lib/motivation.ts"
+],
+[
+"Your {n}-day streak is safe if you finish one quest today.",
+"",
+"lib/motivation.ts"
+],
+[
+"Squzo isn’t for the weak. Prove me wrong.",
+"",
+"lib/motivation.ts"
+],
+[
+"Most people quit. Are you most people?",
+"",
+"lib/motivation.ts"
+],
+[
+"Open Squzo and even the score.",
+"",
+"lib/motivation.ts"
+],
+[
+"Two minutes. One quest. Or keep scrolling, your call.",
+"",
+"lib/motivation.ts"
+],
+[
+"Your excuses are getting stronger than you.",
+"",
+"lib/motivation.ts"
+],
+[
+"Everyone wants results. Few open the app. Be one of the few.",
+"",
+"lib/motivation.ts"
+],
+[
+"Your future self is watching this one. Don’t embarrass them.",
+"",
+"lib/motivation.ts"
+],
+[
+"Early mornings, meditation, reading, an hour on a skill, workouts, a Saturday side project and a Sunday review.",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Student",
+"",
+"lib/weekPlan.ts"
+],
+[
+"School, homework first, short study blocks with breaks, sport and enough sleep for a growing brain.",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Gym & fitness",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Morning training, protein at every meal, mobility work and serious sleep for recovery.",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Side hustle",
+"",
+"lib/weekPlan.ts"
+],
+[
+"A daily hour on your own project, learning a money skill and a weekly check of what you earned and spent.",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Calm & mindful",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Slow mornings, screen-free evenings, time outside and journaling for less stress.",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Night owl",
+"",
+"lib/weekPlan.ts"
+],
+[
+"A later start that still protects 8 hours of sleep, with focus work in the evening when you feel sharpest.",
+"",
+"lib/weekPlan.ts"
+],
+[
+"Subalansuota",
+"Ankstyvi rytai, meditacija, skaitymas, valanda įgūdžiui, treniruotės, šeštadienio savas projektas ir sekmadienio apžvalga.",
+"lib/weekPlan.ts"
+],
+[
+"Moksleivis",
+"Mokykla, pirmiausia namų darbai, trumpi mokymosi blokai su pertraukomis, sportas ir pakankamai miego augančioms smegenims.",
+"lib/weekPlan.ts"
+]
+]

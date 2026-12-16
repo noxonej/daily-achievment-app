@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { addDaysToKey, todayKey } from '../../lib/date';
-import { L, Lf, L2, isLt } from '../../lib/lang';
+import { L, Lf, L2 } from '../../lib/lang';
 import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, FOCUS_MAX, PERFECT_BONUS, TOPIC_NAME, cleanFocus, daily5Coins, factOfDay, isPerfect, lessonUse, newToday, optionOrder, pickDaily5, quizLesson, quizQuestion, quizStreak, topicProgress } from '../../lib/daily5';
 import type { DiscoverCat } from '../../data/discover';
 import { CAT_INFO } from '../../data/discover';
@@ -90,9 +90,9 @@ export function FactOfDay({ open: startOpen = false }: { open?: boolean }) {
     <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="daily5-fact w-full rounded-2xl px-4 py-3 text-left">
       <span className="flex items-center gap-2 text-[11px] font-bold">
         <span className="text-amber-200">💡 {L('Useful fact of the day', 'Naudingas dienos faktas')}</span>
-        <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-slate-300">{topic[isLt() ? 1 : 0]}</span>
+        <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-slate-300">{L(topic[0], topic[1])}</span>
       </span>
-      <span className={`mt-1 block text-[13.5px] leading-snug text-slate-100 ${open ? '' : 'line-clamp-2'}`}>{fact.text[isLt() ? 1 : 0]}</span>
+      <span className={`mt-1 block text-[13.5px] leading-snug text-slate-100 ${open ? '' : 'line-clamp-2'}`}>{L(fact.text[0], fact.text[1])}</span>
     </button>
   );
 }
@@ -121,15 +121,13 @@ function Daily5Topics({ onBack }: { onBack: () => void }) {
     <div className="space-y-3">
       <p className="font-display text-lg font-bold text-white">{L('Your topics', 'Tavo temos')}</p>
       <p className="text-[12px] text-slate-400">
-        {L(
-          `Pick up to ${FOCUS_MAX} favourites: new lessons come from them first. Reviews still come from every topic.`,
-          `Pasirink iki ${FOCUS_MAX} mėgstamų temų: naujos pamokos pirmiausia bus iš jų. Kartojimai lieka iš visų temų.`,
-        )}
+        {Lf(`Pick up to ${FOCUS_MAX} favourites: new lessons come from them first. Reviews still come from every topic.`, `Pasirink iki ${FOCUS_MAX} mėgstamų temų: naujos pamokos pirmiausia bus iš jų. Kartojimai lieka iš visų temų.`, 'Pick up to {0} favourites: new lessons come from them first. Reviews still come from every topic.', [FOCUS_MAX])}
       </p>
       <div className="grid gap-2" role="group" aria-label={L('Topics', 'Temos')}>
         {rows.map((r) => {
           const on = focus.includes(r.cat);
-          const name = TOPIC_NAME[r.cat]?.[isLt() ? 1 : 0] ?? r.cat;
+          const tn = TOPIC_NAME[r.cat];
+          const name = tn ? L(tn[0], tn[1]) : r.cat;
           return (
             <button
               key={r.cat}
@@ -143,7 +141,7 @@ function Daily5Topics({ onBack }: { onBack: () => void }) {
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-[14px] font-semibold text-white">{name}</span>
                   <span className="text-[11px] tabular-nums text-slate-400">
-                    {L(`${r.known} of ${r.total} known`, `Moki ${r.known} iš ${r.total}`)}
+                    {Lf(`${r.known} of ${r.total} known`, `Moki ${r.known} iš ${r.total}`, '{0} of {1} known', [r.known, r.total])}
                   </span>
                 </span>
                 <span className="daily5-topic__bar" aria-hidden="true">

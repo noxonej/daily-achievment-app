@@ -1,0 +1,152 @@
+0§Info utile du jour
+1§À appliquer aujourd’hui : 
+2§Tes thèmes
+3§Choisis jusqu’à {0} favoris : les nouvelles leçons viennent d’abord de là. Les révisions viennent toujours de tous les thèmes.
+4§Thèmes
+5§{0} sur {1} connus
+6§Tes thèmes et ta progression
+7§Découverte
+8§3 € par jour, c’est environ 1 100 € par an. Les petites dépenses quotidiennes sont le plus gros poste caché du budget pour la plupart des gens.
+9§Attendre 24 heures avant d’acheter un truc qui te fait envie élimine la plupart des achats impulsifs : l’envie passe généralement le lendemain.
+10§Les essais gratuits deviennent automatiquement payants. Mets un rappel sur ton téléphone le jour de l’inscription.
+11§Épargner la même somme dès 18 ans plutôt que 28 peut te laisser environ deux fois plus à 60 ans, grâce aux intérêts composés.
+12§Une vraie banque ne te demandera jamais ton code PIN ni toutes les infos de ta carte par téléphone, SMS ou e-mail.
+13§Beaucoup d’applis bancaires peuvent arrondir chaque paiement par carte et épargner la monnaie. Tu le remarques à peine.
+14§Garde les tickets des gros achats : dans l’UE, les produits ont au moins 2 ans de garantie légale.
+15§Dans l’UE, la plupart des achats en ligne peuvent être retournés sous 14 jours, sans justification.
+16§Payer en espèces rend la dépense plus réelle, donc les gens dépensent souvent moins qu’avec une carte.
+17§Se tester bat la relecture. Ferme le livre et écris ce dont tu te souviens : ça reste bien mieux.
+18§Réviser 20 minutes sur 3 jours vaut mieux qu’une heure d’un coup. Les pauses obligent le cerveau à se souvenir.
+19§Même un téléphone retourné sur le bureau peut attirer ton attention. Une autre pièce, c’est l’idéal.
+20§Le multitâche, c’est en fait passer très vite d’une tâche à l’autre, et chaque passage coûte du temps et des erreurs.
+21§Une courte marche aide à trouver plus d’idées que rester assis.
+22§Expliquer quelque chose à quelqu’un est l’un des moyens les plus rapides de l’apprendre soi-même.
+23§Des notes avec tes propres mots, à la main, se retiennent mieux que des diapos recopiées mot pour mot.
+24§La volonté s’épuise au fil de la journée. Fais la tâche la plus dure tôt et décide tes routines à l’avance.
+25§Les gens se souviennent bien plus longtemps de ce que tu leur as fait ressentir que de ce que tu as dit.
+26§Un peu d’ennui fait du bien : c’est là que le cerveau crée de nouvelles connexions et idées.
+27§Les yeux fatigués par l’écran ? Toutes les 20 minutes, regarde quelque chose à 6 mètres pendant 20 secondes.
+28§Les ados ont besoin d’environ 8–10 heures de sommeil. Moins, ça nuit à la mémoire, à l’humeur et au sport.
+29§Les écrans lumineux tard le soir décalent ton sommeil. Une pause écran de 30 minutes avant de dormir aide.
+30§Se laver les mains au savon pendant 20 secondes enlève bien plus de microbes qu’un rinçage rapide.
+31§La fatigue ou le mal de tête l’après-midi, c’est souvent juste la soif. Essaie d’abord de l’eau.
+32§Une marche de 10 minutes après un repas aide ton corps à gérer le sucre du repas.
+33§La lumière du jour le matin règle ton horloge interne, pour avoir sommeil au bon moment le soir.
+34§Pour une petite brûlure : eau fraîche courante pendant 20 minutes. Pas de glace, de beurre ni de dentifrice.
+35§Le 112 est le numéro d’urgence dans tous les pays de l’UE, et il marche même sans crédit sur ton téléphone.
+36§Manger un peu de protéines au petit-déj (œufs, yaourt, fromage blanc) cale plus longtemps qu’un petit-déj sucré.
+37§Les muscles grandissent les jours de repos, pas pendant la séance. Le repos fait partie de l’entraînement.
+38§Regarder son téléphone tête baissée met beaucoup de poids sur la nuque. Lève le téléphone à hauteur des yeux.
+39§On peut attraper un coup de soleil par temps nuageux : la plupart des UV traversent les nuages.
+40§Des écouteurs au-dessus de 60 % de volume pendant des heures peuvent abîmer l’ouïe définitivement, petit à petit. Baisse le son.
+41§Utiliser le même mot de passe partout, c’est risquer qu’une seule fuite ouvre tous tes comptes.
+42§Avant de toucher un lien dans un message, appuie longuement pour voir la vraie adresse. Les faux ont souvent de petites fautes.
+43§Les mises à jour du téléphone et des applis corrigent surtout des failles de sécurité. Mettre à jour, c’est l’un des moyens les plus simples de rester protégé.
+44§Sur un Wi-Fi public gratuit, évite de te connecter à ta banque. Utilise tes données mobiles pour les choses importantes.
+45§La règle de sauvegarde 3-2-1 : 3 copies, sur 2 types de supports, dont 1 ailleurs.
+46§Les photos peuvent enregistrer où elles ont été prises. Désactive la localisation de l’appareil photo avant de publier.
+47§Les batteries de téléphone durent plus longtemps entre environ 20 % et 80 %, et loin de la chaleur.
+48§Ctrl+Z (annuler), Ctrl+F (chercher) et Ctrl+Maj+T (rouvrir un onglet fermé) font gagner des heures sur un an.
+49§Les chatbots d’IA peuvent inventer des faits et des sources qui ont l’air vrais. Vérifie ailleurs tout ce qui est important.
+50§Mets ta question ou ta demande dans la première ligne d’un e-mail. Les gens occupés risquent de ne pas lire plus loin.
+51§La plupart des réponses arrivent après une relance polie. Pas de réponse en une semaine ? Envoie un petit rappel.
+52§Être à l’heure et faire ce que tu as dit, c’est assez rare pour te démarquer dans n’importe quel boulot.
+53§Les recruteurs regardent souvent un CV quelques secondes seulement. Mets ton point fort en haut.
+54§Demander conseil rend plus sympathique, pas moins. La plupart des gens aiment qu’on leur demande.
+55§Les débutants fixent souvent des prix trop bas. Si tout le monde dit oui tout de suite, ton prix est sûrement trop bas.
+56§Dire le prénom de quelqu’un en le remerciant rend le merci beaucoup plus sincère.
+57§La règle des 80/20 : souvent, une petite partie du travail (environ 20 %) apporte la majorité des résultats. Trouve cette partie en premier.
+58§Écrire ce soir la tâche principale de demain rend bien plus probable que tu la commences en premier.
+59§Un tonnerre moins de 30 secondes après l’éclair veut dire que l’orage est assez proche pour être dangereux. Rentre.
+60§La glace d’un lac doit faire au moins environ 10 cm d’épaisseur pour marcher dessus sans danger, et elle est plus fine près des roseaux et des ruisseaux.
+61§Le miel ne se gâte pratiquement jamais. Peu d’eau et beaucoup de sucre empêchent les microbes de pousser.
+62§Les bananes font mûrir les autres fruits plus vite : elles dégagent un gaz appelé éthylène. Range-les à part pour que les fruits durent.
+63§Les ampoules LED consomment environ 80 % d’électricité en moins que les anciennes et durent bien plus longtemps.
+64§Chargeurs et télés en veille consomment un peu toute la journée. L’interrupteur d’une multiprise règle ça.
+65§Un frigo marche le mieux à environ 4 °C. Plus chaud, les bactéries poussent plus vite.
+66§Le sel fait fondre la glace parce que l’eau salée gèle à une température plus basse que l’eau normale.
+67§La nuit, l’étoile Polaire reste presque immobile au nord. Trouve la Grande Ourse et suis ses deux étoiles du bout vers le haut.
+68§Apprendre une deuxième langue à tout âge entraîne la mémoire et l’attention, pas seulement le vocabulaire.
+69§Environ un tiers de la Lituanie est couvert de forêts, et cette part augmente.
+70§L’eau du robinet en Lituanie vient du sous-sol et elle est potable, donc l’eau en bouteille est souvent une dépense en trop.
+71§Cléopâtre a vécu plus près dans le temps des premiers pas sur la Lune que de la construction de la Grande Pyramide.
+72§L’université d’Oxford donnait déjà des cours avant la fondation de la ville aztèque de Tenochtitlan (1325).
+73§L’université de Vilnius, fondée en 1579, est l’une des plus anciennes d’Europe centrale et orientale.
+74§Les Post-it, la pénicilline et le micro-ondes ont tous été découverts par hasard, en travaillant sur autre chose.
+75§Fais un double nœud à tes lacets et ils ne se défont presque jamais quand tu cours.
+76§Avec un couteau bien aiguisé, on pleure moins avec les oignons : il écrase moins de cellules, donc moins de gaz irritant s’échappe.
+77§25 minutes de concentration, 5 de pause, et on recommence : un simple minuteur peut doubler ce que tu fais.
+78§En entretien, la première minute compte le plus : être à l’heure, regarder dans les yeux, un bonjour clair.
+79§Pour le sang et la plupart des taches de nourriture, d’abord de l’eau froide. L’eau chaude peut les fixer pour de bon.
+80§Garde une tasse d’eau de cuisson des pâtes avant d’égoutter. Un trait rend n’importe quelle sauce plus onctueuse.
+81§Faire les courses le ventre vide fait acheter plus de snacks. Mange avant et prends une liste.
+82§Ouvre Squzo et bats la version de toi d’hier.
+83§Fais compter aujourd’hui. Une quête suffit pour commencer.
+84§De grands résultats demain. Coche une quête maintenant.
+85§Tes quêtes t’attendent dans Squzo.
+86§Pas besoin d’en avoir envie. Commence juste la quête la plus facile.
+87§Bonne nouvelle : ça veut dire que c’est toi qui décides. Ouvre Squzo.
+88§C’est tout le plan d’aujourd’hui. Une petite victoire.
+89§La quête que tu évites, c’est celle qui te change.
+90§Utilise les deux prochaines minutes pour une quête plutôt que pour scroller.
+91§Tu n’as pas téléchargé Squzo pour être moyen.
+92§Regarde tes quêtes et choisis-en une à finir maintenant.
+93§Ça n’a pas besoin d’être génial. Ça doit être fait.
+94§Bouge d’abord. La motivation arrive après.
+95§Dix minutes par jour, c’est soixante heures par an. Commence les tiennes.
+96§Ouvre Squzo et donne le ton avec une quête rapide.
+97§Une quête par jour, c’est tout ce qu’il faut.
+98§Chaque quête terminée construit ton Monde dans Squzo.
+99§Pas lundi. Pas demain. Aujourd’hui.
+100§Personne ne regarde, là. Moment parfait.
+101§Choix faciles, vie difficile. Choisis la quête.
+102§Tu ne te sentiras jamais prêt à 100 %. Commence quand même.
+103§Ni ceux de ceux qui atteignent les leurs. Une quête.
+104§Termine une quête, puis détends-toi sans culpabiliser.
+105§Montre-toi que tu étais sérieux. Ouvre Squzo.
+106§Deux minutes d’action valent mieux que deux heures de réflexion.
+107§Fais aujourd’hui une chose dont ton futur toi te remerciera.
+108§Tes quêtes sont le plan. Va en faire une.
+109§Celle-ci est plus petite. Ouvre Squzo.
+110§Le deuxième meilleur moment, c’est maintenant.
+111§Chaque page, chaque verre d’eau, chaque pas. Note-le.
+112§Ton prochain niveau est plus proche que tu ne crois.
+113§C’est les jours ennuyeux qu’on gagne les séries.
+114§contre ce que tu veux tout de suite. D’abord une quête.
+115§La confiance se construit avec les promesses que tu te tiens.
+116§Pose le téléphone après une quête. Vois l’effet que ça fait.
+117§Ton toi d’hier a placé la barre. Monte-la un peu.
+118§Comment vont tes quêtes ? Ouvre Squzo et regarde.
+119§Un peu devient beaucoup. Continue.
+120§Il se construit avec ce que tu fais aujourd’hui.
+121§Même une toute petite quête vaut mieux que rien.
+122§Termine une quête, gagne des pièces, améliore ta chambre.
+123§La plupart abandonnent. Sois celui qui ne lâche pas.
+124§Puis reviens et écrase une quête.
+125§Cette raison est toujours là. Ouvre Squzo.
+126§Tu es à une quête d’une meilleure journée.
+127§Pas toute la montagne. Juste la prochaine étape.
+128§Une quête garde ta série en vie. Ça prend deux minutes.
+129§Minuit approche. Une petite quête la sauve.
+130§Protège-les avec une quête avant de dormir.
+131§Ta série de {n} jours est sauve si tu termines une quête aujourd’hui.
+132§Squzo n’est pas pour les faibles. Prouve-moi que j’ai tort.
+133§La plupart abandonnent. Tu fais partie de la plupart ?
+134§Ouvre Squzo et égalise.
+135§Deux minutes. Une quête. Ou continue de scroller, à toi de voir.
+136§Tes excuses deviennent plus fortes que toi.
+137§Tout le monde veut des résultats. Peu ouvrent l’appli. Sois parmi eux.
+138§Ton futur toi regarde ce moment. Ne lui fais pas honte.
+139§Lever tôt, méditation, lecture, une heure pour une compétence, entraînements, un projet perso le samedi et un bilan le dimanche.
+140§Élève
+141§École, devoirs d’abord, courts blocs d’étude avec pauses, sport et assez de sommeil pour un cerveau en croissance.
+142§Salle et forme
+143§Entraînement le matin, protéines à chaque repas, mobilité et vrai sommeil pour récupérer.
+144§Projet perso
+145§Une heure par jour sur ton propre projet, apprendre une compétence d’argent et vérifier chaque semaine ce que tu as gagné et dépensé.
+146§Calme et pleine conscience
+147§Matinées tranquilles, soirées sans écrans, temps dehors et journal pour moins de stress.
+148§Oiseau de nuit
+149§Un départ plus tard qui protège quand même 8 heures de sommeil, avec le travail de concentration le soir, quand tu es le plus vif.
+150§Subalansuota
+151§Moksleivis
