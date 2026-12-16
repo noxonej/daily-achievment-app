@@ -7,7 +7,7 @@ import { avatarPixels } from './PixelAvatar';
 import { useBackToClose } from '../lib/backstack';
 import { rollChestBoost } from '../lib/boosts';
 import type { BoostKind } from '../lib/types';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { useApp } from '../store/AppContext';
 import { ownership } from '../store/reducer';
 import type { AvatarSlot, Character } from '../lib/types';
@@ -640,10 +640,9 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
               : item
               ? `New ${AVATAR_SLOTS.find((s) => s.id === item.slot)?.label.toLowerCase()} added to your wardrobe`
               : boostWon
-                ? L(
-                    `Saved in your boosts. Switch it on from Today when you want ${boostWon === 'xp' ? 'double XP' : 'double coins'} for 24 hours.`,
-                    `Išsaugota tavo stiprintuvuose. Įjunk jį Šiandien skiltyje, kai norėsi ${boostWon === 'xp' ? 'dvigubos XP' : 'dvigubų monetų'} 24 valandoms.`,
-                  )
+                ? boostWon === 'xp'
+                  ? L('Saved in your boosts. Switch it on from Today when you want double XP for 24 hours.', 'Išsaugota tavo stiprintuvuose. Įjunk jį Šiandien skiltyje, kai norėsi dvigubos XP 24 valandoms.')
+                  : L('Saved in your boosts. Switch it on from Today when you want double coins for 24 hours.', 'Išsaugota tavo stiprintuvuose. Įjunk jį Šiandien skiltyje, kai norėsi dvigubų monetų 24 valandoms.')
               : prize === 'skip'
                 ? L('Skip one daily quest on a busy day without losing your streak. Use it from the Today screen.', 'Užimtą dieną praleisk vieną dienos užduotį neprarasdamas serijos. Naudok Šiandien ekrane.')
                 : L('You\'ve collected everything a chest can give!', 'Surinkai viską, ką gali duoti skrynia!')}
@@ -681,7 +680,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
                 }}
                 className="rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-bold px-5 py-3"
               >
-                {L(`Open next (${remaining})`, `Atidaryti kitą (${remaining})`)}
+                {Lf(`Open next (${remaining})`, `Atidaryti kitą (${remaining})`, 'Open next ({0})', [remaining])}
               </button>
             ) : (
               <button onClick={onClose} className="rounded-2xl bg-white/10 border border-white/10 text-white font-semibold px-5 py-3">

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { addDaysToKey, todayKey } from '../../lib/date';
-import { L, isLt } from '../../lib/lang';
+import { L, Lf, L2, isLt } from '../../lib/lang';
 import { COINS_FINISH, COINS_PER_RIGHT, DAILY5_COUNT, FOCUS_MAX, PERFECT_BONUS, TOPIC_NAME, cleanFocus, daily5Coins, factOfDay, isPerfect, lessonUse, newToday, optionOrder, pickDaily5, quizLesson, quizQuestion, quizStreak, topicProgress } from '../../lib/daily5';
 import type { DiscoverCat } from '../../data/discover';
 import { CAT_INFO } from '../../data/discover';
@@ -44,17 +44,17 @@ export function Daily5Card() {
           <span className="block font-semibold text-white">{L('Daily 5', 'Dienos 5')}</span>
           <span className="block text-xs text-slate-400">
             {done
-              ? L(`${right} of ${ids.length} right · see you tomorrow`, `Teisingai ${right} iš ${ids.length} · iki rytojaus`)
+              ? Lf(`${right} of ${ids.length} right · see you tomorrow`, `Teisingai ${right} iš ${ids.length} · iki rytojaus`, '{0} of {1} right · see you tomorrow', [right, ids.length])
               : answers.length
-                ? L(`${answers.length} of ${ids.length} answered`, `Atsakyta ${answers.length} iš ${ids.length}`)
-                : L(`Short lesson, then ${ids.length} questions · 3–5 min · up to ${ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS} coins`, `Trumpa pamoka, tada ${ids.length} klausimai · 3–5 min · iki ${ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS} monetų`)}
+                ? Lf(`${answers.length} of ${ids.length} answered`, `Atsakyta ${answers.length} iš ${ids.length}`, '{0} of {1} answered', [answers.length, ids.length])
+                : Lf(`Short lesson, then ${ids.length} questions · 3–5 min · up to ${ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS} coins`, `Trumpa pamoka, tada ${ids.length} klausimai · 3–5 min · iki ${ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS} monetų`, 'Short lesson, then {0} questions · 3–5 min · up to {1} coins', [ids.length, ids.length * COINS_PER_RIGHT + COINS_FINISH + PERFECT_BONUS])}
           </span>
           {ready.length > 0 ? (
             <span className="block text-[11px] font-bold text-amber-300">🎁 {L('A rare streak prize is ready to collect!', 'Laukia retas serijos prizas!')}</span>
           ) : (
             next && (
               <span className="block text-[11px] text-violet-200/80">
-                🎁 {L(`${toNext} more ${toNext === 1 ? 'day' : 'days'} to: ${next.name[0]}`, `Dar ${toNext} d. iki: ${next.name[1]}`)}
+                🎁 {Lf(`${toNext} more ${toNext === 1 ? 'day' : 'days'} to: ${next.name[0]}`, `Dar ${toNext} d. iki: ${next.name[1]}`, '{0} more {0|day|days} to: {1}', [toNext, next.name[0]])}
               </span>
             )
           )}
@@ -193,7 +193,7 @@ function LessonPoints({ id }: { id: string }) {
 function TopicChip({ id }: { id: string }) {
   const d = quizLesson(id);
   const topic = d ? TOPIC_NAME[d.cat] : undefined;
-  return topic ? <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-slate-300">{topic[isLt() ? 1 : 0]}</span> : null;
+  return topic ? <span className="rounded-full bg-white/[0.06] px-2 py-0.5 text-slate-300">{L2(topic)}</span> : null;
 }
 
 /**
@@ -214,10 +214,7 @@ function Daily5Lessons({ ids, onTopics }: { ids: string[]; onTopics: () => void 
         <div className="flex"><TopicsButton onClick={onTopics} /></div>
         <p className="font-display text-lg font-bold text-white">{L('Review day', 'Kartojimo diena')}</p>
         <p className="text-sm text-slate-300">
-          {L(
-            `All ${ids.length} questions are things you learned before, so there's no lesson today. Answer from memory: that's what makes it stick.`,
-            `Visi ${ids.length} klausimai apie tai, ką jau mokeisi, todėl šiandien pamokos nėra. Atsakyk iš atminties: taip geriausiai įsimeni.`,
-          )}
+          {Lf(`All ${ids.length} questions are things you learned before, so there's no lesson today. Answer from memory: that's what makes it stick.`, `Visi ${ids.length} klausimai apie tai, ką jau mokeisi, todėl šiandien pamokos nėra. Atsakyk iš atminties: taip geriausiai įsimeni.`, 'All {0} questions are things you learned before, so there\'s no lesson today. Answer from memory: that\'s what makes it stick.', [ids.length])}
         </p>
         <button onClick={start} className="verify-primary">
           {L('Start the quiz', 'Pradėti')} <Icon name="›" size={18} />
@@ -241,10 +238,7 @@ function Daily5Lessons({ ids, onTopics }: { ids: string[]; onTopics: () => void 
       <UseIt id={id} />
       <p className="text-[12px] text-slate-400">
         {last
-          ? L(
-              `Read it well: the lessons hide when the quiz starts.${reviews ? ` ${reviews} of the ${ids.length} questions are reviews from earlier days.` : ''} You can look at them again after you answer.`,
-              `Įsidėmėk: pradėjus klausimus pamokos pasislepia.${reviews ? ` ${reviews} iš ${ids.length} klausimų yra kartojimas.` : ''} Pamokas pamatysi vėl, kai atsakysi.`,
-            )
+          ? Lf(`Read it well: the lessons hide when the quiz starts.${reviews ? ` ${reviews} of the ${ids.length} questions are reviews from earlier days.` : ''} You can look at them again after you answer.`, `Įsidėmėk: pradėjus klausimus pamokos pasislepia.${reviews ? ` ${reviews} iš ${ids.length} klausimų yra kartojimas.` : ''} Pamokas pamatysi vėl, kai atsakysi.`, 'Read it well: the lessons hide when the quiz starts.{0} You can look at them again after you answer.', [reviews ? ` ${reviews} of the ${ids.length} questions are reviews from earlier days.` : ''])
           : L('Read all the lessons first. The questions come after, without the lessons.', 'Pirma perskaityk visas pamokas. Klausimai bus po to, jau be pamokų.')}
       </p>
       <div className="flex gap-2">
@@ -295,11 +289,13 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
       <div className="space-y-4 text-center">
         <div className="verify-proven">
           <span className="verify-proven__badge"><Icon name="💡" size={22} /></span>
-          <p className="font-display text-xl font-bold text-white">{L(`${right} of ${ids.length} right`, `Teisingai ${right} iš ${ids.length}`)}</p>
-          <p className="text-sm text-slate-300">{L(`+${coins} coins`, `+${coins} monetų`)} · 🔥 {quizStreak(state.quiz, day)}</p>
-          {isPerfect(state.quiz?.days[day]) && <p className="text-xs font-bold text-amber-300">✨ {L(`Perfect 5! +${PERFECT_BONUS} bonus coins included`, `Visi 5 teisingai! +${PERFECT_BONUS} papildomų monetų`)}</p>}
+          <p className="font-display text-xl font-bold text-white">{Lf(`${right} of ${ids.length} right`, `Teisingai ${right} iš ${ids.length}`, '{0} of {1} right', [right, ids.length])}</p>
+          <p className="text-sm text-slate-300">{Lf(`+${coins} coins`, `+${coins} monetų`, '+{0} coins', [coins])} · 🔥 {quizStreak(state.quiz, day)}</p>
+          {isPerfect(state.quiz?.days[day]) && <p className="text-xs font-bold text-amber-300">✨ {Lf(`Perfect 5! +${PERFECT_BONUS} bonus coins included`, `Visi 5 teisingai! +${PERFECT_BONUS} papildomų monetų`, 'Perfect 5! +{0} bonus coins included', [PERFECT_BONUS])}</p>}
           {QUIZ_MILESTONES.filter((m) => !m.rare && state.quiz?.claimed?.[m.days] === day).map((m) => (
-            <p key={m.days} className="text-xs font-bold text-amber-300">🎁 {L(`${m.days}-day streak: +${m.coins} coins${m.item ? ' and ' + m.name[0] : ''}`, `${m.days} d. serija: +${m.coins} monetų${m.item ? ' ir ' + m.name[1] : ''}`)}</p>
+            <p key={m.days} className="text-xs font-bold text-amber-300">🎁 {(m.item
+              ? Lf(`${m.days}-day streak: +${m.coins} coins and ${m.name[0]}`, `${m.days} d. serija: +${m.coins} monetų ir ${m.name[1]}`, '{0}-day streak: +{1} coins and {2}', [m.days, m.coins, m.name[0]])
+              : Lf(`${m.days}-day streak: +${m.coins} coins`, `${m.days} d. serija: +${m.coins} monetų`, '{0}-day streak: +{1} coins', [m.days, m.coins]))}</p>
           ))}
         </div>
         <p className="text-xs text-slate-400">
@@ -307,7 +303,7 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
             'Wrong answers come back tomorrow; right ones in 3, 7, 14 and 30 days. That spacing is what makes things stick.',
             'Klaidingi atsakymai sugrįš rytoj, teisingi po 3, 7, 14 ir 30 dienų. Būtent toks kartojimas padeda įsiminti.',
           )}
-          {tomorrow > 0 && ` ${L(`${tomorrow} to review tomorrow.`, `Rytoj kartosi: ${tomorrow}.`)}`}
+          {tomorrow > 0 && ` ${Lf(`${tomorrow} to review tomorrow.`, `Rytoj kartosi: ${tomorrow}.`, '{0} to review tomorrow.', [tomorrow])}`}
         </p>
         <details className="quiz-peek text-left">
           <summary>{L("Review today's lessons", 'Peržiūrėti šiandienos pamokas')}</summary>
@@ -395,7 +391,7 @@ function Daily5Body({ onClose }: { onClose: () => void }) {
           </div>
           <UseIt id={current} />
           <LessonPeek id={current} />
-          {question.deeper && <p className="text-center text-[11px] text-slate-400">{L(`Want more? Search “${question.deeper}”`, `Nori daugiau? Ieškok „${question.deeper}“`)}</p>}
+          {question.deeper && <p className="text-center text-[11px] text-slate-400">{Lf(`Want more? Search “${question.deeper}”`, `Nori daugiau? Ieškok „${question.deeper}“`, 'Want more? Search “{0}”', [question.deeper])}</p>}
           <button
             onClick={() => {
               setShowing(null);

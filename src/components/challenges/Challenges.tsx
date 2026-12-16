@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from 'react';
 import type { Quest } from '../../lib/types';
 import { useApp } from '../../store/AppContext';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { Modal } from '../Modal';
 import { CAT_META, CATS, periodQuest, TIER_LABEL, type QCat } from '../../data/questPool';
@@ -55,7 +55,7 @@ export function ChallengesFooter({ quests, completed }: { quests: Quest[]; compl
   return (
     <div className="challenges__head">
       <p className="challenges__sub">
-        {done === quests.length ? L('Bonus challenges all done. New ones tomorrow.', 'Papildomi iššūkiai atlikti. Rytoj bus naujų.') : L(`Bonus challenges: ${done} of ${quests.length} · extra XP`, `Papildomi iššūkiai: ${done} iš ${quests.length} · papildomi XP`)}
+        {done === quests.length ? L('Bonus challenges all done. New ones tomorrow.', 'Papildomi iššūkiai atlikti. Rytoj bus naujų.') : Lf(`Bonus challenges: ${done} of ${quests.length} · extra XP`, `Papildomi iššūkiai: ${done} iš ${quests.length} · papildomi XP`, 'Bonus challenges: {0} of {1} · extra XP', [done, quests.length])}
       </p>
       <button onClick={() => setFavOpen(true)} className="challenges__fav" aria-label={L('Favourite quest type', 'Mėgstamas užduočių tipas')}>
         <Icon name={fav ? CAT_META[fav].icon : '☆'} size={14} />
@@ -167,10 +167,10 @@ export const PeriodChallenges = memo(function PeriodChallenges({ compact = false
                   className="period-card__collect"
                   onClick={() => (periodQuest(r.id)?.ask ? setAsking({ key: r.key, id: r.id }) : dispatch({ type: 'CLAIM_PERIOD', key: r.key, id: r.id }))}
                 >
-                  {L(`Collect +${r.xp} XP`, `Atsiimti +${r.xp} XP`)}
+                  {Lf(`Collect +${r.xp} XP`, `Atsiimti +${r.xp} XP`, 'Collect +{0} XP', [r.xp])}
                 </button>
               ) : (
-                <span className="text-slate-500">{L(`${r.target - r.value} to go`, `Liko ${r.target - r.value}`)}</span>
+                <span className="text-slate-500">{Lf(`${r.target - r.value} to go`, `Liko ${r.target - r.value}`, '{0} to go', [r.target - r.value])}</span>
               )}
             </div>
           </div>

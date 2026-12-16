@@ -20,6 +20,8 @@ import './lib/startupCleanup'
 import './lib/install'
 import { startClockGuard } from './lib/clock'
 import { requestPersistentStorage } from './lib/persist'
+import { guessLanguage } from './lib/i18n'
+import { hasDict, loadDict } from './lib/tr'
 import App from './App.tsx'
 import { AuthGate } from './components/AuthGate.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
@@ -52,7 +54,8 @@ document.addEventListener('dragstart', (e) => {
 
 // Rewards use server-checked time, so moving the phone's clock can't replay days (overhaul stage 1).
 startClockGuard()
-createRoot(document.getElementById('root')!).render(
+const render = () =>
+  createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary name="App" fallback={() => <AppCrash />}>
       <AuthGate>
@@ -61,6 +64,12 @@ createRoot(document.getElementById('root')!).render(
     </ErrorBoundary>
   </StrictMode>,
 )
+
+// The words of the language you use (beyond English and Lithuanian) are their own small file: fetch it
+// before the first screen so the app doesn't flash English. Never wait more than 4 s (bad network).
+const lang = guessLanguage()
+if (hasDict(lang)) void Promise.race([loadDict(lang), new Promise((r) => setTimeout(r, 4000))]).catch(() => undefined).finally(render)
+else render()
 
 // Ask the browser not to clear Squzo's data when it's short on space (Safari can otherwise).
 void requestPersistentStorage()

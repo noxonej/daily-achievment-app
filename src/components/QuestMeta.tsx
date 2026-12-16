@@ -1,6 +1,6 @@
 import type { Quest } from '../lib/types';
 import { STATS, questStats } from '../lib/irlStats';
-import { L, isLt } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { difficultyLabel } from '../lib/xp';
 import { Icon } from './Icon';
 import { TwistTag } from './TwistTag';
@@ -19,12 +19,12 @@ export function questCategory(q: Pick<Quest, 'category' | 'title' | 'stats'>) {
 
 export function CategoryChip({ quest, className = '' }: { quest: Pick<Quest, 'category' | 'title' | 'stats'>; className?: string }) {
   const s = questCategory(quest);
-  const name = isLt() ? s.lt : s.label;
+  const name = L(s.label, s.lt);
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-1.5 py-px text-[10.5px] font-bold leading-[1.35] ${className}`}
       style={{ color: s.color, background: `${s.color}1c` }}
-      title={L(`Grows your ${s.label} stat`, `Augina tavo rodiklį: ${s.lt}`)}
+      title={Lf(`Grows your ${s.label} stat`, `Augina tavo rodiklį: ${s.lt}`, 'Grows your {0} stat', [s.label])}
       data-testid="quest-category"
     >
       <Icon name={s.icon} size={10} />
@@ -41,7 +41,7 @@ export function QuestMeta({ quest, streak = 0, rate, showDifficulty = true }: { 
       {!quest.gen && <CategoryChip quest={quest} />}
       {showDifficulty && <span>{difficultyLabel(quest)}</span>}
       {streak >= 2 && (
-        <span className={`flex items-center gap-0.5 ${streak >= 7 ? 'text-orange-300' : 'text-orange-300/80'}`} title={L(`${streak} days in a row`, `${streak} d. iš eilės`)}>
+        <span className={`flex items-center gap-0.5 ${streak >= 7 ? 'text-orange-300' : 'text-orange-300/80'}`} title={Lf(`${streak} days in a row`, `${streak} d. iš eilės`, '{0} days in a row', [streak])}>
           <Icon name="🔥" size={11} fill={streak >= 7 ? 'currentColor' : 'none'} />
           {streak}
         </span>

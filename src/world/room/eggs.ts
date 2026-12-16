@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { remember } from './life';
-import { L } from '../../lib/lang';
+import { Lf } from '../../lib/lang';
 
 /**
  * Hidden easter eggs in your home (2026-12-04, Jonas: "add a few easter eggs in home").
@@ -36,7 +36,7 @@ export function findEgg(id: EggId): string | null {
   if (have.includes(id)) return null;
   const next = [...have, id];
   remember('local', KEY, JSON.stringify(next));
-  return L(`Secret found! ${next.length}/${EGGS.length}`, `Paslaptis rasta! ${next.length}/${EGGS.length}`);
+  return Lf(`Secret found! ${next.length}/${EGGS.length}`, `Paslaptis rasta! ${next.length}/${EGGS.length}`, 'Secret found! {0}/{1}', [next.length, EGGS.length]);
 }
 
 /**

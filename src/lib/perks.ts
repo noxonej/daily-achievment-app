@@ -23,7 +23,7 @@ import { DECOR, decorFor, ownsDecor, owns, VEHICLES, worldOf, DECOR_SLOTS, type 
 import { layoutOf } from '../world/room/layout';
 import type { AppState, AvatarSlot, DecorSlot } from './types';
 import { STATS, STAT_IDS, type StatId } from './irlStats';
-import { L } from './lang';
+import { L, Lf } from './lang';
 
 export type Tier = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
 export const TIERS: Tier[] = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
@@ -185,17 +185,17 @@ export function activePerks(state: Pick<AppState, 'character' | 'world'>): Activ
 /** "+2% Body XP" / "+2% Kūno XP". */
 export function perkText(p: Pick<Perk, 'pct' | 'stat'>): string {
   const s = STATS[p.stat];
-  return L(`+${p.pct}% ${s.label} XP`, `+${p.pct}% ${s.lt} XP`);
+  return Lf(`+${p.pct}% ${s.label} XP`, `+${p.pct}% ${s.lt} XP`, '+{0}% {1} XP', [p.pct, s.label]);
 }
 
 /** One line on what the bonus does, for a buy sheet. */
 export function perkWhy(kind: PerkSource['kind'], p: Perk): string {
   if (p.pct <= 0) return L('Common: looks only, no bonus.', 'Įprastas: tik išvaizdai, be premijos.');
   const s = STATS[p.stat];
-  const on = L(`on ${s.label} quests`, `už ${s.lt.toLowerCase()} užduotis`);
-  if (kind === 'style') return L(`+${p.pct}% XP ${on} while you wear it.`, `+${p.pct}% XP ${on}, kol jį dėvi.`);
-  if (kind === 'ride') return L(`+${p.pct}% XP ${on} while it's your main ride.`, `+${p.pct}% XP ${on}, kol tai tavo pagrindinė transporto priemonė.`);
-  return L(`+${p.pct}% XP ${on} while it's in your room.`, `+${p.pct}% XP ${on}, kol jis tavo kambaryje.`);
+  const on = Lf(`on ${s.label} quests`, `už ${s.lt.toLowerCase()} užduotis`, 'on {0} quests', [s.label]);
+  if (kind === 'style') return Lf(`+${p.pct}% XP ${on} while you wear it.`, `+${p.pct}% XP ${on}, kol jį dėvi.`, '+{0}% XP {1} while you wear it.', [p.pct, on]);
+  if (kind === 'ride') return Lf(`+${p.pct}% XP ${on} while it's your main ride.`, `+${p.pct}% XP ${on}, kol tai tavo pagrindinė transporto priemonė.`, '+{0}% XP {1} while it\'s your main ride.', [p.pct, on]);
+  return Lf(`+${p.pct}% XP ${on} while it's in your room.`, `+${p.pct}% XP ${on}, kol jis tavo kambaryje.`, '+{0}% XP {1} while it\'s in your room.', [p.pct, on]);
 }
 
 /** Avatar item by id → perk (for UI that only has ids). */

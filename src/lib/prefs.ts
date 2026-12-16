@@ -1,8 +1,9 @@
 import { THEME_COLOR } from './theme';
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import type { Prefs } from './types';
 import { DEFAULT_PREFS, shownLanguage, tl, tn, type TKey } from './i18n';
 import { locale, setLocale, setTimeFormat } from './locale';
+import { hasDict, isDictLoaded, loadDict } from './tr';
 import { setSoundsEnabled } from './focusTimer';
 import { useApp } from '../store/AppContext';
 
@@ -69,6 +70,13 @@ export function useApplyPrefs(raw: Partial<Prefs> | undefined) {
   // Language and clock are needed while rendering, so set them before children draw.
   const lang = shownLanguage(prefs.language);
   if (locale() !== lang) setLocale(lang);
+  // A language's words are a separate download (lib/tr.ts). Usually it's already loaded (at start
+  // or when picked in Settings); if not (a restored backup), draw again once it arrives.
+  const [, redraw] = useState(0);
+  const missing = hasDict(lang) && !isDictLoaded(lang);
+  useEffect(() => {
+    if (missing) void loadDict(lang).then(() => redraw((x) => x + 1));
+  }, [missing, lang]);
   setTimeFormat(prefs.timeFormat);
   setSoundsEnabled(prefs.sounds);
 

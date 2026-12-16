@@ -1,5 +1,5 @@
 import { ShareButton } from './ShareButton';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useBackToClose } from '../lib/backstack';
 import { useApp } from '../store/AppContext';
@@ -118,7 +118,7 @@ function StreakScreen({ streak, best, closing, onClose }: { streak: number; best
   const title = streak === 1 ? L('Streak started!', 'Serija prasidėjo!') : L('day streak!', 'dienų serija!');
 
   return (
-    <div data-overlay className={`theme-dark fixed inset-0 z-[85] flex flex-col items-center justify-center px-6 bg-[#090604] overflow-hidden ${closing ? 'streak-out' : 'backdrop-in'}`} role="dialog" aria-label={L(`${streak} day streak`, `Serija: ${streak} d.`)}>
+    <div data-overlay className={`theme-dark fixed inset-0 z-[85] flex flex-col items-center justify-center px-6 bg-[#090604] overflow-hidden ${closing ? 'streak-out' : 'backdrop-in'}`} role="dialog" aria-label={Lf(`${streak} day streak`, `Serija: ${streak} d.`, '{0} day streak', [streak])}>
       <div className={`absolute inset-0 pointer-events-none streak-warm ${lit ? 'on' : ''}`} />
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
         {embers.map((e, i) => (

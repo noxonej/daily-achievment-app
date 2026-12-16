@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { useApp } from '../../store/AppContext';
 import { useAuth } from '../../store/AuthContext';
 import { settings } from '../../lib/settingsNav';
@@ -50,7 +50,7 @@ export function BackupNudge() {
       <div className="flex-1 min-w-0">
         <p className="font-display font-semibold text-white">{L('Back up your progress', 'Išsaugok savo pažangą')}</p>
         <p className="text-xs text-slate-300 mt-0.5">
-          {L(`${stats.daysActive} days of progress live only on this phone. A browser can clear them if it needs space. Keep a copy.`, `${stats.daysActive} d. pažangos yra tik šiame telefone. Naršyklė gali ją ištrinti, jei pritrūks vietos. Pasidaryk kopiją.`)}
+          {Lf(`${stats.daysActive} days of progress live only on this phone. A browser can clear them if it needs space. Keep a copy.`, `${stats.daysActive} d. pažangos yra tik šiame telefone. Naršyklė gali ją ištrinti, jei pritrūks vietos. Pasidaryk kopiją.`, '{0} days of progress live only on this phone. A browser can clear them if it needs space. Keep a copy.', [stats.daysActive])}
         </p>
         <div className="flex flex-wrap gap-2 mt-2.5">
           {googleConfigured() && (

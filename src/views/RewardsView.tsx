@@ -4,7 +4,7 @@ import type { CustomReward } from '../lib/types';
 import { Icon, IconGrid } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { Burst } from '../components/fx/Burst';
-import { L, Lp, isLt } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 import { locale } from '../lib/locale';
 
 const SUGGESTIONS: Array<Omit<CustomReward, 'id'>> = [
@@ -26,7 +26,7 @@ const SUGGESTION_LT: Record<string, string> = {
   'Day off from one chore': 'Diena be vieno namų darbo',
   'Buy something from my wishlist': 'Nusipirkti ką nors iš norų sąrašo',
 };
-const ideaTitle = (en: string) => (isLt() ? SUGGESTION_LT[en] ?? en : en);
+const ideaTitle = (en: string) => (L(en, SUGGESTION_LT[en] ?? en));
 const hasIdea = (rewards: CustomReward[], en: string) => rewards.some((r) => r.title === en || r.title === SUGGESTION_LT[en]);
 const ICONS = ['🎮', '🍔', '🎬', '😴', '🍿', '🧹', '🛍', '☕', '🎵', '📱', '⚽', '🎁'];
 
@@ -84,7 +84,7 @@ export function RewardsView() {
                 <button
                   disabled={!can}
                   onClick={() => {
-                    undoable({ type: 'REDEEM_REWARD', rewardId: r.id }, L(`Enjoy: ${r.title}`, `Mėgaukis: ${r.title}`));
+                    undoable({ type: 'REDEEM_REWARD', rewardId: r.id }, Lf(`Enjoy: ${r.title}`, `Mėgaukis: ${r.title}`, 'Enjoy: {0}', [r.title]));
                     setBought(r.id);
                     setTimeout(() => setBought(null), 900);
                     try {
@@ -95,7 +95,7 @@ export function RewardsView() {
                   }}
                   className={`mt-3 w-full rounded-xl py-2 text-sm font-bold transition ${can ? 'bg-violet-500 hover:bg-violet-400 text-white' : 'bg-white/5 text-slate-500'}`}
                 >
-                  {can ? L('Buy it', 'Pirkti') : L(`About ${questsFor(r.cost)} more ${questsFor(r.cost) === 1 ? 'quest' : 'quests'}`, `Dar apie ${questsFor(r.cost)} ${Lp(questsFor(r.cost), ['quest', 'quests'], ['užduotis', 'užduotys', 'užduočių'])}`)}
+                  {can ? L('Buy it', 'Pirkti') : Lf(`About ${questsFor(r.cost)} more ${questsFor(r.cost) === 1 ? 'quest' : 'quests'}`, `Dar apie ${questsFor(r.cost)} ${Lp(questsFor(r.cost), ['quest', 'quests'], ['užduotis', 'užduotys', 'užduočių'])}`, 'About {0} more {0|quest|quests}', [questsFor(r.cost)])}
                 </button>
               </li>
             );

@@ -3,7 +3,7 @@ import { questRarity, rarityText } from '../lib/rarity';
 import { useApp } from '../store/AppContext';
 import { todayKey } from '../lib/date';
 import { Icon } from './Icon';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 /** Under a quest's title: how rare it is ("~8% of people do this") and a "Proven" tick once you answered its proof. */
 export function QuestBadges({ quest }: { quest: Quest }) {
@@ -20,7 +20,7 @@ export function QuestBadges({ quest }: { quest: Quest }) {
         title={L('About this share of people do this. An estimate from habit surveys, not live data.', 'Maždaug tokia dalis žmonių tai daro. Įvertis pagal įpročių apklausas, ne tikri duomenys.')}
       >
         <Icon name="👥" size={10} />
-        {L(`Only ~${rarityText(pct)} do this`, `Tai daro tik ~${rarityText(pct)}`)}
+        {Lf(`Only ~${rarityText(pct)} do this`, `Tai daro tik ~${rarityText(pct)}`, 'Only ~{0} do this', [rarityText(pct)])}
       </span>}
       {proven && (
         <span className="inline-flex items-center gap-1 rounded-full px-1.5 py-px border border-emerald-400/30 bg-emerald-500/10 text-emerald-200">

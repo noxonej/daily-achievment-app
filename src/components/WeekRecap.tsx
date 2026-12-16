@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { drawShareCard, shareImage } from '../lib/shareCard';
 import { rankForLevel } from '../lib/ranks';
 import { t } from '../lib/prefs';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 /** Monday-based week keys: `offset` 0 = this week so far, -1 = last week. */
 function weekDays(offset: number): string[] {
@@ -60,7 +60,7 @@ export function WeekRecap({ offset = 0, dismissible, onDismiss }: { offset?: 0 |
           ...(focus > 0 ? [{ label: L('focus', 'susikaupimas'), value: focus >= 60 ? `${Math.round(focus / 6) / 10}${L('h', ' val.')}` : `${focus}${L('m', ' min.')}` }] : []),
           ...(km > 0 ? [{ label: L('km run', 'nubėgta km'), value: String(Math.round(km * 10) / 10) }] : []),
         ],
-        footer: L(`Rank: ${rankForLevel(stats.level).name} · Level ${stats.level}`, `Rangas: ${rankForLevel(stats.level).name} · ${stats.level} lygis`),
+        footer: Lf(`Rank: ${rankForLevel(stats.level).name} · Level ${stats.level}`, `Rangas: ${rankForLevel(stats.level).name} · ${stats.level} lygis`, 'Rank: {0} · Level {1}', [rankForLevel(stats.level).name, stats.level]),
       });
       const r = await shareImage(blob, 'squzo-week.png', L('My week on Squzo', 'Mano savaitė su Squzo'));
       setSharing(r === 'downloaded' ? L('Saved the image. Post it to your story!', 'Paveikslėlis išsaugotas. Įkelk jį į savo istoriją!') : null);

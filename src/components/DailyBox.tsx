@@ -9,7 +9,7 @@ import { todayKey } from '../lib/date';
 import { boxPool, findItem, normalizeLook } from '../data/avatar';
 import { boxOdds, boxTier, rewardInfo, rollBox, type BoxReward } from '../lib/dailyBox';
 import { TIER, tierLabel } from '../lib/tiers';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Modal } from './Modal';
 import { Coin } from './Coin';
 import { PixelBurst } from './fx/PixelBurst';
@@ -266,7 +266,7 @@ function CountUp({ to, run }: { to: number; run: boolean }) {
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [to, run]);
-  return <>{L(`+${n} coins`, `+${n} monetų`)}</>;
+  return <>{Lf(`+${n} coins`, `+${n} monetų`, '+{0} coins', [n])}</>;
 }
 
 /** Prize-specific art: a pile of pixel coins for coins, the pixel chest, and so on. */

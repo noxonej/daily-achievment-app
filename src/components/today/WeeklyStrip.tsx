@@ -2,12 +2,14 @@ import { useApp } from '../../store/AppContext';
 import { parseKey, todayKey, weekKey } from '../../lib/date';
 import { useWeeklyResetLabel } from '../../lib/useResetCountdown';
 import { setIntent } from '../../lib/intents';
-import { L, isLt } from '../../lib/lang';
+import { L, isLt, Lf } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { UNIT_META } from '../../lib/measure';
 import type { ViewId } from '../NavTabs';
 import './weekly.css';
 import { questTitle } from '../../lib/contentText';
+import { dictActive } from '../../lib/tr';
+import { weekdayName } from '../../lib/locale';
 
 const DAYS_EN = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const DAYS_LT = ['P', 'A', 'T', 'K', 'P', 'Š', 'S'];
@@ -34,7 +36,7 @@ export function WeeklyStrip({ onNavigate }: { onNavigate: (v: ViewId) => void })
   const open = quests.filter((q) => !done.includes(q.id));
   const next = [...open].sort((a, b) => (log?.progress?.[b.id] ?? 0) / (b.measure?.target ?? 1) - (log?.progress?.[a.id] ?? 0) / (a.measure?.target ?? 1))[0];
   const nextVal = next?.measure ? log?.progress?.[next.id] ?? 0 : 0;
-  const days = isLt() ? DAYS_LT : DAYS_EN;
+  const days = isLt() ? DAYS_LT : dictActive() ? DAYS_EN.map((_, i) => weekdayName(i, 'narrow')) : DAYS_EN;
 
   return (
     <button
@@ -44,16 +46,16 @@ export function WeeklyStrip({ onNavigate }: { onNavigate: (v: ViewId) => void })
         onNavigate('quests');
       }}
       className={`weekly-strip w-full text-left rounded-2xl px-4 py-3.5 ${all ? 'is-done' : ''}`}
-      aria-label={L(`Weekly quests: ${doneMain} of ${main.length} done, ${left} left`, `Savaitės užduotys: ${doneMain} iš ${main.length}, liko ${left}`)}
+      aria-label={Lf(`Weekly quests: ${doneMain} of ${main.length} done, ${left} left`, `Savaitės užduotys: ${doneMain} iš ${main.length}, liko ${left}`, 'Weekly quests: {0} of {1} done, {2} left', [doneMain, main.length, left])}
     >
       <span className="flex items-center gap-2">
         <span className="weekly-tag px-label">{L('Weekly', 'Savaitės')}</span>
         <span className="flex-1 min-w-0 truncate text-[13px] font-semibold text-white">
-          {all ? L('Perfect week! All done', 'Tobula savaitė!') : L(`${doneMain} of ${main.length} done`, `Atlikta ${doneMain} iš ${main.length}`)}
+          {all ? L('Perfect week! All done', 'Tobula savaitė!') : Lf(`${doneMain} of ${main.length} done`, `Atlikta ${doneMain} iš ${main.length}`, '{0} of {1} done', [doneMain, main.length])}
         </span>
         <span className="shrink-0 flex items-center gap-1 text-[11px] font-semibold text-sky-200/80">
           <Icon name="⏳" size={12} />
-          {L(`${left} left`, `liko ${left}`)}
+          {Lf(`${left} left`, `liko ${left}`, '{0} left', [left])}
         </span>
       </span>
 

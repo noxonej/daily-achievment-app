@@ -7,7 +7,7 @@ import { todayKey } from '../lib/date';
 import type { LongTermGoal } from '../lib/types';
 import { LOG_SETUP, goalKind, goalTip, logText, logUnit, tagLabel } from '../lib/goalCoach';
 import { goalUnit } from '../lib/contentText';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 /**
  * The journal under a long-term goal: log each book or session, see the last few,
@@ -59,7 +59,7 @@ export function GoalJournal({ goal }: { goal: LongTermGoal }) {
           {log.length > 3 && (
             <li>
               <button type="button" onClick={() => setShowAll((v) => !v)} className="text-xs font-semibold text-slate-400 hover:text-white">
-                {showAll ? L('Show less', 'Rodyti mažiau') : L(`Show all ${log.length}`, `Rodyti visus (${log.length})`)}
+                {showAll ? L('Show less', 'Rodyti mažiau') : Lf(`Show all ${log.length}`, `Rodyti visus (${log.length})`, 'Show all {0}', [log.length])}
               </button>
             </li>
           )}
@@ -71,7 +71,7 @@ export function GoalJournal({ goal }: { goal: LongTermGoal }) {
         onClick={() => setOpen(true)}
         className="w-full rounded-xl border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-100 text-sm font-semibold py-2 transition"
       >
-        {L(`+ Log a ${words.noun}`, `+ Įrašyti ${words.noun}`)}
+        {Lf(`+ Log a ${words.noun}`, `+ Įrašyti ${words.noun}`, '+ Log a {0}', [words.noun])}
       </button>
       <LogSheet goal={goal} open={open} onClose={() => setOpen(false)} />
     </div>
@@ -121,7 +121,7 @@ function LogSheet({ goal, open, onClose }: { goal: LongTermGoal; open: boolean; 
     'w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400';
 
   return (
-    <Modal open={open} onClose={onClose} title={L(`Log a ${words.noun}`, `Įrašyti ${words.noun}`)}>
+    <Modal open={open} onClose={onClose} title={Lf(`Log a ${words.noun}`, `Įrašyti ${words.noun}`, 'Log a {0}', [words.noun])}>
       <div className="space-y-4">
         {left <= 0 && goal.progress < goal.target && (
           <p className="rounded-xl border border-amber-400/25 bg-amber-500/10 px-3 py-2 text-[13px] text-amber-100">

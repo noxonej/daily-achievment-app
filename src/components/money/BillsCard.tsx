@@ -7,13 +7,13 @@ import { locale } from '../../lib/locale';
 import { Icon, IconGrid } from '../Icon';
 import { Modal } from '../Modal';
 import { AmountInput, Field, card, inputClass, primaryBtn, secondaryBtn, useMoney } from './ui';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 
 function dueLabel(date: string, today: string): string {
   if (date === today) return L('today', 'šiandien');
   if (date === addDaysToKey(today, 1)) return L('tomorrow', 'rytoj');
   const days = Math.round((parseKey(date).getTime() - parseKey(today).getTime()) / 86400000);
-  if (days < 7) return L(`in ${days} days`, `po ${days} d.`);
+  if (days < 7) return Lf(`in ${days} days`, `po ${days} d.`, 'in {0} days', [days]);
   return parseKey(date).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
 }
 
@@ -220,7 +220,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
   }
 
   return (
-    <Modal open={!!bill} onClose={onClose} title={existing ? L(`Edit ${existing.name}`, `Keisti: ${existing.name}`) : kind === 'subscription' ? L('Add a subscription', 'Pridėti prenumeratą') : L('Add a bill', 'Pridėti sąskaitą')}>
+    <Modal open={!!bill} onClose={onClose} title={existing ? Lf(`Edit ${existing.name}`, `Keisti: ${existing.name}`, 'Edit {0}', [existing.name]) : kind === 'subscription' ? L('Add a subscription', 'Pridėti prenumeratą') : L('Add a bill', 'Pridėti sąskaitą')}>
       <div className="space-y-4">
         {!existing && (
           <div className="flex flex-wrap gap-1.5">
@@ -317,7 +317,7 @@ function BillModal({ bill, onClose, defaultKind = 'subscription' }: { bill: Bill
           {existing && (
             <button
               onClick={() => {
-                undoable({ type: 'MONEY_DELETE_BILL', billId: existing.id }, L(`${existing.name} removed`, `${existing.name} pašalinta`));
+                undoable({ type: 'MONEY_DELETE_BILL', billId: existing.id }, Lf(`${existing.name} removed`, `${existing.name} pašalinta`, '{0} removed', [existing.name]));
                 onClose();
               }}
               className="rounded-xl px-4 text-sm font-semibold text-red-300 hover:bg-red-500/10"
@@ -411,7 +411,7 @@ function CheckupModal({ open, onClose, subs }: { open: boolean; onClose: () => v
                 </span>
               </span>
             </div>
-            <div className="grid grid-cols-2 gap-1.5 mt-2.5" role="radiogroup" aria-label={L(`Do you use ${b.name}?`, `Ar naudoji ${b.name}?`)}>
+            <div className="grid grid-cols-2 gap-1.5 mt-2.5" role="radiogroup" aria-label={Lf(`Do you use ${b.name}?`, `Ar naudoji ${b.name}?`, 'Do you use {0}?', [b.name])}>
               {(
                 [
                   ['yes', L('I use it', 'Naudoju')],

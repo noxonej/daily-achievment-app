@@ -1,7 +1,7 @@
 import type { AppState, PlanCategory, PlanItem, WeekdayId } from './types';
 import { addDaysToKey, parseKey, todayKey, weekKey } from './date';
 import { dateFormat, hour12, locale, weekdayName } from './locale';
-import { isLt } from './lang';
+import { L, isLt } from './lang';
 
 export const WEEKDAYS: Array<{ id: WeekdayId; short: string; long: string }> = [
   { id: 'mon', short: 'Mon', long: 'Monday' },
@@ -391,10 +391,10 @@ const ROUTINE_LT: Record<string, [name: string, blurb: string]> = {
 
 const CATEGORY_LT: Record<PlanCategory, string> = { health: 'Sveikata', eating: 'Mityba', mind: 'Protas', study: 'Mokslai', work: 'Darbas', money: 'Pinigai', personal: 'Asmeniniai' };
 
-export const planText = (en: string): string => (isLt() ? PLAN_LT[en] ?? en : en);
-export const routineName = (r: { id: string; name: string }): string => (isLt() ? ROUTINE_LT[r.id]?.[0] ?? r.name : r.name);
-export const routineBlurb = (r: { id: string; blurb: string }): string => (isLt() ? ROUTINE_LT[r.id]?.[1] ?? r.blurb : r.blurb);
-export const categoryLabel = (c: { id: PlanCategory; label: string }): string => (isLt() ? CATEGORY_LT[c.id] : c.label);
+export const planText = (en: string): string => (L(en, PLAN_LT[en] ?? en));
+export const routineName = (r: { id: string; name: string }): string => (L(r.name, ROUTINE_LT[r.id]?.[0] ?? r.name));
+export const routineBlurb = (r: { id: string; blurb: string }): string => (L(r.blurb, ROUTINE_LT[r.id]?.[1] ?? r.blurb));
+export const categoryLabel = (c: { id: PlanCategory; label: string }): string => (L(c.label, CATEGORY_LT[c.id]));
 
 /** A routine's days with every item in the app's language, ready to load into your plan. */
 export function localDays(days: Record<WeekdayId, StarterItem[]>): Record<WeekdayId, StarterItem[]> {

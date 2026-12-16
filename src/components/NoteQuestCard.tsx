@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import type { Quest } from '../lib/types';
 import { InfoDisclosure } from './InfoDisclosure';
@@ -127,7 +127,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
           <div className={`h-full rounded-full transition-all duration-300 ${check.done ? 'bg-emerald-400' : 'bg-amber-400'}`} style={{ width: `${(check.have / check.need) * 100}%` }} />
         </div>
         <span className={`text-[11px] font-semibold tabular-nums ${check.done ? 'text-emerald-300' : 'text-slate-400'}`}>
-          {completed ? L('Done', 'Atlikta') : check.done ? L('Ready', 'Paruošta') : rule.kind === 'list' ? `${check.have}/${check.need}` : L(`${check.have}/${check.need} words`, `${check.have}/${check.need} žodž.`)}
+          {completed ? L('Done', 'Atlikta') : check.done ? L('Ready', 'Paruošta') : rule.kind === 'list' ? `${check.have}/${check.need}` : Lf(`${check.have}/${check.need} words`, `${check.have}/${check.need} žodž.`, '{0}/{1} words', [check.have, check.need])}
         </span>
       </div>
       {!check.done && check.hint && text.trim() && <p className="text-[11px] text-slate-500 mt-1">{check.hint}</p>}

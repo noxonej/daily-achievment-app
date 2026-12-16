@@ -42,7 +42,7 @@ import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon, IconGrid } from '../components/Icon';
 import { locale } from '../lib/locale';
 import { t } from '../lib/prefs';
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 
 /** A money amount that counts up when it first appears and when it changes. */
 function CountUp({ value, format }: { value: number; format: (cents: number) => string }) {
@@ -317,7 +317,7 @@ function MonthSummary({ onSetIncome }: { onSetIncome?: () => void } = {}) {
   ];
   return (
     <section aria-label={L('This month', 'Šis mėnuo')} className={`${card} p-4`}>
-      <p className="text-xs font-bold uppercase tracking-wider text-slate-400 first-letter:uppercase">{L(`${monthName} at a glance`, `${monthName}: apžvalga`)}</p>
+      <p className="text-xs font-bold uppercase tracking-wider text-slate-400 first-letter:uppercase">{Lf(`${monthName} at a glance`, `${monthName}: apžvalga`, '{0} at a glance', [monthName])}</p>
       <div className="grid grid-cols-2 min-[400px]:grid-cols-4 gap-2 mt-2.5">
         {tiles.map((t) => (
           <div key={t.label} className="rounded-xl bg-black/20 border border-white/[0.06] p-2.5">
@@ -432,7 +432,7 @@ function TodayCard({
             ) : left >= 0 ? (
               <p className="mt-1">
                 <span className="font-display text-3xl font-extrabold text-white tabular-nums"><CountUp value={left} format={(v) => fmt(v)} /></span>
-                <span className="block text-sm text-slate-400">{L(`left to spend today, out of ${fmt(limit)}`, `liko išleisti šiandien iš ${fmt(limit)}`)}</span>
+                <span className="block text-sm text-slate-400">{Lf(`left to spend today, out of ${fmt(limit)}`, `liko išleisti šiandien iš ${fmt(limit)}`, 'left to spend today, out of {0}', [fmt(limit)])}</span>
               </p>
             ) : (
               <p className="mt-1">
@@ -503,7 +503,7 @@ function TodayCard({
             onClick={() => onSaveLeftover(left)}
             className="w-full mt-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200 py-1.5"
           >
-            {L(`End of the day? Move today's ${fmt(left)} leftover to savings →`, `Diena baigiasi? Perkelk šiandienos likutį ${fmt(left)} į santaupas →`)}
+            {Lf(`End of the day? Move today's ${fmt(left)} leftover to savings →`, `Diena baigiasi? Perkelk šiandienos likutį ${fmt(left)} į santaupas →`, 'End of the day? Move today\'s {0} leftover to savings →', [fmt(left)])}
           </button>
         )}
       </div>
@@ -603,14 +603,14 @@ function GoalsCard({
               </div>
               <p className="text-xs text-slate-400 mt-2">
                 {p.reached ? (
-                  <span className="font-bold text-emerald-300"><Icon name="🎉" size="1.15em" className="icon-inline" />{L(`You did it! You've saved enough for your ${g.name.toLowerCase()}.`, `Pavyko! Sutaupei pakankamai: ${moneyName(g.name)}.`)}</span>
+                  <span className="font-bold text-emerald-300"><Icon name="🎉" size="1.15em" className="icon-inline" />{Lf(`You did it! You've saved enough for your ${g.name.toLowerCase()}.`, `Pavyko! Sutaupei pakankamai: ${moneyName(g.name)}.`, 'You did it! You\'ve saved enough for your {0}.', [g.name.toLowerCase()])}</span>
                 ) : (
                   <>
                     <span className="font-bold text-white">{fmt(p.remaining, true)}</span> {L('to go', 'dar liko')}
                     {p.weeksLeft !== null && p.eta && g.weekly ? (
                       <>
                         {' '}
-                        · {L(`saving ${fmt(g.weekly, true)}/week gets you there in about`, `taupydamas ${fmt(g.weekly, true)} per savaitę pasieksi maždaug per`)}{' '}
+                        · {Lf(`saving ${fmt(g.weekly, true)}/week gets you there in about`, `taupydamas ${fmt(g.weekly, true)} per savaitę pasieksi maždaug per`, 'saving {0}/week gets you there in about', [fmt(g.weekly, true)])}{' '}
                         <span className="font-bold text-white">{formatWeeks(p.weeksLeft)}</span> (
                         {p.eta.toLocaleDateString(locale(), { month: 'short', year: 'numeric' })})
                       </>
@@ -836,7 +836,7 @@ function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void })
 
         {wouldExceed && (
           <p className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
-            <Icon name="⚠" size="1.15em" className="icon-inline" />{L(`This goes ${fmt(cents - Math.max(catLeft, 0))} over your ${cat!.name} limit for today`, `Tai ${fmt(cents - Math.max(catLeft, 0))} viršija šiandienos limitą kategorijai „${moneyName(cat!.name)}“`)}
+            <Icon name="⚠" size="1.15em" className="icon-inline" />{Lf(`This goes ${fmt(cents - Math.max(catLeft, 0))} over your ${cat!.name} limit for today`, `Tai ${fmt(cents - Math.max(catLeft, 0))} viršija šiandienos limitą kategorijai „${moneyName(cat!.name)}“`, 'This goes {0} over your {1} limit for today', [fmt(cents - Math.max(catLeft, 0)), cat!.name])}
             {totalLeft - cents < 0 ? L(' and over your whole daily limit', ' ir visą dienos limitą') : ''}. {L('Do you really need it?', 'Ar tikrai to reikia?')}
           </p>
         )}
@@ -938,7 +938,7 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
 
   return (
     <>
-      <Modal open={!!goal && !confirmDelete} onClose={onClose} title={existing ? L(`Edit ${existing.name} goal`, `Keisti tikslą „${moneyName(existing.name)}“`) : L('New savings goal', 'Naujas taupymo tikslas')}>
+      <Modal open={!!goal && !confirmDelete} onClose={onClose} title={existing ? Lf(`Edit ${existing.name} goal`, `Keisti tikslą „${moneyName(existing.name)}“`, 'Edit {0} goal', [existing.name]) : L('New savings goal', 'Naujas taupymo tikslas')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -984,7 +984,7 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
             <div>
               <p className="text-sm font-semibold text-slate-300 mb-1.5">{L('Where will you keep this money?', 'Kur laikysi šiuos pinigus?')}</p>
               <select value={where} onChange={(e) => setWhere(e.target.value)} className={inputClass}>
-                <option value="new">{L(`A new “${name.trim() || 'Goal'} fund” in savings`, `Naujas fondas „${name.trim() || 'Tikslas'}“ santaupose`)}</option>
+                <option value="new">{Lf(`A new “${name.trim() || 'Goal'} fund” in savings`, `Naujas fondas „${name.trim() || 'Tikslas'}“ santaupose`, 'A new “{0} fund” in savings', [name.trim() || L('Goal', 'Tikslas')])}</option>
                 {savingsAccounts.map((a) => (
                   <option key={a.id} value={a.id}>
                     {moneyName(a.name)} ({fmt(a.amount)})
@@ -992,7 +992,7 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
                 ))}
               </select>
               <p className="text-xs text-slate-500 mt-1.5">
-                {L(`A separate fund is best: you can see exactly how much is for the ${name.trim().toLowerCase() || 'goal'}.`, `Geriausia atskiras fondas: tiksliai matysi, kiek skirta tikslui „${name.trim() || 'tikslas'}“.`)}
+                {Lf(`A separate fund is best: you can see exactly how much is for the ${name.trim().toLowerCase() || 'goal'}.`, `Geriausia atskiras fondas: tiksliai matysi, kiek skirta tikslui „${name.trim() || 'tikslas'}“.`, 'A separate fund is best: you can see exactly how much is for the {0}.', [name.trim().toLowerCase() || L('goal', 'tikslas')])}
               </p>
             </div>
           )}
@@ -1000,7 +1000,7 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
           {!existing && where === 'new' && (
             <Field
               label={moveFrom ? L('Move some savings into it now (optional)', 'Perkelk dalį santaupų dabar (nebūtina)') : L('Already saved for it (optional)', 'Jau sutaupyta tam (nebūtina)')}
-              hint={moveFrom ? L(`Taken out of ${moveFrom.name} (${fmt(moveFrom.amount)}), so nothing is counted twice.`, `Paimama iš ${moneyName(moveFrom.name)} (${fmt(moveFrom.amount)}), kad niekas nebūtų skaičiuojama du kartus.`) : undefined}
+              hint={moveFrom ? Lf(`Taken out of ${moveFrom.name} (${fmt(moveFrom.amount)}), so nothing is counted twice.`, `Paimama iš ${moneyName(moveFrom.name)} (${fmt(moveFrom.amount)}), kad niekas nebūtų skaičiuojama du kartus.`, 'Taken out of {0} ({1}), so nothing is counted twice.', [moveFrom.name, fmt(moveFrom.amount)]) : undefined}
             >
               <AmountInput value={start} onChange={setStart} invalid={startCents === null || tooMuch} />
             </Field>
@@ -1009,7 +1009,7 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
           {existing && fund && (
             <Field
               label={L('Saved so far', 'Jau sutaupyta')}
-              hint={ownFund ? L(`This is the money in ${fund.name}. Change it if you saved or spent some outside the app.`, `Tai pinigai fonde „${moneyName(fund.name)}“. Pakeisk, jei dalį sutaupei ar išleidai ne programėlėje.`) : L(`This is everything in ${fund.name}, which other money may share.`, `Tai viskas, kas yra „${moneyName(fund.name)}“, kur gali būti ir kitų pinigų.`)}
+              hint={ownFund ? Lf(`This is the money in ${fund.name}. Change it if you saved or spent some outside the app.`, `Tai pinigai fonde „${moneyName(fund.name)}“. Pakeisk, jei dalį sutaupei ar išleidai ne programėlėje.`, 'This is the money in {0}. Change it if you saved or spent some outside the app.', [fund.name]) : Lf(`This is everything in ${fund.name}, which other money may share.`, `Tai viskas, kas yra „${moneyName(fund.name)}“, kur gali būti ir kitų pinigų.`, 'This is everything in {0}, which other money may share.', [fund.name])}
             >
               <AmountInput value={saved} onChange={setSaved} invalid={savedCents === null} />
             </Field>
@@ -1041,14 +1041,14 @@ function GoalModal({ goal, onClose }: { goal: SavingsGoal | 'new' | null; onClos
         title={`Delete the ${existing?.name ?? ''} goal?`}
         message={
           ownFund && fund
-            ? L(`The goal and its ${fund.name} are removed everywhere. The ${fmt(fund.amount)} in it moves back to your other money, so nothing is lost.`, `Tikslas ir jo fondas „${moneyName(fund.name)}“ pašalinami visur. Jame buvę ${fmt(fund.amount)} grįžta prie kitų tavo pinigų, todėl niekas neprarandama.`)
+            ? Lf(`The goal and its ${fund.name} are removed everywhere. The ${fmt(fund.amount)} in it moves back to your other money, so nothing is lost.`, `Tikslas ir jo fondas „${moneyName(fund.name)}“ pašalinami visur. Jame buvę ${fmt(fund.amount)} grįžta prie kitų tavo pinigų, todėl niekas neprarandama.`, 'The goal and its {0} are removed everywhere. The {1} in it moves back to your other money, so nothing is lost.', [fund.name, fmt(fund.amount)])
             : L('Only the goal is removed. The money you saved stays in your savings.', 'Pašalinamas tik tikslas. Sutaupyti pinigai lieka santaupose.')
         }
         confirmLabel={L('Delete goal', 'Ištrinti tikslą')}
         danger
         onCancel={() => setConfirmDelete(false)}
         onConfirm={() => {
-          if (existing) undoable({ type: 'MONEY_DELETE_GOAL', goalId: existing.id, closeFund: true }, L(`${existing.name} goal deleted`, `Tikslas „${moneyName(existing.name)}“ ištrintas`));
+          if (existing) undoable({ type: 'MONEY_DELETE_GOAL', goalId: existing.id, closeFund: true }, Lf(`${existing.name} goal deleted`, `Tikslas „${moneyName(existing.name)}“ ištrintas`, '{0} goal deleted', [existing.name]));
           setConfirmDelete(false);
           onClose();
         }}
@@ -1125,7 +1125,7 @@ function LimitsModal({ open, onClose }: { open: boolean; onClose: () => void }) 
             onClick={applySuggestion}
             className={`${secondaryBtn} w-full mt-3 py-2.5 disabled:opacity-40`}
           >
-            {L(`Use ${fmt(suggested)} a day and split it for me`, `Naudoti ${fmt(suggested)} per dieną ir paskirstyti už mane`)}
+            {Lf(`Use ${fmt(suggested)} a day and split it for me`, `Naudoti ${fmt(suggested)} per dieną ir paskirstyti už mane`, 'Use {0} a day and split it for me', [fmt(suggested)])}
           </button>
         </section>
 
@@ -1143,7 +1143,7 @@ function LimitsModal({ open, onClose }: { open: boolean; onClose: () => void }) 
                 <button
                   type="button"
                   onClick={() => setPicking(picking === i ? null : i)}
-                  aria-label={L(`Change icon for ${c.name}`, `Keisti ikoną: ${c.name}`)}
+                  aria-label={Lf(`Change icon for ${c.name}`, `Keisti ikoną: ${c.name}`, 'Change icon for {0}', [c.name])}
                   aria-expanded={picking === i}
                   className={`shrink-0 w-11 h-11 rounded-xl border flex items-center justify-center transition ${
                     picking === i ? 'border-amber-400 bg-amber-500/15 text-amber-200' : 'border-white/10 bg-white/5 text-cyan-300 hover:border-white/25'
@@ -1162,14 +1162,14 @@ function LimitsModal({ open, onClose }: { open: boolean; onClose: () => void }) 
                   placeholder="0"
                   value={c.input}
                   onChange={(e) => update(i, { input: e.target.value })}
-                  aria-label={L(`${c.name} daily limit`, `${c.name}: dienos limitas`)}
+                  aria-label={Lf(`${c.name} daily limit`, `${c.name}: dienos limitas`, '{0} daily limit', [c.name])}
                   className={`${inputClass} !w-24 shrink-0 text-right ${parsedCats[i]?.dailyLimit === null ? '!border-red-400/60' : ''}`}
                 />
                 <button
                   type="button"
                   onClick={() => setCats((cs) => cs.filter((_, j) => j !== i))}
                   disabled={cats.length <= 1}
-                  aria-label={L(`Remove ${c.name}`, `Pašalinti ${c.name}`)}
+                  aria-label={Lf(`Remove ${c.name}`, `Pašalinti ${c.name}`, 'Remove {0}', [c.name])}
                   className="shrink-0 w-8 h-8 flex items-center justify-center rounded-lg text-slate-500 hover:text-red-400 disabled:opacity-20"
                 >
                   <Icon name="✕" size={15} />
@@ -1201,7 +1201,7 @@ function LimitsModal({ open, onClose }: { open: boolean; onClose: () => void }) 
         </section>
 
         <button onClick={save} disabled={invalid} className={`${primaryBtn} w-full py-3`}>
-          {L(`Save daily limit (${fmt(total)})`, `Išsaugoti dienos limitą (${fmt(total)})`)}
+          {Lf(`Save daily limit (${fmt(total)})`, `Išsaugoti dienos limitą (${fmt(total)})`, 'Save daily limit ({0})', [fmt(total)])}
         </button>
       </div>
     </Modal>
@@ -1301,7 +1301,7 @@ function AccountModal({ account, onClose }: { account: MoneyAccount | 'new' | nu
 
   return (
     <>
-      <Modal open={!!account && !confirmDelete} onClose={onClose} title={existing ? L(`Edit ${existing.name}`, `Keisti: ${moneyName(existing.name)}`) : L('Add a place for money', 'Pridėk vietą pinigams')}>
+      <Modal open={!!account && !confirmDelete} onClose={onClose} title={existing ? Lf(`Edit ${existing.name}`, `Keisti: ${moneyName(existing.name)}`, 'Edit {0}', [existing.name]) : L('Add a place for money', 'Pridėk vietą pinigams')}>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -1372,7 +1372,7 @@ function AccountModal({ account, onClose }: { account: MoneyAccount | 'new' | nu
         danger
         onCancel={() => setConfirmDelete(false)}
         onConfirm={() => {
-          if (existing) undoable({ type: 'MONEY_DELETE_ACCOUNT', accountId: existing.id }, L(`${existing.name} deleted`, `${moneyName(existing.name)} ištrinta`));
+          if (existing) undoable({ type: 'MONEY_DELETE_ACCOUNT', accountId: existing.id }, Lf(`${existing.name} deleted`, `${moneyName(existing.name)} ištrinta`, '{0} deleted', [existing.name]));
           setConfirmDelete(false);
           onClose();
         }}

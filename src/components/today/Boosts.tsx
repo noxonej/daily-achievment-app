@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../../store/AppContext';
-import { L, isLt } from '../../lib/lang';
+import { L, isLt, Lf } from '../../lib/lang';
 import { now } from '../../lib/clock';
 import { boostLeft, boostsOf, formatLeft } from '../../lib/boosts';
 import type { BoostKind } from '../../lib/types';
@@ -52,7 +52,7 @@ export function BoostChips() {
           key={k}
           onClick={() => setOpen(true)}
           className={`boost-chip ${META[k].tone} ${left[k] > 0 ? 'is-on' : ''}`}
-          aria-label={left[k] > 0 ? L(`${META[k].name()} on, ${formatLeft(left[k])} left`, `${META[k].name()} įjungtas, liko ${formatLeft(left[k], true)}`) : L(`${b[k]} ${META[k].name()} to use`, `${META[k].name()}: ${b[k]}`)}
+          aria-label={left[k] > 0 ? Lf(`${META[k].name()} on, ${formatLeft(left[k])} left`, `${META[k].name()} įjungtas, liko ${formatLeft(left[k], true)}`, '{0} on, {1} left', [META[k].name(), formatLeft(left[k])]) : Lf(`${b[k]} ${META[k].name()} to use`, `${META[k].name()}: ${b[k]}`, '{0} {1} to use', [b[k], META[k].name()])}
         >
           <Icon name={META[k].icon} size={12} />
           {left[k] > 0 ? <span className="tabular-nums">×2 · {formatLeft(left[k], isLt())}</span> : <span>×2 · {b[k]}</span>}
@@ -80,14 +80,14 @@ export function BoostSheet({ open, onClose }: { open: boolean; onClose: () => vo
               </span>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-white leading-tight">{META[k].name()}</p>
-                <p className="text-[12px] font-semibold text-slate-300">{L(`${b[k]} owned`, `Turi: ${b[k]}`)}</p>
-                <p className="text-[12px] text-slate-400 leading-snug">{left > 0 ? L(`On · ${formatLeft(left)} left`, `Įjungtas · liko ${formatLeft(left, true)}`) : META[k].what()}</p>
+                <p className="text-[12px] font-semibold text-slate-300">{Lf(`${b[k]} owned`, `Turi: ${b[k]}`, '{0} owned', [b[k]])}</p>
+                <p className="text-[12px] text-slate-400 leading-snug">{left > 0 ? Lf(`On · ${formatLeft(left)} left`, `Įjungtas · liko ${formatLeft(left, true)}`, 'On · {0} left', [formatLeft(left)]) : META[k].what()}</p>
               </div>
               <button
                 disabled={left > 0 || b[k] <= 0}
                 onClick={() => dispatch({ type: 'ACTIVATE_BOOST', kind: k })}
                 className="shrink-0 rounded-full bg-sky-600 px-3.5 py-2 text-[13px] font-bold text-white disabled:opacity-40"
-                aria-label={L(`Start ${META[k].name()} for 24 hours`, `Įjungti ${META[k].name()} 24 valandoms`)}
+                aria-label={Lf(`Start ${META[k].name()} for 24 hours`, `Įjungti ${META[k].name()} 24 valandoms`, 'Start {0} for 24 hours', [META[k].name()])}
               >
                 {left > 0 ? L('Running', 'Veikia') : L('Start', 'Įjungti')}
               </button>

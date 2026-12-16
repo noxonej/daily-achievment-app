@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { useApp } from '../../store/AppContext';
 import { coachTips, hideTip, rotate, visibleTips, type CoachTip } from '../../lib/coach';
 import { focusTimer } from '../../lib/focusTimer';
@@ -63,7 +63,7 @@ export function CoachCard({ onNavigate, max = 2 }: { onNavigate: (v: ViewId) => 
       </div>
       {added && (
         <p className="mb-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 px-3 py-2 text-xs font-semibold text-emerald-200 fade-up">
-          <Icon name="✓" size={13} className="icon-inline" /> {L(`Added “${added}” to your quests`, `„${added}“ pridėta prie tavo užduočių`)}
+          <Icon name="✓" size={13} className="icon-inline" /> {Lf(`Added “${added}” to your quests`, `„${added}“ pridėta prie tavo užduočių`, 'Added “{0}” to your quests', [added])}
         </p>
       )}
       <div className="space-y-3">

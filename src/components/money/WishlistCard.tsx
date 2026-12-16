@@ -6,7 +6,7 @@ import { centsToInput, dailyLimit, parseMoney, totalByKind } from '../../lib/mon
 import { Icon, IconGrid } from '../Icon';
 import { Modal } from '../Modal';
 import { AmountInput, Field, card, inputClass, primaryBtn, secondaryBtn, useMoney } from './ui';
-import { L } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 
 const WISH_ICONS = ['🎁', '👟', '🎮', '📱', '🎧', '💻', '👕', '🚗', '🏍', '✈', '🎸', '⌚'];
 
@@ -81,7 +81,7 @@ export function WishlistCard() {
             return (
               <li key={w.id} className="rounded-xl px-3 py-2.5 hover:bg-white/[0.03]">
                 <div className="flex items-center gap-3">
-                  <button onClick={() => setEditing(w)} className="shrink-0 w-10 h-10 rounded-xl bg-pink-500/10 text-pink-300 flex items-center justify-center" aria-label={L(`Edit ${w.name}`, `Keisti: ${w.name}`)}>
+                  <button onClick={() => setEditing(w)} className="shrink-0 w-10 h-10 rounded-xl bg-pink-500/10 text-pink-300 flex items-center justify-center" aria-label={Lf(`Edit ${w.name}`, `Keisti: ${w.name}`, 'Edit {0}', [w.name])}>
                     <Icon name={w.icon} size={19} />
                   </button>
                   <button onClick={() => setEditing(w)} className="flex-1 min-w-0 text-left">

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useSimple } from '../lib/prefs';
 import { useApp } from '../store/AppContext';
 import { Icon } from './Icon';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 export function NewDayBanner() {
   const { isNewDay, dismissNewDay, stats } = useApp();
@@ -22,7 +22,7 @@ export function NewDayBanner() {
           <p className="text-sm font-semibold text-white">{L('A new day, a new set of quests!', 'Nauja diena, naujos užduotys!')}</p>
           <p className="text-xs text-slate-400">
             {stats.currentStreak > 0
-              ? L(`Keep your ${stats.currentStreak} day streak alive.`, `Neleisk užgesti savo ${stats.currentStreak} d. serijai.`)
+              ? Lf(`Keep your ${stats.currentStreak} day streak alive.`, `Neleisk užgesti savo ${stats.currentStreak} d. serijai.`, 'Keep your {0} day streak alive.', [stats.currentStreak])
               : L('Finish one quest to start a streak.', 'Atlik vieną užduotį ir pradėk seriją.')}
           </p>
         </div>

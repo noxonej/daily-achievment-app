@@ -3,7 +3,7 @@ import { wealthPack } from '../../lib/wealth';
 import { STATS } from '../../lib/irlStats';
 import { useIrlStats } from '../stats/useIrlStats';
 import { Icon } from '../Icon';
-import { L, isLt } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { DIFFICULTY_XP } from '../../lib/xp';
 
 /** Money tab: the four Wealth quests, one tap to add the ones you don't have yet (B2). */
@@ -13,7 +13,6 @@ export function WealthPackCard() {
   const pack = wealthPack();
   const have = new Set(state.quests.filter((q) => !q.archived).map((q) => q.twist?.baseTitle ?? q.title));
   const missing = pack.filter((q) => !have.has(q.title));
-  const lt = isLt();
   return (
     <section className="rounded-2xl border border-emerald-400/20 bg-emerald-500/[0.05] p-4">
       <div className="flex items-center gap-3">
@@ -23,7 +22,7 @@ export function WealthPackCard() {
         <div className="flex-1 min-w-0">
           <p className="text-sm font-bold text-white">{L('Wealth quests', 'Turto užduotys')}</p>
           <p className="text-xs text-slate-400">
-            {lt ? STATS.wealth.lt : STATS.wealth.label} LV {wealth.level} · {lt ? wealth.rank.lt : wealth.rank.name}
+            {L(STATS.wealth.label, STATS.wealth.lt)} LV {wealth.level} · {L(wealth.rank.name, wealth.rank.lt)}
           </p>
         </div>
       </div>
@@ -44,7 +43,7 @@ export function WealthPackCard() {
           onClick={() => missing.forEach((q) => dispatch({ type: 'ADD_QUEST', quest: { title: q.title, description: q.description, frequency: q.frequency, difficulty: q.difficulty, icon: q.icon, category: q.category, lib: true } }))}
           className="mt-3 w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-bold py-2.5"
         >
-          {missing.length === pack.length ? L('Add all 4 to my day', 'Pridėti visas 4') : L(`Add the other ${missing.length}`, `Pridėti likusias ${missing.length}`)}
+          {missing.length === pack.length ? L('Add all 4 to my day', 'Pridėti visas 4') : Lf(`Add the other ${missing.length}`, `Pridėti likusias ${missing.length}`, 'Add the other {0}', [missing.length])}
         </button>
       ) : (
         <p className="mt-3 text-xs text-emerald-200">{L('All four are in your day. Every one grows your Wealth stat.', 'Visos keturios jau tavo dienoje. Kiekviena kelia Turto rodiklį.')}</p>

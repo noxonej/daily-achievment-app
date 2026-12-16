@@ -4,7 +4,7 @@ import { useApp } from '../store/AppContext';
 import { Modal } from './Modal';
 import { Check, Copy } from 'lucide-react';
 import { inboxUrl, newStepsToken, readInbox } from '../lib/healthSteps';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { locale } from '../lib/locale';
 
 /**
@@ -80,11 +80,11 @@ export function HealthStepsSetup({ open, onClose }: { open: boolean; onClose: ()
           </button>
           <p className="mt-2 text-xs text-slate-400" aria-live="polite">
             {typeof test === 'number'
-              ? L(`It works: ${test.toLocaleString()} steps today.`, `Veikia: šiandien ${test.toLocaleString()} žingsn.`)
+              ? Lf(`It works: ${test.toLocaleString()} steps today.`, `Veikia: šiandien ${test.toLocaleString()} žingsn.`, 'It works: {0} steps today.', [test.toLocaleString()])
               : test === 'none'
                 ? L('Nothing from today yet. In the shortcut, open Get Contents of URL → Show More and check that Method is PATCH and Request Body is JSON. Run it once, then test again.', 'Šiandien dar nieko negauta. Trumpinyje atidaryk Get Contents of URL → Show More ir patikrink, kad metodas būtų PATCH, o užklausos turinys JSON. Paleisk kartą ir išbandyk dar kartą.')
                 : synced
-                  ? L(`Last synced ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} steps.`, `Paskutinį kartą sinchronizuota ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} žingsn.`)
+                  ? Lf(`Last synced ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} steps.`, `Paskutinį kartą sinchronizuota ${new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}: ${synced.steps.toLocaleString()} žingsn.`, 'Last synced {0}: {1} {2|step|steps}.', [new Date(synced.at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' }), synced.steps.toLocaleString(locale()), synced.steps])
                   : L('Not connected yet.', 'Dar neprijungta.')}
           </p>
         </div>

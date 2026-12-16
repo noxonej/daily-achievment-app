@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Modal } from './Modal';
 import { Icon } from './Icon';
-import { L, isLt } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { paywall, usePaywall } from '../lib/paywall';
 import { PLANS, PREMIUM_ON, TRIAL_DAYS, euro, perMonth, yearlySaving, type Plan, type PremiumFeature } from '../lib/premium';
 
@@ -26,7 +26,7 @@ export function Paywall() {
   const [plan, setPlan] = useState<Plan['id']>('yearly');
   const [note, setNote] = useState<string | null>(null);
   const open = PREMIUM_ON && feature !== null;
-  const lang = isLt() ? 'lt' : 'en';
+  const lang = L('en', 'lt');
 
   return (
     <Modal open={open} onClose={() => paywall.close()} title="Squzo Premium">
@@ -39,7 +39,7 @@ export function Paywall() {
             {feature && feature !== 'browse' ? L(...WHY[feature]) : L('Level up faster with Premium', 'Kelk lygį greičiau su Premium')}
           </p>
           <p className="mt-1 text-xs text-slate-300">
-            {L(`Try it free for ${TRIAL_DAYS} days. Cancel any time before and you pay nothing.`, `Išbandyk ${TRIAL_DAYS} dienas nemokamai. Atšauk bet kada iki tol ir nieko nemokėsi.`)}
+            {Lf(`Try it free for ${TRIAL_DAYS} days. Cancel any time before and you pay nothing.`, `Išbandyk ${TRIAL_DAYS} dienas nemokamai. Atšauk bet kada iki tol ir nieko nemokėsi.`, 'Try it free for {0} days. Cancel any time before and you pay nothing.', [TRIAL_DAYS])}
           </p>
         </div>
 
@@ -73,7 +73,7 @@ export function Paywall() {
                 <span className="block text-xs font-semibold text-slate-400">{p.id === 'yearly' ? L('Yearly', 'Metinis') : L('Monthly', 'Mėnesinis')}</span>
                 <span className="block font-display text-lg font-bold text-white">{euro(p.cents, lang)}</span>
                 <span className="block text-[11px] text-slate-400">
-                  {p.id === 'yearly' ? L(`${euro(perMonth(p), lang)} a month`, `${euro(perMonth(p), lang)} per mėn.`) : L('per month', 'per mėnesį')}
+                  {p.id === 'yearly' ? Lf(`${euro(perMonth(p), lang)} a month`, `${euro(perMonth(p), lang)} per mėn.`, '{0} a month', [euro(perMonth(p), lang)]) : L('per month', 'per mėnesį')}
                 </span>
               </button>
             );
@@ -84,7 +84,7 @@ export function Paywall() {
           onClick={() => setNote(L('Payments are coming soon. Nothing was charged.', 'Mokėjimai netrukus. Niekas nenuskaičiuota.'))}
           className="w-full rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-black py-3.5"
         >
-          {L(`Start ${TRIAL_DAYS}-day free trial`, `Pradėti ${TRIAL_DAYS} d. nemokamai`)}
+          {Lf(`Start ${TRIAL_DAYS}-day free trial`, `Pradėti ${TRIAL_DAYS} d. nemokamai`, 'Start {0}-day free trial', [TRIAL_DAYS])}
         </button>
         {note && <p className="text-center text-xs text-slate-300">{note}</p>}
         <p className="text-center text-[11px] text-slate-500 leading-relaxed">

@@ -15,7 +15,7 @@ import { Icon } from '../components/Icon';
 import { Modal } from '../components/Modal';
 import { Fire } from '../components/fx/Fire';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { timeAgo } from './FriendsView';
 import type { Challenge, JoinedChallenge } from '../lib/types';
 import { premiumLocked } from '../lib/premium';
@@ -159,7 +159,7 @@ function ChallengeHead({ c }: { c: Challenge }) {
         <p className="font-display text-lg font-bold text-white leading-tight">{c.title}</p>
         <p className="text-xs text-slate-400">
           {L('by', 'veda')} {c.hostName} · {c.days} {L('days', 'd.')} ·{' '}
-          {day === 0 ? L(`starts ${c.start}`, `prasideda ${c.start}`) : day > c.days ? L('ended', 'baigėsi') : L(`day ${day} of ${c.days}`, `${day} diena iš ${c.days}`)}
+          {day === 0 ? Lf(`starts ${c.start}`, `prasideda ${c.start}`, 'starts {0}', [c.start]) : day > c.days ? L('ended', 'baigėsi') : Lf(`day ${day} of ${c.days}`, `${day} diena iš ${c.days}`, 'day {0} of {1}', [day, c.days])}
         </p>
       </div>
     </div>
@@ -187,7 +187,7 @@ function JoinedChallengeCard({ c }: { c: JoinedChallenge }) {
     <div className={`${card} ${finished ? 'border-amber-300/40 bg-amber-400/[0.06]' : ''}`}>
       <ChallengeHead c={c} />
       <ChallengePhotos challenge={c} open={photos} onClose={() => setPhotos(false)} />
-      <div className="mt-3 flex gap-1" aria-label={L(`${fullDays(c)} of ${c.days} days done`, `Atlikta ${fullDays(c)} iš ${c.days} d.`)}>
+      <div className="mt-3 flex gap-1" aria-label={Lf(`${fullDays(c)} of ${c.days} days done`, `Atlikta ${fullDays(c)} iš ${c.days} d.`, '{0} of {1} days done', [fullDays(c), c.days])}>
         {Array.from({ length: c.days }, (_, i) => {
           const d = addDaysToKey(c.start, i);
           const full = new Set(c.done[d] ?? []).size >= c.quests.length;
@@ -402,7 +402,7 @@ function Squads({ pending }: { pending?: string }) {
       <h2 className="px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">{L('Squads', 'Komandos')}</h2>
       {!connected ? (
         <div className={card}>
-          <p className="text-sm font-bold text-white">{L(`Squads: up to ${MAX_SQUAD} friends, one streak`, `Komandos: iki ${MAX_SQUAD} draugų, viena bendra serija`)}</p>
+          <p className="text-sm font-bold text-white">{Lf(`Squads: up to ${MAX_SQUAD} friends, one streak`, `Komandos: iki ${MAX_SQUAD} draugų, viena bendra serija`, 'Squads: up to {0} friends, one streak', [MAX_SQUAD])}</p>
           <p className="mt-1 text-xs text-slate-400">{L("The squad streak only grows when everyone does at least one quest. There's a weekly squad board and a squad feed.", 'Komandos serija auga tik tada, kai kiekvienas atlieka bent vieną užduotį. Yra savaitės lentelė ir komandos naujienos.')}</p>
           {friendsConfigured() && auth && (
             <button className={`${primary} mt-3 w-full`} disabled={busy} onClick={() => void run(() => connectFriends(auth.account.id, auth.account.google?.email))}>
@@ -572,7 +572,7 @@ function SquadCard({ code, onGone }: { code: string; onGone: () => void }) {
       </div>
       <ConfirmDialog
         open={leaving}
-        title={L(`Leave ${s.name}?`, `Palikti ${s.name}?`)}
+        title={Lf(`Leave ${s.name}?`, `Palikti ${s.name}?`, 'Leave {0}?', [s.name])}
         message={L('You can join again with the code.', 'Galėsi vėl prisijungti su kodu.')}
         confirmLabel={L('Leave', 'Palikti')}
         danger

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { openInChromeUrl, platform } from '../lib/install';
 import { Icon } from './Icon';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 /**
  * Shown above "Continue with Google" when Squzo was opened inside another app (Instagram, TikTok,
@@ -24,9 +24,9 @@ export function InAppBrowserNotice({ app }: { app: string }) {
 
   return (
     <div role="alert" className="mb-3 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-3.5 text-left">
-      <p className="text-sm font-bold text-white">{L(`Open Squzo in ${os === 'ios' ? 'Safari' : 'Chrome'} to sign in`, `Atidaryk Squzo per ${os === 'ios' ? 'Safari' : 'Chrome'}, kad prisijungtum`)}</p>
+      <p className="text-sm font-bold text-white">{Lf(`Open Squzo in ${os === 'ios' ? 'Safari' : 'Chrome'} to sign in`, `Atidaryk Squzo per ${os === 'ios' ? 'Safari' : 'Chrome'}, kad prisijungtum`, 'Open Squzo in {0} to sign in', [os === 'ios' ? 'Safari' : 'Chrome'])}</p>
       <p className="mt-1 text-xs leading-relaxed text-slate-300">
-        {L(`You opened this link inside ${app}. Google doesn't allow sign-in there, and you can't put the app on your home screen from it.`, `Šią nuorodą atidarei programėlėje ${app}. Google neleidžia ten prisijungti, o iš ten negalima pridėti programėlės prie pradžios ekrano.`)}
+        {Lf(`You opened this link inside ${app}. Google doesn't allow sign-in there, and you can't put the app on your home screen from it.`, `Šią nuorodą atidarei programėlėje ${app}. Google neleidžia ten prisijungti, o iš ten negalima pridėti programėlės prie pradžios ekrano.`, 'You opened this link inside {0}. Google doesn\'t allow sign-in there, and you can\'t put the app on your home screen from it.', [app])}
         {os === 'ios' ? (
           <>
             {' '}{L('Tap', 'Bakstelėk')} <b>•••</b> {L('(or the compass) at the corner and choose', '(arba kompasą) kampe ir pasirink')} <b>{L('Open in Safari', 'Atidaryti per Safari')}</b>{L(', or copy the link and paste it in Safari.', ' arba nukopijuok nuorodą ir įklijuok ją į Safari.')}

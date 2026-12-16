@@ -3,7 +3,7 @@ import { usePersistState } from '../lib/persist';
 import { lastExport } from '../lib/backupFile';
 import { locale } from '../lib/locale';
 import { backupProblem } from '../lib/firebase';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 
 function when(iso: string): string {
   const d = new Date(iso);
@@ -33,7 +33,7 @@ export function BackupStatus() {
       {file && <p className="text-xs text-slate-400">{L('Backup file:', 'Kopijos failas:')} {when(file)}</p>}
       {problem && (
         <p role="alert" className="text-xs text-amber-300">
-          {L(`⚠ The cloud backup stopped ${when(problem.at)}: your data is too big for it (${problem.kb} KB, the limit is about 880 KB).`, `⚠ Kopijavimas į debesį sustojo ${when(problem.at)}: tavo duomenys per dideli (${problem.kb} KB, riba apie 880 KB).`)}
+          {Lf(`⚠ The cloud backup stopped ${when(problem.at)}: your data is too big for it (${problem.kb} KB, the limit is about 880 KB).`, `⚠ Kopijavimas į debesį sustojo ${when(problem.at)}: tavo duomenys per dideli (${problem.kb} KB, riba apie 880 KB).`, '⚠ The cloud backup stopped {0}: your data is too big for it ({1} KB, the limit is about 880 KB).', [when(problem.at), problem.kb])}
           {L('Save a backup file in Advanced below. Deleting old diary pages or notes makes it smaller.', 'Išsaugok atsarginės kopijos failą skiltyje Išplėstiniai žemiau. Ištrynus senus dienoraščio puslapius ar užrašus, ji sumažės.')}
         </p>
       )}

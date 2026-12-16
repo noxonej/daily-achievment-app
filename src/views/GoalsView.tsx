@@ -10,7 +10,7 @@ import { GoalJournal } from '../components/GoalJournal';
 import { GoalPlanBox } from '../components/GoalPlanBox';
 import { byPriority } from '../lib/goalCoach';
 import { t } from '../lib/prefs';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { contentText, goalUnit } from '../lib/contentText';
 
 const TIMEFRAME_LABEL: Record<string, string> = {
@@ -87,7 +87,7 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
             goal={g}
             onAdjust={(delta) => dispatch({ type: 'ADJUST_GOAL_PROGRESS', goalId: g.id, delta })}
             onEdit={() => openEdit(g)}
-            onDelete={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, L(`${g.title} deleted`, `Ištrinta: ${contentText(g.title)}`))}
+            onDelete={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, Lf(`${g.title} deleted`, `Ištrinta: ${contentText(g.title)}`, '{0} deleted', [g.title]))}
           />
         ))}
       </div>
@@ -119,7 +119,7 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
                   <Icon name="✎" size={15} />
                 </button>
                 <button
-                  onClick={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, L(`${g.title} deleted`, `Ištrinta: ${contentText(g.title)}`))}
+                  onClick={() => undoable({ type: 'DELETE_GOAL', goalId: g.id }, Lf(`${g.title} deleted`, `Ištrinta: ${contentText(g.title)}`, '{0} deleted', [g.title]))}
                   className="shrink-0 text-slate-500 hover:text-red-400 text-sm p-1"
                   aria-label={t('goals.delete')}
                 >
@@ -202,7 +202,7 @@ function GoalCard({
       <div className="mt-3 flex items-center justify-end gap-2">
         {/* Daily limit (overhaul stage 1): "Meditate 100 days" grows once a day. */}
         <span className="mr-auto text-[11px] text-slate-500">
-          {goal.progress >= goal.target ? '' : left <= 0 ? L('Done for today · more tomorrow', 'Šiandien jau viskas · daugiau rytoj') : L(`Up to ${fmtCap(cap)} a day`, `Iki ${fmtCap(cap)} per dieną`)}
+          {goal.progress >= goal.target ? '' : left <= 0 ? L('Done for today · more tomorrow', 'Šiandien jau viskas · daugiau rytoj') : Lf(`Up to ${fmtCap(cap)} a day`, `Iki ${fmtCap(cap)} per dieną`, 'Up to {0} a day', [fmtCap(cap)])}
         </span>
         <button
           onClick={() => onAdjust(-1)}

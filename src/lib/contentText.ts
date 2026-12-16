@@ -2,6 +2,7 @@ import { CONTENT_LT } from '../data/contentLt';
 import { LIBRARY_LT } from '../data/libraryLt';
 import { UI_LT } from '../data/uiLt';
 import { Lp, isLt } from './lang';
+import { dictActive, tr } from './tr';
 import type { Quest } from './types';
 
 /**
@@ -13,7 +14,9 @@ import type { Quest } from './types';
 export function contentText(en: string): string;
 export function contentText(en: string | undefined): string | undefined;
 export function contentText(en: string | undefined): string | undefined {
-  if (!en || !isLt()) return en;
+  if (!en) return en;
+  if (dictActive()) return tr(en);
+  if (!isLt()) return en;
   return CONTENT_LT[en] ?? LIBRARY_LT[en] ?? UI_LT[en] ?? en;
 }
 
@@ -27,7 +30,7 @@ export const questDesc = (q: Pick<Quest, 'description'>): string | undefined => 
 export const questDetails = (q: Pick<Quest, 'details'>): string | undefined => contentText(q.details);
 
 /** Units of the starter goals and the goal form, with Lithuanian forms for 1 / 2–9 / 10+. */
-const UNIT_LT: Record<string, [string, string, string]> = {
+export const UNIT_LT: Record<string, [string, string, string]> = {
   books: ['knyga', 'knygos', 'knygų'],
   book: ['knyga', 'knygos', 'knygų'],
   sessions: ['kartas', 'kartai', 'kartų'],
@@ -51,6 +54,7 @@ const UNIT_LT: Record<string, [string, string, string]> = {
 /** A goal's unit in the app's language, in the right form for `n` ("12 books" / "12 knygų"). */
 export function goalUnit(unit: string | undefined, n: number): string {
   if (!unit) return '';
-  const forms = isLt() ? UNIT_LT[unit.trim().toLowerCase()] : undefined;
-  return forms ? Lp(n, [unit, unit], forms) : unit;
+  if (!isLt() && !dictActive()) return unit;
+  const forms = UNIT_LT[unit.trim().toLowerCase()];
+  return forms ? Lp(n, [unit, unit], forms) : contentText(unit);
 }

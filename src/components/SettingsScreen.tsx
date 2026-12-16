@@ -24,7 +24,8 @@ import { backgroundRemindersSupported, pushIsActive, todaysMoments } from '../li
 import { MOTIVATION, localLine } from '../lib/motivation';
 import { showSystemNotification } from '../lib/notify';
 import { someTabsLocked } from '../lib/unlocks';
-import { L, isLt } from '../lib/lang';
+import { L, isLt, Lf } from '../lib/lang';
+import { tr, loadDict } from '../lib/tr';
 
 const TITLES: Record<SettingsPage, TKey> = {
   home: 'settings.title',
@@ -410,7 +411,7 @@ function LanguagePage() {
                 role="radio"
                 aria-checked={on}
                 lang={l.code}
-                onClick={() => setPrefs({ language: l.code })}
+                onClick={() => void loadDict(l.code).then(() => setPrefs({ language: l.code }), () => setPrefs({ language: l.code }))}
                 className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/[0.04]"
               >
                 <span className="flex-1 min-w-0">
@@ -477,7 +478,7 @@ function NotificationsPage() {
       <Group title={L('Motivation', 'Motyvacija')}>
         <SwitchRow
           label={L('Daily motivation', 'Dienos motyvacija')}
-          hint={L(`Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. ${MOTIVATION.length} different messages, so they don't repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.`, `Iki 3 trumpų žinučių per dieną, natūraliai išdėstytų tarp nurodytų laikų, kad prisimintum savo tikslus. ${MOTIVATION.length} skirtingos žinutės, todėl jos nesikartoja maždaug dvi savaites. Jei turi seriją ir dar nieko neatlikai, paskutinė primins ją išsaugoti.`)}
+          hint={Lf(`Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. ${MOTIVATION.length} different messages, so they don't repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.`, `Iki 3 trumpų žinučių per dieną, natūraliai išdėstytų tarp nurodytų laikų, kad prisimintum savo tikslus. ${MOTIVATION.length} skirtingos žinutės, todėl jos nesikartoja maždaug dvi savaites. Jei turi seriją ir dar nieko neatlikai, paskutinė primins ją išsaugoti.`, 'Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. {0} different messages, so they don\'t repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.', [MOTIVATION.length])}
           on={prefs.nudges}
           onChange={toggleNudges}
         />
@@ -643,7 +644,7 @@ function HelpPage() {
     <div className="space-y-4">
       <p className="text-sm text-slate-400 px-1">{L('Everything in the app, in plain words.', 'Viskas apie programėlę paprastais žodžiais.')}</p>
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] divide-y divide-white/[0.06]">
-        {(isLt() ? HELP_LT : HELP).map((h) => (
+        {(isLt() ? HELP_LT : HELP.map((h) => ({ ...h, title: tr(h.title), text: tr(h.text) }))).map((h) => (
           <div key={h.title} className="flex gap-3 px-4 py-3.5">
             <span className="shrink-0 w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
               <Icon name={h.icon} size={18} />

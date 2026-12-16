@@ -4,7 +4,7 @@ import { suggestedSaveRate } from '../../lib/moneyPlan';
 import { billsPerMonth } from '../../lib/moneyTips';
 import { Icon } from '../Icon';
 import { card, primaryBtn, useMoney } from './ui';
-import { L, isLt } from '../../lib/lang';
+import { L, Lf } from '../../lib/lang';
 import { contentText } from '../../lib/contentText';
 
 type Target = 'money-plan' | 'budget' | 'bills' | 'wishlist';
@@ -76,7 +76,7 @@ function ModePicker({ onGo }: { onGo: (t: Target) => void }) {
         disabled={isOn}
         className={`${primaryBtn} w-full py-3 mt-4 disabled:opacity-60`}
       >
-        {isOn ? L(`${info.label} mode is on ✓`, `Režimas „${contentText(info.label)}“ įjungtas ✓`) : L(`Use ${info.label} mode`, `Naudoti režimą „${contentText(info.label)}“`)}
+        {isOn ? Lf(`${info.label} mode is on ✓`, `Režimas „${contentText(info.label)}“ įjungtas ✓`, '{0} mode is on ✓', [info.label]) : Lf(`Use ${info.label} mode`, `Naudoti režimą „${contentText(info.label)}“`, 'Use {0} mode', [info.label])}
       </button>
       {!monthly && (
         <button onClick={() => onGo('money-plan')} className="mt-2 w-full text-center text-xs font-semibold text-amber-300">
@@ -138,7 +138,7 @@ function Methods({ onGo }: { onGo: (t: Target) => void }) {
               {isOpen && (
                 <div className="px-5 pb-4 -mt-1 animate-view-in">
                   <p className="text-[13px] text-slate-300 leading-relaxed">
-                    {m.id === '52' ? contentText(m.text).replace(isLt() ? '1 378' : '1,378', fmt(1378 * unit, true)) : contentText(m.text)}
+                    {m.id === '52' ? contentText(m.text).replace(L('1,378', '1 378'), fmt(1378 * unit, true)) : contentText(m.text)}
                   </p>
                   {m.action && (
                     <button

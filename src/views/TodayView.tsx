@@ -10,7 +10,7 @@ import { t } from '../lib/prefs';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store/AppContext';
 import { todayKey, formatDisplayDate, parseKey } from '../lib/date';
-import { L } from '../lib/lang';
+import { L, Lf } from '../lib/lang';
 import { Daily5Card } from '../components/today/Daily5';
 import { StatGroups, useGroupOpen, type GroupItem } from '../components/today/StatGroups';
 import { questStats } from '../lib/irlStats';
@@ -241,19 +241,19 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
           <>
             <BoostChips />
             {(state.streakShields ?? 0) > 0 && (
-              <span aria-label={L(`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`, `Serijos skydai: ${state.streakShields}`)} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title={L('Protects your streak if you miss two days', 'Saugo tavo seriją, jei praleidi dvi dienas')}>
+              <span aria-label={Lf(`${state.streakShields} streak ${state.streakShields === 1 ? 'shield' : 'shields'}`, `Serijos skydai: ${state.streakShields}`, '{0} streak {0|shield|shields}', [state.streakShields])} className="flex items-center gap-1 rounded-full bg-emerald-400/10 border border-emerald-400/30 px-2.5 py-1 text-[11px] font-bold text-emerald-200" title={L('Protects your streak if you miss two days', 'Saugo tavo seriją, jei praleidi dvi dienas')}>
                 <Icon name="🛡" size={12} />
                 {state.streakShields}
               </span>
             )}
             {(state.questSwaps ?? 0) > 0 && (
-              <button onClick={() => setSwapOpen(true)} aria-label={L(`Swap a quest (${state.questSwaps} left)`, `Pakeisti užduotį (liko ${state.questSwaps})`)} className="flex items-center gap-1 rounded-full bg-sky-400/10 border border-sky-400/40 hover:bg-sky-400/20 px-2.5 py-1 text-[11px] font-bold text-sky-200">
+              <button onClick={() => setSwapOpen(true)} aria-label={Lf(`Swap a quest (${state.questSwaps} left)`, `Pakeisti užduotį (liko ${state.questSwaps})`, 'Swap a quest ({0} left)', [state.questSwaps])} className="flex items-center gap-1 rounded-full bg-sky-400/10 border border-sky-400/40 hover:bg-sky-400/20 px-2.5 py-1 text-[11px] font-bold text-sky-200">
                 <Icon name="↻" size={12} />
                 {L('Swap', 'Keisti')} · {state.questSwaps}
               </button>
             )}
             {(state.skipPasses ?? 0) > 0 && (
-              <button onClick={() => setSkipOpen(true)} aria-label={L(`Skip a quest (${state.skipPasses} left)`, `Praleisti užduotį (liko ${state.skipPasses})`)} className="flex items-center gap-1 rounded-full bg-teal-400/10 border border-teal-400/40 hover:bg-teal-400/20 px-2.5 py-1 text-[11px] font-bold text-teal-200">
+              <button onClick={() => setSkipOpen(true)} aria-label={Lf(`Skip a quest (${state.skipPasses} left)`, `Praleisti užduotį (liko ${state.skipPasses})`, 'Skip a quest ({0} left)', [state.skipPasses])} className="flex items-center gap-1 rounded-full bg-teal-400/10 border border-teal-400/40 hover:bg-teal-400/20 px-2.5 py-1 text-[11px] font-bold text-teal-200">
                 <Icon name="⏭" size={12} />
                 {L('Skip', 'Praleisti')} · {state.skipPasses}
               </button>
@@ -264,10 +264,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {(state.dayLogs[todayKey()]?.xpCapped ?? 0) > 0 && (
         <p className="-mt-2 px-1 text-[11px] text-slate-400">
-          {L(
-            `Daily limit reached for one quest type: ${state.dayLogs[todayKey()]!.xpCapped} XP not counted. Spread quests across Body, Mind, Wealth, Discipline and Social.`,
-            `Pasiekta dienos riba vienam užduočių tipui: ${state.dayLogs[todayKey()]!.xpCapped} XP neįskaityta. Paskirstyk užduotis tarp Kūno, Proto, Turtų, Disciplinos ir Bendravimo.`,
-          )}
+          {Lf(`Daily limit reached for one quest type: ${state.dayLogs[todayKey()]!.xpCapped} XP not counted. Spread quests across Body, Mind, Wealth, Discipline and Social.`, `Pasiekta dienos riba vienam užduočių tipui: ${state.dayLogs[todayKey()]!.xpCapped} XP neįskaityta. Paskirstyk užduotis tarp Kūno, Proto, Turtų, Disciplinos ir Bendravimo.`, 'Daily limit reached for one quest type: {0} XP not counted. Spread quests across Body, Mind, Wealth, Discipline and Social.', [state.dayLogs[todayKey()]!.xpCapped])}
         </p>
       )}
 
@@ -468,7 +465,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {!simple && (
         <div className="text-center text-xs text-slate-500 pt-1">
-          {L(`Level ${stats.level} · ${stats.totalQuestsCompleted} quests completed all-time`, `${stats.level} lygis · iš viso atlikta užduočių: ${stats.totalQuestsCompleted}`)}
+          {Lf(`Level ${stats.level} · ${stats.totalQuestsCompleted} quests completed all-time`, `${stats.level} lygis · iš viso atlikta užduočių: ${stats.totalQuestsCompleted}`, 'Level {0} · {1} quests completed all-time', [stats.level, stats.totalQuestsCompleted])}
         </div>
       )}
 

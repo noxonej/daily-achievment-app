@@ -1,6 +1,7 @@
 import type { Prefs } from './types';
 import { MORE, MORE_EN, type MoreKey } from './i18n-more';
 import { locale } from './locale';
+import { dictOf, hasDict, pickForm } from './tr';
 
 /**
  * Translations for the app's main screens. Each language lists the same keys in the same order as
@@ -691,7 +692,8 @@ const INDEX = new Map<string, number>(KEYS.map((k, i) => [k, i]));
 
 export function translate(lang: string, key: TKey, vars?: Record<string, string | number>): string {
   const i = INDEX.get(key);
-  let s = i === undefined ? (MORE[lang]?.[key] ?? MORE.en[key] ?? key) : (S[lang]?.[i] ?? S.en[i] ?? key);
+  const d = dictOf(lang);
+  let s = i === undefined ? (MORE[lang]?.[key] ?? d?.['@' + key] ?? MORE.en[key] ?? key) : (d?.['@' + key] ?? S[lang]?.[i] ?? S.en[i] ?? key);
   if (vars) for (const [k, v] of Object.entries(vars)) s = s.replace(`{${k}}`, String(v));
   return s;
 }
@@ -705,10 +707,11 @@ export function coverage(lang: string): number {
 }
 
 /**
- * Languages shown in Settings → Language: only those with at least 90% of the app translated,
- * so nobody gets a half-English screen. The others stay in the code for later.
+ * Languages shown in Settings → Language: English, Lithuanian and every language with a full
+ * dictionary in src/i18n (i18n.test.ts checks each has every text), so nobody gets a half-English
+ * screen. The other short lists in S stay in the code for later.
  */
-export const SHOWN_LANGUAGES = LANGUAGES.filter((l) => l.code === 'en' || coverage(l.code) >= 0.9);
+export const SHOWN_LANGUAGES = LANGUAGES.filter((l) => l.code === 'en' || l.code === 'lt' || hasDict(l.code));
 const SHOWN = new Set(SHOWN_LANGUAGES.map((l) => l.code));
 
 /** The language to show for a saved choice: a hidden language falls back to English (the choice itself is kept). */
@@ -729,6 +732,13 @@ const pluralRules = new Map<string, Intl.PluralRules>();
 /** Plural-aware translator: picks `base.one` / `base.few` / `base.other` for n, and fills {n}. */
 export function tn(base: string, n: number, vars?: Record<string, string | number>): string {
   const lang = shownLanguage(locale());
+  const own = dictOf(lang)?.['@' + base];
+  if (own !== undefined) {
+    // Dictionary languages keep all forms in one text: "{n} {n|день|дня|дней} подряд".
+    let s = own.replace(/\{n((?:\|[^{}|]*)+)\}/g, (_, forms: string) => pickForm(forms.slice(1).split('|'), n, lang));
+    for (const [k, v] of Object.entries({ n, ...vars })) s = s.split(`{${k}}`).join(String(v));
+    return s;
+  }
   let rule = 'other';
   try {
     let rules = pluralRules.get(lang);

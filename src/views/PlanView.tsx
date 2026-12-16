@@ -38,7 +38,7 @@ import {
 import { Modal } from '../components/Modal';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon } from '../components/Icon';
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 
 type Mode = 'day' | 'week';
 
@@ -203,7 +203,7 @@ function StarterModal({ open, emptyDays, onClose }: { open: boolean; emptyDays: 
       </div>
       <p className="text-sm text-slate-300 mb-3">
         {routineBlurb(routine)}
-        {!all && emptyDays.length > 0 && L(` "Fill empty days" adds it only to ${emptyDays.map(weekdayLabel).join(', ')}; days you've planned stay as they are.`, ` „Užpildyti tuščias dienas“ prideda ją tik ${emptyDays.map(weekdayLabel).join(', ')}; suplanuotos dienos lieka kaip buvo.`)}
+        {!all && emptyDays.length > 0 && Lf(` "Fill empty days" adds it only to ${emptyDays.map(weekdayLabel).join(', ')}; days you've planned stay as they are.`, ` „Užpildyti tuščias dienas“ prideda ją tik ${emptyDays.map(weekdayLabel).join(', ')}; suplanuotos dienos lieka kaip buvo.`, ' "Fill empty days" adds it only to {0}; days you\'ve planned stay as they are.', [emptyDays.map(weekdayLabel).join(', ')])}
       </p>
       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3 mb-5 space-y-1.5 max-h-56 overflow-y-auto">
         <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">{L('Monday–Friday sample', 'Pirmadienio–penktadienio pavyzdys')}</p>
@@ -225,18 +225,18 @@ function StarterModal({ open, emptyDays, onClose }: { open: boolean; emptyDays: 
             }}
             className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold py-3 transition active:scale-[0.98]"
           >
-            {all ? L(`Use the ${routine.name} week`, `Naudoti „${routineName(routine)}“ savaitę`) : L(`Fill ${emptyDays.length} empty ${emptyDays.length === 1 ? 'day' : 'days'}`, `Užpildyti ${emptyDays.length} ${Lp(emptyDays.length, ['day', 'days'], ['tuščią dieną', 'tuščias dienas', 'tuščių dienų'])}`)}
+            {all ? Lf(`Use the ${routine.name} week`, `Naudoti „${routineName(routine)}“ savaitę`, 'Use the {0} week', [routine.name]) : Lf(`Fill ${emptyDays.length} empty ${emptyDays.length === 1 ? 'day' : 'days'}`, `Užpildyti ${emptyDays.length} ${Lp(emptyDays.length, ['day', 'days'], ['tuščią dieną', 'tuščias dienas', 'tuščių dienų'])}`, 'Fill {0} empty {0|day|days}', [emptyDays.length])}
           </button>
         )}
         {!all && (
           <button
             onClick={() => {
-              undoable({ type: 'PLAN_LOAD_STARTER', days: localDays(routine.days), replace: true }, L(`Your week is now ${routine.name}`, `Tavo savaitė dabar „${routineName(routine)}“`));
+              undoable({ type: 'PLAN_LOAD_STARTER', days: localDays(routine.days), replace: true }, Lf(`Your week is now ${routine.name}`, `Tavo savaitė dabar „${routineName(routine)}“`, 'Your week is now {0}', [routine.name]));
               onClose();
             }}
             className="w-full rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 text-white font-bold py-3 transition active:scale-[0.98]"
           >
-            {L(`Replace my whole week with ${routine.name}`, `Pakeisti visą savaitę į „${routineName(routine)}“`)}
+            {Lf(`Replace my whole week with ${routine.name}`, `Pakeisti visą savaitę į „${routineName(routine)}“`, 'Replace my whole week with {0}', [routine.name])}
           </button>
         )}
       </div>
@@ -422,7 +422,7 @@ function DayPanel({ day, isToday, checked }: { day: WeekdayId; isToday: boolean;
       {items.length === 0 ? (
         <div className="px-4 py-8 text-center">
           <div className="flex justify-center mb-2 text-slate-500"><Icon name="🗓" size={30} strokeWidth={1.8} /></div>
-          <p className="text-sm text-slate-300 font-semibold">{L(`Plan your ${weekdayLabel(day)}`, `Suplanuok savo ${weekdayIn(day, 'acc')}`)}</p>
+          <p className="text-sm text-slate-300 font-semibold">{Lf(`Plan your ${weekdayLabel(day)}`, `Suplanuok savo ${weekdayIn(day, 'acc')}`, 'Plan your {0}', [weekdayLabel(day)])}</p>
           <p className="text-xs text-slate-500 mt-1 max-w-xs mx-auto">
             {L('Add a time and what you\'ll do — like', 'Pridėk laiką ir ką darysi, pvz.')} <span className="text-slate-300">{L('7:00 Wake up', '7:00 Keltis')}</span>, {L('then', 'tada')}{' '}
             <span className="text-slate-300">{L('7:15 Meditation', '7:15 Meditacija')}</span>.
@@ -751,9 +751,9 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={L(`Copy ${weekdayLabel(from)} to…`, `Kopijuoti ${weekdayIn(from, 'acc')} į…`)}>
+    <Modal open={open} onClose={onClose} title={Lf(`Copy ${weekdayLabel(from)} to…`, `Kopijuoti ${weekdayIn(from, 'acc')} į…`, 'Copy {0} to…', [weekdayLabel(from)])}>
       <p className="text-sm text-slate-400 mb-4">
-        {L(`Adds ${weekdayLabel(from)}'s items to the days you pick. Anything already there is kept, and exact duplicates are skipped.`, `Prideda ${weekdayIn(from, 'gen')} įrašus į pasirinktas dienas. Tai, kas ten jau yra, lieka, o visiški dublikatai praleidžiami.`)}
+        {Lf(`Adds ${weekdayLabel(from)}'s items to the days you pick. Anything already there is kept, and exact duplicates are skipped.`, `Prideda ${weekdayIn(from, 'gen')} įrašus į pasirinktas dienas. Tai, kas ten jau yra, lieka, o visiški dublikatai praleidžiami.`, 'Adds {0}\'s items to the days you pick. Anything already there is kept, and exact duplicates are skipped.', [weekdayLabel(from)])}
       </p>
       <div className="flex flex-wrap gap-2 mb-3">
         {presets.map((p) => (
@@ -798,7 +798,7 @@ function CopyDayModal({ open, from, onClose }: { open: boolean; from: WeekdayId;
         }}
         className="w-full rounded-xl bg-amber-600 hover:bg-amber-500 disabled:opacity-40 text-white font-bold py-3 transition active:scale-[0.98]"
       >
-        {selected.length === 0 ? L('Pick at least one day', 'Pasirink bent vieną dieną') : L(`Copy to ${selected.length} ${selected.length === 1 ? 'day' : 'days'}`, `Kopijuoti į ${selected.length} ${Lp(selected.length, ['day', 'days'], ['dieną', 'dienas', 'dienų'])}`)}
+        {selected.length === 0 ? L('Pick at least one day', 'Pasirink bent vieną dieną') : Lf(`Copy to ${selected.length} ${selected.length === 1 ? 'day' : 'days'}`, `Kopijuoti į ${selected.length} ${Lp(selected.length, ['day', 'days'], ['dieną', 'dienas', 'dienų'])}`, 'Copy to {0} {0|day|days}', [selected.length])}
       </button>
     </Modal>
   );

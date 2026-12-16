@@ -12,7 +12,7 @@
 import { useEffect, useRef } from 'react';
 import { db, loadSession } from './firebase';
 import { friendsSession, toast } from './friends';
-import { L } from './lang';
+import { L, Lf } from './lang';
 import { todayKey } from './date';
 import type { AppState } from './types';
 
@@ -157,7 +157,7 @@ export function useInviteEngine(accountId: string | null, state: AppState, dispa
           const ok = await db(accountId).patch(`invites/${s.me.uid}/from/${r.friend}`, { claimed: true }).then(() => true, () => false);
           if (!ok) continue;
           send({ type: 'INVITE_REWARD', friend: r.friend, name: r.name });
-          toast('🎁', L(`${r.name} stayed 3 days: +${INVITE_COINS} coins for you!`, `${r.name} išbuvo 3 dienas: +${INVITE_COINS} monetų tau!`));
+          toast('🎁', Lf(`${r.name} stayed 3 days: +${INVITE_COINS} coins for you!`, `${r.name} išbuvo 3 dienas: +${INVITE_COINS} monetų tau!`, '{0} stayed 3 days: +{1} coins for you!', [r.name, INVITE_COINS]));
         }
       } finally {
         busy.current = false;

@@ -2,7 +2,7 @@ import type { Expense, MoneyAccount, MoneyKind, MoneyState, SpendCategory } from
 import { addDaysToKey, todayKey } from './date';
 import { locale } from './locale';
 import { tl } from './i18n';
-import { Lp, isLt } from './lang';
+import { L, Lp } from './lang';
 
 export const MONEY_KINDS: Array<{ id: MoneyKind; label: string; short: string; color: string; hint: string }> = [
   // Getters: the words follow the chosen language.
@@ -204,4 +204,4 @@ const MONEY_NAMES_LT: Record<string, string> = {
   'Food & drinks': 'Maistas ir gėrimai', Transport: 'Transportas', Fun: 'Pramogos', Other: 'Kita', Wallet: 'Piniginė', Savings: 'Santaupos', Investments: 'Investicijos',
   Car: 'Automobilis', 'Emergency fund': 'Rezervinis fondas', Phone: 'Telefonas', Laptop: 'Nešiojamas kompiuteris', Trip: 'Kelionė', Cash: 'Grynieji', '52-week challenge': '52 savaičių iššūkis', 'Phone plan': 'Telefono planas', 'Game pass': 'Žaidimų prenumerata', 'Bus pass': 'Autobuso bilietas', 'Cloud storage': 'Debesų saugykla', Gym: 'Sporto salė',
 };
-export const moneyName = (name: string): string => (isLt() ? MONEY_NAMES_LT[name] ?? name : name);
+export const moneyName = (name: string): string => (L(name, MONEY_NAMES_LT[name] ?? name));

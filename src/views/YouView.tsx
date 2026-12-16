@@ -29,7 +29,7 @@ import { wardrobe } from '../lib/wardrobe';
 import { levelFromTotalXp, titleForLevel } from '../lib/xp';
 import { MAX_SHIELDS, SHIELD_PRICE } from '../lib/stats';
 import { seasonLabel, seasonTheme } from '../lib/seasons';
-import { L, Lp } from '../lib/lang';
+import { L, Lp, Lf } from '../lib/lang';
 
 type Section = 'stats' | 'badges' | 'friends' | 'squads' | 'diary';
 
@@ -99,7 +99,7 @@ export function YouView() {
 
           <div className="relative mt-5">
             <div className="flex items-baseline justify-between text-[11px] font-semibold tabular-nums">
-              <span className="pc-ink">{L(`Level ${stats.level + 1}`, `${stats.level + 1} lygis`)}</span>
+              <span className="pc-ink">{Lf(`Level ${stats.level + 1}`, `${stats.level + 1} lygis`, 'Level {0}', [stats.level + 1])}</span>
               <span className="pc-sub">
                 {xpIntoLevel.toLocaleString(locale())} / {xpForNextLevel.toLocaleString(locale())} XP
               </span>
@@ -150,8 +150,8 @@ export function YouView() {
               <span className="flex items-center gap-2">
                 <Icon name="🛡" size={16} />
                 <span>
-                  <span className="block font-bold">{L(`Protect your ${stats.currentStreak}-day streak`, `Apsaugok savo ${stats.currentStreak} d. seriją`)}</span>
-                  <span className="block opacity-70">{L(`A shield saves it if you miss a day (${shields}/${MAX_SHIELDS})`, `Skydas ją išsaugos, jei praleisi dieną (${shields}/${MAX_SHIELDS})`)}</span>
+                  <span className="block font-bold">{Lf(`Protect your ${stats.currentStreak}-day streak`, `Apsaugok savo ${stats.currentStreak} d. seriją`, 'Protect your {0}-day streak', [stats.currentStreak])}</span>
+                  <span className="block opacity-70">{Lf(`A shield saves it if you miss a day (${shields}/${MAX_SHIELDS})`, `Skydas ją išsaugos, jei praleisi dieną (${shields}/${MAX_SHIELDS})`, 'A shield saves it if you miss a day ({0}/{1})', [shields, MAX_SHIELDS])}</span>
                 </span>
               </span>
               <span className="flex items-center gap-1 font-bold whitespace-nowrap">
@@ -163,7 +163,7 @@ export function YouView() {
           <button onClick={() => wardrobe.open()} className="pc-cta relative mt-4 w-full flex items-center justify-center gap-2 rounded-full font-bold py-3.5">
             <Icon name="👕" size={18} />
             {stats.chestsAvailable > 0
-              ? L(`Customize · open ${stats.chestsAvailable} ${stats.chestsAvailable === 1 ? 'chest' : 'chests'}`, `Pritaikyk · atidaryk skrynių: ${stats.chestsAvailable}`)
+              ? Lf(`Customize · open ${stats.chestsAvailable} ${stats.chestsAvailable === 1 ? 'chest' : 'chests'}`, `Pritaikyk · atidaryk skrynių: ${stats.chestsAvailable}`, 'Customize · open {0} {0|chest|chests}', [stats.chestsAvailable])
               : t('you.customize')}
           </button>
           <button onClick={() => setShowcase(true)} className="pc-pill relative mt-2 w-full flex items-center justify-center gap-2 rounded-full text-[13px] font-semibold py-2.5">
