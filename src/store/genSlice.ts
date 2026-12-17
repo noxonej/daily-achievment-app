@@ -103,6 +103,7 @@ export function rerollGen(state: AppState, questId: string, today: string): AppS
       excludeFams: others.map((x) => poolQuest(x.gen!.id)?.fam ?? ''),
       seed: `${state.createdAt ?? ''}:reroll`,
       easyLast: false,
+      maxTier: q.gen.tier,
     },
     1,
   );

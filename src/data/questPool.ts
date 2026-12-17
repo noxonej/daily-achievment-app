@@ -2,6 +2,7 @@ import type { MeasureUnit } from '../lib/types';
 import { MONEY_PERIOD, MONEY_POOL } from './moneyPool';
 import { MONEY_MORE } from './moneyMore';
 import { SOCIAL_PERIOD, SOCIAL_POOL } from './socialPool';
+import { DAILY_MORE } from './dailyMore';
 
 /**
  * Squzo's challenge pool (quest overhaul, 2026-12-06).
@@ -252,8 +253,8 @@ const BASE_PERIOD: PeriodQuest[] = [
   { id: 'mo-allround', per: 'month', cat: 'productivity', fam: 'm-all', icon: '🌈', title: ['Finish quests in 6 of the 7 categories this month', 'Šį mėnesį atlik užduotis 6 iš 7 kategorijų'], what: ['A well-rounded month: body, mind, money, people and habits.', 'Visapusiškas mėnuo: kūnas, protas, pinigai, žmonės ir įpročiai.'], n: [6, 6, 6, 6], tiers: [1], track: 'cats' },
 ];
 
-/** Every daily challenge: the base pool plus the money pools (data/moneyPool.ts, moneyMore.ts) and social pool (data/socialPool.ts, 2026-12-11). */
-export const DAILY_POOL: PoolQuest[] = [...BASE_DAILY, ...MONEY_POOL, ...MONEY_MORE, ...SOCIAL_POOL];
+/** Every daily challenge: the base pool plus the money pools (data/moneyPool.ts, moneyMore.ts) and social pool (data/socialPool.ts, 2026-12-11), and more of every kind (data/dailyMore.ts, 2026-12-17). */
+export const DAILY_POOL: PoolQuest[] = [...BASE_DAILY, ...MONEY_POOL, ...MONEY_MORE, ...SOCIAL_POOL, ...DAILY_MORE];
 export const PERIOD_POOL: PeriodQuest[] = [...BASE_PERIOD, ...MONEY_PERIOD, ...SOCIAL_PERIOD];
 const byId = new Map(DAILY_POOL.map((q) => [q.id, q]));
 const periodById = new Map(PERIOD_POOL.map((q) => [q.id, q]));

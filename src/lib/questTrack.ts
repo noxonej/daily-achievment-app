@@ -21,6 +21,9 @@ const FAM_TAGS: Record<string, string[]> = {
   project: ['project'], business: ['project'], code: ['project'],
   focus: ['focus'], 'first-task': ['focus'],
   bedtime: ['bedtime'],
+  // data/dailyMore.ts (2026-12-17)
+  'wall-sit': ['workout'], glutes: ['workout'], calves: ['workout'], dance: ['workout'], skip: ['workout'], back: ['workout'], boxing: ['workout'], circuit: ['workout'], 'sport-skill': ['workout'],
+  distance: ['outdoor'], pomodoro: ['focus'], 'sleep-length': ['bedtime'],
   'spend-track': ['spend'],
   ...MONEY_FAM_TAGS,
 };
