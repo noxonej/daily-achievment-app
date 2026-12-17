@@ -62,13 +62,19 @@ const RE = {
   study: /study|course|lesson|learn|practi[cs]e|deep work|focus|code|coding|instrument|language|draw|design|write a|side project|skill/,
   photo: /tidy|clean|declutter|organi[sz]e|laundry|dishes|make (your|the) bed|desk|wardrobe|closet|vacuum|hoover|meal prep|cook/,
   evening: /^(no|avoid|skip|zero|stay off|don'?t|without)\b|no (junk|sugar|alcohol|soda|social|phone|scroll)|screen ?time under/,
+  /**
+   * "No ..." quests that end early in the day ("No phone until after breakfast", "No games until the work
+   * is done") are done once that moment passes, not at night. They are honest check-ins instead (2026-12-17:
+   * the breakfast quest showed "From 18:00").
+   */
+  endsEarly: /\b(until|till|before (school|work|lunch|noon|breakfast|class))\b|breakfast|morning|\bwake/,
 };
 
 /** Minutes written in a title: "10 minutes", "20 min", "1 hour", "1.5h". */
 export function minutesIn(text: string): number | null {
-  const h = text.match(/(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hours?)\b/);
+  const h = text.match(/(\d+(?:[.,]\d+)?)[\s-]*(?:h|hr|hrs|hours?)\b/);
   if (h) return Math.round(parseFloat(h[1].replace(',', '.')) * 60);
-  const m = text.match(/(\d+)\s*(?:m|min|mins|minutes?)\b/);
+  const m = text.match(/(\d+)[\s-]*(?:m|min|mins|minutes?)\b/);
   return m ? parseInt(m[1], 10) : null;
 }
 
@@ -105,7 +111,10 @@ export function verifyRuleFor(q: Pick<Quest, 'title' | 'description' | 'promptFo
     if (PROOF_KINDS.has(auto.kind)) return auto;
     return { kind: 'check', chip: L('Check-in', 'Pasitikrink'), how: L('Tap when you’ve done it. Be honest with yourself.', 'Pažymėk, kai padarysi. Būk sąžiningas su savimi.') };
   }
-  if (RE.evening.test(q.title.toLowerCase())) return { kind: 'evening', chip: Lf(`From ${EVENING_HOUR}:00`, `Nuo ${EVENING_HOUR}:00`, 'From {0}:00', [EVENING_HOUR]), how: Lf(`You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.`, `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${EVENING_HOUR}:00.`, 'You’ll know you did it at the end of the day. Check it from {0}:00.', [EVENING_HOUR]) };
+  const title = q.title.toLowerCase();
+  // "Take a 10-minute walk, no phone": the "no phone" is how you do the walk, so it's still a walk.
+  const activity = RE.meditate.test(title) || RE.read.test(title) || RE.workout.test(title);
+  if (RE.evening.test(title) && !RE.endsEarly.test(title) && !activity) return { kind: 'evening', chip: Lf(`From ${EVENING_HOUR}:00`, `Nuo ${EVENING_HOUR}:00`, 'From {0}:00', [EVENING_HOUR]), how: Lf(`You’ll know you did it at the end of the day. Check it from ${EVENING_HOUR}:00.`, `Tai paaiškės tik vakare. Pažymėti galėsi nuo ${EVENING_HOUR}:00.`, 'You’ll know you did it at the end of the day. Check it from {0}:00.', [EVENING_HOUR]) };
   if (RE.photo.test(text)) return photoRule();
   if (RE.meditate.test(text)) return sessionRule(timerMinutes(text, 'meditate'), 'meditate');
   if (RE.read.test(text)) return sessionRule(timerMinutes(text, 'read'), 'read');

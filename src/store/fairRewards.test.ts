@@ -37,6 +37,12 @@ describe('proof rules', () => {
     expect(verifyRuleFor(q({ title: 'Tidy your space' })).kind).toBe('photo');
     expect(verifyRuleFor(q({ title: 'Clean your desk' })).kind).toBe('photo');
     expect(verifyRuleFor(q({ title: 'No junk food' })).kind).toBe('evening');
+    // Morning / "until" quests end early in the day, so they never wait for the evening.
+    expect(verifyRuleFor(q({ title: 'No phone until after breakfast' })).kind).toBe('check');
+    expect(verifyRuleFor(q({ title: 'No games or videos until the work is done' })).kind).toBe('check');
+    expect(verifyRuleFor(q({ title: 'Take a 10-minute walk, no phone' }))).toMatchObject({ kind: 'session', minutes: 10 });
+    expect(verifyRuleFor(q({ title: 'No phone in bed' })).kind).toBe('evening');
+    expect(verifyRuleFor(q({ title: 'No impulse buys: close the shopping app' })).kind).toBe('evening');
     expect(verifyRuleFor(q({ title: 'Walk 8,000 steps', measure: { unit: 'steps', target: 8000 } })).kind).toBe('steps');
     expect(verifyRuleFor(q({ title: 'Journal', promptForNote: true })).kind).toBe('note');
     expect(verifyRuleFor(q({ title: 'Call a friend' })).kind).toBe('check');
