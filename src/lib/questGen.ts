@@ -36,10 +36,14 @@ import { dictOf, textLang, pickForm } from './tr';
 export const DAILY_COUNT = 3;
 export const WEEKLY_COUNT = 2;
 export const MONTHLY_COUNT = 1;
-/** Days before an offered quest can come back. */
-export const OFFER_REST = 5;
-/** Days before a finished quest can come back. */
-export const DONE_REST = 9;
+/**
+ * Days before an offered quest can come back (5 until 2026-12-17). Jonas got the same quest again
+ * soon, so with the bigger pool (data/dailyMore.ts, ~28 quests in every category) a quest now
+ * rests two weeks after it was offered and three weeks after you finished it.
+ */
+export const OFFER_REST = 14;
+/** Days before a finished quest can come back (9 until 2026-12-17). */
+export const DONE_REST = 21;
 /** Days a quest family (push-ups at any number) stays away after it was offered. */
 export const FAMILY_REST = 3;
 /** A category can show up at most this many days in a row... */
@@ -154,6 +158,8 @@ export interface DailyInput {
   seed?: string;
   /** The last slot is an easy or recovery one (default true). */
   easyLast?: boolean;
+  /** Highest tier a picked quest may need (a reroll is never harder than the quest it replaces). */
+  maxTier?: Tier;
 }
 
 export interface GenPick {
@@ -215,7 +221,7 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   const capped = cappedCats(history, day);
   const exclude = new Set(input.exclude ?? []);
 
-  const base = DAILY_POOL.filter((q) => (q.level ?? 1) <= level && q.tiers[0] <= cap && !exclude.has(q.id));
+  const base = DAILY_POOL.filter((q) => (q.level ?? 1) <= level && q.tiers[0] <= Math.min(cap, input.maxTier ?? cap) && !exclude.has(q.id));
   // Doing the same as one of your own quests isn't a new challenge.
   const fresh = base.filter((q) => !input.habits.some((h) => sameAsHabit(h, enTitle(q, q.tiers[0]))));
 
@@ -228,7 +234,7 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   for (const q of fresh) catSize.set(q.cat, (catSize.get(q.cat) ?? 0) + 1);
   const avgSize = fresh.length / Math.max(1, catSize.size);
   const weight = (q: PoolQuest) => {
-    const since = Math.min(offered.get(q.id) ?? Infinity, 30);
+    const since = Math.min(offered.get(q.id) ?? Infinity, 45);
     let w = (1 + since / 10) * (avgSize / (catSize.get(q.cat) ?? avgSize)) * (CAT_BIAS[q.cat] ?? 1);
     if (!everDone.has(q.id)) w *= 1.4;
     const yc = yCats.filter((c) => c === q.cat).length;
@@ -240,7 +246,7 @@ export function pickDaily(input: DailyInput, count = DAILY_COUNT): GenPick[] {
   // Category caps (no more than 2 days in a row, 4 of 7) hold on every level but the last resort.
   const levels: Array<(q: PoolQuest) => boolean> = [
     (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > OFFER_REST && (finished.get(q.id) ?? Infinity) > DONE_REST && !yFams.has(q.fam),
-    (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > 2 && (finished.get(q.id) ?? Infinity) > 3 && !yFams.has(q.fam),
+    (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > 6 && (finished.get(q.id) ?? Infinity) > 9 && !yFams.has(q.fam),
     (q) => !capped.has(q.cat) && (offered.get(q.id) ?? Infinity) > 1,
     () => true,
   ];
