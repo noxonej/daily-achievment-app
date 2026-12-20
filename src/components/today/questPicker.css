@@ -1,0 +1,21 @@
+.quest-picker .seg-btn {
+  min-height: 44px;
+  padding-inline: 3px;
+}
+
+.quest-pick {
+  overflow-wrap: anywhere;
+  color: var(--fg);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--pick-color) 12%, var(--surface)), var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pick-color) 18%, var(--line));
+  animation-duration: 190ms;
+}
+
+.quest-pick__icon {
+  background: color-mix(in srgb, var(--pick-color) 14%, var(--surface));
+  color: color-mix(in srgb, var(--pick-color) 74%, var(--fg));
+}
+
+:root[data-theme='light'] .quest-pick__icon {
+  color: color-mix(in srgb, var(--pick-color) 55%, var(--fg));
+}

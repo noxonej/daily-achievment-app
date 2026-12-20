@@ -5,7 +5,6 @@ import { EditQuestsRow } from '../components/EditQuestsRow';
 import { GettingStarted } from '../components/Guide';
 import { FriendsPeek } from '../components/FriendsPeek';
 import { ErrorBoundary } from '../components/ErrorBoundary';
-import { useFlip } from '../lib/useFlip';
 import { t } from '../lib/prefs';
 import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../store/AppContext';
@@ -53,7 +52,7 @@ import { proofFor } from '../lib/proof';
 import { verifyUi } from '../lib/verifyUi';
 import { RewardTiles } from '../components/today/RewardTiles';
 import { BoostChips } from '../components/today/Boosts';
-import { opensProofSheet } from '../lib/verify';
+import { effectiveQuest, opensProofSheet } from '../lib/verify';
 import type { Quest } from '../lib/types';
 import { questTitle } from '../lib/contentText';
 
@@ -109,19 +108,16 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   const wildcard = allActiveDaily.find((q) => q.wildcardDate === key && !q.gen);
   // Generated challenges (2026-12-06): their own section, after your own quests.
   const challenges = allActiveDaily.filter((q) => q.gen?.key === key);
-  const activeDaily = allActiveDaily.filter((q) => q.wildcardDate !== key);
+  const activeDaily = allActiveDaily.filter((q) => !q.wildcardDate && !q.gen);
   const doneCount = activeDaily.filter((q) => completed.includes(q.id)).length;
   const upNext = activeDaily.find((q) => !completed.includes(q.id) && !(log?.skipped ?? []).includes(q.id));
-  const isPerfect = activeDaily.length > 0 && doneCount === activeDaily.length;
+  const isPerfect = !!log?.perfectDay;
 
-  const [showConfetti, setShowConfetti] = useState(false);
+  const [showPerfect, setShowPerfect] = useState(false);
   const wasPerfectRef = useRef(isPerfect);
   useEffect(() => {
-    if (isPerfect && !wasPerfectRef.current) {
-      setShowConfetti(true);
-      wasPerfectRef.current = isPerfect;
-      return;
-    }
+    if (isPerfect && !wasPerfectRef.current) setShowPerfect(true);
+    if (!isPerfect) setShowPerfect(false);
     wasPerfectRef.current = isPerfect;
   }, [isPerfect]);
 
@@ -132,9 +128,11 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   const skipped = log?.skipped ?? [];
   const simple = state.prefs?.simple !== false;
   const listRef = useRef<HTMLDivElement>(null);
+  const revealTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(revealTimer.current), []);
   const [more, setMore] = useState(() => {
     try {
-      return localStorage.getItem(MORE_KEY) === '1';
+      return new URLSearchParams(location.search).get('add') === '1' || localStorage.getItem(MORE_KEY) === '1';
     } catch {
       return false;
     }
@@ -144,19 +142,24 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
     const bc = completed.includes(b.id) ? 1 : 0;
     return ac - bc;
   });
-  useFlip(listRef, sorted.map((q) => q.id).join(','));
   const groupOpen = useGroupOpen();
-  const statOf = (q: Quest) => questStats(swaps[q.id] ? { ...q, ...swaps[q.id] } : q)[0];
+  const statOf = (q: Quest) => questStats(effectiveQuest(state, q, key))[0];
   /** Scroll to a quest's card, opening its stat group first (a closed group has no cards on screen). */
-  function showQuest(questId: string, ms = 1400) {
+  function showQuest(questId: string, ms = 1400, target?: Quest) {
     const q = allActiveDaily.find((x) => x.id === questId);
-    if (q) groupOpen.reveal(statOf(q));
-    setTimeout(() => {
-      const el = document.querySelector<HTMLElement>(`[data-flip="${questId}"]`);
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el?.classList.add('attention');
-      setTimeout(() => el?.classList.remove('attention'), ms);
-    }, 380);
+    if (!q) return;
+    groupOpen.reveal(target ? questStats(target)[0] : statOf(q));
+    window.clearTimeout(revealTimer.current);
+    const reduced = document.documentElement.dataset.motion === 'reduce';
+    revealTimer.current = window.setTimeout(() => {
+      const el = listRef.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(questId)}"]`);
+      if (!el) return;
+      el.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'center' });
+      el.tabIndex = -1;
+      el.focus({ preventScroll: true });
+      el.classList.add('attention');
+      window.setTimeout(() => el.classList.remove('attention'), ms);
+    }, reduced ? 0 : 360);
   }
 
   // One card for a quest, by kind (number, written, normal). Used for your quests and today's challenges.
@@ -196,21 +199,21 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-4 space-y-5 stagger">
-      <div className="relative text-center pt-1">
+    <div className="max-w-2xl mx-auto px-4 pt-2 pb-4 space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="eyebrow">{formatDisplayDate(key)}</p>
+          <h1 className="font-display text-[26px] leading-tight font-semibold tracking-tight text-white mt-1 [overflow-wrap:anywhere]">
+            {greeting()}{state.profile?.name ? `, ${state.profile.name}` : ''}
+          </h1>
+        </div>
         <button
           onClick={() => onNavigate('plan')}
-          className="absolute right-0 top-0 flex items-center gap-1.5 rounded-full bg-white/[0.06] hover:bg-white/10 px-3 py-1.5 text-[12px] font-semibold text-slate-200"
+          className="shrink-0 flex min-h-11 items-center gap-1.5 rounded-2xl bg-white/[0.06] hover:bg-white/10 px-3 text-sm font-bold text-slate-200"
         >
-          <Icon name="df:plan" size={14} />
+          <Icon name="df:plan" size={17} />
           {t('nav.plan')}
         </button>
-        <p className="eyebrow px-20">{formatDisplayDate(key)}</p>
-        <h1 className="font-display text-[28px] leading-tight font-medium tracking-tight text-white mt-1.5">
-          {greeting()}
-          {state.profile?.name ? `, ${state.profile.name}` : ''}
-        </h1>
-        <DailyQuote />
       </div>
 
       {state.sleep?.sleepingSince && Date.now() - new Date(state.sleep.sleepingSince).getTime() > 30 * 60000 && (
@@ -230,13 +233,11 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       )}
 
       <TodayHero
-        quests={activeDaily.map((q) => (swaps[q.id] ? { ...q, ...swaps[q.id], promptForNote: false, measure: undefined } : q))}
-        completed={[...completed, ...skipped]}
+        total={activeDaily.length}
+        done={doneCount}
+        next={upNext && effectiveQuest(state, upNext, key)}
         boost={boost}
-        onDoNext={(q) => {
-          if (q.measure || q.promptForNote || swaps[q.id]) showQuest(q.id);
-          else dispatch({ type: 'TOGGLE_QUEST', questId: q.id });
-        }}
+        onShowQuest={showQuest}
         extras={
           <>
             <BoostChips />
@@ -285,7 +286,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         }}
       />
 
-      {showConfetti && <PerfectDayFx onDone={() => setShowConfetti(false)} />}
+      {showPerfect && isPerfect && <PerfectDayFx onDone={() => setShowPerfect(false)} />}
 
       {/* Simple mode keeps Today to the essentials: what's now, your quests, the box and your mood. */}
       {!simple && <TodayPlanCard onOpen={() => onNavigate('plan')} />}
@@ -313,10 +314,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
             items={[
               ...sorted.map((original): GroupItem => {
                 // A swapped quest shows its replacement for today; completing it still counts for the original slot.
-                const swap = swaps[original.id];
-                const quest = swap
-                  ? { ...original, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined }
-                  : original;
+                const quest = effectiveQuest(state, original, key);
                 return {
                   id: original.id,
                   stat: statOf(original),
@@ -404,6 +402,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       <SectionLabel>{t('today.forYou')}</SectionLabel>
 
       {/* For you: two cards at most (master plan task 3). Everything else is under More. */}
+      <DailyQuote />
       <MoodCheckIn />
       <YearGoalCard onNavigate={onNavigate} />
 
@@ -473,7 +472,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         mode="skip"
         open={skipOpen}
         onClose={() => setSkipOpen(false)}
-        candidates={activeDaily.filter((q) => !completed.includes(q.id))}
+        candidates={activeDaily.filter((q) => !completed.includes(q.id) && !skipped.includes(q.id))}
         onSwap={(questId) => {
           dispatch({ type: 'USE_SKIP_PASS', questId });
           setSkipOpen(false);
@@ -482,12 +481,13 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       <QuestSwapModal
         open={swapOpen}
         onClose={() => setSwapOpen(false)}
-        candidates={activeDaily.filter((q) => !completed.includes(q.id) && !swaps[q.id])}
+        candidates={activeDaily.filter((q) => !completed.includes(q.id) && !skipped.includes(q.id) && !swaps[q.id])}
         onSwap={(questId, replacement) => {
           dispatch({ type: 'USE_QUEST_SWAP', questId, replacement });
           setSwapOpen(false);
           // Show the new quest right away, so the swap is obvious.
-          showQuest(questId, 1600);
+          const original = activeDaily.find(q => q.id === questId);
+          if (original) showQuest(questId, 1600, { ...original, ...replacement });
         }}
       />
     </div>

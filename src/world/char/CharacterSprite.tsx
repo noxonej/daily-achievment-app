@@ -114,7 +114,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
     let petBlinkAt = performance.now() + 900 + Math.random() * 2500;
     let petBlinkEnd = 0;
     const petT0 = performance.now();
-    const tick = (now: number) => {
+    const tick = (now: number, refit = false) => {
       raf = 0;
       const L = live.current;
       const s = a.sample(now);
@@ -128,7 +128,9 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       const seated = frameRig.seat ?? (L.base === 'sit' || L.base === 'desk');
       const back = L.base !== 'sleep' && (frameRig.view ? frameRig.view === 'back' : L.base === 'desk');
       const side = L.base !== 'sleep' && frameRig.view === 'side';
-      seatRef.current?.(s.seat);
+      // The seat callback adjusts the parent width. Doing this again from the
+      // canvas resize callback can trigger another layout in the same frame.
+      if (!refit) seatRef.current?.(s.seat);
       const pose: Pose['pose'] = L.base === 'sleep' ? 'sleep' : seated ? 'sit' : 'stand';
       const showFace = s.face ?? L.face;
       const blink = now < blinkEnd && pose !== 'sleep' && !back && !frameRig.eyes && canBlink(L.look, L.mood, showFace);
@@ -205,7 +207,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       // character blinked out for a frame whenever its size changed, e.g. while gliding onto a
       // seat or walking towards or away from you (2026-12-06).
       if (raf) cancelAnimationFrame(raf);
-      tick(performance.now());
+      tick(performance.now(), true);
     };
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     ro?.observe(el);

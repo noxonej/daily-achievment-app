@@ -1,48 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
-import { Confetti } from '../Confetti';
-import { Icon } from '../Icon';
+import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { t, useReducedMotion } from '../../lib/prefs';
 import { L } from '../../lib/lang';
+import { Icon } from '../Icon';
+import { Burst } from './Burst';
 
-/** Full-screen moment when the last daily quest is done: light rays, a slam-in title and confetti. */
+/** Celebrate beside the dock, without covering the list or blocking an undo. */
 export function PerfectDayFx({ onDone }: { onDone: () => void }) {
-  const [out, setOut] = useState(false);
-  // Keep the latest callback without restarting the timers on every re-render.
+  const reduced = useReducedMotion();
   const done = useRef(onDone);
   done.current = onDone;
   useEffect(() => {
-    try {
-      navigator.vibrate?.([20, 40, 20, 40, 80]);
-    } catch {
-      // optional
-    }
-    const a = setTimeout(() => setOut(true), 2100);
-    const b = setTimeout(() => done.current(), 2500);
-    return () => {
-      clearTimeout(a);
-      clearTimeout(b);
-    };
+    const timer = setTimeout(() => done.current(), 2200);
+    return () => clearTimeout(timer);
   }, []);
-  return (
-    <div className={`fixed inset-0 z-[65] flex items-center justify-center overflow-hidden pointer-events-none transition-opacity duration-300 ${out ? 'opacity-0' : ''}`} aria-live="polite">
-      <div className="absolute inset-0 bg-[#04060a]/85 backdrop-in" />
-      <div className="absolute inset-0 fx-flash" />
-      <div className="absolute w-[160vmax] h-[160vmax] fx-rays" />
-      <Confetti count={110} />
-      <div className="relative text-center fx-slam">
-        <span className="absolute left-1/2 top-1/2 w-0 h-0">
-          <span className="fx-shock" />
-          <span className="fx-shock fx-shock-2" />
+
+  return createPortal(
+    <div role="status" className="perfect-day pointer-events-none fixed inset-x-4 z-[55] flex justify-center">
+      <div className="toast-glass flex items-center gap-3 rounded-2xl p-3 pr-6">
+        <span className="relative grid size-11 shrink-0 place-items-center rounded-xl bg-emerald-500/15 text-emerald-300">
+          <Icon name="df:chest" size={25} />
+          {!reduced && <Burst size={0.85} sparks={8} />}
         </span>
-        <Icon name="✨" size={54} className="mx-auto text-emerald-200 drop-shadow-[0_0_24px_rgba(52,211,153,0.9)]" />
-        <p className="font-display text-[44px] leading-none font-black tracking-tight text-white drop-shadow-[0_6px_24px_rgba(0,0,0,0.6)] mt-2">
-          PERFECT
-          <br />
-          DAY
-        </p>
-        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 border border-white/20 px-3 py-1 text-sm font-bold text-amber-200">
-          <Icon name="df:chest" size={15} /> {L('+1 reward chest', '+1 prizų skrynia')}
-        </p>
+        <span>
+          <strong className="block font-display text-lg leading-tight">{t('hero.perfect')}</strong>
+          <span className="block text-sm font-bold text-amber-200">{L('+1 reward chest', '+1 prizų skrynia')}</span>
+        </span>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -3,6 +3,12 @@
  * looked up by the English text through contentText() when it's shown (2026-12-14 audit).
  */
 export const UI_LT: Record<string, string> = {
+  // The room collection and the Discover card used on Today.
+  Homes: 'Namai', Vehicles: 'Transportas', Decor: 'Dekoras', Collectibles: 'Kolekciniai daiktai',
+  Christmas: 'Kalėdos', Limited: 'Riboto leidimo',
+  'List one thing to sell': 'Įkelk vieno daikto pardavimo skelbimą',
+  'Find one thing you don’t use and photograph it like a seller would. Price it by checking similar ones.':
+    'Rask nenaudojamą daiktą ir jį nufotografuok skelbimui. Palygink panašių daiktų kainas ir nustatyk savąją.',
   // Sleep: age groups, sounds, tips
   Kid: 'Vaikas', Teen: 'Paauglys', 'Young adult': 'Jaunas suaugęs', Adult: 'Suaugęs', 'Older adult': 'Vyresnio amžiaus',
   Rain: 'Lietus', Waves: 'Bangos', Fan: 'Ventiliatorius', 'Brown noise': 'Rudasis triukšmas', 'Pink noise': 'Rožinis triukšmas',

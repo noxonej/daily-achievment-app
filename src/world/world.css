@@ -67,9 +67,16 @@
 .room-gim-wiggle { animation: room-wiggle 0.5s ease-in-out 3; transform-origin: 50% 100%; }
 @keyframes room-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
 .room-gim-wave { animation: room-wiggle 0.35s ease-in-out 4; transform-origin: 50% 100%; }
-.room-bubble-say { background: #fff; color: #111; font-weight: 800; font-size: 14px; line-height: 1; padding: 6px 8px; border-radius: 6px; box-shadow: 0 2px 0 #0b0c10, 0 0 0 2px #0b0c10; white-space: nowrap; animation: room-say 1.6s ease both; }
-.room-bubble-say:empty { display: none; }
-@keyframes room-say { 0% { opacity: 0; transform: translate(-50%, -80%) scale(0.6); } 12%, 85% { opacity: 1; transform: translate(-50%, -100%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -110%); } }
+.room-bubble-say {
+  background: #fff; color: #111; font-weight: 800; font-size: 14px; line-height: 1.25;
+  padding: 6px 8px; border-radius: 6px; box-shadow: 0 2px 0 #0b0c10, 0 0 0 2px #0b0c10;
+  text-align: center; width: max-content; overflow-wrap: anywhere; animation: room-say 1.6s ease both;
+}
+@keyframes room-say {
+  0% { opacity: 0; transform: translateY(12%) scale(.86); }
+  12%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-10%); }
+}
 :root[data-motion='reduce'] :is(.room-walk, .room-gim-hop, .room-gim-spin, .room-gim-wiggle, .room-gim-wave, .room-bubble-say) { animation: none !important; }
 
 /* pets that live in your home: see room/pets.css (2026-12-10) */
@@ -82,8 +89,7 @@
 /* walking (2026-11-17): joystick + pet walk frames */
 .room-stick { background: radial-gradient(circle, rgba(0,0,0,.18) 0 55%, rgba(0,0,0,.38) 56% 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.28); transition: opacity .2s; opacity: .85; }
 /* No backdrop blur: the room moves under the pad every frame while walking and re-blurring it was a big part of the lag (2026-11-27). */
-.room-stick-faded:not(.room-stick-on) { opacity: .35; }
-.room-stick-faded.room-stick-on { opacity: .55; }
+.room-stick-on { opacity: .55; }
 .room-stick-on { opacity: 1; }
 .room-stick-arrows { position: absolute; inset: 0; pointer-events: none;
   background:
@@ -93,6 +99,7 @@
     linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6)) calc(100% - 7px) 50% / 4px 4px no-repeat; }
 .room-stick-knob { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; border-radius: 9999px; pointer-events: none;
   background: radial-gradient(circle at 40% 35%, #fff, #d7dce5 60%, #aab2c0); box-shadow: 0 3px 0 rgba(0,0,0,.35), inset 0 -2px 0 rgba(0,0,0,.15); transition: transform .08s linear; }
+.room-stick-on .room-stick-knob { transition: none; }
 .room-stick:not(.room-stick-on) .room-stick-knob { transition: transform .18s cubic-bezier(.3,1.5,.5,1); }
 
 /* ------------------------------------------- Day and night (overhaul stage 3, 2026-11-30) */
