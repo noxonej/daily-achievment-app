@@ -22,6 +22,13 @@ describe('streaks', () => {
     expect(computeDerivedStats(stateWith([])).currentStreak).toBe(0);
   });
 
+  it('recomputes rest days on resume with an unchanged save', () => {
+    const state = stateWith([day('2026-11-18')]);
+    expect(computeDerivedStats(state, '2026-11-20').graceDates).toEqual(['2026-11-19']);
+    expect(computeDerivedStats(state, '2026-11-21').currentStreak).toBe(0);
+    expect(computeDerivedStats(state, '2026-11-21').longestStreak).toBe(1);
+  });
+
   it('counts days in a row up to today', () => {
     const s = stateWith(days('2026-11-15', '2026-11-19').map((d) => day(d)));
     expect(computeDerivedStats(s).currentStreak).toBe(5);
