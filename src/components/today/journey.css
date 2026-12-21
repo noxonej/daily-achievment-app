@@ -72,3 +72,8 @@
 }
 .journey-pin[aria-pressed='true'] { background: var(--line); color: var(--fg); }
 .journey-pin svg { flex-shrink: 0; }
+
+.journey-earned {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 36px;
+  padding: .5rem; margin-top: 6px; color: var(--color-amber-200); font-size: .85rem; font-weight: 750;
+}

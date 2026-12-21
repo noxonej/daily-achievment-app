@@ -6,7 +6,7 @@ import { questStats, type StatId } from './irlStats';
 import { tx } from './questGen';
 import { realDone, genPoolId } from './questTrack';
 import type { AppState, Quest } from './types';
-import { effectiveQuest, eveningHour, minutesIn, timerElapsedMs, verifyRuleFor, type VerifyRule } from './verify';
+import { effectiveQuest, eveningHour, minutesIn, timerElapsedMs, timerFinished, verifyRuleFor, type VerifyRule } from './verify';
 import { checkedPlanIds, planItemsForDay, todayWeekday } from './weekPlan';
 
 /** Estimate the work left, not how long it takes to tap the checkmark. Leave open-ended
@@ -21,17 +21,17 @@ function estimate(quest: Quest, rule: VerifyRule, progress: number): number | un
   const discovery = discoverById(quest.discoverId);
   if (discovery) return discovery.minutes;
   if (rule.kind === 'evening') return undefined;
+  if (gen && rule.kind === 'session') return rule.minutes;
 
   // Generated challenges are saved in the selected language. Use the same source
   // duration for all languages, including those with a written-answer proof.
   const template = gen && poolQuest(gen.id);
   const title = gen && template ? tx(template.title, 'en', template.n?.[gen.tier]) : quest.title;
-  // 'm' in a custom distance like '500 m' means metres, not minutes.
-  const written = minutesIn(title.toLowerCase().replace(/(\d)\s*m\b/g, '$1 metres'));
-  if (written) {
-    const repeats = title.match(/(\d+)\s*×\s*\d+\s*min/i);
-    return written * (repeats ? Number(repeats[1]) : 1);
-  }
+  // The duration of one break is not the time needed to finish an all-day goal.
+  if (/\b(?:all day|every (?:\d+ )?hours?)\b/i.test(title)) return undefined;
+  const written = minutesIn(title);
+  if (written) return written;
+  if (/\d\s*(?:m|km|metres?|meters?|miles?|reps?|steps?)\b/i.test(title)) return undefined;
   if (rule.minutes) return rule.minutes;
   if (quest.custom) return undefined;
   if (rule.kind === 'note' && quest.difficulty === 'easy') return 5;
@@ -63,12 +63,12 @@ function recentActivity(state: AppState, day: string) {
 
 function nextPlan(state: AppState, date: Date) {
   const checked = checkedPlanIds(state);
-  const now = date.getHours() * 60 + date.getMinutes();
+  const now = date.getHours() * 60 + date.getMinutes() + date.getSeconds() / 60;
   for (const item of planItemsForDay(state, todayWeekday(date))) {
     if (!item.time || checked.has(item.id)) continue;
     const [hour, minute] = item.time.split(':').map(Number);
     const gap = hour * 60 + minute - now;
-    if (gap > 0 && gap <= 30) return { gap, time: item.time, text: item.text };
+    if (gap > 0 && gap <= 30) return { gap: Math.max(1, Math.floor(gap)), time: item.time, text: item.text };
   }
 }
 
@@ -91,6 +91,7 @@ export function questPicks(state: AppState, budget?: number) {
   const plan = nextPlan(state, date);
   const picks: QuestPick[] = [];
   let opensAt: number | undefined;
+  let running: QuestPick | undefined;
 
   for (const original of state.quests) {
     if (original.archived || original.frequency !== 'daily' || done.has(original.id)) continue;
@@ -106,25 +107,33 @@ export function questPicks(state: AppState, budget?: number) {
       ? state.questTimer : undefined;
     const progress = quest.measure ? log?.progress?.[quest.id] ?? 0 : 0;
     const started = !!timer || progress > 0 || !!(quest.promptForNote && log?.notes?.[quest.id]?.trim());
-    const minutes = timer
-      ? Math.max(0, Math.ceil(timer.minutes - timerElapsedMs(timer, date.getTime()) / 60_000))
-      : estimate(quest, rule, progress);
-    picks.push({ quest, stat: questStats(quest)[0], rule, minutes, started, progress });
+    const minutes = !timer ? estimate(quest, rule, progress)
+      : timerFinished(timer, date.getTime()) ? 0
+      : Math.min(timer.minutes, Math.ceil(timer.minutes - timerElapsedMs(timer, date.getTime()) / 60_000));
+    const pick = { quest, stat: questStats(quest)[0], rule, minutes, started, progress };
+    if (timer?.runningSince != null) running = pick;
+    picks.push(pick);
   }
 
-  // A short option after a break. A nearby appointment can shrink the first slot further.
-  const slots = [Math.min(5, plan?.gap ?? 5), 15, 30];
-  const suggested = latest >= 3 || (plan && plan.gap < 15) ? slots[0] : 15;
-  const hasTime = picks.some(p => p.minutes !== undefined && p.minutes <= suggested);
-  const limit = budget ?? (hasTime || plan ? suggested : Infinity);
+  // Show the actual free window before the next appointment. Resume a live timer
+  // by default rather than offering another timer that would replace it.
+  const slots = [5, 15, 30];
+  if (plan) slots[slots.findIndex(slot => slot >= plan.gap)] = plan.gap;
+  const liveMinutes = running?.minutes;
+  const preferred = liveMinutes !== undefined
+    ? slots.find(slot => slot >= liveMinutes) ?? Infinity
+    : latest >= 3 ? 5 : 15;
+  const suggested = Math.min(preferred, plan?.gap ?? Infinity);
+  const canStart = (p: QuestPick) => p.minutes !== undefined && (p.rule.kind === 'session' || p.quest.measure?.unit === 'minutes');
+  const hasTime = picks.some(p => (p.minutes ?? Infinity) <= suggested || canStart(p));
+  const limit = budget ?? (hasTime ? suggested : plan?.gap ?? Infinity);
   const matches = picks.filter(p => (p.minutes ?? Infinity) <= limit);
   // When the full activity won't fit, offer an explicitly partial block only for
   // quests whose timer can pause or whose minutes can be logged incrementally.
   const partial = !matches.length && Number.isFinite(limit);
-  const choices = partial
-    ? picks.filter(p => p.rule.kind === 'session' || p.quest.measure?.unit === 'minutes')
-    : matches;
+  const choices = partial ? picks.filter(canStart) : matches;
   choices.sort((a, b) =>
+    Number(b === running) - Number(a === running) ||
     Number(b.started) - Number(a.started) ||
     hits[a.stat] - hits[b.stat] ||
     Number(!!a.quest.wildcardDate) - Number(!!b.quest.wildcardDate) ||

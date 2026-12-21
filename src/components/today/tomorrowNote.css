@@ -1,0 +1,76 @@
+.today-hero > .tomorrow-note { margin-bottom: .75rem; }
+.tomorrow-note {
+  --paper: color-mix(in srgb, var(--color-amber-400) 8%, var(--surface));
+  color: var(--fg);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 17px;
+  font-size: .875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.tomorrow-note.is-due {
+  background: linear-gradient(110deg, var(--paper), var(--surface));
+  border-color: color-mix(in srgb, var(--color-amber-400) 35%, var(--line));
+}
+.tomorrow-note button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: .5rem;
+  transition: transform 140ms var(--ease-out);
+}
+.tomorrow-note button:active { transform: scale(.98); }
+.tomorrow-note button:disabled { opacity: .46; }
+.tomorrow-note :focus-visible { outline: 2px solid var(--color-amber-400); outline-offset: 2px; }
+.tomorrow-note svg { flex: none; }
+.tomorrow-note button.tomorrow-note__seal { width: 100%; gap: .7rem; text-align: left; padding-right: .9rem; }
+.tomorrow-note__stamp {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--color-amber-400) 15%, transparent);
+  color: var(--color-amber-200);
+}
+.tomorrow-note__seal time { font-size: .75rem; font-weight: 500; white-space: nowrap; color: var(--color-slate-400); }
+.tomorrow-note__open { color: var(--color-amber-200); font-size: .8rem; }
+.tomorrow-note__body {
+  margin-inline: .85rem;
+  border-top: 1px dashed var(--line-strong);
+  padding: .7rem 0;
+  animation: rise-in 180ms var(--ease-out);
+}
+.tomorrow-note__body p { font-size: 1rem; font-weight: 550; white-space: pre-wrap; }
+.tomorrow-note__body textarea {
+  display: block;
+  margin-top: .5rem;
+  padding: .625rem;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  resize: vertical;
+  scroll-margin-block: 4rem;
+}
+.tomorrow-note__actions, .tomorrow-note__receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.tomorrow-note__actions { margin-top: .7rem; }
+.tomorrow-note__actions > span { margin-right: auto; }
+.tomorrow-note__actions button { background: var(--line); font-size: .8125rem; }
+.tomorrow-note__actions .tomorrow-note__primary { flex: 1; background: #99d9ff; color: #0a2335; padding-inline: .9rem; }
+.tomorrow-note__actions .tomorrow-note__postpone { flex: 1 1 100%; background: none; color: var(--color-amber-200); }
+.tomorrow-note__receipt { padding: .25rem .75rem; }
+.tomorrow-note__receipt button { margin-left: auto; color: var(--color-amber-200); }

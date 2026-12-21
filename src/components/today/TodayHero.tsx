@@ -11,7 +11,8 @@ import { t } from '../../lib/prefs';
 import type { Quest } from '../../lib/types';
 import { Coin } from '../Coin';
 import { Icon } from '../Icon';
-import { Journey } from './Journey';
+import { EchoDeck } from './EchoDeck';
+import { TomorrowNote } from './TomorrowNote';
 import { QuestPicker } from './QuestPicker';
 import './todayHero.css';
 
@@ -20,18 +21,20 @@ interface TodayHeroProps {
   done: number;
   next?: Quest;
   onShowQuest: (id: string) => void;
+  onWorld?: () => void;
   boost: number;
   extras?: React.ReactNode;
 }
 
-export function TodayHero({ total, done, next, onShowQuest, boost, extras }: TodayHeroProps) {
+export function TodayHero({ total, done, next, onShowQuest, onWorld, boost, extras }: TodayHeroProps) {
   const { stats } = useApp();
   const resetLabel = useDailyResetLabel();
   const coins = useCountUp(stats.availableShards, 500);
   const [picker, setPicker] = useState(false);
   return (
     <section aria-label={t('hero.glance')} className="today-hero">
-      <Journey />
+      <TomorrowNote compact />
+      <EchoDeck onShowQuest={onShowQuest} onWorld={onWorld} />
       <div className="today-meter">
         <span className="font-bold">{total ? t('hero.questsToday', { done, total }) : t('quests.daily')}</span>
         {boost > 1 && <span className="text-amber-300 font-bold">×{boost} XP</span>}

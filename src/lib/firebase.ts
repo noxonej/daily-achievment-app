@@ -335,7 +335,9 @@ export function stripPrivateText<T>(state: T): T {
           }),
         )
       : logs;
-  return { ...s, notes: [], dayLogs: clean(s.dayLogs, ['notes', 'freeNote', 'proofs']), weekLogs: clean(s.weekLogs, ['notes']) } as T;
+  const prefs = s.prefs && typeof s.prefs === 'object' ? { ...(s.prefs as Record<string, unknown>) } : undefined;
+  if (prefs) delete prefs.tomorrowNote;
+  return { ...s, ...(prefs && { prefs }), notes: [], dayLogs: clean(s.dayLogs, ['notes', 'freeNote', 'proofs']), weekLogs: clean(s.weekLogs, ['notes']) } as T;
 }
 
 /** Puts the private writing from `full` (e.g. a Google Drive backup) back into a backup that left it out. */
@@ -353,8 +355,10 @@ export function mergePrivateText<T>(lite: T, full: unknown): T {
     }
     return out;
   };
+  const note = (f.prefs as Record<string, unknown> | undefined)?.tomorrowNote;
   return {
     ...l,
+    ...(note && typeof note === 'object' ? { prefs: { ...(l.prefs as object), tomorrowNote: note } } : {}),
     notes: Array.isArray(f.notes) ? f.notes : l.notes,
     dayLogs: pick(l.dayLogs, f.dayLogs, ['notes', 'freeNote', 'proofs']),
     weekLogs: pick(l.weekLogs, f.weekLogs, ['notes']),

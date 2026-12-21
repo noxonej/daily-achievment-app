@@ -47,7 +47,13 @@ export function StreakCelebration() {
     was.current = counted;
     if (!before && counted && state.streakPopDate !== today) {
       dispatch({ type: 'SET_STREAK_POP', date: today });
-      // Let the quest's own tick burst play first; the streak screen used to cover it instantly.
+      // A runner already gets a replay. Keep the streak in the header on ordinary
+      // race days, and allow the replay to finish before a major milestone.
+      const racing = state.prefs?.echoMode === 'friendly' || state.prefs?.echoMode === 'bold';
+      if (racing && !MILESTONES[stats.currentStreak]) {
+        window.dispatchEvent(new Event('squzo:streak-landed'));
+        return;
+      }
       const t = setTimeout(() => {
         setShow(true);
         try {
@@ -55,7 +61,7 @@ export function StreakCelebration() {
         } catch {
           // optional
         }
-      }, 650);
+      }, racing ? 2650 : 650);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

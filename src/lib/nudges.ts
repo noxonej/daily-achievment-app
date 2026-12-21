@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import type { AppState, DerivedStats } from './types';
 import { addDaysToKey, todayKey } from './date';
 import { hashString } from './hash';
+import { locale } from './locale';
+import { isDictLoaded } from './tr';
 import { fullPrefs } from './prefs';
 import { showSystemNotification } from './notify';
 import { pushToken, syncPush } from './push';
@@ -222,10 +224,14 @@ export function useNudges(state: AppState, stats: DerivedStats) {
   const lastDone = lastDoneDay(state);
   const streak = stats.currentStreak;
   const salt = pushToken();
+  const mode = state.prefs?.echoMode;
+  const echo = state.prefs?.echoReminder && (mode === 'friendly' || mode === 'bold') ? mode : undefined;
+  const language = locale();
+  const translated = isDictLoaded(language);
   const plan = useMemo(
-    () => planMotivation(mp, today, { streak, salt }),
+    () => planMotivation(mp, today, { streak, salt, echo }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mp.on, mp.perDay, mp.from, mp.to, today, streak, salt],
+    [mp.on, mp.perDay, mp.from, mp.to, today, streak, salt, echo, language, translated],
   );
   const live = useRef({ plan, lastDone });
   live.current = { plan, lastDone };

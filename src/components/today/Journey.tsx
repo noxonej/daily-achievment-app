@@ -64,6 +64,9 @@ export function Journey() {
       <button type="button" className="journey-open" onClick={() => setSelected(chapter)} aria-haspopup="dialog">
         <span className="sr-only">{title}</span>
         <Landscape chapter={chapter} steps={steps} />
+        {steps === STOPS && state.prefs?.journeyWindow !== chapter && (
+          <span className="journey-earned"><PanelsTopLeft size={17} /> {L('Room view unlocked', 'Atrakinai naują vaizdą pro langą')} <ChevronRight size={16} /></span>
+        )}
       </button>
       <Modal open={selected !== null} onClose={() => setSelected(null)} title={title}>
         <div className="journey-book">

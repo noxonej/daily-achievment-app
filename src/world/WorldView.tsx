@@ -5,6 +5,7 @@ import { TIER_META, decorPerk, decorTier, tierLabel } from '../lib/perks';
 import './world.css';
 import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
+import { echoFor } from '../lib/echo';
 import { journeyFrom, unlockedView } from '../lib/journey';
 import { contentText } from '../lib/contentText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -225,6 +226,12 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
   const [deskOpen, setDeskOpen] = useState(false);
   const [curiosOpen, setCuriosOpen] = useState(false);
   const today = todayKey();
+  const echo = useMemo(() => {
+    const mode = state.prefs?.echoMode;
+    if (editMode || (mode !== 'friendly' && mode !== 'bold')) return;
+    const { wins, won } = echoFor(state, today);
+    if (wins || won) return { wins, won };
+  }, [state, today, editMode]);
   const windowChapter = useMemo(() => {
     const chapter = state.prefs?.journeyWindow;
     if (chapter === undefined) return undefined;
@@ -315,6 +322,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
       {/* Overhaul 2026-11-30: a little wider view of the room (was a square), so more of it fits around the character. */}
       <div className={`room-card relative world-scene-in ${editMode ? 'h-[min(84vw,400px)]' : 'h-[calc(min(84vw,400px)+88px)]'}`}>
         <Room
+          echo={echo}
           windowChapter={windowChapter}
           walkable={!editMode}
           live={!editMode}

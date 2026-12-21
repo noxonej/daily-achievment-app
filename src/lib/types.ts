@@ -428,6 +428,12 @@ export interface Prefs {
   emote?: string;
   /** A completed Journey chapter chosen for the player's own window, starting at zero. */
   journeyWindow?: number;
+  /** Personal races use existing quest history. A teasing voice requires an explicit choice. */
+  echoMode?: 'friendly' | 'bold' | 'off';
+  /** Replace one existing motivational reminder, only while a race is enabled. */
+  echoReminder?: boolean;
+  /** First step saved for a later day. Treat this like diary text in backups. */
+  tomorrowNote?: { text: string; day: string };
   /** Some days a quest asks for a bit more, less, or a different version (on unless turned off). */
   dailyTwists?: boolean;
   /** Scroll lock: how many quests to finish before social apps count as unlocked (off when unset or 0). */

@@ -1,3 +1,4 @@
+import { tabUnlocked } from '../lib/unlocks';
 import { settings } from '../lib/settingsNav';
 import { ChallengeToday } from '../components/today/ChallengeToday';
 import { StatRow } from '../components/stats/IrlStatsCard';
@@ -238,6 +239,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         next={upNext && effectiveQuest(state, upNext, key)}
         boost={boost}
         onShowQuest={showQuest}
+        onWorld={tabUnlocked(state, 'world') ? () => onNavigate('world') : undefined}
         extras={
           <>
             <BoostChips />

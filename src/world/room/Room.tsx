@@ -1,6 +1,7 @@
 import { HomeShell } from './shells';
 import { BookOpen, Check, ChevronsUp, Smile, Sunrise } from 'lucide-react';
 import { EventLayer } from './EventLayer';
+import { EchoTrophy } from './EchoTrophy';
 import { activeEvent } from '../../lib/events';
 import { cardReadToday } from '../../lib/curios';
 import { useDaylight } from '../../lib/daylight';
@@ -464,6 +465,7 @@ export interface RoomProps {
   /** Show the walk buttons so you can move your character around the room. */
   walkable?: boolean;
   windowChapter?: number;
+  echo?: { wins: number; won: boolean };
   world: WorldState;
   trophies: number;
   books: number;
@@ -588,7 +590,7 @@ export function HomeThumb({ id, className = '' }: { id: string; className?: stri
   );
 }
 
-export function Room({ walkable = false, windowChapter, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
+export function Room({ walkable = false, windowChapter, echo, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
   const placing = decorating;
   // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
   const light = useDaylight(forced);
@@ -1244,6 +1246,7 @@ export function Room({ walkable = false, windowChapter, world, trophies, books, 
         }}
       >
         <RoomScene windowChapter={windowChapter} world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} noChair={swivel} />
+        {echo && <EchoTrophy world={world} wins={echo.wins} won={echo.won} />}
         {destination && controls && (
           <span aria-hidden="true" className="room-destination" style={{
             left: `${100 * destination.x / ROOM_W}%`, top: `${100 * destination.y / ROOM_H}%`,
