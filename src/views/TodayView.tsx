@@ -21,7 +21,6 @@ import { MeasureQuestCard } from '../components/MeasureQuestCard';
 import { WildcardQuestCard } from '../components/WildcardQuestCard';
 import { PeriodChallenges, ChallengeExtras, ChallengesFooter } from '../components/challenges/Challenges';
 import { KnowledgeTodayCard } from '../components/Discoveries';
-import { QuickTaskList } from '../components/QuickTaskList';
 import { DailyNoteBox } from '../components/DailyNoteBox';
 import { DailyInsight } from '../components/DailyInsight';
 import { PerfectDayFx } from '../components/fx/PerfectDayFx';
@@ -37,7 +36,7 @@ import { sleepTool } from '../components/SleepTool';
 import { QuestSwapModal } from '../components/QuestSwapModal';
 import { DailyQuote } from '../components/today/DailyQuote';
 import { CoachCard } from '../components/today/CoachCard';
-import { QuickAdd } from '../components/today/QuickAdd';
+import { DayTools } from '../components/today/DayTools';
 import { TodayHero } from '../components/today/TodayHero';
 import { ScrollLockCard } from '../components/today/ScrollLockCard';
 
@@ -48,7 +47,6 @@ import { SeasonCard } from '../components/today/SeasonCard';
 import { ReminderPrompt } from '../components/today/ReminderPrompt';
 import { BackupNudge } from '../components/today/BackupNudge';
 import { ProofSheet } from '../components/ProofSheet';
-import { WellnessRow } from '../components/today/WellnessRow';
 import { proofFor } from '../lib/proof';
 import { verifyUi } from '../lib/verifyUi';
 import { RewardTiles } from '../components/today/RewardTiles';
@@ -63,21 +61,6 @@ function greeting(d: Date = new Date()): string {
   if (h < 12) return t('greet.morning');
   if (h < 18) return t('greet.afternoon');
   return t('greet.evening');
-}
-
-function QuickAction({ icon, label, onClick }: { icon: string; label: string; onClick: () => void }) {
-  return (
-    <button
-      onClick={onClick}
-      className="group w-full flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] px-4 py-3 text-left transition active:scale-[0.98]"
-    >
-      <span className="shrink-0 w-9 h-9 rounded-xl bg-amber-500/15 text-amber-300 flex items-center justify-center">
-        <Icon name={icon} size={19} />
-      </span>
-      <span className="flex-1 min-w-0 truncate text-[14px] font-semibold text-slate-200">{label}</span>
-      <Icon name="›" size={18} className="text-slate-500" />
-    </button>
-  );
 }
 
 const MORE_KEY = 'squzo-today-more';
@@ -133,7 +116,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   useEffect(() => () => window.clearTimeout(revealTimer.current), []);
   const [more, setMore] = useState(() => {
     try {
-      return new URLSearchParams(location.search).get('add') === '1' || localStorage.getItem(MORE_KEY) === '1';
+      return localStorage.getItem(MORE_KEY) === '1';
     } catch {
       return false;
     }
@@ -234,6 +217,7 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
       )}
 
       <TodayHero
+        tools={<DayTools onNavigate={onNavigate} />}
         total={activeDaily.length}
         done={doneCount}
         next={upNext && effectiveQuest(state, upNext, key)}
@@ -427,23 +411,8 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
 
       {more && (
         <div className="space-y-5 sheet-up">
-      <NowNextCard onOpenPlan={() => onNavigate('plan')} />
-
-      <QuickAdd />
-
-      {/* Plan already has its own button at the top of Today, so only "I spent" stays here. */}
-      <QuickAction
-        icon="df:spend"
-        label={t('qa.spent')}
-        onClick={() => {
-          setIntent('add-expense');
-          onNavigate('money');
-        }}
-      />
-
-
+          <NowNextCard onOpenPlan={() => onNavigate('plan')} />
           <KnowledgeTodayCard />
-          <WellnessRow />
           <StatRow onOpen={() => onNavigate('you')} />
           <SeasonCard />
           <CoachCard onNavigate={onNavigate} max={simple ? 1 : 2} />
@@ -461,7 +430,6 @@ export function TodayView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
         </div>
       )}
 
-      {(!simple || (log?.quickTasks?.length ?? 0) > 0) && <QuickTaskList />}
       {!simple && <DailyNoteBox />}
 
       {!simple && (

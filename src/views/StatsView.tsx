@@ -5,6 +5,8 @@ import { JournalHistory } from '../components/JournalHistory';
 import { Icon } from '../components/Icon';
 import { MoodInsights } from '../components/MoodInsights';
 import { WeekRecap } from '../components/WeekRecap';
+import { WeekReview } from '../components/stats/WeekReview';
+import { IrlStatsCard } from '../components/stats/IrlStatsCard';
 import { todayKey } from '../lib/date';
 import { t } from '../lib/prefs';
 import { shortUnit } from '../lib/locale';
@@ -35,6 +37,10 @@ export function StatsView({ embedded = false }: { embedded?: boolean } = {}) {
           <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1">{t('stats.title')}</h1>
         </div>
       )}
+
+      <WeekReview />
+
+      <IrlStatsCard />
 
       <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
         <p className="text-sm font-semibold text-white mb-3">{t('stats.activity')}</p>

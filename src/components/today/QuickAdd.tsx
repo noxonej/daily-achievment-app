@@ -1,13 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { useApp } from '../../store/AppContext';
 import { parseQuickAdd, type Parsed } from '../../lib/quickAdd';
 import { formatEventDate, formatPlanTime, weekdayOfDate, weekdayShort } from '../../lib/weekPlan';
 import { formatMoney } from '../../lib/money';
 import { Icon } from '../Icon';
-import { L, Lf } from '../../lib/lang';
-
-const EXAMPLES = ['Dentist tomorrow 15:00', 'Spent 4.50 on lunch', 'Every day: read 10 pages', 'Gym every monday 17:30', 'Call grandma', 'Exam on friday'];
-const EXAMPLES_LT = ['Odontologas rytoj 15:00', 'Išleidau 4,50 už pietus', 'Kasdien: perskaityti 10 puslapių', 'Sporto salė kiekvieną pirmadienį 17:30', 'Paskambinti močiutei', 'Egzaminas penktadienį'];
+import { L } from '../../lib/lang';
 
 function describe(p: Parsed, currency: string): { icon: string; label: string; tone: string } {
   switch (p.kind) {
@@ -32,16 +29,15 @@ export function QuickAdd() {
   const { state, dispatch } = useApp();
   const [text, setText] = useState('');
   const [done, setDone] = useState<string | null>(null);
-  const [hint, setHint] = useState(0);
+  const examples = [
+    { icon: '📅', label: L('Dentist tomorrow 15:00', 'Odontologas rytoj 15:00') },
+    { icon: '💸', label: L('Spent 4.50 on lunch', 'Išleidau 4,50 už pietus') },
+    { icon: '🎯', label: L('Every day: read 10 pages', 'Kasdien: perskaityti 10 puslapių') },
+  ];
   const inputRef = useRef<HTMLInputElement>(null);
   const currency = state.money?.currency ?? 'USD';
   const parsed = parseQuickAdd(text, state);
   const info = parsed ? describe(parsed, currency) : null;
-
-  useEffect(() => {
-    const t = setInterval(() => setHint((h) => (h + 1) % EXAMPLES.length), 3500);
-    return () => clearInterval(t);
-  }, []);
 
   function add() {
     if (!parsed || !info) return;
@@ -70,11 +66,10 @@ export function QuickAdd() {
     }
     setDone(info.label);
     setText('');
-    setTimeout(() => setDone(null), 2400);
   }
 
   return (
-    <section aria-label={L('Quick add', 'Greitas pridėjimas')} className="rounded-2xl border border-white/10 bg-white/[0.03] p-3">
+    <section aria-label={L('Quick add', 'Greitas pridėjimas')} className="quick-capture">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -87,8 +82,9 @@ export function QuickAdd() {
           <input
             ref={inputRef}
             value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder={Lf(`Try “${EXAMPLES[hint]}”`, `Pvz.: „${EXAMPLES_LT[hint]}“`, 'Try “{0}”', [EXAMPLES[hint]])}
+            onChange={(e) => { setText(e.target.value); setDone(null); }}
+            placeholder={L('Add a task or plan…', 'Įrašyk darbą ar planą…')}
+            maxLength={240}
             aria-label={L('Quick add: type anything', 'Greitas pridėjimas: rašyk bet ką')}
             data-quick-add=""
             enterKeyHint="done"
@@ -100,17 +96,29 @@ export function QuickAdd() {
         </button>
       </form>
       {info && (
-        <p className={`mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${info.tone}`}>
+        <p aria-live="polite" className={`mt-3 flex max-w-full items-center gap-1.5 rounded-xl border px-2.5 py-1 text-xs font-semibold ${info.tone}`}>
           <Icon name={info.icon} size={13} className="shrink-0" />
-          <span className="truncate">{info.label}</span>
+          <span className="wrap-anywhere">{info.label}</span>
         </p>
       )}
       {!info && done && (
-        <p className="mt-2 inline-flex max-w-full items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-200 fade-up">
+        <p role="status" className="mt-3 flex max-w-full items-center gap-1.5 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-emerald-200 fade-up">
           <Icon name="✓" size={13} className="shrink-0" />
-          <span className="truncate">{L('Added', 'Pridėta')}: {done}</span>
+          <span className="wrap-anywhere">{L('Added', 'Pridėta')}: {done}</span>
         </p>
       )}
+      <div className="task-examples">
+        <p>{L('Try an example', 'Išbandyk pavyzdį')}</p>
+        {examples.map(({ icon, label: example }) => (
+          <button type="button" key={example} onClick={() => {
+            setText(example);
+            setDone(null);
+            inputRef.current?.focus();
+          }}>
+            <Icon name={icon} size={17} /> {example}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }

@@ -6,7 +6,6 @@ import { InfoTip } from '../components/Guide';
 import { useApp } from '../store/AppContext';
 import { Segmented } from '../components/Segmented';
 import { HeaderIconButton, PageHeader } from '../components/PageHeader';
-import { IrlStatsCard } from '../components/stats/IrlStatsCard';
 import { InviteCard } from '../components/InviteCard';
 import { Avatar } from '../components/Avatar';
 import { Coin } from '../components/Coin';
@@ -24,7 +23,7 @@ import { ErrorBoundary } from '../components/ErrorBoundary';
 import { useIntent } from '../lib/intents';
 import { useFriends } from '../lib/friends';
 import { settings } from '../lib/settingsNav';
-import { t } from '../lib/prefs';
+import { t, useReducedMotion } from '../lib/prefs';
 import { wardrobe } from '../lib/wardrobe';
 import { levelFromTotalXp, titleForLevel } from '../lib/xp';
 import { MAX_SHIELDS, SHIELD_PRICE } from '../lib/stats';
@@ -36,6 +35,7 @@ type Section = 'stats' | 'badges' | 'friends' | 'squads' | 'diary';
 /** Profile hub: your character and level up top, then stats, badges and your diary. Settings open from the gear. */
 export function YouView() {
   const { state, stats, dispatch } = useApp();
+  const behavior = useReducedMotion() ? 'instant' : 'smooth';
   const shields = state.streakShields ?? 0;
   const canBuyShield = shields < MAX_SHIELDS;
   const trophies = Object.entries(state.seasonClaims ?? {}).filter(([, t]) => t.includes(2)).map(([k]) => k).sort();
@@ -55,7 +55,7 @@ export function YouView() {
     if (!el) return;
     // Bring the tabs up to their pinned spot, so the new section starts right under them.
     const pinnedTop = parseFloat(getComputedStyle(el).top) || 0;
-    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - pinnedTop, behavior: 'smooth' });
+    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - pinnedTop, behavior });
   }
 
   return (
@@ -172,7 +172,6 @@ export function YouView() {
           </button>
         </div>
 
-        <IrlStatsCard />
       </div>
 
       {/* The section tabs stay pinned under the top bar while you scroll, and tapping one brings
@@ -205,7 +204,7 @@ export function YouView() {
         {section === 'friends' && (
           <div className="max-w-2xl mx-auto px-4 py-4 space-y-4">
             {/* Invites belong with friends, not on top of the whole profile page. */}
-            <InviteCard onConnect={() => document.querySelector('[data-friends-connect]')?.scrollIntoView({ behavior: 'smooth', block: 'center' })} />
+            <InviteCard onConnect={() => document.querySelector('[data-friends-connect]')?.scrollIntoView({ behavior, block: 'center' })} />
             <ErrorBoundary name="Friends">
               <FriendsView />
             </ErrorBoundary>

@@ -37,14 +37,22 @@ export const FRAMES = {
   settle: { body: 1, arms: ['fwd', 'fwd'] },
   // Walk: contact (front foot down, back heel up), passing (swinging boot lifted, body up).
   walk1: { legs: [{ dx: -1 }, { dx: 1, lift: 1 }], arms: ['fwd', 'back'] },
-  walk2: { body: -1, legs: [{}, { lift: 2 }], arms: D },
+  walkPushL: { legs: [{ dx: -1 }, { lift: 2 }], arms: ['fwd', 'down'] },
+  walkPassL: { legs: [{}, { dx: 1, lift: 1 }], arms: ['down', 'fwd'] },
+  walk2: { legs: [{}, { lift: 2 }], arms: D },
   walk3: { legs: [{ dx: -1, lift: 1 }, { dx: 1 }], arms: ['back', 'fwd'] },
-  walk4: { body: -1, legs: [{ lift: 2 }, {}], arms: D },
+  walkPushR: { legs: [{ lift: 2 }, { dx: 1 }], arms: ['down', 'fwd'] },
+  walkPassR: { legs: [{ dx: -1, lift: 1 }, {}], arms: ['fwd', 'down'] },
+  walk4: { legs: [{ lift: 2 }, {}], arms: D },
   // Run: longer strides, bent arms, the head leans forward, a moment with both feet off the floor.
   run1: { headX: 1, legs: [{ dx: -1 }, { dx: 2, lift: 2 }], arms: ['bentF', 'bentB'] },
-  run2: { headX: 1, body: -1, legs: [{ lift: 1 }, { lift: 3 }], arms: ['bentF', 'bentB'] },
+  runPushL: { headX: 1, legs: [{ dx: -1 }, { dx: 1, lift: 3 }], arms: ['bentF', 'back'] },
+  run2: { headX: 1, legs: [{ lift: 1 }, { lift: 3 }], arms: ['fwd', 'fwd'] },
+  runPassL: { headX: 1, legs: [{ dx: -1, lift: 2 }, { dx: 1, lift: 1 }], arms: ['back', 'bentF'] },
   run3: { headX: 1, legs: [{ dx: -2, lift: 2 }, { dx: 1 }], arms: ['bentB', 'bentF'] },
-  run4: { headX: 1, body: -1, legs: [{ lift: 3 }, { lift: 1 }], arms: ['bentB', 'bentF'] },
+  runPushR: { headX: 1, legs: [{ dx: -1, lift: 3 }, { dx: 1 }], arms: ['back', 'bentF'] },
+  run4: { headX: 1, legs: [{ lift: 3 }, { lift: 1 }], arms: ['fwd', 'fwd'] },
+  runPassR: { headX: 1, legs: [{ dx: -1, lift: 1 }, { dx: 1, lift: 2 }], arms: ['bentF', 'back'] },
   // Jumps
   crouch: { body: 1, arms: ['back', 'back'] },
   crouch2: { body: 2, arms: ['back', 'back'] },
@@ -175,16 +183,24 @@ export const LOOPS: Record<Base, Step[]> = {
     { f: 'inhale', ms: 1300 },
   ],
   walk: [
-    { f: 'walk1', ms: 130 },
-    { f: 'walk2', ms: 130 },
-    { f: 'walk3', ms: 130 },
-    { f: 'walk4', ms: 130 },
+    { f: 'walk1', ms: 65 },
+    { f: 'walkPushL', ms: 65 },
+    { f: 'walk2', ms: 65 },
+    { f: 'walkPassL', ms: 65 },
+    { f: 'walk3', ms: 65 },
+    { f: 'walkPushR', ms: 65 },
+    { f: 'walk4', ms: 65 },
+    { f: 'walkPassR', ms: 65 },
   ],
   run: [
-    { f: 'run1', ms: 90 },
-    { f: 'run2', ms: 90 },
-    { f: 'run3', ms: 90 },
-    { f: 'run4', ms: 90 },
+    { f: 'run1', ms: 45 },
+    { f: 'runPushL', ms: 45 },
+    { f: 'run2', ms: 45 },
+    { f: 'runPassL', ms: 45 },
+    { f: 'run3', ms: 45 },
+    { f: 'runPushR', ms: 45 },
+    { f: 'run4', ms: 45 },
+    { f: 'runPassR', ms: 45 },
   ],
   sit: [
     { f: 'stand', ms: 1500 },
@@ -691,13 +707,24 @@ export class Animator {
     return this.base === 'walk' || this.base === 'run';
   }
 
+  /** Vertical travel above the waist, leaving planted feet on their own grid.
+   * One breath per idle loop, two weight transfers per full stride. */
+  torsoLift(now: number): number {
+    if (this.reduced || this.clip || this.bridge || now < this.settleUntil || now < this.baseT0) return 0;
+    if (!this.moving && this.base !== 'idle' && this.base !== 'sit') return 0;
+    const period = total(LOOPS[this.base]) / (this.moving ? 2 : 1);
+    const phase = ((now - this.baseT0) % period) / period;
+    const height = this.base === 'run' ? 1 : this.moving ? .76 : .58;
+    return height * .5 * (1 - Math.cos(phase * 2 * Math.PI));
+  }
+
   setBase(next: Base, now: number) {
     if (next === this.base) return;
     const prev = this.base;
     const loops = (b: Base) => b === 'walk' || b === 'run';
     if (loops(prev) && loops(next)) {
       // Walk ↔ run: carry on from the same point of the stride so the feet don't jump.
-      const phase = ((now - this.baseT0) % total(LOOPS[prev])) / total(LOOPS[prev]);
+      const phase = (Math.max(0, now - this.baseT0) % total(LOOPS[prev])) / total(LOOPS[prev]);
       this.baseT0 = now - phase * total(LOOPS[next]);
     } else {
       this.baseT0 = now;
@@ -708,7 +735,9 @@ export class Animator {
     else this.settleUntil = 0;
     // Starting from a stand: lean into the first step for a moment instead of jumping straight
     // into a full stride.
-    this.leanUntil = !loops(prev) && loops(next) && !this.reduced ? now + 90 : 0;
+    if (!loops(next) || this.reduced) this.leanUntil = 0;
+    else if (!loops(prev)) this.leanUntil = now + 90;
+    else if (now >= this.leanUntil) this.leanUntil = 0;
     // ...and the stride itself starts once the lean is done, on its first frame.
     if (this.leanUntil) this.baseT0 = this.leanUntil;
     // Sitting down / getting up (2026-12-06): a few in-between frames instead of a pop.
@@ -739,7 +768,9 @@ export class Animator {
     if ((this.base === 'sit' || this.base === 'desk') && !c.seated) return false;
     if (this.moving && name !== 'jump') return false;
     if (this.clip && now - this.clip.t0 < this.clip.length && CLIPS[this.clip.name].priority > c.priority) return false;
-    this.clip = { name, t0: now, length: total(c.steps) };
+    // A gesture requested while getting up must still be visible after the chair finishes.
+    const t0 = this.bridge ? Math.max(now, this.bridge.t0 + this.bridge.length) : now;
+    this.clip = { name, t0, length: total(c.steps) };
     this.settleUntil = 0;
     return true;
   }
@@ -771,7 +802,7 @@ export class Animator {
       if (t >= clip.length) {
         this.clip = null;
         // The base loop picks up from its start so a breath doesn't begin halfway.
-        this.baseT0 = now;
+        if (!this.moving) this.baseT0 = now;
         this.onEnd?.(clip.name);
       } else {
         const def = CLIPS[clip.name];
@@ -789,7 +820,7 @@ export class Animator {
           frame = lf === 'turn' ? viewAt(this.seatNow.a) : lf;
         }
         let seat = this.seatNow;
-        if (def.turns) {
+        if (def.turns && !this.reduced) {
           // A clip that turns the chair (deskLook): the same timeline as getting in and out.
           const r = seatAt(def.steps, t, restingSeat(this.base));
           seat = r.seat;
@@ -812,6 +843,8 @@ export class Animator {
 
 /** Which way the pet's feet are while it trots along (0 still, 1 / 2 the two steps). */
 export function petStepFor(frame: FrameId): 0 | 1 | 2 {
+  if (frame.endsWith('PushL') || frame.endsWith('PassL')) return 1;
+  if (frame.endsWith('PushR') || frame.endsWith('PassR')) return 2;
   if (frame === 'walk1' || frame === 'run1' || frame === 'walk2' || frame === 'run2') return 1;
   if (frame === 'walk3' || frame === 'run3' || frame === 'walk4' || frame === 'run4') return 2;
   return 0;

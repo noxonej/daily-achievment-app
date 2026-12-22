@@ -1,0 +1,206 @@
+/* Keep the account colours consistent between the balance and its key. */
+.money-balance, .money-week {
+  --money-ice: #9bd5ff;
+  --money-muted: var(--color-slate-400);
+  --money-tint: color-mix(in srgb, var(--money-ice) 12%, transparent);
+  padding: clamp(14px, 4.5vw, 22px);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.money-balance {
+  background: radial-gradient(ellipse at 93% -10%, #30587c66, transparent 63%), var(--surface);
+}
+.money-balance h2, .money-week h2 {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--color-slate-300);
+}
+.money-total {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 9.5vw, 47px);
+  line-height: 1.16;
+  font-weight: 760;
+  letter-spacing: -.04em;
+}
+.money-balance [data-negative='true'] { color: var(--color-red-300); }
+.money-wallet { width: clamp(58px, 18vw, 82px); flex-shrink: 0; }
+.money-split { display: flex; height: 6px; gap: 3px; margin-top: 16px; }
+.money-balance [data-kind] { border-radius: 9px; }
+.money-balance [data-kind='spending'] { background: var(--money-ice); }
+.money-balance [data-kind='savings'] { background: #71d5ae; }
+.money-balance [data-kind='investing'] { background: #b6a4fb; }
+.money-balance dl {
+  margin: 14px 0 17px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.money-balance dt {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 580;
+  color: var(--color-slate-300);
+}
+.money-balance dt span { height: 7px; width: 7px; flex: none; margin-right: 5px; }
+.money-balance dd { font-size: clamp(14px, 4vw, 18px); font-weight: 740; margin-top: 3px; }
+.money-actions { display: flex; gap: 9px; }
+.money-actions button, .money-expense button[type='submit'] {
+  color: #0c2234;
+  background: #a4d9ff;
+  font-weight: 750;
+}
+.money-actions button {
+  min-height: 46px;
+  padding: 8px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1.1;
+  gap: 6px;
+}
+.money-actions svg { flex: none; }
+.money-actions button + button {
+  color: var(--fg);
+  background: var(--line);
+  flex: 1;
+}
+
+.money-week { padding-bottom: 9px; }
+.money-week-heading, .money-day-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.money-week-heading strong {
+  display: block;
+  line-height: 1.2;
+  font-size: 27px;
+  letter-spacing: -.03em;
+  margin: 2px 0;
+}
+.money-week-heading p, .money-day-cap, .money-no-expenses {
+  color: var(--money-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+.money-week-nav {
+  align-self: flex-start;
+  display: flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+.money-week-nav button, .money-entries button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  flex-shrink: 0;
+}
+.money-week-nav button:disabled { opacity: .28; }
+.money-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 14px -3px;
+  gap: 4px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 30px) 0 7px / 100% 91px no-repeat;
+}
+.money-days button {
+  padding: 7px 0;
+  display: grid;
+  gap: 7px;
+  justify-items: center;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 650;
+  color: var(--money-muted);
+  border-radius: 11px;
+}
+.money-track {
+  height: 90px;
+  width: 56%;
+  max-width: 34px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--line-strong);
+}
+.money-bar {
+  width: 100%;
+  border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--money-ice) 50%, var(--surface));
+  transform-origin: center bottom;
+}
+.money-days button[aria-pressed='true'] { color: var(--money-ice); background: var(--money-tint); }
+.money-days button[aria-pressed='true'] .money-bar { background: currentColor; }
+.money-days button[aria-pressed='true'] .money-track { border-color: currentColor; }
+.money-day-heading {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 4px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 730;
+}
+.money-no-expenses { padding: 6px 0 9px; }
+.money-entries li {
+  display: flex;
+  align-items: center;
+  margin-right: -7px;
+  padding: 5px 0;
+  font-weight: 650;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.money-entries li + li { border-top: 1px solid var(--line); }
+.money-receipt-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  background: var(--money-tint);
+  color: var(--money-ice);
+  border-radius: 11px;
+  flex-shrink: 0;
+  margin-right: 9px;
+}
+.money-entries .truncate + .truncate { font-size: 11px; font-weight: 520; color: var(--money-muted); }
+.money-entries strong { margin: 0 5px; max-width: 35%; text-align: right; }
+.money-entries button { color: var(--money-ice); }
+.money-entries button:last-child { color: var(--money-muted); }
+
+:root[data-theme='light'] :is(.money-balance, .money-week) { --money-ice: #206da5; }
+:root[data-theme='light'] .money-balance {
+  background: radial-gradient(ellipse at 95% -10%, #c3e3fc99, transparent 70%), var(--surface);
+}
+:root[data-theme='light'] .money-balance [data-kind='savings'] { background: #329371; }
+:root[data-theme='light'] .money-balance [data-kind='investing'] { background: #8a67c7; }
+
+@media (max-width: 365px) {
+  .money-actions button { font-size: 13px; padding: 7px 6px; }
+  .money-actions svg { display: none; }
+  .money-balance dt { font-size: 11px; }
+  .money-days button { font-size: 11px; }
+  .money-receipt-icon { display: none; }
+}
+@media (hover: hover) {
+  .money-week button:enabled:hover { background-color: var(--money-tint); }
+  .money-entries button:last-child:hover { color: var(--color-red-300); }
+  .money-actions button:hover { filter: brightness(1.07); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .money-bar { animation: money-grow .35s cubic-bezier(.2,.8,.2,1) both; transition: background .2s, height .25s; }
+  .money-days button { transition: background .16s, color .16s; }
+  .money-actions button { transition: transform .18s, filter .18s; }
+  .money-actions button:active { transform: scale(.975); }
+}
+@keyframes money-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }

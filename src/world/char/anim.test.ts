@@ -2,6 +2,42 @@ import { describe, expect, it } from 'vitest';
 import { Animator, BRIDGES, CLIPS, FRAMES, LOOPS, getUpMs, swivelEase, viewAt, type Frame } from './anim';
 
 describe('character animator', () => {
+  it('passes through eight connected poses per stride at both speeds', () => {
+    for (const [mode, step] of [['walk', 65], ['run', 45]] as const) {
+      const a = new Animator();
+      a.setBase(mode, 0);
+      const cycle = Array.from({ length: 8 }, (_, i) => a.sample(90 + i * step).frame);
+      expect(new Set(cycle).size).toBe(8);
+      expect(a.sample(90 + step * 8).frame).toBe(cycle[0]);
+      expect(a.torsoLift(90)).toBeCloseTo(0);
+      expect(a.torsoLift(90 + step * 2)).toBeGreaterThan(.7);
+      expect(a.torsoLift(90 + step * 4)).toBeCloseTo(0);
+    }
+  });
+
+  it('breathes smoothly, stops lifting in reduced motion and holds the stride after a jump', () => {
+    const a = new Animator();
+    expect(a.torsoLift(1500)).toBeGreaterThan(a.torsoLift(500));
+    expect(new Animator(0, true).torsoLift(1500)).toBe(0);
+    const plain = new Animator();
+    for (const walker of [plain, a]) walker.setBase('walk', 100);
+    a.play('jump', 300);
+    expect(a.sample(1080).frame).toBe(plain.sample(1080).frame);
+  });
+
+  it('waits for the chair before starting a gesture and keeps reduced motion seated', () => {
+    const a = new Animator();
+    a.setBase('desk', 0);
+    a.sample(3000);
+    a.setBase('idle', 3000);
+    expect(a.play('wave', 3090)).toBe(true);
+    expect(a.sample(3000 + getUpMs('desk') + 115).frame).toBe('wave1');
+    const quiet = new Animator(0, true);
+    quiet.setBase('desk', 0);
+    quiet.play('deskLook', 1);
+    expect(quiet.sample(900).seat.a).toBe(180);
+  });
+
   it('loops idle with breathing', () => {
     const a = new Animator(0);
     expect(a.sample(100).frame).toBe('stand');

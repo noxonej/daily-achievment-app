@@ -5,7 +5,11 @@ import { FRAMES } from '../../world/char/anim';
 import { RIG_PAD, riggedPixels } from '../PixelAvatar';
 import './echoRace.css';
 
-const poses = [FRAMES.run1, FRAMES.run2, FRAMES.run3, FRAMES.run4, FRAMES.armsUp];
+const poses = [
+  FRAMES.run1, FRAMES.runPushL, { ...FRAMES.run2, body: -1 }, FRAMES.runPassL,
+  FRAMES.run3, FRAMES.runPushR, { ...FRAMES.run4, body: -1 }, FRAMES.runPassR,
+  FRAMES.stand, FRAMES.armsUp,
+];
 
 // The mountains, bridge and water move on a separate plane from the sky.
 function paintValley(ctx: CanvasRenderingContext2D) {
@@ -86,9 +90,11 @@ function Runner({ ghost, progress, won }: { ghost?: boolean; progress: number; w
     const race = track.animate([{ transform: `translateX(${from}%)` }, { transform: `translateX(${progress}%)` }],
       { duration: entering ? 360 : 720, easing: 'cubic-bezier(.36,.1,.25,1)' });
     const run = canvas.animate([{ transform: 'none' }, { transform: 'translateX(-80%)' }],
-      { duration: 360, iterations: entering ? 1 : 2, easing: 'steps(4, end)' });
+      { duration: 360, iterations: entering ? 1 : 2, easing: 'steps(8, end)' });
     const leap = won && canvas.parentElement?.animate(
-      [{ transform: 'none' }, { transform: 'translateY(-9px)' }, { transform: 'none' }],
+      [{ transform: 'none' }, { transform: 'translateY(2px)', offset: .14, easing: 'ease-out' },
+        { transform: 'translateY(-9px)', offset: .51, easing: 'ease-in' },
+        { transform: 'translateY(1px)', offset: .87 }, { transform: 'none' }],
       { delay: 720, duration: 390, easing: 'ease-in-out' },
     );
     return () => { race.cancel(); run.cancel(); if (leap) leap.cancel(); };

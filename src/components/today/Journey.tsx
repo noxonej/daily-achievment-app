@@ -6,7 +6,8 @@ import { L, Lf } from '../../lib/lang';
 import { realDone } from '../../lib/questTrack';
 import { useApp } from '../../store/AppContext';
 import { Modal } from '../Modal';
-import { PixelAvatar } from '../PixelAvatar';
+import { CharacterSprite } from '../../world/char/CharacterSprite';
+import { useReducedMotion } from '../../lib/prefs';
 import { HEIGHT, paintPanorama, trail, WIDTH } from '../../lib/panorama';
 import './journey.css';
 
@@ -22,6 +23,8 @@ function place(chapter: number) {
 function Landscape({ chapter, steps }: { chapter: number; steps: number }) {
   const { state } = useApp();
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [walking, setWalking] = useState(false);
+  const reduced = useReducedMotion();
   useLayoutEffect(() => {
     const ctx = canvas.current?.getContext('2d');
     if (ctx) paintPanorama(ctx, chapter);
@@ -30,6 +33,7 @@ function Landscape({ chapter, steps }: { chapter: number; steps: number }) {
   return (
     <div className="journey-scene">
       <canvas ref={canvas} aria-hidden="true" width={WIDTH} height={HEIGHT} />
+      <span className="journey-light" aria-hidden="true" />
       <div className="journey-label">
         <span><Map size={13} /> {Lf(`Chapter ${chapter + 1}`, `${chapter + 1} skyrius`, 'Chapter {0}', [chapter + 1])}</span>
         <strong>{place(chapter)}</strong>
@@ -42,8 +46,12 @@ function Landscape({ chapter, steps }: { chapter: number; steps: number }) {
             {i === STOPS && steps < STOPS && <Flag size={17} fill="#ffb365" />}
           </span>
         ))}
-        <div className="journey-walker" style={{ left: `${steps * 100 / STOPS}%`, top: `${100 * trail[steps] / HEIGHT}%` }}>
-          <PixelAvatar look={state.character} bare alive size={47} framing="body" shape="square" />
+        <div className="journey-walker"
+          onTransitionStart={event => { if (event.propertyName === 'left') setWalking(true); }}
+          onTransitionEnd={event => { if (event.propertyName === 'left') setWalking(false); }}
+          onTransitionCancel={() => setWalking(false)}
+          style={{ left: `${steps * 100 / STOPS}%`, top: `${100 * trail[steps] / HEIGHT}%` }}>
+          <CharacterSprite look={state.character} base={walking && !reduced ? 'walk' : 'idle'} />
         </div>
       </div>
     </div>
@@ -63,14 +71,14 @@ export function Journey() {
     <>
       <button type="button" className="journey-open" onClick={() => setSelected(chapter)} aria-haspopup="dialog">
         <span className="sr-only">{title}</span>
-        <Landscape chapter={chapter} steps={steps} />
+        <Landscape key={chapter} chapter={chapter} steps={steps} />
         {steps === STOPS && state.prefs?.journeyWindow !== chapter && (
           <span className="journey-earned"><PanelsTopLeft size={17} /> {L('Room view unlocked', 'Atrakinai naują vaizdą pro langą')} <ChevronRight size={16} /></span>
         )}
       </button>
       <Modal open={selected !== null} onClose={() => setSelected(null)} title={title}>
         <div className="journey-book">
-          <Landscape chapter={page} steps={dates.length} />
+          <Landscape key={page} chapter={page} steps={dates.length} />
           <p className="text-sm text-slate-300 mt-3">
             {L('Finish a daily quest to move one stop. Seven active days open a new landscape. Days off keep your place.',
               'Atlik dienos užduotį ir pajudėk viena stotele. Po septynių aktyvių dienų atsivers naujas kraštovaizdis. Pertrauka tavo pažangos nepanaikins.')}

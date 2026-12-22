@@ -1,41 +1,81 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react';
+import { listAccounts } from './accounts';
 
-/** Focus (pomodoro-style) timer. Stored by end timestamp, so it stays correct if the app is closed and reopened. */
+export interface FocusTarget {
+  kind: 'task' | 'plan';
+  id: string;
+  date: string;
+}
+
+/** The end timestamp survives minimizing or reopening the app. */
 export interface FocusState {
   open: boolean;
   label: string;
+  target?: FocusTarget;
+  /** Selected focus duration, kept while the user takes a break. */
   durationMin: number;
-  /** When running: the moment it ends. */
+  resting?: boolean;
   endAt: number | null;
-  /** When paused: time left. */
   pausedLeftMs: number | null;
-  /** Set when a session finishes, until it's acknowledged. */
   finishedAt: number | null;
 }
 
 const KEY = 'questlog-focus-timer';
+export const BREAK_MINUTES = 5;
 const DEFAULT: FocusState = { open: false, label: '', durationMin: 25, endAt: null, pausedLeftMs: null, finishedAt: null };
 
-function load(): FocusState {
+function load(storageKey: string): FocusState {
   try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? { ...DEFAULT, ...JSON.parse(raw), open: false } : DEFAULT;
+    let raw = localStorage.getItem(storageKey);
+    // Only migrate the old unscoped label when there is a single unambiguous owner.
+    if (!raw) {
+      const legacy = localStorage.getItem(KEY);
+      const accounts = listAccounts();
+      if (legacy && accounts.length === 1 && storageKey === KEY + ':' + accounts[0].storageKey) {
+        localStorage.setItem(storageKey, legacy);
+        localStorage.removeItem(KEY);
+        raw = legacy;
+      }
+    }
+    if (!raw) return DEFAULT;
+    const saved = JSON.parse(raw);
+    if (!Number.isInteger(saved?.durationMin) || saved.durationMin < 1 || saved.durationMin > 120) return DEFAULT;
+    const restored: FocusState = { ...DEFAULT, ...saved, open: false };
+    if (typeof restored.label !== 'string') restored.label = '';
+    if (restored.endAt !== null && !Number.isFinite(restored.endAt)) return DEFAULT;
+    if (restored.pausedLeftMs !== null && !Number.isFinite(restored.pausedLeftMs)) return DEFAULT;
+    return restored;
   } catch {
     return DEFAULT;
   }
 }
 
-let state: FocusState = load();
+let storage = '';
+let state = DEFAULT;
 const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
 function set(patch: Partial<FocusState>) {
   state = { ...state, ...patch };
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    if (storage) localStorage.setItem(storage, JSON.stringify(state));
   } catch {
-    // storage unavailable; the timer still works while the app stays open
+    // The timer still works for the open session.
   }
-  listeners.forEach((l) => l());
+  listeners.forEach(l => l());
+}
+
+export function focusDuration(s: FocusState): number {
+  return (s.resting ? BREAK_MINUTES : s.durationMin) * 60_000;
+}
+
+export function timeRemaining(s: FocusState, now = Date.now()): number {
+  const total = focusDuration(s);
+  const left = s.endAt !== null ? s.endAt - now : s.pausedLeftMs ?? total;
+  return Math.max(0, Math.min(total, left));
 }
 
 let audio: AudioContext | null = null;
@@ -141,69 +181,100 @@ export function playUnlock(level: 0 | 1 | 2 | 3 = 0) {
 }
 
 export const focusTimer = {
-  open(label?: string) {
-    set({ open: true, ...(label !== undefined && !state.endAt && !state.pausedLeftMs ? { label } : {}) });
+  selectAccount(storageKey: string) {
+    const next = KEY + ':' + storageKey;
+    if (storage === next) return;
+    storage = next;
+    state = load(next);
+    listeners.forEach(l => l());
+  },
+  open(label?: string, target?: FocusTarget) {
+    const idle = state.endAt === null && state.pausedLeftMs === null && state.finishedAt === null;
+    set({ open: true, ...(idle && label !== undefined ? { label, target } : {}) });
   },
   close() {
     set({ open: false });
   },
   setDuration(min: number) {
-    if (!state.endAt && !state.pausedLeftMs) set({ durationMin: min });
+    if (Number.isInteger(min) && min > 0 && min <= 120 && state.endAt === null && state.pausedLeftMs === null && !state.finishedAt) set({ durationMin: min });
   },
-  setLabel(label: string) {
-    set({ label });
+  setLabel(label: string, target?: FocusTarget) {
+    set({ label, target });
   },
   start() {
+    if (state.endAt !== null || state.pausedLeftMs !== null) return;
     unlockAudio();
-    set({ endAt: Date.now() + state.durationMin * 60000, pausedLeftMs: null, finishedAt: null });
+    set({ endAt: Date.now() + state.durationMin * 60_000, resting: false, finishedAt: null });
+  },
+  startBreak() {
+    if (!state.finishedAt || state.resting) return;
+    unlockAudio();
+    set({ endAt: Date.now() + BREAK_MINUTES * 60_000, resting: true, finishedAt: null });
   },
   pause() {
-    if (state.endAt) set({ pausedLeftMs: Math.max(0, state.endAt - Date.now()), endAt: null });
+    const left = timeRemaining(state);
+    if (state.endAt !== null && left > 0) set({ pausedLeftMs: left, endAt: null });
   },
   resume() {
+    if (state.pausedLeftMs === null) return;
     unlockAudio();
-    if (state.pausedLeftMs !== null) set({ endAt: Date.now() + state.pausedLeftMs, pausedLeftMs: null });
+    set({ endAt: Date.now() + state.pausedLeftMs, pausedLeftMs: null });
   },
-  /** Stops early; returns whole minutes actually focused. */
+  /** Count only whole work minutes. Stopping a break never adds to focus. */
   stop(): number {
-    const left = state.endAt ? state.endAt - Date.now() : (state.pausedLeftMs ?? state.durationMin * 60000);
-    const done = Math.floor((state.durationMin * 60000 - Math.max(0, left)) / 60000);
-    set({ endAt: null, pausedLeftMs: null });
-    return Math.max(0, done);
+    const done = state.resting ? 0 : Math.floor((focusDuration(state) - timeRemaining(state)) / 60_000);
+    set({ endAt: null, pausedLeftMs: null, finishedAt: null, resting: false });
+    return done;
   },
-  finish() {
-    set({ endAt: null, pausedLeftMs: null, finishedAt: Date.now() });
+  /** A delayed effect must not finish the next round or credit the same round twice. */
+  finish(session: FocusState = state) {
+    if (session !== state || state.endAt === null || state.endAt > Date.now()) return false;
+    set({ endAt: null, pausedLeftMs: null, finishedAt: state.endAt });
+    return true;
   },
   acknowledge() {
-    set({ finishedAt: null });
+    if (state.finishedAt !== null) set({ finishedAt: null, resting: false });
   },
 };
 
-export function useFocusState(): FocusState {
-  return useSyncExternalStore(
-    (l) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-    () => state,
-  );
+export function useFocusState(storageKey?: string): FocusState {
+  useLayoutEffect(() => {
+    if (storageKey) focusTimer.selectAccount(storageKey);
+  }, [storageKey]);
+  const current = useSyncExternalStore(subscribe, () => state);
+  return storageKey && storage !== KEY + ':' + storageKey ? DEFAULT : current;
 }
 
-/** Milliseconds left, re-rendering a few times a second while running. */
+/** Align updates to the displayed second. Re-read the clock immediately on resume. */
 export function useTimeLeft(s: FocusState): number {
-  const [now, setNow] = useState(() => Date.now());
+  const [, refresh] = useState(0);
   useEffect(() => {
-    if (!s.endAt) return;
-    const t = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(t);
+    if (s.endAt === null) return;
+    let timer: number;
+    const update = () => {
+      refresh(n => n + 1);
+      schedule();
+    };
+    function schedule() {
+      window.clearTimeout(timer);
+      const left = s.endAt! - Date.now();
+      if (left > 0) timer = window.setTimeout(update, (left % 1000 || 1000) + 2);
+    }
+    if (s.endAt <= Date.now()) refresh(n => n + 1);
+    else schedule();
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pageshow', update);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', update);
+      window.removeEventListener('pageshow', update);
+    };
   }, [s.endAt]);
-  if (s.endAt) return Math.max(0, s.endAt - now);
-  if (s.pausedLeftMs !== null) return s.pausedLeftMs;
-  return s.durationMin * 60000;
+  return timeRemaining(s);
 }
 
 export function formatClock(ms: number): string {
-  const total = Math.ceil(ms / 1000);
+  const total = Math.ceil(Math.max(0, ms) / 1000);
   const m = Math.floor(total / 60);
   const sec = total % 60;
   return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;

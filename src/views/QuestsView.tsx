@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { weekKey } from '../lib/date';
+import { GoalFormModal } from '../components/GoalFormModal';
 import { useApp } from '../store/AppContext';
 import { PageHeader } from '../components/PageHeader';
 import { t } from '../lib/prefs';
@@ -16,7 +18,11 @@ type Section = 'weekly' | 'goals' | 'rewards';
 export function QuestsView({ onNavigate }: { onNavigate: (v: ViewId) => void }) {
   const wantGoals = useIntent('quests-goals');
   const wantWeekly = useIntent('quests-weekly');
-  const { state } = useApp();
+  const { state, dispatch } = useApp();
+  const [adding, setAdding] = useState(false);
+  const key = weekKey();
+  const weekly = state.quests.filter((q) => q.frequency === 'weekly' && !q.archived && q.wildcardWeekKey !== key);
+  const doneWeekly = weekly.filter((q) => state.weekLogs[key]?.completedQuestIds.includes(q.id)).length;
   // Long-term goals come first: open on them whenever you have one.
   const hasGoals = state.goals.some((g) => !g.completedAt);
   const [section, setSection] = useState<Section>(wantWeekly ? 'weekly' : wantGoals || hasGoals ? 'goals' : 'weekly');
@@ -24,16 +30,32 @@ export function QuestsView({ onNavigate }: { onNavigate: (v: ViewId) => void }) 
     <div>
       <div className="max-w-2xl mx-auto px-4 pt-4">
         <div className="mb-4">
-          <PageHeader eyebrow={t('goals.eyebrow')} title={t('nav.quests')} info={{ title: t('goals.infoTitle'), text: t('goals.infoText') }} />
+          <PageHeader
+            title={t('nav.quests')}
+            info={{ title: t('goals.infoTitle'), text: t('goals.infoText') }}
+            right={hasGoals && (
+              <button type="button" onClick={() => setAdding(true)} className="min-h-11 rounded-2xl bg-white/5 border border-white/10 font-bold text-sm px-4" aria-label={t('goals.set')}>
+                {t('goals.add')}
+              </button>
+            )}
+          />
         </div>
-        <GoalsHero onOpen={setSection} />
+        <GoalsHero onOpen={setSection} onAdd={() => setAdding(true)} />
+        <GoalFormModal
+          open={adding}
+          onClose={() => setAdding(false)}
+          onSubmit={(goal) => {
+            dispatch({ type: 'ADD_GOAL', goal });
+            setSection('goals');
+          }}
+        />
         <div className="h-4" />
         <Segmented
           value={section}
           onChange={setSection}
           options={[
-            { id: 'goals', label: t('goals.yearGoals'), icon: '🏆' },
-            { id: 'weekly', label: t('goals.thisWeek'), icon: '🗡' },
+            { id: 'goals', label: t('quests.goals'), icon: '🏆' },
+            { id: 'weekly', label: weekly.length ? t('goals.thisWeek') + ' ' + doneWeekly + '/' + weekly.length : t('goals.thisWeek'), icon: '🗡' },
             { id: 'rewards', label: t('goals.rewards'), icon: 'df:chest' },
           ]}
         />

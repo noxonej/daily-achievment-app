@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ChevronDown, Minus, Plus } from 'lucide-react';
 import { goalCreditsLeft, goalDailyCap } from '../lib/fairRewards';
 import { todayKey } from '../lib/date';
 import { useApp } from '../store/AppContext';
@@ -8,7 +9,7 @@ import type { LongTermGoal } from '../lib/types';
 import { Icon } from '../components/Icon';
 import { GoalJournal } from '../components/GoalJournal';
 import { GoalPlanBox } from '../components/GoalPlanBox';
-import { byPriority } from '../lib/goalCoach';
+import { byPriority, goalKind, goalPlan, STATUS_LABEL } from '../lib/goalCoach';
 import { t } from '../lib/prefs';
 import { L, Lf } from '../lib/lang';
 import { contentText, goalUnit } from '../lib/contentText';
@@ -47,24 +48,22 @@ export function GoalsView({ embedded = false }: { embedded?: boolean } = {}) {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-5 stagger">
-      <div className="flex items-center justify-between gap-3">
-        {embedded ? (
-          <p className="text-sm text-slate-400">{t('goals.dreams')}</p>
-        ) : (
+      {!embedded && (
+        <div className="flex items-center justify-between gap-3">
           <div>
             <p className="eyebrow">{t('goals.inProgress')}</p>
             <h1 className="font-display text-[30px] leading-tight font-medium tracking-tight text-white mt-1">{t('goals.longTerm')}</h1>
           </div>
-        )}
-        <button
-          onClick={openAdd}
-          className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-3.5 py-2 transition"
-        >
-          {t('goals.add')}
-        </button>
-      </div>
+          <button
+            onClick={openAdd}
+            className="shrink-0 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm px-3.5 py-2 transition"
+          >
+            {t('goals.add')}
+          </button>
+        </div>
+      )}
 
-      {active.length === 0 && completed.length === 0 && (
+      {!embedded && active.length === 0 && completed.length === 0 && (
         <div className="text-center py-10 border border-dashed border-white/10 rounded-2xl">
           <div className="flex justify-center mb-2 text-amber-300"><Icon name="🏆" size={30} strokeWidth={1.8} /></div>
           <p className="text-white font-semibold mb-1">{t('goals.none')}</p>
@@ -161,9 +160,9 @@ function GoalCard({
   const cap = goalDailyCap(goal);
   const left = goalCreditsLeft(goal, todayKey());
   return (
-    <div id={`goal-${goal.id}`} className={`scroll-mt-24 rounded-2xl border p-4 ${goal.timeframe === 'yearly' ? 'goal-yearly border-amber-400/30' : 'border-white/10 bg-white/[0.03]'}`}>
-      <div className="flex items-start gap-3">
-        <span className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center ${goal.timeframe === 'yearly' ? 'bg-amber-400/15 text-amber-200' : 'bg-white/5 text-amber-300'}`}><Icon name={goal.icon} size={20} /></span>
+    <div id={`goal-${goal.id}`} tabIndex={-1} className="goal-card scroll-mt-24 rounded-2xl px-4 pt-4 pb-1">
+      <div className="flex items-start gap-2">
+        <span className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center bg-sky-400/10 text-cyan-200"><Icon name={goal.icon} size={20} /></span>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <p className="font-semibold text-white text-[15px]">{contentText(goal.title)}</p>
@@ -173,54 +172,61 @@ function GoalCard({
           </div>
           {goal.description && <p className="text-xs text-slate-400 mt-0.5">{contentText(goal.description)}</p>}
         </div>
-        <div className="shrink-0 flex items-center gap-1">
-          <button onClick={onEdit} className="text-slate-500 hover:text-white text-sm p-1" aria-label={t('goals.edit')}>
+        <div className="shrink-0 flex items-center -mr-2">
+          <button onClick={onEdit} className="grid place-items-center w-11 h-11 text-slate-400 hover:text-white" aria-label={t('goals.edit')}>
             <Icon name="✎" size={15} />
           </button>
-          <button onClick={onDelete} className="text-slate-500 hover:text-red-400 text-sm p-1" aria-label={t('goals.delete')}>
+          <button onClick={onDelete} className="grid place-items-center w-11 h-11 text-slate-400 hover:text-red-400" aria-label={t('goals.delete')}>
             <Icon name="✕" size={15} />
           </button>
         </div>
       </div>
 
       <div className="mt-3">
-        <div className="flex items-center justify-between mb-1.5">
+        <div className="flex items-center justify-between gap-2 mb-1.5">
           <span className="text-xs text-slate-400">
             {goal.progress} / {goal.target} {goalUnit(goal.unit, goal.target)}
           </span>
-          <span className="text-xs font-semibold text-amber-300">
-            {Math.round((goal.progress / goal.target) * 100)}%
+          <span className="text-xs font-semibold text-cyan-200">
+            {Math.floor((goal.progress / goal.target) * 100)}%
           </span>
         </div>
-        <ProgressBar value={goal.progress} max={goal.target} />
+        <ProgressBar value={goal.progress} max={goal.target} colorClass="bg-sky-400" heightClass="h-1.5" animated={false} />
       </div>
-
-      <GoalPlanBox goal={goal} />
-
-      <GoalJournal goal={goal} />
 
       <div className="mt-3 flex items-center justify-end gap-2">
         {/* Daily limit (overhaul stage 1): "Meditate 100 days" grows once a day. */}
-        <span className="mr-auto text-[11px] text-slate-500">
+        <span className="mr-auto text-xs text-slate-400">
           {goal.progress >= goal.target ? '' : left <= 0 ? L('Done for today · more tomorrow', 'Šiandien jau viskas · daugiau rytoj') : Lf(`Up to ${fmtCap(cap)} a day`, `Iki ${fmtCap(cap)} per dieną`, 'Up to {0} a day', [fmtCap(cap)])}
         </span>
         <button
           onClick={() => onAdjust(-1)}
           disabled={goal.progress <= 0}
           aria-label={t('goals.less', { x: contentText(goal.title) })}
-          className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-30 text-white font-bold transition"
+          className="grid place-items-center shrink-0 w-11 h-11 rounded-xl bg-white/5 border border-white/10 disabled:opacity-30"
         >
-          −
+          <Minus size={18} />
         </button>
         <button
           onClick={() => onAdjust(1)}
           disabled={left <= 0}
           aria-label={t('goals.more', { x: contentText(goal.title) })}
-          className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 hover:bg-amber-500/30 disabled:opacity-30 text-amber-200 font-bold transition active:scale-90"
+          className="grid place-items-center shrink-0 w-11 h-11 rounded-xl bg-sky-200 text-slate-950 disabled:opacity-30"
         >
-          +
+          <Plus size={18} />
         </button>
       </div>
+      <details>
+        <summary className="flex items-center gap-2 text-sm font-bold">
+          <span>{goalKind(goal) ? L('Plan and journal', 'Planas ir žurnalas') : L('Plan', 'Planas')}</span>
+          <span className="ml-auto text-xs text-slate-400 font-semibold">{STATUS_LABEL[goalPlan(goal).status]}</span>
+          <ChevronDown size={16} className="goal-disclosure shrink-0" />
+        </summary>
+        <div>
+          <GoalPlanBox goal={goal} />
+          <GoalJournal goal={goal} />
+        </div>
+      </details>
     </div>
   );
 }

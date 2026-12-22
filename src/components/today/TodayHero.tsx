@@ -23,10 +23,11 @@ interface TodayHeroProps {
   onShowQuest: (id: string) => void;
   onWorld?: () => void;
   boost: number;
+  tools?: React.ReactNode;
   extras?: React.ReactNode;
 }
 
-export function TodayHero({ total, done, next, onShowQuest, onWorld, boost, extras }: TodayHeroProps) {
+export function TodayHero({ total, done, next, onShowQuest, onWorld, boost, tools, extras }: TodayHeroProps) {
   const { stats } = useApp();
   const resetLabel = useDailyResetLabel();
   const coins = useCountUp(stats.availableShards, 500);
@@ -35,6 +36,7 @@ export function TodayHero({ total, done, next, onShowQuest, onWorld, boost, extr
     <section aria-label={t('hero.glance')} className="today-hero">
       <TomorrowNote compact />
       <EchoDeck onShowQuest={onShowQuest} onWorld={onWorld} />
+      {tools}
       <div className="today-meter">
         <span className="font-bold">{total ? t('hero.questsToday', { done, total }) : t('quests.daily')}</span>
         {boost > 1 && <span className="text-amber-300 font-bold">×{boost} XP</span>}

@@ -73,8 +73,8 @@ export function planItemsForDay(state: AppState, day: WeekdayId): PlanItem[] {
 
 /** "Fri 14 Nov" style label for a one-time item's date, with "Today" / "Tomorrow". */
 export function formatEventDate(date: string, today: string = todayKey()): string {
-  if (date === today) return 'Today';
-  if (date === addDaysToKey(today, 1)) return 'Tomorrow';
+  if (date === today) return L('Today', 'Šiandien');
+  if (date === addDaysToKey(today, 1)) return L('Tomorrow', 'Rytoj');
   return dateFormat({ weekday: 'short', day: 'numeric', month: 'short' }).format(parseKey(date));
 }
 

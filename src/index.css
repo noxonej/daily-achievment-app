@@ -264,12 +264,12 @@ input[type='date']::-webkit-date-and-time-value {
 
 /* Keep content legible through tab changes, including slow first visits. */
 @keyframes view-enter {
-  from { opacity: .7; transform: translateX(var(--view-offset)); }
+  from { opacity: .84; transform: translateX(var(--view-offset)); }
   to { opacity: 1; transform: none; }
 }
-.animate-view-right { --view-offset: 12px; }
-.animate-view-left { --view-offset: -12px; }
-.animate-view-right, .animate-view-left { animation: view-enter 230ms var(--ease-out) backwards; }
+.animate-view-right { --view-offset: 9px; }
+.animate-view-left { --view-offset: -9px; }
+.animate-view-right, .animate-view-left { animation: view-enter 210ms var(--ease-out) backwards; }
 
 @keyframes rise-in {
   from { opacity: .65; transform: translateY(7px); }
@@ -329,14 +329,6 @@ input[type='date']::-webkit-date-and-time-value {
   .sheet-in { animation: dialog-in 0.28s var(--ease-out) both; }
   .sheet-out { animation: dialog-out 0.18s ease-in both; }
 }
-
-/* Nav icon bounces when its tab becomes active. */
-@keyframes nav-pop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.28) translateY(-2px); }
-  100% { transform: scale(1.1); }
-}
-.animate-nav-pop { animation: nav-pop 0.42s var(--ease-spring) both; }
 
 /* Every button gives a little press when tapped (classes that set their own scale win). */
 :where(button:not(:disabled)) {
@@ -817,9 +809,6 @@ button:hover > .gear-spin, button:active > .gear-spin { transform: rotate(90deg)
 /* A left-to-right wipe works for any icon. The old stroke-dasharray: 12 cut longer ticks in half. */
 .animate-check { animation: check-pop 0.38s var(--ease-spring) backwards, check-draw 0.32s ease-out 0.14s backwards; }
 @keyframes check-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-/* Pop-up content fades in just after its sheet arrives (opacity only, so nothing inside shifts). */
-.sheet-body-in { animation: sheet-body-in 0.32s ease-out 0.08s backwards; }
-@keyframes sheet-body-in { from { opacity: 0; } to { opacity: 1; } }
 /* A bright glint runs along a progress bar when it grows. */
 .bar-glint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent); width: 40%; transform: translateX(-110%); animation: bar-glint 0.8s var(--ease-out) 0.25s forwards; }
 @keyframes bar-glint { to { transform: translateX(260%); } }
@@ -937,24 +926,6 @@ button:hover > .gear-spin, button:active > .gear-spin { transform: rotate(90deg)
   text-transform: uppercase;
   color: var(--color-slate-400);
 }
-
-/* --- Floating tab bar --- */
-.dock {
-  border-radius: 9999px;
-  background: rgba(24, 19, 16, 0.78);
-  box-shadow: inset 0 1px 0 rgba(255, 244, 232, 0.08), 0 18px 40px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 236, 214, 0.06);
-  backdrop-filter: blur(22px) saturate(1.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
-}
-:root[data-theme='light'] .dock { background: rgba(255, 255, 255, 0.86); box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(15, 23, 42, 0.06); }
-.dock-pill {
-  border-radius: 9999px;
-  background: color-mix(in srgb, var(--mood) 88%, #fff 12%);
-  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--mood) 75%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: left 0.5s var(--ease-spring, ease), width 0.5s var(--ease-spring, ease);
-}
-@keyframes dock-label { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
-.dock-label { animation: dock-label 0.35s var(--ease-out, ease) 0.08s both; }
 
 /* --- Today hero --- */
 @keyframes arc-draw { from { stroke-dashoffset: var(--arc-len); } }
@@ -1122,19 +1093,6 @@ button:hover > .gear-spin, button:active > .gear-spin { transform: rotate(90deg)
  * - one brand colour (amber-* = Squzo blue); glows only where something is "alive" (fire, chests);
  * - depth comes from surface steps and soft shadows, not coloured light;
  * - every component has a light-mode twin that is designed, not just inverted. */
-
-/* Tab bar: cool glass, the open tab is a solid brand pill with white text. */
-.dock {
-  background: color-mix(in oklab, var(--raised) 82%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -14px rgba(0, 0, 0, 0.7), 0 0 0 1px var(--line);
-}
-:root[data-theme='light'] .dock-pill { background: var(--color-amber-500); }
-:root[data-theme='light'] .dock { background: rgba(255, 255, 255, 0.9); box-shadow: 0 16px 36px -18px rgba(16, 24, 40, 0.3), 0 0 0 1px var(--line); }
-/* Dark: one step deeper than amber-500 so the white tab name passes WCAG AA (4.5:1). */
-.dock-pill {
-  background: var(--color-amber-600);
-  box-shadow: 0 6px 16px -8px color-mix(in oklab, var(--color-amber-500) 80%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-}
 
 /* Big light pill (Up next, World buttons): neutral shadow instead of a coloured halo. */
 .pill-light { background: #f4f6f8; color: #10161f; box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(16, 24, 40, 0.08); }

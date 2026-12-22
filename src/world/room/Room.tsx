@@ -1,3 +1,4 @@
+import { arrows, follow, keyMovement, panTravel, runGait } from './motion';
 import { HomeShell } from './shells';
 import { BookOpen, Check, ChevronsUp, Smile, Sunrise } from 'lucide-react';
 import { EventLayer } from './EventLayer';
@@ -609,7 +610,7 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
   const [running, setRunning] = useState(false);
   const runRef = useRef(false);
   const [jump, setJump] = useState<{ name: ClipName; key: number } | null>(null);
-  const held = useRef<{ dx: number; dy: number; run?: boolean; to?: { x: number; y: number }; arrive?: () => void; stuck?: number } | null>(null);
+  const held = useRef<{ dx: number; dy: number; run?: boolean; keyboard?: boolean; to?: { x: number; y: number }; arrive?: () => void; stuck?: number } | null>(null);
   const walkRaf = useRef(0);
   const deskTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [destination, setDestination] = useState<{ x: number; y: number } | null>(null);
@@ -956,6 +957,14 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
     const p = posRef.current;
     Object.assign(el.style, charStyle(p, !!character));
   }
+  // Read once per gesture so interrupting a zoom or fling starts from the actual picture.
+  function visibleCameraX() {
+    const el = cameraRef.current;
+    if (!el) return tx0;
+    const transform = getComputedStyle(el).transform;
+    if (!transform || transform === 'none') return tx0;
+    return clampX(new DOMMatrixReadOnly(transform).m41);
+  }
   function placeCamera(x: number) {
     const el = cameraRef.current;
     if (!el) return;
@@ -989,8 +998,9 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
     // The camera glides after the character instead of snapping to it. It starts from where the
     // camera really is: the keyboard handler is set up once, so its idea of the framing could be
     // from long ago, and the camera jumped across the room on the first arrow press (2026-12-06).
-    const shown = /translate3d\((-?[\d.]+)px/.exec(cameraRef.current?.style.transform ?? '');
-    let camX = shown ? Number(shown[1]) : tx0;
+    let camX = visibleCameraX();
+    panRef.current = camX;
+    let speed = 0;
     const step = (t: number) => {
       const h = held.current;
       if (!h) return;
@@ -1011,7 +1021,7 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
       // Walking by itself to something you tapped (2026-11-29; round furniture since 2026-12-01).
       if (h.to) {
         const reached = Math.abs(h.to.x - p.x) < 4 && Math.abs(h.to.y - p.y) < 4;
-        if (reached || (h.stuck ?? 0) > 8) {
+        if (reached || (h.stuck ?? 0) > .16) {
           stopWalk();
           if (reached) h.arrive?.();
           return;
@@ -1022,18 +1032,20 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
         if (s.dx) setFacing(s.dx > 0 ? 1 : -1);
       }
       // Push the stick all the way (or hold Shift) to run.
-      const run = !!h.run || Math.hypot(h.dx, h.dy) > 0.86;
+      const run = h.keyboard ? !!h.run : !h.to && runGait(Math.hypot(h.dx, h.dy), runRef.current);
       if (run !== runRef.current) {
         runRef.current = run;
         setRunning(run);
       }
-      const ramp = Math.min(1, (t - t0) / 220);
-      const v = (run ? RUN_SPEED : WALK_SPEED) * (0.35 + 0.65 * (1 - (1 - ramp) * (1 - ramp)));
+      const ramp = Math.max(0, Math.min(1, (t - t0) / 200));
+      if (!speed) speed = run ? RUN_SPEED : WALK_SPEED;
+      speed += ((run ? RUN_SPEED : WALK_SPEED) - speed) * follow(dt, 16);
+      const v = speed * (.35 + .65 * (1 - (1 - ramp) ** 2));
       const dx = h.dx * v * dt;
       const dy = h.dy * v * 0.32 * dt;
       const delta = h.to ? approach(p, h.to, dx, dy) : { dx, dy };
       const { x, y } = moveWithCollision(p, delta.dx, delta.dy, solidsRef.current, WALK_BOUNDS);
-      if (h.to && dt > 0) h.stuck = Math.abs(x - p.x) < 0.01 && Math.abs(y - p.y) < 0.01 ? (h.stuck ?? 0) + 1 : 0;
+      if (h.to && dt > 0) h.stuck = Math.abs(x - p.x) < 0.01 && Math.abs(y - p.y) < 0.01 ? (h.stuck ?? 0) + dt : 0;
       posRef.current = { x, y };
       placeChar();
       const cu = curioRef.current;
@@ -1044,7 +1056,7 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
         play({ kind: 'cheer', face: 'starstruck', say: Lf(`Found: ${cu.name}!`, `Rasta: ${cu.name}!`, 'Found: {0}!', [cu.name]), ms: 2000 });
       }
       const target = clampX(size.w / 2 - x * k);
-      camX += (target - camX) * Math.min(1, dt * 6);
+      camX += (target - camX) * follow(dt);
       panRef.current = camX;
       placeCamera(camX);
       walkRaf.current = requestAnimationFrame(step);
@@ -1069,47 +1081,63 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
     setEmoteOpen(false);
   });
   useEffect(() => {
-    if (!walkable) leaveRoom();
+    if (!walkable || focus || placing || editing) leaveRoom();
     return () => {
       cancelAnimationFrame(walkRaf.current);
       if (deskTimer.current) clearTimeout(deskTimer.current);
     };
-  }, [walkable]);
+  }, [walkable, focus, placing, editing]);
   useEffect(() => {
-    if (!walkable) return;
-    const keys: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    if (!walkable || focus || placing || editing) return;
+    const pressed = new Set<string>();
+    const movement = (key: string) => arrows.some(k => k === key);
+    const drive = (run: boolean) => {
+      const { dx, dy } = keyMovement(pressed);
+      if (!dx && !dy) {
+        if (held.current?.keyboard) stopWalk();
+        return;
+      }
+      if (!held.current?.keyboard) walk(dx, dy);
+      if (held.current) Object.assign(held.current, { dx, dy, run, keyboard: true });
+      if (dx && performance.now() >= upUntil.current) setFacing(dx > 0 ? 1 : -1);
+    };
+    const reset = () => {
+      pressed.clear();
+      if (held.current) stopWalk();
+    };
     const down = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.closest?.('input,textarea,button,select')) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey ||
+          (e.target as HTMLElement)?.closest?.('input,textarea,button,select,[contenteditable=true]') ||
+          document.querySelector('[role=dialog]:not([inert])')) return;
       if (e.key === ' ' && !restRef.current) {
         e.preventDefault();
         if (!e.repeat) setJump({ name: 'jump', key: Date.now() });
         return;
       }
-      const d = keys[e.key];
-      if (!d) return;
+      if (e.key === 'Shift' && pressed.size) return drive(true);
+      if (!movement(e.key)) return;
       e.preventDefault();
-      if (held.current && !held.current.to) {
-        held.current.run = e.shiftKey;
-        return;
-      }
-      walk(d[0], d[1]);
-      const h = held.current as { dx: number; dy: number; run?: boolean } | null;
-      if (h) h.run = e.shiftKey;
+      if (e.repeat) return;
+      pressed.add(e.key);
+      drive(e.shiftKey);
     };
-    const up = (e: KeyboardEvent) => keys[e.key] && stopWalk();
-    const reset = () => {
-      if (held.current) stopWalk();
+    const up = (e: KeyboardEvent) => {
+      if (pressed.delete(e.key) || (e.key === 'Shift' && pressed.size)) drive(e.shiftKey);
     };
+    const hide = () => { if (document.hidden) reset(); };
+    document.addEventListener('visibilitychange', hide);
     window.addEventListener('blur', reset);
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     return () => {
+      if (held.current?.keyboard) stopWalk();
+      document.removeEventListener('visibilitychange', hide);
       window.removeEventListener('blur', reset);
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [walkable, size.w, k]);
+  }, [walkable, focus, placing, editing, size.w, k]);
 
   let cam = { x: moving && panRef.current != null ? panRef.current : tx0, y: 0, s: 1 };
   if (focus && focus !== 'wall' && focus !== 'floor') {
@@ -1148,11 +1176,14 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
 
   const onDown = (e: React.PointerEvent) => {
     if (focus || !e.isPrimary) return;
+    if (inertia.current) setPan(visibleCameraX());
     cancelAnimationFrame(inertia.current);
     inertia.current = 0;
-    drag.current = { x: e.clientX, start: tx0, cur: tx0, moved: false, v: 0, t: performance.now() };
+    const start = visibleCameraX();
+    drag.current = { x: e.clientX, start, cur: start, moved: false, v: 0, t: performance.now() };
   };
   const onMove = (e: React.PointerEvent) => {
+    if (!e.isPrimary) return;
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.x;
@@ -1172,26 +1203,28 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
       placeCamera(next);
     }
   };
-  const onUp = () => {
+  const onUp = (e: React.PointerEvent) => {
+    if (!e.isPrimary) return;
     const d = drag.current;
     drag.current = null;
     if (!d?.moved) return;
     // A little glide after you let go.
-    let v = isReduced() ? 0 : d.v * 16;
-    let x = d.cur;
-    const step = () => {
-      v *= 0.92;
-      x = clampX(x + v);
-      placeCamera(x);
-      if (Math.abs(v) > 0.4) inertia.current = requestAnimationFrame(step);
-      else {
-        // Hand the final spot to React once.
+    const start = performance.now();
+    const velocity = isReduced() || e.type === 'pointercancel' ? 0 : d.v;
+    const target = clampX(d.cur + panTravel(velocity, Infinity, start - d.t));
+    const step = (t: number) => {
+      const x = clampX(d.cur + panTravel(velocity, t - start, start - d.t));
+      if (Math.abs(target - x) > .35) {
+        placeCamera(x);
+        inertia.current = requestAnimationFrame(step);
+      } else {
         inertia.current = 0;
-        setPan(x);
+        placeCamera(target);
+        setPan(target);
         releaseCamera();
       }
     };
-    inertia.current = requestAnimationFrame(step);
+    step(start);
     // Swallow the click that ends a drag.
     const swallow = (ev: MouseEvent) => {
       ev.stopPropagation();
@@ -1698,7 +1731,7 @@ function Joystick({ onMove, onEnd }: { onMove: (dx: number, dy: number) => void;
   // The knob is moved straight on the page: no React render for every thumb movement (2026-11-27).
   const pad = useRef<HTMLDivElement>(null);
   const knob = useRef<HTMLSpanElement>(null);
-  const base = useRef<{ x: number; y: number } | null>(null);
+  const base = useRef<{ x: number; y: number; pointer: number } | null>(null);
   const R = 21;
   const setKnob = (x: number, y: number, on: boolean) => {
     if (knob.current) knob.current.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
@@ -1706,7 +1739,7 @@ function Joystick({ onMove, onEnd }: { onMove: (dx: number, dy: number) => void;
   };
   const move = (e: React.PointerEvent) => {
     const b = base.current;
-    if (!b) return;
+    if (!b || b.pointer !== e.pointerId) return;
     let x = e.clientX - b.x;
     let y = e.clientY - b.y;
     const d = Math.hypot(x, y);
@@ -1719,8 +1752,8 @@ function Joystick({ onMove, onEnd }: { onMove: (dx: number, dy: number) => void;
     if (d < 6) onMove(0, 0);
     else onMove(x / R, y / R);
   };
-  const end = () => {
-    if (!base.current) return;
+  const end = (e: React.PointerEvent) => {
+    if (base.current?.pointer !== e.pointerId) return;
     base.current = null;
     setKnob(0, 0, false);
     onEnd();
@@ -1734,9 +1767,10 @@ function Joystick({ onMove, onEnd }: { onMove: (dx: number, dy: number) => void;
       className="room-stick relative shrink-0 rounded-full select-none touch-none"
       onPointerDown={(e) => {
         e.stopPropagation();
+        if (base.current) return;
         e.currentTarget.setPointerCapture?.(e.pointerId);
         const r = e.currentTarget.getBoundingClientRect();
-        base.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        base.current = { pointer: e.pointerId, x: r.left + r.width / 2, y: r.top + r.height / 2 };
         move(e);
       }}
       onPointerMove={(e) => {
@@ -1812,6 +1846,16 @@ function charStyle(p: { x: number; y: number }, big = false) {
   const w = (big ? CHAR_W : 172) * (0.92 + ((p.y - 500) / 52) * 0.16);
   // The sprite's feet sit 2 pixels above the bottom of its canvas (the floor shadow is below them).
   const below = big ? (w / SPRITE_W) * (SPRITE_H - HEADROOM - 30) : 0;
+  if (big) {
+    const x = 100 * p.x / CHAR_W - 50;
+    const y = 100 * (p.y + below - ROOM_H) / (CHAR_W * SPRITE_H / SPRITE_W);
+    return {
+      left: '0px', bottom: '0px', width: `${100 * CHAR_W / ROOM_W}%`,
+      transformOrigin: '50% 100%',
+      transform: `translate3d(${x}%, ${y}%, 0) scale(${w / CHAR_W})`,
+      zIndex: String(Math.round(p.y)),
+    };
+  }
   return {
     left: `${(p.x / ROOM_W) * 100}%`,
     bottom: `${((ROOM_H - p.y - below) / ROOM_H) * 100}%`,

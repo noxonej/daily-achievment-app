@@ -12,7 +12,7 @@
   color: #fff;
   text-align: left;
 }
-.journey-scene canvas, .journey-scene::before {
+.journey-scene > canvas, .journey-scene::before {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -50,8 +50,8 @@
 .journey-dot.reached { background: #ffcb68; border-color: #fff4c4; box-shadow: 0 0 10px #ffae47; }
 .journey-dot svg { position: absolute; left: 2px; bottom: 8px; color: #fff7db; filter: drop-shadow(0 1px 2px #0a162b); }
 .journey-walker {
-  position: absolute; transform: translate(-50%, -104%); filter: drop-shadow(0 2px 1px #0a102c80);
-  transition: left 550ms var(--ease-out), top 550ms var(--ease-out);
+  position: absolute; width: 47px; transform: translate(-50%, -98%); filter: drop-shadow(0 2px 1px #0a102c80);
+  transition: left 625ms cubic-bezier(.27,.12,.43,1), top 625ms cubic-bezier(.27,.12,.43,1);
 }
 .journey-book button:not(.journey-pin) { display: grid; width: 44px; height: 44px; place-items: center; background: var(--line); border-radius: 50%; color: var(--fg); }
 .journey-book button:disabled { opacity: .3; }
@@ -62,7 +62,7 @@
 @media (max-width: 360px) {
   .journey-label { left: 12px; max-width: 74%; }
   .journey-label strong { font-size: 1.1rem; }
-  .journey-walker svg { width: 38px; height: 38px; }
+  .journey-walker { width: 38px; }
 }
 
 .journey-pin {
@@ -76,4 +76,20 @@
 .journey-earned {
   display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 36px;
   padding: .5rem; margin-top: 6px; color: var(--color-amber-200); font-size: .85rem; font-weight: 750;
+}
+
+.journey-walker canvas { display: block; image-rendering: pixelated; }
+.journey-light, .journey-light::after {
+  position: absolute; left: 47%; top: 14%; width: 2px; height: 2px; background: #fff4d5;
+  box-shadow: -2px 0 #fff4d5, 2px 0 #fff4d5, 0 2px #fff4d5, 0 -2px #fff4d5;
+  pointer-events: none;
+}
+.journey-light::after { content: ''; left: 15px; top: -9px; }
+@keyframes journey-starlight {
+  0%, 45%, 100% { opacity: .25; }
+  60% { opacity: .95; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .journey-light { animation: journey-starlight 6s ease-in-out infinite; }
+  :root:not([data-motion='reduce']) .journey-light::after { animation: journey-starlight 5s 1.5s ease-in-out infinite; }
 }

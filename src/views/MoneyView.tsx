@@ -1,21 +1,22 @@
+import { ArrowLeftRight, Plus } from 'lucide-react';
+import { SpendingWeek } from '../components/money/SpendingWeek';
+import './moneyView.css';
 import { PageHeader } from '../components/PageHeader';
 import { useEffect, useState } from 'react';
 import { WealthPackCard } from '../components/money/WealthPackCard';
 import { SavePanel } from '../components/money/SavePanel';
-import type { MoneyAccount, MoneyKind, SavingsGoal, SpendCategory } from '../lib/types';
-import { todayKey, parseKey } from '../lib/date';
+import type { Expense, MoneyAccount, MoneyKind, SavingsGoal, SpendCategory } from '../lib/types';
+import { todayKey } from '../lib/date';
 import {
   CURRENCIES,
   GOAL_PRESETS,
   MONEY_KINDS,
   centsToInput,
   dailyLimit,
-  expensesOn,
   formatWeeks,
   goalProgress,
   guessCurrency,
   kindMeta,
-  lastNDays,
   moneyId,
   parseMoney,
   spentOn,
@@ -36,7 +37,7 @@ import { billsPerMonth, lessonOfTheDay, smartTips } from '../lib/moneyTips';
 import { AmountInput, Field, card, inputClass, primaryBtn, secondaryBtn, useMoney } from '../components/money/ui';
 import { isOwnFund } from '../store/reducer';
 import { useCountUp } from '../lib/useCountUp';
-import { takeIntent } from '../lib/intents';
+import { useIntent } from '../lib/intents';
 import { Modal } from '../components/Modal';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { Icon, IconGrid } from '../components/Icon';
@@ -44,14 +45,16 @@ import { locale } from '../lib/locale';
 import { t } from '../lib/prefs';
 import { L, Lp, Lf } from '../lib/lang';
 
-/** A money amount that counts up when it first appears and when it changes. */
+/** A money amount that counts up when a balance changes. */
 function CountUp({ value, format }: { value: number; format: (cents: number) => string }) {
-  return <>{format(useCountUp(value, 800, 0))}</>;
+  return <>{format(useCountUp(value, 360))}</>;
 }
 
 export function MoneyView() {
   const { money, dispatch } = useMoney();
-  const [expenseOpen, setExpenseOpen] = useState(false);
+  const startExpense = useIntent('add-expense');
+  const [expenseDraft, setExpenseDraft] = useState<Expense | 'new' | null>(startExpense ? 'new' : null);
+  const [ledgerRevision, setLedgerRevision] = useState(0);
   const [limitsOpen, setLimitsOpen] = useState(false);
   const [transferOpen, setTransferOpen] = useState<TransferPreset | null>(null);
   const [editing, setEditing] = useState<MoneyAccount | 'new' | null>(null);
@@ -66,10 +69,6 @@ export function MoneyView() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   const [countOpen, setCountOpen] = useState(false);
-  useEffect(() => {
-    if (takeIntent('add-expense') && money.setupDone) setExpenseOpen(true);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-4 space-y-4 stagger">
@@ -95,7 +94,7 @@ export function MoneyView() {
         <SetupCard />
       ) : (
         <>
-          <MoneyHero />
+          <MoneyHero onExpense={() => setExpenseDraft('new')} onMove={() => setTransferOpen({})} />
           <Segmented
             value={tab}
             onChange={(v) => {
@@ -103,9 +102,9 @@ export function MoneyView() {
               setTool(null);
             }}
             options={[
-              { id: 'home', label: 'Home', icon: '💰' },
-              { id: 'tools', label: 'Tools', icon: '🔧' },
-              { id: 'learn', label: 'Learn', icon: '💡' },
+              { id: 'home', label: L('Overview', 'Apžvalga'), icon: '💰' },
+              { id: 'tools', label: L('Tools', 'Įrankiai'), icon: '🔧' },
+              { id: 'learn', label: L('Learn', 'Mokykis'), icon: '💡' },
             ]}
           />
           {tab === 'learn' ? (
@@ -125,7 +124,7 @@ export function MoneyView() {
                     <>
                       <MonthSummary />
                       <MonthCard />
-                      <HistoryCard />
+                      <SpendingWeek key={ledgerRevision} onRepeat={setExpenseDraft} />
                     </>
                   )}
                   {tool === 'plan' && <MoneyPlanCard onChangeMode={() => setTool('save')} />}
@@ -152,8 +151,8 @@ export function MoneyView() {
             </div>
           ) : (
             <div className="animate-view-in space-y-4">
+              <SpendingWeek key={ledgerRevision} onRepeat={setExpenseDraft} />
               <TodayCard
-                onAddExpense={() => setExpenseOpen(true)}
                 onEditLimits={() => setLimitsOpen(true)}
                 onSaveLeftover={(amount) => setTransferOpen({ fromKind: 'spending', toKind: 'savings', amount })}
               />
@@ -184,7 +183,12 @@ export function MoneyView() {
         </>
       )}
 
-      <ExpenseModal open={expenseOpen} onClose={() => setExpenseOpen(false)} />
+      <ExpenseModal
+        open={!!expenseDraft && money.setupDone}
+        preset={expenseDraft && expenseDraft !== 'new' ? expenseDraft : undefined}
+        onClose={() => setExpenseDraft(null)}
+        onSave={() => setLedgerRevision(revision => revision + 1)}
+      />
       <CashCounter open={countOpen} onClose={() => setCountOpen(false)} />
       <LimitsModal open={limitsOpen} onClose={() => setLimitsOpen(false)} />
       <TransferModal preset={transferOpen} onClose={() => setTransferOpen(null)} />
@@ -243,7 +247,7 @@ function SetupCard() {
 
   return (
     <div className={`${card} p-5`}>
-      <div className="flex mb-2 text-amber-300"><Icon name="💰" size={34} strokeWidth={1.8} /></div>
+      <div className="mb-2"><WalletArt /></div>
       <h2 className="font-display text-xl font-bold text-white">{t('money.countTitle')}</h2>
       <p className="text-sm text-slate-400 mt-1">
         {t('money.countText')}
@@ -309,11 +313,11 @@ function MonthSummary({ onSetIncome }: { onSetIncome?: () => void } = {}) {
   const income = money.income?.monthly ?? 0;
   const left = income - spent - fixed;
   const monthName = new Date().toLocaleDateString(locale(), { month: 'long' });
-  const tiles: Array<{ label: string; value: string; tone: string; hint?: string }> = [
-    { label: L('Money in', 'Gauta'), value: income ? fmt(income, true) : '—', tone: 'text-emerald-300', hint: income ? (money.income?.kind === 'salary' ? 'salary' : 'pocket money') : L('set in Money plan', 'nustatyta pinigų plane') },
-    { label: 'Spent', value: fmt(spent, true), tone: 'text-white', hint: 'so far' },
-    { label: L('Fixed costs', 'Pastovios išlaidos'), value: fmt(fixed, true), tone: 'text-sky-200', hint: 'bills + subs' },
-    { label: income ? L('Left over', 'Liko') : L('Out total', 'Išleista iš viso'), value: income ? fmt(left, true) : fmt(spent + fixed, true), tone: income && left < 0 ? 'text-red-300' : 'text-amber-200', hint: income ? (left >= 0 ? 'to save' : 'over budget') : 'this month' },
+  const tiles: Array<{ label: string; value: string; tone: string }> = [
+    { label: L('Money in', 'Gauta'), value: income ? fmt(income, true) : '—', tone: 'text-emerald-300' },
+    { label: L('Spent', 'Išleista'), value: fmt(spent, true), tone: 'text-white' },
+    { label: L('Fixed costs', 'Pastovios išlaidos'), value: fmt(fixed, true), tone: 'text-sky-200' },
+    { label: income ? L('Left over', 'Liko') : L('Out total', 'Išleista iš viso'), value: income ? fmt(left, true) : fmt(spent + fixed, true), tone: income && left < 0 ? 'text-red-300' : 'text-amber-200' },
   ];
   return (
     <section aria-label={L('This month', 'Šis mėnuo')} className={`${card} p-4`}>
@@ -323,7 +327,6 @@ function MonthSummary({ onSetIncome }: { onSetIncome?: () => void } = {}) {
           <div key={t.label} className="rounded-xl bg-black/20 border border-white/[0.06] p-2.5">
             <p className="text-[10px] font-bold uppercase tracking-wide text-slate-500">{t.label}</p>
             <p className={`font-display text-base font-extrabold tabular-nums mt-0.5 ${t.tone}`}>{t.value}</p>
-            {t.hint && <p className="text-[10px] text-slate-500">{t.hint}</p>}
           </div>
         ))}
       </div>
@@ -336,48 +339,74 @@ function MonthSummary({ onSetIncome }: { onSetIncome?: () => void } = {}) {
   );
 }
 
-/* ---------------- Overview (donut + can / can't spend) ---------------- */
+/* ---------------- Overview ---------------- */
 
-/** Top of Money: everything you own as one big, thin number on a mint glow, and where it sits. */
-function MoneyHero() {
-  const { money, fmt } = useMoney();
-  const spending = totalByKind(money.accounts, 'spending');
-  const savings = totalByKind(money.accounts, 'savings');
-  const crypto = cryptoTotal(money);
-  const investing = totalByKind(money.accounts, 'investing') + crypto;
-  const total = spending + savings + investing;
-  const parts = [
-    { id: 'spending', label: L('Can spend', 'Gali išleisti'), amount: Math.max(0, spending), color: 'bg-spend' },
-    { id: 'savings', label: 'Saved', amount: Math.max(0, savings), color: 'bg-[var(--mood)]' },
-    { id: 'investing', label: crypto > 0 ? 'Invested + crypto' : 'Invested', amount: Math.max(0, investing), color: 'bg-[var(--mood2)]' },
-  ];
-  const sum = parts.reduce((a, p) => a + p.amount, 0) || 1;
+function WalletArt() {
   return (
-    <section aria-label={L('Everything you have', 'Viskas, ką turi')} className="relative text-center pt-2">
-      <p className="eyebrow">{L('Everything you have', 'Viskas, ką turi')}</p>
-      <p className={`mt-3 num-px text-[60px] ${total < 0 ? 'text-red-300' : 'text-white'}`}>
-        <CountUp value={total} format={(v) => fmt(v, true)} />
-      </p>
-      <div className="mt-5 flex h-3 gap-1 rounded-full overflow-hidden" aria-hidden="true">
-        {parts.map((p, i) =>
-          p.amount > 0 ? (
-            <span key={p.id} className={`${p.color} h-full rounded-full bar-in`} style={{ width: `${(p.amount / sum) * 100}%`, animationDelay: `${0.15 + i * 0.12}s` }} />
-          ) : null,
-        )}
-        {total <= 0 && <span className="h-full w-full rounded-full bg-white/[0.08]" />}
+    <svg className="money-wallet" aria-hidden="true" viewBox="0 0 42 35" shapeRendering="crispEdges">
+      <path fill="#091525" d="M3 11h2V9h5V7h5V5h5V3h8v2h2v4h2v4h5v2h2v5h2v8h-2v4h-2v2H5v-2H3z" />
+      <path fill="#4886b5" d="M5 11h25v2H5zM5 13h2v3H5z" />
+      <path fill="#69c2a8" d="M7 13h3v-2h5V9h5V7h5V5h3v4h2v4z" />
+      <path fill="#a9f6c6" d="M7 13v-2h5V9h5V7h5V5h5v2h-4v2h-5v2h-5v2z" />
+      <path fill="#33816e" d="M20 13v-2h2V9h4v2h2v2z" />
+      <path fill="#4384b8" d="M5 15h32v15h-2v2H7v-2H5z" />
+      <path fill="#88c6f3" d="M5 15h32v14h-2v1H7v-1H5z" />
+      <path fill="#d2edff" d="M5 15h30v2H7v10H5z" />
+      <path fill="#286693" d="M26 21h2v-2h10v9H28v-2h-2z" />
+      <path fill="#3c5378" d="M28 20h11v6H28z" />
+      <path fill="#c6e8ff" d="M30 22h3v2h-3z" />
+      <path fill="#4879ab" d="M9 27h3v1H9zM14 27h3v1h-3zM19 27h3v1h-3z" />
+      <path fill="#f3b35f" d="M0 21h2v-2h2v-2h7v2h2v2h2v7h-2v2h-2v2H4v-2H2v-2H0z" />
+      <path fill="#ffe5a0" d="M0 21h2v-2h2v-2h7v2H5v2H3v7H2v-1H0zM6 20h2v2h2v1h2v2h-2v1H8v2H6v-2H5v-1H4v-2h1v-1h1z" />
+      <path fill="#ffc26b" d="M35 2h2v3h3v2h-3v3h-2V7h-3V5h3z" />
+    </svg>
+  );
+}
+
+function MoneyHero({ onExpense, onMove }: { onExpense: () => void; onMove: () => void }) {
+  const { money, fmt } = useMoney();
+  const parts = MONEY_KINDS.map(kind => ({
+    ...kind,
+    amount: totalByKind(money.accounts, kind.id) + (kind.id === 'investing' ? cryptoTotal(money) : 0),
+  }));
+  const total = parts.reduce((sum, part) => sum + part.amount, 0);
+  const title = L('Everything you have', 'Viskas, ką turi');
+
+  return (
+    <section aria-label={title} className="money-balance">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <h2>{title}</h2>
+          <p className="money-total" data-negative={total < 0}>
+            <CountUp value={total} format={(v) => fmt(v, true)} />
+          </p>
+        </div>
+        <WalletArt />
       </div>
-      <div className="mt-4 grid grid-cols-3 gap-2 text-left">
-        {parts.map((p) => (
-          <div key={p.id} className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400 truncate">
-              <span className={`w-2 h-2 rounded-full shrink-0 ${p.color}`} />
-              {p.label}
-            </p>
-            <p className={`mt-1 font-display text-[19px] font-normal tabular-nums truncate ${p.id === 'spending' && spending < 0 ? 'text-red-300' : 'text-white'}`}>
-              <CountUp value={p.id === 'spending' ? spending : p.amount} format={(v) => fmt(v, true)} />
-            </p>
+      {total > 0 && parts.every(p => p.amount >= 0) && (
+        <div className="money-split" aria-hidden="true">
+          {parts.map(p => p.amount > 0 && <span key={p.id} data-kind={p.id} style={{ width: `${100 * p.amount / total}%` }} />)}
+        </div>
+      )}
+      <dl>
+        {parts.map(p => (
+          <div key={p.id}>
+            <dt><span data-kind={p.id} />{p.short}</dt>
+            <dd data-negative={p.amount < 0}>{fmt(p.amount, true)}</dd>
           </div>
         ))}
+      </dl>
+      <div className="money-actions">
+        <button type="button" onClick={onExpense}>
+          <Plus size={18} strokeWidth={2.5} />
+          {L('I spent money', 'Išleidau pinigų')}
+        </button>
+        {money.accounts.length > 1 && (
+          <button type="button" onClick={onMove}>
+            <ArrowLeftRight size={16} />
+            {L('Move money', 'Perkelti pinigus')}
+          </button>
+        )}
       </div>
     </section>
   );
@@ -401,22 +430,19 @@ function TopTip({ onMore }: { onMore: () => void }) {
 /* ---------------- Today ---------------- */
 
 function TodayCard({
-  onAddExpense,
   onEditLimits,
   onSaveLeftover,
 }: {
-  onAddExpense: () => void;
   onEditLimits: () => void;
   onSaveLeftover: (amount: number) => void;
 }) {
-  const { money, fmt, undoable } = useMoney();
+  const { money, fmt } = useMoney();
   const today = todayKey();
   const limit = dailyLimit(money.categories);
   const spent = spentOn(money.expenses, today);
   const left = limit - spent;
   const spendable = totalByKind(money.accounts, 'spending');
   const daysItLasts = limit > 0 ? Math.floor(Math.max(spendable, 0) / limit) : null;
-  const todays = expensesOn(money.expenses, today).slice().reverse();
   const hasSavings = money.accounts.some((a) => a.kind === 'savings');
   const pct = limit > 0 ? Math.min(100, (spent / limit) * 100) : 0;
   const barColor = left < 0 ? 'bg-red-500' : pct >= 80 ? 'bg-amber-400' : 'bg-emerald-500';
@@ -465,8 +491,8 @@ function TodayCard({
       </div>
 
       {limit > 0 && (
-        <div className="px-5 pb-4 space-y-3">
-          <p className="text-xs font-bold uppercase tracking-wider text-slate-500">{L('Where you can spend it', 'Kur gali išleisti')}</p>
+        <details className="px-5 pb-4 space-y-3">
+          <summary className="text-sm cursor-pointer font-semibold text-slate-300">{L('Where you can spend it', 'Kur gali išleisti')}</summary>
           {money.categories.map((c) => {
             const s = spentOn(money.expenses, today, c.id);
             const over = s > c.dailyLimit;
@@ -491,47 +517,18 @@ function TodayCard({
               </div>
             );
           })}
-        </div>
+        </details>
       )}
 
-      <div className="px-5 pb-5">
-        <button onClick={onAddExpense} className={`${primaryBtn} w-full py-3`}>
-          {L('+ I spent money', '+ Išleidau pinigų')}
-        </button>
-        {limit > 0 && left > 0 && hasSavings && (
+      {limit > 0 && left > 0 && hasSavings && (
+        <div className="px-5 pb-5">
           <button
             onClick={() => onSaveLeftover(left)}
             className="w-full mt-2 text-sm font-semibold text-emerald-300 hover:text-emerald-200 py-1.5"
           >
             {Lf(`End of the day? Move today's ${fmt(left)} leftover to savings →`, `Diena baigiasi? Perkelk šiandienos likutį ${fmt(left)} į santaupas →`, 'End of the day? Move today\'s {0} leftover to savings →', [fmt(left)])}
           </button>
-        )}
-      </div>
-
-      {todays.length > 0 && (
-        <ul className="border-t border-white/[0.06] divide-y divide-white/[0.06] rows-stagger">
-          {todays.map((e) => {
-            const cat = money.categories.find((c) => c.id === e.categoryId);
-            return (
-              <li key={e.id} className="flex items-center gap-3 px-5 py-2.5">
-                <span className="shrink-0 w-9 h-9 rounded-lg bg-white/5 text-cyan-300 flex items-center justify-center"><Icon name={cat?.icon ?? '💸'} size={18} /></span>
-                <span className="flex-1 min-w-0">
-                  <span className="block text-sm text-slate-200 truncate">{e.note || cat?.name || 'Expense'}</span>
-                  {e.note && <span className="block text-xs text-slate-500">{cat ? moneyName(cat.name) : ''}</span>}
-                </span>
-                <span className="text-sm font-bold text-white tabular-nums">−{fmt(e.amount)}</span>
-                <button
-                  onClick={() => undoable({ type: 'MONEY_DELETE_EXPENSE', expenseId: e.id }, `Expense removed, ${fmt(e.amount)} put back`)}
-                  aria-label={L('Remove expense (puts the money back)', 'Pašalinti išlaidą (pinigai grįžta)')}
-                  title={L('Remove (puts the money back)', 'Pašalinti (pinigai grįžta)')}
-                  className="shrink-0 w-8 h-8 -mr-2 flex items-center justify-center rounded-lg text-slate-500 hover:text-red-400 hover:bg-white/5"
-                >
-                  <Icon name="✕" size={15} />
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+        </div>
       )}
     </div>
   );
@@ -641,61 +638,6 @@ function GoalsCard({
   );
 }
 
-/* ---------------- Last 7 days ---------------- */
-
-function HistoryCard() {
-  const { money, fmt } = useMoney();
-  const days = lastNDays(7);
-  const limit = dailyLimit(money.categories);
-  const values = days.map((d) => spentOn(money.expenses, d));
-  if (values.every((v) => v === 0)) return null;
-  const max = Math.max(limit, ...values, 1);
-  const underCount = limit > 0 ? values.filter((v) => v <= limit).length : null;
-
-  return (
-    <div className={`${card} p-5`}>
-      <div className="flex items-baseline justify-between">
-        <p className="text-sm font-semibold text-white">{L('Last 7 days', 'Paskutinės 7 dienos')}</p>
-        {underCount !== null && (
-          <p className="text-xs text-slate-400">
-            {L('Under limit', 'Neviršyta')} <span className="font-bold text-white">{underCount}/7</span> {L('days', 'd.')}
-          </p>
-        )}
-      </div>
-      <div className="relative mt-4 h-28">
-        {limit > 0 && (
-          <div
-            className="absolute inset-x-0 border-t border-dashed border-slate-500/60"
-            style={{ bottom: `${(limit / max) * 100}%` }}
-          >
-            <span className="absolute right-0 -top-4 text-[10px] text-slate-400">{L('limit', 'limitas')} {fmt(limit, true)}</span>
-          </div>
-        )}
-        <div className="absolute inset-0 grid grid-cols-7 gap-2 items-end">
-          {values.map((v, i) => (
-            <div
-              key={days[i]}
-              className={`rounded-t-[4px] ${limit > 0 && v > limit ? 'bg-red-500' : 'bg-cyan-600'}`}
-              style={{ height: `${v > 0 ? Math.max((v / max) * 100, 3) : 0}%` }}
-              title={`${days[i]}: ${fmt(v)}`}
-            />
-          ))}
-        </div>
-      </div>
-      <div className="grid grid-cols-7 gap-2 mt-1.5 border-t border-white/10 pt-1.5">
-        {values.map((v, i) => (
-          <div key={days[i]} className="text-center">
-            <p className="text-[10px] font-semibold text-slate-400">
-              {i === 6 ? 'Today' : parseKey(days[i]).toLocaleDateString(locale(), { weekday: 'short' })}
-            </p>
-            <p className="text-[10px] text-slate-300 tabular-nums">{v > 0 ? fmt(v, true) : '–'}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /* ---------------- Accounts ---------------- */
 
 function AccountsCard({
@@ -760,7 +702,12 @@ function AccountsCard({
 
 /* ---------------- Modals ---------------- */
 
-function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+function ExpenseModal({ open, preset, onClose, onSave }: {
+  open: boolean;
+  preset?: Expense;
+  onClose: () => void;
+  onSave: () => void;
+}) {
   const { money, dispatch, fmt } = useMoney();
   const spendingAccounts = money.accounts.filter((a) => a.kind === 'spending');
   const [amount, setAmount] = useState('');
@@ -771,12 +718,13 @@ function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void })
 
   useEffect(() => {
     if (!open) return;
-    setAmount('');
-    setNote('');
-    setCategoryId((id) => (money.categories.some((c) => c.id === id) ? id : money.categories[0]?.id ?? ''));
-    setAccountId((id) => (spendingAccounts.some((a) => a.id === id) ? id : spendingAccounts[0]?.id ?? ''));
+    setAmount(preset ? centsToInput(preset.amount) : '');
+    setNote(preset?.note ?? '');
+    setCategoryId(id => money.categories.find(c => c.id === (preset?.categoryId ?? id))?.id ?? money.categories[0]?.id ?? '');
+    setAccountId(id => spendingAccounts.find(a => a.id === (preset?.accountId ?? id))?.id ?? spendingAccounts[0]?.id ?? '');
+    // Preserve in-progress input if balances change while the form is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, preset]);
 
   const today = todayKey();
   const cat = money.categories.find((c) => c.id === categoryId);
@@ -787,17 +735,18 @@ function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void })
   function save() {
     if (!cents || cents <= 0) return;
     dispatch({ type: 'MONEY_ADD_EXPENSE', amount: cents, categoryId, accountId: accountId || undefined, note });
+    onSave();
     onClose();
   }
 
   return (
-    <Modal open={open} onClose={onClose} title={L('I spent money', 'Išleidau pinigų')}>
+    <Modal open={open} onClose={onClose} title={preset ? L('Repeat today', 'Pakartoti šiandien') : L('I spent money', 'Išleidau pinigų')}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
           save();
         }}
-        className="space-y-4"
+        className="money-expense space-y-4"
       >
         <Field label={L('How much?', 'Kiek?')}>
           <AmountInput value={amount} onChange={setAmount} autoFocus big invalid={amount !== '' && cents === null} />
@@ -825,7 +774,7 @@ function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void })
                   </span>
                   {c.dailyLimit > 0 && (
                     <span className={`block text-[11px] tabular-nums ${left < 0 ? 'text-red-300' : 'text-slate-400'}`}>
-                      {left >= 0 ? `${fmt(left)} left today` : `${fmt(-left)} over`}
+                      {fmt(c.dailyLimit - left)} / {fmt(c.dailyLimit)}
                     </span>
                   )}
                 </button>
@@ -836,8 +785,8 @@ function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void })
 
         {wouldExceed && (
           <p className="rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
-            <Icon name="⚠" size="1.15em" className="icon-inline" />{Lf(`This goes ${fmt(cents - Math.max(catLeft, 0))} over your ${cat!.name} limit for today`, `Tai ${fmt(cents - Math.max(catLeft, 0))} viršija šiandienos limitą kategorijai „${moneyName(cat!.name)}“`, 'This goes {0} over your {1} limit for today', [fmt(cents - Math.max(catLeft, 0)), cat!.name])}
-            {totalLeft - cents < 0 ? L(' and over your whole daily limit', ' ir visą dienos limitą') : ''}. {L('Do you really need it?', 'Ar tikrai to reikia?')}
+            <Icon name="⚠" size="1.15em" className="icon-inline" />{Lf(`This goes ${fmt(cents - catLeft)} over your ${moneyName(cat!.name)} limit for today`, `Tai ${fmt(cents - catLeft)} viršija šiandienos limitą kategorijai „${moneyName(cat!.name)}“`, 'This goes {0} over your {1} limit for today', [fmt(cents - catLeft), moneyName(cat!.name)])}
+            {totalLeft - cents < 0 ? L(' and over your whole daily limit', ' ir visą dienos limitą') : ''}.
           </p>
         )}
 
@@ -858,7 +807,7 @@ function ExpenseModal({ open, onClose }: { open: boolean; onClose: () => void })
         </Field>
 
         <button type="submit" disabled={!cents || cents <= 0} className={`${primaryBtn} w-full py-3`}>
-          {cents && cents > 0 ? `Save ${fmt(cents)}` : L('Enter an amount', 'Įvesk sumą')}
+          {cents && cents > 0 ? L('Save', 'Išsaugoti') + ' ' + fmt(cents) : L('Enter an amount', 'Įvesk sumą')}
         </button>
         {spendingAccounts.length > 0 && (
           <p className="text-xs text-slate-500 text-center -mt-1">

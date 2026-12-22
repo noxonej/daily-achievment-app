@@ -43,7 +43,7 @@
   position: relative; display: block; width: var(--runner); aspect-ratio: 32 / 34; margin-left: calc(var(--runner) / -2);
   overflow: hidden; box-sizing: content-box; padding-top: 12px;
 }
-.er-sprite canvas { width: 500%; max-width: none; height: 100%; }
+.er-sprite canvas { width: 1000%; max-width: none; height: 100%; transform: translateX(-80%); }
 .er-runner::before {
   content: ''; position: absolute; width: 24px; height: 5px; left: -12px;
   bottom: -1px; border-radius: 50%; background: #050a1cc2;
@@ -56,7 +56,7 @@
 .er-ghost { --runner: 43px; --trail: #81ffff; opacity: .88; bottom: 15px; }
 .er-ghost .er-sprite { filter: drop-shadow(0 0 3px #58eefc77); }
 .er-player .er-sprite { filter: drop-shadow(0 0 2px #ffd38375); }
-.er-won .er-player canvas { transform: translateX(-80%); }
+.er-won .er-player canvas { transform: translateX(-90%); }
 .er-won .er-player::after { display: none; }
 .er-won .er-player .er-sprite::after {
   content: ''; position: absolute; left: calc(50% - 9px); top: 2px; width: 18px; height: 10px; background: #ffe478;

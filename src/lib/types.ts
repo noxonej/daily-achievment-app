@@ -430,6 +430,8 @@ export interface Prefs {
   journeyWindow?: number;
   /** Personal races use existing quest history. A teasing voice requires an explicit choice. */
   echoMode?: 'friendly' | 'bold' | 'off';
+  /** Home screen shortcuts in the player's chosen order. */
+  homeTools?: string[];
   /** Replace one existing motivational reminder, only while a race is enabled. */
   echoReminder?: boolean;
   /** First step saved for a later day. Treat this like diary text in backups. */
