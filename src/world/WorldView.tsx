@@ -6,6 +6,8 @@ import './world.css';
 import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
 import { echoFor } from '../lib/echo';
+import { focusGrowth } from './room/growth';
+import { TreeProgress } from './room/FocusTree';
 import { journeyFrom, unlockedView } from '../lib/journey';
 import { contentText } from '../lib/contentText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -124,13 +126,14 @@ export function WorldView() {
         ]}
       />
 
-      <CollectionStrip onOpen={setSection} />
+      {section !== 'room' && <CollectionStrip onOpen={setSection} />}
 
       <div key={section} className="animate-view-right space-y-4">
         {section === 'room' && <RoomSection stats={stats} onBuy={buy} bought={bought} />}
         {section === 'garage' && <GarageSection stats={stats} onBuy={buy} bought={bought} />}
         {section === 'homes' && <HomesSection stats={stats} onBuy={buy} />}
       </div>
+      {section === 'room' && <CollectionStrip onOpen={setSection} />}
 
       <PurchaseSheet
         item={pending}
@@ -226,6 +229,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
   const [deskOpen, setDeskOpen] = useState(false);
   const [curiosOpen, setCuriosOpen] = useState(false);
   const today = todayKey();
+  const tree = useMemo(() => focusGrowth(state.focusMinutes, today), [state.focusMinutes, today]);
   const echo = useMemo(() => {
     const mode = state.prefs?.echoMode;
     if (editMode || (mode !== 'friendly' && mode !== 'bold')) return;
@@ -323,6 +327,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
       <div className={`room-card relative world-scene-in ${editMode ? 'h-[min(84vw,400px)]' : 'h-[calc(min(84vw,400px)+88px)]'}`}>
         <Room
           echo={echo}
+          tree={tree}
           windowChapter={windowChapter}
           walkable={!editMode}
           live={!editMode}
@@ -399,6 +404,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
         </div>
       </div>
 
+      {!editMode && <TreeProgress tree={tree} />}
       {decorating ? (
         <div className="deco-bar sheet-up rounded-[22px] bg-white/[0.045] p-3">
           {draft && draftItem ? (

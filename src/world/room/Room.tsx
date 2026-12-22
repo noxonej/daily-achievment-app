@@ -1,5 +1,8 @@
 import { arrows, follow, keyMovement, panTravel, runGait } from './motion';
 import { HomeShell } from './shells';
+import { Roofs, RoomAir, WindowLight } from './WindowLight';
+import { WindowTree } from './FocusTree';
+import type { Growth } from './growth';
 import { BookOpen, Check, ChevronsUp, Smile, Sunrise } from 'lucide-react';
 import { EventLayer } from './EventLayer';
 import { EchoTrophy } from './EchoTrophy';
@@ -17,6 +20,7 @@ import { RoomPets } from './RoomPets';
 import { isReduced, remember, restSpots, useLife, type Life, type Moment, type RestSpot } from './life';
 import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
 import './eggs.css';
+import { useBackToClose } from '../../lib/backstack';
 import { todayKey } from '../../lib/date';
 import { windowPanorama } from '../../lib/panorama';
 import { L, Lf } from '../../lib/lang';
@@ -46,7 +50,7 @@ import { contentText } from '../../lib/contentText';
  */
 export const ROOM_W = 1200;
 export const ROOM_H = 560;
-/** The room is shown as pixel art at this size (4 scene units per pixel). */
+/** The room is shown as pixel art at this size (3 scene units per pixel). */
 const PX_W = 400;
 const PX_H = Math.round((PX_W * ROOM_H) / ROOM_W);
 
@@ -319,7 +323,7 @@ function WindowView({ view, time, win }: { view: string; time: TimeOfDay; win: W
   const base = y + h;
   const night = time === 'night';
   const dusk = time === 'dusk';
-  const sky = night ? ['#060a1c', '#1c2650'] : dusk ? ['#3b2a63', '#ffb27a'] : ['#6fb6e8', '#d6edff'];
+  const sky = night ? ['#101941', '#475d96'] : dusk ? ['#624575', '#ffaf76'] : ['#5bb1e3', '#deeff4'];
   const far = night ? '#1a2244' : dusk ? '#6b4a6e' : '#9cb7cc';
   const near = night ? '#10162e' : dusk ? '#4a3150' : '#6f8ea8';
   return (
@@ -327,13 +331,13 @@ function WindowView({ view, time, win }: { view: string; time: TimeOfDay; win: W
       <defs>
         <linearGradient id="winsky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={sky[0]} />
-          <stop offset="1" stopColor={sky[1]} />
+          <stop offset={dusk ? '.56' : '.84'} stopColor={sky[1]} />
         </linearGradient>
       </defs>
       <rect x={x} y={y} width={w} height={h} fill="url(#winsky)" />
       {night && Array.from({ length: 18 }, (_, i) => <circle key={i} cx={x + ((i * 37) % w)} cy={y + ((i * 23) % (h * 0.45))} r={1.1} fill="#fff" opacity={0.8} className={i % 3 ? '' : 'room-twinkle'} />)}
       {time === 'day' && <circle cx={x + w * 0.78} cy={y + h * 0.2} r={14} fill="#fff6d6" />}
-      {dusk && <circle cx={x + w * 0.3} cy={y + h * 0.66} r={20} fill="#ffd38a" opacity={0.95} />}
+      {dusk && <circle cx={x + w * 0.83} cy={y + h * 0.27} r={16} fill="#ffe59e" />}
       {night && <circle cx={x + w * 0.74} cy={y + h * 0.2} r={11} fill="#f3f0e0" />}
       {!night && (
         <g className="room-clouds" opacity={dusk ? 0.5 : 0.9}>
@@ -428,7 +432,8 @@ function WindowView({ view, time, win }: { view: string; time: TimeOfDay; win: W
           ))}
         </g>
       )}
-      {(view === 'city' || view === 'skyline') &&
+      {view === 'city' && w <= 208 && <Roofs win={win} time={time} />}
+      {(view === 'city' && w > 208 || view === 'skyline') &&
         Array.from({ length: 10 }, (_, i) => {
           const bw = w / 10;
           const bh = h * (0.22 + (((i * 53) % 7) / 7) * (view === 'skyline' ? 0.58 : 0.34));
@@ -450,11 +455,16 @@ function WindowFrame({ win, tier }: { win: Win; tier: number }) {
   const { x, y, w, h } = win;
   return (
     <g>
-      <rect x={x - 8} y={y - 8} width={w + 16} height={h + 16} rx={4} fill="#000" opacity={0.12} />
+      <rect x={x - 8} y={y - 8} width={w + 16} height={h + 16} rx={4} fill="none" stroke="#573d33" strokeWidth={8} opacity={0.6} />
+      <path d={`M${x+4} ${y+4}h${w-8}v7H${x+10}v${h-14}h-6Z`} fill="#243858" opacity=".36" />
       <rect x={x} y={y} width={w} height={h} rx={3} fill="none" stroke="#f6f1ea" strokeWidth={8} />
       <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#f6f1ea" strokeWidth={5} />
       {tier < 6 && <line x1={x} y1={y + h * 0.42} x2={x + w} y2={y + h * 0.42} stroke="#f6f1ea" strokeWidth={4} />}
-      {tier < 6 && <rect x={x - 14} y={y + h + 2} width={w + 28} height={8} rx={2} fill="#f6f1ea" />}
+      {tier < 6 && <>
+        <rect x={x - 7} y={y + h + 11} width={w + 20} height={18} fill="#563745" opacity=".18" />
+        <rect x={x - 10} y={y + h + 8} width={w + 20} height={9} fill="#80533f" />
+        <rect x={x - 14} y={y + h + 2} width={w + 28} height={8} rx={2} fill="#ffe0ad" />
+      </>}
       <path d={`M${x + 6} ${y + 6} L${x + w * 0.3} ${y + 6} L${x + 6} ${y + h * 0.5} Z`} fill="#fff" opacity={0.12} />
     </g>
   );
@@ -467,6 +477,7 @@ export interface RoomProps {
   walkable?: boolean;
   windowChapter?: number;
   echo?: { wins: number; won: boolean };
+  tree?: Growth;
   world: WorldState;
   trophies: number;
   books: number;
@@ -591,11 +602,12 @@ export function HomeThumb({ id, className = '' }: { id: string; className?: stri
   );
 }
 
-export function Room({ walkable = false, windowChapter, echo, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
+export function Room({ walkable = false, windowChapter, echo, tree, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
   const placing = decorating;
   // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
   const light = useDaylight(forced);
   const season = activeEvent();
+  const win = useMemo(() => windowRect((PROPERTIES.find(p => p.id === world.property) ?? PROPERTIES[0]).tier), [world.property]);
   const time = light.art;
   const night = time === 'night';
 
@@ -921,10 +933,18 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
   // Your own move (2026-12-02): picked in the emote menu, played when you tap your character.
   const myEmote = isEmote(app.state.prefs?.emote) ? (app.state.prefs!.emote as ClipName) : undefined;
   const [emoteOpen, setEmoteOpen] = useState(false);
+  const emoteToggle = useRef<HTMLButtonElement>(null);
+  useBackToClose(emoteOpen, () => {
+    setEmoteOpen(false);
+    emoteToggle.current?.focus({ preventScroll: true });
+  });
+  useEffect(() => {
+    if (!walkable || moving) setEmoteOpen(false);
+  }, [walkable, moving]);
   function doEmote(id: ClipName) {
     setEmoteOpen(false);
     const go = () => play({ kind: id, ms: CLIPS[id].steps.reduce((n, st) => n + st.ms, 0) });
-    if (restRef.current && !CLIPS[id].seated) {
+    if (restRef.current && (restRef.current.kind === 'bed' || !CLIPS[id].seated)) {
       standUp();
       setTimeout(go, 80);
     } else go();
@@ -1279,6 +1299,8 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
         }}
       >
         <RoomScene windowChapter={windowChapter} world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} noChair={swivel} />
+        {live && !focus && <RoomAir win={win}
+          time={time} laptop={decorFor(world, 'tech').model === 'laptop' && sceneHide !== 'slot:tech'} atDesk={lifeState === 'desk'} />}
         {echo && <EchoTrophy world={world} wins={echo.wins} won={echo.won} />}
         {destination && controls && (
           <span aria-hidden="true" className="room-destination" style={{
@@ -1296,7 +1318,8 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
           />
         )}
         {/* Seasonal ambience (Christmas snow and lights), drawn over the room, never saved into it. */}
-        {season && <EventLayer ev={season} win={windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)} dark={light.dark} />}
+        {season && <EventLayer ev={season} win={win} dark={light.dark} />}
+        {tree && live && controls && <WindowTree tree={tree} win={win} />}
         {/* Daylight layer over the room and the character, so both share the same light. It glides
             between values (60 s), so the light changes like real evening light. */}
         <span className="room-daylight" style={{ backgroundColor: light.tint, opacity: light.tintAlpha, transitionDuration: forced ? '0.9s' : undefined }} aria-hidden="true" />
@@ -1551,19 +1574,19 @@ export function Room({ walkable = false, windowChapter, echo, world, trophies, b
     {controls && (
       <div className="room-controls" data-side={padSide}>
         {character && (
-          <button type="button" onClick={() => setEmoteOpen(o => !o)} aria-expanded={emoteOpen} aria-label={L('Emotes', 'Emocijos')}>
+          <button ref={emoteToggle} type="button" onClick={() => { if (moving) stopWalk(); setEmoteOpen(o => !o); }} aria-expanded={emoteOpen} aria-label={L('Emotes', 'Emocijos')}>
             <Smile size={19} />
             <span>{L('Emote', 'Emoc.')}</span>
           </button>
         )}
         {desk && onUseDesk && (
-          <button type="button" onClick={() => doThing(desk)} aria-label={contentText(desk.label)}>
+          <button type="button" onClick={() => { setEmoteOpen(false); doThing(desk); }} aria-label={contentText(desk.label)}>
             {cardReadToday(app.state) ? <Check size={19} /> : <BookOpen size={19} />}
             <span>{L('Read', 'Skaityti')}</span>
           </button>
         )}
         {character && (
-          <button type="button" onClick={() => rest ? standUp() : setJump({ name: 'jump', key: Date.now() })}>
+          <button type="button" onClick={() => { setEmoteOpen(false); if (rest) standUp(); else setJump({ name: 'jump', key: Date.now() }); }}>
             {rest ? <Sunrise size={19} /> : <ChevronsUp size={19} />}
             <span>{rest ? L('Get up', 'Atsistoti') : L('Jump', 'Šokti')}</span>
           </button>
@@ -1657,11 +1680,9 @@ const RoomScene = memo(function RoomScene({ windowChapter, world, time, focus, t
             ) : <WindowView view={property.view} time={time} win={win} />}
           </g>
           <WindowFrame win={win} tier={property.tier} />
-          {time === 'day' && (
-            <path d={`M${win.x} ${win.y + win.h} L${win.x + win.w} ${win.y + win.h} L${win.x + win.w + 140} ${ROOM_H} L${win.x - 60} ${ROOM_H} Z`} fill="#fff4d6" opacity={0.1} />
-          )}
           <Floor item={get('floor')} />
           <HomeShell id={property.id} />
+          <WindowLight win={win} time={time} mullion={property.tier < 6} />
           <g opacity={dimmed('window') ? 0.35 : 1}>
             {hide !== 'slot:window' && (
               <Placed slot="window" item={get('window')} dropped={dropped}>

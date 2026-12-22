@@ -51,18 +51,34 @@ function Columns({ c, cap }: { c: string; cap: string }) {
 }
 
 const SHELLS: Record<string, () => ReactNode> = {
-  /** The Launchpad: a rented room with an old pipe and a radiator. */
+  /** The Launchpad. Old Town mouldings, painted timber and a cast iron radiator. */
   room: () => (
     <g>
-      <rect x={0} y={0} width={W} height={10} fill="#d8cbb6" />
-      <rect x={0} y={26} width={W} height={7} fill="#9aa1ab" />
-      <rect x={0} y={33} width={W} height={2} fill="#000" opacity={0.2} />
-      {[180, 640, 1050].map((x) => (
-        <rect key={x} x={x} y={22} width={10} height={15} fill="#7d848e" />
+      <path d="M0 0H1200V36H0Z" fill="#604337" />
+      <path d="M0 10H1200V25H0Z" fill="#90614b" />
+      <path d="M0 24H1200V29H0Z" fill="#bc8963" />
+      <path d="M0 36H1200V50H0Z" fill="#503547" opacity=".14" />
+      <path d="M0 294H1200V402H0Z" fill="#3c545b" />
+      {Array.from({ length: 16 }, (_, i) => (
+        <g key={i} transform={`translate(${i * 75} 308)`}>
+          <path fill="#647f7b" d="M0 0H72V75H0Z" />
+          <path fill="#496568" d="M8 6H64V68H8Z" />
+          <path fill="#577575" d="M11 12H64V68H11Z" />
+          <path fill="#92a698" d="M6 69H65V72H6Z" />
+        </g>
       ))}
-      <rect x={W - 70} y={WALL_H - 120} width={50} height={110} fill="#c7c9cc" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <rect key={i} x={W - 66 + i * 8} y={WALL_H - 116} width={4} height={102} fill="#a7aab0" />
+      <path fill="#374c54" d="M0 295H1200V312H0ZM0 384H1200V402H0Z" />
+      <path fill="#946449" d="M0 292H1200V302H0Z" />
+      <path fill="#f3c68a" d="M0 290H1200V295H0Z" />
+      <path fill="#7c958b" d="M0 381H1200V386H0Z" />
+      <path fill="#553644" opacity=".22" d="M0 275H1200V290H0Z" />
+      <path fill="#34404e" d="M1134 344V402H1141V344H1169V402H1176V344Z" />
+      <rect x={1128} y={278} width={53} height={113} rx={6} fill="#75635d" />
+      {Array.from({ length: 5 }, (_, i) => (
+        <g key={i}>
+          <rect x={1128 + i * 11} y={274} width={9} height={114} rx={4} fill="#c1b6a4" />
+          <rect x={1128 + i * 11} y={277} width={4} height={106} fill="#eee3cb" />
+        </g>
       ))}
     </g>
   ),

@@ -4985,5 +4985,10 @@
 "Learn": "Учёба",
 "Rehearse the opening out loud": "Прорепетируй вступление вслух",
 "Opening…": "Открываем…",
-"Tomorrow": "Завтра"
+"Tomorrow": "Завтра",
+"Focus tree": "Дерево внимания",
+"{0}/{1} days": "Дни: {0}/{1}",
+"{0} focus days": "Дней концентрации: {0}",
+"Watered today. Each focus day counts.": "Сегодня дерево полито. Каждый день концентрации в счёт.",
+"Focus for 5 minutes to water your tree.": "Сосредоточься на 5 минут, чтобы полить дерево."
 }

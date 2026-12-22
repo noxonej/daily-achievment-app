@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Character } from '../../lib/types';
 import { RIG_PAD, canBlink, petCanBlink, petPosePixels, riggedPixels, type PetPose, type Pose } from '../../components/PixelAvatar';
 import { useTodayMood } from '../../store/AppContext';
-import { Animator, FRAMES, arc, petStepFor, type Base, type ClipName, type Frame, type FrameId, type Seat } from './anim';
-import { isReduced } from '../room/life';
+import { Animator, arc, petStepFor, rigFor, type Base, type ClipName, type Seat } from './anim';
+import { useReducedMotion } from '../../lib/prefs';
 
 /**
  * The animated character (2026-11-27). Instead of re-rendering hundreds of SVG squares each
@@ -54,7 +54,7 @@ export interface CharacterSpriteProps {
   look: Partial<Character> | undefined;
   mood?: number;
   base: Base;
-  /** A one-off animation; a new `key` plays it again. */
+  /** One-off animation. Give each new request a strictly increasing key. */
   clip?: { name: ClipName; key: number } | null;
   /** A face shown on top (a reaction from the room's daily life). */
   face?: string;
@@ -75,11 +75,12 @@ export interface CharacterSpriteProps {
 
 export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanket, ground = true, className = '', onClipEnd, title, onSeat }: CharacterSpriteProps) {
   const todayMood = useTodayMood();
+  const reduced = useReducedMotion();
   const mood = moodProp ?? todayMood;
   const canvas = useRef<HTMLCanvasElement>(null);
   const scaleRef = useRef(1);
   const anim = useRef<Animator | null>(null);
-  if (!anim.current) anim.current = new Animator(performance.now(), isReduced());
+  if (!anim.current) anim.current = new Animator(performance.now(), reduced);
   // Everything the loop needs, read through a ref so the loop itself never restarts.
   const live = useRef({ look, mood, face, blanket, ground, base, dirty: true });
   live.current = { ...live.current, look, mood, face, blanket, ground, base, dirty: true };
@@ -91,14 +92,14 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
   // Layout effect: the bridge (sitting down, turning to the desk) starts in the same frame the
   // room changes, so the chair and the body never disagree for a frame.
   useLayoutEffect(() => {
-    anim.current!.reduced = isReduced();
+    anim.current!.setReduced(reduced);
     anim.current!.setBase(base, performance.now());
-  }, [base]);
-  const clipKey = clip ? `${clip.name}:${clip.key}` : '';
-  useEffect(() => {
-    if (clip) anim.current!.play(clip.name, performance.now());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clipKey]);
+  }, [base, reduced]);
+  const clipName = clip?.name;
+  const clipKey = clip?.key;
+  useLayoutEffect(() => {
+    if (clipName) anim.current!.play(clipName, performance.now(), clipKey);
+  }, [clipName, clipKey]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -127,7 +128,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       }
       // Standing or sitting, front or back: the frame says so while sitting down or getting up,
       // otherwise the base does (2026-12-06).
-      const frameRig = FRAMES[s.frame as FrameId] as Frame;
+      const frameRig = rigFor(s, L.base);
       const seated = frameRig.seat ?? (L.base === 'sit' || L.base === 'desk');
       const back = L.base !== 'sleep' && (frameRig.view ? frameRig.view === 'back' : L.base === 'desk');
       const side = L.base !== 'sleep' && frameRig.view === 'side';
@@ -159,7 +160,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
           petBlinkEnd = now + 120;
           petBlinkAt = now + 1800 + Math.random() * 3800;
         }
-        const step = petStepFor(s.frame as FrameId);
+        const step = petStepFor(s.frame);
         if (step) petPose = step === 1 ? 'step1' : 'step2';
         else if (s.clip && JOY.has(s.clip) && !a.reduced) {
           petPose = 'happy';
@@ -167,15 +168,16 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
         } else if (now < petBlinkEnd && petCanBlink(petId!)) petPose = 'blink';
         else if (!a.reduced && Math.floor((now - petT0) / 760) % 2) petPose = 'tall';
       }
-      const key = `${s.frame}|${liftPx}|${torsoPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}|${petPose}|${petLiftPx}`;
+      // Matching leg frames can have different arms in a jump and different offsets
+      // during a smooth landing. The redraw check and the image cache must agree.
+      const rigKey = `${s.frame}|${s.armsFrom ?? ''}|${frameRig.body ?? 0}`;
+      const key = `${rigKey}|${liftPx}|${torsoPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}|${petPose}|${petLiftPx}`;
       if (key !== last || L.dirty) {
         last = key;
         L.dirty = false;
         const lookKey = JSON.stringify(L.look ?? {});
-        // Breathing is drawn in screen pixels below, not a full sprite-cell jump.
-        const frame = s.frame === 'inhale' && (L.base === 'idle' || L.base === 'sit') ? 'stand' : s.frame;
-        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${side}|${L.blanket ?? ''}|${frame}|${showFace ?? ''}|${blink}`;
-        const rig = { ...FRAMES[frame], ...(blink ? { eyes: 'closed' } : {}) };
+        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${side}|${L.blanket ?? ''}|${rigKey}|${showFace ?? ''}|${blink}`;
+        const rig = blink ? { ...frameRig, eyes: 'closed' } : frameRig;
         const img = cache.get(fkey) ?? frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket, back, side }, rig));
         const S = scaleRef.current;
         ctx.imageSmoothingEnabled = false;

@@ -4985,5 +4985,10 @@
 "Learn": "Lernen",
 "Rehearse the opening out loud": "Übe die Einleitung laut",
 "Opening…": "Wird geöffnet…",
-"Tomorrow": "Morgen"
+"Tomorrow": "Morgen",
+"Focus tree": "Fokusbaum",
+"{0}/{1} days": "Tage {0}/{1}",
+"{0} focus days": "Fokustage insgesamt: {0}",
+"Watered today. Each focus day counts.": "Heute gegossen. Jeder Fokustag zählt.",
+"Focus for 5 minutes to water your tree.": "Konzentriere dich 5 Minuten, um deinen Baum zu gießen."
 }

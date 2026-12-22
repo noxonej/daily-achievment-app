@@ -537,9 +537,11 @@ export const LIGHTS: Record<string, (p: DrawProps) => React.ReactNode> = {
   /** A bare bulb on a cord. */
   bulb: ({ night }) => (
     <g>
-      <path d="M600 28 V92" stroke="#2a2a2a" strokeWidth={2} />
-      <rect x={595} y={90} width={10} height={8} fill="#6b7280" />
-      <circle cx={600} cy={106} r={10} fill={night ? '#fff3c4' : '#f6efe0'} />
+      <path d="M600 26V92" stroke="#483734" strokeWidth={4} />
+      <path d="M592 87h16v11h-16Z" fill="#785339" />
+      <path d="M595 91h10v4h-10Z" fill="#efb769" />
+      <circle cx={600} cy={106} r={11} fill={night ? '#fff4bd' : '#eddabe'} stroke={night ? '#ffca76' : '#957255'} strokeWidth={3} />
+      <path d="M595 104l5 4 5-4" stroke={night ? '#fff' : '#b59672'} strokeWidth={3} fill="none" />
     </g>
   ),
   /** Mirror ball (2026-12-07): throws little lights around the room at night. */
@@ -649,8 +651,13 @@ export const LAMPS: Record<string, (p: DrawProps) => React.ReactNode> = {
       <Shadow cx={376} cy={446} rx={26} ry={5} />
       <ellipse cx={376} cy={442} rx={18} ry={4} fill="#2e2e2e" />
       <rect x={374} y={290} width={4} height={152} fill="#3a3a3a" />
-      <path d="M352 296 L358 254 H394 L400 296 Z" fill={c} />
-      {night && <path d="M352 296 L358 254 H394 L400 296 Z" fill="#ffd9a0" opacity={0.35} />}
+      <path d="M373 291h6v27h-6zM373 425h6v12h-6z" fill="#aa713a" />
+      <path d="M352 296 L358 254 H394 L400 296 Z" fill={night ? '#ffe4a3' : c} stroke={shade(c,.48)} strokeWidth={3} />
+      <path d="M383 255L386 294H398L392 255Z" fill="#925831" opacity=".29" />
+      <path d="M362 258L357 292H365L368 258Z" fill="#fff" opacity=".42" />
+      <path d="M389 296v20" stroke="#48342f" strokeWidth="3" />
+      <circle cx="389" cy="317" r="3" fill="#ce8246" />
+      {night && <path d="M354 294H398L432 406H315Z" fill="#ffd282" opacity=".22" />}
     </g>
   ),
   /** Arc lamp curving over the sofa. */
@@ -755,11 +762,10 @@ export const PLANTS: Record<string, (p: DrawProps) => React.ReactNode> = {
   small: () => (
     <g>
       <Pot x={750} w={26} h={20} c="#c9785a" />
-      <g className="room-sway" style={{ transformOrigin: '763px 432px' }}>
-        {[-40, -15, 10, 35, 0].map((r, i) => (
-          <ellipse key={i} cx={763} cy={420} rx={5} ry={12} fill={i === 4 ? '#7fbf8a' : '#5f9e6e'} transform={`rotate(${r} 763 432)`} />
-        ))}
-      </g>
+      <path d="M757 432Q745 427 745 410Q754 410 760 418Q754 406 762 400Q770 405 768 418Q774 409 781 410Q780 426 768 432Z" fill="#24564c" />
+      <path d="M761 427L759 407L764 406L766 421L777 415L769 426Z" fill="#66a96e" />
+      <path d="M758 426L750 416H756L762 422Z M762 410H766V419H762Z" fill="#a5ce77" />
+      <path d="M753 433H759V445H753Z" fill="#feb87e" />
     </g>
   ),
   monstera: () => (
@@ -885,8 +891,11 @@ export const RUGS: Record<string, (p: DrawProps) => React.ReactNode> = {
   ),
   round: ({ c }) => (
     <g>
-      <ellipse cx={600} cy={500} rx={170} ry={36} fill={c} />
-      <ellipse cx={600} cy={500} rx={150} ry={30} fill="none" stroke={tint(c, 0.2)} strokeWidth={3} />
+      <ellipse cx={600} cy={500} rx={170} ry={36} fill={shade(c,.38)} />
+      <ellipse cx={600} cy={498} rx={166} ry={33} fill={c} />
+      <ellipse cx={600} cy={498} rx={149} ry={28} fill="none" stroke={tint(c,.45)} strokeWidth={4} />
+      <ellipse cx={600} cy={498} rx={121} ry={21} fill="none" stroke={shade(c,.17)} strokeWidth={3} />
+      <path d="M477 498l23 -6l23 6l-23 6Z M677 498l23 -6l23 6l-23 6Z" fill={tint(c,.39)} />
     </g>
   ),
   stripe: ({ c }) => (

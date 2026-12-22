@@ -13,20 +13,20 @@ export function CelebrationOverlay() {
 
   useEffect(() => {
     if (!current || current.kind === 'levelup' || leaving) return;
-    const t = setTimeout(() => dismissCelebration(), 2500);
+    const t = setTimeout(() => dismissCelebration(current), 2500);
     return () => clearTimeout(t);
   }, [current, leaving, dismissCelebration]);
 
   if (!current) return null;
 
   if (current.kind === 'levelup') {
-    return <LevelUpScreen level={current.level} leaving={leaving} onClose={dismissCelebration} />;
+    return <LevelUpScreen key={current.level} level={current.level} previousLevel={current.previousLevel} leaving={leaving} onClose={() => dismissCelebration(current)} />;
   }
 
   return (
     <div className="fixed top-[calc(env(safe-area-inset-top)+60px+0.5rem)] left-0 right-0 z-[60] flex justify-center px-4 pointer-events-none">
       <button
-        onClick={dismissCelebration}
+        onClick={() => dismissCelebration(current)}
         className={`toast-glass pointer-events-auto flex ${leaving ? 'toast-out' : 'animate-celebrate'} items-center gap-3 rounded-full pl-2 pr-5 py-2 max-w-sm`}
       >
         <span className="shrink-0 w-10 h-10 rounded-full bg-amber-500 text-[#fff] flex items-center justify-center"><Icon name={current.icon} size={20} /></span>

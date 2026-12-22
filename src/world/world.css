@@ -89,7 +89,6 @@
 /* walking (2026-11-17): joystick + pet walk frames */
 .room-stick { background: radial-gradient(circle, rgba(0,0,0,.18) 0 55%, rgba(0,0,0,.38) 56% 100%); box-shadow: inset 0 0 0 2px rgba(255,255,255,.28); transition: opacity .2s; opacity: .85; }
 /* No backdrop blur: the room moves under the pad every frame while walking and re-blurring it was a big part of the lag (2026-11-27). */
-.room-stick-on { opacity: .55; }
 .room-stick-on { opacity: 1; }
 .room-stick-arrows { position: absolute; inset: 0; pointer-events: none;
   background:
@@ -106,6 +105,27 @@
 .room-daylight { position: absolute; inset: 0; z-index: 700; pointer-events: none; mix-blend-mode: multiply;
   transition: background-color 60s linear, opacity 60s linear; }
 .room-art-fade { animation: room-art-fade 2.4s ease-in-out forwards; }
+.room-mote, .room-mug-steam { opacity: 0; animation: room-mote-drift 6s ease-in-out infinite; }
+@keyframes room-mote-drift {
+  0% { opacity: 0; transform: translate(-12px, 10px); }
+  38% { opacity: .88; }
+  73% { opacity: .5; }
+  100% { opacity: 0; transform: translate(20px, -20px); }
+}
+.room-mug-steam { animation: room-steam-drift 3.2s ease-out infinite; }
+@keyframes room-steam-drift {
+  0% { opacity: 0; transform: translateY(3px); }
+  28% { opacity: .72; }
+  65% { opacity: .38; transform: translate(3px, -9px); }
+  100% { opacity: 0; transform: translate(0, -22px); }
+}
+.room-laptop-on { animation: room-screen-wake .48s ease-out .5s backwards; }
+@keyframes room-screen-wake { from { opacity: 0; } }
+.room-cursor { animation: room-cursor 1.4s steps(2) infinite; }
+@keyframes room-cursor { 50% { opacity: 0; } }
+:root[data-lite] :is(.room-mug-steam, .room-mote, .room-cursor) { animation: none; }
+:root[data-motion='reduce'] .room-art-fade { display: none; }
+@media (prefers-reduced-motion: reduce) { .room-art-fade { display: none; } }
 @keyframes room-art-fade { from { opacity: 1; } to { opacity: 0; } }
 
 /* ------------------------------------------- Seasonal ambience (overhaul stage 4, 2026-11-30) */

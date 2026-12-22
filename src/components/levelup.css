@@ -1,100 +1,158 @@
-/* ---- Level-up / rank-up stage (2026-11-24). Colours come from the tier: --t1 main, --t2 light, --t3 dark, --tg glow. ---- */
-.lvl-stage { isolation: isolate; }
-/* Solid stage: nothing from the app shows through behind the moment. */
-.lvl-backdrop {
+/* One summit, tinted by the rank. The large planes move once, then settle. */
+.lvl-stage {
+  --ridge: color-mix(in srgb, var(--t3) 50%, #172338);
+  position: fixed;
+  inset: 0;
+  width: 100%; max-width: none;
+  height: 100%; max-height: none;
+  margin: 0; border: 0;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f7fbff;
+  color-scheme: dark;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--tg) 14%, #080d17), #05070e 78%);
+  animation: lvl-in .2s ease-out both;
+}
+.lvl-stage[open] { display: flex; }
+.lvl-stage::backdrop { background: transparent; }
+.lvl-stage[data-leaving=true] { animation: lvl-out .28s ease-in both; }
+.lvl-stage[data-leaving=true] .lvl-panel { pointer-events: none; }
+@keyframes lvl-in { from { opacity: 0; } }
+@keyframes lvl-out { to { opacity: 0; } }
+
+.lvl-panel {
+  flex: none;
+  width: min(100%, 26rem);
+  margin: auto;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  border-radius: 28px;
+  background-color: #090d18;
+  box-shadow: 0 0 0 1px #ffffff18, 0 24px 70px #0006;
+}
+.lvl-scene {
+  position: relative;
+  padding-top: clamp(18px, 3.8vh, 36px);
   background:
-    radial-gradient(60% 45% at 50% 38%, color-mix(in srgb, var(--tg) 24%, transparent), transparent 70%),
-    linear-gradient(180deg, #07080d, #05060a 60%, #030305);
-  animation: lvl-fade .28s ease-out both;
+    radial-gradient(ellipse at 50% 97%, color-mix(in srgb, var(--tg) 72%, #f8fafc), transparent 49%),
+    linear-gradient(#0b1120 2%, #17243b 36%, var(--ridge) 68%, var(--t3) 96%);
+  overflow: hidden;
 }
-.lvl-rays {
-  left: 50%; top: 36%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax;
-  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--tg) 10%, transparent) 0deg 5deg, transparent 5deg 18deg);
-  -webkit-mask: radial-gradient(circle, #000 4%, transparent 42%); mask: radial-gradient(circle, #000 4%, transparent 42%);
-  animation: lvl-fade .9s .25s ease-out both, fx-spin 60s linear infinite;
+.lvl-label {
+  position: relative;
+  display: flex; justify-content: center; align-items: center; gap: .75rem;
+  color: var(--t2);
+  font-size: .9375rem;
+  letter-spacing: .14em;
 }
-.lvl-glow {
-  left: 50%; top: 30%; width: 320px; height: 320px; margin: -160px 0 0 -160px; border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--tg) 45%, transparent), transparent);
-  filter: blur(10px); animation: lvl-glow-in .7s .55s cubic-bezier(.2,.9,.3,1) both;
+.lvl-label::before, .lvl-label::after {
+  content: ''; width: 3px; height: 3px; background: currentColor;
+  box-shadow: -7px 0 currentColor, 7px 0 currentColor;
 }
-@keyframes lvl-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes lvl-glow-in { 0% { transform: scale(.3); opacity: 0; } 60% { opacity: 1; } 100% { transform: scale(1); opacity: .85; } }
-
-.lvl-label { font-size: 13px; letter-spacing: .32em; color: var(--t2); text-shadow: 0 0 14px color-mix(in srgb, var(--tg) 60%, transparent); }
-.lvl-label > span { display: inline-block; animation: lvl-letter .45s cubic-bezier(.2,1.5,.4,1) both; }
-@keyframes lvl-letter { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
-
-/* The number: big, bold pixel digits with a hard extruded shadow. */
-.lvl-num-box { height: 148px; width: 100%; margin-top: 6px; }
-.lvl-num {
-  position: absolute; inset: 0; display: flex; justify-content: center; align-items: center;
-  font-family: var(--font-px); font-weight: 400; font-size: 156px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: .02em;
+.lvl-numbers { position: relative; height: clamp(96px, 17vh, 146px); margin-top: 6px; }
+.lvl-old, .lvl-new {
+  position: absolute; inset: 0;
+  display: block; width: 92%; height: 100%; margin-inline: auto;
+  transform-origin: center bottom;
 }
-.lvl-num-old { color: color-mix(in srgb, var(--t1) 55%, #475569); animation: lvl-roll-out .38s .3s cubic-bezier(.5,0,.75,0) both; }
-@keyframes lvl-roll-out { from { transform: none; opacity: .9; } to { transform: translateY(-56px) scale(.86); opacity: 0; } }
-.lvl-num-new { animation: lvl-slam .62s .5s cubic-bezier(.2,1.45,.4,1) both; }
-@keyframes lvl-slam {
-  0% { transform: translateY(-80px) scale(1.3); opacity: 0; }
-  45% { transform: translateY(6px) scaleX(1.1) scaleY(.88); opacity: 1; }
-  70% { transform: translateY(-3px) scaleX(.97) scaleY(1.04); }
-  100% { transform: none; opacity: 1; }
+.lvl-old { opacity: 0; animation: lvl-old .29s .12s cubic-bezier(.58,.04,.64,1) both; }
+.lvl-new { animation: lvl-new .48s .26s cubic-bezier(.22,.8,.33,1) both; }
+@keyframes lvl-old {
+  from { opacity: .7; transform: scale(.85); }
+  to { opacity: 0; transform: translateY(-30%) scale(.72); }
 }
-.lvl-num-new > span { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; }
-/* back layer: the dark pixel "side" of the digits plus an outline */
-.lvl-num-back {
-  color: color-mix(in srgb, var(--t3) 75%, #000); transform: translateY(8px);
-  -webkit-text-stroke: 9px #05060a; paint-order: stroke fill;
+@keyframes lvl-new {
+  0% { opacity: 0; transform: translateY(28%) scale(.85); }
+  50% { opacity: 1; transform: translateY(-3%) scale(1.02); }
+  100% { opacity: 1; transform: none; }
 }
-/* front layer: tier gradient, light at the top like polished metal */
-.lvl-num-front {
-  background: linear-gradient(180deg, #fff 0%, var(--t2) 22%, var(--t1) 58%, color-mix(in srgb, var(--t1) 70%, var(--t3)) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 22px color-mix(in srgb, var(--tg) 55%, transparent));
+.lvl-spark {
+  position: absolute; left: 50%; top: 50%; width: 7px; height: 7px;
+  background: var(--t2); opacity: 0;
+  animation: lvl-spark .64s var(--delay) cubic-bezier(.18,.72,.24,1) both;
 }
-
-/* Pixel burst out of the number. */
-.lvl-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
-.lvl-spark { position: absolute; left: 0; top: 0; opacity: 0; animation: lvl-spark .9s cubic-bezier(.15,.85,.3,1) both; image-rendering: pixelated; }
+.lvl-spark:nth-child(odd) { background: var(--tg); }
 .lvl-spark.is-plus { clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%); }
 .lvl-spark.is-diamond { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 @keyframes lvl-spark {
-  0% { transform: rotate(var(--a)) translateY(-20px) scale(1.2); opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(.4); opacity: 0; }
+  0% { transform: rotate(var(--angle)) translateY(-38px); opacity: 0; }
+  25%, 53% { opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateY(-124px) scale(.5); opacity: 0; }
 }
 
-/* Rank plate */
-.lvl-plate { animation: lvl-up .5s 1s cubic-bezier(.2,.9,.3,1) both; }
-@keyframes lvl-up { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
-.lvl-badge, .lvl-badge-new { filter: drop-shadow(0 6px 16px rgba(0,0,0,.6)) drop-shadow(0 0 18px color-mix(in srgb, var(--tg) 40%, transparent)); }
-.lvl-badge-new { animation: lvl-badge-in .7s 1s cubic-bezier(.2,1.5,.4,1) both; }
-@keyframes lvl-badge-in { 0% { transform: scale(.2) rotate(-18deg); opacity: 0; } 60% { transform: scale(1.12) rotate(3deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
-.lvl-badge-sweep { position: absolute; inset: 0; overflow: hidden; border-radius: 30%; pointer-events: none; mix-blend-mode: screen; }
-.lvl-badge-sweep::after { content: ''; position: absolute; inset: -30%; background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%); transform: translateX(-120%); animation: rf-sweep 1s ease-in-out 1.7s both; }
-.lvl-rank-name {
-  font-size: 26px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1;
-  background: linear-gradient(180deg, #fff, var(--t2) 55%, var(--t1)); -webkit-background-clip: text; background-clip: text; color: transparent;
+.lvl-peak { position: relative; height: clamp(100px, 17vh, 150px); }
+.lvl-ridge { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lvl-far { animation: lvl-rise .65s ease-out both; }
+.lvl-near { animation: lvl-rise .58s cubic-bezier(.16,.88,.34,1) both; --lift: 17px; }
+@keyframes lvl-rise { from { transform: translateY(var(--lift, 7px)); } }
+.lvl-climber {
+  /* The boots are two sprite pixels above the canvas bottom. */
+  position: absolute; left: 50%; top: 77.08%; height: 100%; aspect-ratio: 32 / 42;
+  transform: translate(-50%, -95.24%);
 }
-.lvl-motto { margin-top: 2px; font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--t2) 70%, #94a3b8); }
-/* Pixel track to the next rank */
-.lvl-track { display: flex; gap: 3px; justify-content: center; }
-.lvl-track > span { width: 18px; height: 7px; border-radius: 1px; background: rgba(148, 163, 184, .18); }
-.lvl-track > span.on { background: var(--t1); box-shadow: 0 2px 0 var(--t3), 0 0 8px color-mix(in srgb, var(--tg) 50%, transparent); animation: lvl-seg .3s cubic-bezier(.2,1.5,.4,1) both; }
-@keyframes lvl-seg { from { transform: scaleY(0); } to { transform: none; } }
 
-.lvl-late { animation: lvl-up .45s 1.3s cubic-bezier(.2,.9,.3,1) both; }
-.lvl-chip { color: var(--t2); background: color-mix(in srgb, var(--t1) 16%, transparent); border: 1px solid color-mix(in srgb, var(--t1) 45%, transparent); }
+.lvl-details { padding: clamp(6px, 1vh, 12px) clamp(18px, 7vw, 36px) 14px; }
+.lvl-rank { display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left; }
+.lvl-badge { flex: none; line-height: 0; animation: lvl-badge .44s .47s cubic-bezier(.18,.8,.28,1) both; }
+@keyframes lvl-badge {
+  0% { transform: translateY(5px) scale(.76); opacity: 0; }
+  65% { transform: scale(1.045); opacity: 1; }
+  100% { transform: none; }
+}
+.lvl-rank-name { color: var(--t2); font-weight: 720; font-size: clamp(1.375rem, 6vw, 1.75rem); line-height: 1.08; letter-spacing: -.02em; }
+.lvl-motto { color: #d3dae8; margin-top: .25rem; font-size: .875rem; line-height: 1.35; }
+.lvl-progress { margin: clamp(10px, 2vh, 18px) auto 0; color: #b7c5db; font-size: .875rem; line-height: 1.4; }
+.lvl-track { display: flex; gap: 5px; margin: auto auto .5rem; }
+.lvl-track > span { flex: 1; height: 6px; border-radius: 2px; background: #273248; transform-origin: left; }
+.lvl-track .is-full { background: var(--t1); }
+.lvl-track .is-new { background: var(--t2); animation: lvl-fill .27s ease-out both; }
+@keyframes lvl-fill { from { transform: scaleX(0); } }
+.lvl-loot {
+  display: flex; justify-content: center; align-items: center; gap: .5rem;
+  color: var(--t2); font-size: .9375rem; font-weight: 720;
+  margin: clamp(12px, 2.7vh, 24px) auto clamp(12px, 2vh, 20px);
+}
 .lvl-cta {
-  color: #0b0a10; background: linear-gradient(180deg, var(--t2), var(--t1));
-  box-shadow: 0 4px 0 var(--t3), 0 0 36px -6px var(--tg);
+  display: block; width: 100%; min-height: 48px; padding: 10px 12px;
+  border-radius: 15px; color: #080e1b; font-family: var(--font-display);
+  font-size: 1.125rem; font-weight: 720;
+  background: linear-gradient(var(--t2), color-mix(in srgb, var(--t1) 65%, var(--t2)));
+  box-shadow: 0 3px var(--t3), inset 0 1px #ffffff80;
+  transition: transform .12s;
 }
-.lvl-cta:active { box-shadow: 0 1px 0 var(--t3), 0 0 24px -6px var(--tg); transform: translateY(3px); }
+.lvl-cta:active { transform: translateY(2px); }
+.lvl-share { display: flex; align-items: flex-start; justify-content: space-evenly; gap: 6px; margin-top: 10px; }
+.lvl-share > span { flex: 1; min-width: 0; }
+.lvl-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; max-width: 100%; min-height: 44px; padding: 4px; line-height: 1.2; text-wrap: balance;
+  color: #c3cee0; font-size: .875rem; font-weight: 600;
+}
+.lvl-link svg { flex: none; }
+.lvl-link:disabled { opacity: .6; }
+.lvl-link:active { color: #fff; }
+.lvl-stage button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-/* Reduced motion: the global switch makes every animation instant, so all of this lands in its final state. */
-:root[data-motion='reduce'] .lvl-rays { animation: none; opacity: .6; }
-
-/* The character celebrating above the label (2026-11-27). */
-.lvl-hero { animation: lvl-hero-in .35s .15s cubic-bezier(.2,1.4,.4,1) both; }
-@keyframes lvl-hero-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-:root[data-motion='reduce'] .lvl-hero { animation: none; }
+@media (max-width: 360px) {
+  .lvl-link svg { display: none; }
+}
+@media (max-height: 620px) {
+  .lvl-scene { padding-top: 14px; }
+  .lvl-numbers { height: 82px; }
+  .lvl-peak { height: 88px; }
+  .lvl-details { padding-block: 4px 8px; }
+  .lvl-progress { margin-top: 6px; }
+  .lvl-share { margin-top: 6px; }
+}
+@media (min-width: 630px) and (max-height: 500px) {
+  .lvl-panel { width: min(100%, 46rem); display: grid; grid-template-columns: 46% 54%; }
+  .lvl-scene { display: flex; flex-direction: column; justify-content: flex-end; padding-top: 18px; }
+  .lvl-numbers { height: 105px; }
+  .lvl-peak { height: 128px; }
+  .lvl-details { padding: 12px 20px; }
+}
+.lvl-stage[data-reduced=true], .lvl-stage[data-reduced=true] * { animation: none !important; transition: none !important; }
+.lvl-stage[data-reduced=true][data-leaving=true] { opacity: 0; }

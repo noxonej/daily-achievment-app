@@ -172,9 +172,11 @@ export const SEATS: Record<string, (p: DrawProps) => React.ReactNode> = {
   beanbag: ({ c }) => (
     <g>
       <Shadow cx={500} cy={460} rx={70} />
-      <path d="M440 456 Q428 400 470 382 Q520 362 556 392 Q578 420 566 456 Z" fill={c} />
-      <path d="M452 420 Q490 396 540 410" stroke={shade(c, 0.2)} strokeWidth={4} fill="none" strokeLinecap="round" />
-      <path d="M470 384 Q480 372 500 372" stroke={tint(c, 0.3)} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M444 454 Q432 424 451 408 Q467 372 501 372 Q530 372 552 408 Q574 418 564 453 Q502 469 444 454Z" fill={shade(c, .48)} />
+      <path d="M448 447Q438 422 457 411Q472 376 500 376Q526 376 546 409Q563 419 560 444Q506 458 448 447Z" fill={c} />
+      <path d="M458 409Q493 423 547 407Q512 402 481 405Q469 393 458 409ZM516 383Q536 405 520 422Q507 439 539 449L560 442Q565 425 546 409Q527 382 516 383Z" fill={shade(c, .22)} />
+      <path d="M478 388Q493 375 511 382M453 422Q455 415 462 414M464 431Q485 419 516 425" fill="none" stroke={tint(c, .44)} strokeWidth="5" />
+      <path d="M548 432h10v7h-10z" fill="#f3b35d" />
     </g>
   ),
   /** Low futon on a wooden frame (2026-12-07): tufted cushions and two throw pillows. */
@@ -302,9 +304,14 @@ export const DESKS: Record<string, (p: DrawProps) => React.ReactNode> = {
   simple: ({ c }) => (
     <g>
       <Shadow cx={990} cy={452} rx={125} />
-      <rect x={880} y={346} width={220} height={14} rx={3} fill={c} />
-      <rect x={880} y={358} width={220} height={4} fill={shade(c, 0.25)} />
-      <path d="M892 360 V450 M1088 360 V450" stroke={shade(c, 0.3)} strokeWidth={8} />
+      <path d="M885 360H1094V371H885Z M886 370H901V451H886Z M1080 370H1095V451H1080Z" fill={shade(c, .5)} />
+      <path d="M888 374H897V445H888Z M1081 374H1087V445H1081Z" fill={shade(c,.18)} />
+      <path d="M880 346H1100V361H880Z" fill={c} />
+      <path d="M880 345H1100V350H880Z" fill={tint(c,.4)} />
+      <path d="M880 356H1100V362H880Z" fill={shade(c,.35)} />
+      <path d="M900 340H931V346H900Z" fill="#476577" />
+      <path d="M903 334H928V340H903Z" fill="#dc945e" />
+      <path d="M909 335h16v3h-16Z" fill="#ffe1ad" />
     </g>
   ),
   /** Maker workbench (2026-12-07): butcher-block top, a drawer stack and a shelf of boxes. */
@@ -453,11 +460,13 @@ export const TECH: Record<string, (p: DrawProps & { on?: boolean }) => React.Rea
     <g>
       <path d="M948 340 H1032 L1040 346 H940 Z" fill="#c9ced6" />
       <path d="M954 340 L960 292 H1022 L1028 340 Z" fill={c} />
-      <path d="M960 336 L965 298 H1018 L1022 336 Z" fill="#20324d" />
-      <circle cx={991} cy={316} r={6} fill="#fff" opacity={0.15} />
+      <path d="M960 336 L965 298 H1018 L1022 336 Z" fill="#284c66" />
+      <path d="M961 329L979 310L990 322L1004 307L1021 325V336H961Z" fill="#79acaa" />
+      <path d="M961 332L982 321L1001 328L1018 321L1021 336H961Z" fill="#133247" />
+      <circle cx={994} cy={308} r={5} fill="#ffca70" />
       <rect x={1050} y={326} width={14} height={18} rx={3} fill="#e7e2da" />
       <path d="M1064 330 Q1072 334 1064 340" stroke="#e7e2da" strokeWidth={2.5} fill="none" />
-      <path className="room-steam" d="M1055 322 Q1050 312 1057 304 Q1062 296 1056 288" stroke="#fff" strokeWidth={2} fill="none" opacity={0.35} strokeLinecap="round" />
+      <path d="M1051 327h12" stroke="#704332" strokeWidth={3} />
     </g>
   ),
   /** One monitor and a PC tower. */
@@ -564,11 +573,13 @@ export const TABLES: Record<string, (p: DrawProps) => React.ReactNode> = {
   crate: ({ c }) => (
     <g>
       <Shadow cx={570} cy={506} rx={50} />
-      <rect x={530} y={460} width={80} height={44} rx={2} fill={c} />
-      {[468, 484].map((y) => (
-        <rect key={y} x={534} y={y} width={72} height={10} fill={shade(c, 0.12)} />
-      ))}
-      <rect x={560} y={448} width={20} height={14} rx={2} fill="#e9e3d6" />
+      <path d="M530 460H610V504H530Z" fill={shade(c,.54)} />
+      {[465, 478, 491].map((y) => <rect key={y} x={536} y={y} width={69} height={9} fill={c} />)}
+      <path d="M533 460V501M601 460V501" stroke={shade(c,.18)} strokeWidth={7} />
+      <path d="M528 456H611V463H528Z" fill={tint(c,.3)} />
+      <path d="M546 449h32v7h-32z" fill="#355469" />
+      <path d="M549 450h25v4h-25zM552 444h30v5h-30z" fill="#ffecd1" />
+      <path d="M585 441h12v15h-12zM597 445h5v7h-5z" fill="#eef2dc" />
     </g>
   ),
   /** Chess table (2026-12-07): a game in progress on a pedestal table. */

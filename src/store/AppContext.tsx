@@ -41,7 +41,7 @@ export function loadState(storageKey: string): AppState {
 
 export type Celebration =
   | { kind: 'achievement'; id: string; title: string; description: string; icon: string }
-  | { kind: 'levelup'; level: number; title: string }
+  | { kind: 'levelup'; level: number; previousLevel: number; title: string }
   | { kind: 'goal'; id: string; title: string; icon: string };
 
 interface AppContextValue {
@@ -49,7 +49,7 @@ interface AppContextValue {
   dispatch: React.Dispatch<Action>;
   stats: ReturnType<typeof computeDerivedStats>;
   celebrations: Celebration[];
-  dismissCelebration: () => void;
+  dismissCelebration: (shown: Celebration) => void;
   isNewDay: boolean;
   dismissNewDay: () => void;
   /** Runs an action and offers a few seconds to undo it. */
@@ -209,9 +209,10 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       return;
     }
     if (stats.level > prevLevelRef.current) {
+      const previousLevel = prevLevelRef.current;
       setCelebrations((c) => [
         ...c,
-        { kind: 'levelup', level: stats.level, title: `Level ${stats.level}!` },
+        { kind: 'levelup', level: stats.level, previousLevel, title: `Level ${stats.level}!` },
       ]);
     }
     prevLevelRef.current = stats.level;
@@ -244,8 +245,9 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
     prevGoalsCompletedRef.current = completedIds;
   }, [state.goals]);
 
-  const dismissCelebration = useCallback(() => {
-    setCelebrations((c) => c.slice(1));
+  const dismissCelebration = useCallback((shown: Celebration) => {
+    // A second tap during the exit animation must not consume the next award.
+    setCelebrations((c) => c[0] === shown ? c.slice(1) : c);
   }, []);
 
   function dismissNewDay() {
