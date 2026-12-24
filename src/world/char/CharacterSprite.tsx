@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import type { Character } from '../../lib/types';
 import { RIG_PAD, canBlink, petCanBlink, petPosePixels, riggedPixels, type PetPose, type Pose } from '../../components/PixelAvatar';
 import { useTodayMood } from '../../store/AppContext';
-import { Animator, FRAMES, arc, petStepFor, type Base, type ClipName, type Frame, type FrameId, type Seat } from './anim';
-import { isReduced } from '../room/life';
+import { Animator, arc, petStepFor, rigFor, type Base, type ClipName, type Seat } from './anim';
+import { useReducedMotion } from '../../lib/prefs';
 
 /**
  * The animated character (2026-11-27). Instead of re-rendering hundreds of SVG squares each
@@ -44,8 +44,8 @@ export function frameCanvas(key: string, px: (string | null)[][]): HTMLCanvasEle
     );
     ctx.putImageData(img, 0, 0);
   }
-  // A few characters × ~40 poses each; start over if it ever grows past that.
-  if (cache.size > 600) cache.clear();
+  // Evict the oldest pose instead of rebuilding the entire cast on the next frame.
+  if (cache.size >= 600) cache.delete(cache.keys().next().value!);
   cache.set(key, c);
   return c;
 }
@@ -54,7 +54,7 @@ export interface CharacterSpriteProps {
   look: Partial<Character> | undefined;
   mood?: number;
   base: Base;
-  /** A one-off animation; a new `key` plays it again. */
+  /** One-off animation. Give each new request a strictly increasing key. */
   clip?: { name: ClipName; key: number } | null;
   /** A face shown on top (a reaction from the room's daily life). */
   face?: string;
@@ -75,11 +75,12 @@ export interface CharacterSpriteProps {
 
 export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanket, ground = true, className = '', onClipEnd, title, onSeat }: CharacterSpriteProps) {
   const todayMood = useTodayMood();
+  const reduced = useReducedMotion();
   const mood = moodProp ?? todayMood;
   const canvas = useRef<HTMLCanvasElement>(null);
   const scaleRef = useRef(1);
   const anim = useRef<Animator | null>(null);
-  if (!anim.current) anim.current = new Animator(performance.now(), isReduced());
+  if (!anim.current) anim.current = new Animator(performance.now(), reduced);
   // Everything the loop needs, read through a ref so the loop itself never restarts.
   const live = useRef({ look, mood, face, blanket, ground, base, dirty: true });
   live.current = { ...live.current, look, mood, face, blanket, ground, base, dirty: true };
@@ -91,13 +92,14 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
   // Layout effect: the bridge (sitting down, turning to the desk) starts in the same frame the
   // room changes, so the chair and the body never disagree for a frame.
   useLayoutEffect(() => {
+    anim.current!.setReduced(reduced);
     anim.current!.setBase(base, performance.now());
-  }, [base]);
-  const clipKey = clip ? `${clip.name}:${clip.key}` : '';
-  useEffect(() => {
-    if (clip) anim.current!.play(clip.name, performance.now());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [clipKey]);
+  }, [base, reduced]);
+  const clipName = clip?.name;
+  const clipKey = clip?.key;
+  useLayoutEffect(() => {
+    if (clipName) anim.current!.play(clipName, performance.now(), clipKey);
+  }, [clipName, clipKey]);
 
   useEffect(() => {
     const el = canvas.current;
@@ -114,7 +116,9 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
     let petBlinkAt = performance.now() + 900 + Math.random() * 2500;
     let petBlinkEnd = 0;
     const petT0 = performance.now();
-    const tick = (now: number) => {
+    let lastSeat: Seat | undefined;
+    let lastSeatCallback: typeof seatRef.current;
+    const tick = (now: number, refit = false) => {
       raf = 0;
       const L = live.current;
       const s = a.sample(now);
@@ -124,11 +128,18 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       }
       // Standing or sitting, front or back: the frame says so while sitting down or getting up,
       // otherwise the base does (2026-12-06).
-      const frameRig = FRAMES[s.frame as FrameId] as Frame;
+      const frameRig = rigFor(s, L.base);
       const seated = frameRig.seat ?? (L.base === 'sit' || L.base === 'desk');
       const back = L.base !== 'sleep' && (frameRig.view ? frameRig.view === 'back' : L.base === 'desk');
       const side = L.base !== 'sleep' && frameRig.view === 'side';
-      seatRef.current?.(s.seat);
+      // The seat callback adjusts the parent width. Doing this again from the
+      // canvas resize callback can trigger another layout in the same frame.
+      if (!refit && (lastSeatCallback !== seatRef.current || !lastSeat ||
+          lastSeat.a !== s.seat.a || lastSeat.g !== s.seat.g || lastSeat.s !== s.seat.s)) {
+        lastSeatCallback = seatRef.current;
+        lastSeat = s.seat;
+        lastSeatCallback?.(s.seat);
+      }
       const pose: Pose['pose'] = L.base === 'sleep' ? 'sleep' : seated ? 'sit' : 'stand';
       const showFace = s.face ?? L.face;
       const blink = now < blinkEnd && pose !== 'sleep' && !back && !frameRig.eyes && canBlink(L.look, L.mood, showFace);
@@ -137,6 +148,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       // itself stays on its pixel grid; only where the whole picture sits moves finely.
       const S0 = scaleRef.current;
       const liftPx = Math.round(s.lift * S0);
+      const torsoPx = Math.round(a.torsoLift(now) * S0);
       // The pet at your feet (2026-12-10): it breathes, blinks on its own clock and hops for joy
       // when you celebrate, instead of standing frozen between walking steps.
       const petId = L.look?.pet;
@@ -148,7 +160,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
           petBlinkEnd = now + 120;
           petBlinkAt = now + 1800 + Math.random() * 3800;
         }
-        const step = petStepFor(s.frame as FrameId);
+        const step = petStepFor(s.frame);
         if (step) petPose = step === 1 ? 'step1' : 'step2';
         else if (s.clip && JOY.has(s.clip) && !a.reduced) {
           petPose = 'happy';
@@ -156,14 +168,17 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
         } else if (now < petBlinkEnd && petCanBlink(petId!)) petPose = 'blink';
         else if (!a.reduced && Math.floor((now - petT0) / 760) % 2) petPose = 'tall';
       }
-      const key = `${s.frame}|${liftPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}|${petPose}|${petLiftPx}`;
+      // Matching leg frames can have different arms in a jump and different offsets
+      // during a smooth landing. The redraw check and the image cache must agree.
+      const rigKey = `${s.frame}|${s.armsFrom ?? ''}|${frameRig.body ?? 0}`;
+      const key = `${rigKey}|${liftPx}|${torsoPx}|${s.flip}|${showFace ?? ''}|${blink}|${pose}|${back}|${side}|${petPose}|${petLiftPx}`;
       if (key !== last || L.dirty) {
         last = key;
         L.dirty = false;
         const lookKey = JSON.stringify(L.look ?? {});
-        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${side}|${L.blanket ?? ''}|${s.frame}|${showFace ?? ''}|${blink}`;
-        const rig = { ...FRAMES[s.frame as FrameId], ...(blink ? { eyes: 'closed' } : {}) };
-        const img = frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket, back, side }, rig));
+        const fkey = `${lookKey}|${L.mood}|${pose}|${back}|${side}|${L.blanket ?? ''}|${rigKey}|${showFace ?? ''}|${blink}`;
+        const rig = blink ? { ...frameRig, eyes: 'closed' } : frameRig;
+        const img = cache.get(fkey) ?? frameCanvas(fkey, riggedPixels(L.look, L.mood, { pose, face: showFace, blanket: L.blanket, back, side }, rig));
         const S = scaleRef.current;
         ctx.imageSmoothingEnabled = false;
         ctx.setTransform(S, 0, 0, S, 0, 0);
@@ -177,11 +192,23 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
           ctx.fillRect(16 - w / 2 + 1, HEADROOM + 31, w - 2, 1);
         }
         if (s.flip) ctx.setTransform(-S, 0, 0, S, SPRITE_W * S, 0);
-        ctx.drawImage(img, 0, HEADROOM - RIG_PAD - liftPx / S);
+        const top = HEADROOM - RIG_PAD - liftPx / S;
+        if (torsoPx) {
+          // The lower body's first trouser row overlaps the shirt by one cell.
+          // Draw both at native scale so the pixel edges stay crisp through the breath.
+          const hip = RIG_PAD + 23;
+          ctx.drawImage(img, 0, hip, SPRITE_W, img.height - hip, 0, top + hip, SPRITE_W, img.height - hip);
+          ctx.drawImage(img, 0, 0, SPRITE_W, hip + 1, 0, top - torsoPx / S, SPRITE_W, hip + 1);
+        } else ctx.drawImage(img, 0, top);
         ctx.setTransform(S, 0, 0, S, 0, 0);
         if (onFloor && hasPet) {
-          const px = petPosePixels(petId!, petPose);
-          if (px) ctx.drawImage(frameCanvas(`pet2|${petId}|${petPose}`, px), 22, HEADROOM + 20 - petLiftPx / S);
+          const petKey = `pet2|${petId}|${petPose}`;
+          let pet = cache.get(petKey);
+          if (!pet) {
+            const px = petPosePixels(petId!, petPose);
+            if (px) pet = frameCanvas(petKey, px);
+          }
+          if (pet) ctx.drawImage(pet, 22, HEADROOM + 20 - petLiftPx / S);
         }
       }
       if (onScreen && !document.hidden) raf = requestAnimationFrame(tick);
@@ -205,7 +232,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       // character blinked out for a frame whenever its size changed, e.g. while gliding onto a
       // seat or walking towards or away from you (2026-12-06).
       if (raf) cancelAnimationFrame(raf);
-      tick(performance.now());
+      tick(performance.now(), true);
     };
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(fit) : null;
     ro?.observe(el);
@@ -228,7 +255,7 @@ export function CharacterSprite({ look, mood: moodProp, base, clip, face, blanke
       width={SPRITE_W}
       height={SPRITE_H}
       className={`block w-full h-auto select-none ${className}`}
-      style={{ aspectRatio: `${SPRITE_W} / ${SPRITE_H}` }}
+      style={{ imageRendering: 'pixelated', aspectRatio: `${SPRITE_W} / ${SPRITE_H}` }}
       role="img"
       aria-label={title ?? 'Your character'}
     />

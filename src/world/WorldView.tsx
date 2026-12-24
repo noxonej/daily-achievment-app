@@ -5,6 +5,11 @@ import { TIER_META, decorPerk, decorTier, tierLabel } from '../lib/perks';
 import './world.css';
 import { activeEvent } from '../lib/events';
 import { todayKey } from '../lib/date';
+import { echoFor } from '../lib/echo';
+import { focusGrowth } from './room/growth';
+import { TreeProgress } from './room/FocusTree';
+import { journeyFrom, unlockedView } from '../lib/journey';
+import { contentText } from '../lib/contentText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BuyReveal, PurchaseSheet } from './Purchase';
 import { usePixelated } from './px/pixelate';
@@ -121,13 +126,14 @@ export function WorldView() {
         ]}
       />
 
-      <CollectionStrip onOpen={setSection} />
+      {section !== 'room' && <CollectionStrip onOpen={setSection} />}
 
       <div key={section} className="animate-view-right space-y-4">
         {section === 'room' && <RoomSection stats={stats} onBuy={buy} bought={bought} />}
         {section === 'garage' && <GarageSection stats={stats} onBuy={buy} bought={bought} />}
         {section === 'homes' && <HomesSection stats={stats} onBuy={buy} />}
       </div>
+      {section === 'room' && <CollectionStrip onOpen={setSection} />}
 
       <PurchaseSheet
         item={pending}
@@ -163,6 +169,7 @@ function CollectionStrip({ onOpen }: { onOpen: (s: 'room' | 'garage' | 'homes') 
   return (
     <div className="-mx-4 px-4 flex gap-2 overflow-x-auto no-scrollbar" aria-label={L('Your collection', 'Tavo kolekcija')}>
       {counts.map((c) => {
+        const label = contentText(c.label);
         const pct = c.total ? Math.round((c.owned / c.total) * 100) : 0;
         const full = c.total > 0 && c.owned >= c.total;
         return (
@@ -170,9 +177,9 @@ function CollectionStrip({ onOpen }: { onOpen: (s: 'room' | 'garage' | 'homes') 
             key={c.id}
             onClick={() => onOpen(go[c.id])}
             className={`collect-chip shrink-0 min-w-[92px] rounded-2xl px-3 py-2 text-left ${c.id === 'event' ? 'collect-chip-event' : 'bg-white/[0.045]'}`}
-            aria-label={Lf(`${c.label}: ${c.owned} of ${c.total} owned`, `${c.label}: turima ${c.owned} iš ${c.total}`, '{0}: {1} of {2} owned', [c.label, c.owned, c.total])}
+            aria-label={Lf(`${label}: ${c.owned} of ${c.total} owned`, `${label}: turima ${c.owned} iš ${c.total}`, '{0}: {1} of {2} owned', [label, c.owned, c.total])}
           >
-            <span className="block text-[11px] font-semibold text-slate-400 leading-none">{c.label}</span>
+            <span className="block text-[11px] font-semibold text-slate-400 leading-none">{label}</span>
             <span className="mt-1 flex items-baseline gap-0.5">
               <span className="num-px text-[17px] text-white leading-none">{c.owned}</span>
               <span className="text-[11px] font-semibold text-slate-500">/{c.total}</span>
@@ -222,6 +229,18 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
   const [deskOpen, setDeskOpen] = useState(false);
   const [curiosOpen, setCuriosOpen] = useState(false);
   const today = todayKey();
+  const tree = useMemo(() => focusGrowth(state.focusMinutes, today), [state.focusMinutes, today]);
+  const echo = useMemo(() => {
+    const mode = state.prefs?.echoMode;
+    if (editMode || (mode !== 'friendly' && mode !== 'bold')) return;
+    const { wins, won } = echoFor(state, today);
+    if (wins || won) return { wins, won };
+  }, [state, today, editMode]);
+  const windowChapter = useMemo(() => {
+    const chapter = state.prefs?.journeyWindow;
+    if (chapter === undefined) return undefined;
+    return unlockedView(chapter, journeyFrom(state.dayLogs, today).days.length);
+  }, [state.prefs?.journeyWindow, state.dayLogs, today]);
   const curioToday = useMemo(() => {
     if (foundToday(state, today)) return null;
     const { curio, x, y } = curioFor(today);
@@ -305,8 +324,11 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
   return (
     <>
       {/* Overhaul 2026-11-30: a little wider view of the room (was a square), so more of it fits around the character. */}
-      <div className="room-card relative world-scene-in h-[min(84vw,400px)]">
+      <div className={`room-card relative world-scene-in ${editMode ? 'h-[min(84vw,400px)]' : 'h-[calc(min(84vw,400px)+88px)]'}`}>
         <Room
+          echo={echo}
+          tree={tree}
+          windowChapter={windowChapter}
           walkable={!editMode}
           live={!editMode}
           world={sceneWorld}
@@ -382,6 +404,7 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
         </div>
       </div>
 
+      {!editMode && <TreeProgress tree={tree} />}
       {decorating ? (
         <div className="deco-bar sheet-up rounded-[22px] bg-white/[0.045] p-3">
           {draft && draftItem ? (
@@ -434,8 +457,8 @@ function RoomSection({ stats, onBuy, bought }: { stats: DerivedStats; onBuy: (p:
           )}
         </div>
       ) : !editMode ? (
-        <div className="flex items-center justify-between gap-3 -mt-1">
-          <p className="text-[13px] text-slate-400 leading-snug">
+        <div className="flex flex-wrap items-center justify-between gap-3 -mt-1">
+          <p className="flex-1 min-w-[180px] text-[13px] text-slate-400 leading-snug">
             {t('world.liveHint')}
             {pets.length > 0 ? t('world.petHint') : ''}
           </p>

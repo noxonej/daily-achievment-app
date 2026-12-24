@@ -39,6 +39,15 @@ describe('backup without a key leaves private writing out', () => {
     expect(lite.dayLogs['2026-11-19'].completedQuestIds).toEqual(['a']);
   });
 
+  it('keeps tomorrow’s private note out of the fallback, while retaining the latest race settings on restore', () => {
+    const full = { ...state, prefs: { echoMode: 'friendly', tomorrowNote: { text: 'My first step', day: '2026-12-22' } } };
+    const lite = stripPrivateText(full);
+    expect(lite.prefs).toEqual({ echoMode: 'friendly' });
+    expect(full.prefs.tomorrowNote.text).toBe('My first step');
+    const restored = mergePrivateText({ ...lite, prefs: { echoMode: 'off' } }, full);
+    expect(restored.prefs).toEqual({ echoMode: 'off', tomorrowNote: full.prefs.tomorrowNote });
+  });
+
   it('puts them back from a full copy', () => {
     expect(mergePrivateText(stripPrivateText(state), state)).toEqual(state);
   });

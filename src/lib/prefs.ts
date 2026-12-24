@@ -39,6 +39,13 @@ export function useSystemReduceMotion(): boolean {
   );
 }
 
+/** JS effects need the same choice as CSS, including before the first data-motion update. */
+export function useReducedMotion(): boolean {
+  const { state } = useApp();
+  const systemReduce = useSystemReduceMotion();
+  return systemReduce || !!state.prefs?.reduceMotion;
+}
+
 export function resolvedTheme(theme: Prefs['theme'], systemDark: boolean): 'dark' | 'light' {
   return theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
 }

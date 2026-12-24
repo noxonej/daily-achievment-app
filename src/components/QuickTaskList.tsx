@@ -1,107 +1,87 @@
 import { useState } from 'react';
+import { ArrowDownToLine, Check, Plus, Star, Trash2 } from 'lucide-react';
 import { L } from '../lib/lang';
 import { useApp } from '../store/AppContext';
-import { todayKey } from '../lib/date';
-import { Icon } from './Icon';
+import { addDaysToKey, todayKey } from '../lib/date';
+import { remainingTasks } from '../lib/dayTools';
 
 export function QuickTaskList() {
-  const { state, dispatch, undoable } = useApp();
+  const { state, dispatch } = useApp();
   const [text, setText] = useState('');
-  // Top priorities first (at most three, like a "big three" for the day), then the rest; done last.
-  const all = state.dayLogs[todayKey()]?.quickTasks ?? [];
+  const [removing, setRemoving] = useState<string>();
+  const today = todayKey();
+  const all = state.dayLogs[today]?.quickTasks ?? [];
   const tasks = [...all].sort((a, b) => Number(a.done) - Number(b.done) || Number(!!b.top) - Number(!!a.top));
-  const topCount = all.filter((t) => t.top && !t.done).length;
+  const topCount = all.filter(t => t.top && !t.done).length;
+  const previous = remainingTasks(state.dayLogs[addDaysToKey(today, -1)]?.quickTasks ?? [], all);
+  const placeholder = L('Add a quick task…', 'Pridėk greitą darbą…');
+  const remove = L('Remove', 'Pašalinti');
 
-  function handleAdd() {
-    const trimmed = text.trim();
-    if (!trimmed) return;
-    dispatch({ type: 'ADD_QUICK_TASK', text: trimmed });
-    setText('');
+  function add(value: string) {
+    if (!value.trim()) return;
+    dispatch({ type: 'ADD_QUICK_TASK', text: value.trim() });
+    setRemoving(undefined);
   }
-
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-      <p className="text-sm font-semibold text-white mb-3 flex items-center justify-between gap-2">
-        <span>
-          <Icon name="📋" size="1.15em" className="icon-inline text-amber-300" />
-          {L('To-dos', 'Darbai')}
-        </span>
-        {all.length > 1 && <span className="text-[11px] font-normal text-slate-500">{L('Star your top 3', 'Pažymėk 3 svarbiausius')}</span>}
-      </p>
-
+    <div className="daily-checklist">
+      <form className="task-compose" onSubmit={event => {
+        event.preventDefault();
+        add(text);
+        setText('');
+      }}>
+        <input value={text} onChange={event => setText(event.target.value)} maxLength={240}
+          placeholder={placeholder} aria-label={placeholder} enterKeyHint="done" />
+        <button type="submit" disabled={!text.trim()} aria-label={L('Add', 'Pridėti')}><Plus size={21} /></button>
+      </form>
       {tasks.length > 0 && (
-        <div className="space-y-2 mb-3">
-          {tasks.map((t) => (
-            <div
-              key={t.id}
-              role="button"
-              tabIndex={0}
-              onClick={() => dispatch({ type: 'TOGGLE_QUICK_TASK', taskId: t.id })}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') dispatch({ type: 'TOGGLE_QUICK_TASK', taskId: t.id });
-              }}
-              className="flex items-center gap-2.5 cursor-pointer -mx-1 px-1 py-0.5 rounded-lg hover:bg-white/5 transition"
-            >
-              <span
-                className={`shrink-0 w-5 h-5 rounded-md border flex items-center justify-center text-xs transition ${
-                  t.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-white/20'
-                }`}
-              >
-                {t.done && <Icon name="✓" size={13} strokeWidth={3} className="animate-check" />}
-              </span>
-              <span className={`flex-1 text-sm ${t.done ? 'text-slate-500 line-through' : t.top ? 'text-white font-semibold' : 'text-slate-200'}`}>
-                {t.text}
-              </span>
-              {!t.done && (
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    dispatch({ type: 'TOGGLE_TASK_TOP', taskId: t.id });
-                  }}
-                  disabled={!t.top && topCount >= 3}
-                  className={`shrink-0 px-1 disabled:opacity-25 ${t.top ? 'text-amber-300' : 'text-slate-500 hover:text-amber-200'}`}
-                  aria-label={t.top ? 'Remove from top priorities' : 'Make a top priority'}
-                  aria-pressed={!!t.top}
-                >
-                  <Icon name="⭐" size={15} fill={t.top ? 'currentColor' : 'none'} />
+        <p className="priority-count">
+          {L('Star your top 3', 'Pažymėk 3 svarbiausius')} <strong>{topCount}/3</strong>
+        </p>
+      )}
+      {tasks.map(task => (
+        <div className="daily-task" key={task.id}>
+          <button type="button" className="daily-toggle" role="checkbox" aria-checked={task.done}
+            onClick={() => {
+              setRemoving(undefined);
+              dispatch({ type: 'TOGGLE_QUICK_TASK', taskId: task.id });
+            }}>
+            <span>{task.done && <Check size={16} strokeWidth={3} className="animate-check" />}</span>
+            <span>{task.text}</span>
+          </button>
+          {removing === task.id ? (
+            <div className="task-confirm">
+              <button type="button" onClick={() => setRemoving(undefined)}>{L('Cancel', 'Atšaukti')}</button>
+              <button type="button" onClick={() => {
+                dispatch({ type: 'DELETE_QUICK_TASK', taskId: task.id });
+                setRemoving(undefined);
+              }}>{remove}</button>
+            </div>
+          ) : (
+            <>
+              {!task.done && (
+                <button type="button" aria-label={task.top ? L('Remove from priorities', 'Nebelaikyti svarbiu') : L('Make a top priority', 'Pažymėti kaip svarbų')}
+                  aria-pressed={!!task.top} disabled={!task.top && topCount >= 3}
+                  onClick={() => dispatch({ type: 'TOGGLE_TASK_TOP', taskId: task.id })}>
+                  <Star size={19} fill={task.top ? 'currentColor' : 'none'} />
                 </button>
               )}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  undoable({ type: 'DELETE_QUICK_TASK', taskId: t.id }, 'Task removed');
-                }}
-                className="shrink-0 text-slate-500 hover:text-red-400 text-xs px-1"
-                aria-label={L('Remove', 'Pašalinti')}
-              >
-                <Icon name="✕" size={14} />
+              <button type="button" aria-label={remove + ' · ' + task.text} onClick={() => setRemoving(task.id)}>
+                <Trash2 size={17} />
               </button>
-            </div>
+            </>
+          )}
+        </div>
+      ))}
+      {!!previous.length && (
+        <div className="task-examples">
+          <p>{L('Bring forward from yesterday', 'Perkelk iš vakar dienos')}</p>
+          {previous.map(task => (
+            <button type="button" key={task.id} onClick={() => add(task.text)}>
+              <ArrowDownToLine size={17} /> {task.text}
+            </button>
           ))}
         </div>
       )}
-      {tasks.length === 0 && (
-        <p className="text-xs text-slate-500 mb-3">{L('Odd little to-dos that don\'t deserve a full quest.', 'Smulkūs darbeliai, kuriems neverta kurti užduoties.')}</p>
-      )}
-
-      <div className="flex gap-2">
-        <input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') handleAdd();
-          }}
-          placeholder={L('Add a quick task…', 'Pridėk greitą darbą…')}
-          className="flex-1 rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400/60"
-        />
-        <button
-          onClick={handleAdd}
-          disabled={!text.trim()}
-          className="shrink-0 rounded-lg bg-white/10 hover:bg-white/15 disabled:opacity-30 text-white text-sm font-semibold px-3.5 transition"
-        >
-          {L('Add', 'Pridėti')}
-        </button>
-      </div>
     </div>
   );
 }

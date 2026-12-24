@@ -1,0 +1,119 @@
+/* Release the page for a follow-up action as soon as the sheet starts leaving. */
+html:has(.sq-modal:not([inert])) { overflow: hidden; }
+
+.sq-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+}
+.sq-modal__shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(3 9 18 / 67%);
+  touch-action: pinch-zoom;
+  transition: opacity 180ms ease;
+}
+:root[data-theme='light'] .sq-modal__shade { background: rgb(12 27 46 / 41%); }
+.sq-modal__panel {
+  position: relative;
+  width: 100%;
+  max-height: 90vh;
+  max-height: min(91dvh, 100dvh - env(safe-area-inset-top) - 8px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 5rem 1.5rem;
+  outline: none;
+  border-radius: 26px 26px 0 0;
+  color: var(--fg);
+  background: var(--surface);
+  box-shadow: 0 -12px 56px rgb(3 8 18 / 22%), 0 0 0 1px var(--line-strong);
+  translate: 0 var(--pull, 0px);
+  transition: translate 270ms var(--ease-out), opacity 170ms ease-out;
+}
+.sq-modal__header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 12px 9px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  cursor: grab;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sq-modal__header::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  margin-left: -19px;
+  width: 38px;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--fg) 25%, var(--surface));
+}
+.sq-modal__header h2 {
+  overflow-wrap: anywhere;
+  font-size: 1.2rem;
+  line-height: 1.24;
+  font-weight: 650;
+}
+.sq-modal__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 6%, var(--surface));
+}
+.sq-modal__close:focus-visible { outline: 2px solid var(--color-amber-400); }
+@media (hover: hover) and (pointer: fine) {
+  .sq-modal__close:hover { background: color-mix(in srgb, var(--fg) 12%, var(--surface)); }
+}
+.sq-modal__body {
+  padding: 1.25rem;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.sq-modal__panel[data-pulling] { transition: none; }
+.sq-modal__panel[data-pulling] .sq-modal__header { cursor: grabbing; }
+.sq-modal__panel[data-pulling] .sq-modal__header::before { background: var(--color-amber-300); }
+.sq-modal[inert] { pointer-events: none; }
+.sq-modal[inert] .sq-modal__shade { opacity: 0; }
+.sq-modal[inert] .sq-modal__panel {
+  translate: 0 102%;
+  transition: translate 180ms cubic-bezier(.36, 0, .68, .4);
+}
+
+@media (min-width: 640px) {
+  .sq-modal { align-items: center; padding: 1rem; }
+  .sq-modal__panel {
+    max-width: 28rem;
+    border-radius: 24px;
+    box-shadow: 0 30px 90px rgb(3 8 18 / 30%), 0 0 0 1px var(--line-strong);
+  }
+  .sq-modal__header { padding-top: 10px; cursor: auto; touch-action: auto; user-select: text; -webkit-user-select: text; }
+  .sq-modal__header::before { display: none; }
+  .sq-modal__body { padding-bottom: 1.25rem; }
+  .sq-modal[inert] .sq-modal__panel { translate: 0 12px; opacity: 0; transition: translate 180ms ease, opacity 160ms ease; }
+}
+
+/* Start the content and its frame together. Without starting-style support the
+   sheet is immediately visible and the close and direct manipulation still work. */
+@starting-style {
+  .sq-modal__shade { opacity: 0; }
+  .sq-modal__panel { translate: 0 46px; opacity: 0; }
+  @media (min-width: 640px) { .sq-modal__panel { translate: 0 12px; } }
+}

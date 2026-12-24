@@ -3,10 +3,8 @@ import { QuestMeta, categoryEdge, questCategory } from './QuestMeta';
 import { InfoDisclosure } from './InfoDisclosure';
 import { FloatingReward } from './FloatingReward';
 import { useCompletionFx } from '../lib/useCompletionFx';
-import { questReward } from '../lib/rewards';
 import { Icon } from './Icon';
 import { CompleteBurst } from './fx/CompleteBurst';
-import { Burst } from './fx/Burst';
 import { useApp } from '../store/AppContext';
 import { questRate, questStreak } from '../lib/questStats';
 import { questTitle, questDesc, questDetails } from '../lib/contentText';
@@ -19,11 +17,8 @@ interface QuestCardProps {
 }
 
 export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardProps) {
-  const { justCompleted } = useCompletionFx(completed);
-  const { xp, crit } = questReward(periodKey, quest.id, quest.xp);
+  const { justCompleted, xp, crit, noXp } = useCompletionFx(quest, completed, periodKey);
   const { state } = useApp();
-  // Ticked without the proof it needs: no XP, so no "+XP" pop either (overhaul stage 1).
-  const noXp = !!(quest.frequency === 'daily' ? state.dayLogs[periodKey] : state.weekLogs[periodKey])?.unproven?.includes(quest.id);
   // Each daily quest keeps its own streak, like a habit tracker; and how often it was done lately.
   const daily = quest.frequency === 'daily' && !quest.wildcardDate;
   const streak = daily ? questStreak(state, quest.id) : 0;
@@ -32,7 +27,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
   return (
     <div
       style={categoryEdge(quest, completed)}
-      className={`relative rounded-xl border px-4 py-3.5 transition-all duration-300 group ${justCompleted ? 'qb-bounce ' : ''}${
+      className={`relative rounded-xl border px-4 py-3.5 transition-colors duration-300 group ${justCompleted ? 'qb-bounce ' : ''}${
         completed
           ? 'bg-emerald-500/10 border-emerald-500/30'
           : 'bg-white/[0.03] border-white/10 hover:border-white/20 hover:bg-white/[0.06]'
@@ -48,14 +43,14 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
         </div>
         <div className="min-w-0 flex-1">
           <p
-            className={`font-semibold text-[15px] leading-tight truncate ${
+            className={`font-semibold text-[15px] leading-tight [overflow-wrap:anywhere] ${
               completed ? 'text-emerald-300 line-through decoration-2' : 'text-white'
             }`}
           >
             {questTitle(quest)}
           </p>
           {quest.description && (
-            <p className="text-xs text-slate-400 mt-0.5 truncate">{questDesc(quest)}</p>
+            <p className="text-xs text-slate-400 mt-0.5">{questDesc(quest)}</p>
           )}
           <QuestMeta quest={quest} streak={streak} rate={rate} />
         </div>
@@ -71,8 +66,7 @@ export function QuestCard({ quest, completed, onToggle, periodKey }: QuestCardPr
           <span className="complete-sweep" />
         </span>
       )}
-      {justCompleted && <Burst x="34px" y="50%" color={crit ? 'var(--color-amber-300)' : 'var(--color-emerald-400)'} size={crit ? 1.5 : 1.1} sparks={crit ? 14 : 10} />}
-      {justCompleted && !noXp && <FloatingReward xp={xp} crit={crit} />}
+      {justCompleted && xp > 0 && <FloatingReward xp={xp} crit={crit} />}
     </div>
   );
 }

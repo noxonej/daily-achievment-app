@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { STATS, STAT_IDS, type StatId } from '../../lib/irlStats';
 import { L, Lf, L2 } from '../../lib/lang';
 import { Icon } from '../Icon';
 import { contentText } from '../../lib/contentText';
+import { useFlip } from '../../lib/useFlip';
 import { CAT_META, GEN_CATEGORY } from '../../lib/questGen';
 import type { QCat } from '../../data/questPool';
 import './statGroups.css';
@@ -10,7 +11,7 @@ import './statGroups.css';
 /**
  * Today's quests in five stat groups (2026-12-08). Before, Today stacked your quests, the challenges
  * and the Discover quest as full cards: 2–3 phone screens. Now each IRL stat (the same one every
- * card already shows) is one 52 px row with a counter and a bar, and opens to its cards.
+ * card already shows) is one row with a counter and a bar, and opens to its cards.
  *
  * - Closed by default, except the group holding "Up next". Your open/closed choice is remembered.
  * - A group you finish closes itself and shows a check (not just a colour).
@@ -109,12 +110,22 @@ export function useGroupOpen() {
 
 export type GroupOpen = ReturnType<typeof useGroupOpen>;
 
+const COMPLETION_MS = 1000;
+
 export function StatGroups({ items, upNextStat, open, footer }: { items: GroupItem[]; upNextStat?: StatId; open: GroupOpen; footer?: ReactNode }) {
+  // Keep the current row still long enough to show the tick and reward. An undo cancels the move.
+  const [autoGroup, setAutoGroup] = useState(upNextStat);
+  useEffect(() => {
+    if (autoGroup === upNextStat) return;
+    const timer = setTimeout(() => setAutoGroup(upNextStat), COMPLETION_MS);
+    return () => clearTimeout(timer);
+  }, [autoGroup, upNextStat]);
+
   const groups = STAT_IDS.map((stat) => ({ stat, items: items.filter((i) => i.stat === stat) })).filter((g) => g.items.length);
   return (
     <div className="stat-groups">
       {groups.map((g) => (
-        <Group key={g.stat} stat={g.stat} items={g.items} upNext={g.stat === upNextStat} open={open} />
+        <Group key={g.stat} stat={g.stat} items={g.items} upNext={g.stat === autoGroup} open={open} />
       ))}
       {footer}
     </div>
@@ -126,64 +137,78 @@ function Group({ stat, items, upNext, open: ctl }: { stat: StatId; items: GroupI
   const core = items.filter((i) => !i.bonus);
   const bonus = items.filter((i) => i.bonus);
   const total = core.length || bonus.length;
-  const done = (core.length ? core : bonus).filter((i) => i.done).length;
-  const allDone = items.every((i) => i.done);
-  const saved = ctl.saved[stat];
-  // Finishing the last quest of an open group closes it (after the tick has played).
+  const bonusDone = bonus.filter((i) => i.done).length;
+  const done = core.length ? core.filter((i) => i.done).length : bonusDone;
+  const allDone = done === total && bonusDone === bonus.length;
+  const { set } = ctl;
+  const manual = ctl.forced[stat] ?? ctl.saved[stat];
+  const isOpen = manual ?? upNext;
+  // A manually opened group only folds on the transition to complete. Unrelated renders
+  // mustn't cancel the timer or close a finished group the player opened to review.
   const wasDone = useRef(allDone);
   useEffect(() => {
-    if (allDone && !wasDone.current) {
-      const id = setTimeout(() => ctl.set(stat, false), 700);
-      wasDone.current = allDone;
-      return () => clearTimeout(id);
-    }
+    const justDone = allDone && !wasDone.current;
     wasDone.current = allDone;
-  }, [allDone, ctl, stat]);
-  const isOpen = ctl.forced[stat] ?? saved ?? (upNext && !allDone);
+    if (!justDone || !manual) return;
+    const timer = setTimeout(() => set(stat, false), COMPLETION_MS);
+    return () => clearTimeout(timer);
+  }, [allDone, manual, set, stat]);
+
+  const blocks = orderGroup(items);
+  const order = items.map(i => `${i.id}:${i.done}:${i.cat}`).join(',');
+  const listRef = useRef<HTMLDivElement>(null);
+  useFlip(listRef, isOpen ? order : '');
+
   const name = L2(GROUP_NAME[stat]);
   const bodyId = `group-${stat}`;
   return (
-    <section className={`stat-group ${allDone ? 'is-done' : ''}`} style={{ ['--stat' as string]: s.color }}>
-      <button type="button" className="stat-group__head" aria-expanded={isOpen} aria-controls={bodyId} onClick={() => ctl.set(stat, !isOpen)}>
+    <section className={`stat-group ${allDone ? 'is-done' : ''}`} style={{ ['--stat' as string]: s.color }} data-open={isOpen}>
+      <button type="button" className="stat-group__head" aria-expanded={isOpen} aria-controls={bodyId} onClick={() => set(stat, !isOpen)}>
         <span className="stat-group__icon" aria-hidden="true">
-          <Icon name={allDone ? '✓' : s.icon} size={allDone ? 18 : 17} />
+          <Icon name={allDone ? '✓' : s.icon} size={19} />
         </span>
         <span className="min-w-0 flex-1 text-left">
           <span className="stat-group__name">{name}</span>
-          <span className="stat-group__bar" aria-hidden="true">
-            <span style={{ width: `${total ? (done / total) * 100 : 0}%` }} />
+          <span className="stat-group__bar" aria-hidden="true" style={{ ['--segments' as string]: total <= 12 ? total : 1 }}>
+            <span style={{ transform: `scaleX(${done / total})` }} />
           </span>
         </span>
-        {bonus.length > 0 && core.length > 0 && <span className="stat-group__bonus">+{bonus.length} {L('bonus', 'papild.')}</span>}
-        <span className="stat-group__count" aria-label={Lf(`${done} of ${total} done`, `Atlikta ${done} iš ${total}`, '{0} of {1} done', [done, total])}>
-          {done}/{total}
+        <span className="stat-group__totals">
+          <span className="stat-group__count num-px">
+            <span aria-hidden="true">{done}<span>/{total}</span></span>
+            <span className="sr-only">{Lf(`${done} of ${total} done`, `Atlikta ${done} iš ${total}`, '{0} of {1} done', [done, total])}</span>
+          </span>
+          {bonus.length > 0 && (
+            <span className="stat-group__bonus">
+              {L('Bonus', 'Papildoma')}{core.length > 0 && ` ${bonusDone}/${bonus.length}`}
+            </span>
+          )}
         </span>
         <Icon name="▾" size={16} className={`stat-group__chev ${isOpen ? 'is-open' : ''}`} />
       </button>
       <div id={bodyId} className="reveal-rows stat-group__body" data-open={isOpen} inert={!isOpen}>
         <div>
-          <div className="space-y-2.5 pt-1 pb-2">
-            {orderGroup(items).map((b, bi) => {
-              // Small category labels only when a block mixes categories (one label per run).
-              const labelRuns = b.runs.length > 1 && b.kind !== 'done';
-              return (
-                <div key={b.kind} className={`stat-group__block space-y-2.5 ${bi > 0 ? 'pt-1' : ''}`}>
-                  {b.kind === 'bonus' && <p className="stat-group__tag">{L('Bonus', 'Papildoma')}</p>}
-                  {b.kind === 'done' && bi > 0 && <p className="stat-group__tag is-done">{L('Done', 'Atlikta')}</p>}
-                  {b.runs.map((r) => (
-                    <div key={r.cat ?? '-'} className="space-y-2.5">
-                      {labelRuns && r.cat && <p className="stat-group__cat">{catLabel(r.cat)}</p>}
-                      {r.items.map((i) => (
-                        <div key={i.id}>{i.node}</div>
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              );
-            })}
+          <div ref={listRef} className="stat-group__list">
+            {groupRows(blocks)}
           </div>
         </div>
       </div>
     </section>
   );
+}
+
+/** Keep all quest keys under one parent so moving into Done preserves the card and its effects. */
+function groupRows(blocks: GroupBlock[]) {
+  const rows: ReactNode[] = [];
+  for (const block of blocks) {
+    if (block.kind === 'bonus') rows.push(<p key="bonus" className="stat-group__tag">{L('Bonus', 'Papildoma')}</p>);
+    if (block.kind === 'done' && rows.length) rows.push(<p key="done" className="stat-group__tag is-done">{L('Done', 'Atlikta')}</p>);
+    for (const run of block.runs) {
+      if (run.cat && block.runs.length > 1 && block.kind !== 'done') {
+        rows.push(<p key={`${block.kind}:${run.cat}`} className="stat-group__cat">{catLabel(run.cat)}</p>);
+      }
+      for (const item of run.items) rows.push(<Fragment key={`card:${item.id}`}>{item.node}</Fragment>);
+    }
+  }
+  return rows;
 }

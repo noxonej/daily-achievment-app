@@ -1,0 +1,72 @@
+.echo-race {
+  position: relative; display: block; width: 100%; height: clamp(96px, 28vw, 116px);
+  overflow: hidden; border-radius: 15px; isolation: isolate; pointer-events: none;
+  background:
+    radial-gradient(ellipse 32% 58% at 53% 34%, #ffc59f9e, transparent 75%),
+    radial-gradient(ellipse 56% 55% at 8% 69%, #9cebd9, transparent 95%),
+    linear-gradient(#0d183d, #284379 27%, #52b7bb 48%, #eadab6 70%);
+}
+.echo-race canvas { display: block; image-rendering: pixelated; }
+.er-sky { position: absolute; width: 100%; height: 68%; inset: 0 0 auto; }
+.er-planet { position: absolute; width: 62px; height: 37px; top: 7%; left: calc(53% - 31px); }
+.er-valley { position: absolute; width: 110%; max-width: none; height: 72%; bottom: 20px; left: -5%; }
+.er-road {
+  position: absolute; inset: auto 0 0; height: 24px; background: #192442;
+  border-block: 2px solid #536a98; box-shadow: 0 -3px 0 #111a35, 0 -4px 0 #73a4cd;
+}
+.er-road::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 2px;
+  background: repeating-linear-gradient(90deg, #485a82 0 14px, transparent 14px 28px);
+}
+.er-road::after {
+  content: ''; position: absolute; inset: auto 0 -2px; height: 4px;
+  background: repeating-linear-gradient(-55deg, #7094ba 0 7px, #314573 7px 14px);
+}
+.er-flag {
+  position: absolute; left: 88%; bottom: -1px; width: 6px; height: 21px;
+  background: repeating-conic-gradient(#e3faff 0 25%, #1c243d 0 50%) 0 0/6px 6px;
+}
+.er-flag::before {
+  content: ''; position: absolute; bottom: 100%; left: 4px; height: 55px; width: 2px;
+  background: #e6f4fb; box-shadow: 2px 0 #303a61;
+}
+.er-flag::after {
+  content: ''; position: absolute; bottom: 62px; left: 6px; width: 20px; height: 12px;
+  background: repeating-conic-gradient(#fffde6 0 25%, #1c243d 0 50%) 0 0/8px 8px;
+  box-shadow: 0 0 0 1px #232c5266;
+}
+.er-runner {
+  position: absolute; left: 10%; width: 78%; bottom: 6px; display: block;
+  --runner: 48px; --trail: #ffc068;
+}
+.er-sprite {
+  position: relative; display: block; width: var(--runner); aspect-ratio: 32 / 34; margin-left: calc(var(--runner) / -2);
+  overflow: hidden; box-sizing: content-box; padding-top: 12px;
+}
+.er-sprite canvas { width: 1000%; max-width: none; height: 100%; transform: translateX(-80%); }
+.er-runner::before {
+  content: ''; position: absolute; width: 24px; height: 5px; left: -12px;
+  bottom: -1px; border-radius: 50%; background: #050a1cc2;
+}
+.er-runner::after {
+  content: ''; position: absolute; left: -34px; bottom: 11px; height: 2px; width: 17px;
+  background: var(--trail); box-shadow: -4px -5px 0 -.3px var(--trail), 5px 5px 0 -.3px var(--trail);
+  opacity: .75;
+}
+.er-ghost { --runner: 43px; --trail: #81ffff; opacity: .88; bottom: 15px; }
+.er-ghost .er-sprite { filter: drop-shadow(0 0 3px #58eefc77); }
+.er-player .er-sprite { filter: drop-shadow(0 0 2px #ffd38375); }
+.er-won .er-player canvas { transform: translateX(-90%); }
+.er-won .er-player::after { display: none; }
+.er-won .er-player .er-sprite::after {
+  content: ''; position: absolute; left: calc(50% - 9px); top: 2px; width: 18px; height: 10px; background: #ffe478;
+  clip-path: polygon(0 5%, 31% 42%, 50% 0, 69% 42%, 100% 5%, 87% 100%, 13% 100%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduce']) .er-valley { animation: er-glide 1.2s ease-out backwards; }
+  :root:not([data-motion='reduce']) .er-planet { animation: er-rise 1.25s ease-out backwards; }
+  :root:not([data-motion='reduce']) .er-ghost::after { animation: er-trail 1s ease-in-out 3; }
+}
+@keyframes er-glide { from { transform: translateX(4%); } }
+@keyframes er-rise { from { transform: translate(2px, 7px); } }
+@keyframes er-trail { 50% { opacity: .3; transform: translateX(-5px); } }

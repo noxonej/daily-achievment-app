@@ -1,6 +1,6 @@
 import { ShareButton } from './ShareButton';
 import { L, Lf } from '../lib/lang';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { useBackToClose } from '../lib/backstack';
 import { useApp } from '../store/AppContext';
 import { dayCountsForStreak } from '../lib/stats';
@@ -25,12 +25,26 @@ const MILESTONES: Record<number, [string, string]> = {
  * number rolling up, and this week's days filling in.
  */
 export function StreakCelebration() {
-  const { state, stats, dispatch } = useApp();
+  const { state, stats, dispatch, celebrations } = useApp();
   const today = todayKey();
   const counted = dayCountsForStreak(state.dayLogs[today]);
   const was = useRef(counted);
   const [show, setShow] = useState(false);
   const [closing, setClosing] = useState(false);
+  // The same quest may also cross a level. The level is queued by a later
+  // effect, so check the live queue when the streak is actually due.
+  const reveal = useEffectEvent(() => {
+    if (celebrations.some(c => c.kind === 'levelup')) {
+      window.dispatchEvent(new Event('squzo:streak-landed'));
+      return;
+    }
+    setShow(true);
+    try {
+      navigator.vibrate?.([30, 50, 60]);
+    } catch {
+      // optional
+    }
+  });
   // Fade the screen away, then let the streak pill in the header catch the new number.
   const close = () => {
     if (closing) return;
@@ -47,15 +61,14 @@ export function StreakCelebration() {
     was.current = counted;
     if (!before && counted && state.streakPopDate !== today) {
       dispatch({ type: 'SET_STREAK_POP', date: today });
-      // Let the quest's own tick burst play first; the streak screen used to cover it instantly.
-      const t = setTimeout(() => {
-        setShow(true);
-        try {
-          navigator.vibrate?.([30, 50, 60]);
-        } catch {
-          // optional
-        }
-      }, 650);
+      // A runner already gets a replay. Keep the streak in the header on ordinary
+      // race days, and allow the replay to finish before a major milestone.
+      const racing = state.prefs?.echoMode === 'friendly' || state.prefs?.echoMode === 'bold';
+      if (racing && !MILESTONES[stats.currentStreak]) {
+        window.dispatchEvent(new Event('squzo:streak-landed'));
+        return;
+      }
+      const t = setTimeout(() => reveal(), racing ? 2650 : 650);
       return () => clearTimeout(t);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

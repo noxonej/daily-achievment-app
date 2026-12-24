@@ -22,7 +22,7 @@ export function InfoDisclosure({ text, className = '' }: InfoDisclosureProps) {
         aria-expanded={open}
         aria-label={open ? t('common.hideInfo') : t('common.showInfo')}
         title={t('common.moreInfo')}
-        className={`inline-flex items-center justify-center w-4 h-4 rounded-full border text-[10px] font-bold leading-none transition ${
+        className={`inline-flex items-center justify-center w-7 h-7 rounded-full border text-[13px] font-bold leading-none transition ${
           open
             ? 'border-amber-400 text-amber-300 bg-amber-500/10'
             : 'border-slate-500 text-slate-500 hover:text-slate-300 hover:border-slate-300'

@@ -1,7 +1,43 @@
 import { describe, expect, it } from 'vitest';
-import { Animator, BRIDGES, CLIPS, FRAMES, LOOPS, getUpMs, swivelEase, viewAt, type Frame } from './anim';
+import { Animator, BRIDGES, CLIPS, FRAMES, LOOPS, getUpMs, rigFor, swivelEase, viewAt, type Frame } from './anim';
 
 describe('character animator', () => {
+  it('passes through eight connected poses per stride at both speeds', () => {
+    for (const [mode, step] of [['walk', 65], ['run', 45]] as const) {
+      const a = new Animator();
+      a.setBase(mode, 0);
+      const cycle = Array.from({ length: 8 }, (_, i) => a.sample(90 + i * step).frame);
+      expect(new Set(cycle).size).toBe(8);
+      expect(a.sample(90 + step * 8).frame).toBe(cycle[0]);
+      expect(a.torsoLift(90)).toBeCloseTo(0);
+      expect(a.torsoLift(90 + step * 2)).toBeGreaterThan(.7);
+      expect(a.torsoLift(90 + step * 4)).toBeCloseTo(0);
+    }
+  });
+
+  it('breathes smoothly, stops lifting in reduced motion and holds the stride after a jump', () => {
+    const a = new Animator();
+    expect(a.torsoLift(1500)).toBeGreaterThan(a.torsoLift(500));
+    expect(new Animator(0, true).torsoLift(1500)).toBe(0);
+    const plain = new Animator();
+    for (const walker of [plain, a]) walker.setBase('walk', 100);
+    a.play('jump', 300);
+    expect(a.sample(1080).frame).toBe(plain.sample(1080).frame);
+  });
+
+  it('waits for the chair before starting a gesture and keeps reduced motion seated', () => {
+    const a = new Animator();
+    a.setBase('desk', 0);
+    a.sample(3000);
+    a.setBase('idle', 3000);
+    expect(a.play('wave', 3090)).toBe(true);
+    expect(a.sample(3000 + getUpMs('desk') + 115).frame).toBe('wave1');
+    const quiet = new Animator(0, true);
+    quiet.setBase('desk', 0);
+    quiet.play('deskLook', 1);
+    expect(quiet.sample(900).seat.a).toBe(180);
+  });
+
   it('loops idle with breathing', () => {
     const a = new Animator(0);
     expect(a.sample(100).frame).toBe('stand');
@@ -56,6 +92,81 @@ describe('character animator', () => {
     expect(lifts.some((l) => l > 0 && !Number.isInteger(l))).toBe(true);
     expect(a.sample(2000).lift).toBe(0);
     expect(a.playing).toBe(null);
+  });
+
+  it('uses jump arms above an uninterrupted stride, even when changing speed', () => {
+    const jumper = new Animator();
+    const control = new Animator();
+    for (const a of [jumper, control]) a.setBase('walk', 0);
+    jumper.play('jump', 200, 1);
+    for (const [t, arms] of [[510, 'up'], [630, 'out'], [810, 'fwd']] as const) {
+      if (t === 630) for (const a of [jumper, control]) a.setBase('run', 570);
+      const step = control.sample(t);
+      const before = rigFor(step, control.base);
+      const jump = jumper.sample(t);
+      expect(jump.frame).toBe(step.frame);
+      expect(rigFor(jump, jumper.base)).toEqual({ ...before, arms: [arms, arms] });
+    }
+    expect(jumper.sample(920)).toEqual(control.sample(920));
+    expect(jumper.torsoLift(920)).toBeCloseTo(control.torsoLift(920));
+  });
+
+  it('does not restart a jump on a rapid tap, nor replay older inputs after an emote', () => {
+    const a = new Animator();
+    expect(a.play('jump', 0, 100)).toBe(true);
+    expect(a.play('jump', 300, 101)).toBe(false);
+    expect(a.sample(310).lift).toBeCloseTo(6);
+    expect(a.sample(730).clip).toBeNull();
+    expect(a.play('jump', 730, 101)).toBe(false);
+    expect(a.play('wave', 760, 102)).toBe(true);
+    expect(a.sample(2500).clip).toBeNull();
+    expect(a.play('jump', 2500, 100)).toBe(false);
+    expect(a.play('jump', 2600, 103)).toBe(true);
+  });
+
+  it('loads the knees and absorbs landing once even when the stick is released', () => {
+    const a = new Animator();
+    a.play('jump', 0);
+    expect(a.torsoLift(65)).toBeLessThan(-1);
+    expect(a.torsoLift(130)).toBeGreaterThan(0);
+    expect(a.sample(520).lift).toBe(0);
+    expect(a.torsoLift(580)).toBeLessThan(-1);
+    const runner = new Animator();
+    runner.setBase('run', 0);
+    runner.play('jump', 150);
+    runner.setBase('idle', 790);
+    expect(runner.sample(870).frame).toBe('stand');
+    expect(runner.torsoLift(870)).toBe(0);
+  });
+
+  it('uses each torso curve once with ordered beats and an exact return to rest', () => {
+    for (const [name, clip] of Object.entries(CLIPS)) {
+      if (!clip.weight) continue;
+      const end = clip.steps.reduce((sum, s) => sum + s.ms, 0);
+      const a = new Animator();
+      if (name.startsWith('desk')) a.setBase('desk', 0);
+      a.sample(4000);
+      expect(a.play(name as keyof typeof CLIPS, 4000)).toBe(true);
+      let prev = 0;
+      for (const [time, height] of clip.weight) {
+        expect(time).toBeGreaterThan(prev);
+        expect(time).toBeLessThan(end);
+        expect(a.torsoLift(4000 + time)).toBeCloseTo(height);
+        expect(rigFor(a.sample(4000 + time), a.base).body ?? 0).toBe(0);
+        prev = time;
+      }
+      expect(a.torsoLift(4000 + end)).toBeCloseTo(0);
+    }
+  });
+
+  it('preserves the breath phase after a background pause spanning the end of a clip', () => {
+    const a = new Animator();
+    const b = new Animator();
+    const length = CLIPS.wave.steps.reduce((sum, s) => sum + s.ms, 0);
+    for (const sprite of [a, b]) sprite.play('wave', 0);
+    a.sample(length);
+    expect(b.sample(length + 1920)).toEqual(a.sample(length + 1920));
+    expect(a.torsoLift(length + 1920)).toBeCloseTo(b.torsoLift(length + 1920));
   });
 
   it('clips finish once and report it', () => {
@@ -167,6 +278,43 @@ describe('character animator', () => {
     expect(Math.min(...angles)).toBeLessThan(20);
     for (let i = 1; i < angles.length; i++) expect(Math.abs(angles[i] - angles[i - 1])).toBeLessThan(14);
     expect(a.sample(4000 + len + 50).seat.a).toBe(180);
+  });
+
+  it('protects the swivel during a desk wave and exits from the current angle', () => {
+    const a = new Animator();
+    expect(a.play('deskLook', 0)).toBe(false);
+    a.setBase('desk', 0);
+    a.sample(4000);
+    expect(a.play('deskLook', 4000)).toBe(true);
+    const seat = a.sample(4660).seat;
+    expect(seat.a).toBeGreaterThan(40);
+    expect(seat.a).toBeLessThan(140);
+    expect(a.play('deskScratch', 4660)).toBe(false);
+    a.setBase('idle', 4660);
+    expect(a.playing).toBeNull();
+    expect(a.sample(4660).seat).toEqual(seat);
+    expect(a.sample(4660 + getUpMs('desk')).seat).toEqual({ a: 0, s: 0, g: 0 });
+  });
+
+  it('honours live reduced motion during a jump, chair turn or queued gesture', () => {
+    const a = new Animator();
+    a.play('jump', 0, 4);
+    expect(a.sample(300).lift).toBeGreaterThan(5);
+    a.setReduced(true);
+    expect(a.sample(320)).toMatchObject({ lift: 0, clip: null });
+    expect(a.torsoLift(320)).toBe(0);
+    a.setReduced(false);
+    expect(a.play('jump', 330, 4)).toBe(false);
+    a.setBase('desk', 400);
+    a.play('deskLook', 420, 5);
+    expect(a.sample(1700).seat.a).toBeLessThan(180);
+    a.setReduced(true);
+    expect(a.bridging).toBe(false);
+    expect(a.sample(1700).seat).toEqual({ a: 180, g: 1, s: 1 });
+    expect(a.playing).toBeNull();
+    a.setBase('idle', 1710);
+    a.play('look', 1720, 6);
+    expect(a.sample(2750).flip).toBe(false);
   });
 
   it('sitting on the sofa glides into the seat without turning', () => {

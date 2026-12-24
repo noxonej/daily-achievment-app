@@ -89,13 +89,15 @@ export function fromOtherLanguages(text: string): string {
   s = s.replace(W('завтра|(?<!(?:jeden|am|guten)\\s)morgen|mañana|demain|amanhã'), 'tomorrow');
   s = s.replace(W('через\\s+(\\d{1,2})\\s+(?:дн\\p{L}*|день)|in\\s+(\\d{1,2})\\s+tagen|en\\s+(\\d{1,2})\\s+días|dans\\s+(\\d{1,2})\\s+jours|em\\s+(\\d{1,2})\\s+dias'), (_m, a?: string, b?: string, c?: string, d?: string, e?: string) => `in ${a ?? b ?? c ?? d ?? e} days`);
   s = s.replace(W('привычка|задание|gewohnheit|hábito|habitude|quête|misión|missão'), 'habit');
+  // The German verb often follows the item. Normalize before replacing verbs.
+  s = s.replace(/^(?:ich\s+habe\s+)?(\d+(?:[.,]\d{1,2})?\s*(?:€|eur)?\s+für\s+.+)\s+(?:ausgegeben|bezahlt)$/iu, 'spent $1');
   s = s.replace(W('потратил\\p{L}*|заплатил\\p{L}*|купил\\p{L}*|ausgegeben|bezahlt|gekauft|gasté|pagué|compré|gastado|dépensé|payé|acheté|gastei|paguei|comprei'), 'spent');
   // "15 Uhr", "15h", "15h30", "в 15:00" → 15:00
   s = s.replace(/(\d{1,2})\s*uhr(?:\s*(\d{2}))?(?![\p{L}])/giu, (_m, h: string, mm?: string) => `${h}:${mm ?? '00'}`);
   s = s.replace(/(?<![\p{L}\d])(\d{1,2})h(\d{2})?(?![\p{L}\d])/giu, (_m, h: string, mm?: string) => `${h}:${mm ?? '00'}`);
   s = s.replace(/(?<![\p{L}])(?:в|um|à|a\s+las|às)\s+(\d{1,2}[:.]\d{2})/giu, '$1');
   // "4,50 € на обед" / "für" / "en" / "pour" / "em|com" after an amount → "for"
-  s = s.replace(/(\d)\s*(€|eur|\$|£)?\s+(?:на|für|en|pour|em|com|para)(?![\p{L}])/giu, (_m, d: string, cur?: string) => `${d}${cur ? ` ${cur}` : ''} for`);
+  s = s.replace(/(\d)\s*(€|eur|\$|£)?\s+(?:на|für|en|pour|em|com|para|no|na)(?![\p{L}])/giu, (_m, d: string, cur?: string) => `${d}${cur ? ` ${cur}` : ''} for`);
   // "и / und / y / et / e" only between two days ("every monday and thursday"), so notes keep their words
   s = s.replace(/(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+(?:и|und|y|et|e)\s+(?=(?:every\s+)?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday))/giu, '$1 and ');
   return s;

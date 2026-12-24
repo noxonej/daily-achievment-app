@@ -1,6 +1,6 @@
 import { addDaysToKey } from './date';
 import { hashString } from './hash';
-import { isLt } from './lang';
+import { L, isLt } from './lang';
 import { tr, dictActive } from './tr';
 
 /**
@@ -247,8 +247,26 @@ function atLocal(date: string, minute: number): number {
   return new Date(y, mo - 1, d, Math.floor(minute / 60), minute % 60, 0, 0).getTime();
 }
 
+// Only pass the chosen voice to the scheduler. Notes, activity and quest names stay
+// out of the lock-screen copy. A race takes the first existing slot, with the same tag.
+export function echoReminder(mode: 'friendly' | 'bold', date: string): Line {
+  const title = L('Race your Echo', 'Lenktynės su savo aidu');
+  const phrases = mode === 'bold' ? [
+    L('I saved you a lane. You in?', 'Palikau tau takelį. Lenktyniaujam?'),
+    L('Bet you only came to check the score.', 'Lažinamės, kad užsukai tik pažiūrėti rezultato?'),
+    L('I’ve got a head start. Catch me.', 'Aš jau priekyje. Pavyk mane.'),
+    L('Think you can beat your past self today?', 'Kaip manai, ar šiandien pranoksi save?'),
+  ] : [
+    L('One small quest gets you moving.', 'Pradėk nuo vienos mažos užduoties.'),
+    L('Which area will you try today?', 'Kurią sritį šiandien išbandysi?'),
+    L('Pick a quest that fits your day.', 'Pasirink užduotį, kuriai šiandien turi laiko.'),
+    L('Each new area moves you forward.', 'Kiekviena nauja sritis priartina prie finišo.'),
+  ];
+  return { title, body: phrases[Math.abs(dayNumber(date)) % phrases.length] };
+}
+
 /** The next `days` days of messages, starting today. Past moments of today are left out. */
-export function planMotivation(p: MotivationPrefs, today: string, opts: { days?: number; streak?: number; salt?: string; now?: number } = {}): Planned[] {
+export function planMotivation(p: MotivationPrefs, today: string, opts: { days?: number; streak?: number; salt?: string; now?: number; echo?: 'friendly' | 'bold' } = {}): Planned[] {
   if (!p.on) return [];
   const days = opts.days ?? 14;
   const now = opts.now ?? Date.now();
@@ -265,9 +283,10 @@ export function planMotivation(p: MotivationPrefs, today: string, opts: { days?:
       // nothing done yet, but something done the day before (so a streak is really on the line).
       const last = slot === mins.length - 1;
       const streak = opts.streak ?? 0;
-      const risk = last && streak > 0 ? fill(localLine(STREAK_RISK[hashString(`risk|${date}`) % STREAK_RISK.length]), { n: streak + d }) : undefined;
+      const race = slot === 0 && opts.echo ? echoReminder(opts.echo, date) : undefined;
+      const risk = !race && last && streak > 0 ? fill(localLine(STREAK_RISK[hashString(`risk|${date}`) % STREAK_RISK.length]), { n: streak + d }) : undefined;
       const tough = slot === 2 ? localLine(TOUGH[hashString(`tough|${salt}|${date}`) % TOUGH.length]) : undefined;
-      out.push({ ...localLine(lines[slot]), at, tag: `squzo-${date}-${slot}`, date, slot, risk, tough });
+      out.push({ ...(race ?? localLine(lines[slot])), at, tag: `squzo-${date}-${slot}`, date, slot, risk, tough });
     });
   }
   return out;

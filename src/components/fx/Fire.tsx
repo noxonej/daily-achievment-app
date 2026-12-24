@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useReducedMotion } from '../../lib/prefs';
 
 /**
  * A fire that really burns, drawn as a particle system on a canvas.
@@ -279,13 +280,6 @@ function runFire(canvas: HTMLCanvasElement, size: number, opts: FireOptions, sti
   };
 }
 
-function prefersStill() {
-  return (
-    typeof window !== 'undefined' &&
-    (document.documentElement.dataset.motion === 'reduce' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-  );
-}
-
 /**
  * A burning fire that takes up a `size` x `size` box in the layout (flames rise above it).
  * Used for the streak icon and the big streak screen.
@@ -304,10 +298,11 @@ export function Fire({
   className?: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const reduced = useReducedMotion();
   useEffect(() => {
     if (!lit || !ref.current) return;
-    return runFire(ref.current, size, { intensity, ignite }, prefersStill());
-  }, [lit, size, intensity, ignite]);
+    return runFire(ref.current, size, { intensity, ignite }, reduced);
+  }, [lit, size, intensity, ignite, reduced]);
 
   if (!lit) {
     return (

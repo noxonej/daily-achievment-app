@@ -19,16 +19,16 @@
 .chest-sink { position: absolute; left: 50%; top: 58%; transform: translate(-50%, 0); pointer-events: none; animation: chest-sink .7s cubic-bezier(.4,0,.6,1) both; }
 @keyframes chest-sink { 0% { opacity: 1; transform: translate(-50%, -10%) scale(1); } 100% { opacity: 0; transform: translate(-50%, 30%) scale(.8); } }
 /* the prize rises out of the chest, overshoots a little, settles */
-.chest-prize-rise { animation: chest-prize-rise .75s cubic-bezier(.2,1.25,.4,1) both; }
+.chest-prize-rise { animation: chest-prize-rise .52s cubic-bezier(.19,.85,.25,1) both; }
 @keyframes chest-prize-rise {
-  0% { transform: translateY(90px) scale(.35); opacity: 0; filter: brightness(2.2); }
+  0% { transform: translateY(34px) scale(.8); opacity: 0; filter: brightness(1.35); }
   35% { opacity: 1; }
-  70% { transform: translateY(-8px) scale(1.05); filter: brightness(1.15); }
+  70% { transform: translateY(-3px) scale(1.02); filter: brightness(1.05); }
   100% { transform: none; filter: brightness(1); }
 }
 /* rarity label stamps in */
-.chest-stamp { animation: chest-stamp .45s .45s cubic-bezier(.2,1.6,.4,1) both; }
-@keyframes chest-stamp { 0% { transform: scale(1.8); opacity: 0; letter-spacing: .6em; } 100% { transform: none; opacity: 1; } }
+.chest-stamp { animation: chest-stamp .32s .24s cubic-bezier(.2,.82,.4,1) both; }
+@keyframes chest-stamp { 0% { transform: translateY(4px) scale(.96); opacity: 0; } 100% { transform: none; opacity: 1; } }
 
 /* ---- Prize reel (2026-11-29): tiles slide past the marker, slow down and stop on your prize ---- */
 .chest-reel { position: relative; width: min(100%, 440px); height: 116px; overflow: hidden; border-radius: 14px;

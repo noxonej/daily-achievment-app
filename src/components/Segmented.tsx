@@ -16,7 +16,7 @@ export function Segmented<T extends string>({
   // Long labels or many options: on small phones show the words only, so nothing collides.
   const crowded = tight || options.some((o) => o.label.length > 9);
   // With four or more options the icons only fit on wide screens; otherwise words only, with room around them.
-  const iconClass = tight ? 'hidden min-[520px]:block' : crowded ? 'hidden min-[420px]:block' : '';
+  const iconClass = tight ? 'hidden min-[520px]:block' : crowded ? 'hidden min-[420px]:block' : options.length === 3 ? 'hidden min-[370px]:block' : '';
   return (
     <div className="seg relative grid rounded-full bg-white/[0.05] p-1.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
       <span

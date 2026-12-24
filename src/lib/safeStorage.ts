@@ -138,20 +138,28 @@ export async function listSnapshots(storageKey: string): Promise<Snapshot[]> {
 }
 
 /** Saves today's snapshot once (taken from what was stored before today's first change) and keeps the newest few. */
-export function snapshotDaily(storageKey: string, raw: string | null, today: string = todayKey()) {
+export async function snapshotDaily(storageKey: string, raw: string | null, today: string = todayKey()): Promise<void> {
   if (!raw) return;
-  void (async () => {
-    try {
-      await moveOldCopies();
-      const keys = await idbKeys(`${SNAP_PREFIX}|${storageKey}|`);
-      const key = snapKey(storageKey, today);
-      if (keys.includes(key)) return;
-      await idbPut({ key, raw });
-      for (const old of [...keys, key].sort().reverse().slice(KEEP)) await idbDelete(old);
-    } catch {
-      // Snapshots are extra safety; they must never block or break the real save.
-    }
-  })();
+  try {
+    await moveOldCopies();
+    const prefix = `${SNAP_PREFIX}|${storageKey}|`;
+    const key = snapKey(storageKey, today);
+    // Read, insert and trim as one transaction. Two tabs opening at once must
+    // preserve the first save, and readers must never see a half-trimmed list.
+    await tx('readwrite', store => {
+      const request = store.getAllKeys();
+      request.onsuccess = () => {
+        const keys = request.result.map(String).filter(k => k.startsWith(prefix));
+        if (!keys.includes(key)) {
+          store.add({ key, raw });
+          keys.push(key);
+        }
+        for (const old of keys.sort().reverse().slice(KEEP)) store.delete(old);
+      };
+    });
+  } catch {
+    // Snapshots are extra safety. The regular save still works without IndexedDB.
+  }
 }
 
 export async function readSnapshot(key: string): Promise<unknown | null> {

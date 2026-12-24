@@ -1,6 +1,13 @@
+import { arrows, follow, keyMovement, panTravel, runGait } from './motion';
 import { HomeShell } from './shells';
+import { Roofs, RoomAir, WindowLight } from './WindowLight';
+import { WindowTree } from './FocusTree';
+import type { Growth } from './growth';
+import { BookOpen, Check, ChevronsUp, Smile, Sunrise } from 'lucide-react';
 import { EventLayer } from './EventLayer';
+import { EchoTrophy } from './EchoTrophy';
 import { activeEvent } from '../../lib/events';
+import { cardReadToday } from '../../lib/curios';
 import { useDaylight } from '../../lib/daylight';
 import { PoseContext, WalkStepContext, type Pose } from '../../components/PixelAvatar';
 import { CharacterSprite, HEADROOM, SPRITE_H, SPRITE_W } from '../char/CharacterSprite';
@@ -13,12 +20,14 @@ import { RoomPets } from './RoomPets';
 import { isReduced, remember, restSpots, useLife, type Life, type Moment, type RestSpot } from './life';
 import { RARE_LINES, findEgg, ghostTonight, isElevenEleven, useCombo, type EggId } from './eggs';
 import './eggs.css';
+import { useBackToClose } from '../../lib/backstack';
 import { todayKey } from '../../lib/date';
+import { windowPanorama } from '../../lib/panorama';
 import { L, Lf } from '../../lib/lang';
 import './life.css';
 import { Icon } from '../../components/Icon';
 import { usePixelated } from '../px/pixelate';
-import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { memo, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { DecorSlot, PlacedDecor, WorldState } from '../../lib/types';
 import { DECOR, DECOR_SLOTS, PROPERTIES, decorFor, type DecorItem } from '../catalog';
 import { BEDS, DESKS, SEATS, TABLES, TECH, type DrawProps } from './furniture';
@@ -26,7 +35,7 @@ import { ART, COLLECTIBLES, LAMPS, LIGHTS, PLANTS, POSTERS, RUGS, SHELVES, WINDO
 import { mix, shade, tint } from './paint';
 import { boxOf, isMovable, itemOf, layoutOf, onWall, placeTransform, rectOf, windowRect as layoutWindowRect } from './layout';
 import { fullPrefs, t } from '../../lib/prefs';
-import { BAND_BOTTOM, BAND_TOP, moveWithCollision, nearestFree, solidsOf, steer } from './collision';
+import { approach, moveWithCollision, solidsOf, steer, walkTarget, WALK_BOUNDS } from './collision';
 import { CHAIR_SEAT_BOX, hotspots, isLit, lightKeys, loadSwitches, saveSwitches, water, windowLine, type Hotspot } from './interact';
 import { useApp } from '../../store/AppContext';
 import { contentText } from '../../lib/contentText';
@@ -41,7 +50,7 @@ import { contentText } from '../../lib/contentText';
  */
 export const ROOM_W = 1200;
 export const ROOM_H = 560;
-/** The room is shown as pixel art at this size (4 scene units per pixel). */
+/** The room is shown as pixel art at this size (3 scene units per pixel). */
 const PX_W = 400;
 const PX_H = Math.round((PX_W * ROOM_H) / ROOM_W);
 
@@ -314,7 +323,7 @@ function WindowView({ view, time, win }: { view: string; time: TimeOfDay; win: W
   const base = y + h;
   const night = time === 'night';
   const dusk = time === 'dusk';
-  const sky = night ? ['#060a1c', '#1c2650'] : dusk ? ['#3b2a63', '#ffb27a'] : ['#6fb6e8', '#d6edff'];
+  const sky = night ? ['#101941', '#475d96'] : dusk ? ['#624575', '#ffaf76'] : ['#5bb1e3', '#deeff4'];
   const far = night ? '#1a2244' : dusk ? '#6b4a6e' : '#9cb7cc';
   const near = night ? '#10162e' : dusk ? '#4a3150' : '#6f8ea8';
   return (
@@ -322,13 +331,13 @@ function WindowView({ view, time, win }: { view: string; time: TimeOfDay; win: W
       <defs>
         <linearGradient id="winsky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={sky[0]} />
-          <stop offset="1" stopColor={sky[1]} />
+          <stop offset={dusk ? '.56' : '.84'} stopColor={sky[1]} />
         </linearGradient>
       </defs>
       <rect x={x} y={y} width={w} height={h} fill="url(#winsky)" />
       {night && Array.from({ length: 18 }, (_, i) => <circle key={i} cx={x + ((i * 37) % w)} cy={y + ((i * 23) % (h * 0.45))} r={1.1} fill="#fff" opacity={0.8} className={i % 3 ? '' : 'room-twinkle'} />)}
       {time === 'day' && <circle cx={x + w * 0.78} cy={y + h * 0.2} r={14} fill="#fff6d6" />}
-      {dusk && <circle cx={x + w * 0.3} cy={y + h * 0.66} r={20} fill="#ffd38a" opacity={0.95} />}
+      {dusk && <circle cx={x + w * 0.83} cy={y + h * 0.27} r={16} fill="#ffe59e" />}
       {night && <circle cx={x + w * 0.74} cy={y + h * 0.2} r={11} fill="#f3f0e0" />}
       {!night && (
         <g className="room-clouds" opacity={dusk ? 0.5 : 0.9}>
@@ -423,7 +432,8 @@ function WindowView({ view, time, win }: { view: string; time: TimeOfDay; win: W
           ))}
         </g>
       )}
-      {(view === 'city' || view === 'skyline') &&
+      {view === 'city' && w <= 208 && <Roofs win={win} time={time} />}
+      {(view === 'city' && w > 208 || view === 'skyline') &&
         Array.from({ length: 10 }, (_, i) => {
           const bw = w / 10;
           const bh = h * (0.22 + (((i * 53) % 7) / 7) * (view === 'skyline' ? 0.58 : 0.34));
@@ -445,11 +455,16 @@ function WindowFrame({ win, tier }: { win: Win; tier: number }) {
   const { x, y, w, h } = win;
   return (
     <g>
-      <rect x={x - 8} y={y - 8} width={w + 16} height={h + 16} rx={4} fill="#000" opacity={0.12} />
+      <rect x={x - 8} y={y - 8} width={w + 16} height={h + 16} rx={4} fill="none" stroke="#573d33" strokeWidth={8} opacity={0.6} />
+      <path d={`M${x+4} ${y+4}h${w-8}v7H${x+10}v${h-14}h-6Z`} fill="#243858" opacity=".36" />
       <rect x={x} y={y} width={w} height={h} rx={3} fill="none" stroke="#f6f1ea" strokeWidth={8} />
       <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#f6f1ea" strokeWidth={5} />
       {tier < 6 && <line x1={x} y1={y + h * 0.42} x2={x + w} y2={y + h * 0.42} stroke="#f6f1ea" strokeWidth={4} />}
-      {tier < 6 && <rect x={x - 14} y={y + h + 2} width={w + 28} height={8} rx={2} fill="#f6f1ea" />}
+      {tier < 6 && <>
+        <rect x={x - 7} y={y + h + 11} width={w + 20} height={18} fill="#563745" opacity=".18" />
+        <rect x={x - 10} y={y + h + 8} width={w + 20} height={9} fill="#80533f" />
+        <rect x={x - 14} y={y + h + 2} width={w + 28} height={8} rx={2} fill="#ffe0ad" />
+      </>}
       <path d={`M${x + 6} ${y + 6} L${x + w * 0.3} ${y + 6} L${x + 6} ${y + h * 0.5} Z`} fill="#fff" opacity={0.12} />
     </g>
   );
@@ -460,6 +475,9 @@ function WindowFrame({ win, tier }: { win: Win; tier: number }) {
 export interface RoomProps {
   /** Show the walk buttons so you can move your character around the room. */
   walkable?: boolean;
+  windowChapter?: number;
+  echo?: { wins: number; won: boolean };
+  tree?: Growth;
   world: WorldState;
   trophies: number;
   books: number;
@@ -584,11 +602,12 @@ export function HomeThumb({ id, className = '' }: { id: string; className?: stri
   );
 }
 
-export function Room({ walkable = false, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
+export function Room({ walkable = false, windowChapter, echo, tree, world, trophies, books, focus, onTapSlot, editing = false, dropped = null, children, time: forced, decorating = false, overlay, onTapPlaced, hide, lookAt = null, pets = [], onTapPet, cheer = 0, character, live = false, onUseDesk, curio = null, onFindCurio }: RoomProps) {
   const placing = decorating;
   // Overhaul stage 3: live day and night from the phone's time (lib/daylight.ts), updated every minute.
   const light = useDaylight(forced);
   const season = activeEvent();
+  const win = useMemo(() => windowRect((PROPERTIES.find(p => p.id === world.property) ?? PROPERTIES[0]).tier), [world.property]);
   const time = light.art;
   const night = time === 'night';
 
@@ -603,8 +622,10 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const [running, setRunning] = useState(false);
   const runRef = useRef(false);
   const [jump, setJump] = useState<{ name: ClipName; key: number } | null>(null);
-  const held = useRef<{ dx: number; dy: number; run?: boolean; to?: number; toY?: number; arrive?: () => void; stuck?: number } | null>(null);
+  const held = useRef<{ dx: number; dy: number; run?: boolean; keyboard?: boolean; to?: { x: number; y: number }; arrive?: () => void; stuck?: number } | null>(null);
   const walkRaf = useRef(0);
+  const deskTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [destination, setDestination] = useState<{ x: number; y: number } | null>(null);
   /* daily life (2026-11-24): sit, sleep, small idle moments and reactions (see life.ts) */
   const spots = useMemo(() => restSpots((sl) => decorFor(world, sl)), [world]);
   const [rest, setRest] = useState<RestSpot | null>(() =>
@@ -629,6 +650,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const [switches, setSwitches] = useState(() => loadSwitches(todayKey()));
   const litKeys = useMemo(() => lightKeys(world).filter((k) => isLit(k, switches, time !== 'day')).join(','), [world, switches, time]);
   const hots = useMemo(() => (live ? hotspots(world, windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)) : []), [live, world]);
+  const desk = hots.find((h) => h.kind === 'desk');
   // At a desk the chair means work: sit facing the computer (2026-12-06).
   const lifeState: Life = rest ? (rest.kind === 'bed' ? 'sleep' : rest.desk && character ? 'desk' : 'sit') : 'stand';
   // The desk chair turns (PC rework 2026-12-06): in a room you live in, it is drawn on its own
@@ -746,7 +768,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       const n = cheer - seen;
       id = setTimeout(() => {
         remember('local', `squzo-room-cheer:${day}`, String(cheer));
-        play({ kind: 'cheer', face: 'starstruck', say: n === 1 ? '+1 quest!' : `+${n} quests!`, ms: 2000 });
+        play({ kind: 'cheer', face: 'starstruck', say: Lf(`+${n} ${n === 1 ? 'quest' : 'quests'}!`, `+${n} užd.!`, '+{0} {0|quest|quests}!', [n]), ms: 2000 });
       }, 900);
     } else if (time === 'day' && new Date().getHours() < 11 && remember('local', 'squzo-room-morning') !== day && !rest) {
       id = setTimeout(() => {
@@ -776,7 +798,8 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     }
     if (r.kind === 'bed') remember('session', 'squzo-room-awake', '1');
     restRef.current = null;
-    posRef.current = nearestFree({ x: r.kind === 'bed' ? r.x + 60 : r.x, y: r.kind === 'chair' ? CHAIR_FRONT : 514 }, solidsRef.current, { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM });
+    if (deskTimer.current) clearTimeout(deskTimer.current);
+    posRef.current = walkTarget(r.kind === 'bed' ? r.x + 60 : r.x, r.kind === 'chair' ? CHAIR_FRONT : 514, solidsRef.current);
     // Back to where it came from: the sprite's get-up frames carry it there (onSeat).
     seatPath.current = r.kind !== 'bed' && character && !isReduced() ? { floor: posRef.current, spot: r } : null;
     setPos(posRef.current);
@@ -802,14 +825,18 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     goTo(target, sp.kind === 'chair' ? CHAIR_FRONT : 512, () => sitDown(sp));
   }
   /** Walk by yourself to a spot on the floor (round any furniture), then do something there. */
-  function goTo(x: number, y: number, arrive: () => void) {
+  function goTo(x: number, y: number, arrive?: () => void) {
+    if (restRef.current) standUp();
+    const to = walkTarget(x, y, solidsRef.current);
     const p = posRef.current;
-    if (Math.abs(x - p.x) < 4 && Math.abs(y - p.y) < 4) {
-      arrive();
+    if (Math.abs(to.x - p.x) < 4 && Math.abs(to.y - p.y) < 4) {
+      if (held.current) stopWalk();
+      arrive?.();
       return;
     }
-    walk(Math.sign(x - p.x) * 0.8 || 0.01, 0);
-    if (held.current) Object.assign(held.current, { to: x, toY: y, arrive });
+    walk(Math.sign(to.x - p.x) * 0.8, 0);
+    setDestination(to);
+    if (held.current) Object.assign(held.current, { to, arrive });
   }
   /** Everyday things in your home (live mode): walk over if needed, then do it. */
   function doThing(h: Hotspot) {
@@ -834,7 +861,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           poke();
           return;
         }
-        play(first ? { kind: 'nod', face: 'grin', say: '💧 Watered!', ms: 1600 } : { kind: 'look', face: 'calm', say: L('Watered today already', 'Šiandien jau palaistyta'), ms: 1600 });
+        play(first ? { kind: 'nod', face: 'grin', say: L('Watered!', 'Palaistyta!'), ms: 1600 } : { kind: 'look', face: 'calm', say: L('Watered today already', 'Šiandien jau palaistyta'), ms: 1600 });
       } else if (h.kind === 'window') {
         setFacing(1);
         if (dark && combo('window') === 5) {
@@ -850,7 +877,10 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     if (h.kind === 'desk') {
       // Sit at the desk (on its chair), then open today's discovery.
       const chair = spotsRef.current.find((sp) => sp.kind === 'chair');
-      const open = () => setTimeout(() => onUseDesk?.(), 450);
+      const open = (delay = 450) => {
+        if (deskTimer.current) clearTimeout(deskTimer.current);
+        deskTimer.current = setTimeout(() => onUseDesk?.(), delay);
+      };
       if (!chair) {
         goTo(1000, 530, open);
         return;
@@ -863,8 +893,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       goTo(chair.x, CHAIR_FRONT, () => {
         sitDown(chair);
         // Let the sit-down and the swivel to the screen play first, then open the discovery.
-        if (chair.desk && character && !isReduced()) setTimeout(() => onUseDesk?.(), DESK_IN_MS + 150);
-        else open();
+        open(chair.desk && character && !isReduced() ? DESK_IN_MS + 150 : 450);
       });
       return;
     }
@@ -885,7 +914,10 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   useLayoutEffect(() => {
     const el = viewport.current;
     if (!el) return;
-    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    const measure = () => {
+      const w = el.clientWidth, h = el.clientHeight;
+      setSize(old => old.w === w && old.h === h ? old : { w, h });
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -895,34 +927,31 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   const sceneW = ROOM_W * k;
   const minX = size.w - sceneW;
   const clampX = (x: number) => Math.min(0, Math.max(minX, x));
-  // The walk pad has one fixed side (Settings → Display), and the camera keeps the character a
-  // little towards the other side so the pad never covers it (2026-11-27).
+  // The controls sit below the scene, so every corner of the floor is reachable on either side.
   const app = useApp();
   const padSide = fullPrefs(app.state.prefs).walkPad ?? 'right';
   // Your own move (2026-12-02): picked in the emote menu, played when you tap your character.
   const myEmote = isEmote(app.state.prefs?.emote) ? (app.state.prefs!.emote as ClipName) : undefined;
   const [emoteOpen, setEmoteOpen] = useState(false);
+  const emoteToggle = useRef<HTMLButtonElement>(null);
+  useBackToClose(emoteOpen, () => {
+    setEmoteOpen(false);
+    emoteToggle.current?.focus({ preventScroll: true });
+  });
+  useEffect(() => {
+    if (!walkable || moving) setEmoteOpen(false);
+  }, [walkable, moving]);
   function doEmote(id: ClipName) {
     setEmoteOpen(false);
     const go = () => play({ kind: id, ms: CLIPS[id].steps.reduce((n, st) => n + st.ms, 0) });
-    if (restRef.current && !CLIPS[id].seated) {
+    if (restRef.current && (restRef.current.kind === 'bed' || !CLIPS[id].seated)) {
       standUp();
       setTimeout(go, 80);
     } else go();
     poke();
   }
-  const frameAt = walkable ? (padSide === 'right' ? 0.42 : 0.58) : 0.5;
-  const centreX = clampX(size.w * frameAt - 600 * k);
-  const stickFaded = useRef(false);
-  function stickFade(on: boolean) {
-    if (stickFaded.current === on) return;
-    stickFaded.current = on;
-    viewport.current?.querySelectorAll('.room-stick, .room-jump').forEach((el) => el.classList.toggle('room-stick-faded', on));
-  }
-  /** Is the character (its screen x) close to the pad's corner? */
-  const overPad = (sx: number) => (padSide === 'right' ? sx > size.w - 150 : sx < 150);
   // Until you look around, the camera frames the character where it is (e.g. asleep in bed at night).
-  const tx0 = pan ?? (rest ? clampX(size.w * frameAt - rest.x * k) : centreX);
+  const tx0 = clampX(pan ?? (size.w / 2 - (rest?.x ?? pos.x) * k));
 
   /** Where the character is while sitting down / getting up / scooted in, from the sprite's timeline. */
   function seatedStyle(seat: Seat) {
@@ -948,6 +977,14 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     const p = posRef.current;
     Object.assign(el.style, charStyle(p, !!character));
   }
+  // Read once per gesture so interrupting a zoom or fling starts from the actual picture.
+  function visibleCameraX() {
+    const el = cameraRef.current;
+    if (!el) return tx0;
+    const transform = getComputedStyle(el).transform;
+    if (!transform || transform === 'none') return tx0;
+    return clampX(new DOMMatrixReadOnly(transform).m41);
+  }
   function placeCamera(x: number) {
     const el = cameraRef.current;
     if (!el) return;
@@ -962,6 +999,11 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   }
   function walk(dx: number, dy: number) {
     if (restRef.current) standUp();
+    if (deskTimer.current) clearTimeout(deskTimer.current);
+    cancelAnimationFrame(inertia.current);
+    inertia.current = 0;
+    setDestination(null);
+    setEmoteOpen(false);
     held.current = { dx, dy };
     // Still getting up: wait for that to finish, then set off.
     const wait = upUntil.current - performance.now();
@@ -976,8 +1018,9 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     // The camera glides after the character instead of snapping to it. It starts from where the
     // camera really is: the keyboard handler is set up once, so its idea of the framing could be
     // from long ago, and the camera jumped across the room on the first arrow press (2026-12-06).
-    const shown = /translate3d\((-?[\d.]+)px/.exec(cameraRef.current?.style.transform ?? '');
-    let camX = shown ? Number(shown[1]) : tx0;
+    let camX = visibleCameraX();
+    panRef.current = camX;
+    let speed = 0;
     const step = (t: number) => {
       const h = held.current;
       if (!h) return;
@@ -992,39 +1035,37 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         if (h.dx) setFacing(h.dx > 0 ? 1 : -1);
         setMoving(true);
       }
-      const dt = Math.min(0.05, (t - last) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (t - last) / 1000));
       last = t;
       const p = posRef.current;
       // Walking by itself to something you tapped (2026-11-29; round furniture since 2026-12-01).
-      if (h.to != null) {
-        const ty = h.toY ?? 522;
-        if ((Math.abs(h.to - p.x) < 4 && Math.abs(ty - p.y) < 4) || (h.stuck ?? 0) > 8) {
-          const arrive = h.arrive;
+      if (h.to) {
+        const reached = Math.abs(h.to.x - p.x) < 4 && Math.abs(h.to.y - p.y) < 4;
+        if (reached || (h.stuck ?? 0) > .16) {
           stopWalk();
-          arrive?.();
+          if (reached) h.arrive?.();
           return;
         }
-        const s = steer(p, { x: h.to, y: ty }, solidsRef.current);
+        const s = steer(p, h.to, solidsRef.current);
         h.dx = s.dx;
         h.dy = s.dy;
         if (s.dx) setFacing(s.dx > 0 ? 1 : -1);
       }
       // Push the stick all the way (or hold Shift) to run.
-      const run = !!h.run || Math.hypot(h.dx, h.dy) > 0.86;
+      const run = h.keyboard ? !!h.run : !h.to && runGait(Math.hypot(h.dx, h.dy), runRef.current);
       if (run !== runRef.current) {
         runRef.current = run;
         setRunning(run);
       }
-      const ramp = Math.min(1, (t - t0) / 220);
-      const v = (run ? RUN_SPEED : WALK_SPEED) * (0.35 + 0.65 * (1 - (1 - ramp) * (1 - ramp)));
-      // Near the room's edge the camera stops, so the character stops short of the pad's corner.
-      const padEdge = 118;
-      const hiX = padSide === 'right' ? Math.min(1110, (size.w - padEdge - minX) / k) : 1110;
-      const loX = padSide === 'left' ? Math.max(90, padEdge / k) : 90;
-      // Furniture is solid (collision.ts): slide along it, slip round corners, never through it.
-      const m = moveWithCollision(p, h.dx * v * dt, h.dy * v * 0.32 * dt, solidsRef.current, { loX, hiX, loY: BAND_TOP, hiY: BAND_BOTTOM });
-      const { x, y } = m;
-      if (h.to != null) h.stuck = Math.abs(x - p.x) < 0.01 && Math.abs(y - p.y) < 0.01 ? (h.stuck ?? 0) + 1 : 0;
+      const ramp = Math.max(0, Math.min(1, (t - t0) / 200));
+      if (!speed) speed = run ? RUN_SPEED : WALK_SPEED;
+      speed += ((run ? RUN_SPEED : WALK_SPEED) - speed) * follow(dt, 16);
+      const v = speed * (.35 + .65 * (1 - (1 - ramp) ** 2));
+      const dx = h.dx * v * dt;
+      const dy = h.dy * v * 0.32 * dt;
+      const delta = h.to ? approach(p, h.to, dx, dy) : { dx, dy };
+      const { x, y } = moveWithCollision(p, delta.dx, delta.dy, solidsRef.current, WALK_BOUNDS);
+      if (h.to && dt > 0) h.stuck = Math.abs(x - p.x) < 0.01 && Math.abs(y - p.y) < 0.01 ? (h.stuck ?? 0) + dt : 0;
       posRef.current = { x, y };
       placeChar();
       const cu = curioRef.current;
@@ -1032,12 +1073,10 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
         takenRef.current = `${cu.x}:${cu.y}`;
         onFindRef.current?.();
         setJump({ name: 'reach', key: Date.now() });
-        play({ kind: 'cheer', face: 'starstruck', say: `Found: ${cu.name}!`, ms: 2000 });
+        play({ kind: 'cheer', face: 'starstruck', say: Lf(`Found: ${cu.name}!`, `Rasta: ${cu.name}!`, 'Found: {0}!', [cu.name]), ms: 2000 });
       }
-      const target = clampX(size.w * frameAt - x * k);
-      // Never let the walk pad sit on top of the character: fade it while they overlap.
-      stickFade(overPad(x * k + camX));
-      camX += (target - camX) * Math.min(1, dt * 6);
+      const target = clampX(size.w / 2 - x * k);
+      camX += (target - camX) * follow(dt);
       panRef.current = camX;
       placeCamera(camX);
       walkRaf.current = requestAnimationFrame(step);
@@ -1051,43 +1090,74 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
     setPos(posRef.current);
     if (panRef.current != null) setPan(panRef.current);
     setMoving(false);
+    setDestination(null);
     releaseCamera();
-    stickFade(overPad(posRef.current.x * k + (panRef.current ?? tx0)));
     runRef.current = false;
     setRunning(false);
     poke();
   }
-  useEffect(() => () => cancelAnimationFrame(walkRaf.current), []);
+  const leaveRoom = useEffectEvent(() => {
+    if (held.current) stopWalk();
+    setEmoteOpen(false);
+  });
   useEffect(() => {
-    if (!walkable) return;
-    const keys: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    if (!walkable || focus || placing || editing) leaveRoom();
+    return () => {
+      cancelAnimationFrame(walkRaf.current);
+      if (deskTimer.current) clearTimeout(deskTimer.current);
+    };
+  }, [walkable, focus, placing, editing]);
+  useEffect(() => {
+    if (!walkable || focus || placing || editing) return;
+    const pressed = new Set<string>();
+    const movement = (key: string) => arrows.some(k => k === key);
+    const drive = (run: boolean) => {
+      const { dx, dy } = keyMovement(pressed);
+      if (!dx && !dy) {
+        if (held.current?.keyboard) stopWalk();
+        return;
+      }
+      if (!held.current?.keyboard) walk(dx, dy);
+      if (held.current) Object.assign(held.current, { dx, dy, run, keyboard: true });
+      if (dx && performance.now() >= upUntil.current) setFacing(dx > 0 ? 1 : -1);
+    };
+    const reset = () => {
+      pressed.clear();
+      if (held.current) stopWalk();
+    };
     const down = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.closest?.('input,textarea,button,select')) return;
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey ||
+          (e.target as HTMLElement)?.closest?.('input,textarea,button,select,[contenteditable=true]') ||
+          document.querySelector('[role=dialog]:not([inert])')) return;
       if (e.key === ' ' && !restRef.current) {
         e.preventDefault();
         if (!e.repeat) setJump({ name: 'jump', key: Date.now() });
         return;
       }
-      const d = keys[e.key];
-      if (!d) return;
+      if (e.key === 'Shift' && pressed.size) return drive(true);
+      if (!movement(e.key)) return;
       e.preventDefault();
-      if (held.current) {
-        held.current.run = e.shiftKey;
-        return;
-      }
-      walk(d[0], d[1]);
-      const h = held.current as { dx: number; dy: number; run?: boolean } | null;
-      if (h) h.run = e.shiftKey;
+      if (e.repeat) return;
+      pressed.add(e.key);
+      drive(e.shiftKey);
     };
-    const up = (e: KeyboardEvent) => keys[e.key] && stopWalk();
+    const up = (e: KeyboardEvent) => {
+      if (pressed.delete(e.key) || (e.key === 'Shift' && pressed.size)) drive(e.shiftKey);
+    };
+    const hide = () => { if (document.hidden) reset(); };
+    document.addEventListener('visibilitychange', hide);
+    window.addEventListener('blur', reset);
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     return () => {
+      if (held.current?.keyboard) stopWalk();
+      document.removeEventListener('visibilitychange', hide);
+      window.removeEventListener('blur', reset);
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [walkable, size.w, k]);
+  }, [walkable, focus, placing, editing, size.w, k]);
 
   let cam = { x: moving && panRef.current != null ? panRef.current : tx0, y: 0, s: 1 };
   if (focus && focus !== 'wall' && focus !== 'floor') {
@@ -1125,16 +1195,20 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   }, [focus]);
 
   const onDown = (e: React.PointerEvent) => {
-    if (focus) return;
+    if (focus || !e.isPrimary) return;
+    if (inertia.current) setPan(visibleCameraX());
     cancelAnimationFrame(inertia.current);
     inertia.current = 0;
-    drag.current = { x: e.clientX, start: tx0, cur: tx0, moved: false, v: 0, t: performance.now() };
+    const start = visibleCameraX();
+    drag.current = { x: e.clientX, start, cur: start, moved: false, v: 0, t: performance.now() };
   };
   const onMove = (e: React.PointerEvent) => {
+    if (!e.isPrimary) return;
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.x;
     if (!d.moved && Math.abs(dx) > 6) {
+      if (held.current) stopWalk();
       d.moved = true;
       if (pressTimer.current) clearTimeout(pressTimer.current);
       (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
@@ -1149,26 +1223,28 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
       placeCamera(next);
     }
   };
-  const onUp = () => {
+  const onUp = (e: React.PointerEvent) => {
+    if (!e.isPrimary) return;
     const d = drag.current;
     drag.current = null;
     if (!d?.moved) return;
     // A little glide after you let go.
-    let v = d.v * 16;
-    let x = d.cur;
-    const step = () => {
-      v *= 0.92;
-      x = clampX(x + v);
-      placeCamera(x);
-      if (Math.abs(v) > 0.4) inertia.current = requestAnimationFrame(step);
-      else {
-        // Hand the final spot to React once.
+    const start = performance.now();
+    const velocity = isReduced() || e.type === 'pointercancel' ? 0 : d.v;
+    const target = clampX(d.cur + panTravel(velocity, Infinity, start - d.t));
+    const step = (t: number) => {
+      const x = clampX(d.cur + panTravel(velocity, t - start, start - d.t));
+      if (Math.abs(target - x) > .35) {
+        placeCamera(x);
+        inertia.current = requestAnimationFrame(step);
+      } else {
         inertia.current = 0;
-        setPan(x);
+        placeCamera(target);
+        setPan(target);
         releaseCamera();
       }
     };
-    inertia.current = requestAnimationFrame(step);
+    step(start);
     // Swallow the click that ends a drag.
     const swallow = (ev: MouseEvent) => {
       ev.stopPropagation();
@@ -1179,11 +1255,26 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
   };
 
   const layout = layoutOf(world);
+  const controls = walkable && !focus && !placing;
+
+  function walkToTap(e: React.MouseEvent<HTMLDivElement>) {
+    if (!live || !controls || (e.target as Element).closest('button,[role="menu"]')) return;
+    if (emoteOpen) {
+      setEmoteOpen(false);
+      return;
+    }
+    const bounds = cameraRef.current?.getBoundingClientRect();
+    if (!bounds || !bounds.width || !bounds.height) return;
+    const y = (e.clientY - bounds.top) * ROOM_H / bounds.height;
+    if (y >= 405) goTo((e.clientX - bounds.left) * ROOM_W / bounds.width, y);
+  }
 
   return (
+    <>
     <div
       ref={viewport}
-      className="room-viewport relative w-full h-full overflow-hidden rounded-[28px] select-none"
+      onClick={walkToTap}
+      className={`room-viewport relative w-full overflow-hidden rounded-[28px] select-none ${controls ? 'h-[calc(100%-88px)]' : 'h-full'}`}
       style={{ touchAction: focus ? 'auto' : 'pan-y', background: '#0b0d12' }}
       // The camera moves the room itself; this box must never scroll. Browsers still scrolled it
       // (overflow: hidden boxes can scroll) when a button inside got focus, and then the whole room,
@@ -1207,7 +1298,15 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           transition: moving || drag.current?.moved || inertia.current ? 'none' : CAMERA_EASE,
         }}
       >
-        <RoomScene world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} noChair={swivel} />
+        <RoomScene windowChapter={windowChapter} world={world} time={time} focus={focus} trophies={trophies} books={books} dropped={dropped} hide={sceneHide} lit={litKeys} noChair={swivel} />
+        {live && !focus && <RoomAir win={win}
+          time={time} laptop={decorFor(world, 'tech').model === 'laptop' && sceneHide !== 'slot:tech'} atDesk={lifeState === 'desk'} />}
+        {echo && <EchoTrophy world={world} wins={echo.wins} won={echo.won} />}
+        {destination && controls && (
+          <span aria-hidden="true" className="room-destination" style={{
+            left: `${100 * destination.x / ROOM_W}%`, top: `${100 * destination.y / ROOM_H}%`,
+          }} />
+        )}
         {swivel && sceneHide !== 'slot:chair' && (
           <DeskChair
             ref={chairApi}
@@ -1219,7 +1318,8 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           />
         )}
         {/* Seasonal ambience (Christmas snow and lights), drawn over the room, never saved into it. */}
-        {season && <EventLayer ev={season} win={windowRect((PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0]).tier)} dark={light.dark} />}
+        {season && <EventLayer ev={season} win={win} dark={light.dark} />}
+        {tree && live && controls && <WindowTree tree={tree} win={win} />}
         {/* Daylight layer over the room and the character, so both share the same light. It glides
             between values (60 s), so the light changes like real evening light. */}
         <span className="room-daylight" style={{ backgroundColor: light.tint, opacity: light.tintAlpha, transitionDuration: forced ? '0.9s' : undefined }} aria-hidden="true" />
@@ -1271,7 +1371,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
             style={(character && seatPath.current ? seatedStyle(lastSeat.current) : null) ?? (rest ? restStyle(rest, !!character) : charStyle(posRef.current, !!character))}
           >
             {moment?.say && !moving && (
-              <span key={moment.key} className="room-bubble-say absolute left-1/2 -translate-x-1/2 -translate-y-full z-[1]" style={{ top: character ? '22%' : '-0.5rem' }} aria-hidden="true">
+              <span key={moment.key} className="room-bubble-say absolute left-1/2 -translate-x-1/2 -translate-y-full z-[1]" style={{ top: character ? '22%' : '-0.5rem', maxWidth: Math.min(216, size.w - 24) }} aria-hidden="true">
                 {moment.say}
               </span>
             )}
@@ -1445,21 +1545,6 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           })}
       </div>
 
-      {walkable && character && !focus && !placing && (
-        <button
-          type="button"
-          className={`room-jump room-emote-btn absolute ${rest ? 'bottom-[112px]' : 'bottom-[164px]'} z-[5] ${padSide === 'left' ? 'left-[31px]' : 'right-[31px]'}`}
-          onPointerDown={(e) => e.stopPropagation()}
-          onClick={(e) => {
-            e.stopPropagation();
-            setEmoteOpen((o) => !o);
-          }}
-          aria-expanded={emoteOpen}
-          aria-label={L('Emotes', 'Emocijos')}
-        >
-          <span className="px-label">{L('Emote', 'Emoc.')}</span>
-        </button>
-      )}
       {emoteOpen && walkable && character && (
         <div className="room-emotes absolute left-2 right-2 top-14 z-[7]" onPointerDown={(e) => e.stopPropagation()} role="menu" aria-label={L('Emotes', 'Emocijos')}>
           <div className="grid grid-cols-5 gap-1.5">
@@ -1484,38 +1569,46 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
           <p className="room-emotes-hint">{L('Tap to play. ★ = your own move when you tap your character.', 'Paspausk, kad pamatytum. ★ = tavo judesys, kai tave paliečia.')}</p>
         </div>
       )}
-      {walkable && character && !focus && !placing && !rest && (
-        <button
-          type="button"
-          className={`room-jump absolute bottom-[112px] z-[5] ${padSide === 'left' ? 'left-[31px]' : 'right-[31px]'}`}
-          onPointerDown={(e) => {
-            e.stopPropagation();
-            setJump({ name: 'jump', key: Date.now() });
-          }}
-          aria-label={L('Jump', 'Šokti')}
-        >
-          <span className="px-label">{L('Jump', 'Šok')}</span>
-        </button>
-      )}
-      {walkable && !focus && !placing && (
+      <div className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/10" />
+    </div>
+    {controls && (
+      <div className="room-controls" data-side={padSide}>
+        {character && (
+          <button ref={emoteToggle} type="button" onClick={() => { if (moving) stopWalk(); setEmoteOpen(o => !o); }} aria-expanded={emoteOpen} aria-label={L('Emotes', 'Emocijos')}>
+            <Smile size={19} />
+            <span>{L('Emote', 'Emoc.')}</span>
+          </button>
+        )}
+        {desk && onUseDesk && (
+          <button type="button" onClick={() => { setEmoteOpen(false); doThing(desk); }} aria-label={contentText(desk.label)}>
+            {cardReadToday(app.state) ? <Check size={19} /> : <BookOpen size={19} />}
+            <span>{L('Read', 'Skaityti')}</span>
+          </button>
+        )}
+        {character && (
+          <button type="button" onClick={() => { setEmoteOpen(false); if (rest) standUp(); else setJump({ name: 'jump', key: Date.now() }); }}>
+            {rest ? <Sunrise size={19} /> : <ChevronsUp size={19} />}
+            <span>{rest ? L('Get up', 'Atsistoti') : L('Jump', 'Šokti')}</span>
+          </button>
+        )}
         <Joystick
-          side={padSide}
           onMove={(dx, dy) => {
             if (!dx && !dy) {
               if (held.current) stopWalk();
               return;
             }
             if (!held.current) walk(dx, dy);
-            else held.current = { dx, dy };
+            else {
+              if (held.current.to) setDestination(null);
+              held.current = { dx, dy };
+            }
             if (Math.abs(dx) > 0.25) setFacing(dx > 0 ? 1 : -1);
           }}
           onEnd={stopWalk}
         />
-      )}
-
-      {/* light from the window sweeps a little over the day */}
-      <div className="pointer-events-none absolute inset-0 rounded-[28px] ring-1 ring-inset ring-white/10" />
-    </div>
+      </div>
+    )}
+    </>
   );
 }
 
@@ -1525,7 +1618,7 @@ export function Room({ walkable = false, world, trophies, books, focus, onTapSlo
  * memoised component (2026-11-27) so walking, the walk pad, looking around and the character's
  * animations never re-render the thousands of shapes in it: it only redraws when the room changes.
  */
-const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books, dropped, hide, lit: litKeys, noChair = false }: { world: WorldState; time: TimeOfDay; focus: DecorSlot | null; trophies: number; books: number; dropped: Dropped | null; hide?: string; lit: string; noChair?: boolean }) {
+const RoomScene = memo(function RoomScene({ windowChapter, world, time, focus, trophies, books, dropped, hide, lit: litKeys, noChair = false }: { windowChapter?: number; world: WorldState; time: TimeOfDay; focus: DecorSlot | null; trophies: number; books: number; dropped: Dropped | null; hide?: string; lit: string; noChair?: boolean }) {
   const property = PROPERTIES.find((p) => p.id === world.property) ?? PROPERTIES[0];
   const night = time === 'night';
   const win = windowRect(property.tier);
@@ -1535,19 +1628,23 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
   const lit = new Set(litKeys ? litKeys.split(',') : []);
   const lights = lightsFor(get, win, layout, lit, night || time === 'dusk');
   const svgRef = useRef<SVGSVGElement>(null);
-  const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', world.decor, world.tints, layout, time, focus, trophies, books, hide, litKeys, noChair]), PX_W, PX_H);
+  const panorama = useMemo(() => windowChapter === undefined ? undefined : windowPanorama(windowChapter), [windowChapter]);
+  const pixels = usePixelated(svgRef, JSON.stringify([world.property, 'shell3', windowChapter, world.decor, world.tints, layout, time, focus, trophies, books, hide, litKeys, noChair]), PX_W, PX_H);
   // Cross-fade when only the time of day changed (overhaul stage 3).
   const [fadeFrom, setFadeFrom] = useState<string | null>(null);
   const lastArt = useRef<{ time: TimeOfDay; pixels: string | null }>({ time, pixels: null });
   useEffect(() => {
     const was = lastArt.current;
-    if (pixels && was.pixels && was.pixels !== pixels && was.time !== time && !isReduced()) {
+    // A time change is rendered before the new raster is available.
+    if (!pixels || pixels === was.pixels) return;
+    if (was.pixels && was.time !== time && !isReduced()) {
       setFadeFrom(was.pixels);
       const id = setTimeout(() => setFadeFrom(null), 2600);
       lastArt.current = { time, pixels };
       return () => clearTimeout(id);
     }
-    if (pixels) lastArt.current = { time, pixels };
+    setFadeFrom(null);
+    lastArt.current = { time, pixels };
   }, [pixels, time]);
   const placed = layout.flatMap((p) => {
     const item = itemOf(p);
@@ -1575,14 +1672,17 @@ const RoomScene = memo(function RoomScene({ world, time, focus, trophies, books,
             <clipPath id="winclip">
               <rect x={win.x} y={win.y} width={win.w} height={win.h} rx={3} />
             </clipPath>
-            <WindowView view={property.view} time={time} win={win} />
+            {panorama ? (
+              <>
+                <image href={panorama} x={win.x} y={win.y} width={win.w} height={win.h} preserveAspectRatio="xMaxYMid slice" />
+                {night && <rect x={win.x} y={win.y} width={win.w} height={win.h} fill="#071742" opacity={0.28} />}
+              </>
+            ) : <WindowView view={property.view} time={time} win={win} />}
           </g>
           <WindowFrame win={win} tier={property.tier} />
-          {time === 'day' && (
-            <path d={`M${win.x} ${win.y + win.h} L${win.x + win.w} ${win.y + win.h} L${win.x + win.w + 140} ${ROOM_H} L${win.x - 60} ${ROOM_H} Z`} fill="#fff4d6" opacity={0.1} />
-          )}
           <Floor item={get('floor')} />
           <HomeShell id={property.id} />
+          <WindowLight win={win} time={time} mullion={property.tier < 6} />
           <g opacity={dimmed('window') ? 0.35 : 1}>
             {hide !== 'slot:window' && (
               <Placed slot="window" item={get('window')} dropped={dropped}>
@@ -1648,19 +1748,19 @@ function Placed({ slot, item, dropped, children }: { slot: DecorSlot; item: Deco
 }
 
 /** A touch pad: put your thumb down and slide it the way you want to walk (2026-11-17). */
-function Joystick({ side, onMove, onEnd }: { side: 'left' | 'right'; onMove: (dx: number, dy: number) => void; onEnd: () => void }) {
+function Joystick({ onMove, onEnd }: { onMove: (dx: number, dy: number) => void; onEnd: () => void }) {
   // The knob is moved straight on the page: no React render for every thumb movement (2026-11-27).
   const pad = useRef<HTMLDivElement>(null);
   const knob = useRef<HTMLSpanElement>(null);
-  const base = useRef<{ x: number; y: number } | null>(null);
-  const R = 30;
+  const base = useRef<{ x: number; y: number; pointer: number } | null>(null);
+  const R = 21;
   const setKnob = (x: number, y: number, on: boolean) => {
     if (knob.current) knob.current.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
     pad.current?.classList.toggle('room-stick-on', on);
   };
   const move = (e: React.PointerEvent) => {
     const b = base.current;
-    if (!b) return;
+    if (!b || b.pointer !== e.pointerId) return;
     let x = e.clientX - b.x;
     let y = e.clientY - b.y;
     const d = Math.hypot(x, y);
@@ -1673,8 +1773,8 @@ function Joystick({ side, onMove, onEnd }: { side: 'left' | 'right'; onMove: (dx
     if (d < 6) onMove(0, 0);
     else onMove(x / R, y / R);
   };
-  const end = () => {
-    if (!base.current) return;
+  const end = (e: React.PointerEvent) => {
+    if (base.current?.pointer !== e.pointerId) return;
     base.current = null;
     setKnob(0, 0, false);
     onEnd();
@@ -1685,12 +1785,13 @@ function Joystick({ side, onMove, onEnd }: { side: 'left' | 'right'; onMove: (dx
       role="slider"
       aria-label={t('world.walk')}
       aria-valuenow={0}
-      className={`room-stick absolute bottom-3 z-[5] w-[92px] h-[92px] rounded-full select-none touch-none ${side === 'left' ? 'left-3' : 'right-3'}`}
+      className="room-stick relative shrink-0 rounded-full select-none touch-none"
       onPointerDown={(e) => {
         e.stopPropagation();
+        if (base.current) return;
         e.currentTarget.setPointerCapture?.(e.pointerId);
         const r = e.currentTarget.getBoundingClientRect();
-        base.current = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        base.current = { pointer: e.pointerId, x: r.left + r.width / 2, y: r.top + r.height / 2 };
         move(e);
       }}
       onPointerMove={(e) => {
@@ -1766,6 +1867,16 @@ function charStyle(p: { x: number; y: number }, big = false) {
   const w = (big ? CHAR_W : 172) * (0.92 + ((p.y - 500) / 52) * 0.16);
   // The sprite's feet sit 2 pixels above the bottom of its canvas (the floor shadow is below them).
   const below = big ? (w / SPRITE_W) * (SPRITE_H - HEADROOM - 30) : 0;
+  if (big) {
+    const x = 100 * p.x / CHAR_W - 50;
+    const y = 100 * (p.y + below - ROOM_H) / (CHAR_W * SPRITE_H / SPRITE_W);
+    return {
+      left: '0px', bottom: '0px', width: `${100 * CHAR_W / ROOM_W}%`,
+      transformOrigin: '50% 100%',
+      transform: `translate3d(${x}%, ${y}%, 0) scale(${w / CHAR_W})`,
+      zIndex: String(Math.round(p.y)),
+    };
+  }
   return {
     left: `${(p.x / ROOM_W) * 100}%`,
     bottom: `${((ROOM_H - p.y - below) / ROOM_H) * 100}%`,

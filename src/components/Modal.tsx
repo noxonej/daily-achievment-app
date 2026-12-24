@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { useNoDoubleTap } from '../lib/noDoubleTap';
 import { useBackToClose } from '../lib/backstack';
 import { Icon } from './Icon';
 import { L } from '../lib/lang';
+import './modal.css';
 
 interface ModalProps {
   open: boolean;
@@ -11,64 +12,121 @@ interface ModalProps {
   children: ReactNode;
 }
 
-const EXIT_MS = 220;
+function cycleFocus(event: KeyboardEvent<HTMLDivElement>) {
+  if (event.key !== 'Tab' || event.defaultPrevented) return;
+  const panel = event.currentTarget;
+  if ((event.target as Element).closest('[role="dialog"]') !== panel) return;
+  const stops = Array.from(panel.querySelectorAll<HTMLElement>('button, a[href], input, textarea, select, [tabindex]'))
+    .filter(el => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && el.getClientRects().length);
+  const first = stops[0] ?? panel;
+  const last = stops[stops.length - 1] ?? panel;
+  if (event.target === panel || event.target === (event.shiftKey ? first : last)) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  }
+}
 
 export function Modal({ open, onClose, title, children }: ModalProps) {
-  // Stay mounted briefly after closing so the sheet can slide away, showing what it showed while open.
-  const [mounted, setMounted] = useState(open);
-  const [closing, setClosing] = useState(false);
-  const last = useRef({ title, children });
-  if (open) last.current = { title, children };
+  const panel = useRef<HTMLDivElement>(null);
+  const opener = useRef<Element | null>(null);
+  const drag = useRef<{ id: number; y: number; time: number } | null>(null);
+  const [mounted, setMounted] = useState(false);
+  const last = useRef<Pick<ModalProps, 'title' | 'children'> | null>(null);
 
-  useEffect(() => {
-    if (open) {
-      setMounted(true);
-      setClosing(false);
-      return;
-    }
-    if (!mounted) return;
-    setClosing(true);
-    const t = setTimeout(() => {
-      setMounted(false);
-      setClosing(false);
-    }, EXIT_MS);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Capture the opener before a child with autoFocus mounts.
+  useLayoutEffect(() => {
+    if (!open) return;
+    opener.current = document.activeElement;
+    setMounted(true);
   }, [open]);
 
-  // Phone Back button / Escape closes the sheet (only the top one).
+  useLayoutEffect(() => {
+    if (open) last.current = { title, children };
+    else if (!mounted) last.current = null;
+  });
+
+  useLayoutEffect(() => {
+    if (!mounted) return;
+    if (open) {
+      const dialog = panel.current;
+      const previous = opener.current;
+      if (dialog && !dialog.contains(document.activeElement)) dialog.focus({ preventScroll: true });
+      return () => {
+        drag.current = null;
+        // A follow-up action may already have focused a quest or a new dialog.
+        if (previous instanceof HTMLElement && previous.isConnected &&
+          (document.activeElement === document.body || dialog?.contains(document.activeElement))) {
+          previous.focus({ preventScroll: true });
+        }
+      };
+    }
+    const reduced = document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return setMounted(false);
+    const timer = setTimeout(() => setMounted(false), 180);
+    return () => clearTimeout(timer);
+  }, [open, mounted]);
+
   useBackToClose(open, onClose);
   const noDoubleTap = useNoDoubleTap();
 
+  // Only the header tracks a pull. Forms, maps and lists keep native scrolling.
+  function startPull(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest('button') ||
+      matchMedia('(min-width: 640px)').matches) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = { id: event.pointerId, y: event.clientY, time: event.timeStamp };
+  }
+
+  function pull(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    const dialog = panel.current;
+    if (!start || start.id !== event.pointerId || !dialog) return;
+    dialog.dataset.pulling = '';
+    dialog.style.setProperty('--pull', Math.max(0, event.clientY - start.y) + 'px');
+  }
+
+  function finishPull(event: PointerEvent<HTMLDivElement>) {
+    const start = drag.current;
+    const dialog = panel.current;
+    if (!start || start.id !== event.pointerId || !dialog) return;
+    drag.current = null;
+    delete dialog.dataset.pulling;
+    dialog.style.removeProperty('--pull');
+    const distance = event.clientY - start.y;
+    const flick = distance > 36 && distance > (event.timeStamp - start.time) * 0.65;
+    if (event.type === 'pointerup' && (flick || distance > Math.min(110, dialog.clientHeight * 0.25))) onClose();
+  }
+
   if (!mounted) return null;
   const shown = open ? { title, children } : last.current;
+  if (!shown) return null;
   return (
-    <div data-overlay className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 ${closing ? 'pointer-events-none' : ''}`}>
-      <div className={`absolute inset-0 bg-black/70 ${closing ? 'backdrop-out' : 'backdrop-in'}`} onClick={onClose} />
+    <div data-overlay className="sq-modal" inert={!open}>
+      <div className="sq-modal__shade" onClick={onClose} />
       <div
+        ref={panel}
         role="dialog"
         aria-modal="true"
         aria-label={shown.title}
+        tabIndex={-1}
+        onKeyDown={cycleFocus}
         onClickCapture={noDoubleTap}
-        className={`relative w-full sm:max-w-md bg-surface border border-white/10 rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain ${
-          closing ? 'sheet-out' : 'sheet-in'
-        }`}
+        className="sq-modal__panel"
       >
-        <div className="sm:hidden flex justify-center pt-2">
-          <span className="w-10 h-1 rounded-full bg-white/15" />
-        </div>
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 pl-5 pr-3 py-2.5 border-b border-white/10 bg-surface">
-          <h2 className="font-display text-lg font-bold tracking-wide text-white">{shown.title}</h2>
-          <button
-            onClick={onClose}
-            className="shrink-0 w-11 h-11 flex items-center justify-center rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition"
-            aria-label={L('Close', 'Uždaryti')}
-          >
+        <div
+          className="sq-modal__header"
+          onPointerDown={startPull}
+          onPointerMove={pull}
+          onPointerUp={finishPull}
+          onPointerCancel={finishPull}
+          onLostPointerCapture={finishPull}
+        >
+          <h2 className="font-display">{shown.title}</h2>
+          <button type="button" onClick={onClose} className="sq-modal__close" aria-label={L('Close', 'Uždaryti')}>
             <Icon name="✕" size={18} />
           </button>
         </div>
-        {/* The iPhone home bar sits over the bottom edge: keep the last button clear of it. */}
-        <div className={`p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:pb-5 ${closing ? '' : 'sheet-body-in'}`}>{shown.children}</div>
+        <div className="sq-modal__body">{shown.children}</div>
       </div>
     </div>
   );

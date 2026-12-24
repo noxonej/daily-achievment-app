@@ -40,6 +40,7 @@ export const FOOT_DEPTH = 4;
 /** The walkable strip (feet y). */
 export const BAND_TOP = 500;
 export const BAND_BOTTOM = 552;
+export const WALK_BOUNDS = { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM };
 /** No footprint goes further forward than this, so the front of the room always stays open. */
 export const FRONT_LANE = 532;
 /** Things standing further back than this are behind the walkable strip. */
@@ -155,6 +156,12 @@ export function nearestFree(p: { x: number; y: number }, solids: Solid[], b: Bou
   return { x: p.x, y: b.hiY };
 }
 
+/** Project taps and furniture targets onto the reachable floor, including the edges of the room. */
+export function walkTarget(x: number, y: number, solids: Solid[]) {
+  const p = { x: clamp(x, WALK_BOUNDS.loX, WALK_BOUNDS.hiX), y: clamp(y, BAND_TOP, BAND_BOTTOM) };
+  return nearestFree(p, solids, WALK_BOUNDS);
+}
+
 /**
  * Steering for walking by yourself to a spot (tap the sofa, a lamp, a hidden curio...):
  * head straight for it, and when something is in the way, step forward into the open front lane first.
@@ -172,4 +179,11 @@ export function steer(p: { x: number; y: number }, to: { x: number; y: number },
     if (solids.some((s) => s.x1 + FOOT_HALF > lo && s.x0 - FOOT_HALF < hi && p.y - 6 < s.y1 + FOOT_DEPTH)) dy = 0;
   }
   return { dx, dy };
+}
+
+/** At low frame rates one step can exceed the remaining distance. Never overshoot
+ * the destination, but allow steering away from it to walk around furniture. */
+export function approach(p: { x: number; y: number }, to: { x: number; y: number }, dx: number, dy: number) {
+  const limit = (step: number, left: number) => step * left > 0 && Math.abs(step) > Math.abs(left) ? left : step;
+  return { dx: limit(dx, to.x - p.x), dy: limit(dy, to.y - p.y) };
 }

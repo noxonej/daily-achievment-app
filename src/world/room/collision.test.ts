@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldState } from '../../lib/types';
 import { DECOR } from '../catalog';
-import { BAND_BOTTOM, BAND_TOP, FRONT_LANE, hit, moveWithCollision, nearestFree, solidsOf, steer, type Bounds } from './collision';
+import { approach, BAND_BOTTOM, BAND_TOP, FRONT_LANE, walkTarget, hit, moveWithCollision, nearestFree, solidsOf, steer, type Bounds } from './collision';
 
 const b: Bounds = { loX: 90, hiX: 1110, loY: BAND_TOP, hiY: BAND_BOTTOM };
 const plant = DECOR.find((d) => d.slot === 'plant' && d.model !== 'none')!;
@@ -20,6 +20,20 @@ function walk(p: { x: number; y: number }, dx: number, dy: number, world: WorldS
 }
 
 describe('furniture collision', () => {
+  it('projects taps onto free floor, even beyond an edge or over a table', () => {
+    const solids = solidsOf(base);
+    expect(walkTarget(-20, 800, solids)).toEqual({ x: b.loX, y: b.hiY });
+    const target = walkTarget(600, 505, solids);
+    expect(hit(target.x, target.y, solids)).toBeNull();
+  });
+
+  it('lands on a nearby target at low frame rates and can steer out around a solid', () => {
+    const p = { x: 200, y: 534 };
+    const to = { x: 207, y: 529 };
+    expect(approach(p, to, 18, -6)).toEqual({ dx: 7, dy: -5 });
+    expect(approach(p, to, 18, 5)).toEqual({ dx: 7, dy: 5 });
+  });
+
   it('the coffee table is solid: walking at it from behind stops at its side', () => {
     const end = walk({ x: 300, y: 505 }, 1, 0, base, 120);
     expect(end.x).toBeLessThan(530);

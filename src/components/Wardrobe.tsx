@@ -186,7 +186,7 @@ export function Wardrobe() {
           className={`relative flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold tabular-nums transition ${
             stats.chestsAvailable > 0 ? 'bg-violet-500 text-[#fff] active:scale-95' : 'bg-white/[0.06] text-slate-500'
           }`}
-          aria-label={`${stats.chestsAvailable} chests to open`}
+          aria-label={L('Open chest', 'Atidaryti skrynią') + ' · ' + stats.chestsAvailable}
         >
           <Icon name="df:chest" size={15} />
           {stats.chestsAvailable > 0 ? <span className="num-px text-[17px]">{stats.chestsAvailable}</span> : <span className="num-px text-[17px]">0</span>}
@@ -584,7 +584,7 @@ function ChestOpening({ onClose }: { onClose: () => void }) {
               <ChestArt size={230} open={phase === 'opening'} glow={r.hex} shine={phase === 'closed'} />
             </div>
           </div>
-          <p className="mt-6 font-display text-2xl font-extrabold text-white">{phase === 'closed' ? L('Tap to open', 'Bakstelėk, kad atidarytum') : phase === 'charge' ? L('Something is glowing…', 'Kažkas švyti…') : 'Opening…'}</p>
+          <p className="mt-6 font-display text-2xl font-extrabold text-white">{phase === 'closed' ? L('Tap to open', 'Bakstelėk, kad atidarytum') : phase === 'charge' ? L('Something is glowing…', 'Kažkas švyti…') : L('Opening…', 'Atidaroma…')}</p>
           <p className="text-sm text-slate-400 mt-1">
             {phase === 'charge'
               ? L('Tap to skip', 'Bakstelėk, kad praleistum')

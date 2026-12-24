@@ -102,7 +102,8 @@ function VerifyBody({ quest: original }: { quest: Quest }) {
   const log = original.frequency === 'daily' ? state.dayLogs[key] : state.weekLogs[key];
   const done = !!log?.completedQuestIds.includes(original.id);
   const proven = log?.verified?.[original.id];
-  const { xp } = questReward(key, original.id, log?.lockedXp?.[original.id] ?? original.xp);
+  const baseXp = log?.lockedXp?.[original.id] ?? original.xp;
+  const xp = original.custom ? baseXp : questReward(key, original.id, baseXp).xp;
   // A quiz answered right while this sheet is open stays on screen, so the "why" can be read.
   const [quizLive] = useState(() => rule.kind === 'quiz' && !proven);
 

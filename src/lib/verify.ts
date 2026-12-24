@@ -70,12 +70,16 @@ const RE = {
   endsEarly: /\b(until|till|before (school|work|lunch|noon|breakfast|class))\b|breakfast|morning|\bwake/,
 };
 
-/** Minutes written in a title: "10 minutes", "20 min", "1 hour", "1.5h". */
+/** Parse durations once for the optional timer and the picker. */
 export function minutesIn(text: string): number | null {
-  const h = text.match(/(\d+(?:[.,]\d+)?)[\s-]*(?:h|hr|hrs|hours?)\b/);
-  if (h) return Math.round(parseFloat(h[1].replace(',', '.')) * 60);
-  const m = text.match(/(\d+)[\s-]*(?:m|min|mins|minutes?)\b/);
-  return m ? parseInt(m[1], 10) : null;
+  const h = text.match(/(\d+(?:[.,]\d+)?)[\s-]*(?:hours?|hrs?|h)(?=\b|\d)(?:\s*(\d{1,2})[\s-]*(?:minutes?|mins?|m)\b)?/i);
+  if (h) return Math.round(parseFloat(h[1].replace(',', '.')) * 60) + Number(h[2] ?? 0);
+  const m = text.match(/(?:(\d+)\s*[×x]\s*)?(\d+)[\s-]*(?:minutes?|mins?)\b/i);
+  if (m) return Number(m[1] ?? 1) * Number(m[2]);
+  // Keep compact timers like "read 15m". Treat "500 m" and long track distances
+  // like "500m" as metres, even if they precede a duration in the same title.
+  const short = text.match(/\b(\d+)m\b/i);
+  return short && Number(short[1]) < 100 ? Number(short[1]) : null;
 }
 
 const clampMin = (n: number) => Math.max(5, Math.min(120, Math.round(n)));
@@ -134,8 +138,14 @@ function genRule(q: { gen?: Quest['gen']; measure?: Quest['measure'] }): VerifyR
     case 'count':
       if (p.unit === 'steps') return { kind: 'steps', chip: L('Real steps', 'Tikri žingsniai'), how: L('Counted by your phone. Steps can’t be typed in.', 'Skaičiuoja telefonas. Žingsnių įvesti negalima.') };
       return { kind: 'count', chip: L('Log it', 'Žymėk'), how: L('Log the amount as you go. It completes at the goal.', 'Žymėk, kiek padarei. Užduotis baigiasi pasiekus tikslą.') };
-    case 'timer':
-      return { kind: 'session', minutes: clampMin(n ?? 10), chip: L('How did it go?', 'Kaip sekėsi?'), how: Lf(`About ${n ?? 10} minutes. When you're done, tap how it went. A timer is there if you want one.`, `Apie ${n ?? 10} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.`, 'About {0} minutes. When you\'re done, tap how it went. A timer is there if you want one.', [n ?? 10]) };
+    case 'timer': {
+      // Pool amounts can be seconds or rounds. The other timed challenges
+      // give whole minutes, sometimes as a fixed number in the English title.
+      const minutes = pq.fam === 'wall-sit' && n ? n / 60
+        : pq.fam === 'pomodoro' && n ? n * (25 + 5)
+        : n ?? minutesIn(pq.title[0]) ?? 10;
+      return { kind: 'session', minutes, chip: L('How did it go?', 'Kaip sekėsi?'), how: Lf(`About ${minutes} minutes. When you're done, tap how it went. A timer is there if you want one.`, `Apie ${minutes} min. Baigęs pažymėk, kaip sekėsi. Laikmatis yra, bet nebūtinas.`, 'About {0} minutes. When you\'re done, tap how it went. A timer is there if you want one.', [minutes]) };
+    }
     case 'photo':
       return { ...photoRule(), see: lt ? p.see[1] : L(p.see[0], p.see[1]) };
     case 'answer':
@@ -175,7 +185,9 @@ export function needsProof(q: Parameters<typeof verifyRuleFor>[0]): boolean {
 /** The quest as it is today: a Quest Swap shows (and is proven as) the replacement. */
 export function effectiveQuest(state: AppState, q: Quest, dayKey: string): Quest {
   const swap = q.frequency === 'daily' ? state.dayLogs[dayKey]?.swaps?.[q.id] : undefined;
-  return swap ? { ...q, ...swap, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined, verify: undefined, discoverId: undefined, gen: undefined } : q;
+  // Saving to JSON removes undefined fields. A replacement with no description
+  // must not inherit the previous quest's photo or timer instructions on reload.
+  return swap ? { ...q, title: swap.title, icon: swap.icon, description: swap.description, promptForNote: false, measure: undefined, noteList: undefined, noteMinWords: undefined, details: undefined, verify: undefined, discoverId: undefined, gen: undefined } : q;
 }
 
 // ---------- Timers ----------

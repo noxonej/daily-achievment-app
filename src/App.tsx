@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Suspense, lazy, startTransition, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { VerifyHost } from './components/verify/VerifySheet';
 import { SleepOverlay, sleepTool } from './components/SleepTool';
 import { Header } from './components/Header';
@@ -127,8 +127,6 @@ export default function App() {
     if (params.get('focus') === '1') focusTimer.open();
     if (params.get('breathe') === '1') breathe.open();
     if (params.get('sleep') === '1') sleepTool.open();
-    // "Quick add" shortcut on the app icon: jump into the quick-add box.
-    if (params.get('add') === '1') setTimeout(() => document.querySelector<HTMLInputElement>('input[data-quick-add]')?.focus(), 500);
     // Opened from a friend's invite link: remember their code and show Friends.
     const invite = params.get('invite');
     if (invite) {
@@ -152,8 +150,11 @@ export default function App() {
   useBackToClose(view !== 'today', () => setView('today'));
   const directionRef = useRef<'left' | 'right'>('right');
   // Each tab has its own glow colour (its "mood"); CSS reads it from <html data-view>.
-  useEffect(() => {
+  const lastView = useRef(view);
+  useLayoutEffect(() => {
     document.documentElement.dataset.view = view;
+    if (lastView.current !== view) window.scrollTo({ top: 0, behavior: 'instant' });
+    lastView.current = view;
   }, [view]);
   // A tab opened from a link (or ?view=) counts as visited, so Simple mode unlocks it.
   useEffect(() => {
@@ -162,11 +163,9 @@ export default function App() {
   }, [view]);
 
   function setView(next: ViewId) {
-    if (next === view) return;
     directionRef.current = VIEW_ORDER.indexOf(next) > VIEW_ORDER.indexOf(view) ? 'right' : 'left';
-    dispatch({ type: 'GUIDE_MARK', key: `visit:${next}` });
-    setViewState(next);
-    window.scrollTo({ top: 0 });
+    // Keep the current screen in place while the new tab's chunk is loading.
+    startTransition(() => setViewState(next));
   }
 
   return (

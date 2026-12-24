@@ -1,0 +1,94 @@
+/* Keep touch targets aligned with the space reserved below each view. */
+.nav-tabs-wrap {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 30;
+  pointer-events: none;
+  padding: 18px max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left));
+  background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 95%, transparent) 80%);
+}
+.nav-tabs {
+  --nav-surface: #161e29;
+  --nav-idle: #b0bdcf;
+  --nav-on: #dbedff;
+  --nav-selection: #28425d;
+  --nav-edge: #7db6ee3d;
+  position: relative;
+  margin-inline: auto;
+  max-width: 28rem;
+  height: 62px;
+  pointer-events: auto;
+  display: flex;
+  border-radius: 24px;
+  background: var(--nav-surface);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 10px 24px -8px rgb(3 9 18 / 40%);
+}
+:root[data-theme='light'] .nav-tabs {
+  --nav-surface: #fff;
+  --nav-idle: #52657b;
+  --nav-on: #163f69;
+  --nav-selection: #deedff;
+  --nav-edge: #77a8da45;
+  box-shadow: 0 0 0 1px var(--line), 0 10px 24px -8px rgb(16 39 61 / 18%);
+}
+.nav-tabs__selection {
+  position: absolute;
+  inset: 0 auto 0 0;
+  pointer-events: none;
+  transition: transform 230ms var(--ease-out);
+}
+.nav-tabs__selection::before {
+  content: '';
+  position: absolute;
+  inset: 5px 4px;
+  border-radius: 19px;
+  background: var(--nav-selection);
+  box-shadow: inset 0 0 0 1px var(--nav-edge);
+}
+.nav-tabs__button {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 20px;
+  font-size: clamp(10px, 2.95vw, 11.5px);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  word-spacing: normal;
+  color: var(--nav-idle);
+  transition: color 140ms ease;
+}
+.nav-tabs__icon {
+  position: relative;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  transition: transform 210ms cubic-bezier(.2, .95, .35, 1.25);
+}
+.nav-tabs__button[aria-current] {
+  color: var(--nav-on);
+  font-weight: 800;
+}
+.nav-tabs__button[aria-current] .nav-tabs__icon { transform: translateY(-1px) scale(1.05); }
+.nav-tabs__button:focus-visible { outline: 2px solid var(--nav-on); outline-offset: -4px; }
+.nav-tabs__button:active { scale: 1; }
+.nav-tabs__button:active .nav-tabs__icon { transform: scale(0.9); transition-duration: 70ms; }
+.nav-tabs__new {
+  position: absolute;
+  top: -5px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: white;
+  background: #ba3454;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-tabs__button:hover { color: var(--nav-on); }
+}

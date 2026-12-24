@@ -24,7 +24,7 @@ import { backgroundRemindersSupported, pushIsActive, todaysMoments } from '../li
 import { MOTIVATION, localLine } from '../lib/motivation';
 import { showSystemNotification } from '../lib/notify';
 import { someTabsLocked } from '../lib/unlocks';
-import { L, isLt, Lf } from '../lib/lang';
+import { L, isLt } from '../lib/lang';
 import { tr, loadDict } from '../lib/tr';
 
 const TITLES: Record<SettingsPage, TKey> = {
@@ -478,12 +478,19 @@ function NotificationsPage() {
       <Group title={L('Motivation', 'Motyvacija')}>
         <SwitchRow
           label={L('Daily motivation', 'Dienos motyvacija')}
-          hint={Lf(`Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. ${MOTIVATION.length} different messages, so they don't repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.`, `Iki 3 trumpų žinučių per dieną, natūraliai išdėstytų tarp nurodytų laikų, kad prisimintum savo tikslus. ${MOTIVATION.length} skirtingos žinutės, todėl jos nesikartoja maždaug dvi savaites. Jei turi seriją ir dar nieko neatlikai, paskutinė primins ją išsaugoti.`, 'Up to 3 short messages a day, spread naturally between the times below, so you remember your goals. {0} different messages, so they don\'t repeat for about two weeks. If you have a streak and nothing is done yet, the last one reminds you to save it.', [MOTIVATION.length])}
+          hint={L('Choose how often to get reminders and when they can arrive. Echo can use the first one without adding any extra messages.', 'Pasirink, kiek priminimų nori gauti ir kada. Pirmąjį gali atsiųsti aidas, bendras priminimų skaičius nepadidės.')}
           on={prefs.nudges}
           onChange={toggleNudges}
         />
         {prefs.nudges && (
           <>
+            {(prefs.echoMode === 'friendly' || prefs.echoMode === 'bold') && (
+              <SwitchRow
+                label={L('Let Echo write my first daily reminder', 'Pirmą dienos priminimą patikėti aidui')}
+                on={!!prefs.echoReminder}
+                onChange={echoReminder => setPrefs({ echoReminder })}
+              />
+            )}
             <div className="flex items-center gap-3 px-4 py-3.5">
               <span className="flex-1 text-[15px] font-semibold text-white">{L('How many a day', 'Kiek per dieną')}</span>
               <div className="flex rounded-full bg-white/[0.06] p-0.5" role="radiogroup" aria-label={L('Messages a day', 'Žinučių per dieną')}>

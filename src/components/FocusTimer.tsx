@@ -1,189 +1,232 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { CalendarDays, Check, Coffee, ListTodo, Minimize2, Pause, Pencil, Play, RotateCw, Square, Timer, X } from 'lucide-react';
 import { useBackToClose } from '../lib/backstack';
 import { useApp } from '../store/AppContext';
 import { todayKey } from '../lib/date';
-import { focusTimer, formatClock, playChime, useFocusState, useTimeLeft } from '../lib/focusTimer';
-import { showSystemNotification } from '../lib/notify';
-import { Icon } from './Icon';
+import { now } from '../lib/clock';
+import { BREAK_MINUTES, focusDuration, focusTimer, formatClock, playChime, useFocusState, useTimeLeft, type FocusState } from '../lib/focusTimer';
+import { journeyFrom, unlockedView } from '../lib/journey';
 import { L, Lf } from '../lib/lang';
+import { dateFormat, hour12, shortUnit } from '../lib/locale';
+import { useNoDoubleTap } from '../lib/noDoubleTap';
+import { showSystemNotification } from '../lib/notify';
+import { HEIGHT, WIDTH, paintPanorama } from '../lib/panorama';
+import { checkedPlanIds, planItemsForDay, weekdayOfDate } from '../lib/weekPlan';
+import './focusTimer.css';
 
-const PRESETS = [15, 25, 45, 60];
-const R = 118;
-const C = 2 * Math.PI * R;
+const PRESETS = [5, 15, 25, 45, 60];
+const TICKS = Array.from({ length: 60 }, (_, i) =>
+  <path key={i} d={i % 5 ? 'M150 14v3' : 'M150 14v8'} transform={`rotate(${i * 6} 150 150)`} opacity={i % 5 ? .3 : .8} />
+);
 
-/** Full-screen focus timer plus a small pill above the nav bar while it runs in the background. */
-export function FocusTimer() {
+/** Keep the same view as the player's journey. Only the hands move on each tick. */
+function FocusClock({ session, left }: { session: FocusState; left: number }) {
+  const { state } = useApp();
+  const scene = useRef<HTMLCanvasElement>(null);
+  const today = todayKey();
+  const chapter = useMemo(() => {
+    const journey = journeyFrom(state.dayLogs, today);
+    return unlockedView(state.prefs?.journeyWindow, journey.days.length) ?? journey.chapter;
+  }, [state.dayLogs, today, state.prefs?.journeyWindow]);
+  useEffect(() => {
+    const ctx = scene.current?.getContext('2d');
+    if (ctx) paintPanorama(ctx, chapter);
+  }, [chapter]);
+
+  const finished = session.finishedAt !== null;
+  const paused = session.pausedLeftMs !== null;
+  const running = session.endAt !== null;
+  const progress = finished ? 1 : 1 - left / focusDuration(session);
+  const end = running ? dateFormat({ hour: 'numeric', minute: '2-digit', hour12: hour12() }).format(session.endAt!) : '';
+  const duration = session.resting ? BREAK_MINUTES : session.durationMin;
+  const detail = running ? Lf(`Ends at ${end}`, `Pabaiga ${end}`, 'Ends at {0}', [end])
+    : paused ? L('Paused', 'Pristabdyta') : shortUnit(duration, 'minute');
+
+  return (
+    <div className="focus-clock" data-running={running} data-finished={finished}>
+      <div className="focus-sky" aria-hidden="true">
+        <canvas ref={scene} width={WIDTH} height={HEIGHT} />
+      </div>
+      <svg viewBox="0 0 300 300" fill="none" aria-hidden="true" className="focus-orbit">
+        <circle cx="150" cy="150" r="143" stroke="#719ac9" strokeOpacity=".33" strokeWidth="4" />
+        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">{TICKS}</g>
+        <circle className="focus-arc" cx="150" cy="150" r="143" pathLength="100" stroke="currentColor" strokeWidth="4"
+          strokeLinecap="round" strokeDasharray="100" strokeDashoffset={100 * (1 - progress)} transform="rotate(-90 150 150)" />
+        <g className="focus-hand" style={{ transform: `rotate(${progress * 360}deg)` }}>
+          <circle cx="150" cy="7" r="7" fill="currentColor" />
+          <circle cx="150" cy="7" r="3" fill="#ffffff" />
+        </g>
+      </svg>
+      <div className="focus-time">
+        {finished ? (
+          <span className="focus-receipt" role="status">
+            <Check size={30} strokeWidth={3} />
+            {session.resting ? L('Break complete', 'Pertrauka baigta') : L('Nice work!', 'Puikus darbas!')}
+          </span>
+        ) : (
+          <span role="timer" className="focus-digits" key={duration}>{formatClock(left)}</span>
+        )}
+        <span className="focus-detail">{detail}</span>
+      </div>
+    </div>
+  );
+}
+
+function FocusOptions({ session, today }: { session: FocusState; today: string }) {
+  const { state } = useApp();
+  const tasks = (state.dayLogs[today]?.quickTasks ?? []).filter(t => !t.done)
+    .sort((a, b) => Number(!!b.top) - Number(!!a.top));
+  const checked = checkedPlanIds(state);
+  const plan = planItemsForDay(state, weekdayOfDate(today)).filter(item => !checked.has(item.id));
+  const choices = [
+    ...tasks.map(task => ({ id: task.id, text: task.text, kind: 'task' as const })),
+    ...plan.map(item => ({ id: item.id, text: item.text, kind: 'plan' as const })),
+  ];
+  const prompt = L('What are you focusing on?', 'Į ką susitelksi?');
+  return (
+    <>
+      <div className="focus-presets">
+        {PRESETS.map(m => (
+          <button key={m} onClick={() => focusTimer.setDuration(m)} aria-pressed={session.durationMin === m}>
+            {shortUnit(m, 'minute')}
+          </button>
+        ))}
+      </div>
+      <div className="focus-pick">
+        <label className="focus-field">
+          <Pencil size={17} aria-hidden="true" />
+          <input value={session.label} placeholder={prompt} aria-label={prompt} maxLength={100} enterKeyHint="done"
+            onKeyDown={e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) e.currentTarget.blur(); }}
+            onChange={e => focusTimer.setLabel(e.target.value)} />
+        </label>
+        {choices.length > 0 && (
+          <div className="focus-choices">
+            {choices.map(({ id, text, kind }) => {
+              const chosen = session.target?.id === id && session.target.kind === kind && session.target.date === today && session.label === text;
+              const Symbol = chosen ? Check : kind === 'plan' ? CalendarDays : ListTodo;
+              return (
+                <button key={kind + id} aria-pressed={chosen}
+                  onClick={() => chosen ? focusTimer.setLabel('') : focusTimer.setLabel(text, { id, kind, date: today })}>
+                  <Symbol size={16} aria-hidden="true" /><span>{text}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+
+function FinishActions({ session, today }: { session: FocusState; today: string }) {
   const { state, dispatch } = useApp();
-  const s = useFocusState();
-  useBackToClose(s.open, () => focusTimer.close());
+  const target = session.target;
+  const pending = target?.date === today && !session.resting && (target.kind === 'task'
+    ? state.dayLogs[today]?.quickTasks?.some(t => t.id === target.id && !t.done && t.text === session.label)
+    : planItemsForDay(state, weekdayOfDate(today)).some(item => item.id === target.id && item.text === session.label) && !checkedPlanIds(state).has(target.id));
+  function markDone() {
+    // Don't toggle a recurring item on a different day if the clock rolled over while the dialog was open.
+    if (!pending || !target || target.date !== todayKey()) return;
+    if (target.kind === 'task') dispatch({ type: 'TOGGLE_QUICK_TASK', taskId: target.id });
+    else dispatch({ type: 'PLAN_TOGGLE', itemId: target.id });
+    focusTimer.setLabel('');
+  }
+  return (
+    <>
+      {pending && <button className="focus-secondary" onClick={markDone}><Check size={18} />{L('Mark done', 'Pažymėti atlikta')}</button>}
+      <div className="focus-actions">
+        {!session.resting && (
+          <button className="focus-primary" onClick={focusTimer.startBreak}><Coffee size={19} />{L('5 min break', '5 min. pertrauka')}</button>
+        )}
+        <button className={session.resting ? 'focus-primary' : 'focus-secondary'} onClick={focusTimer.start}>
+          <RotateCw size={18} />{L('Another round', 'Dar vienas ratas')}
+        </button>
+      </div>
+      <button className="focus-done" onClick={() => { focusTimer.acknowledge(); focusTimer.close(); }}>{L('Done', 'Baigta')}</button>
+    </>
+  );
+}
+
+/** Full-screen focus timer plus a minimized, resumable clock above the nav. */
+export function FocusTimer() {
+  const { state, dispatch, storageKey } = useApp();
+  const s = useFocusState(storageKey);
+  useBackToClose(s.open, focusTimer.close);
+  const noDoubleTap = useNoDoubleTap();
   const left = useTimeLeft(s);
   const running = s.endAt !== null;
   const paused = s.pausedLeftMs !== null;
-  const idle = !running && !paused;
-  const total = s.durationMin * 60000;
-  const progress = idle ? 0 : 1 - left / total;
-  const finishing = useRef(false);
+  const finished = s.finishedAt !== null;
+  const idle = !running && !paused && !finished;
+  const today = todayKey();
+  const todayMinutes = state.focusMinutes?.[today] ?? 0;
+  const title = s.resting ? L('Break', 'Pertrauka') : L('Focus', 'Susikaupimas');
+  const StatusIcon = s.resting ? Coffee : Timer;
 
-  // Finish exactly once when the clock hits zero (also catches up after the app was in the background).
   useEffect(() => {
-    if (!running || left > 0 || finishing.current) return;
-    finishing.current = true;
-    focusTimer.finish();
-    dispatch({ type: 'ADD_FOCUS_MINUTES', date: todayKey(), minutes: s.durationMin });
-    playChime();
-    try {
-      navigator.vibrate?.([200, 100, 200, 100, 300]);
-    } catch {
-      // no vibration support
+    if (s.endAt === null || left > 0 || !focusTimer.finish(s)) return;
+    if (!s.resting) {
+      // A late return to the app should credit the day the timer actually ended.
+      const date = todayKey(new Date(now() - Math.max(0, Date.now() - s.endAt)));
+      dispatch({ type: 'ADD_FOCUS_MINUTES', date, minutes: s.durationMin });
     }
-    showSystemNotification(L('Focus session complete', 'Susikaupimo sesija baigta'), `${s.durationMin} minutes${s.label ? ` · ${s.label}` : ''}. Take a short break.`);
-    setTimeout(() => (finishing.current = false), 500);
-  }, [running, left, s.durationMin, s.label, dispatch]);
+    playChime();
+    try { navigator.vibrate?.([150, 100, 150]); } catch { /* Optional haptics. */ }
+    showSystemNotification(s.resting ? L('Break complete', 'Pertrauka baigta') : L('Focus session complete', 'Susikaupimo sesija baigta'),
+      shortUnit(s.resting ? BREAK_MINUTES : s.durationMin, 'minute'));
+  }, [s, left, dispatch]);
 
-  const todayMinutes = state.focusMinutes?.[todayKey()] ?? 0;
+  function stop() {
+    const minutes = focusTimer.stop();
+    if (minutes > 0) dispatch({ type: 'ADD_FOCUS_MINUTES', date: todayKey(), minutes });
+  }
 
   if (!s.open) {
-    if (idle && !s.finishedAt) return null;
+    if (idle) return null;
+    const Icon = finished ? Check : paused ? Pause : StatusIcon;
     return (
-      <button
-        onClick={() => focusTimer.open()}
-        className="fixed z-40 left-1/2 -translate-x-1/2 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] flex items-center gap-2 rounded-full bg-raised/95 border border-amber-400/40 shadow-xl px-4 py-2 animate-pop-in"
-      >
-        <span className={`w-2 h-2 rounded-full ${running ? 'bg-emerald-400 animate-pulse' : s.finishedAt ? 'bg-amber-400' : 'bg-slate-400'}`} />
-        <Icon name="⏱" size={16} className="text-amber-300" />
-        <span className="text-sm font-bold text-white tabular-nums">{s.finishedAt ? 'Done!' : formatClock(left)}</span>
-        {s.label && <span className="text-xs text-slate-400 max-w-[9rem] truncate">{s.label}</span>}
+      <button className="focus-pill" onClick={() => focusTimer.open()}>
+        <Icon size={17} /><strong>{finished ? L('Done', 'Baigta') : formatClock(left)}</strong>
+        <span>{s.resting || !s.label ? title : s.label}</span>
       </button>
     );
   }
 
   return (
-    <div data-overlay className="fixed inset-0 z-[70] bg-canvas flex flex-col backdrop-in">
-      <div className="flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">{L('Focus', 'Susikaupimas')}</p>
-          <p className="text-xs text-slate-500">{Lf(`${todayMinutes} min focused today`, `Šiandien susikaupta ${todayMinutes} min.`, '{0} min focused today', [todayMinutes])}</p>
-        </div>
-        <button
-          onClick={() => focusTimer.close()}
-          aria-label={idle ? 'Close' : 'Minimize'}
-          className="w-10 h-10 flex items-center justify-center rounded-full text-slate-300 hover:bg-white/10"
-        >
-          <Icon name="✕" size={20} />
-        </button>
-      </div>
-
-      <div className="flex-1 flex flex-col items-center justify-center px-6 sheet-in">
-        {s.finishedAt ? (
-          <div className="text-center">
-            <div className="w-24 h-24 mx-auto rounded-full bg-emerald-500/15 text-emerald-300 flex items-center justify-center animate-pop-in">
-              <Icon name="✅" size={48} />
-            </div>
-            <h2 className="font-display text-3xl font-extrabold text-white mt-5">{L('Nice work!', 'Puikus darbas!')}</h2>
-            <p className="text-slate-400 mt-2">
-              {Lf(`${s.durationMin} minutes of focus${s.label ? ` on "${s.label}"` : ''}. Stand up, drink water, rest your eyes for 5 minutes.`, `${s.durationMin} min. susikaupimo${s.label ? ` („${s.label}“)` : ''}. Atsistok, atsigerk vandens, 5 minutes pailsink akis.`, '{0} minutes of focus{1}. Stand up, drink water, rest your eyes for 5 minutes.', [s.durationMin, s.label ? ` (${s.label})` : ''])}
-            </p>
-            <div className="flex gap-2.5 mt-8 justify-center">
-              <button
-                onClick={() => {
-                  focusTimer.acknowledge();
-                  focusTimer.close();
-                }}
-                className="rounded-2xl bg-white/5 border border-white/10 text-white font-semibold px-5 py-3"
-              >
-                {L('Done', 'Baigta')}
-              </button>
-              <button
-                onClick={() => {
-                  focusTimer.acknowledge();
-                  focusTimer.start();
-                }}
-                className="rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-bold px-5 py-3"
-              >
-                {L('Another round', 'Dar vienas ratas')}
-              </button>
-            </div>
+    <div data-overlay role="dialog" aria-modal="true" aria-label={title} className="focus-overlay" data-break={!!s.resting} onClickCapture={noDoubleTap}>
+      <div className="focus-shell">
+        <div className="focus-top">
+          <div>
+            <h2><StatusIcon size={21} />{title}</h2>
+            <p>{Lf(`${todayMinutes} min focused today`, `Šiandien susikaupta ${todayMinutes} min.`, '{0} min focused today', [todayMinutes])}</p>
           </div>
-        ) : (
-          <>
-            <input
-              value={s.label}
-              onChange={(e) => focusTimer.setLabel(e.target.value)}
-              placeholder={L('What are you focusing on?', 'Į ką susikaupi?')}
-              maxLength={60}
-              className="w-full max-w-xs text-center bg-transparent border-b border-white/10 focus:border-amber-400/60 text-lg text-white placeholder:text-slate-600 py-2 mb-8 focus:outline-none"
-            />
-            <div className="relative" style={{ width: 272, height: 272 }}>
-              <svg viewBox="0 0 272 272" className="w-full h-full -rotate-90">
-                <circle cx="136" cy="136" r={R} fill="none" stroke="rgba(255,255,255,0.07)" strokeWidth="12" />
-                <circle
-                  cx="136"
-                  cy="136"
-                  r={R}
-                  fill="none"
-                  stroke="url(#focusGrad)"
-                  strokeWidth="12"
-                  strokeLinecap="round"
-                  strokeDasharray={`${C * progress} ${C}`}
-                  opacity={progress > 0 ? 1 : 0}
-                  style={{ transition: 'stroke-dasharray 0.3s linear' }}
-                />
-                <defs>
-                  <linearGradient id="focusGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stopColor="#fbbf24" />
-                    <stop offset="1" stopColor="#ea580c" />
-                  </linearGradient>
-                </defs>
-              </svg>
-              <div className="absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-display text-6xl font-extrabold text-white tabular-nums tracking-tight">{formatClock(left)}</span>
-                <span className="text-sm text-slate-400 mt-1">{running ? L('Stay with it', 'Neatsitrauk') : paused ? 'Paused' : `${s.durationMin} min session`}</span>
-              </div>
-            </div>
-
-            {idle && (
-              <div className="flex gap-2 mt-8">
-                {PRESETS.map((m) => (
-                  <button
-                    key={m}
-                    onClick={() => focusTimer.setDuration(m)}
-                    aria-pressed={s.durationMin === m}
-                    className={`w-16 rounded-xl border py-2 text-sm font-bold transition ${
-                      s.durationMin === m ? 'bg-amber-500/15 border-amber-400 text-amber-200' : 'border-white/10 text-slate-300'
-                    }`}
-                  >
-                    {m}m
+          <button onClick={focusTimer.close} aria-label={idle ? L('Close', 'Uždaryti') : L('Minimize', 'Sumažinti')}>
+            {idle ? <X size={21} /> : <Minimize2 size={19} />}
+          </button>
+        </div>
+        <div className="focus-body">
+          <FocusClock session={s} left={left} />
+          <div key={finished ? 'end' : idle ? 'setup' : 'run'} className="focus-controls">
+            {idle && <FocusOptions session={s} today={today} />}
+            {!idle && !s.resting && s.label && <p className="focus-label">{s.label}</p>}
+            {finished ? <FinishActions session={s} today={today} /> : (
+              <>
+                <div className="focus-actions">
+                  {!idle && (
+                    <button className="focus-secondary" onClick={stop}>
+                      <Square size={15} fill="currentColor" />{s.resting ? L('End break', 'Baigti pertrauką') : L('Stop', 'Stabdyti')}
+                    </button>
+                  )}
+                  <button className="focus-primary" onClick={running ? focusTimer.pause : paused ? focusTimer.resume : focusTimer.start}>
+                    {running ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
+                    {running ? L('Pause', 'Pristabdyti') : paused ? L('Resume', 'Tęsti') : L('Start', 'Pradėti')}
                   </button>
-                ))}
-              </div>
+                </div>
+                {!idle && !s.resting && <p className="focus-note">{L('Stopping early still counts the minutes you did.', 'Sustojus anksčiau, susikauptos minutės vis tiek įskaitomos.')}</p>}
+              </>
             )}
-
-            <div className="flex items-center gap-4 mt-8">
-              {!idle && (
-                <button
-                  onClick={() => {
-                    const mins = focusTimer.stop();
-                    if (mins > 0) dispatch({ type: 'ADD_FOCUS_MINUTES', date: todayKey(), minutes: mins });
-                  }}
-                  aria-label={L('Stop', 'Stabdyti')}
-                  className="w-14 h-14 rounded-full bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center"
-                >
-                  <Icon name="↺" size={22} />
-                </button>
-              )}
-              <button
-                onClick={() => (running ? focusTimer.pause() : paused ? focusTimer.resume() : focusTimer.start())}
-                aria-label={running ? 'Pause' : paused ? 'Resume' : 'Start'}
-                className="w-20 h-20 rounded-full bg-amber-600 hover:bg-amber-500 text-white flex items-center justify-center shadow-[0_12px_32px_-8px_rgba(245,158,11,0.7)]"
-              >
-                <Icon name={running ? '⏸' : '▶'} size={32} fill="currentColor" />
-              </button>
-            </div>
-            <p className="text-xs text-slate-500 mt-6 text-center max-w-xs">
-              {idle ? 'Put your phone face down. You can leave the app; the timer keeps going.' : L('Stopping early still counts the minutes you did.', 'Sustojus anksčiau padarytos minutės vis tiek įskaitomos.')}
-            </p>
-          </>
-        )}
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -8,7 +8,6 @@ import { Modal } from './Modal';
 import type { Quest } from '../lib/types';
 import { UNIT_META } from '../lib/measure';
 import { useCompletionFx } from '../lib/useCompletionFx';
-import { questReward } from '../lib/rewards';
 import { runTracker } from '../lib/runTracker';
 import { FloatingReward } from './FloatingReward';
 import { InfoDisclosure } from './InfoDisclosure';
@@ -43,8 +42,7 @@ export function MeasureQuestCard({
   const setPrefs = (prefs: { stepsAuto: boolean }) => dispatch({ type: 'SET_PREFS', prefs });
   const m = quest.measure!;
   const meta = UNIT_META[m.unit];
-  const { justCompleted } = useCompletionFx(completed);
-  const { xp, crit } = questReward(periodKey, quest.id, quest.xp);
+  const { justCompleted, xp, crit, noXp } = useCompletionFx(quest, completed, periodKey);
   const [entry, setEntry] = useState('');
   const [adjusting, setAdjusting] = useState(false);
   const size = m.size ?? 250;
@@ -86,7 +84,7 @@ export function MeasureQuestCard({
         </div>
         <div className="min-w-0 flex-1">
           <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>{questTitle(quest)}</p>
-          {quest.description && <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{questDesc(quest)}</p>}
+          {quest.description && <p className="text-xs text-slate-400 mt-0.5">{questDesc(quest)}</p>}
           <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
@@ -94,7 +92,7 @@ export function MeasureQuestCard({
             </div>
           )}
         </div>
-        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{quest.xp} XP</span>
+        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">{noXp ? 0 : '+' + quest.xp} XP</span>
       </div>
 
       <div className="mt-3">
@@ -135,7 +133,7 @@ export function MeasureQuestCard({
           </div>
         ) : (
           <div className="h-2 rounded-full bg-white/10 overflow-hidden mt-2">
-            <div className={`h-full rounded-full transition-all duration-500 ${completed ? 'bg-emerald-400' : 'bg-amber-400'}`} style={{ width: `${pct}%` }} />
+            <div className={`h-full rounded-full origin-left transition-transform duration-500 ${completed ? 'bg-emerald-400' : 'bg-amber-400'}`} style={{ transform: `scaleX(${pct / 100})` }} />
           </div>
         )}
       </div>
@@ -230,7 +228,7 @@ export function MeasureQuestCard({
           <span className="complete-sweep" />
         </span>
       )}
-      {justCompleted && <FloatingReward xp={xp} crit={crit} />}
+      {justCompleted && xp > 0 && <FloatingReward xp={xp} crit={crit} />}
       <AdjustMeasure open={adjusting} onClose={() => setAdjusting(false)} questId={quest.id} title={questTitle(quest)} measure={m} />
     </div>
   );

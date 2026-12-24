@@ -9,8 +9,7 @@ import type { ArmPose, Rig } from '../../components/PixelAvatar';
  * so two animations never fight over the sprite. Every frame has a fixed length in ms and the
  * time comes from one clock, so the timing is the same on a fast or slow phone.
  *
- * Frames are poses of the pixel rig (see Rig in PixelAvatar.tsx); jumps add an arc that lifts the
- * whole sprite by whole pixels.
+ * Poses stay on the pixel grid. The renderer moves the torso and the jump arc in screen pixels.
  */
 
 /** 'desk' (2026-12-06): sitting at the desk, seen from behind, typing away at the computer. */
@@ -37,20 +36,30 @@ export const FRAMES = {
   settle: { body: 1, arms: ['fwd', 'fwd'] },
   // Walk: contact (front foot down, back heel up), passing (swinging boot lifted, body up).
   walk1: { legs: [{ dx: -1 }, { dx: 1, lift: 1 }], arms: ['fwd', 'back'] },
-  walk2: { body: -1, legs: [{}, { lift: 2 }], arms: D },
+  walkPushL: { legs: [{ dx: -1 }, { lift: 2 }], arms: ['fwd', 'down'] },
+  walkPassL: { legs: [{}, { dx: 1, lift: 1 }], arms: ['down', 'fwd'] },
+  walk2: { legs: [{}, { lift: 2 }], arms: D },
   walk3: { legs: [{ dx: -1, lift: 1 }, { dx: 1 }], arms: ['back', 'fwd'] },
-  walk4: { body: -1, legs: [{ lift: 2 }, {}], arms: D },
+  walkPushR: { legs: [{ lift: 2 }, { dx: 1 }], arms: ['down', 'fwd'] },
+  walkPassR: { legs: [{ dx: -1, lift: 1 }, {}], arms: ['fwd', 'down'] },
+  walk4: { legs: [{ lift: 2 }, {}], arms: D },
   // Run: longer strides, bent arms, the head leans forward, a moment with both feet off the floor.
   run1: { headX: 1, legs: [{ dx: -1 }, { dx: 2, lift: 2 }], arms: ['bentF', 'bentB'] },
-  run2: { headX: 1, body: -1, legs: [{ lift: 1 }, { lift: 3 }], arms: ['bentF', 'bentB'] },
+  runPushL: { headX: 1, legs: [{ dx: -1 }, { dx: 1, lift: 3 }], arms: ['bentF', 'back'] },
+  run2: { headX: 1, legs: [{ lift: 1 }, { lift: 3 }], arms: ['fwd', 'fwd'] },
+  runPassL: { headX: 1, legs: [{ dx: -1, lift: 2 }, { dx: 1, lift: 1 }], arms: ['back', 'bentF'] },
   run3: { headX: 1, legs: [{ dx: -2, lift: 2 }, { dx: 1 }], arms: ['bentB', 'bentF'] },
-  run4: { headX: 1, body: -1, legs: [{ lift: 3 }, { lift: 1 }], arms: ['bentB', 'bentF'] },
+  runPushR: { headX: 1, legs: [{ dx: -1, lift: 3 }, { dx: 1 }], arms: ['back', 'bentF'] },
+  run4: { headX: 1, legs: [{ lift: 3 }, { lift: 1 }], arms: ['fwd', 'fwd'] },
+  runPassR: { headX: 1, legs: [{ dx: -1, lift: 1 }, { dx: 1, lift: 2 }], arms: ['bentF', 'back'] },
   // Jumps
   crouch: { body: 1, arms: ['back', 'back'] },
   crouch2: { body: 2, arms: ['back', 'back'] },
-  launch: { body: -1, legs: [{ lift: 1 }, { lift: 1 }], arms: ['up', 'up'] },
+  launch: { arms: ['up', 'up'] },
   air: { legs: [{ lift: 2 }, { lift: 1 }], arms: ['up', 'up'] },
-  airOut: { legs: [{ lift: 1 }, { lift: 2 }], arms: ['out', 'out'] },
+  tuck: { legs: [{ dx: -1, lift: 3 }, { dx: 1, lift: 2 }], arms: ['up', 'up'] },
+  airOut: { legs: [{ dx: -1, lift: 2 }, { dx: 1, lift: 1 }], arms: ['out', 'out'] },
+  brace: { legs: [{ dx: -1 }, { dx: 1 }], arms: ['out', 'out'] },
   land: { body: 2, arms: ['out', 'out'] },
   land1: { body: 1, arms: ['fwd', 'fwd'] },
   // Gestures
@@ -76,8 +85,8 @@ export const FRAMES = {
   flex2: { body: -1, legs: [{ dx: -1 }, { dx: 1 }], arms: ['up', 'up'] },
   bow1: { body: 1, head: 1, arms: ['fwd', 'fwd'] },
   bow2: { body: 2, head: 2, arms: ['fwd', 'fwd'] },
-  clap1: { arms: ['fwd', 'fwd'] },
-  clap2: { arms: ['bentF', 'bentF'] },
+  clap1: { arms: ['bentF', 'bentF'] },
+  clap2: { arms: ['clap', 'clap'] },
   think: { headX: 1, eyes: 'side', arms: ['down', 'bentF'] },
   shrug: { body: -1, arms: ['out', 'out'] },
   salute: { body: -1, arms: ['down', 'wave'] },
@@ -157,6 +166,9 @@ interface Clip {
   steps: Step[];
   /** Arcs that lift the whole sprite: start (ms from clip start), length, height in pixels. */
   air?: Array<[number, number, number]>;
+  /** Torso keyframes [time in ms, height in cells] replace the rig's whole-row body offsets.
+   * Positive lifts the shoulders, negative bends the knees. Both feet stay on their stride. */
+  weight?: Array<[number, number]>;
   /** Face for the whole clip (a step's own face wins). */
   face?: string;
   /** Higher can cut into lower. */
@@ -175,16 +187,24 @@ export const LOOPS: Record<Base, Step[]> = {
     { f: 'inhale', ms: 1300 },
   ],
   walk: [
-    { f: 'walk1', ms: 130 },
-    { f: 'walk2', ms: 130 },
-    { f: 'walk3', ms: 130 },
-    { f: 'walk4', ms: 130 },
+    { f: 'walk1', ms: 65 },
+    { f: 'walkPushL', ms: 65 },
+    { f: 'walk2', ms: 65 },
+    { f: 'walkPassL', ms: 65 },
+    { f: 'walk3', ms: 65 },
+    { f: 'walkPushR', ms: 65 },
+    { f: 'walk4', ms: 65 },
+    { f: 'walkPassR', ms: 65 },
   ],
   run: [
-    { f: 'run1', ms: 90 },
-    { f: 'run2', ms: 90 },
-    { f: 'run3', ms: 90 },
-    { f: 'run4', ms: 90 },
+    { f: 'run1', ms: 45 },
+    { f: 'runPushL', ms: 45 },
+    { f: 'run2', ms: 45 },
+    { f: 'runPassL', ms: 45 },
+    { f: 'run3', ms: 45 },
+    { f: 'runPushR', ms: 45 },
+    { f: 'run4', ms: 45 },
+    { f: 'runPassR', ms: 45 },
   ],
   sit: [
     { f: 'stand', ms: 1500 },
@@ -358,16 +378,20 @@ export const CLIPS: Record<ClipName, Clip> = {
   jump: {
     priority: 3,
     steps: [
-      { f: 'crouch', ms: 70 },
-      { f: 'crouch2', ms: 60 },
-      { f: 'launch', ms: 90 },
-      { f: 'air', ms: 220 },
-      { f: 'airOut', ms: 110 },
-      { f: 'land', ms: 80 },
-      { f: 'land1', ms: 90 },
+      { f: 'crouch', ms: 65 },
+      { f: 'raiseBoth', ms: 45 },
+      { f: 'launch', ms: 60 },
+      { f: 'air', ms: 80 },
+      { f: 'tuck', ms: 120 },
+      { f: 'airOut', ms: 90 },
+      { f: 'brace', ms: 60 },
+      { f: 'land', ms: 65 },
+      { f: 'land1', ms: 75 },
+      { f: 'stand', ms: 60 },
     ],
-    // 2026-12-02: a bit lower (was 8): a quick hop, not a cartoon bounce.
-    air: [[130, 420, 6]],
+    // Load the legs, extend into the rise, then open out before touching down at 520 ms.
+    air: [[100, 420, 6]],
+    weight: [[65, -1.35], [130, .75], [285, 0], [465, .25], [520, 0], [580, -1.55], [680, .12]],
   },
   // Finished something big (level up, a reward): one jump with both arms up, a fist pump, done.
   // 2026-12-02: calmer than before (no waving loop, lower jump), so it feels proud rather than silly.
@@ -386,7 +410,8 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'pump', ms: 420, face: 'starstruck' },
       { f: 'settle', ms: 140 },
     ],
-    air: [[160, 450, 6]],
+    air: [[160, 440, 6]],
+    weight: [[115, -1.6], [195, .85], [370, .35], [600, 0], [665, -1.5], [860, -.45], [970, .5], [1260, .15], [1390, -.45]],
   },
   // A quest done: one small hop with both arms up.
   cheer: {
@@ -401,7 +426,8 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'pump', ms: 360 },
       { f: 'settle', ms: 120 },
     ],
-    air: [[90, 340, 3]],
+    air: [[90, 350, 3]],
+    weight: [[65, -.95], [160, .6], [440, 0], [500, -.85], [670, .3], [925, 0], [1040, -.35]],
   },
   hop: {
     priority: 2,
@@ -412,10 +438,12 @@ export const CLIPS: Record<ClipName, Clip> = {
       { f: 'land1', ms: 70 },
     ],
     air: [[70, 260, 2]],
+    weight: [[45, -.7], [110, .45], [330, 0], [380, -.7]],
   },
   wave: {
     priority: 1,
     seated: true,
+    weight: [[140, .48], [330, .18], [545, .5], [795, .15], [1050, .42], [1280, -.18]],
     steps: [{ f: 'raiseR', ms: 80 }, { f: 'wave1', ms: 120 }, ...rep(3, [{ f: 'wave2', ms: 170 }, { f: 'wave1', ms: 170 }]), { f: 'raiseR', ms: 90 }, { f: 'stand', ms: 120 }],
   },
   look: {
@@ -431,6 +459,7 @@ export const CLIPS: Record<ClipName, Clip> = {
   stretch: {
     priority: 1,
     face: 'calm',
+    weight: [[140, .3], [415, 1], [955, .76], [1340, -.62]],
     steps: [
       { f: 'inhale', ms: 160 },
       { f: 'raiseBoth', ms: 110 },
@@ -444,6 +473,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     priority: 1,
     seated: true,
     face: 'sleepy',
+    weight: [[195, .45], [480, .8], [1180, .35], [1520, -.52]],
     steps: [
       { f: 'inhale', ms: 200 },
       { f: 'raiseR', ms: 110 },
@@ -464,6 +494,7 @@ export const CLIPS: Record<ClipName, Clip> = {
   reach: {
     priority: 2,
     face: 'grin',
+    weight: [[70, -.45], [270, .4], [750, .15], [890, -.35]],
     steps: [
       { f: 'settle', ms: 90 },
       { f: 'reach', ms: 700 },
@@ -476,6 +507,7 @@ export const CLIPS: Record<ClipName, Clip> = {
   dance: {
     priority: 2,
     face: 'grin',
+    weight: [[100, .55], [275, -.8], [460, .55], [635, -.8], [820, .55], [995, -.8], [1180, .55], [1355, -.8]],
     steps: [...rep(2, [
       { f: 'dance1', ms: 190 },
       { f: 'dance2', ms: 170 },
@@ -486,6 +518,7 @@ export const CLIPS: Record<ClipName, Clip> = {
   flex: {
     priority: 2,
     face: 'grin',
+    weight: [[190, -.85], [500, 1], [1030, .7], [1310, -.55]],
     steps: [
       { f: 'settle', ms: 100 },
       { f: 'flex1', ms: 240 },
@@ -499,6 +532,7 @@ export const CLIPS: Record<ClipName, Clip> = {
   bow: {
     priority: 1,
     face: 'calm',
+    weight: [[280, -1.75], [670, -1.6], [990, .2]],
     steps: [
       { f: 'bow1', ms: 170 },
       { f: 'bow2', ms: 600 },
@@ -510,6 +544,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     priority: 1,
     seated: true,
     face: 'grin',
+    weight: [[120, .25], [185, -.35], [370, .25], [445, -.35], [620, .25], [705, -.35], [880, .25], [965, -.35]],
     steps: [...rep(4, [
       { f: 'clap1', ms: 130 },
       { f: 'clap2', ms: 130 },
@@ -529,6 +564,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     priority: 1,
     seated: true,
     face: 'calm',
+    weight: [[195, .9], [770, .65], [965, -.36]],
     steps: [
       { f: 'inhale', ms: 120 },
       { f: 'shrug', ms: 750 },
@@ -540,6 +576,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     priority: 1,
     seated: true,
     face: 'calm',
+    weight: [[185, .67], [960, .47], [1180, -.12]],
     steps: [
       { f: 'raiseR', ms: 90 },
       { f: 'salute', ms: 1000 },
@@ -552,6 +589,7 @@ export const CLIPS: Record<ClipName, Clip> = {
     priority: 1,
     seated: true,
     face: 'calm',
+    weight: [[440, .88], [1090, .65], [1510, -.42]],
     steps: [
       { f: 'typeRest', ms: 120 },
       { f: 'deskArmsOut', ms: 120 },
@@ -629,6 +667,8 @@ export const isEmote = (id: unknown): id is ClipName => EMOTES.some((e) => e.id 
 
 export interface Sample {
   frame: FrameId;
+  /** While moving, the legs stay on the walk cycle and only the upper pose comes from the jump. */
+  armsFrom?: FrameId;
   /** Sprite pixels the whole sprite is lifted (jumps). Fractional: drawn at screen-pixel steps. */
   lift: number;
   flip: boolean;
@@ -637,6 +677,17 @@ export interface Sample {
   clip: ClipName | null;
   /** Swivel chair angle and how far into the seat (2026-12-06). */
   seat: Seat;
+}
+
+/** Combine a moving jumper's arms and stride without changing the shared frames.
+ * Smooth breathing and weight shifts are drawn in screen pixels by CharacterSprite.
+ * Keep the original integer offsets only for clips without a weight curve and the duvet. */
+export function rigFor(sample: Sample, base: Base): Frame {
+  const rig: Frame = FRAMES[sample.frame];
+  if (sample.armsFrom) return { ...rig, arms: (FRAMES[sample.armsFrom] as Frame).arms };
+  const smoothBody = sample.clip ? CLIPS[sample.clip].weight
+    : sample.frame === 'settle' || (sample.frame === 'inhale' && base !== 'sleep');
+  return smoothBody && rig.body ? { ...rig, body: 0 } : rig;
 }
 
 /**
@@ -653,6 +704,12 @@ export function arc(u: number): number {
 
 const total = (steps: Step[]) => steps.reduce((n, s) => n + s.ms, 0);
 
+/** Zero velocity at each change of direction, independent of how often the screen refreshes. */
+function blend(from: number, to: number, at: number) {
+  const u = Math.max(0, Math.min(1, at));
+  return from + (to - from) * u * u * (3 - 2 * u);
+}
+
 function at(steps: Step[], t: number): Step {
   let acc = 0;
   for (const s of steps) {
@@ -668,11 +725,13 @@ export class Animator {
   private baseT0 = 0;
   private settleUntil = 0;
   private leanUntil = 0;
+  private transferFrom = 0;
   /** Sitting down or getting up: plays before the base loop (see BRIDGES). */
   private bridge: { steps: Step[]; t0: number; length: number; from: Seat } | null = null;
   /** Where the seat was at the last sample, so a new bridge starts from there (no snapping). */
   private seatNow: Seat = { a: 0, g: 0, s: 0 };
-  private clip: { name: ClipName; t0: number; length: number } | null = null;
+  private clip: { name: ClipName; t0: number; length: number; from: number } | null = null;
+  private lastKey = -Infinity;
   /** With reduced motion: no bobbing, bouncing or arcs, only faces and arm poses. */
   reduced: boolean;
   /** Called once when a clip finishes on its own (not when it's cut off). */
@@ -691,24 +750,70 @@ export class Animator {
     return this.base === 'walk' || this.base === 'run';
   }
 
+  /** A preference change while playing must also stop the chair, even if the base stays 'desk'. */
+  setReduced(reduced: boolean) {
+    if (reduced === this.reduced) return;
+    this.reduced = reduced;
+    this.leanUntil = this.settleUntil = 0;
+    this.bridge = this.clip = null;
+    this.seatNow = restingSeat(this.base);
+  }
+
+  /** Vertical travel above the waist, leaving planted feet on their own grid.
+   * One breath per idle loop, two weight transfers per full stride. */
+  torsoLift(now: number): number {
+    if (this.reduced || this.bridge) return 0;
+    if (this.clip) {
+      const { name, t0, length, from } = this.clip;
+      const curve = CLIPS[name].weight;
+      if (!curve) return 0;
+      const t = now - t0;
+      let start = 0, value = from;
+      for (const [end, target] of curve) {
+        if (t <= end) return blend(value, target, (t - start) / (end - start));
+        start = end;
+        value = target;
+      }
+      // Join the live stride at the end, even if the player changed speed midair.
+      return blend(value, this.moving ? this.loopLift(now) : 0, (t - start) / (length - start));
+    }
+    if (now < this.settleUntil) {
+      const u = (now - this.baseT0) / (this.settleUntil - this.baseT0);
+      return u < .4 ? blend(this.transferFrom, -.75, u / .4) : blend(-.75, 0, (u - .4) / .6);
+    }
+    if (now < this.leanUntil) return blend(this.transferFrom, 0, 1 - (this.leanUntil - now) / 90);
+    return this.loopLift(now);
+  }
+
+  private loopLift(now: number) {
+    if (now < this.baseT0 || (!this.moving && this.base !== 'idle' && this.base !== 'sit')) return 0;
+    const period = total(LOOPS[this.base]) / (this.moving ? 2 : 1);
+    const phase = ((now - this.baseT0) % period) / period;
+    const height = this.base === 'run' ? 1 : this.moving ? .76 : .58;
+    return height * .5 * (1 - Math.cos(phase * 2 * Math.PI));
+  }
+
   setBase(next: Base, now: number) {
     if (next === this.base) return;
     const prev = this.base;
     const loops = (b: Base) => b === 'walk' || b === 'run';
+    if (loops(prev) !== loops(next)) this.transferFrom = this.torsoLift(now);
     if (loops(prev) && loops(next)) {
       // Walk ↔ run: carry on from the same point of the stride so the feet don't jump.
-      const phase = ((now - this.baseT0) % total(LOOPS[prev])) / total(LOOPS[prev]);
+      const phase = (Math.max(0, now - this.baseT0) % total(LOOPS[prev])) / total(LOOPS[prev]);
       this.baseT0 = now - phase * total(LOOPS[next]);
     } else {
       this.baseT0 = now;
     }
     // Stopping: one frame where the weight settles, instead of snapping to a stand.
     // 2026-12-03: a little longer (was 80 / 120 ms) so stopping eases out instead of snapping.
-    if (loops(prev) && next === 'idle') this.settleUntil = now + (prev === 'run' ? 180 : 130);
+    if (loops(prev) && next === 'idle' && !this.clip) this.settleUntil = now + (prev === 'run' ? 180 : 130);
     else this.settleUntil = 0;
     // Starting from a stand: lean into the first step for a moment instead of jumping straight
     // into a full stride.
-    this.leanUntil = !loops(prev) && loops(next) && !this.reduced ? now + 90 : 0;
+    if (!loops(next) || this.reduced) this.leanUntil = 0;
+    else if (!loops(prev)) this.leanUntil = now + 90;
+    else if (now >= this.leanUntil) this.leanUntil = 0;
     // ...and the stride itself starts once the lean is done, on its first frame.
     if (this.leanUntil) this.baseT0 = this.leanUntil;
     // Sitting down / getting up (2026-12-06): a few in-between frames instead of a pop.
@@ -728,23 +833,37 @@ export class Animator {
       this.settleUntil = 0;
     }
     // Starting to move (or lying down) cuts off a gesture; a jump can carry on into a walk.
-    if (this.clip && (next === 'sleep' || (loops(next) && this.clip.name !== 'jump') || (seated(next) && !CLIPS[this.clip.name].seated))) this.clip = null;
+    if (this.clip && (next === 'sleep' || prev === 'desk' || (loops(next) && this.clip.name !== 'jump') || (seated(next) && !CLIPS[this.clip.name].seated))) this.clip = null;
     this.base = next;
   }
 
   /** Starts a clip. Returns false if it can't play now (moving, sitting, or a stronger clip is on). */
-  play(name: ClipName, now: number): boolean {
+  play(name: ClipName, now: number, key?: number): boolean {
+    // The room offers the newest of several events. When an emote expires an older jump
+    // can surface again. Consume each timestamp/counter once, including rejected inputs.
+    if (key !== undefined) {
+      if (key <= this.lastKey) return false;
+      this.lastKey = key;
+    }
     const c = CLIPS[name];
+    if (name.startsWith('desk') && this.base !== 'desk') return false;
     if (this.base === 'sleep' && name !== 'none') return false;
     if ((this.base === 'sit' || this.base === 'desk') && !c.seated) return false;
     if (this.moving && name !== 'jump') return false;
-    if (this.clip && now - this.clip.t0 < this.clip.length && CLIPS[this.clip.name].priority > c.priority) return false;
-    this.clip = { name, t0: now, length: total(c.steps) };
+    if (this.clip && now - this.clip.t0 < this.clip.length) {
+      const current = CLIPS[this.clip.name];
+      // Repeated taps must not teleport a jumper to the floor or snap a turning chair back.
+      if (current.priority > c.priority || current.turns || (current.air && name === this.clip.name)) return false;
+    }
+    // A gesture requested while getting up must still be visible after the chair finishes.
+    const t0 = this.bridge ? Math.max(now, this.bridge.t0 + this.bridge.length) : now;
+    this.clip = { name, t0, length: total(c.steps), from: this.torsoLift(now) };
     this.settleUntil = 0;
     return true;
   }
 
   stop() {
+    if (this.clip && CLIPS[this.clip.name].turns && !this.bridge) this.seatNow = restingSeat(this.base);
     this.clip = null;
   }
 
@@ -769,9 +888,9 @@ export class Animator {
     if (clip) {
       const t = now - clip.t0;
       if (t >= clip.length) {
-        this.clip = null;
-        // The base loop picks up from its start so a breath doesn't begin halfway.
-        this.baseT0 = now;
+        this.stop();
+        // Anchor to the exact end, even across a skipped frame or a hidden tab.
+        if (!this.moving) this.baseT0 = clip.t0 + clip.length;
         this.onEnd?.(clip.name);
       } else {
         const def = CLIPS[clip.name];
@@ -784,19 +903,20 @@ export class Animator {
             if (u > 0 && u < 1) lift = Math.max(lift, arc(u) * h);
           }
         let frame: FrameId = this.reduced && s.f !== 'lookR' ? 'stand' : s.f === 'turn' ? viewAt(this.seatNow.a) : s.f;
+        const armsFrom = this.moving && !this.reduced && frame !== 'stand' ? frame : undefined;
         if (this.moving) {
           const lf = at(LOOPS[this.base], (now - this.baseT0) % total(LOOPS[this.base])).f;
           frame = lf === 'turn' ? viewAt(this.seatNow.a) : lf;
         }
         let seat = this.seatNow;
-        if (def.turns) {
+        if (def.turns && !this.reduced) {
           // A clip that turns the chair (deskLook): the same timeline as getting in and out.
           const r = seatAt(def.steps, t, restingSeat(this.base));
           seat = r.seat;
           if (!this.reduced) frame = r.frame;
         }
         this.seatNow = seat;
-        return { frame, lift, flip: !!s.flip, face: s.face ?? def.face, clip: clip.name, seat };
+        return { frame, armsFrom, lift, flip: !this.reduced && !!s.flip, face: s.face ?? def.face, clip: clip.name, seat };
       }
     }
     const seat = this.seatNow;
@@ -812,6 +932,8 @@ export class Animator {
 
 /** Which way the pet's feet are while it trots along (0 still, 1 / 2 the two steps). */
 export function petStepFor(frame: FrameId): 0 | 1 | 2 {
+  if (frame.endsWith('PushL') || frame.endsWith('PassL')) return 1;
+  if (frame.endsWith('PushR') || frame.endsWith('PassR')) return 2;
   if (frame === 'walk1' || frame === 'run1' || frame === 'walk2' || frame === 'run2') return 1;
   if (frame === 'walk3' || frame === 'run3' || frame === 'walk4' || frame === 'run4') return 2;
   return 0;

@@ -20,14 +20,24 @@
 .stat-group.is-done .stat-group__icon { color: var(--color-emerald-300); background: color-mix(in oklab, var(--color-emerald-400) 16%, transparent); }
 .stat-group__name { display: block; font-size: 14.5px; font-weight: 700; color: var(--color-white); line-height: 1.2; }
 .stat-group__bar { display: block; margin-top: 6px; height: 4px; border-radius: 4px; overflow: hidden; background: color-mix(in oklab, var(--color-white) 8%, transparent); }
-.stat-group__bar > span { display: block; height: 100%; border-radius: 4px; background: var(--stat); transition: width 0.4s var(--ease-out); }
+.stat-group__bar > span { display: block; height: 100%; border-radius: 4px; background: var(--stat); transform-origin: left center; transition: transform 0.4s var(--ease-out); }
 .stat-group.is-done .stat-group__bar > span { background: var(--color-emerald-400); }
-.stat-group__count { flex-shrink: 0; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--color-slate-300); }
+.stat-group__count { flex-shrink: 0; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; color: var(--color-slate-300); }
 .stat-group__bonus { flex-shrink: 0; font-size: 10.5px; font-weight: 700; color: var(--color-slate-400); }
 .stat-group__chev { flex-shrink: 0; color: var(--color-slate-400); transition: transform 0.25s var(--ease-out); }
 .stat-group__chev.is-open { transform: rotate(180deg); }
 .stat-group__body > div > div { padding-left: 0.5rem; padding-right: 0.5rem; }
-.stat-group__tag {
+.stat-group[data-open='true'] { border-color: color-mix(in srgb, var(--stat) 32%, var(--line)); }
+.stat-group__head { min-height: 60px; padding: 10px 12px; }
+.stat-group__bar {
+  mask-image: repeating-linear-gradient(to right, #000 0 calc(100% / var(--segments) - 2px), transparent calc(100% / var(--segments) - 2px) calc(100% / var(--segments)));
+}
+.stat-group__list { display: grid; position: relative; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 4px 8px 10px; }
+.stat-group__list [data-flip] { overflow-wrap: anywhere; border-radius: 14px; scroll-margin-block: 84px; }
+.stat-group__list [data-flip]:focus-visible { outline: 2px solid var(--stat); }
+.stat-group__totals { display: grid; gap: 2px; justify-items: end; }
+.stat-group__count span > span { font-size: .8em; color: var(--color-slate-400); }
+.stat-group__tag { justify-self: start;
   display: inline-block; margin: 0 0 0.3rem 0.25rem; padding: 0 0.45rem; border-radius: 999px;
   font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--color-slate-300); border: 1px solid color-mix(in oklab, var(--color-white) 16%, transparent);

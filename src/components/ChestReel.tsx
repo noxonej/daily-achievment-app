@@ -128,7 +128,7 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
   // Where in the prize tile the marker stops (not always dead centre).
   const jitter = useMemo(() => (Math.random() - 0.5) * TILE * 0.4, []);
   const rare = prize.kind === 'item' ? prize.item.rarity : prize.kind === 'world' ? prize.drop.rarity : 'rare';
-  const ms = rare === 'legendary' || rare === 'mythic' ? 6200 : rare === 'epic' ? 5600 : 5000;
+  const ms = rare === 'legendary' || rare === 'mythic' ? 4300 : rare === 'epic' ? 3900 : 3500;
   const finish = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -136,16 +136,19 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
     const box = boxRef.current;
     if (!row || !box) return;
     const reduced = document.documentElement.dataset.motion === 'reduce' || !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    const half = box.clientWidth / 2;
-    const end = -(winAt * TILE + TILE / 2 - half + jitter);
-    const start = -(TILE * 2 - half);
+    done.current = false;
+    let callback = 0;
+    let decodeDeadline = 0;
+    let half = box.clientWidth / 2;
+    let end = -(winAt * TILE + TILE / 2 - half + jitter);
+    let start = -(TILE * 2 - half);
     let raf = 0;
     let lastTile = -1;
     let t0 = 0;
     let cancelled = false;
     const marker = box.querySelector<HTMLElement>('.chest-reel-marker');
     const place = (x: number) => {
-      row.style.transform = `translate3d(${Math.round(x * 2) / 2}px,0,0)`;
+      row.style.transform = `translate3d(${x}px,0,0)`;
     };
     const land = () => {
       if (done.current) return;
@@ -158,17 +161,35 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
       } catch {
         // optional
       }
-      setTimeout(() => doneRef.current(), reduced ? 200 : 900);
+      callback = window.setTimeout(() => doneRef.current(), reduced ? 160 : 720);
     };
+    const resize = new ResizeObserver(() => {
+      const nextHalf = box.clientWidth / 2;
+      start += nextHalf - half;
+      end += nextHalf - half;
+      half = nextHalf;
+      if (done.current) place(end);
+      else if (!t0) place(start);
+    });
+    resize.observe(box);
     finish.current = land;
+    const cleanup = () => {
+      cancelled = true;
+      resize.disconnect();
+      cancelAnimationFrame(raf);
+      clearTimeout(callback);
+      clearTimeout(decodeDeadline);
+      finish.current = () => {};
+    };
     if (reduced) {
       land();
-      return;
+      return cleanup;
     }
     const step = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - t0) / ms));
-      // Fast start, long slow finish (quintic ease-out).
-      const e = 1 - Math.pow(1 - t, 5);
+      // A brief acceleration into the spin, then a continuous glide to the prize.
+      // Smooth cubic velocity at both ends keeps the last tile moving until it lands.
+      const e = t * t * (6 - 8 * t + 3 * t * t);
       const x = start + (end - start) * e;
       place(x);
       // A tiny tick as each tile passes the marker.
@@ -198,11 +219,8 @@ export function ChestReel({ prize, look, onDone, skip }: { prize: ReelPrize; loo
       raf = requestAnimationFrame(step);
     };
     place(start);
-    Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, 350))]).then(go);
-    return () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
-    };
+    Promise.race([Promise.all(pics), new Promise(r => { decodeDeadline = window.setTimeout(r, 350); })]).then(go);
+    return cleanup;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 

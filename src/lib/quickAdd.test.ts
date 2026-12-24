@@ -19,6 +19,11 @@ describe('quick add', () => {
     expect(parse('every day: read 10 pages')).toEqual({ kind: 'quest', title: 'Read 10 pages' });
   });
 
+  it('keeps German and Portuguese spending notes free of parser keywords', () => {
+    expect(parse('4,50 für Mittagessen ausgegeben')).toMatchObject({ kind: 'expense', amount: 450, note: 'Mittagessen' });
+    expect(parse('Gastei 4,50 no almoço')).toMatchObject({ kind: 'expense', amount: 450, note: 'Almoço' });
+  });
+
   it('understands other everyday phrasings', () => {
     expect(parse('4,5 € coffee')).toMatchObject({ kind: 'expense', amount: 450 });
     expect(parse('bus ticket 2€')).toMatchObject({ kind: 'expense', amount: 200, categoryId: 'transport' });

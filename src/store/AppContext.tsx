@@ -1,10 +1,10 @@
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, useCallback, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState, useCallback, useSyncExternalStore, type ReactNode } from 'react';
 import type { AppState } from '../lib/types';
 import { reducer, createInitialState, migrateContent, type Action } from './reducer';
 import { normalizeLook } from '../data/avatar';
 import { computeDerivedStats } from '../lib/stats';
 import { ACHIEVEMENTS } from '../data/achievements';
-import { todayKey } from '../lib/date';
+import { msUntilNextMidnight, todayKey, weekKey } from '../lib/date';
 import { giftsFor } from '../lib/gifts';
 import { syncQuiz } from '../lib/quizClaims';
 import { flushClaims, queueClaims } from '../lib/claims';
@@ -41,7 +41,7 @@ export function loadState(storageKey: string): AppState {
 
 export type Celebration =
   | { kind: 'achievement'; id: string; title: string; description: string; icon: string }
-  | { kind: 'levelup'; level: number; title: string }
+  | { kind: 'levelup'; level: number; previousLevel: number; title: string }
   | { kind: 'goal'; id: string; title: string; icon: string };
 
 interface AppContextValue {
@@ -49,7 +49,7 @@ interface AppContextValue {
   dispatch: React.Dispatch<Action>;
   stats: ReturnType<typeof computeDerivedStats>;
   celebrations: Celebration[];
-  dismissCelebration: () => void;
+  dismissCelebration: (shown: Celebration) => void;
   isNewDay: boolean;
   dismissNewDay: () => void;
   /** Runs an action and offers a few seconds to undo it. */
@@ -65,18 +65,35 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
+// Wake at local midnight, on resume, and at least once a minute in case the
+// trusted clock or time zone changed. React only redraws when the date changes.
+function subscribeToDay(onChange: () => void) {
+  let timer: number;
+  const check = () => {
+    window.clearTimeout(timer);
+    onChange();
+    timer = window.setTimeout(check, Math.min(60_000, msUntilNextMidnight() + 50));
+  };
+  const onVisible = () => document.visibilityState === 'visible' && check();
+  check();
+  document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('pageshow', check);
+  return () => {
+    window.clearTimeout(timer);
+    document.removeEventListener('visibilitychange', onVisible);
+    window.removeEventListener('pageshow', check);
+  };
+}
+
 export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { children: ReactNode; storageKey?: string }) {
   const [state, dispatch] = useReducer(reducer, storageKey, loadState);
-  const stats = useMemo(() => computeDerivedStats(state), [state]);
+  const dayNow = useSyncExternalStore(subscribeToDay, todayKey);
+  const stats = useMemo(() => computeDerivedStats(state, dayNow), [state, dayNow]);
 
   const [celebrations, setCelebrations] = useState<Celebration[]>([]);
   const prevLevelRef = useRef<number | null>(null);
-  const celebratedAchievementIdsRef = useRef<Set<string>>(
-    new Set(state.unlockedAchievements.map((u) => u.id)),
-  );
   const prevGoalsCompletedRef = useRef<Set<string> | null>(null);
-
-  const [isNewDay, setIsNewDay] = useState(() => state.lastOpenedDate !== todayKey());
+  const isNewDay = state.lastOpenedDate !== dayNow;
 
   // One-off gifts for a linked Google account (each pays out once; some need a character name too).
   const profileName = state.profile?.name;
@@ -92,7 +109,9 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
 
   // Server check for quest rewards (2026-12-01, lib/claims.ts): finished quests are sent once each,
   // a little after the last change, and again when the phone is back online.
-  const todayLog = state.dayLogs[todayKey()];
+  const todayLog = state.dayLogs[dayNow];
+  const weekLog = state.weekLogs[weekKey()];
+  const periods = state.gen?.periods;
   const claimState = useRef(state);
   claimState.current = state;
   useEffect(() => {
@@ -108,11 +127,11 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       clearTimeout(id);
       window.removeEventListener('online', run);
     };
-  }, [storageKey, todayLog]);
+  }, [storageKey, todayLog, weekLog, periods]);
 
   // Daily 5 streak server count (2026-12-09, lib/quizClaims.ts): a finished quiz day is sent once;
   // the server's streak and best come back for the rare streak rewards and badges.
-  const quizToday = state.quiz?.days[todayKey()];
+  const quizToday = state.quiz?.days[dayNow];
   const quizDone = !!quizToday && quizToday.answers.length >= quizToday.ids.length;
   useEffect(() => {
     const accountId = listAccounts().find((a) => a.storageKey === storageKey)?.id;
@@ -141,7 +160,6 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
   const flushSave = useCallback(() => {
     clearTimeout(saveTimer.current);
     if (!dirty.current) return;
-    dirty.current = false;
     let json = '';
     try {
       json = JSON.stringify(latest.current);
@@ -150,7 +168,10 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       return;
     }
     // If the phone's storage is full the change still works this session, and the app says so.
-    setSaveFailed(!writeSave(storageKey, json));
+    // Keep an unsaved change pending for the next hide, even if storage failed
+    // on the first attempt and the user hasn't edited anything since.
+    dirty.current = !writeSave(storageKey, json);
+    setSaveFailed(dirty.current);
   }, [storageKey]);
   const firstSave = useRef(true);
   useEffect(() => {
@@ -188,34 +209,28 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       return;
     }
     if (stats.level > prevLevelRef.current) {
+      const previousLevel = prevLevelRef.current;
       setCelebrations((c) => [
         ...c,
-        { kind: 'levelup', level: stats.level, title: `Level ${stats.level}!` },
+        { kind: 'levelup', level: stats.level, previousLevel, title: `Level ${stats.level}!` },
       ]);
     }
     prevLevelRef.current = stats.level;
   }, [stats.level]);
 
-  // Achievement unlock detection. celebratedAchievementIdsRef is mutated
-  // synchronously so this stays correct even under StrictMode's double-invoke.
+  // Every metric can award a badge, including a mood check-in, savings or
+  // Daily 5. Guard the effect's double invocation while the unlock is pending.
+  const earnedIds = useMemo(() => new Set(state.unlockedAchievements.map((u) => u.id)), [state.unlockedAchievements]);
+  const lastCheckedStats = useRef<typeof stats | null>(null);
   useEffect(() => {
-    const newlyQualified = ACHIEVEMENTS.filter((a) => a.check(stats)).map((a) => a.id);
-    const toCelebrate = newlyQualified.filter((id) => !celebratedAchievementIdsRef.current.has(id));
-    if (toCelebrate.length > 0) {
-      for (const id of toCelebrate) celebratedAchievementIdsRef.current.add(id);
-      for (const id of toCelebrate) {
-        const def = ACHIEVEMENTS.find((a) => a.id === id);
-        if (def) {
-          setCelebrations((c) => [
-            ...c,
-            { kind: 'achievement', id: def.id, title: def.title, description: def.description, icon: def.icon },
-          ]);
-        }
-      }
-      dispatch({ type: 'UNLOCK_ACHIEVEMENTS', ids: toCelebrate });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stats.totalQuestsCompleted, stats.longestStreak, stats.totalPerfectDays, stats.level, stats.goalsCompleted, stats.daysActive]);
+    if (lastCheckedStats.current === stats) return;
+    lastCheckedStats.current = stats;
+    const earned = ACHIEVEMENTS.filter((a) => !earnedIds.has(a.id) && a.check(stats));
+    if (!earned.length) return;
+    const rewards = earned.map(({ id, title, description, icon }): Celebration => ({ kind: 'achievement', id, title, description, icon }));
+    setCelebrations((c) => [...c, ...rewards]);
+    dispatch({ type: 'UNLOCK_ACHIEVEMENTS', ids: earned.map((a) => a.id) });
+  }, [stats, earnedIds]);
 
   // Goal completion celebration
   useEffect(() => {
@@ -230,12 +245,12 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
     prevGoalsCompletedRef.current = completedIds;
   }, [state.goals]);
 
-  function dismissCelebration() {
-    setCelebrations((c) => c.slice(1));
-  }
+  const dismissCelebration = useCallback((shown: Celebration) => {
+    // A second tap during the exit animation must not consume the next award.
+    setCelebrations((c) => c[0] === shown ? c.slice(1) : c);
+  }, []);
 
   function dismissNewDay() {
-    setIsNewDay(false);
     dispatch({ type: 'MARK_DAY_OPENED', date: todayKey() });
   }
 
@@ -250,22 +265,7 @@ export function AppProvider({ children, storageKey = LEGACY_STORAGE_KEY }: { chi
       document.removeEventListener('visibilitychange', onVisible);
       clearInterval(t);
     };
-  }, []);
-
-  // The current day, rechecked every minute and when the app comes back to the front. Before
-  // 2026-12-06 the day's quests were only refreshed when the app started, so a phone that kept
-  // Squzo open overnight showed yesterday's bonus quests the next morning.
-  const [dayNow, setDayNow] = useState(() => todayKey());
-  useEffect(() => {
-    const check = () => setDayNow(todayKey());
-    const onVisible = () => document.visibilityState === 'visible' && check();
-    document.addEventListener('visibilitychange', onVisible);
-    const t = setInterval(check, 60_000);
-    return () => {
-      document.removeEventListener('visibilitychange', onVisible);
-      clearInterval(t);
-    };
-  }, []);
+  }, [dayNow]);
 
   // Ensure today's wildcard quest exists (or prune it if the feature is off).
   useEffect(() => {

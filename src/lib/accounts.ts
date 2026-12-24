@@ -121,6 +121,7 @@ export function deleteAccount(id: string) {
   if (acc) {
     try {
       localStorage.removeItem(acc.storageKey);
+      localStorage.removeItem(`questlog-focus-timer:${acc.storageKey}`);
     } catch {
       // ignore
     }

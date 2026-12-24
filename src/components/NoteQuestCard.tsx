@@ -5,7 +5,6 @@ import type { Quest } from '../lib/types';
 import { InfoDisclosure } from './InfoDisclosure';
 import { FloatingReward } from './FloatingReward';
 import { useCompletionFx } from '../lib/useCompletionFx';
-import { questReward } from '../lib/rewards';
 import { Icon } from './Icon';
 import { CompleteBurst } from './fx/CompleteBurst';
 import { checkNote, noteRule, splitEntries } from '../lib/questRules';
@@ -25,8 +24,7 @@ interface NoteQuestCardProps {
 export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey }: NoteQuestCardProps) {
   const [text, setText] = useState(note);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const { justCompleted } = useCompletionFx(completed);
-  const { xp, crit } = questReward(periodKey, quest.id, quest.xp);
+  const { justCompleted, xp, crit, noXp } = useCompletionFx(quest, completed, periodKey);
 
   useEffect(() => {
     setText(note);
@@ -77,7 +75,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
           <p className={`font-semibold text-[15px] leading-tight ${completed ? 'text-emerald-300' : 'text-white'}`}>
             {questTitle(quest)}
           </p>
-          {quest.description && <p className="text-xs text-slate-400 mt-0.5 truncate">{questDesc(quest)}</p>}
+          {quest.description && <p className="text-xs text-slate-400 mt-0.5">{questDesc(quest)}</p>}
           <QuestMeta quest={quest} />
           {quest.details && (
             <div className="mt-1">
@@ -85,7 +83,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
             </div>
           )}
         </div>
-        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">+{quest.xp} XP</span>
+        <span className="shrink-0 self-start mt-0.5 text-[13px] font-display font-bold tabular-nums text-amber-300">{noXp ? 0 : '+' + quest.xp} XP</span>
       </div>
       {rule.kind === 'list' ? (
         <div className="space-y-2">
@@ -124,7 +122,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
       )}
       <div className="flex items-center gap-2 mt-2">
         <div className="flex-1 h-1 rounded-full bg-white/10 overflow-hidden">
-          <div className={`h-full rounded-full transition-all duration-300 ${check.done ? 'bg-emerald-400' : 'bg-amber-400'}`} style={{ width: `${(check.have / check.need) * 100}%` }} />
+          <div className={`h-full rounded-full origin-left transition-transform duration-300 ${check.done ? 'bg-emerald-400' : 'bg-amber-400'}`} style={{ transform: `scaleX(${Math.min(1, check.have / check.need)})` }} />
         </div>
         <span className={`text-[11px] font-semibold tabular-nums ${check.done ? 'text-emerald-300' : 'text-slate-400'}`}>
           {completed ? L('Done', 'Atlikta') : check.done ? L('Ready', 'Paruošta') : rule.kind === 'list' ? `${check.have}/${check.need}` : Lf(`${check.have}/${check.need} words`, `${check.have}/${check.need} žodž.`, '{0}/{1} words', [check.have, check.need])}
@@ -153,7 +151,7 @@ export function NoteQuestCard({ quest, note, completed, onChangeNote, periodKey 
           <span className="complete-sweep" />
         </span>
       )}
-      {justCompleted && <FloatingReward xp={xp} crit={crit} />}
+      {justCompleted && xp > 0 && <FloatingReward xp={xp} crit={crit} />}
     </div>
   );
 }

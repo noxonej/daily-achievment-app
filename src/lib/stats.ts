@@ -1,6 +1,6 @@
 import { coinBreakdown } from './coins';
-import type { AppState, DayLog, DerivedStats } from './types';
-import { addDaysToKey, daysBetween, parseKey, todayKey, weekKey } from './date';
+import type { AppState, DayLog, DerivedStats, WeekLog } from './types';
+import { addDaysToKey, parseKey, todayKey, weekKey } from './date';
 import { levelFromTotalXp } from './xp';
 import { isFinished } from './daily5';
 import { quizBest } from './quizRewards';
@@ -20,60 +20,52 @@ export function dayCountsForStreak(log: DayLog | undefined): boolean {
  * counts as a rest day when the day after it was active again (or is today, still in progress).
  */
 export function graceDays(dayLogs: Record<string, DayLog>, shielded: Set<string> = new Set(), today: string = todayKey()): Set<string> {
-  const good = (k: string) => shielded.has(k) || dayCountsForStreak(dayLogs[k]);
-  const keys = Object.keys(dayLogs).filter((k) => dayCountsForStreak(dayLogs[k])).sort();
-  const grace = new Set<string>();
-  if (!keys.length) return grace;
-  let lastGrace: string | null = null;
-  for (let d = addDaysToKey(keys[0], 1); d < today; d = addDaysToKey(d, 1)) {
-    if (good(d)) continue;
-    const before = addDaysToKey(d, -1);
-    const after = addDaysToKey(d, 1);
-    const chainBefore = good(before) || grace.has(before);
-    const resumed = after === today || good(after);
-    const rested = !lastGrace || daysBetween(lastGrace, d) >= 7;
-    if (chainBefore && resumed && rested) {
-      grace.add(d);
-      lastGrace = d;
-    }
-  }
-  return grace;
+  return computeStreaks(dayLogs, shielded, today).grace;
 }
 
-function computeStreaks(dayLogs: Record<string, DayLog>, shielded: Set<string> = new Set(), grace: Set<string> = new Set()): { current: number; longest: number } {
-  const today = todayKey();
-  const good = (k: string) => shielded.has(k) || dayCountsForStreak(dayLogs[k]);
-  const keys = Object.keys(dayLogs).concat([...shielded]).sort();
+// The keys are local calendar dates. Reading the ISO date alone as UTC gives each
+// one an integer day number, independent of DST (no 23- or 25-hour gaps).
+function dayNumber(key: string) {
+  return Date.parse(key) / 86_400_000;
+}
 
-  // Longest: walk every day from the first one; rest days keep a run going without adding to it.
+function computeStreaks(dayLogs: Record<string, DayLog>, shielded: Set<string>, today: string) {
+  // Visit only active dates, even when someone returns after months away. Include
+  // today as an endpoint so an unfinished day can bridge a rest day without counting.
+  const dates = new Set(shielded);
+  for (const date of Object.keys(dayLogs)) {
+    if (dayCountsForStreak(dayLogs[date])) dates.add(date);
+  }
+  const activeToday = dates.has(today);
+  dates.add(today);
+  const grace = new Set<string>();
+  const cutoff = dayNumber(today) - 4000; // same lookback for the current streak
+  let lastRest = -Infinity;
+  let previous = -Infinity;
+  let hasCompletion = false;
+  let current = 0;
   let longest = 0;
   let run = 0;
-  if (keys.length) {
-    for (let d = keys[0]; d <= today; d = addDaysToKey(d, 1)) {
-      if (good(d)) {
-        run += 1;
-        longest = Math.max(longest, run);
-      } else if (grace.has(d) || d === today) {
-        // today is still in progress
-      } else {
-        run = 0;
-      }
+  for (const date of [...dates].sort()) {
+    if (date > today) break;
+    const day = dayNumber(date);
+    if (!Number.isFinite(day)) continue;
+    const gap = day - previous;
+    if (gap === 2 && hasCompletion && day - 1 - lastRest >= 7) {
+      grace.add(addDaysToKey(date, -1));
+      lastRest = day - 1;
+    } else if (gap > 1) {
+      run = 0;
+      current = 0;
     }
+    if (date === today && !activeToday) break;
+    hasCompletion ||= dayCountsForStreak(dayLogs[date]);
+    previous = day;
+    run++;
+    longest = Math.max(longest, run);
+    if (day > cutoff) current++;
   }
-
-  // Current: count back from today. Today gets a pass while nothing is done yet.
-  let current = 0;
-  let cursor = today;
-  let first = true;
-  for (let guard = 0; guard < 4000; guard++) {
-    if (good(cursor)) current += 1;
-    else if (first || grace.has(cursor)) {
-      // keep going
-    } else break;
-    first = false;
-    cursor = addDaysToKey(cursor, -1);
-  }
-  return { current, longest };
+  return { current, longest, grace };
 }
 
 /**
@@ -100,20 +92,24 @@ export function periodChallengeXp(state: Pick<AppState, 'gen'>, tomorrow = addDa
 /** Total XP: every counted day and week, bonus XP and collected challenges. */
 export function totalXpOf(state: AppState): number {
   const tomorrow = addDaysToKey(todayKey(), 1);
+  return xpFromLogs(state, countedLogs(state.dayLogs, tomorrow), countedLogs(state.weekLogs, weekKey(parseKey(tomorrow))), tomorrow);
+}
+
+function xpFromLogs(state: AppState, days: DayLog[], weeks: WeekLog[], tomorrow: string): number {
   return (
-    countedLogs(state.dayLogs, tomorrow).reduce((s, l) => s + l.xpEarned, 0) +
-    countedLogs(state.weekLogs, weekKey(parseKey(tomorrow))).reduce((s, l) => s + l.xpEarned, 0) +
+    days.reduce((s, l) => s + l.xpEarned, 0) +
+    weeks.reduce((s, l) => s + l.xpEarned, 0) +
     (state.bonusXp ?? 0) +
     periodChallengeXp(state, tomorrow)
   );
 }
 
-export function computeDerivedStats(state: AppState): DerivedStats {
-  const tomorrow = addDaysToKey(todayKey(), 1);
+export function computeDerivedStats(state: AppState, today = todayKey()): DerivedStats {
+  const tomorrow = addDaysToKey(today, 1);
   const dayLogsArr = countedLogs(state.dayLogs, tomorrow);
   const weekLogsArr = countedLogs(state.weekLogs, weekKey(parseKey(tomorrow)));
 
-  const totalXp = totalXpOf(state);
+  const totalXp = xpFromLogs(state, dayLogsArr, weekLogsArr, tomorrow);
   const totalQuestsCompleted =
     dayLogsArr.reduce((s, l) => s + l.completedQuestIds.length - (l.skipped?.length ?? 0), 0) +
     weekLogsArr.reduce((s, l) => s + l.completedQuestIds.length, 0);
@@ -122,13 +118,14 @@ export function computeDerivedStats(state: AppState): DerivedStats {
   const goalsCompleted = state.goals.filter((g) => !!g.completedAt).length;
   const { level } = levelFromTotalXp(totalXp);
   const shielded = new Set(state.shieldedDates ?? []);
-  const grace = graceDays(state.dayLogs, shielded);
-  const { current, longest } = computeStreaks(state.dayLogs, shielded, grace);
+  const { current, longest, grace } = computeStreaks(state.dayLogs, shielded, today);
   // Consistency this week (Monday to today), shown instead of only the all-or-nothing streak.
-  const today = todayKey();
   const dow = (parseKey(today).getDay() + 6) % 7; // same clock as `today`, not raw device time
   let activeThisWeek = 0;
-  for (let i = 0; i <= dow; i++) if (dayCountsForStreak(state.dayLogs[addDaysToKey(today, -i)]) || shielded.has(addDaysToKey(today, -i))) activeThisWeek += 1;
+  for (let i = 0; i <= dow; i++) {
+    const date = addDaysToKey(today, -i);
+    if (dayCountsForStreak(state.dayLogs[date]) || shielded.has(date)) activeThisWeek++;
+  }
   const availableShards = coinBreakdown(state, totalXp).balance;
   const perfectWeeks = weekLogsArr.filter((l) => l.perfectWeek && l.weeklyQuestCount > 0).length;
   const chestsEarned = totalPerfectDays + perfectWeeks + (level - 1) + (state.bonusChests ?? 0);
